@@ -36,6 +36,7 @@ msgid "and {count} more"
 msgid_plural "and {count} more"
 msgstr[0] "dan {count} lainnya"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -105,6 +106,7 @@ msgstr "Pilih Folder"
 msgid "Choose"
 msgstr "Pilih"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -632,8 +634,6 @@ msgstr[0] "{count} file"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
 msgstr "Diubah"
@@ -651,8 +651,6 @@ msgstr "Lokasi"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
 msgstr "Asli"
@@ -749,15 +747,11 @@ msgid "The service that creates archives isn’t running"
 msgstr "Layanan pembuat arsip tidak berjalan"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "Terkunci"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
 msgstr "Dapat dijalankan"

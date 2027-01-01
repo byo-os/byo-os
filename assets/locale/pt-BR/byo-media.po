@@ -12,7 +12,7 @@ msgstr "Tela Cheia"
 
 #: services/media/src/draw.rs
 msgid "Playlist"
-msgstr "Lista de reprodução"
+msgstr "Playlist"
 
 #: services/media/src/main.rs
 msgid "Media"

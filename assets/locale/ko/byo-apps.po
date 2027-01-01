@@ -21,7 +21,7 @@ msgstr "데스크톱의 일부가 예기치 않게 종료되었습니다"
 #. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
-msgstr "신고…"
+msgstr "보고…"
 
 #. A button that opens the app again
 #: services/apps/src/crashes.rs

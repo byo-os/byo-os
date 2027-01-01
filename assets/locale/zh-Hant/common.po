@@ -211,10 +211,10 @@ msgid "Back"
 msgstr "返回"
 
 msgid "Forward"
-msgstr "下一頁"
+msgstr "往前"
 
 msgid "Next"
-msgstr "下一步"
+msgstr "下一個"
 
 msgid "Previous"
 msgstr "上一個"

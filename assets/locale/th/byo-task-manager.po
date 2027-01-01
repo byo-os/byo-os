@@ -76,7 +76,7 @@ msgstr "ผู้ใช้"
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
-msgstr "พลังงาน"
+msgstr "กำลังไฟ"
 
 #. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
@@ -113,6 +113,7 @@ msgstr "{number}%"
 msgid "Not responding"
 msgstr "ไม่ตอบสนอง"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -193,7 +194,7 @@ msgstr "เขียนลงดิสก์"
 #. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
-msgstr "เรียกใช้ได้"
+msgstr "ไฟล์ปฏิบัติการ"
 
 #: apps/task-manager/src/draw.rs
 msgid "Command"
@@ -332,8 +333,6 @@ msgstr "การใช้งานต่อคอร์ (%)"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
 msgstr "ใช้อยู่"
@@ -428,7 +427,7 @@ msgstr "กำลังไฟในการชาร์จ"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "พลังงาน"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -504,6 +503,7 @@ msgstr "{number} V"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
 msgstr "สุขภาพ"
 
@@ -570,11 +570,9 @@ msgstr "ทุก 10 วินาที"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "เปิดด้วย"
+msgstr "หน้าที่เปิดเมื่อเริ่ม"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
@@ -585,11 +583,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "ถามก่อนออกจากแอปและกระบวนการ"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
-msgstr "พื้นหลัง"
+msgstr "เบื้องหลัง"
 
 #: apps/task-manager/src/tasks.rs
 msgid "{number} {unit}/s"
@@ -611,7 +607,7 @@ msgstr "ล้มเหลว"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "เสร็จแล้ว"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -633,7 +629,7 @@ msgstr "การดาวน์โหลด การคัดลอก แล�
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "งานล่าสุด"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -659,6 +655,9 @@ msgstr "{hours} ชม. {minutes} นาที"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} วัน {hours} ชม."
+
+#~ msgid "Health"
+#~ msgstr "สุขภาพ"
 
 #~ msgid "View"
 #~ msgstr "มุมมอง"

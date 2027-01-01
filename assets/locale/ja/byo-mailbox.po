@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "既読"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "フラグ付き"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "アーカイブ"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "迷惑メール"
+msgstr "迷惑メールにする"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,14 +283,12 @@ msgstr "宛先：{people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "既読にする"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "未読"
+msgstr "未読にする"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -654,7 +650,7 @@ msgstr "新着メールの通知"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "読み取り中"
+msgstr "閲覧"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -788,8 +784,6 @@ msgstr "以前は別の証明書を信頼していました。証明書が交換
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "署名"
@@ -805,6 +799,10 @@ msgstr "{address}のメールが、まだサーバーに反映されていない
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "保存したパスワードも削除"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "フラグ付き"
 
 #~ msgid "Junk"
 #~ msgstr "迷惑メール"

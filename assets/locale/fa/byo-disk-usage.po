@@ -144,8 +144,6 @@ msgid "Not scanned"
 msgstr "پویش نشده"
 
 #: apps/disk-usage/src/draw.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "file"
 msgid "Link"
 msgstr "پیوند"

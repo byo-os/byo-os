@@ -148,7 +148,7 @@ msgstr "همهٔ کسانی که با آن‌ها متصل هستید از قب�
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "هم‌رسانی"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

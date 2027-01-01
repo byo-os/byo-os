@@ -28,12 +28,12 @@ msgstr "リマインダー"
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Completed"
-msgstr ""
+msgstr "完了済み"
 
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Flagged"
-msgstr ""
+msgstr "フラグ付き"
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -199,7 +199,7 @@ msgstr "本"
 
 #: apps/reminders/src/draw.rs
 msgid "Sports"
-msgstr "スポーツ施設"
+msgstr "スポーツ"
 
 #: apps/reminders/src/draw.rs
 msgctxt "medicine"
@@ -243,7 +243,7 @@ msgstr "フラグを付ける"
 #: apps/reminders/src/draw.rs
 msgctxt "complete"
 msgid "Done"
-msgstr ""
+msgstr "完了にする"
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -312,8 +312,6 @@ msgstr "期限"
 
 #. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "繰り返し"
@@ -519,11 +517,9 @@ msgstr "低"
 #: apps/reminders/src/words.rs
 msgctxt "priority"
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 #: apps/reminders/src/words.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "priority"
 msgid "High"
 msgstr "高"

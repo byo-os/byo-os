@@ -83,8 +83,6 @@ msgstr "فلاش"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "زمان‌سنج"
@@ -92,7 +90,7 @@ msgstr "زمان‌سنج"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "خطوط راهنما"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"

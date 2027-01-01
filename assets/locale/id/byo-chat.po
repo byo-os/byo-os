@@ -181,6 +181,7 @@ msgid "No People"
 msgstr "Tidak Ada Orang"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "Mulai"
 
@@ -209,8 +210,6 @@ msgid "Pictures and Files"
 msgstr "Gambar dan File"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "Belum ada"
@@ -387,6 +386,9 @@ msgstr "Simpan gambar secara otomatis"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Masing-masing hingga 20 MB"
+
+#~ msgid "Start"
+#~ msgstr "Mulai"
 
 #~ msgid "None yet"
 #~ msgstr "Belum ada"

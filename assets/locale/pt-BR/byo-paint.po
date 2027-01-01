@@ -337,11 +337,9 @@ msgstr "Não foi possível abrir o arquivo"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "Média"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "Alta"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "Exata"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "Semelhantes"
+msgstr "Semelhante"
 
 #~ msgid "High"
 #~ msgstr "Alta"

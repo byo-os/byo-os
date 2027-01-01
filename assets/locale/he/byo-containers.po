@@ -47,7 +47,7 @@ msgstr "אין לכם הרשאה להשתמש במנוע."
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
-msgstr "נעצר"
+msgstr "נעצרה"
 
 #. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
@@ -114,7 +114,7 @@ msgstr "מכולה"
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Start"
-msgstr "התחלה"
+msgstr "הפעלה"
 
 #: apps/containers/src/draw.rs
 msgid "Restart"
@@ -434,11 +434,9 @@ msgid "Started"
 msgstr "תחילת הפעולה"
 
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Ended"
 msgctxt "date"
 msgid "Ended"
-msgstr "הסתיימה"
+msgstr "סיום הפעולה"
 
 #: apps/containers/src/draw.rs
 msgctxt "noun"
@@ -447,12 +445,11 @@ msgstr "הפעלה מחדש"
 
 #. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "count"
 msgid "Restarted"
 msgstr "הפעלות מחדש"
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"

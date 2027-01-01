@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "Ausgewogen"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "Leistung"
@@ -128,7 +126,7 @@ msgstr "Dunkelmodus"
 #. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
-msgstr "Lautlos"
+msgstr "Nicht stören"
 
 #. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "Sofort beenden …"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Bildschirm sperren"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "Alle Apps werden geschlossen. Nicht gespeicherte Änderungen gehen verloren."
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Neustart"
 
@@ -236,7 +233,7 @@ msgstr "{app} (reagiert nicht)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Fertig"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "Neuer Arbeitsbereich"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Vollbild"
+
+#~ msgid "Restart"
+#~ msgstr "Neustart"
 
 #~ msgid "Balanced"
 #~ msgstr "Ausgeglichen"

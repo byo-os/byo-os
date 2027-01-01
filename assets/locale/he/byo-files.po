@@ -40,6 +40,7 @@ msgstr[0] "ועוד אחד"
 msgstr[1] "ועוד שניים"
 msgstr[2] "ועוד {count}"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -111,6 +112,7 @@ msgstr "בחירת תיקייה"
 msgid "Choose"
 msgstr "בחירה"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -654,8 +656,6 @@ msgstr[2] "{count} קבצים"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
 msgstr "תאריך שינוי"
@@ -673,11 +673,9 @@ msgstr "מיקום"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
-msgstr "מקור"
+msgstr "פריט המקור"
 
 #: services/files/src/panel.rs
 msgid "Can’t change this file: {error}"
@@ -775,18 +773,14 @@ msgid "The service that creates archives isn’t running"
 msgstr "השירות שיוצר ארכיונים אינו פועל"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "נעול"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
-msgstr "קובץ הפעלה"
+msgstr "ניתן להפעלה"
 
 #: services/files/src/system.rs
 msgid "Windows only allows links to be created in Developer Mode"

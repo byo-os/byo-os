@@ -53,9 +53,6 @@ msgid "Math"
 msgstr "Matematik"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
 msgstr "Valuta"
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "Matematisk symbol"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Valutatecken"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "Modifierande symbol"
 
@@ -223,11 +225,9 @@ msgstr "Symbol"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
-msgstr "Mellanslag"
+msgstr "Blanksteg"
 
 #: services/characters/src/details.rs
 msgid "Line separator"
@@ -260,7 +260,7 @@ msgstr "Gul"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Ljus"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "Mellanljus"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Mellan"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "Mellanmörk"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Mörk"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

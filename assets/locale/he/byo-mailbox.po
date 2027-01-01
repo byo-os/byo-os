@@ -117,12 +117,12 @@ msgstr "העברה"
 
 #: apps/mail/src/draw.rs
 msgid "Read"
-msgstr "נקרא"
+msgstr "נקראה"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "מסומנת בדגל"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "העברה לארכיון"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "דואר זבל"
+msgstr "העברה לדואר זבל"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -203,7 +201,7 @@ msgstr "דואר נכנס"
 
 #: apps/mail/src/draw.rs
 msgid "Flagged"
-msgstr "מסומן בדגל"
+msgstr "מסומנות בדגל"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -285,14 +283,12 @@ msgstr "אל: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "סימון כנקרא"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "לא נקרא"
+msgstr "סימון כלא נקרא"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -806,8 +802,6 @@ msgstr "בעבר נתתם אמון באישור אחר. אל תמשיכו, אל�
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "חתימה"
@@ -823,6 +817,10 @@ msgstr "הדואר של {address} יימחק מהמחשב הזה, כולל שי�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "מחיקה גם של הסיסמה השמורה"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "מסומנת בדגל"
 
 #~ msgid "Junk"
 #~ msgstr "דואר זבל"

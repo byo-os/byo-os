@@ -91,7 +91,7 @@ msgstr "Penuhi"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "Tengahkan"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

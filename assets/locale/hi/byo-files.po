@@ -38,6 +38,7 @@ msgid_plural "and {count} more"
 msgstr[0] "और {count} अन्य"
 msgstr[1] "और {count} अन्य"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -108,6 +109,7 @@ msgstr "फ़ोल्डर चुनें"
 msgid "Choose"
 msgstr "चुनें"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -643,11 +645,9 @@ msgstr[1] "{count} फ़ाइलें"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
-msgstr "बदला गया"
+msgstr "बदलने की तारीख़"
 
 #: services/files/src/panel.rs
 msgctxt "date"
@@ -662,11 +662,9 @@ msgstr "कहाँ"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
-msgstr "मूल"
+msgstr "मूल फ़ाइल"
 
 #: services/files/src/panel.rs
 msgid "Can’t change this file: {error}"
@@ -762,18 +760,14 @@ msgid "The service that creates archives isn’t running"
 msgstr "आर्काइव बनाने वाली सेवा नहीं चल रही है"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
-msgstr "लॉक किया गया"
+msgstr "लॉक की गई"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
-msgstr "एक्ज़ीक्यूटेबल"
+msgstr "चलाने योग्य"
 
 #: services/files/src/system.rs
 msgid "Windows only allows links to be created in Developer Mode"

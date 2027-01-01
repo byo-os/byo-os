@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Tekst"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Notitie"
 
@@ -150,7 +151,7 @@ msgstr "Het pad moet absoluut zijn"
 #. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
-msgstr "Wiel"
+msgstr "Kleurenwiel"
 
 #: services/pickers/src/chooser.rs
 msgid "Sliders"
@@ -171,8 +172,9 @@ msgstr "Krijtjes"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Grijs"
+msgstr "Grijstinten"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "Alle bestanden"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "Eenvoudig"
+msgstr "Basiskleuren"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "Pastel"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Donker"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,8 +765,9 @@ msgid "Paper"
 msgstr "Papier"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
-msgstr "Afdrukstand"
+msgstr "Stand"
 
 #. The paper is higher than wide
 #: services/pickers/src/print.rs
@@ -944,6 +945,15 @@ msgstr "Zwart"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Dekking"
+
+#~ msgid "Note"
+#~ msgstr "Notitie"
+
+#~ msgid "Gray"
+#~ msgstr "Grijs"
+
+#~ msgid "Orientation"
+#~ msgstr "Stand"
 
 #~ msgid "Basic"
 #~ msgstr "Eenvoudig"

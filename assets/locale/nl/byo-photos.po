@@ -179,11 +179,11 @@ msgstr "Objectief"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Belichtingstijd"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "Meetgebied"
+msgstr "Diafragma"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -361,11 +361,9 @@ msgid "Cool"
 msgstr "Koel"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
-msgstr "Vervaging"
+msgstr "Vervaagd"
 
 #. A filter for photos
 #: apps/photos/src/look.rs
@@ -391,11 +389,9 @@ msgid "Library"
 msgstr "Bibliotheek"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Gewijzigd"
+msgstr "Bewerkt"
 
 #: apps/photos/src/main.rs
 msgid "Places"

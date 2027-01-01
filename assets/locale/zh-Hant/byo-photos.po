@@ -178,11 +178,11 @@ msgstr "鏡頭"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "曝光時間"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "取樣範圍"
+msgstr "光圈"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -342,7 +342,7 @@ msgstr "色調"
 #. A photo without a filter
 #: apps/photos/src/look.rs
 msgid "Original"
-msgstr "原始檔案"
+msgstr "原始"
 
 #. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
@@ -360,8 +360,6 @@ msgid "Cool"
 msgstr "冷色"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "褪色"
@@ -387,11 +385,9 @@ msgstr "懷舊"
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
-msgstr "圖書館"
+msgstr "圖庫"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
 msgstr "已編輯"

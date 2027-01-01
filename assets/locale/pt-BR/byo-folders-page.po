@@ -148,7 +148,7 @@ msgstr "Todas as pessoas com quem você está conectado já têm esta pasta."
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "Compartilhar"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

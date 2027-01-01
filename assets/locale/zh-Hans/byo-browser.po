@@ -346,6 +346,7 @@ msgstr "与桌面一致"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "标准"
 
@@ -381,7 +382,7 @@ msgstr "“下载”文件夹"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -418,3 +419,6 @@ msgstr "按钮和文本输入框"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "网站可借此检测你的主题，无痕浏览窗口中除外"
+
+#~ msgid "Standard"
+#~ msgstr "标准"

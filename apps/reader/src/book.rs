@@ -774,8 +774,8 @@ impl App {
         book.about = Some(at);
         let window = book.window();
         self.page(|page| {
-            Alert::new(tr!("Note"))
-                .field(&note, tr!("Note"))
+            Alert::new(trc!("book", "Note"))
+                .field(&note, trc!("book", "Note"))
                 .button("ok", tr!("Save"))
                 .cancel()
                 .parent(&window)

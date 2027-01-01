@@ -89,7 +89,7 @@ msgstr "เซิร์ฟเวอร์"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "คอมพิวเตอร์ตั้งโต๊ะ"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -235,11 +235,9 @@ msgstr "ใช้ร่วมกัน"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "ติดตั้งแล้ว"
+msgstr "ที่ติดตั้ง"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -270,7 +268,7 @@ msgstr "เวอร์ชันไดรเวอร์"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "การใช้งาน"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -456,7 +454,7 @@ msgstr "อุปกรณ์ที่ไม่รู้จัก"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
-msgstr "พลังงาน"
+msgstr "กำลังไฟ"
 
 #: apps/device-info/src/linux.rs
 msgid "USB version"
@@ -472,8 +470,6 @@ msgid "Card manufacturer"
 msgstr "ผู้ผลิตการ์ด"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "ลิงก์"
@@ -673,7 +669,7 @@ msgstr "การใช้งาน"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "ใช้อยู่"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

@@ -371,7 +371,7 @@ msgstr "Appareil sans nom"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Inconnu"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -423,11 +423,9 @@ msgstr "A verrouillé l’écran"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "Redémarré"
+msgstr "A redémarré l’appareil"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

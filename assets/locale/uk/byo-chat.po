@@ -185,6 +185,7 @@ msgid "No People"
 msgstr "Немає людей"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "Почати"
 
@@ -213,8 +214,6 @@ msgid "Pictures and Files"
 msgstr "Зображення та файли"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "Ще немає"
@@ -393,6 +392,9 @@ msgstr "Автоматично зберігати зображення"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "До 20 МБ кожне"
+
+#~ msgid "Start"
+#~ msgstr "Запустити"
 
 #~ msgid "None yet"
 #~ msgstr "Ще немає"

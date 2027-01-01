@@ -76,6 +76,7 @@ msgstr "ต้องตรวจสอบ"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "ยังไม่ได้แปล"
 
@@ -182,7 +183,7 @@ msgstr "{number} จาก {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "แสดง"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "ตามตัวอักษร"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "จัดเรียง"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "ยังไม่ได้แปล"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,8 +238,6 @@ msgstr "สร้างคำแปลใหม่…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
 msgstr "ต้นฉบับ"
@@ -251,6 +254,7 @@ msgstr "ต้นฉบับก่อนหน้า"
 msgid "Context: {context}"
 msgstr "บริบท: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -463,11 +467,9 @@ msgstr "รูปพหูพจน์ไม่ถูกต้อง"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
-msgstr "เครื่องมือแปลภาษา"
+msgstr "ผู้แปล"
 
 #: apps/translations/src/settings.rs
 msgid "Your name and email are saved in files that have a field for the last translator"

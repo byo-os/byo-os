@@ -7,11 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/lexicon/src/downloads.rs
-#, fuzzy
-#| msgid "Available"
 msgctxt "downloads"
 msgid "Available"
-msgstr "可用空間"
+msgstr "可下載"
 
 #: apps/lexicon/src/downloads.rs
 msgid "Show Fewer"
@@ -58,8 +56,6 @@ msgid "No results for “{text}”"
 msgstr "沒有「{text}」的結果"
 
 #: apps/lexicon/src/draw.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "dictionaries"
 msgid "Installed"
 msgstr "已安裝"

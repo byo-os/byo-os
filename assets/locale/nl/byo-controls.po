@@ -19,7 +19,7 @@ msgstr "Flexibele ruimte"
 #: services/controls/src/bars.rs
 msgctxt "toolbar"
 msgid "Separator"
-msgstr "Scheidingsteken"
+msgstr "Scheidingslijn"
 
 #: services/controls/src/bars.rs
 #: services/controls/src/bottom.rs

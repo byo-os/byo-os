@@ -120,6 +120,7 @@ msgid "Website"
 msgstr "Trang web"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Ghi chú"
 
@@ -133,8 +134,9 @@ msgstr "Đã thay đổi {time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
-msgstr "Mã"
+msgstr "Mã xác minh"
 
 #. Seconds that are left
 #: apps/keyring/src/draw.rs
@@ -328,3 +330,9 @@ msgstr "Tránh các ký tự giống nhau"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "Chẳng hạn 0 và O"
+
+#~ msgid "Notes"
+#~ msgstr "Ghi chú"
+
+#~ msgid "Code"
+#~ msgstr "Mã"

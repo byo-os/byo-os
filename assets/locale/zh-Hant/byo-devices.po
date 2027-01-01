@@ -368,7 +368,7 @@ msgstr "未命名的裝置"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "未知"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -420,11 +420,9 @@ msgstr "鎖定了螢幕"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "重新啟動次數"
+msgstr "重新啟動了裝置"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

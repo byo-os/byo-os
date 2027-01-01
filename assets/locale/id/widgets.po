@@ -194,7 +194,7 @@ msgstr "Jumlah pesan yang belum dibaca, atau obrolan terbaru."
 #. The name of a widget
 #: services/widgets/widgets/moon.toml
 msgid "Moon"
-msgstr "Bulan"
+msgstr "Fase Bulan"
 
 #. What a widget shows
 #: services/widgets/widgets/moon.toml

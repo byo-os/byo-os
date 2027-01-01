@@ -358,7 +358,7 @@ msgstr "Pilih cara untuk masuk kembali jika Anda kehilangan semua perangkat."
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Selesai"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -650,11 +650,9 @@ msgstr "Akses jarak jauh"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
-msgstr "Diatur"
+msgstr "Sudah diatur"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
@@ -1118,7 +1116,7 @@ msgstr "Melihat dan mengendalikan perangkat ini"
 
 #: services/devices/pages/src/draw/help.rs
 msgid "Sees your screen"
-msgstr "Melihat layar Anda"
+msgstr "Sedang melihat layar Anda"
 
 #: services/devices/pages/src/draw/help.rs
 msgid "Someone sees your screen, for as long as you want."
@@ -1261,7 +1259,7 @@ msgstr "Grup"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Diblokir"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2894,13 +2892,12 @@ msgid "Install App"
 msgstr "Instal Aplikasi"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Kunci Layar"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Mulai Ulang"
 
@@ -3166,6 +3163,9 @@ msgstr "Perangkat lain tidak merespons."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Perangkat lain memiliki versi BYO/OS yang berbeda. Perbarui keduanya, lalu coba lagi."
+
+#~ msgid "Restart"
+#~ msgstr "Mulai Ulang"
 
 #~ msgid "Set"
 #~ msgstr "Diatur"

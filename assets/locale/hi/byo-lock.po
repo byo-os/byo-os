@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "स्लीप"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "रीस्टार्ट करें"
 
@@ -216,11 +217,9 @@ msgstr "इस कंप्यूटर पर पासवर्ड जाँ�
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "लॉक करें"
+msgstr "लॉक"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "बहुत ज़्यादा कोशिशें हुईं।
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "स्क्रीन लॉक करें"
+msgstr "लॉक स्क्रीन"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "ज़्यादा से ज़्यादा 16 अंकों �
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "इस PIN का अंदाज़ा लगाना बहुत आसान है।"
+
+#~ msgid "Restart"
+#~ msgstr "रीस्टार्ट करें"
 
 #~ msgid "Lock"
 #~ msgstr "लॉक करें"

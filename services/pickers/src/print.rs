@@ -13,7 +13,7 @@ use byo_kit::icons::Picture;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::props::{get, number};
-use byo_kit::{tr, tr_now, trn};
+use byo_kit::{tr, tr_now, trc, trn};
 
 use crate::cx::{Answer, Cx, Frame, Item, Pictures, height};
 use crate::impose::{self, Content};
@@ -507,7 +507,7 @@ impl Print {
                             let options = options.collect::<Vec<_>>().join("\n");
                             select(page, "paper", &options, &settings.paper);
                         });
-                        row(page, "way", tr!("Orientation"), &|page| {
+                        row(page, "way", trc!("paper", "Orientation"), &|page| {
                             let options = format!(
                                 "auto={}\nportrait={}\nlandscape={}",
                                 tr!("Automatic"),

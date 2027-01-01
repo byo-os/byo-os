@@ -28,12 +28,12 @@ msgstr "یادآور"
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Completed"
-msgstr ""
+msgstr "انجام‌شده"
 
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Flagged"
-msgstr ""
+msgstr "پرچم‌دار"
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -187,7 +187,7 @@ msgstr "هدیه"
 
 #: apps/reminders/src/draw.rs
 msgid "Birthdays"
-msgstr "زادروز"
+msgstr "زادروزها"
 
 #: apps/reminders/src/draw.rs
 msgid "Travel"
@@ -243,7 +243,7 @@ msgstr "پرچم‌گذاری"
 #: apps/reminders/src/draw.rs
 msgctxt "complete"
 msgid "Done"
-msgstr ""
+msgstr "انجام شد"
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -312,8 +312,6 @@ msgstr "سررسید"
 
 #. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "تکرار"
@@ -523,14 +521,12 @@ msgstr "کم"
 #: apps/reminders/src/words.rs
 msgctxt "priority"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: apps/reminders/src/words.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "priority"
 msgid "High"
-msgstr "بالا"
+msgstr "زیاد"
 
 #. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
 #: apps/reminders/src/words.rs
@@ -540,7 +536,7 @@ msgstr "{day} ساعت {time}"
 #. It is repeated in some way that can’t be said in short
 #: apps/reminders/src/words.rs
 msgid "Repeats"
-msgstr "تکرار"
+msgstr "تکرار می‌شود"
 
 #. {days} are days of the week, such as “Mon and Thu”.
 #: apps/reminders/src/words.rs

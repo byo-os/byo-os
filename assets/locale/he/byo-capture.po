@@ -58,8 +58,6 @@ msgstr "תיקייה אחרת…"
 
 #. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "טיימר"

@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "قُرئت"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "مميزة بعلم"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "أرشفة"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "البريد غير الهام"
+msgstr "تمييز كغير هام"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,11 +283,9 @@ msgstr "إلى: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "مقروءة"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
 msgstr "غير مقروءة"
@@ -699,7 +695,7 @@ msgstr "إشعارات البريد الجديد"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "جارٍ القراءة"
+msgstr "القراءة"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -833,8 +829,6 @@ msgstr "لقد وثقت بشهادة مختلفة من قبل. لا تتابع �
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "التوقيع"
@@ -850,6 +844,10 @@ msgstr "سيُحذف بريد {address} من هذا الكمبيوتر، بما 
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "حذف كلمة السر المحفوظة أيضًا"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "التمييز بعلم"
 
 #~ msgid "Junk"
 #~ msgstr "البريد غير الهام"

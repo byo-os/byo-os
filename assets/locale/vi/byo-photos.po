@@ -178,11 +178,11 @@ msgstr "Ống kính"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Thời gian phơi sáng"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "Vùng lấy mẫu"
+msgstr "Khẩu độ"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -360,8 +360,6 @@ msgid "Cool"
 msgstr "Lạnh"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "Phai màu"
@@ -390,11 +388,9 @@ msgid "Library"
 msgstr "Thư viện"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Đã sửa"
+msgstr "Đã chỉnh sửa"
 
 #: apps/photos/src/main.rs
 msgid "Places"

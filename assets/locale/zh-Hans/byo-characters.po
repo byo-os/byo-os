@@ -53,9 +53,6 @@ msgid "Math"
 msgstr "数学"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
 msgstr "货币"
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "数学符号"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "货币符号"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "修饰符号"
 
@@ -223,8 +225,6 @@ msgstr "符号"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
 msgstr "空格"
@@ -260,7 +260,7 @@ msgstr "黄色"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "浅色"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "中浅色"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "中等"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "中深色"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "深色"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

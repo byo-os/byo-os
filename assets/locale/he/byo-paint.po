@@ -337,11 +337,9 @@ msgstr "לא ניתן היה לפתוח את הקובץ"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "בינונית"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "גבוהה"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "מדויק"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "דומים"
+msgstr "דומה"
 
 #~ msgid "High"
 #~ msgstr "גבוהה"

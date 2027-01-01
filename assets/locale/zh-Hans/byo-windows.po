@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "菜单栏"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
 msgstr "已编辑"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "远程"
+msgstr "远程电脑"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "移到 {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "桌面 {number}"
+
+#~ msgid "Edited"
+#~ msgstr "已编辑"
+
+#~ msgid "Remote"
+#~ msgstr "远程"
 
 #~ msgid "Zoom"
 #~ msgstr "缩放"

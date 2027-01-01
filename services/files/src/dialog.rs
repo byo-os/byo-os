@@ -252,6 +252,7 @@ impl Dialog {
                     let text = match (count, self.view.single()) {
                         (0, _) => String::new(),
                         (_, Some(one)) => byo_kit::page::shorten(&one.name, 40),
+                        // Translators: Files and folders
                         (n, _) => trn!("{count} selected", "{count} selected", n),
                     };
                     let class = match count {

@@ -53,12 +53,9 @@ msgid "Math"
 msgstr "数学"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
-msgstr "通貨"
+msgstr "通貨記号"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "数学記号"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "通貨記号"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "修飾記号"
 
@@ -223,11 +225,9 @@ msgstr "記号"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
-msgstr "スペース"
+msgstr "空白"
 
 #: services/characters/src/details.rs
 msgid "Line separator"
@@ -260,7 +260,7 @@ msgstr "イエロー"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "薄い"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "やや明るい"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "中間"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "やや暗い"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "濃い"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

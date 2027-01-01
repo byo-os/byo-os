@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "Menyrad"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
 msgstr "Redigerat"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "Fjärrskärm"
+msgstr "Fjärrdator"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "Flytta till {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Skrivbord {number}"
+
+#~ msgid "Edited"
+#~ msgstr "Redigerat"
+
+#~ msgid "Remote"
+#~ msgstr "Fjärrskärm"
 
 #~ msgid "Zoom"
 #~ msgstr "Zooma"

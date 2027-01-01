@@ -97,11 +97,9 @@ msgid "Stay"
 msgstr "यहीं रहें"
 
 #: services/webview/src/asks.rs
-#, fuzzy
-#| msgid "Leave"
 msgctxt "page"
 msgid "Leave"
-msgstr "छोड़ें"
+msgstr "पेज छोड़ें"
 
 #: services/webview/src/downloads.rs
 msgid "Downloaded from {site}"

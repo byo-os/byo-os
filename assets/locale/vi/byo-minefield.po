@@ -49,11 +49,9 @@ msgid "Minefield"
 msgstr "Dò mìn"
 
 #: apps/minefield/src/draw.rs
-#, fuzzy
-#| msgid "Level"
 msgctxt "game"
 msgid "Level"
-msgstr "Mức pin"
+msgstr "Độ khó"
 
 #: apps/minefield/src/draw.rs
 msgid "Best Times"

@@ -115,11 +115,9 @@ msgstr "คำสำคัญ"
 
 #. A heading above characters that are related to this one
 #: apps/character-map/src/draw.rs
-#, fuzzy
-#| msgid "Related"
 msgctxt "characters"
 msgid "Related"
-msgstr "ที่เกี่ยวข้อง"
+msgstr "อักขระที่เกี่ยวข้อง"
 
 #~ msgid "Related"
 #~ msgstr "ที่เกี่ยวข้อง"

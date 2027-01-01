@@ -154,6 +154,7 @@ msgstr "Ocultar Detalhes"
 msgid "Show Details"
 msgstr "Mostrar Detalhes"
 
+#. How often something repeats before it ends. People can also type it
 #: libs/kit/src/dates.rs
 msgid "{count} time"
 msgid_plural "{count} times"
@@ -481,8 +482,6 @@ msgstr "Abrir no Traduzir"
 
 #. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
-#, fuzzy
-#| msgid "Translate"
 msgctxt "button"
 msgid "Translate"
 msgstr "Traduzir"

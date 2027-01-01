@@ -42,7 +42,7 @@ msgstr "Se concordar, são pedidas previsões a este servidor para cada local en
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Pesquisar"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "Vento"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "Chuva"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "Unidades"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "Temperatura"
 
@@ -369,11 +371,9 @@ msgid "NW"
 msgstr "NO"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
-msgstr "Calmo"
+msgstr "Calmaria"
 
 #. {wind} is a speed, and {from} a direction such as SW.
 #: apps/forecast/src/words.rs
@@ -439,6 +439,12 @@ msgstr "Hoje entre {low} e {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Amanhã entre {low} e {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Chuva"
+
+#~ msgid "Temperature"
+#~ msgstr "Temperatura"
 
 #~ msgid "Calm"
 #~ msgstr "Calmo"

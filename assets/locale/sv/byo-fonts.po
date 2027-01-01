@@ -39,7 +39,7 @@ msgstr "Handstil"
 #: services/fonts/src/choice.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Dekorativt"
 
 #: services/fonts/src/choice.rs
 msgid "Symbols"

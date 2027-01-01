@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "मेन्यू बार"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
 msgstr "संपादित"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "रिमोट"
+msgstr "रिमोट कंप्यूटर"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "{screen} पर ले जाएँ"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "डेस्कटॉप {number}"
+
+#~ msgid "Edited"
+#~ msgstr "संपादित"
+
+#~ msgid "Remote"
+#~ msgstr "रिमोट"
 
 #~ msgid "Zoom"
 #~ msgstr "ज़ूम करें"

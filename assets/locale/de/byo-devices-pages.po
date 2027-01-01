@@ -358,7 +358,7 @@ msgstr "Wähle, wie du wieder Zugang bekommst, wenn du alle deine Geräte verlie
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Fertig"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -441,7 +441,7 @@ msgstr "Familie"
 
 #: services/devices/pages/src/begin.rs
 msgid "An adult"
-msgstr "Erwachsen"
+msgstr "Eine erwachsene Person"
 
 #: services/devices/pages/src/begin.rs
 msgid "Has their own account"
@@ -652,8 +652,6 @@ msgstr "Fernzugriff"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Festgelegt"
@@ -1263,7 +1261,7 @@ msgstr "Gruppen"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Blockiert"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1571,7 +1569,7 @@ msgstr "Beim ersten Mal fragen"
 #. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
-msgstr "Anfragen"
+msgstr "Nachfragen"
 
 #. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "App installieren"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Bildschirm sperren"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Neustart"
 
@@ -3171,6 +3168,9 @@ msgstr "Das andere Gerät reagiert nicht."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Das andere Gerät hat eine andere Version von BYO/OS. Aktualisiere beide und versuche es dann erneut."
+
+#~ msgid "Restart"
+#~ msgstr "Neustart"
 
 #~ msgid "Set"
 #~ msgstr "Festgelegt"

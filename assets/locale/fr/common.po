@@ -417,7 +417,7 @@ msgid "Custom"
 msgstr "Personnalisé"
 
 msgid "Custom…"
-msgstr "Personnaliser…"
+msgstr "Personnalisé…"
 
 #. A state
 msgid "On"
@@ -600,7 +600,7 @@ msgid "Right"
 msgstr "Droite"
 
 msgid "Center"
-msgstr "Centre"
+msgstr "Centrer"
 
 #. The edge
 msgid "Top"

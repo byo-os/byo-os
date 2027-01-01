@@ -81,7 +81,7 @@ msgstr "Ordboken för {name} är inte installerad"
 #. Shown as “The Japanese dictionary isn’t installed”, and in lists
 #: services/input/src/sources.rs
 msgid "Japanese"
-msgstr "Japanskt"
+msgstr "Japanska"
 
 #: services/input/src/sources.rs
 msgid "Korean (2-Set)"

@@ -27,7 +27,7 @@ msgstr "تک‌رنگ"
 
 #: libs/cameras/src/effects.rs
 msgid "Sepia"
-msgstr "قهوه‌ای"
+msgstr "سپیا"
 
 #: libs/cameras/src/source/avfoundation.rs
 msgid "ffmpeg couldn’t be started: {error}"

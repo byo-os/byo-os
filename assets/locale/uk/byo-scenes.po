@@ -316,11 +316,9 @@ msgid "Your wallpaper gets too warm."
 msgstr "Вашим шпалерам стало занадто жарко."
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "screen savers"
 msgid "Basic"
-msgstr "Звичайний"
+msgstr "Основні"
 
 #. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
@@ -328,8 +326,6 @@ msgid "Classics"
 msgstr "Класика"
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "mood"
 msgid "Calm"
 msgstr "Спокійні"
@@ -375,7 +371,7 @@ msgstr "Цвітіння, рожеве"
 #. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
-msgstr "Брижі"
+msgstr "Морські хвилі"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Swell, Sea"

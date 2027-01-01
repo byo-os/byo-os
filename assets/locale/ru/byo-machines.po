@@ -270,8 +270,6 @@ msgstr "Перенаправленные порты"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Общий доступ"
@@ -418,8 +416,9 @@ msgid "Unsaved work will be lost."
 msgstr "Несохраненные данные будут потеряны."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
-msgstr "Перезапустить"
+msgstr "Перезагрузить"
 
 #: apps/machines/src/draw.rs
 msgid "Move “{name}” to the trash?"
@@ -731,6 +730,9 @@ msgstr "У вас нет разрешения использовать KVM. До
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM недоступна. Возможно, аппаратная виртуализация выключена в настройках прошивки этого компьютера."
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустить"
 
 #~ msgid "Sharing"
 #~ msgstr "Общий доступ"

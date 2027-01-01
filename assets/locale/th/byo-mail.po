@@ -223,6 +223,7 @@ msgstr "ย้ายไปที่อีเมลขยะ"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "ย้าย"
 
@@ -464,6 +465,9 @@ msgstr "ไม่มีบัญชีที่ใช้เขียนข้อ
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "ส่งข้อความแล้ว แต่เพิ่มลงในโฟลเดอร์ “ส่งแล้ว” ไม่ได้: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "ย้าย"
 
 #~ msgid "Sent"
 #~ msgstr "ส่งแล้ว"

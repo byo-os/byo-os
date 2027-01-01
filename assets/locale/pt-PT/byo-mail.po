@@ -223,6 +223,7 @@ msgstr "Mover para Spam"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Mover"
 
@@ -465,6 +466,9 @@ msgstr "A conta com que foi escrita já não existe."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "A mensagem foi enviada, mas não foi possível adicioná-la à pasta Enviadas: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Mover"
 
 #~ msgid "Sent"
 #~ msgstr "Enviada"

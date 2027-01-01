@@ -9,7 +9,7 @@ use byo_kit::icons::{self, Picture};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, number};
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::color::Color;
 use crate::crayons;
@@ -69,7 +69,10 @@ const PAGES: [(&str, &str, &str); 5] = [
 const PARTS: [&str; 4] = ["field", "eyedropper", "recent", "saved"];
 
 fn sliders() -> String {
-    format!("rgb=RGB\nhsb=HSB\ncmyk=CMYK\ngray={}", tr!("Gray"))
+    format!(
+        "rgb=RGB\nhsb=HSB\ncmyk=CMYK\ngray={}",
+        trc!("color model", "Gray")
+    )
 }
 
 pub struct Chooser {

@@ -358,7 +358,7 @@ msgstr "모든 기기를 잃어버렸을 때 계정을 되찾을 방법을 선�
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "완료됨"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -650,8 +650,6 @@ msgstr "원격 접근"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "설정됨"
@@ -1261,7 +1259,7 @@ msgstr "그룹"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "차단한 사람"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2894,13 +2892,12 @@ msgid "Install App"
 msgstr "앱 설치"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "화면 잠금"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "다시 시작"
 
@@ -3166,6 +3163,9 @@ msgstr "다른 기기가 응답하지 않습니다."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "다른 기기의 BYO/OS 버전이 다릅니다. 둘 다 업데이트한 다음 다시 시도하세요."
+
+#~ msgid "Restart"
+#~ msgstr "다시 시작"
 
 #~ msgid "Set"
 #~ msgstr "설정됨"

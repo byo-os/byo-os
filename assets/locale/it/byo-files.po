@@ -38,6 +38,7 @@ msgid_plural "and {count} more"
 msgstr[0] "e {count} altro"
 msgstr[1] "e altri {count}"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -108,6 +109,7 @@ msgstr "Scegli una cartella"
 msgid "Choose"
 msgstr "Scegli"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -643,11 +645,9 @@ msgstr[1] "{count} file"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
-msgstr "Modificato"
+msgstr "Data di modifica"
 
 #: services/files/src/panel.rs
 msgctxt "date"
@@ -662,8 +662,6 @@ msgstr "Posizione"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
 msgstr "Originale"
@@ -762,15 +760,11 @@ msgid "The service that creates archives isn’t running"
 msgstr "Il servizio che crea gli archivi non è in esecuzione"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "Bloccato"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
 msgstr "Eseguibile"
@@ -782,7 +776,7 @@ msgstr "Windows consente di creare collegamenti solo in modalità sviluppatore"
 #: services/files/src/transfer.rs
 #: services/files/src/work.rs
 msgid "Pasting"
-msgstr "Incolla"
+msgstr "Incollaggio"
 
 #: services/files/src/transfer.rs
 msgid "{count} item skipped: special files, or files that belong outside this folder"

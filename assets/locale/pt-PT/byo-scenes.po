@@ -316,11 +316,9 @@ msgid "Your wallpaper gets too warm."
 msgstr "O seu papel de parede está com demasiado calor."
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "screen savers"
 msgid "Basic"
-msgstr "Básica"
+msgstr "Básicos"
 
 #. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
@@ -328,11 +326,9 @@ msgid "Classics"
 msgstr "Clássicos"
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "mood"
 msgid "Calm"
-msgstr "Calmo"
+msgstr "Calmos"
 
 #: libs/scenes/src/savers.rs
 #: libs/scenes/src/walls.rs

@@ -45,7 +45,7 @@ msgstr "Tela Cheia"
 
 #: apps/player/src/draw.rs
 msgid "Playlist"
-msgstr "Lista de reprodução"
+msgstr "Playlist"
 
 #: apps/player/src/draw.rs
 msgid "Open videos or music to play them"

@@ -135,7 +135,7 @@ msgstr "Ganti dengan"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "Ganti"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -215,7 +215,7 @@ msgstr "Hapus Tautan"
 #. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
-msgstr "Mulai"
+msgstr "Buka"
 
 #: apps/editor/src/draw.rs
 msgid "Save changes to “{name}”?"
@@ -325,8 +325,6 @@ msgid "Go to Line…"
 msgstr "Buka Baris…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Kode"

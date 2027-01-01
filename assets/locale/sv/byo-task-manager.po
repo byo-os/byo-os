@@ -76,7 +76,7 @@ msgstr "Användare"
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
-msgstr "Ström"
+msgstr "Effekt"
 
 #. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
@@ -113,6 +113,7 @@ msgstr "{number} %"
 msgid "Not responding"
 msgstr "Svarar inte"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -197,7 +198,7 @@ msgstr "Skrivet till skiva"
 #. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
-msgstr "Körbar"
+msgstr "Körbar fil"
 
 #: apps/task-manager/src/draw.rs
 msgid "Command"
@@ -336,8 +337,6 @@ msgstr "Belastning per kärna (%)"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
 msgstr "Används"
@@ -432,7 +431,7 @@ msgstr "Laddningseffekt"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "Ström"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -508,8 +507,9 @@ msgstr "{number} V"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
-msgstr "Skick"
+msgstr "Batterihälsa"
 
 #: apps/task-manager/src/power.rs
 msgid "Cycle count"
@@ -574,11 +574,9 @@ msgstr "Var 10:e sekund"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "Öppna med"
+msgstr "Visa vid start"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
@@ -589,11 +587,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "Fråga innan appar och processer avslutas"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
-msgstr "Bakgrund"
+msgstr "Bakgrundsprocesser"
 
 #: apps/task-manager/src/tasks.rs
 msgid "{number} {unit}/s"
@@ -615,7 +611,7 @@ msgstr "Misslyckades"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Klart"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -637,7 +633,7 @@ msgstr "Hämtningar, kopieringar och andra långa uppgifter visas här medan de 
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "Senaste uppgifter"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -663,6 +659,9 @@ msgstr "{hours} tim {minutes} min"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} d {hours} tim"
+
+#~ msgid "Health"
+#~ msgstr "Hälsa"
 
 #~ msgid "View"
 #~ msgstr "Visning"

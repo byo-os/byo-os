@@ -120,7 +120,7 @@ msgstr[2] "{number} מתוך {count} קבצים, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "הורדו"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -155,6 +155,7 @@ msgstr "כן, עמיתים נמצאים רק דרך הטראקרים שלו"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "פרטי"
 
@@ -366,11 +367,9 @@ msgid "No peers available"
 msgstr "אין עמיתים זמינים"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
-msgstr "הורדה"
+msgstr "בהורדה"
 
 #. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
@@ -378,6 +377,7 @@ msgid "Seeding"
 msgstr "בשיתוף המשך"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "הושלמו"
 
@@ -525,6 +525,12 @@ msgstr "״{name}״ משתמש רק ב-BitTorrent v2, ש-Transmission לא תומ
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "טורנט {number}"
+
+#~ msgid "Private"
+#~ msgstr "פרטי"
+
+#~ msgid "Completed"
+#~ msgstr "הושלמו"
 
 #~ msgid "Downloading"
 #~ msgstr "הורדה"

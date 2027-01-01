@@ -22,7 +22,7 @@ msgstr "Tłumaczenie"
 #: apps/translate/src/draw.rs
 msgctxt "button"
 msgid "Translate"
-msgstr ""
+msgstr "Przetłumacz"
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -61,7 +61,7 @@ msgstr "Tłumaczenia"
 #: apps/translate/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Pokaż"
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -166,11 +166,9 @@ msgid "All files"
 msgstr "Wszystkie pliki"
 
 #: apps/translate/src/words.rs
-#, fuzzy
-#| msgid "Basics"
 msgctxt "phrases"
 msgid "Basics"
-msgstr "Podstawy"
+msgstr "Podstawowe zwroty"
 
 #: apps/translate/src/words.rs
 msgid "Hello."

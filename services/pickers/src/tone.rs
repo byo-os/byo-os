@@ -57,7 +57,13 @@ const CHANNELS: [(Channel, &str, &str, &str, f64); 12] = [
     ),
     (Channel::Yellow, "yellow", tr_later!("Yellow"), "Y", 100.0),
     (Channel::Black, "black", tr_later!("Black"), "K", 100.0),
-    (Channel::Gray, "gray", tr_later!("Gray"), "W", 100.0),
+    (
+        Channel::Gray,
+        "gray",
+        tr_later!("color model", "Gray"),
+        "W",
+        100.0,
+    ),
     (Channel::Alpha, "alpha", tr_later!("Opacity"), "A", 100.0),
 ];
 

@@ -25,7 +25,7 @@ msgstr "Departman"
 #. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
-msgstr "İş"
+msgstr "Unvan"
 
 #: services/contacts/src/contact.rs
 msgid "Birthday: {date}"

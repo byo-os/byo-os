@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "Repouso"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Reiniciar"
 
@@ -216,11 +217,9 @@ msgstr "Não é possível verificar senhas neste computador."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Bloquear"
+msgstr "Bloqueio de Tela"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Tentativas demais. Digite sua senha."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Bloquear Tela"
+msgstr "Tela Bloqueada"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Use no máximo 16 números."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Este PIN é fácil demais de adivinhar."
+
+#~ msgid "Restart"
+#~ msgstr "Reiniciar"
 
 #~ msgid "Lock"
 #~ msgstr "Bloquear"

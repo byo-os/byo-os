@@ -1063,6 +1063,7 @@ fn info(app: &App, container: &Container) -> Part {
             trc!("count", "Restarted"),
             limit(
                 (details.restarts > 0)
+                    // Translators: How often a container was restarted
                     .then(|| trn!("{count} time", "{count} times", details.restarts)),
             ),
         ),

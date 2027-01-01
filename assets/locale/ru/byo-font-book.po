@@ -74,7 +74,7 @@ msgstr "Рукописные"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Акцидентные"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -158,7 +158,7 @@ msgstr "Введите текст для образца"
 #. The state of a font
 #: apps/font-book/src/draw.rs
 msgid "Disabled"
-msgstr "Недоступно"
+msgstr "Отключено"
 
 #: apps/font-book/src/draw.rs
 msgid "{count} style"
@@ -294,7 +294,7 @@ msgstr "Латиница"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "Греческое письмо"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -309,12 +309,12 @@ msgstr "Армянское письмо"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "Еврейское письмо"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "Арабское письмо"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -370,7 +370,7 @@ msgid "Sinhala"
 msgstr "Сингальское письмо"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
 msgstr "Тайское письмо"
 
@@ -414,12 +414,12 @@ msgstr "Монгольское письмо"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "Японское письмо"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "Корейское письмо"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -542,27 +542,31 @@ msgstr "Болгарский"
 
 #: apps/font-book/src/texts.rs
 msgid "Greek"
-msgstr "Греческое письмо"
+msgstr "Греческий"
 
 #: apps/font-book/src/texts.rs
 msgid "Hebrew"
-msgstr "Еврейское письмо"
+msgstr "Иврит"
 
 #: apps/font-book/src/texts.rs
 msgid "Arabic"
-msgstr "Арабское письмо"
+msgstr "Арабский"
 
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "Хинди"
 
 #: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "Тайское письмо"
+
+#: apps/font-book/src/texts.rs
 msgid "Japanese"
-msgstr "Японское письмо"
+msgstr "Японский"
 
 #: apps/font-book/src/texts.rs
 msgid "Korean"
-msgstr "Корейское письмо"
+msgstr "Корейский"
 
 #~ msgid "View"
 #~ msgstr "Вид"

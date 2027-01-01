@@ -805,7 +805,7 @@ msgstr "In vensters"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Zwevend"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1252,7 +1252,7 @@ msgstr "Vervagen en zoomen"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Vervaging"
+msgstr "In- en uitfaden"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1799,14 +1799,14 @@ msgstr "Pak uit"
 
 #: apps/preferences/src/others.rs
 msgid "Show contents"
-msgstr "Inhoud tonen"
+msgstr "Toon inhoud"
 
 #. A heading above settings for searching files
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Zoeken"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2209,8 +2209,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "scherm schermen monitor monitoren resolutie rangschikking"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Energie"
@@ -2408,7 +2406,7 @@ msgstr "sandbox beperken bestanden netwerk toegang apps"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Vergrendel scherm"
+msgstr "Vergrendelscherm"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4027,8 +4025,6 @@ msgstr "Sluimerstand op netstroom"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
 msgstr "Sluimerstand"
@@ -4057,8 +4053,6 @@ msgstr "Kies map…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
 msgstr "Start"
@@ -4246,7 +4240,7 @@ msgstr "Blijft op het scherm, ook als er nergens tekst wordt ingevoerd"
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Toon"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4366,7 +4360,7 @@ msgstr "Een computertoetsenbord voor de muis of een aanraakscherm"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Desktopcomputer"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4473,7 +4467,7 @@ msgstr "Liggend"
 
 #: apps/preferences/src/screens.rs
 msgid "Orientation"
-msgstr "Afdrukstand"
+msgstr "Stand"
 
 #: apps/preferences/src/screens.rs
 msgid "Orientation of {display}"
@@ -4516,7 +4510,7 @@ msgstr "Behoud"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Herstel"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4775,11 +4769,9 @@ msgid "Unpair…"
 msgstr "Ontkoppel…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "Neem deel"
+msgstr "Verbind"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4863,11 +4855,9 @@ msgstr "Gamecontroller"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Tablet"
+msgstr "Tekentablet"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4961,8 +4951,6 @@ msgstr "Tekst verschijnt terwijl je spreekt als je computer snel genoeg is, en a
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Model"
@@ -4995,11 +4983,9 @@ msgstr "Niet geïnstalleerd"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "Voorbeeld"
+msgstr "Geluidsvoorbeeld"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5138,7 +5124,7 @@ msgstr "Geen printers gevonden"
 
 #: apps/preferences/src/system.rs
 msgid "Printing"
-msgstr "Afdrukken"
+msgstr "Drukt af"
 
 #. The state of a printer
 #: apps/preferences/src/system.rs
@@ -5192,7 +5178,7 @@ msgstr "VPN-bestanden"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Invoer"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5242,13 +5228,13 @@ msgstr "Volgorde"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Zichtbaar"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Verborgen"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5753,7 +5739,7 @@ msgstr "Op je andere apparaten zoeken"
 
 #: apps/preferences/src/undo.rs
 msgid "Pause Indexing"
-msgstr "Indexering pauzeren"
+msgstr "Pauzeer indexering"
 
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Time"

@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "文字"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "附註"
 
@@ -171,6 +172,7 @@ msgstr "蠟筆"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
 msgstr "灰階"
 
@@ -610,8 +612,6 @@ msgid "All files"
 msgstr "所有檔案"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
 msgstr "基本"
@@ -623,7 +623,7 @@ msgstr "粉彩"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "深色"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "紙張"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "方向"
 
@@ -942,6 +943,15 @@ msgstr "黑色"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "不透明度"
+
+#~ msgid "Note"
+#~ msgstr "附註"
+
+#~ msgid "Gray"
+#~ msgstr "灰色"
+
+#~ msgid "Orientation"
+#~ msgstr "方向"
 
 #~ msgid "Basic"
 #~ msgstr "基本"

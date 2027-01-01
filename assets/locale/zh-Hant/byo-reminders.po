@@ -28,12 +28,12 @@ msgstr "提醒事項"
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Completed"
-msgstr ""
+msgstr "已完成"
 
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Flagged"
-msgstr ""
+msgstr "已標旗"
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -243,7 +243,7 @@ msgstr "標旗"
 #: apps/reminders/src/draw.rs
 msgctxt "complete"
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -312,8 +312,6 @@ msgstr "到期"
 
 #. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "重複"
@@ -519,11 +517,9 @@ msgstr "低"
 #: apps/reminders/src/words.rs
 msgctxt "priority"
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 #: apps/reminders/src/words.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "priority"
 msgid "High"
 msgstr "高"

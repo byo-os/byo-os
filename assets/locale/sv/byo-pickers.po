@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Text"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Anteckning"
 
@@ -58,7 +59,7 @@ msgstr "Signatur"
 #. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
-msgstr "Oskärpa"
+msgstr "Gör oskarp"
 
 #. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
@@ -150,7 +151,7 @@ msgstr "Sökvägen måste vara absolut"
 #. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
-msgstr "Hjul"
+msgstr "Färghjul"
 
 #: services/pickers/src/chooser.rs
 msgid "Sliders"
@@ -171,8 +172,9 @@ msgstr "Kritor"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Grått"
+msgstr "Gråskala"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "Alla filer"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "Enkel"
+msgstr "Grundfärger"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,12 +623,12 @@ msgstr "Pastell"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Mörka"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
-msgstr "Sparad"
+msgstr "Sparade"
 
 #: services/pickers/src/paper.rs
 msgid "The page can’t be prepared: {error}"
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Papper"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Riktning"
 
@@ -944,6 +945,15 @@ msgstr "Svart"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opacitet"
+
+#~ msgid "Note"
+#~ msgstr "Anteckning"
+
+#~ msgid "Gray"
+#~ msgstr "Grått"
+
+#~ msgid "Orientation"
+#~ msgstr "Riktning"
 
 #~ msgid "Basic"
 #~ msgstr "Enkel"

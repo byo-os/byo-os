@@ -76,7 +76,7 @@ msgstr "使用者"
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
-msgstr "電源"
+msgstr "功率"
 
 #. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
@@ -113,6 +113,7 @@ msgstr "{number}%"
 msgid "Not responding"
 msgstr "沒有回應"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -214,11 +215,11 @@ msgstr "{size} MB"
 #. Places for processors on the board of the computer, not network connections
 #: apps/task-manager/src/machine.rs
 msgid "Sockets"
-msgstr "Socket"
+msgstr "插槽數"
 
 #: apps/task-manager/src/machine.rs
 msgid "Cores"
-msgstr "核心"
+msgstr "核心數"
 
 #: apps/task-manager/src/machine.rs
 msgid "Logical processors"
@@ -332,11 +333,9 @@ msgstr "每個核心的使用率（%）"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
-msgstr "使用中"
+msgstr "已使用"
 
 #. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
@@ -428,7 +427,7 @@ msgstr "充電功率"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "電源"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -504,6 +503,7 @@ msgstr "{number} V"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
 msgstr "健康度"
 
@@ -545,7 +545,7 @@ msgstr "{state}，剩下 {time}"
 
 #: apps/task-manager/src/sampler.rs
 msgid "Available"
-msgstr "可用空間"
+msgstr "可用"
 
 #. How much memory nothing uses
 #: apps/task-manager/src/sampler.rs
@@ -570,23 +570,19 @@ msgstr "每 10 秒"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "打開檔案的應用程式"
+msgstr "啟動時顯示"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
-msgstr "更新處理程序"
+msgstr "處理程序更新間隔"
 
 #: apps/task-manager/src/settings.rs
 msgid "Ask before quitting apps and processes"
 msgstr "結束 App 和處理程序前先詢問"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
 msgstr "背景"
@@ -611,7 +607,7 @@ msgstr "失敗"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "已完成"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -633,7 +629,7 @@ msgstr "下載、複製和其他耗時的工作會在執行時顯示在這裡。
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "最近的工作"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -659,6 +655,9 @@ msgstr "{hours} 小時 {minutes} 分鐘"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} 天 {hours} 小時"
+
+#~ msgid "Health"
+#~ msgstr "健康度"
 
 #~ msgid "View"
 #~ msgstr "檢視"

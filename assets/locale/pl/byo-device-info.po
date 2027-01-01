@@ -91,7 +91,7 @@ msgstr "Serwer"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Komputer stacjonarny"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -237,11 +237,9 @@ msgstr "Współdzielona"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Zainstalowane"
+msgstr "Zainstalowana"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -272,7 +270,7 @@ msgstr "Wersja sterownika"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Użycie"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -447,7 +445,7 @@ msgstr "Interfejs"
 
 #: apps/device-info/src/linux.rs
 msgid "Chips"
-msgstr "Układy"
+msgstr "Układy scalone"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
@@ -474,8 +472,6 @@ msgid "Card manufacturer"
 msgstr "Producent karty"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "Łącze"
@@ -564,7 +560,7 @@ msgstr "Poziom"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
-msgstr "Kondycja"
+msgstr "Sprawność"
 
 #: apps/device-info/src/linux.rs
 msgid "Full charge capacity"
@@ -677,7 +673,7 @@ msgstr "Użycie"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "W użyciu"
 
 #: apps/device-info/src/live.rs
 msgid "Available"
@@ -788,12 +784,12 @@ msgstr "Dysk"
 #: apps/device-info/src/mac.rs
 msgctxt "disk"
 msgid "Internal"
-msgstr "Wewnętrzny"
+msgstr "Wewnętrzne"
 
 #: apps/device-info/src/mac.rs
 msgctxt "disk"
 msgid "External"
-msgstr "Zewnętrzny"
+msgstr "Zewnętrzne"
 
 #: apps/device-info/src/mac.rs
 msgid "Location"
@@ -819,7 +815,7 @@ msgstr "Adapter"
 
 #: apps/device-info/src/mac.rs
 msgid "Chip"
-msgstr "Układ"
+msgstr "Układ scalony"
 
 #: apps/device-info/src/mac.rs
 msgid "left {percent}"

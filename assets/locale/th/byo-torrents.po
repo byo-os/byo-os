@@ -118,7 +118,7 @@ msgstr[0] "{number} จาก {count} ไฟล์, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "ดาวน์โหลดแล้ว"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -153,6 +153,7 @@ msgstr "ใช่ จะค้นหาเพียร์ผ่านแทร�
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "ส่วนตัว"
 
@@ -356,8 +357,6 @@ msgid "No peers available"
 msgstr "ไม่มีเพียร์ที่พร้อมใช้งาน"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "กำลังดาวน์โหลด"
@@ -368,6 +367,7 @@ msgid "Seeding"
 msgstr "กำลังปล่อยไฟล์ต่อ"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "เสร็จแล้ว"
 
@@ -515,6 +515,12 @@ msgstr "“{name}” ใช้เฉพาะ BitTorrent v2 ซึ่ง Transmi
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "ทอร์เรนต์ {number}"
+
+#~ msgid "Private"
+#~ msgstr "ส่วนตัว"
+
+#~ msgid "Completed"
+#~ msgstr "เสร็จแล้ว"
 
 #~ msgid "Downloading"
 #~ msgstr "กำลังดาวน์โหลด"

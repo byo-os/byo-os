@@ -46,7 +46,7 @@ msgstr "에너지"
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
 msgid "Tasks"
-msgstr "할 일"
+msgstr "작업"
 
 #: apps/task-manager/src/draw.rs
 msgid "As List"
@@ -76,7 +76,7 @@ msgstr "사용자"
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
-msgstr "전원"
+msgstr "전력"
 
 #. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
@@ -113,6 +113,7 @@ msgstr "{number}%"
 msgid "Not responding"
 msgstr "응답 없음"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -176,7 +177,7 @@ msgstr "상위 프로세스"
 #. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
-msgstr "시작됨"
+msgstr "시작 시간"
 
 #: apps/task-manager/src/draw.rs
 msgid "Running for"
@@ -193,7 +194,7 @@ msgstr "디스크에 씀"
 #. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
-msgstr "실행 가능"
+msgstr "실행 파일"
 
 #: apps/task-manager/src/draw.rs
 msgid "Command"
@@ -332,8 +333,6 @@ msgstr "코어별 사용률(%)"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
 msgstr "사용 중"
@@ -428,7 +427,7 @@ msgstr "충전 전력"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "전원"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -504,6 +503,7 @@ msgstr "{number} V"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
 msgstr "성능 상태"
 
@@ -570,11 +570,9 @@ msgstr "10초마다"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "다음으로 열기"
+msgstr "시작 페이지"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
@@ -585,11 +583,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "앱과 프로세스를 종료하기 전에 묻기"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
-msgstr "배경"
+msgstr "백그라운드"
 
 #: apps/task-manager/src/tasks.rs
 msgid "{number} {unit}/s"
@@ -611,7 +607,7 @@ msgstr "실패"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "완료됨"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -633,7 +629,7 @@ msgstr "다운로드, 복사 및 기타 오래 걸리는 작업이 실행되는 
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "최근 작업"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -659,6 +655,9 @@ msgstr "{hours}시간 {minutes}분"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days}일 {hours}시간"
+
+#~ msgid "Health"
+#~ msgstr "성능 상태"
 
 #~ msgid "View"
 #~ msgstr "보기"

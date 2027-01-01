@@ -129,11 +129,9 @@ msgstr "विवरण दिखाएँ"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
-msgstr "ख़ाली"
+msgstr "मनचाहा"
 
 #: apps/video-editor/src/draw.rs
 msgctxt "shape"
@@ -266,8 +264,6 @@ msgid "Fade out"
 msgstr "फ़ेड आउट"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
 msgstr "सामान्य"
@@ -334,8 +330,6 @@ msgid "Format"
 msgstr "फ़ॉर्मैट"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
 msgstr "मूल"
@@ -345,8 +339,6 @@ msgid "Resolution"
 msgstr "रिज़ॉल्यूशन"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
 msgstr "मूल"

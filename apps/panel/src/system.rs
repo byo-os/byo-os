@@ -60,7 +60,7 @@ const ENDS: [End; 3] = [
         "restart",
         tr_later!("Restart the computer?"),
         tr_later!("All apps will close. Unsaved changes will be lost."),
-        tr_later!("Restart"),
+        tr_later!("computer", "Restart"),
         "systemctl reboot",
     ),
     End(

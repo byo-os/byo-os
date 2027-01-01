@@ -167,7 +167,7 @@ msgstr "बुकमार्क हटाएँ"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "बुकमार्क"
+msgstr "बुकमार्क करें"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -347,6 +347,7 @@ msgstr "डेस्कटॉप जैसा"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "मानक"
 
@@ -382,7 +383,7 @@ msgstr "डाउनलोड फ़ोल्डर"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "खोज"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "बटन और टेक्स्ट फ़ील्ड"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "निजी विंडो को छोड़कर, वेबसाइटों को आपकी थीम का पता लगाने देता है"
+
+#~ msgid "Standard"
+#~ msgstr "मानक"

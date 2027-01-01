@@ -21,8 +21,15 @@ msgstr "Schermtoetsenbord"
 
 #. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
+msgctxt "key"
 msgid "Go"
 msgstr "Ga"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "key"
+msgid "Next"
+msgstr "Volgende"
 
 #. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
@@ -75,3 +82,6 @@ msgstr "Gesplitst"
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Zwevend"
+
+#~ msgid "Go"
+#~ msgstr "Ga"

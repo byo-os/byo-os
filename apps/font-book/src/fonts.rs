@@ -321,7 +321,11 @@ pub const SCRIPTS: [(&str, &str, &str); 32] = [
         "മനുഷ്യരെല്ലാവരും സ്വതന്ത്രരായി ജനിച്ചിട്ടുള്ളവരാണ്",
     ),
     ("Sinh", tr_later!("Sinhala"), "සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත"),
-    ("Thai", tr_later!("Thai"), "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า"),
+    (
+        "Thai",
+        tr_later!("script", "Thai"),
+        "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า",
+    ),
     // Translators: A writing system (script), not the language
     ("Laoo", tr_later!("Lao"), "ມະນຸດທຸກຄົນເກີດມາມີກຽດສັກສີ"),
     ("Tibt", tr_later!("Tibetan"), "འགྲོ་བ་མིའི་རིགས་རྒྱུད་ཡོངས་ལ"),

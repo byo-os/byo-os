@@ -270,11 +270,9 @@ msgstr "Weitergeleitete Ports"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
-msgstr "Teilen"
+msgstr "Freigaben"
 
 #: apps/machines/src/draw.rs
 msgid "Requires “spice-vdagent” in the machine"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Nicht gespeicherte Arbeit geht verloren."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Neustart"
 
@@ -692,7 +691,7 @@ msgstr "Fenster bei laufenden Maschinen schließen"
 #. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "Anfragen"
+msgstr "Nachfragen"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -730,6 +729,9 @@ msgstr "Du darfst KVM nicht verwenden. Füge dein Konto zur Gruppe „kvm“ hin
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM ist nicht verfügbar. Möglicherweise ist die Hardwarevirtualisierung in den Firmware-Einstellungen dieses Computers deaktiviert."
+
+#~ msgid "Restart"
+#~ msgstr "Neustart"
 
 #~ msgid "Sharing"
 #~ msgstr "Teilen"

@@ -42,7 +42,7 @@ msgstr "Kabul ederseniz her yerin tahmini, burada veya menü çubuğunda göster
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Ara"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "Rüzgâr"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "Yağmur"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "Birimler"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "Sıcaklık"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "KB"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "Sakin"
@@ -439,6 +439,12 @@ msgstr "Bugün {low} ile {high} arası"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Yarın {low} ile {high} arası, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Yağmur"
+
+#~ msgid "Temperature"
+#~ msgstr "Sıcaklık"
 
 #~ msgid "Calm"
 #~ msgstr "Sakin"

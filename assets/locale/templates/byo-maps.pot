@@ -281,6 +281,11 @@ msgid "Step {number} of {count, number}"
 msgstr ""
 
 #: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Reroute from Here"
 msgstr ""
 

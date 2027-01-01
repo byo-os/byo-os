@@ -270,11 +270,9 @@ msgstr "轉送的連接埠"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
-msgstr "分享"
+msgstr "共用"
 
 #: apps/machines/src/draw.rs
 msgid "Requires “spice-vdagent” in the machine"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "尚未儲存的工作將會遺失。"
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "重新啟動"
 
@@ -729,6 +728,9 @@ msgstr "你沒有使用 KVM 的權限。請將你的帳號加入「kvm」群組�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "無法使用 KVM。硬體虛擬化可能已在這部電腦的韌體設定中關閉。"
+
+#~ msgid "Restart"
+#~ msgstr "重新啟動"
 
 #~ msgid "Sharing"
 #~ msgstr "分享"

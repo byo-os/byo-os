@@ -83,8 +83,6 @@ msgstr "フラッシュ"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "タイマー"
@@ -92,7 +90,7 @@ msgstr "タイマー"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "グリッド"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -125,7 +123,7 @@ msgstr "カメラが見つかりません"
 #. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
-msgstr "録音"
+msgstr "収録"
 
 #: apps/camera/src/draw.rs
 msgid "Cancel Timer"
@@ -133,7 +131,7 @@ msgstr "タイマーをキャンセル"
 
 #: apps/camera/src/draw.rs
 msgid "Stop Recording"
-msgstr "録音を停止"
+msgstr "収録を停止"
 
 #. A button that starts recording a video
 #: apps/camera/src/draw.rs

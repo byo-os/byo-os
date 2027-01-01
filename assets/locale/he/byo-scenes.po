@@ -316,11 +316,9 @@ msgid "Your wallpaper gets too warm."
 msgstr "לתמונת הרקע שלכם נעשה חם מדי."
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "screen savers"
 msgid "Basic"
-msgstr "בסיסי"
+msgstr "בסיסיים"
 
 #. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
@@ -328,11 +326,9 @@ msgid "Classics"
 msgstr "קלאסיקות"
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "mood"
 msgid "Calm"
-msgstr "רגוע"
+msgstr "רגועים"
 
 #: libs/scenes/src/savers.rs
 #: libs/scenes/src/walls.rs
@@ -375,7 +371,7 @@ msgstr "פריחה, ורוד"
 #. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
-msgstr "אדוות"
+msgstr "גלי ים"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Swell, Sea"

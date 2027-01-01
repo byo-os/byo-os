@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "Ngủ"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Khởi động lại"
 
@@ -216,8 +217,6 @@ msgstr "Không thể kiểm tra mật khẩu trên máy tính này."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
 msgstr "Khóa"
@@ -247,7 +246,7 @@ msgstr "Quá nhiều lần thử. Hãy nhập mật khẩu."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Khóa màn hình"
+msgstr "Màn hình khóa"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Dùng tối đa 16 chữ số."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Mã PIN này quá dễ đoán."
+
+#~ msgid "Restart"
+#~ msgstr "Khởi động lại"
 
 #~ msgid "Lock"
 #~ msgstr "Khóa"

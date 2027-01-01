@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Прочитано"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Отмечено флажком"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "Архивировать"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "Спам"
+msgstr "В спам"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,14 +283,12 @@ msgstr "Кому: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Прочитано"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "Непрочитанные"
+msgstr "Не прочитано"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -462,7 +458,7 @@ msgstr "Списки"
 #. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
-msgstr "Вставить"
+msgstr "Вставка"
 
 #. The people who get an email
 #: apps/mail/src/letter.rs
@@ -806,8 +802,6 @@ msgstr "Раньше вы доверяли другому сертификату
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Подпись"
@@ -823,6 +817,10 @@ msgstr "Почта с адреса {address} будет удалена с это
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Удалить также сохраненный пароль"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Отмечено флажком"
 
 #~ msgid "Junk"
 #~ msgstr "Спам"

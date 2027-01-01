@@ -42,7 +42,7 @@ msgstr "Als je akkoord gaat, worden bij deze server verwachtingen opgevraagd voo
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Zoek"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "Wind"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "Regen"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "Eenheden"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "Temperatuur"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "NW"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "Windstil"
@@ -439,6 +439,12 @@ msgstr "Vandaag tussen {low} en {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Morgen tussen {low} en {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Regen"
+
+#~ msgid "Temperature"
+#~ msgstr "Temperatuur"
 
 #~ msgid "Calm"
 #~ msgstr "Windstil"

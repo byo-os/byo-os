@@ -270,8 +270,6 @@ msgstr "转发的端口"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "共享"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "未保存的工作将会丢失。"
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "重新启动"
 
@@ -729,6 +728,9 @@ msgstr "你没有权限使用 KVM。请将你的账户添加到“kvm”组，�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM 不可用。硬件虚拟化可能已在这台电脑的固件设置中关闭。"
+
+#~ msgid "Restart"
+#~ msgstr "重新启动"
 
 #~ msgid "Sharing"
 #~ msgstr "共享"

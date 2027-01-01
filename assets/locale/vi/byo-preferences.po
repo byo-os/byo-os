@@ -803,7 +803,7 @@ msgstr "Trong cửa sổ"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Nổi"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1015,7 +1015,7 @@ msgstr "Đầu ra"
 #. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Input"
-msgstr "Nội dung nhập"
+msgstr "Đầu vào"
 
 #: apps/preferences/src/hardware.rs
 #: apps/preferences/src/pages.rs
@@ -1248,7 +1248,7 @@ msgstr "Mờ dần và thu phóng"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Phai màu"
+msgstr "Mờ dần"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1801,7 +1801,7 @@ msgstr "Hiển thị nội dung"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Tìm kiếm"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2202,8 +2202,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "màn hình độ phân giải sắp xếp"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Nguồn điện"
@@ -2401,7 +2399,7 @@ msgstr "sandbox hạn chế tệp mạng quyền truy cập ứng dụng"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Khóa màn hình"
+msgstr "Màn hình khóa"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -3415,7 +3413,7 @@ msgstr "kích cỡ mọi thứ lớn hơn nhỏ hơn không gian hơn tỷ lệ 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screens.rs
 msgid "Main display"
-msgstr "Màn hình chính"
+msgstr "Màn hình hiển thị chính"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4015,11 +4013,9 @@ msgstr "Ngủ khi cắm nguồn"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "Ngủ"
+msgstr "Ngủ sau"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4045,8 +4041,6 @@ msgstr "Chọn thư mục…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
 msgstr "Bắt đầu"
@@ -4234,7 +4228,7 @@ msgstr "Luôn ở trên màn hình, ngay cả khi không có chỗ nhập văn b
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Hiển thị"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4354,7 +4348,7 @@ msgstr "Bàn phím máy tính dành cho chuột hoặc màn hình cảm ứng"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Máy tính để bàn"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4503,7 +4497,7 @@ msgstr "Giữ"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Khôi phục"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4747,7 +4741,7 @@ msgstr "Địa chỉ phần cứng"
 #. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
-msgstr "Giao diện"
+msgstr "Giao diện mạng"
 
 #: apps/preferences/src/sheet.rs
 msgid "Remove VPN…"
@@ -4762,11 +4756,9 @@ msgid "Unpair…"
 msgstr "Hủy ghép đôi…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "Tham gia"
+msgstr "Kết nối"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4850,11 +4842,9 @@ msgstr "Tay cầm chơi game"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Máy tính bảng"
+msgstr "Bảng vẽ"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4948,11 +4938,9 @@ msgstr "Văn bản xuất hiện trong khi bạn nói nếu máy tính đủ nha
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
-msgstr "Kiểu máy"
+msgstr "Mô hình"
 
 #: apps/preferences/src/speech.rs
 msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
@@ -4982,11 +4970,9 @@ msgstr "Chưa cài đặt"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "Mẫu"
+msgstr "Mẫu âm thanh"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5125,7 +5111,7 @@ msgstr "Không tìm thấy máy in nào"
 
 #: apps/preferences/src/system.rs
 msgid "Printing"
-msgstr "In ấn"
+msgstr "Đang in"
 
 #. The state of a printer
 #: apps/preferences/src/system.rs
@@ -5179,7 +5165,7 @@ msgstr "Tệp VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Nhập liệu"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5229,13 +5215,13 @@ msgstr "Thứ tự"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Hiển thị"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Ẩn"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

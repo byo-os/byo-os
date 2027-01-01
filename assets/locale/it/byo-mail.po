@@ -223,6 +223,7 @@ msgstr "Sposta in Indesiderata"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Sposta"
 
@@ -465,6 +466,9 @@ msgstr "L’account con cui è stato scritto non esiste più."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Il messaggio è stato inviato, ma non è stato possibile aggiungerlo alla cartella Inviata: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Sposta"
 
 #~ msgid "Sent"
 #~ msgstr "Inviato"

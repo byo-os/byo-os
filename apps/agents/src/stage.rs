@@ -1044,6 +1044,7 @@ pub fn ask(all: &[&Ask], name: &str, error: Option<&str>) -> Option<Part> {
                 if count > 0 {
                     page.text(
                         "ask-count",
+                        // Translators: Questions of the agent that come after this one
                         &trn!("{count} more", "{count} more", count),
                         SMALL,
                     );

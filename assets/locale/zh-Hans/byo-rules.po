@@ -297,7 +297,7 @@ msgstr "显示决定某项操作的规则。"
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "测试"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "桌面协议"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "正在运行"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,11 +652,9 @@ msgid "Send events"
 msgstr "发送事件"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
-msgstr "日程"
+msgstr "事件"
 
 #: apps/rules/src/words.rs
 msgid "Read events"

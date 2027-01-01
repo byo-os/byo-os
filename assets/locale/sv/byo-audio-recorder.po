@@ -45,8 +45,8 @@ msgstr "Ljudinspelare"
 msgid "Export"
 msgstr "Exportera"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "Spela in"
 
@@ -89,11 +89,9 @@ msgstr "Väntar på mikrofonen …"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
-msgstr "Inspelning"
+msgstr "Spelar in"
 
 #: apps/audio-recorder/src/draw.rs
 msgid "No sound from the microphone."
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "Putsar …"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "Stoppa inspelning"
 
@@ -239,6 +238,12 @@ msgstr "inte inspelad med den här appen"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "inget skulle bli kvar"
+
+#~ msgid "Record"
+#~ msgstr "Spela in"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Stoppa inspelning"
 
 #~ msgid "Recording"
 #~ msgstr "Inspelning"

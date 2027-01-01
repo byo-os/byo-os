@@ -270,8 +270,6 @@ msgstr "درگاه‌های هدایت‌شده"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "هم‌رسانی"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "کارهای ذخیره‌نشده از دست می‌رود."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "راه‌اندازی دوباره"
 
@@ -730,6 +729,9 @@ msgstr "اجازهٔ استفاده از KVM را ندارید. حسابتان �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM در دسترس نیست. شاید مجازی‌سازی سخت‌افزاری در تنظیمات میان‌افزار این رایانه خاموش باشد."
+
+#~ msgid "Restart"
+#~ msgstr "راه‌اندازی دوباره"
 
 #~ msgid "Sharing"
 #~ msgstr "هم‌رسانی"

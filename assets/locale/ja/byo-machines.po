@@ -270,8 +270,6 @@ msgstr "転送ポート"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "共有"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "保存していない作業は失われます。"
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "再起動"
 
@@ -729,6 +728,9 @@ msgstr "KVMを使用する権限がありません。アカウントを「kvm」
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVMを利用できません。このコンピューターのファームウェア設定でハードウェア仮想化がオフになっている可能性があります。"
+
+#~ msgid "Restart"
+#~ msgstr "再起動"
 
 #~ msgid "Sharing"
 #~ msgstr "共有"

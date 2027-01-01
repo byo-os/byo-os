@@ -194,7 +194,7 @@ msgstr "Kaç iletinin okunmadığı veya en yeni sohbetler."
 #. The name of a widget
 #: services/widgets/widgets/moon.toml
 msgid "Moon"
-msgstr "Ay"
+msgstr "Ay Evresi"
 
 #. What a widget shows
 #: services/widgets/widgets/moon.toml

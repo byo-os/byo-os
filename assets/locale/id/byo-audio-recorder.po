@@ -45,8 +45,8 @@ msgstr "Perekam Audio"
 msgid "Export"
 msgstr "Ekspor"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "Rekam"
 
@@ -89,8 +89,6 @@ msgstr "Menunggu mikrofon…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "Merekam"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "Memangkas…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "Hentikan Rekaman"
 
@@ -239,6 +238,12 @@ msgstr "tidak direkam dengan aplikasi ini"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "tidak akan ada yang tersisa"
+
+#~ msgid "Record"
+#~ msgstr "Rekam"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Hentikan Rekaman"
 
 #~ msgid "Recording"
 #~ msgstr "Merekam"

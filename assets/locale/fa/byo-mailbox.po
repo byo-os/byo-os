@@ -117,12 +117,12 @@ msgstr "هدایت"
 
 #: apps/mail/src/draw.rs
 msgid "Read"
-msgstr "خوانده شد"
+msgstr "خوانده‌شده"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "پرچم‌دار"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "بایگانی"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "هرزنامه"
+msgstr "هرزنامه است"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,11 +283,9 @@ msgstr "به: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "خوانده‌شده"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
 msgstr "خوانده‌نشده"
@@ -663,7 +659,7 @@ msgstr "اعلان ایمیل‌های جدید"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "در حال خواندن"
+msgstr "خواندن"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -797,8 +793,6 @@ msgstr "قبلاً به گواهی دیگری اعتماد کرده‌اید. ا
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "امضا"
@@ -814,6 +808,10 @@ msgstr "ایمیل‌های {address} از این رایانه حذف می‌ش�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "حذف گذرواژهٔ ذخیره‌شده"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "پرچم‌دار"
 
 #~ msgid "Junk"
 #~ msgstr "هرزنامه"

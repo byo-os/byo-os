@@ -180,11 +180,11 @@ msgstr "Объектив"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Выдержка"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "Область захвата"
+msgstr "Диафрагма"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -214,7 +214,7 @@ msgstr "Фильтры"
 
 #: apps/photos/src/edit.rs
 msgid "Crop"
-msgstr "Обрезка"
+msgstr "Обрезать"
 
 #: apps/photos/src/edit.rs
 msgid "Tools"
@@ -362,11 +362,9 @@ msgid "Cool"
 msgstr "Холодный"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
-msgstr "Выцветание"
+msgstr "Выцветший"
 
 #. A filter for photos
 #: apps/photos/src/look.rs
@@ -392,11 +390,9 @@ msgid "Library"
 msgstr "Библиотека"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Изменено"
+msgstr "Измененные"
 
 #: apps/photos/src/main.rs
 msgid "Places"

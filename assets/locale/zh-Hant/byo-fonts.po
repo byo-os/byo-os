@@ -39,7 +39,7 @@ msgstr "手寫體"
 #: services/fonts/src/choice.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "展示體"
 
 #: services/fonts/src/choice.rs
 msgid "Symbols"

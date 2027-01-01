@@ -13,17 +13,17 @@ msgstr "สีเหลือง"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "อ่อน"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
 msgid "Medium-light"
-msgstr "สว่างปานกลาง"
+msgstr "อ่อนปานกลาง"
 
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "ปานกลาง"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -33,9 +33,10 @@ msgstr "เข้มปานกลาง"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "เข้ม"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "ปราสาท"
 
@@ -211,8 +212,6 @@ msgstr "การให้คะแนน"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
 msgstr "มาตรฐาน"
@@ -248,6 +247,9 @@ msgstr "แสดงแถบสถานะ"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "ลากแบบเส้นขอบ"
+
+#~ msgid "Castle"
+#~ msgstr "ปราสาท"
 
 #~ msgid "Standard"
 #~ msgstr "มาตรฐาน"

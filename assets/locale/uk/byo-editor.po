@@ -137,7 +137,7 @@ msgstr "Замінити на"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "Замінити"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -333,8 +333,6 @@ msgid "Go to Line…"
 msgstr "Перейти до рядка…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Код"

@@ -42,7 +42,7 @@ msgstr "אם תסכימו, תחזיות יתבקשו מהשרת הזה עבור 
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "רוח"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "גשם"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "יחידות"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "טמפרטורה"
 
@@ -369,11 +371,9 @@ msgid "NW"
 msgstr "צפון־מערב"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
-msgstr "רגוע"
+msgstr "אין רוח"
 
 #. {wind} is a speed, and {from} a direction such as SW.
 #: apps/forecast/src/words.rs
@@ -439,6 +439,12 @@ msgstr "היום בין {low} ל-{high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "מחר בין {low} ל-{high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "גשם"
+
+#~ msgid "Temperature"
+#~ msgstr "טמפרטורה"
 
 #~ msgid "Calm"
 #~ msgstr "רגוע"

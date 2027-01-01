@@ -167,7 +167,7 @@ msgstr "Remover marcador"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Marcador"
+msgstr "Adicionar marcador"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -347,6 +347,7 @@ msgstr "Igual ao ambiente de trabalho"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Padrão"
 
@@ -382,7 +383,7 @@ msgstr "Pasta Transferências"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Pesquisa"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "Botões e campos de texto"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Permite que os sites detetem o seu tema, exceto em janelas privadas"
+
+#~ msgid "Standard"
+#~ msgstr "Padrão"

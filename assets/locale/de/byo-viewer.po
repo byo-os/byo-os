@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "Text"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Notiz"
 
@@ -212,7 +213,7 @@ msgstr "Nummer"
 
 #: apps/viewer/src/tools.rs
 msgid "Signature"
-msgstr "Signatur"
+msgstr "Unterschrift"
 
 #. A tool that makes a part of a page unreadable
 #: apps/viewer/src/tools.rs
@@ -268,6 +269,9 @@ msgstr "Unkenntlich machen"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Linienbreite"
+
+#~ msgid "Note"
+#~ msgstr "Notiz"
 
 #~ msgid "Number"
 #~ msgstr "Zahl"

@@ -760,7 +760,7 @@ msgstr "mapa;trasa;dojazd;miejsce;adres;nawigacja;osm;openstreetmap"
 #. The name of an app
 #: apps/minefield/app.toml
 msgid "Minefield"
-msgstr "Pole minowe"
+msgstr "Saper"
 
 #. What kind of app it is
 #: apps/minefield/app.toml
@@ -969,11 +969,9 @@ msgid "Reminders"
 msgstr "Przypomnienia"
 
 #. What kind of app it is
-#. An item in the menu of an app’s icon
 #: apps/reminders/app.toml
-#: apps/task-manager/app.toml
-msgid "Tasks"
-msgstr "Zadania"
+msgid "To-Do Lists"
+msgstr "Listy zadań"
 
 #. What an app is for
 #: apps/reminders/app.toml
@@ -1165,6 +1163,11 @@ msgstr "Wydajność"
 #: apps/task-manager/app.toml
 msgid "Energy"
 msgstr "Energia"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "Zadania"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/task-manager/app.toml

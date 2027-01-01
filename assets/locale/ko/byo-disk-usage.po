@@ -32,11 +32,11 @@ msgstr "경로 복사"
 
 #: apps/disk-usage/src/draw.rs
 msgid "List and Map"
-msgstr "목록 및 지도"
+msgstr "목록 및 트리맵"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Map Only"
-msgstr "지도만"
+msgstr "트리맵만"
 
 #: apps/disk-usage/src/draw.rs
 msgid "List Only"
@@ -67,7 +67,7 @@ msgstr "종류"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Map of files"
-msgstr "파일 지도"
+msgstr "파일 트리맵"
 
 #: apps/disk-usage/src/draw.rs
 msgctxt "noun"
@@ -144,8 +144,6 @@ msgid "Not scanned"
 msgstr "스캔되지 않음"
 
 #: apps/disk-usage/src/draw.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "file"
 msgid "Link"
 msgstr "링크"

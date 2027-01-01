@@ -91,7 +91,7 @@ msgstr "Doldur"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "Ortala"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

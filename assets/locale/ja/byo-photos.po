@@ -178,11 +178,11 @@ msgstr "レンズ"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "露出時間"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "範囲"
+msgstr "絞り"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -360,8 +360,6 @@ msgid "Cool"
 msgstr "寒色"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "フェード"
@@ -387,11 +385,9 @@ msgstr "セピア"
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
-msgstr "図書館"
+msgstr "ライブラリ"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
 msgstr "編集済み"

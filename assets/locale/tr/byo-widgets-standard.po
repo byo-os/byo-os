@@ -27,7 +27,7 @@ msgstr "Başarısız"
 #: services/widgets/standard/src/apps.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Tamamlandı"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
@@ -44,8 +44,6 @@ msgstr "Ekran"
 
 #. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
-#, fuzzy
-#| msgid "Selection"
 msgctxt "area"
 msgid "Selection"
 msgstr "Seçim"
@@ -58,7 +56,7 @@ msgstr "Pencere"
 #. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
-msgstr "Kaydet"
+msgstr "Kaydı Başlat"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"

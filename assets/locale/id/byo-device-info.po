@@ -89,7 +89,7 @@ msgstr "Server"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Komputer Desktop"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -231,15 +231,13 @@ msgstr "Menunggu ditulis"
 #. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
-msgstr "Dibagikan"
+msgstr "Bersama"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Diinstal"
+msgstr "Terpasang"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -270,7 +268,7 @@ msgstr "Versi driver"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Terpakai"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -472,8 +470,6 @@ msgid "Card manufacturer"
 msgstr "Produsen kartu"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "Tautan"
@@ -562,7 +558,7 @@ msgstr "Level"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
-msgstr "Kondisi"
+msgstr "Kesehatan"
 
 #: apps/device-info/src/linux.rs
 msgid "Full charge capacity"
@@ -673,7 +669,7 @@ msgstr "Penggunaan"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Terpakai"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

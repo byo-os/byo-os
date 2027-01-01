@@ -27,8 +27,6 @@ msgid "Deserts"
 msgstr "Пустыни"
 
 #: services/wallpapers/src/collection.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "sky"
 msgid "Space"
 msgstr "Космос"
@@ -84,8 +82,6 @@ msgid "Cities"
 msgstr "Города"
 
 #: services/wallpapers/src/commons.rs
-#, fuzzy
-#| msgid "Architecture"
 msgctxt "buildings"
 msgid "Architecture"
 msgstr "Архитектура"

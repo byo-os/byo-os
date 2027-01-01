@@ -90,7 +90,7 @@ msgstr "सर्वर"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "डेस्कटॉप कंप्यूटर"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,11 +236,9 @@ msgstr "साझा"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "इंस्टॉल है"
+msgstr "इंस्टॉल की गई"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -271,7 +269,7 @@ msgstr "ड्राइवर संस्करण"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "उपयोग"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -473,11 +471,9 @@ msgid "Card manufacturer"
 msgstr "कार्ड निर्माता"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
-msgstr "लिंक"
+msgstr "कनेक्शन"
 
 #: apps/device-info/src/linux.rs
 msgid "Trackpad"
@@ -675,7 +671,7 @@ msgstr "उपयोग"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "उपयोग में"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

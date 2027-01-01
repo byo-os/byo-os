@@ -270,8 +270,6 @@ msgstr "Ports redirigés"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Partage"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Le travail non enregistré sera perdu."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Redémarrer"
 
@@ -730,6 +729,9 @@ msgstr "Vous n’avez pas l’autorisation d’utiliser KVM. Ajoutez votre compt
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM n’est pas disponible. La virtualisation matérielle est peut-être désactivée dans les réglages du programme interne de cet ordinateur."
+
+#~ msgid "Restart"
+#~ msgstr "Redémarrer"
 
 #~ msgid "Sharing"
 #~ msgstr "Partage"

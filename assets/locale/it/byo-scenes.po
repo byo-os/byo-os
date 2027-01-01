@@ -316,11 +316,9 @@ msgid "Your wallpaper gets too warm."
 msgstr "Lo sfondo ha troppo caldo."
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "screen savers"
 msgid "Basic"
-msgstr "Base"
+msgstr "Semplici"
 
 #. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
@@ -328,11 +326,9 @@ msgid "Classics"
 msgstr "Classici"
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "mood"
 msgid "Calm"
-msgstr "Calmo"
+msgstr "Rilassanti"
 
 #: libs/scenes/src/savers.rs
 #: libs/scenes/src/walls.rs
@@ -662,7 +658,7 @@ msgstr "Puntatori smarriti"
 #. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
-msgstr "Astratto"
+msgstr "Astratti"
 
 #: libs/scenes/src/walls.rs
 msgid "Scenes"

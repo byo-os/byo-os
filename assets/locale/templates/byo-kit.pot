@@ -152,6 +152,7 @@ msgstr ""
 msgid "Show Details"
 msgstr ""
 
+#. How often something repeats before it ends. People can also type it
 #: libs/kit/src/dates.rs
 msgid "{count} time"
 msgid_plural "{count} times"

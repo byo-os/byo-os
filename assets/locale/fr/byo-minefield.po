@@ -49,8 +49,6 @@ msgid "Minefield"
 msgstr "Démineur"
 
 #: apps/minefield/src/draw.rs
-#, fuzzy
-#| msgid "Level"
 msgctxt "game"
 msgid "Level"
 msgstr "Niveau"

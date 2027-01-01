@@ -447,6 +447,7 @@ msgctxt "count"
 msgid "Restarted"
 msgstr ""
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"

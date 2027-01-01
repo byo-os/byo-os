@@ -25,7 +25,7 @@ msgstr "Phòng ban"
 #. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
-msgstr "Công việc"
+msgstr "Chức danh"
 
 #: services/contacts/src/contact.rs
 msgid "Birthday: {date}"

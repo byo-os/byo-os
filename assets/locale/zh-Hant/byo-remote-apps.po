@@ -127,7 +127,7 @@ msgstr "輔助程式"
 
 #: apps/remote-apps/src/draw.rs
 msgid "Open apps"
-msgstr "打開 App"
+msgstr "已打開的 App"
 
 #: apps/remote-apps/src/draw.rs
 msgid "Opening…"

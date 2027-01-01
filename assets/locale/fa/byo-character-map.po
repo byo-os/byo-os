@@ -68,7 +68,7 @@ msgstr "اموجی"
 
 #: apps/character-map/src/draw.rs
 msgid "Symbols"
-msgstr "نمادها"
+msgstr "نشانه‌ها"
 
 #. Writing systems, such as Latin and Arabic
 #: apps/character-map/src/draw.rs
@@ -116,8 +116,6 @@ msgstr "کلیدواژه‌ها"
 
 #. A heading above characters that are related to this one
 #: apps/character-map/src/draw.rs
-#, fuzzy
-#| msgid "Related"
 msgctxt "characters"
 msgid "Related"
 msgstr "مرتبط"

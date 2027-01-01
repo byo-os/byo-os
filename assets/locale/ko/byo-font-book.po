@@ -74,7 +74,7 @@ msgstr "손글씨"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "제목용"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -288,7 +288,7 @@ msgstr "라틴 문자"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "그리스 문자"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -303,12 +303,12 @@ msgstr "아르메니아 문자"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "히브리 문자"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "아랍 문자"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -364,7 +364,7 @@ msgid "Sinhala"
 msgstr "싱할라 문자"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
 msgstr "태국 문자"
 
@@ -408,12 +408,12 @@ msgstr "몽골 문자"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "일본어"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "한국어"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -549,6 +549,10 @@ msgstr "아랍 문자"
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "힌디어"
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "태국 문자"
 
 #: apps/font-book/src/texts.rs
 msgid "Japanese"

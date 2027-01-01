@@ -371,7 +371,7 @@ msgstr "Namnlös enhet"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Okänd"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -423,11 +423,9 @@ msgstr "Låste skärmen"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "Omstartad"
+msgstr "Startade om"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"
@@ -764,7 +762,7 @@ msgstr "Den här enheten och den som kontot återställdes med kan använda vara
 
 #: services/devices/src/service/questions.rs
 msgid "Rejoin"
-msgstr "Anslut på nytt"
+msgstr "Gå med igen"
 
 #: services/devices/src/service/questions.rs
 msgid "{name}’s account was recovered on “{device}”"
@@ -776,7 +774,7 @@ msgstr "Tills den här enheten ansluter på nytt får den andra inget från den.
 
 #: services/devices/src/service/questions.rs
 msgid "Rejoin…"
-msgstr "Anslut på nytt …"
+msgstr "Gå med igen …"
 
 #: services/devices/src/service/questions.rs
 msgid "This Wasn’t Me"

@@ -181,6 +181,7 @@ msgid "No People"
 msgstr "无联系人"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "开始"
 
@@ -209,8 +210,6 @@ msgid "Pictures and Files"
 msgstr "图片与文件"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "尚无"
@@ -387,6 +386,9 @@ msgstr "自动保存图片"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "每张最大 20 MB"
+
+#~ msgid "Start"
+#~ msgstr "开始"
 
 #~ msgid "None yet"
 #~ msgstr "尚无"

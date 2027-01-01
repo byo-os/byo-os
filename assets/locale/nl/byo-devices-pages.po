@@ -301,7 +301,7 @@ msgstr "Kan dit niet toestaan zonder te vragen. Schakel de aankruisvakken uit en
 
 #: services/devices/pages/src/begin.rs
 msgid "Test Server"
-msgstr "Test server"
+msgstr "Testserver"
 
 #: services/devices/pages/src/begin.rs
 msgid "Other…"
@@ -358,7 +358,7 @@ msgstr "Kies hoe je weer toegang krijgt als je al je apparaten kwijtraakt."
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Gereed"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -652,8 +652,6 @@ msgstr "Toegang op afstand"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Ingesteld"
@@ -1054,7 +1052,7 @@ msgstr "Werk BYO/OS bij om dit toe te staan."
 #. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
-msgstr "Bepaald"
+msgstr "Beslist"
 
 #. {what} is such as “Join other groups”, and {time} such as “5 minutes ago” or “on 3 May 2026”.
 #: services/devices/pages/src/draw/groups.rs
@@ -1263,7 +1261,7 @@ msgstr "Groepen"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Geblokkeerd"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "Installeer app"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Vergrendel scherm"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Herstart"
 
@@ -3171,6 +3168,9 @@ msgstr "Het andere apparaat reageert niet."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Het andere apparaat heeft een andere versie van BYO/OS. Werk beide bij en probeer het opnieuw."
+
+#~ msgid "Restart"
+#~ msgstr "Herstart"
 
 #~ msgid "Set"
 #~ msgstr "Ingesteld"

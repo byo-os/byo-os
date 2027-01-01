@@ -9,7 +9,7 @@ use byo_kit::find::simplify;
 use byo_kit::out::{flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::live::Live;
 use crate::mime::{Attachment, Message, Person, oddities};
@@ -480,7 +480,7 @@ impl Mailer {
                 Role::Junk => tr!("Move to Junk"),
                 Role::Trash => tr!("Delete"),
                 // Translators: What was done to messages and can be undone
-                _ => tr!("Move"),
+                _ => trc!("message", "Move"),
             };
             return self.change(&ids, label, |live, key| {
                 let folder = live.mailbox.need(role);
@@ -491,7 +491,7 @@ impl Mailer {
         let to = get(props, "to").and_then(split_folder);
         let (account, folder) = to.ok_or(tr!("The folder doesn’t exist."))?;
         // Translators: What was done to messages and can be undone
-        self.change(&ids, tr!("Move"), |live, key| {
+        self.change(&ids, trc!("message", "Move"), |live, key| {
             if live.mailbox.account.id != account {
                 return Err(tr!("Messages can’t be moved between accounts.").into());
             }

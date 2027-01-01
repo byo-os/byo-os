@@ -295,7 +295,7 @@ msgstr "Yinelemeyi Durdur"
 
 #: apps/browser/src/draw.rs
 msgid "Repeat"
-msgstr "Yineleme"
+msgstr "Yinele"
 
 #: apps/browser/src/draw.rs
 msgid "Hide Controls"
@@ -347,6 +347,7 @@ msgstr "Masaüstüne uy"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Standart"
 
@@ -382,7 +383,7 @@ msgstr "İndirilenler klasörü"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Arama"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "Düğmeler ve metin alanları"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Gizli pencereler dışında web sitelerinin temanızı algılamasını sağlar"
+
+#~ msgid "Standard"
+#~ msgstr "Standart"

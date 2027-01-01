@@ -127,7 +127,7 @@ msgstr "Beëindigd"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Gereed"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -162,8 +162,6 @@ msgstr "{used} van {total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
 msgstr "Zet in wachtrij"
@@ -365,8 +363,6 @@ msgid "The terminal output is no longer available"
 msgstr "De terminaluitvoer is niet meer beschikbaar"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
 msgstr "Voltooid"
@@ -395,8 +391,6 @@ msgstr "Mislukt"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "Gestopt"
@@ -581,6 +575,7 @@ msgstr "Open in browser"
 msgid "Don’t Open"
 msgstr "Open niet"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

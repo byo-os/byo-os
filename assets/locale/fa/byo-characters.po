@@ -53,12 +53,9 @@ msgid "Math"
 msgstr "ریاضی"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
-msgstr "واحد پول"
+msgstr "نماد پول"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
@@ -214,17 +211,20 @@ msgid "Math symbol"
 msgstr "نماد ریاضی"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "نماد پول"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "نماد تغییردهنده"
 
 #: services/characters/src/details.rs
 msgid "Symbol"
-msgstr "نماد"
+msgstr "نشانه"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
 msgstr "فاصله"
@@ -260,7 +260,7 @@ msgstr "زرد"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "روشن"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "روشن متوسط"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "تیرهٔ متوسط"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "تیره"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

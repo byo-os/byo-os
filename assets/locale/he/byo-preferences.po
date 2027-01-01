@@ -807,7 +807,7 @@ msgstr "בחלונות"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "חלונית צפה"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1811,7 +1811,7 @@ msgstr "הצגת התכולה"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2216,11 +2216,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "מסך מסכים צג צגים רזולוציה סידור"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
-msgstr "חשמל"
+msgstr "צריכת חשמל"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2415,7 +2413,7 @@ msgstr "ארגז חול הגבלה קבצים רשת גישה יישומים"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "נעילת המסך"
+msgstr "מסך הנעילה"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -3320,7 +3318,7 @@ msgstr "מפריד עשרוני פסיק נקודה אלפים"
 #: apps/preferences/src/system.rs
 #: apps/preferences/src/undo.rs
 msgid "Currency"
-msgstr "מטבעות"
+msgstr "מטבע"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -4039,8 +4037,6 @@ msgstr "שינה כשמחובר לחשמל"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
 msgstr "שינה"
@@ -4069,8 +4065,6 @@ msgstr "בחירת תיקייה…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
 msgstr "התחלה"
@@ -4163,7 +4157,7 @@ msgstr "מפוצלת"
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
 msgid "Floating"
-msgstr "צף"
+msgstr "צפה"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4258,7 +4252,7 @@ msgstr "נשארת על המסך גם כשאין איפה להקליד טקסט"
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "הצגה"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4378,7 +4372,7 @@ msgstr "מקלדת מחשב לעכבר או למסך מגע"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "מחשב שולחני"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4529,7 +4523,7 @@ msgstr "השארה"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "שחזור"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4788,11 +4782,9 @@ msgid "Unpair…"
 msgstr "ביטול הצימוד…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "הצטרפות"
+msgstr "התחברות"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4876,11 +4868,9 @@ msgstr "בקר משחק"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "טאבלט"
+msgstr "לוח גרפי"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4974,11 +4964,9 @@ msgstr "הטקסט מופיע תוך כדי דיבור אם המחשב מהיר 
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
-msgstr "דגם"
+msgstr "מודל"
 
 #: apps/preferences/src/speech.rs
 msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
@@ -5008,8 +4996,6 @@ msgstr "לא מותקן"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
 msgstr "דוגמה"
@@ -5205,11 +5191,11 @@ msgstr "קובצי VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "קלט"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
-msgstr "מודרני"
+msgstr "מודרניות"
 
 #. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
@@ -5255,13 +5241,13 @@ msgstr "סדר"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "להציג"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "להסתיר"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

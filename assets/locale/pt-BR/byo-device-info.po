@@ -90,7 +90,7 @@ msgstr "Servidor"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Computador de mesa"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -194,7 +194,7 @@ msgstr "Frequência mínima"
 #. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
-msgstr "Governador"
+msgstr "Regulador"
 
 #. What a processor can do
 #: apps/device-info/src/linux.rs
@@ -236,11 +236,9 @@ msgstr "Compartilhada"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Instalado"
+msgstr "Instalada"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -271,7 +269,7 @@ msgstr "Versão do driver"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Em uso"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -473,8 +471,6 @@ msgid "Card manufacturer"
 msgstr "Fabricante da placa"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "Link"
@@ -675,7 +671,7 @@ msgstr "Uso"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Em uso"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

@@ -346,6 +346,7 @@ msgstr "デスクトップに合わせる"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "標準"
 
@@ -381,7 +382,7 @@ msgstr "ダウンロードフォルダー"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -418,3 +419,6 @@ msgstr "ボタンとテキスト入力欄"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "ウェブサイトがテーマを検出できるようにします（プライベートウィンドウを除く）"
+
+#~ msgid "Standard"
+#~ msgstr "標準"

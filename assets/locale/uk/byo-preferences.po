@@ -807,7 +807,7 @@ msgstr "У вікнах"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Рухома панель"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1023,7 +1023,7 @@ msgstr "Вихід"
 #. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Input"
-msgstr "Введення"
+msgstr "Вхід"
 
 #: apps/preferences/src/hardware.rs
 #: apps/preferences/src/pages.rs
@@ -1256,7 +1256,7 @@ msgstr "Згасання й масштабування"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Вицвітання"
+msgstr "Плавна поява"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1811,7 +1811,7 @@ msgstr "Показувати вміст"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Пошук"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2216,8 +2216,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "екран екрани монітор монітори роздільність упорядкування"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Живлення"
@@ -2415,7 +2413,7 @@ msgstr "пісочниця обмежити файли мережа доступ
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Замкнути екран"
+msgstr "Замкнений екран"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4039,8 +4037,6 @@ msgstr "Сон під час живлення від мережі"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
 msgstr "Сон"
@@ -4069,11 +4065,9 @@ msgstr "Вибрати папку…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "Почати"
+msgstr "Запуск"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4258,7 +4252,7 @@ msgstr "Залишається на екрані, навіть якщо ввод
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Показувати"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4378,7 +4372,7 @@ msgstr "Комп’ютерна клавіатура для миші або се
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Настільний комп’ютер"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4529,7 +4523,7 @@ msgstr "Залишити"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Відновити"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4788,11 +4782,9 @@ msgid "Unpair…"
 msgstr "Розірвати пару…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "Приєднатися"
+msgstr "Під’єднатися"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4876,11 +4868,9 @@ msgstr "Ігровий контролер"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Планшет"
+msgstr "Графічний планшет"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4922,17 +4912,17 @@ msgstr "Онлайн-служба"
 #. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
-msgstr "Швидко"
+msgstr "Швидка"
 
 #. A speech model that is neither the fastest nor the most accurate
 #: apps/preferences/src/speech.rs
 msgid "Balanced"
-msgstr "Збалансований"
+msgstr "Збалансована"
 
 #. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
-msgstr "Точно"
+msgstr "Точна"
 
 #: apps/preferences/src/speech.rs
 msgid "What you say is sent to {server}"
@@ -4974,8 +4964,6 @@ msgstr "Якщо комп’ютер достатньо швидкий, текс
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Модель"
@@ -5008,8 +4996,6 @@ msgstr "Не встановлено"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
 msgstr "Зразок"
@@ -5156,7 +5142,7 @@ msgstr "Друкується"
 #. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
-msgstr "Готово"
+msgstr "Готовий"
 
 #: apps/preferences/src/system.rs
 msgid "Document from {name}"
@@ -5205,7 +5191,7 @@ msgstr "Файли VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Введення"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5255,13 +5241,13 @@ msgstr "Порядок"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Показувати"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Не показувати"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5957,7 +5943,7 @@ msgstr "Джерело"
 #. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
-msgstr "Тема"
+msgstr "Тематика"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Nothing is downloaded before you press this button"

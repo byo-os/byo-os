@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "Balanserat"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "Prestanda"
@@ -128,7 +126,7 @@ msgstr "Mörkt läge"
 #. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
-msgstr "Tyst"
+msgstr "Stör ej"
 
 #. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "Tvångsavsluta …"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Lås skärmen"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "Alla appar stängs. Osparade ändringar går förlorade."
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Starta om"
 
@@ -236,7 +233,7 @@ msgstr "{app} (svarar inte)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Klart"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "Ny arbetsyta"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Helskärm"
+
+#~ msgid "Restart"
+#~ msgstr "Starta om"
 
 #~ msgid "Balanced"
 #~ msgstr "Balanserat"

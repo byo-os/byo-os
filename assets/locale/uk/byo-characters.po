@@ -53,12 +53,9 @@ msgid "Math"
 msgstr "Математика"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
-msgstr "Валюта"
+msgstr "Символи валют"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "Математичний символ"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Символ валюти"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "Символ-модифікатор"
 
@@ -223,8 +225,6 @@ msgstr "Символ"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
 msgstr "Пробіл"
@@ -260,7 +260,7 @@ msgstr "Жовтий"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Світлий"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "Помірно світлий"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Середній"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "Помірно темний"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Темний"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

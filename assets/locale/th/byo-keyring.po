@@ -120,6 +120,7 @@ msgid "Website"
 msgstr "เว็บไซต์"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "โน้ต"
 
@@ -133,6 +134,7 @@ msgstr "เปลี่ยนเมื่อ {time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr "รหัส"
 
@@ -328,3 +330,9 @@ msgstr "เลี่ยงอักขระที่คล้ายกัน"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "เช่น 0 กับ O"
+
+#~ msgid "Notes"
+#~ msgstr "โน้ต"
+
+#~ msgid "Code"
+#~ msgstr "รหัส"

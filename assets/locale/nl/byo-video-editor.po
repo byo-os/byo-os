@@ -129,8 +129,6 @@ msgstr "Toon details"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
 msgstr "Vrij"
@@ -266,8 +264,6 @@ msgid "Fade out"
 msgstr "Fade-out"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
 msgstr "Normaal"
@@ -334,22 +330,18 @@ msgid "Format"
 msgstr "Formaat"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
-msgstr "Origineel"
+msgstr "Oorspronkelijk"
 
 #: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Resolutie"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
-msgstr "Origineel"
+msgstr "Oorspronkelijk"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"

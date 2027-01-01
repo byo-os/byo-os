@@ -301,7 +301,7 @@ msgstr "Não é possível permitir estas coisas sem perguntar. Desmarque as caix
 
 #: services/devices/pages/src/begin.rs
 msgid "Test Server"
-msgstr "Testar Servidor"
+msgstr "Servidor de Teste"
 
 #: services/devices/pages/src/begin.rs
 msgid "Other…"
@@ -358,7 +358,7 @@ msgstr "Escolha como recuperar o acesso se você perder todos os seus dispositiv
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Concluído"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -652,8 +652,6 @@ msgstr "Acesso remoto"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Definida"
@@ -1054,7 +1052,7 @@ msgstr "Atualize o BYO/OS para permitir isto."
 #. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
-msgstr "Decidido"
+msgstr "Decididas"
 
 #. {what} is such as “Join other groups”, and {time} such as “5 minutes ago” or “on 3 May 2026”.
 #: services/devices/pages/src/draw/groups.rs
@@ -1240,7 +1238,7 @@ msgstr "Precisa de ajuda"
 #. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
-msgstr "Recuperada"
+msgstr "Recuperou a conta"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New role"
@@ -1249,7 +1247,7 @@ msgstr "Nova função"
 #. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
-msgstr "Solicitado"
+msgstr "Solicitação enviada"
 
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
@@ -1263,7 +1261,7 @@ msgstr "Grupos"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Pessoas bloqueadas"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1355,7 +1353,7 @@ msgstr "Desbloquear"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "Blocked"
-msgstr "Bloqueados"
+msgstr "Bloqueado"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
@@ -1571,7 +1569,7 @@ msgstr "Perguntar na primeira vez"
 #. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
-msgstr "Solicitar"
+msgstr "Perguntar"
 
 #. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "Instalar App"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Bloquear Tela"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Reiniciar"
 
@@ -3171,6 +3168,9 @@ msgstr "O outro dispositivo não está respondendo."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "O outro dispositivo tem uma versão diferente do BYO/OS. Atualize os dois e tente novamente."
+
+#~ msgid "Restart"
+#~ msgstr "Reiniciar"
 
 #~ msgid "Set"
 #~ msgstr "Definida"

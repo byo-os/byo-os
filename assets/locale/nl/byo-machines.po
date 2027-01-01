@@ -270,8 +270,6 @@ msgstr "Doorgestuurde poorten"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Delen"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Niet-bewaard werk gaat verloren."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Herstart"
 
@@ -730,6 +729,9 @@ msgstr "Je hebt geen toestemming om KVM te gebruiken. Voeg je account toe aan de
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM is niet beschikbaar. Mogelijk staat hardwarevirtualisatie uit in de firmware-instellingen van deze computer."
+
+#~ msgid "Restart"
+#~ msgstr "Herstart"
 
 #~ msgid "Sharing"
 #~ msgstr "Delen"

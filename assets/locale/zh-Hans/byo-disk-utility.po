@@ -150,8 +150,6 @@ msgstr "不可用"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
 msgstr "已验证"
@@ -250,7 +248,7 @@ msgstr "抹掉“{name}”"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "未命名"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -989,8 +987,6 @@ msgstr "正在抹掉"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "正在读取"
@@ -1001,8 +997,6 @@ msgstr "镜像大小为 {size}，大于“{name}”（{space}）。"
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "正在写入"

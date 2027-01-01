@@ -45,7 +45,7 @@ msgstr "Niveau de zoom"
 
 #: apps/viewer/src/drawing.rs
 msgid "Zoom"
-msgstr "Zoomer"
+msgstr "Zoom"
 
 #. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "Texte"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Note"
 
@@ -268,6 +269,9 @@ msgstr "Caviardage"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Épaisseur de ligne"
+
+#~ msgid "Note"
+#~ msgstr "Note"
 
 #~ msgid "Number"
 #~ msgstr "Nombre"

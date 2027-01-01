@@ -25,7 +25,7 @@ msgstr "Afdeling"
 #. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
-msgstr "Baan"
+msgstr "Functie"
 
 #: services/contacts/src/contact.rs
 msgid "Birthday: {date}"

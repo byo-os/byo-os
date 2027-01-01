@@ -83,8 +83,6 @@ msgstr "Lampa błyskowa"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "Samowyzwalacz"
@@ -92,7 +90,7 @@ msgstr "Samowyzwalacz"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "Siatka"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"

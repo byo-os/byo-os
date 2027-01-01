@@ -358,7 +358,7 @@ msgstr "اختر كيف تستعيد الدخول إذا فقدت جميع أج�
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "تم"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -660,8 +660,6 @@ msgstr "الوصول عن بُعد"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "معيّنة"
@@ -1248,7 +1246,7 @@ msgstr "يحتاج إلى مساعدة"
 #. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
-msgstr "مسترد"
+msgstr "استرد الحساب"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New role"
@@ -1271,7 +1269,7 @@ msgstr "المجموعات"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "المحظورون"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2687,7 +2685,7 @@ msgstr "إدخال رمز…"
 
 #: services/devices/pages/src/sheets.rs
 msgid "Scan Code…"
-msgstr "مسح رمز…"
+msgstr "مسح الرمز ضوئيًا…"
 
 #: services/devices/pages/src/sheets.rs
 msgid "Hold the code of the other device in front of the camera."
@@ -2919,13 +2917,12 @@ msgid "Install App"
 msgstr "تثبيت تطبيق"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "قفل الشاشة"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "إعادة التشغيل"
 
@@ -3191,6 +3188,9 @@ msgstr "الجهاز الآخر لا يستجيب."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "يوجد على الجهاز الآخر إصدار مختلف من BYO/OS. حدّث الجهازين، ثم أعد المحاولة."
+
+#~ msgid "Restart"
+#~ msgstr "إعادة التشغيل"
 
 #~ msgid "Set"
 #~ msgstr "معيّنة"

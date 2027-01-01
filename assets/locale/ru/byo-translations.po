@@ -76,6 +76,7 @@ msgstr "Требует доработки"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Без перевода"
 
@@ -182,7 +183,7 @@ msgstr "{number} из {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Показывать"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "По алфавиту"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "Сортировка"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Без перевода"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,8 +238,6 @@ msgstr "Новый перевод…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
 msgstr "Оригинал"
@@ -251,6 +254,7 @@ msgstr "Прежний оригинал"
 msgid "Context: {context}"
 msgstr "Контекст: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -473,8 +477,6 @@ msgstr "Недопустимые формы множественного чис�
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
 msgstr "Переводчик"

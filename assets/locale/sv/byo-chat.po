@@ -183,6 +183,7 @@ msgid "No People"
 msgstr "Inga personer"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "Starta"
 
@@ -211,8 +212,6 @@ msgid "Pictures and Files"
 msgstr "Bilder och filer"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "Inga än"
@@ -390,6 +389,9 @@ msgstr "Spara bilder automatiskt"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Upp till 20 MB vardera"
+
+#~ msgid "Start"
+#~ msgstr "Starta"
 
 #~ msgid "None yet"
 #~ msgstr "Inga än"

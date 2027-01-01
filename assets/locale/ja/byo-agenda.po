@@ -129,8 +129,6 @@ msgstr "終了"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "繰り返し"
@@ -194,6 +192,7 @@ msgid "Link"
 msgstr "リンク"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "メモ"
 
@@ -201,6 +200,7 @@ msgstr "メモ"
 msgid "No Events"
 msgstr "イベントなし"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -298,6 +298,9 @@ msgstr "毎月"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "毎年"
+
+#~ msgid "Notes"
+#~ msgstr "メモ"
 
 #~ msgid "View"
 #~ msgstr "表示"

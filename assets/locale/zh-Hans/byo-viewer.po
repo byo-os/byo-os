@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "文本"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "附注"
 
@@ -268,6 +269,9 @@ msgstr "遮盖"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "线条宽度"
+
+#~ msgid "Note"
+#~ msgstr "附注"
 
 #~ msgid "Number"
 #~ msgstr "数字"

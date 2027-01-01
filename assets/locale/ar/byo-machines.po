@@ -270,8 +270,6 @@ msgstr "المنافذ المعاد توجيهها"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "المشاركة"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "سيُفقد العمل غير المحفوظ."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "إعادة التشغيل"
 
@@ -734,6 +733,9 @@ msgstr "ليس لديك إذن باستخدام KVM. أضف حسابك إلى ا
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM غير متوفر. قد تكون المحاكاة الافتراضية بالعتاد متوقفة في إعدادات البرنامج الثابت لهذا الكمبيوتر."
+
+#~ msgid "Restart"
+#~ msgstr "إعادة التشغيل"
 
 #~ msgid "Sharing"
 #~ msgstr "المشاركة"

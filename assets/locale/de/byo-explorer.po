@@ -45,7 +45,7 @@ msgstr "Symbole"
 #. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
-msgstr "Baum"
+msgstr "Baumstruktur"
 
 #. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
@@ -139,7 +139,7 @@ msgstr "{path} oder {other}"
 #. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
-msgstr "Gehe zu"
+msgstr "Los"
 
 #: apps/explorer/src/main.rs
 msgid "The file can’t be opened because byo-apps isn’t running"

@@ -74,7 +74,7 @@ msgstr "El Yazısı"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Başlıklar İçin"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -291,7 +291,7 @@ msgstr "Latin"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "Yunan"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -306,12 +306,12 @@ msgstr "Ermeni"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "İbrani"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "Arap"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -367,7 +367,7 @@ msgid "Sinhala"
 msgstr "Seylan"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
 msgstr "Tay"
 
@@ -411,12 +411,12 @@ msgstr "Moğol"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "Japon"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "Kore"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -539,27 +539,31 @@ msgstr "Bulgarca"
 
 #: apps/font-book/src/texts.rs
 msgid "Greek"
-msgstr "Yunan"
+msgstr "Yunanca"
 
 #: apps/font-book/src/texts.rs
 msgid "Hebrew"
-msgstr "İbrani"
+msgstr "İbranice"
 
 #: apps/font-book/src/texts.rs
 msgid "Arabic"
-msgstr "Arap"
+msgstr "Arapça"
 
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "Hintçe"
 
 #: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "Tay"
+
+#: apps/font-book/src/texts.rs
 msgid "Japanese"
-msgstr "Japon"
+msgstr "Japonca"
 
 #: apps/font-book/src/texts.rs
 msgid "Korean"
-msgstr "Kore"
+msgstr "Korece"
 
 #~ msgid "View"
 #~ msgstr "Görünüş"

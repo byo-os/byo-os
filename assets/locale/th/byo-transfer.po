@@ -120,7 +120,7 @@ msgstr "เลิกแชร์"
 
 #: services/transfer/src/desk.rs
 msgid "Someone"
-msgstr "มีคน"
+msgstr "ใครบางคน"
 
 #: services/transfer/src/desk.rs
 #: services/transfer/src/localsend/desk.rs

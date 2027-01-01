@@ -39,7 +39,7 @@ msgstr "ลายมือ"
 #: services/fonts/src/choice.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "ตัวพาดหัว"
 
 #: services/fonts/src/choice.rs
 msgid "Symbols"

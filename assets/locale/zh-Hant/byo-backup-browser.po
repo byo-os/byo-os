@@ -171,7 +171,7 @@ msgstr "{free}，共 {total}"
 
 #: apps/backup/src/draw.rs
 msgid "Available"
-msgstr "可用空間"
+msgstr "可用"
 
 #: apps/backup/src/draw.rs
 msgid "Your devices can open the backups. The key opens them, too."
@@ -489,7 +489,7 @@ msgstr "{name}（{size} 可用）"
 #: apps/backup/src/draw.rs
 msgctxt "disk"
 msgid "On"
-msgstr ""
+msgstr "位於"
 
 #. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs

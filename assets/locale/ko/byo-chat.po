@@ -181,6 +181,7 @@ msgid "No People"
 msgstr "사람 없음"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "시작"
 
@@ -209,8 +210,6 @@ msgid "Pictures and Files"
 msgstr "그림 및 파일"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "아직 없음"
@@ -387,6 +386,9 @@ msgstr "그림 자동 저장"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "각각 최대 20 MB"
+
+#~ msgid "Start"
+#~ msgstr "시작"
 
 #~ msgid "None yet"
 #~ msgstr "아직 없음"

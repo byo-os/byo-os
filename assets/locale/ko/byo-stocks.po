@@ -152,7 +152,7 @@ msgstr "이름 또는 종목 기호"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "검색"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -481,8 +481,6 @@ msgid "Previous close"
 msgstr "전일 종가"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
 msgstr "거래량"

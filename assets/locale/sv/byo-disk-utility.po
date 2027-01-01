@@ -150,8 +150,6 @@ msgstr "Inte tillgängligt"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
 msgstr "Verifierad"
@@ -250,7 +248,7 @@ msgstr "Radera ”{name}”"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "Namnlös"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -992,8 +990,6 @@ msgstr "Raderar"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "Läser"
@@ -1004,8 +1000,6 @@ msgstr "Avbilden är {size}, vilket är större än ”{name}” ({space})."
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "Skriver"

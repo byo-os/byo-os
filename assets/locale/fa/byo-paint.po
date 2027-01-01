@@ -337,11 +337,9 @@ msgstr "پرونده باز نشد"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "بالا"
@@ -462,8 +460,6 @@ msgid "Exact"
 msgstr "دقیق"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
 msgstr "مشابه"

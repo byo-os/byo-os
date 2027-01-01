@@ -19,7 +19,7 @@ msgstr "Disk"
 #. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
-msgstr "Kullanılan"
+msgstr "Kullanımda"
 
 #: apps/installer/src/disks.rs
 msgid "Too small"

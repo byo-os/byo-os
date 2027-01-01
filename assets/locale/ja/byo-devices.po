@@ -368,7 +368,7 @@ msgstr "名称未設定のデバイス"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "不明な人"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -420,11 +420,9 @@ msgstr "画面をロック"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "再起動回数"
+msgstr "再起動しました"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

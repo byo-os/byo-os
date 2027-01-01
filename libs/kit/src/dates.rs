@@ -93,6 +93,7 @@ pub fn read_day(text: &str, near: Date, today: Date) -> Option<Date> {
 
 /// How often something happens, as people write it: `5 times`
 pub fn times(count: u32) -> String {
+    // Translators: How often something repeats before it ends. People can also type it
     trn!("{count} time", "{count} times", count)
 }
 

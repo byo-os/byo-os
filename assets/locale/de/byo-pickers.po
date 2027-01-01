@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Text"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Notiz"
 
@@ -53,7 +54,7 @@ msgstr "Nummer"
 
 #: services/pickers/src/annotate.rs
 msgid "Signature"
-msgstr "Signatur"
+msgstr "Unterschrift"
 
 #. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
@@ -171,8 +172,9 @@ msgstr "Wachsmalstifte"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Grau"
+msgstr "Graustufen"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "Alle Dateien"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "Standard"
+msgstr "Grundfarben"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "Pastell"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Dunkel"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Papier"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Ausrichtung"
 
@@ -944,6 +945,15 @@ msgstr "Schwarz"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Deckkraft"
+
+#~ msgid "Note"
+#~ msgstr "Notiz"
+
+#~ msgid "Gray"
+#~ msgstr "Grau"
+
+#~ msgid "Orientation"
+#~ msgstr "Ausrichtung"
 
 #~ msgid "Basic"
 #~ msgstr "Standard"

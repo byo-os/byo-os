@@ -182,12 +182,12 @@ msgstr "Personalizza…"
 #. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
-msgstr "Inattivo"
+msgstr "Inattiva"
 
 #. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
-msgstr "Attivo"
+msgstr "Attiva"
 
 #. An example of text that is selected
 #: apps/preferences/src/colors.rs
@@ -805,7 +805,7 @@ msgstr "Nelle finestre"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Mobili"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1252,7 +1252,7 @@ msgstr "Dissolvenza e zoom"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Sbiadito"
+msgstr "Dissolvenza"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1806,7 +1806,7 @@ msgstr "Mostra contenuto"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Ricerca"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2209,8 +2209,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "schermo schermi monitor display risoluzione disposizione"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Alimentazione"
@@ -2408,7 +2406,7 @@ msgstr "sandbox limitare file accesso rete app"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Blocca schermo"
+msgstr "Schermata di blocco"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4027,11 +4025,9 @@ msgstr "Sospendi se collegato all’alimentazione"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "Sospendi"
+msgstr "Sospensione"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4057,11 +4053,9 @@ msgstr "Scegli cartella…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "Avvia"
+msgstr "Avvio"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4151,7 +4145,7 @@ msgstr "Divisa"
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
 msgid "Floating"
-msgstr "Mobile"
+msgstr "Fluttuante"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4246,7 +4240,7 @@ msgstr "Resta sullo schermo, anche se nulla richiede testo"
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Mostra"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4366,11 +4360,11 @@ msgstr "Una tastiera per computer da usare con il mouse o un touchscreen"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Computer fisso"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
-msgstr "Ancorato"
+msgstr "Ancorata"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -4516,7 +4510,7 @@ msgstr "Mantieni"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Ripristina"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4775,11 +4769,9 @@ msgid "Unpair…"
 msgstr "Annulla abbinamento…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "Entra"
+msgstr "Accedi"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4863,11 +4855,9 @@ msgstr "Controller di gioco"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Tablet"
+msgstr "Tavoletta grafica"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4961,8 +4951,6 @@ msgstr "Il testo appare mentre parli se il computer è abbastanza veloce, altrim
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Modello"
@@ -4995,8 +4983,6 @@ msgstr "Non installato"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
 msgstr "Esempio"
@@ -5192,7 +5178,7 @@ msgstr "File VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Tastiera e mouse"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5242,13 +5228,13 @@ msgstr "Ordine"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Visibile"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Nascosta"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

@@ -150,7 +150,7 @@ msgstr "У всех, с кем вы связаны, уже есть доступ
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "Открыть доступ"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

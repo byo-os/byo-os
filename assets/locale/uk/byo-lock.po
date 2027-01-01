@@ -67,8 +67,9 @@ msgid "Sleep"
 msgstr "Сон"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
-msgstr "Перезапустити"
+msgstr "Перезавантажити"
 
 #: services/lock/src/draw.rs
 msgid "Shut Down"
@@ -216,11 +217,9 @@ msgstr "Паролі на цьому комп’ютері неможливо п
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Замкнути"
+msgstr "Замикання екрана"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Забагато спроб. Введіть пароль."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Замкнути екран"
+msgstr "Замкнений екран"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -368,7 +367,7 @@ msgstr "Використовувати відомі пальці"
 
 #: services/lock/src/setup.rs
 msgid "Start"
-msgstr "Почати"
+msgstr "Запустити"
 
 #: services/lock/src/setup.rs
 msgid "Enter your password to change how the screen is unlocked."
@@ -494,6 +493,9 @@ msgstr "Використовуйте щонайбільше 16 цифр."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Цей PIN-код надто легко вгадати."
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустити"
 
 #~ msgid "Lock"
 #~ msgstr "Замкнути"

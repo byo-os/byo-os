@@ -129,11 +129,9 @@ msgstr "Eindigt"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
-msgstr "Herhaal"
+msgstr "Herhaling"
 
 #. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
@@ -194,6 +192,7 @@ msgid "Link"
 msgstr "Link"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Notities"
 
@@ -201,6 +200,7 @@ msgstr "Notities"
 msgid "No Events"
 msgstr "Geen activiteiten"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -299,6 +299,9 @@ msgstr "Elke maand"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Elk jaar"
+
+#~ msgid "Notes"
+#~ msgstr "Notities"
 
 #~ msgid "View"
 #~ msgstr "Weergave"

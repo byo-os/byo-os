@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "Natuur"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "Mensen"
 
@@ -74,7 +75,7 @@ msgstr "Tekst"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "Tijd"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -214,8 +215,6 @@ msgstr "Gangbare grootten"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "Gebruik"
@@ -229,11 +228,9 @@ msgid "Equivalent icons"
 msgstr "Gelijkwaardige pictogrammen"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
-msgstr "Exporteer"
+msgstr "Export"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Image file"
@@ -357,6 +354,9 @@ msgstr "Kan de afbeelding niet maken"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "De pictogramservice heeft geen afbeelding geleverd."
+
+#~ msgid "People"
+#~ msgstr "Mensen"
 
 #~ msgid "Usage"
 #~ msgstr "Gebruik"

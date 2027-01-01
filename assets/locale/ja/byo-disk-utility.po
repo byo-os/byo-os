@@ -108,7 +108,7 @@ msgstr "{by, select, swap {システムのスワップ領域として使用中�
 
 #: apps/disk-utility/src/draw.rs
 msgid "Encrypted"
-msgstr "暗号化"
+msgstr "暗号化済み"
 
 #: apps/disk-utility/src/draw.rs
 msgid "{format}, encrypted"
@@ -150,11 +150,9 @@ msgstr "利用できません"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "確認済み"
+msgstr "検証済み"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "「{name}」を消去"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "名称未設定"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -737,7 +735,7 @@ msgstr "シリアル番号{number}"
 
 #: apps/disk-utility/src/words.rs
 msgid "encrypted"
-msgstr "暗号化"
+msgstr "暗号化済み"
 
 #. {part} is such as “3.1 of 16.0 GB”
 #: apps/disk-utility/src/words.rs
@@ -989,8 +987,6 @@ msgstr "消去中"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "読み取り中"
@@ -1001,8 +997,6 @@ msgstr "イメージは{size}で、「{name}」（{space}）より大きいで�
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "書き込み中"

@@ -132,19 +132,17 @@ msgstr "出力先"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "左"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "モノクロ"
+msgstr "モノラル"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "センター"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

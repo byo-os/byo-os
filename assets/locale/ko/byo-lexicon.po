@@ -7,11 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/lexicon/src/downloads.rs
-#, fuzzy
-#| msgid "Available"
 msgctxt "downloads"
 msgid "Available"
-msgstr "사용 가능"
+msgstr "다운로드 가능"
 
 #: apps/lexicon/src/downloads.rs
 msgid "Show Fewer"
@@ -58,8 +56,6 @@ msgid "No results for “{text}”"
 msgstr "‘{text}’에 대한 결과 없음"
 
 #: apps/lexicon/src/draw.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "dictionaries"
 msgid "Installed"
 msgstr "설치됨"

@@ -34,7 +34,7 @@ msgstr "Jika Anda setuju, server ini juga menerima pencarian Anda selanjutnya. P
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Cari"
 
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
@@ -120,11 +120,9 @@ msgstr "Mundur 15 Detik"
 
 #. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "timer"
 msgid "Sleep"
-msgstr "Tidur"
+msgstr "Timer"
 
 #: apps/podcasts/src/draw.rs
 msgid "Sleep: {minutes} min"
@@ -135,8 +133,6 @@ msgid "Sleep: at End"
 msgstr "Tidur: di Akhir"
 
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Position"
 msgctxt "time"
 msgid "Position"
 msgstr "Posisi"
@@ -306,7 +302,7 @@ msgstr "Timer Tidur"
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
 msgid "Add Bookmark"
-msgstr "Tambah Penanda"
+msgstr "Tambah Markah"
 
 #: apps/podcasts/src/menus.rs
 msgid "Go to Current Item"
@@ -461,13 +457,13 @@ msgstr "Dijeda · {progress}"
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Up Next"
-msgstr ""
+msgstr "Antrekan"
 
 #. Marks an episode as played
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Played"
-msgstr ""
+msgstr "Tandai Diputar"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} new"
@@ -540,7 +536,7 @@ msgstr "Transkrip"
 #: apps/podcasts/src/pages.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Tampilkan"
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -568,7 +564,7 @@ msgstr "Markah"
 
 #: apps/podcasts/src/pages.rs
 msgid "Bookmark {number}"
-msgstr "Penanda {number}"
+msgstr "Markah {number}"
 
 #: apps/podcasts/src/pages.rs
 msgid "Remove Bookmark"
@@ -610,7 +606,7 @@ msgstr "Hasil"
 #: apps/podcasts/src/pages.rs
 msgctxt "state"
 msgid "Following"
-msgstr ""
+msgstr "Diikuti"
 
 #. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs

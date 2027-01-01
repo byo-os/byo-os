@@ -34,7 +34,7 @@ msgstr "Nếu bạn đồng ý, máy chủ này cũng nhận các tìm kiếm sa
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Tìm kiếm"
 
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
@@ -120,11 +120,9 @@ msgstr "Lùi 15 giây"
 
 #. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "timer"
 msgid "Sleep"
-msgstr "Ngủ"
+msgstr "Hẹn giờ ngủ"
 
 #: apps/podcasts/src/draw.rs
 msgid "Sleep: {minutes} min"
@@ -135,11 +133,9 @@ msgid "Sleep: at End"
 msgstr "Ngủ: khi kết thúc"
 
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Position"
 msgctxt "time"
 msgid "Position"
-msgstr "Vị trí"
+msgstr "Vị trí phát"
 
 #: apps/podcasts/src/draw.rs
 msgid "Show {title}"
@@ -461,13 +457,13 @@ msgstr "Đã tạm dừng · {progress}"
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Up Next"
-msgstr ""
+msgstr "Thêm vào Tiếp theo"
 
 #. Marks an episode as played
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Played"
-msgstr ""
+msgstr "Đánh dấu là đã phát"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} new"
@@ -540,7 +536,7 @@ msgstr "Bản chép lời"
 #: apps/podcasts/src/pages.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Hiển thị"
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -610,7 +606,7 @@ msgstr "Kết quả"
 #: apps/podcasts/src/pages.rs
 msgctxt "state"
 msgid "Following"
-msgstr ""
+msgstr "Đang theo dõi"
 
 #. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs

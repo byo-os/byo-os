@@ -227,7 +227,7 @@ msgstr "ตอนนี้บัญชีเป็นของคุณคนเ
 
 #: services/devices/src/service/groups.rs
 msgid "Someone"
-msgstr "มีคน"
+msgstr "ใครบางคน"
 
 #: services/devices/src/service/groups.rs
 msgid "“{by}” wants to change your role in “{name}”"
@@ -368,7 +368,7 @@ msgstr "อุปกรณ์ไม่มีชื่อ"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "ไม่ทราบชื่อ"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -420,11 +420,9 @@ msgstr "ล็อกหน้าจอ"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "เริ่มใหม่แล้ว"
+msgstr "เริ่มระบบใหม่แล้ว"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

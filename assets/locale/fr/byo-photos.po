@@ -179,11 +179,11 @@ msgstr "Objectif"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Temps de pose"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "Zone de mesure"
+msgstr "Ouverture"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -361,8 +361,6 @@ msgid "Cool"
 msgstr "Froid"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "Délavé"
@@ -391,11 +389,9 @@ msgid "Library"
 msgstr "Bibliothèque"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Modifié"
+msgstr "Modifiées"
 
 #: apps/photos/src/main.rs
 msgid "Places"

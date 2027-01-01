@@ -137,7 +137,7 @@ msgstr "Zastąp przez"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "Zastąp"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -333,8 +333,6 @@ msgid "Go to Line…"
 msgstr "Idź do wiersza…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Kod"

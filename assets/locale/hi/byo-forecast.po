@@ -42,7 +42,7 @@ msgstr "अगर आप सहमत होते हैं, तो हर ज�
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "खोजें"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "हवा"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "बारिश"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "इकाइयाँ"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "तापमान"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "उत्तर-पश्चिम"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "शांत"
@@ -439,6 +439,12 @@ msgstr "आज {low} और {high} के बीच"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "आने वाले कल {low} और {high} के बीच, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "बारिश"
+
+#~ msgid "Temperature"
+#~ msgstr "तापमान"
 
 #~ msgid "Calm"
 #~ msgstr "शांत"

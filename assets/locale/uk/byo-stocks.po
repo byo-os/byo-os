@@ -152,7 +152,7 @@ msgstr "Назва або символ"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Шукати"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -483,8 +483,6 @@ msgid "Previous close"
 msgstr "Попереднє закриття"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
 msgstr "Обсяг"

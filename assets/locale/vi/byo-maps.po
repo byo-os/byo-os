@@ -71,7 +71,7 @@ msgstr "Nếu bạn đồng ý, các địa điểm trong những lần chỉ đ
 #: apps/maps/src/consent.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Tìm kiếm"
 
 #: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
@@ -161,8 +161,6 @@ msgstr "Vị trí hiện tại"
 #. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "map"
 msgid "Standard"
 msgstr "Tiêu chuẩn"
@@ -223,7 +221,7 @@ msgstr "Các địa điểm bạn đã tìm kiếm xuất hiện tại đây"
 #: apps/maps/src/draw.rs
 msgctxt "places"
 msgid "Recent"
-msgstr ""
+msgstr "Gần đây"
 
 #: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
@@ -231,8 +229,6 @@ msgstr "Gỡ bỏ khỏi mục ưa thích"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
-#, fuzzy
-#| msgid "From"
 msgctxt "route"
 msgid "From"
 msgstr "Từ"
@@ -284,6 +280,11 @@ msgstr "Tiếp theo: {instruction}"
 #: apps/maps/src/draw.rs
 msgid "Step {number} of {count, number}"
 msgstr "Bước {number}/{count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "Tiếp theo"
 
 #: apps/maps/src/draw.rs
 msgid "Reroute from Here"
@@ -424,8 +425,6 @@ msgstr "Di chuyển bản đồ"
 
 #. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Zoom"
 msgctxt "button"
 msgid "Zoom"
 msgstr "Thu phóng"
@@ -566,8 +565,6 @@ msgid "Tram stop"
 msgstr "Trạm xe điện"
 
 #: apps/maps/src/style.rs
-#, fuzzy
-#| msgid "Library"
 msgctxt "map"
 msgid "Library"
 msgstr "Thư viện"
@@ -674,7 +671,7 @@ msgstr "Lái xe"
 #. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
-msgstr "Xe đạp"
+msgstr "Đạp xe"
 
 #: apps/maps/src/web.rs
 msgid "Walk"

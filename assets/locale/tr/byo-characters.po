@@ -53,12 +53,9 @@ msgid "Math"
 msgstr "Matematik"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
-msgstr "Para Birimi"
+msgstr "Para birimi"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "Matematik simgesi"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Para birimi simgesi"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "Değiştirici simge"
 
@@ -223,8 +225,6 @@ msgstr "Simge"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
 msgstr "Boşluk"
@@ -260,7 +260,7 @@ msgstr "Sarı"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Açık"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "Orta Açık"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Orta"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "Orta Koyu"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Koyu"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

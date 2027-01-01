@@ -31,7 +31,7 @@ msgstr "فشل"
 #: services/widgets/standard/src/apps.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "تم"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
@@ -48,11 +48,9 @@ msgstr "الشاشة"
 
 #. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
-#, fuzzy
-#| msgid "Selection"
 msgctxt "area"
 msgid "Selection"
-msgstr "التحديد"
+msgstr "الجزء المحدد"
 
 #. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs

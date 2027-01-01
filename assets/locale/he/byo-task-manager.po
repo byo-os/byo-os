@@ -76,7 +76,7 @@ msgstr "משתמש"
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
-msgstr "חשמל"
+msgstr "הספק"
 
 #. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
@@ -113,6 +113,7 @@ msgstr "{number}%"
 msgid "Not responding"
 msgstr "לא מגיב"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -340,8 +341,6 @@ msgstr "ניצול לכל ליבה (%)"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
 msgstr "בשימוש"
@@ -422,12 +421,12 @@ msgstr "נשלח"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charge (%)"
-msgstr "טעינה (%)"
+msgstr "רמת הטעינה (%)"
 
 #. A noun: how full the battery is
 #: apps/task-manager/src/perf.rs
 msgid "Charge"
-msgstr "טעינה"
+msgstr "רמת הטעינה"
 
 #: apps/task-manager/src/perf.rs
 msgid "Charging power"
@@ -436,7 +435,7 @@ msgstr "הספק הטעינה"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "צריכת חשמל"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -512,6 +511,7 @@ msgstr "{number} V"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
 msgstr "תקינות"
 
@@ -578,11 +578,9 @@ msgstr "כל 10 שניות"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "פתיחה באמצעות"
+msgstr "עמוד בפתיחה"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
@@ -593,11 +591,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "אישור לפני סיום יישומים ותהליכים"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
-msgstr "רקע"
+msgstr "תהליכי רקע"
 
 #: apps/task-manager/src/tasks.rs
 msgid "{number} {unit}/s"
@@ -619,7 +615,7 @@ msgstr "נכשל"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "הושלם"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -641,7 +637,7 @@ msgstr "הורדות, העתקות ומשימות ארוכות אחרות מופ
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "אחרונות"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -667,6 +663,9 @@ msgstr "{hours} שע׳ ו-{minutes} דק׳"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} י׳ {hours} שע׳"
+
+#~ msgid "Health"
+#~ msgstr "תקינות"
 
 #~ msgid "View"
 #~ msgstr "תצוגה"

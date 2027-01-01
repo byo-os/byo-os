@@ -131,7 +131,7 @@ msgstr "הדגשות"
 #: apps/reader/src/book.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -150,8 +150,9 @@ msgid "Remove Highlight"
 msgstr "הסרת ההדגשה"
 
 #: apps/reader/src/book.rs
+msgctxt "book"
 msgid "Note"
-msgstr "פתק"
+msgstr "הערה"
 
 #: apps/reader/src/book.rs
 msgid "Export Highlights"
@@ -182,7 +183,7 @@ msgstr "הסרת הסימנייה"
 #: apps/reader/src/book.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "הצגה"
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -274,15 +275,16 @@ msgstr "קורא"
 #. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
-msgstr "לא נקרא"
+msgstr "שלא נקראו"
 
 #: apps/reader/src/draw.rs
 msgctxt "state"
 msgid "Read"
-msgstr "נקרא"
+msgstr "נקראה"
 
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
+msgctxt "articles"
 msgid "Saved"
 msgstr "שמורים"
 
@@ -602,8 +604,6 @@ msgid "Tight"
 msgstr "צפוף"
 
 #: apps/reader/src/settings.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "spacing"
 msgid "Normal"
 msgstr "רגיל"
@@ -672,6 +672,12 @@ msgstr "מראה הטקסט"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "פתחו ספר ביישום ״קורא״"
+
+#~ msgid "Note"
+#~ msgstr "פתק"
+
+#~ msgid "Saved"
+#~ msgstr "שמורים"
 
 #~ msgid "Normal"
 #~ msgstr "רגיל"

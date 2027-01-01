@@ -38,6 +38,7 @@ msgid_plural "and {count} more"
 msgstr[0] "und {count} weiteres"
 msgstr[1] "und {count} weitere"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -108,6 +109,7 @@ msgstr "Ordner auswählen"
 msgid "Choose"
 msgstr "Auswählen"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -643,8 +645,6 @@ msgstr[1] "{count} Dateien"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
 msgstr "Geändert"
@@ -662,8 +662,6 @@ msgstr "Ort"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
 msgstr "Original"
@@ -762,15 +760,11 @@ msgid "The service that creates archives isn’t running"
 msgstr "Der Dienst zum Erstellen von Archiven läuft nicht"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "Geschützt"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
 msgstr "Ausführbar"
@@ -864,7 +858,7 @@ msgstr "Symbole"
 #. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
-msgstr "Baum"
+msgstr "Baumstruktur"
 
 #. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs

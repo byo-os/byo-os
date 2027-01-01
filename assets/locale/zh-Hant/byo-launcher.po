@@ -31,11 +31,9 @@ msgid "Office"
 msgstr "辦公"
 
 #: apps/launcher/src/draw.rs
-#, fuzzy
-#| msgid "Graphics"
 msgctxt "apps"
 msgid "Graphics"
-msgstr "圖形"
+msgstr "圖像"
 
 #: apps/launcher/src/draw.rs
 msgid "Audio and Video"
@@ -61,8 +59,6 @@ msgstr "工具程式"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
-#, fuzzy
-#| msgid "Pinned"
 msgctxt "apps"
 msgid "Pinned"
 msgstr "已釘選"

@@ -692,7 +692,12 @@ fn follow(maps: &Maps) -> Vec<Part> {
     );
     let pages = [
         ("previous", tr!("Back"), "default", i == 0),
-        ("next", tr!("Next"), "primary", i + 1 == steps.len()),
+        (
+            "next",
+            trc!("directions", "Next"),
+            "primary",
+            i + 1 == steps.len(),
+        ),
     ];
     let others = [
         (

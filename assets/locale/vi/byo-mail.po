@@ -223,6 +223,7 @@ msgstr "Chuyển vào Thư rác"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Chuyển"
 
@@ -464,6 +465,9 @@ msgstr "Tài khoản dùng để viết thư này không còn tồn tại."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Thư đã được gửi nhưng không thể thêm vào thư mục Đã gửi: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Chuyển"
 
 #~ msgid "Sent"
 #~ msgstr "Đã gửi"

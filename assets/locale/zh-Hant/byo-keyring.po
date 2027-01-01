@@ -120,8 +120,9 @@ msgid "Website"
 msgstr "網站"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "備忘錄"
+msgstr "備註"
 
 #: apps/keyring/src/draw.rs
 msgid "You can paste it for 30 seconds."
@@ -133,8 +134,9 @@ msgstr "更改於 {time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
-msgstr "代碼"
+msgstr "驗證碼"
 
 #. Seconds that are left
 #: apps/keyring/src/draw.rs
@@ -328,3 +330,9 @@ msgstr "避免相似字元"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "例如 0 和 O"
+
+#~ msgid "Notes"
+#~ msgstr "備忘錄"
+
+#~ msgid "Code"
+#~ msgstr "代碼"

@@ -21,6 +21,8 @@ pub struct Found {
 
 /// A comment with this right before a text is for whoever translates it.
 const MARK: &str = "Translators:";
+/// What makes a text, so that a comment before it isn't for the next one, too
+const MACROS: [&str; 5] = ["tr!(", "trc!(", "trn!(", "tr_later!(", "trc_later!("];
 /// A line with this comment, or after it, has nothing for people.
 const NOT_TEXT: &str = "Not translated";
 
@@ -194,9 +196,7 @@ impl Reader<'_> {
                 continue;
             };
             let Some(text) = text.strip_prefix("//") else {
-                if text.ends_with([';', '}'])
-                    || [" tr", "(tr", "!tr"].iter().any(|t| text.contains(t))
-                {
+                if text.ends_with([';', '}']) || MACROS.iter().any(|t| text.contains(t)) {
                     break;
                 }
                 continue;
@@ -346,7 +346,11 @@ fn draw() {
     let a = tr!("Nothing Here");
     let b = tr!("Delete {name}?", name = tr!("This"));
     // Just for us
-    let c = trn!("{count} a", "{count} b", 5);
+    // Translators: only for the first of them
+    let c = [
+        trn!("{count} a", "{count} b", 5),
+        tr!("Next"),
+    ];
     vec![trc!("verb", "Open"), byo_kit::tr!("two \
         lines")];
     page.text("id", "Forgotten Text", "");
@@ -374,6 +378,7 @@ fn more() { tr!(name); }
                 "This",
                 "Delete {name}?",
                 "{count} a",
+                "Next",
                 "Open",
                 "two lines",
                 "Later",
@@ -383,11 +388,12 @@ fn more() { tr!(name); }
         let first = &found.entries[0];
         assert_eq!(first.comments, ["what someone sees when there is nothing"]);
         assert_eq!(first.places, ["src/a.rs"]);
-        assert!(found.entries[3].comments.is_empty());
+        assert_eq!(found.entries[3].comments, ["only for the first of them"]);
+        assert!(found.entries[4].comments.is_empty());
         assert_eq!(found.entries[3].plural.as_deref(), Some("{count} b"));
-        assert_eq!(found.entries[4].context.as_deref(), Some("verb"));
-        assert_eq!(found.entries[6].context, None);
-        assert_eq!(found.entries[7].context.as_deref(), Some("noun"));
+        assert_eq!(found.entries[5].context.as_deref(), Some("verb"));
+        assert_eq!(found.entries[7].context, None);
+        assert_eq!(found.entries[8].context.as_deref(), Some("noun"));
         assert_eq!(found.mistakes.len(), 1, "{:?}", found.mistakes);
     }
 
@@ -395,7 +401,7 @@ fn more() { tr!(name); }
     fn what_is_not() {
         let found = extract("src/a.rs", SOURCE);
         let texts: Vec<_> = found.unmarked.iter().map(|u| (u.line, &*u.text)).collect();
-        assert_eq!(texts, [(13, "Forgotten Text")]);
+        assert_eq!(texts, [(17, "Forgotten Text")]);
     }
 
     #[test]

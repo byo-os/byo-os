@@ -167,7 +167,7 @@ msgstr "Gỡ bỏ dấu trang"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Dấu trang"
+msgstr "Đánh dấu trang"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -346,6 +346,7 @@ msgstr "Theo màn hình nền"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Tiêu chuẩn"
 
@@ -381,7 +382,7 @@ msgstr "Thư mục Tải về"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Tìm kiếm"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -418,3 +419,6 @@ msgstr "Nút và trường văn bản"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Cho phép trang web nhận biết chủ đề của bạn, trừ trong cửa sổ riêng tư"
+
+#~ msgid "Standard"
+#~ msgstr "Tiêu chuẩn"

@@ -165,7 +165,7 @@ msgstr "크기"
 
 #: apps/photos/src/draw.rs
 msgid "Duration"
-msgstr "기간"
+msgstr "길이"
 
 #: apps/photos/src/draw.rs
 msgid "Camera"
@@ -178,11 +178,11 @@ msgstr "렌즈"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "노출 시간"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "측정 영역"
+msgstr "조리개"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -360,8 +360,6 @@ msgid "Cool"
 msgstr "차갑게"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "페이드"
@@ -387,11 +385,9 @@ msgstr "세피아"
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
-msgstr "도서관"
+msgstr "보관함"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
 msgstr "편집됨"

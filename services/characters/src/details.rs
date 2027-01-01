@@ -144,7 +144,7 @@ fn kind(category: &str) -> &'static str {
         "Pf" => tr!("Closing quote"),
         "Po" => tr!("Punctuation"),
         "Sm" => tr!("Math symbol"),
-        "Sc" => trc!("characters", "Currency"),
+        "Sc" => trc!("character", "Currency"),
         "Sk" => tr!("Modifier symbol"),
         "So" => tr!("Symbol"),
         // Translators: The category of characters such as the space between words

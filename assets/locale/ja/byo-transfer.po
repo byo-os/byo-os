@@ -271,7 +271,7 @@ msgstr "承諾"
 #: services/transfer/src/localsend/desk.rs
 #: services/transfer/src/service.rs
 msgid "Decline"
-msgstr "回答しない"
+msgstr "拒否"
 
 #: services/transfer/src/localsend/desk.rs
 msgid "From “{device}” with LocalSend"

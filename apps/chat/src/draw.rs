@@ -1213,7 +1213,7 @@ fn new_sheet(app: &App, title: &str, chosen: Option<&str>) -> Part {
         }));
     }
     let start = if app.shared.is_empty() {
-        tr!("Start")
+        trc!("conversation", "Start")
     } else {
         tr!("Continue")
     };

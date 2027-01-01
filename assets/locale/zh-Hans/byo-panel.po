@@ -85,11 +85,9 @@ msgid "Balanced"
 msgstr "平衡"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
-msgstr "性能"
+msgstr "高性能"
 
 #: apps/panel/src/draw.rs
 msgid "A camera is in use"
@@ -128,7 +126,7 @@ msgstr "深色模式"
 #. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
-msgstr "静音"
+msgstr "勿扰"
 
 #. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
@@ -138,7 +136,7 @@ msgstr "旋转"
 #. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
-msgstr "横屏"
+msgstr "横向"
 
 #: apps/panel/src/phone/draw.rs
 msgid "Screenshot"
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "强制退出…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "锁定屏幕"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "所有应用都将关闭。未保存的更改将丢失。"
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "重新启动"
 
@@ -236,7 +233,7 @@ msgstr "{app}（无响应）"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "已完成"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "新建工作区"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "全屏"
+
+#~ msgid "Restart"
+#~ msgstr "重新启动"
 
 #~ msgid "Balanced"
 #~ msgstr "平衡"

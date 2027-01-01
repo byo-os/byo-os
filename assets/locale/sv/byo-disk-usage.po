@@ -144,11 +144,9 @@ msgid "Not scanned"
 msgstr "Inte genomsökt"
 
 #: apps/disk-usage/src/draw.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "file"
 msgid "Link"
-msgstr "Länk"
+msgstr "Symbolisk länk"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Small files in {path}"
@@ -240,7 +238,7 @@ msgstr "Gäller nästa genomsökning"
 
 #: apps/disk-usage/src/system.rs
 msgid "Local Disk"
-msgstr "Lokal disk"
+msgstr "Lokal skiva"
 
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"

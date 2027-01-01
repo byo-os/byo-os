@@ -127,7 +127,7 @@ msgstr "Avslutad"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Klart"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -162,11 +162,9 @@ msgstr "{used} av {total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
-msgstr "Köa"
+msgstr "Ställ i kö"
 
 #: apps/agents/src/draw.rs
 msgid "Add Agent"
@@ -365,11 +363,9 @@ msgid "The terminal output is no longer available"
 msgstr "Terminalens utdata är inte längre tillgängliga"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
-msgstr "Slutförd"
+msgstr "Slutfört"
 
 #: apps/agents/src/stage.rs
 msgid "Exited with status {code}"
@@ -395,8 +391,6 @@ msgstr "Misslyckades"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "Stoppad"
@@ -581,6 +575,7 @@ msgstr "Öppna i webbläsare"
 msgid "Don’t Open"
 msgstr "Öppna inte"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

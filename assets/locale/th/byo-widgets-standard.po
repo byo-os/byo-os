@@ -26,7 +26,7 @@ msgstr "ล้มเหลว"
 #: services/widgets/standard/src/apps.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "เสร็จแล้ว"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
@@ -43,8 +43,6 @@ msgstr "หน้าจอ"
 
 #. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
-#, fuzzy
-#| msgid "Selection"
 msgctxt "area"
 msgid "Selection"
 msgstr "ส่วนที่เลือก"
@@ -57,7 +55,7 @@ msgstr "หน้าต่าง"
 #. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
-msgstr "บันทึก"
+msgstr "บันทึกวิดีโอ"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Recording…"

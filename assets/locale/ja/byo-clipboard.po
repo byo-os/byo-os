@@ -19,6 +19,7 @@ msgid "{name} and {count} more"
 msgid_plural "{name} and {count} more"
 msgstr[0] "{name}、ほか{count}項目"
 
+#. Files that were copied
 #: services/clipboard/src/look.rs
 msgid "{count} more"
 msgid_plural "{count} more"

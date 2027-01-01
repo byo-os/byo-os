@@ -152,7 +152,7 @@ msgstr "Namn eller symbol"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -482,11 +482,9 @@ msgid "Previous close"
 msgstr "Föregående stängning"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
-msgstr "Volym"
+msgstr "Handelsvolym"
 
 #. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs

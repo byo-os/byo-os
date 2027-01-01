@@ -35,7 +35,7 @@ msgstr "Redimensionner…"
 
 #: apps/paint/src/draw.rs
 msgid "Zoom"
-msgstr "Zoomer"
+msgstr "Zoom"
 
 #: apps/paint/src/draw.rs
 #: apps/paint/src/main.rs
@@ -337,11 +337,9 @@ msgstr "Impossible d’ouvrir le fichier"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "Moyenne"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "Élevée"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "Exacte"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "Mots apparentés"
+msgstr "Similaire"
 
 #~ msgid "High"
 #~ msgstr "Élevée"

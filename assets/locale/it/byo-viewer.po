@@ -97,11 +97,11 @@ msgstr "Nuova firma…"
 #. Goes to the first page
 #: apps/viewer/src/main.rs
 msgid "First"
-msgstr "Primo"
+msgstr "Prima pagina"
 
 #: apps/viewer/src/main.rs
 msgid "Last"
-msgstr "Ultimo"
+msgstr "Ultima pagina"
 
 #. The name of the app for pictures and PDFs, not a person
 #: apps/viewer/src/main.rs
@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "Testo"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Nota"
 
@@ -268,6 +269,9 @@ msgstr "Oscuramento"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Spessore della linea"
+
+#~ msgid "Note"
+#~ msgstr "Nota"
 
 #~ msgid "Number"
 #~ msgstr "Numero"

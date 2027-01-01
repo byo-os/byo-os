@@ -76,6 +76,7 @@ msgstr "要確認"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "未翻訳"
 
@@ -182,7 +183,7 @@ msgstr "{number} / {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "表示"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "アルファベット順"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "並べ替え"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "未翻訳"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,11 +238,9 @@ msgstr "新規翻訳…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
-msgstr "オリジナル"
+msgstr "原文"
 
 #: apps/translations/src/draw.rs
 msgid "Plural"
@@ -251,6 +254,7 @@ msgstr "以前の原文"
 msgid "Context: {context}"
 msgstr "コンテキスト：{context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -463,11 +467,9 @@ msgstr "複数形が正しくありません"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
-msgstr "翻訳ツール"
+msgstr "翻訳者"
 
 #: apps/translations/src/settings.rs
 msgid "Your name and email are saved in files that have a field for the last translator"

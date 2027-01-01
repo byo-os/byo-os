@@ -73,7 +73,7 @@ msgstr "Якщо ви погодитеся, на цей сервер також 
 #: apps/maps/src/consent.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Шукати"
 
 #: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
@@ -163,11 +163,9 @@ msgstr "Поточне місцезнаходження"
 #. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "map"
 msgid "Standard"
-msgstr "Стандартно"
+msgstr "Стандартний"
 
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
@@ -225,7 +223,7 @@ msgstr "Тут з’являтимуться місця, які ви шукал�
 #: apps/maps/src/draw.rs
 msgctxt "places"
 msgid "Recent"
-msgstr ""
+msgstr "Недавні"
 
 #: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
@@ -233,8 +231,6 @@ msgstr "Прибрати з обраного"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
-#, fuzzy
-#| msgid "From"
 msgctxt "route"
 msgid "From"
 msgstr "Звідки"
@@ -286,6 +282,11 @@ msgstr "Далі: {instruction}"
 #: apps/maps/src/draw.rs
 msgid "Step {number} of {count, number}"
 msgstr "Крок {number} із {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "Далі"
 
 #: apps/maps/src/draw.rs
 msgid "Reroute from Here"
@@ -426,11 +427,9 @@ msgstr "Переміщати карту"
 
 #. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Zoom"
 msgctxt "button"
 msgid "Zoom"
-msgstr "Масштаб"
+msgstr "Масштабувати"
 
 #: apps/maps/src/settings.rs
 msgid "Ask first"
@@ -568,8 +567,6 @@ msgid "Tram stop"
 msgstr "Трамвайна зупинка"
 
 #: apps/maps/src/style.rs
-#, fuzzy
-#| msgid "Library"
 msgctxt "map"
 msgid "Library"
 msgstr "Бібліотека"

@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "Thanh menu"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
 msgstr "Đã sửa"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "Từ xa"
+msgstr "Máy tính từ xa"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "Di chuyển đến {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Màn hình nền {number}"
+
+#~ msgid "Edited"
+#~ msgstr "Đã sửa"
+
+#~ msgid "Remote"
+#~ msgstr "Từ xa"
 
 #~ msgid "Zoom"
 #~ msgstr "Thu phóng"

@@ -91,7 +91,7 @@ msgstr "Riempi schermo"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "Centra"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

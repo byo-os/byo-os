@@ -12,19 +12,19 @@ msgstr "فحص جديد"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Scan Folder…"
-msgstr "مسح مجلد…"
+msgstr "فحص مجلد…"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Scan Again"
-msgstr "المسح مرة أخرى"
+msgstr "الفحص مرة أخرى"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Stop Scanning"
-msgstr "إيقاف المسح"
+msgstr "إيقاف الفحص"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Scan Selected Folder Again"
-msgstr "مسح المجلد المحدد مرة أخرى"
+msgstr "فحص المجلد المحدد مرة أخرى"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Copy Path"
@@ -96,7 +96,7 @@ msgstr "المجلد الرئيسي"
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Scan"
-msgstr "مسح"
+msgstr "فحص"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Other folder"
@@ -109,7 +109,7 @@ msgstr "{free} متاحة من {total}"
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Scanning “{name}”"
-msgstr "جارٍ مسح \"{name}\""
+msgstr "جارٍ فحص \"{name}\""
 
 #: apps/disk-usage/src/draw.rs
 msgid "“{name}” couldn’t be read."
@@ -121,7 +121,7 @@ msgstr "تعذرت قراءة بعض المجلدات، لذا فإن أحجام
 
 #: apps/disk-usage/src/draw.rs
 msgid "The scan was stopped, so sizes are incomplete."
-msgstr "أُوقف المسح، لذا فإن الأحجام غير مكتملة."
+msgstr "أُوقف الفحص، لذا فإن الأحجام غير مكتملة."
 
 #: apps/disk-usage/src/draw.rs
 msgid "Can’t be read"
@@ -141,14 +141,12 @@ msgstr "في السحابة"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Not scanned"
-msgstr "لم يُمسح"
+msgstr "لم يُفحص"
 
 #: apps/disk-usage/src/draw.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "file"
 msgid "Link"
-msgstr "الرابط"
+msgstr "رابط"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Small files in {path}"
@@ -236,7 +234,7 @@ msgstr "تضمين وحدات التخزين الأخرى"
 
 #: apps/disk-usage/src/settings.rs
 msgid "Applies to the next scan"
-msgstr "ينطبق على المسح التالي"
+msgstr "ينطبق على الفحص التالي"
 
 #: apps/disk-usage/src/system.rs
 msgid "Local Disk"

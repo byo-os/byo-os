@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "Suspender"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Reiniciar"
 
@@ -216,11 +217,9 @@ msgstr "Não é possível verificar palavras-passe neste computador."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Bloquear"
+msgstr "Bloqueio do ecrã"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Demasiadas tentativas. Introduza a sua palavra-passe."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Bloquear ecrã"
+msgstr "Ecrã bloqueado"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Utilize, no máximo, 16 algarismos."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Este PIN é demasiado fácil de adivinhar."
+
+#~ msgid "Restart"
+#~ msgstr "Reiniciar"
 
 #~ msgid "Lock"
 #~ msgstr "Bloquear"

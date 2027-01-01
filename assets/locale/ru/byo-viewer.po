@@ -61,7 +61,7 @@ msgstr "Боковая панель"
 #: apps/viewer/src/drawing.rs
 #: apps/viewer/src/main.rs
 msgid "Crop…"
-msgstr "Кадрировать…"
+msgstr "Обрезать…"
 
 #: apps/viewer/src/drawing.rs
 #: apps/viewer/src/main.rs
@@ -139,7 +139,7 @@ msgstr "Не удалось сохранить файл"
 
 #: apps/viewer/src/marking.rs
 msgid "Crop"
-msgstr "Обрезка"
+msgstr "Обрезать"
 
 #: apps/viewer/src/marking.rs
 msgid "Couldn’t save the image"
@@ -202,8 +202,9 @@ msgid "Text"
 msgstr "Текст"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
-msgstr "Заметка"
+msgstr "Примечание"
 
 #: apps/viewer/src/tools.rs
 msgctxt "mark"
@@ -268,6 +269,9 @@ msgstr "Скрытие содержимого"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Толщина линии"
+
+#~ msgid "Note"
+#~ msgstr "Заметка"
 
 #~ msgid "Number"
 #~ msgstr "Число"

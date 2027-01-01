@@ -270,8 +270,6 @@ msgstr "Port yang diteruskan"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Berbagi"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Pekerjaan yang belum disimpan akan hilang."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Mulai Ulang"
 
@@ -729,6 +728,9 @@ msgstr "Anda tidak memiliki izin untuk menggunakan KVM. Tambahkan akun Anda ke g
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM tidak tersedia. Virtualisasi perangkat keras mungkin dimatikan di pengaturan firmware komputer ini."
+
+#~ msgid "Restart"
+#~ msgstr "Mulai Ulang"
 
 #~ msgid "Sharing"
 #~ msgstr "Berbagi"

@@ -158,7 +158,7 @@ msgstr "Video"
 #. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
-msgstr "Importerades"
+msgstr "Importerat"
 
 #: apps/photos/src/draw.rs
 msgid "Dimensions"
@@ -179,11 +179,11 @@ msgstr "Objektiv"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Exponeringstid"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "Mätområde"
+msgstr "Bländare"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -361,8 +361,6 @@ msgid "Cool"
 msgstr "Kall"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "Blekt"
@@ -391,11 +389,9 @@ msgid "Library"
 msgstr "Bibliotek"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Redigerat"
+msgstr "Redigerade"
 
 #: apps/photos/src/main.rs
 msgid "Places"

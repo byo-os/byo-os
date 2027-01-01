@@ -31,7 +31,7 @@ msgstr "עיר"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "מחוז"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "מדינה"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "טלפון"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "כתובת"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -262,27 +262,21 @@ msgid "Call"
 msgstr "שיחה"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
-msgstr "דואר"
+msgstr "כתיבת דוא״ל"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
-msgstr "מפה"
+msgstr "הצגה במפה"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
-msgstr "הודעה"
+msgstr "שליחת הודעה"
 
 #: apps/contacts/src/draw.rs
 msgid "{count} year old"
@@ -296,16 +290,15 @@ msgid "Birthday"
 msgstr "יום הולדת"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "פתקים"
+msgstr "הערות"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
-msgstr "דואר"
+msgstr "כתיבת דוא״ל"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -399,6 +392,9 @@ msgstr "ספר הכתובות המוגדר כברירת מחדל"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "לאנשי קשר חדשים, אם לא נבחר ספר כתובות"
+
+#~ msgid "Notes"
+#~ msgstr "פתקים"
 
 #~ msgid "Mail"
 #~ msgstr "דואר"

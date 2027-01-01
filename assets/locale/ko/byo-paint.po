@@ -337,11 +337,9 @@ msgstr "파일을 열 수 없습니다"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "중간"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "높음"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "정확히"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "유사어"
+msgstr "비슷한 색상"
 
 #~ msgid "High"
 #~ msgstr "높음"

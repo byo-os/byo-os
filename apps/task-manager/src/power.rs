@@ -10,7 +10,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use byo_kit::programs;
-use byo_kit::{formats, here, tr, tr_later};
+use byo_kit::{formats, here, tr, tr_later, trc};
 use serde_json::Value;
 
 use crate::gpu::number_of;
@@ -251,7 +251,7 @@ fn battery_from(read: &dyn Fn(&str) -> Option<String>) -> Option<Battery> {
         ),
         (
             // Translators: How worn a battery is
-            tr!("Health"),
+            trc!("battery", "Health"),
             health.map(|(now, new)| describe_share(now / new)),
         ),
         (tr!("Cycle count"), cycles.map(|c| format!("{c:.0}"))),
@@ -324,7 +324,7 @@ fn parse_ioreg(text: &str) -> (Option<Battery>, Option<f64>) {
         ),
         (
             // Translators: How worn a battery is
-            tr!("Health"),
+            trc!("battery", "Health"),
             health.map(|(now, new)| describe_share((now / new).min(1.0))),
         ),
         (

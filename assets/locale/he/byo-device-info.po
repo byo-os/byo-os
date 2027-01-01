@@ -91,7 +91,7 @@ msgstr "שרת"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "מחשב שולחני"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -237,8 +237,6 @@ msgstr "משותף"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
 msgstr "מותקן"
@@ -272,7 +270,7 @@ msgstr "גרסת מנהל ההתקן"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "בשימוש"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -458,7 +456,7 @@ msgstr "מכשיר לא ידוע"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
-msgstr "חשמל"
+msgstr "הספק"
 
 #: apps/device-info/src/linux.rs
 msgid "USB version"
@@ -474,8 +472,6 @@ msgid "Card manufacturer"
 msgstr "יצרן הכרטיס"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "קישור"
@@ -677,7 +673,7 @@ msgstr "שימוש"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "בשימוש"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

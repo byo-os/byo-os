@@ -72,7 +72,7 @@ msgstr "Не вдалося керувати цим пристроєм"
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
-msgstr "Подзвонити"
+msgstr "Відтворити звук"
 
 #: services/devices/pages/src/actions.rs
 msgid "Can’t ring this device"
@@ -358,7 +358,7 @@ msgstr "Виберіть, як відновити доступ, якщо ви в
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -654,8 +654,6 @@ msgstr "Віддалений доступ"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Задано"
@@ -1251,7 +1249,7 @@ msgstr "Нова роль"
 #. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
-msgstr "Запит"
+msgstr "Запит надіслано"
 
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
@@ -1265,7 +1263,7 @@ msgstr "Групи"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Заблоковані"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2904,15 +2902,14 @@ msgid "Install App"
 msgstr "Установити програму"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Замкнути екран"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
-msgstr "Перезапустити"
+msgstr "Перезавантажити"
 
 #: services/devices/pages/src/tasks.rs
 msgid "Whoever uses the device can lose what isn’t saved."
@@ -3176,6 +3173,9 @@ msgstr "Інший пристрій не відповідає."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "На іншому пристрої інша версія BYO/OS. Оновіть обидва й спробуйте ще раз."
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустити"
 
 #~ msgid "Set"
 #~ msgstr "Задано"

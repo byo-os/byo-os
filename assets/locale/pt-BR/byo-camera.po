@@ -83,8 +83,6 @@ msgstr "Flash"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "Temporizador"
@@ -92,7 +90,7 @@ msgstr "Temporizador"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "Grade"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"

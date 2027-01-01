@@ -115,11 +115,9 @@ msgstr "キーワード"
 
 #. A heading above characters that are related to this one
 #: apps/character-map/src/draw.rs
-#, fuzzy
-#| msgid "Related"
 msgctxt "characters"
 msgid "Related"
-msgstr "関連"
+msgstr "関連する文字"
 
 #~ msgid "Related"
 #~ msgstr "関連"

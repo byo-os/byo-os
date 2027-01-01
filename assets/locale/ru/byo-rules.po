@@ -297,7 +297,7 @@ msgstr "Показывает, какое правило определяет, р
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "Проверить"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "Протокол рабочего стола"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "Запущенные"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,8 +652,6 @@ msgid "Send events"
 msgstr "Отправлять события"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
 msgstr "Событие"

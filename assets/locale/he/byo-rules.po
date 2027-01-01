@@ -238,7 +238,7 @@ msgstr "נרשם ביומן בלבד"
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Blocked"
-msgstr "חסומים"
+msgstr "חסום"
 
 #. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
@@ -297,7 +297,7 @@ msgstr "מציג איזה כלל מחליט על פעולה."
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "בדיקה"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "פרוטוקול שולחן העבודה"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "פועלות"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,8 +652,6 @@ msgid "Send events"
 msgstr "שליחת אירועים"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
 msgstr "אירוע"

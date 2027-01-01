@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Testo"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Nota"
 
@@ -171,8 +172,9 @@ msgstr "Pastelli a cera"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Grigio"
+msgstr "Scala di grigi"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "Tutti i file"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "Base"
+msgstr "Di base"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,12 +623,12 @@ msgstr "Pastello"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Scuri"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
-msgstr "Salvata"
+msgstr "Salvati"
 
 #: services/pickers/src/paper.rs
 msgid "The page can’t be prepared: {error}"
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Carta"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Orientamento"
 
@@ -944,6 +945,15 @@ msgstr "Nero"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opacità"
+
+#~ msgid "Note"
+#~ msgstr "Nota"
+
+#~ msgid "Gray"
+#~ msgstr "Grigio"
+
+#~ msgid "Orientation"
+#~ msgstr "Orientamento"
 
 #~ msgid "Basic"
 #~ msgstr "Base"

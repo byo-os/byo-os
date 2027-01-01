@@ -39,11 +39,9 @@ msgstr "앱을 열 수 없습니다: {error}"
 
 #. The name of the service, above a message that something couldn’t be shared
 #: services/share/src/give.rs
-#, fuzzy
-#| msgid "Shared"
 msgctxt "noun"
 msgid "Share"
-msgstr "공유됨"
+msgstr "공유"
 
 #: services/share/src/give.rs
 msgid "Save {count} File"

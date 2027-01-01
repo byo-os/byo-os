@@ -89,7 +89,7 @@ msgstr "サーバー"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "デスクトップパソコン"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -235,11 +235,9 @@ msgstr "共有"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "インストール済み"
+msgstr "搭載容量"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -270,7 +268,7 @@ msgstr "ドライバーのバージョン"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "使用率"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -456,7 +454,7 @@ msgstr "不明なデバイス"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
-msgstr "電源"
+msgstr "電力"
 
 #: apps/device-info/src/linux.rs
 msgid "USB version"
@@ -472,8 +470,6 @@ msgid "Card manufacturer"
 msgstr "カードの製造元"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "リンク"
@@ -673,7 +669,7 @@ msgstr "使用率"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "使用中"
 
 #: apps/device-info/src/live.rs
 msgid "Available"
@@ -1056,7 +1052,7 @@ msgstr "信号強度"
 
 #: apps/device-info/src/objects.rs
 msgid "Encrypted"
-msgstr "暗号化"
+msgstr "暗号化済み"
 
 #: apps/device-info/src/objects.rs
 msgid "Current status"

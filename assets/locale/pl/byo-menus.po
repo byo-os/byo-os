@@ -91,7 +91,7 @@ msgstr "Wypełnij"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "Wyśrodkuj"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

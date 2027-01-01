@@ -39,7 +39,7 @@ msgstr "Tulisan Tangan"
 #: services/fonts/src/choice.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Dekoratif"
 
 #: services/fonts/src/choice.rs
 msgid "Symbols"

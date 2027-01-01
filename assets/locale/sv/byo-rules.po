@@ -297,7 +297,7 @@ msgstr "Visar vilken regel som avgör en åtgärd."
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "Testa"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "Skrivbordsprotokoll"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "Program som körs"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,8 +652,6 @@ msgid "Send events"
 msgstr "Skicka händelser"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
 msgstr "Händelse"

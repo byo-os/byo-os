@@ -134,11 +134,9 @@ msgstr "Cele"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "Lewy"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
 msgstr "Mono"
@@ -146,7 +144,7 @@ msgstr "Mono"
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "Środkowy"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

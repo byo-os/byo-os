@@ -167,7 +167,7 @@ msgstr "Verwijder bladwijzer"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Bladwijzer"
+msgstr "Voeg bladwijzer toe"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -347,6 +347,7 @@ msgstr "Zoals het bureaublad"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Standaard"
 
@@ -382,7 +383,7 @@ msgstr "Map Downloads"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Zoeken"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "Knoppen en tekstvelden"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Hiermee kunnen websites je thema herkennen, behalve in privévensters"
+
+#~ msgid "Standard"
+#~ msgstr "Standaard"

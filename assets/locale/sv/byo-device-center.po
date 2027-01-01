@@ -44,7 +44,7 @@ msgstr "Använd som styrplatta och tangentbord"
 #. Makes the other device play a sound so that it can be found
 #: apps/devices/src/draw.rs
 msgid "Ring"
-msgstr "Ring"
+msgstr "Spela upp ljud"
 
 #: apps/devices/src/draw.rs
 msgid "Lost Device…"

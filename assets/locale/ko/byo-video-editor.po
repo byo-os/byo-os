@@ -129,11 +129,9 @@ msgstr "세부사항 보기"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
-msgstr "여유"
+msgstr "자유 비율"
 
 #: apps/video-editor/src/draw.rs
 msgctxt "shape"
@@ -266,8 +264,6 @@ msgid "Fade out"
 msgstr "페이드 아웃"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
 msgstr "보통"
@@ -334,8 +330,6 @@ msgid "Format"
 msgstr "형식"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
 msgstr "원본"
@@ -345,8 +339,6 @@ msgid "Resolution"
 msgstr "해상도"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
 msgstr "원본"

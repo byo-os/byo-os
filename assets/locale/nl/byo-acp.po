@@ -67,8 +67,6 @@ msgid "Never Allow"
 msgstr "Sta nooit toe"
 
 #: libs/acp/src/asks.rs
-#, fuzzy
-#| msgid "Input"
 msgctxt "data"
 msgid "Input"
 msgstr "Invoer"
@@ -203,8 +201,6 @@ msgstr "De agent heeft geweigerd door te gaan"
 
 #. Someone has stopped the agent
 #: libs/acp/src/link.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "Gestopt"

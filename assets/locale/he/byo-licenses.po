@@ -7,8 +7,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/licenses/src/catalog.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "קוד"

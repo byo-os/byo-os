@@ -131,7 +131,7 @@ msgstr "Markeringen"
 #: apps/reader/src/book.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Zoeken"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -150,6 +150,7 @@ msgid "Remove Highlight"
 msgstr "Verwijder markering"
 
 #: apps/reader/src/book.rs
+msgctxt "book"
 msgid "Note"
 msgstr "Notitie"
 
@@ -182,7 +183,7 @@ msgstr "Verwijder bladwijzer"
 #: apps/reader/src/book.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Toon"
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -283,6 +284,7 @@ msgstr "Gelezen"
 
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
+msgctxt "articles"
 msgid "Saved"
 msgstr "Bewaard"
 
@@ -600,8 +602,6 @@ msgid "Tight"
 msgstr "Klein"
 
 #: apps/reader/src/settings.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "spacing"
 msgid "Normal"
 msgstr "Normaal"
@@ -670,6 +670,12 @@ msgstr "Weergave van tekst"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Open een boek in Lezer"
+
+#~ msgid "Note"
+#~ msgstr "Notitie"
+
+#~ msgid "Saved"
+#~ msgstr "Bewaard"
 
 #~ msgid "Normal"
 #~ msgstr "Normaal"

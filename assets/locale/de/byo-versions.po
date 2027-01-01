@@ -159,15 +159,11 @@ msgid "Renamed"
 msgstr "Umbenannt"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
 msgstr "Gelöscht"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
 msgstr "Hinzugefügt"

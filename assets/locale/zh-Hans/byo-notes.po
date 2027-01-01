@@ -28,7 +28,7 @@ msgstr "撤销删除"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "大标题"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -78,8 +78,6 @@ msgid "Strikethrough"
 msgstr "删除线"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "代码"

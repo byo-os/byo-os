@@ -42,7 +42,7 @@ msgstr "Якщо ви погодитеся, прогнози запитуват�
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Шукати"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "Вітер"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "Дощ"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "Одиниці"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "Температура"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "ПнЗх"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "Штиль"
@@ -439,6 +439,12 @@ msgstr "Сьогодні від {low} до {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Завтра від {low} до {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Дощ"
+
+#~ msgid "Temperature"
+#~ msgstr "Температура"
 
 #~ msgid "Calm"
 #~ msgstr "Штиль"

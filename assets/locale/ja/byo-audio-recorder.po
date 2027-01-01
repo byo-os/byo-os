@@ -45,8 +45,8 @@ msgstr "オーディオレコーダー"
 msgid "Export"
 msgstr "書き出す"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "録音"
 
@@ -89,8 +89,6 @@ msgstr "マイクを待っています…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "録音中"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "トリム中…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "録音を停止"
 
@@ -239,6 +238,12 @@ msgstr "このアプリの録音ではありません"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "何も残りません"
+
+#~ msgid "Record"
+#~ msgstr "録音"
+
+#~ msgid "Stop Recording"
+#~ msgstr "録音を停止"
 
 #~ msgid "Recording"
 #~ msgstr "録音中"

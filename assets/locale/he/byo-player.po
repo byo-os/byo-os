@@ -37,7 +37,7 @@ msgstr "מהירות רגילה"
 
 #: apps/player/src/draw.rs
 msgid "Repeat"
-msgstr "חזרה"
+msgstr "השמעה חוזרת"
 
 #: apps/player/src/draw.rs
 msgid "Full Screen"

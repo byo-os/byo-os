@@ -49,11 +49,9 @@ msgid "Minefield"
 msgstr "マインフィールド"
 
 #: apps/minefield/src/draw.rs
-#, fuzzy
-#| msgid "Level"
 msgctxt "game"
 msgid "Level"
-msgstr "残量"
+msgstr "レベル"
 
 #: apps/minefield/src/draw.rs
 msgid "Best Times"

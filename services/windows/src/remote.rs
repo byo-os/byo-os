@@ -9,7 +9,7 @@ use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::page::cut;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::Daemon;
 use crate::window::{Mode, Window, length};
@@ -70,7 +70,7 @@ impl Remote {
     fn label(&self) -> String {
         let name = match &*self.computer {
             // Translators: Stands in for the name of another computer
-            "" => tr!("Remote"),
+            "" => trc!("computer", "Remote"),
             name => name,
         };
         cut(name, LETTERS)

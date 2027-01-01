@@ -805,7 +805,7 @@ msgstr "I fönster"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Flytande"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1019,7 +1019,7 @@ msgstr "Utgång"
 #. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Input"
-msgstr "Inmatning"
+msgstr "Ingång"
 
 #: apps/preferences/src/hardware.rs
 #: apps/preferences/src/pages.rs
@@ -1252,7 +1252,7 @@ msgstr "Tona och zooma"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Blekt"
+msgstr "Tona in och ut"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1806,7 +1806,7 @@ msgstr "Visa innehållet"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Sökning"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2209,8 +2209,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "skärm skärmar bildskärm bildskärmar upplösning placering"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Ström"
@@ -2408,7 +2406,7 @@ msgstr "sandlåda begränsa filer nätverk åtkomst appar"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Lås skärmen"
+msgstr "Låsskärm"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4027,8 +4025,6 @@ msgstr "Vila vid nätdrift"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
 msgstr "Vila"
@@ -4057,11 +4053,9 @@ msgstr "Välj mapp …"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "Starta"
+msgstr "Start"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4179,11 +4173,11 @@ msgstr "Kinesiska, traditionell"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Japanese"
-msgstr "Japanskt"
+msgstr "Japanska"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Korean"
-msgstr "Koreanskt"
+msgstr "Koreanska"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Romaji"
@@ -4246,7 +4240,7 @@ msgstr "Stannar på skärmen även om ingen text kan skrivas in"
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Visa"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4366,7 +4360,7 @@ msgstr "Ett datortangentbord för musen eller en pekskärm"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Stationär dator"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4516,7 +4510,7 @@ msgstr "Behåll"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Återställ"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4775,11 +4769,9 @@ msgid "Unpair…"
 msgstr "Ta bort parkoppling …"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "Gå med"
+msgstr "Anslut"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4863,11 +4855,9 @@ msgstr "Spelkontroll"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Surfplatta"
+msgstr "Ritplatta"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4961,8 +4951,6 @@ msgstr "Texten visas medan du talar om datorn är tillräckligt snabb, annars ef
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Modell"
@@ -4995,11 +4983,9 @@ msgstr "Inte installerad"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "Exempel"
+msgstr "Ljudprov"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5192,7 +5178,7 @@ msgstr "VPN-filer"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Inmatning"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5242,13 +5228,13 @@ msgstr "Ordning"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Synlig"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Dold"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

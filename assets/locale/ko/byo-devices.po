@@ -368,7 +368,7 @@ msgstr "이름 없는 기기"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "알 수 없는 사람"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -420,11 +420,9 @@ msgstr "화면을 잠금"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "다시 시작됨"
+msgstr "다시 시작함"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

@@ -347,6 +347,7 @@ msgstr "Como na área de trabalho"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Padrão"
 
@@ -382,7 +383,7 @@ msgstr "Pasta Downloads"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Busca"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "Botões e campos de texto"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Permite que os sites detectem seu tema, exceto em janelas privadas"
+
+#~ msgid "Standard"
+#~ msgstr "Padrão"

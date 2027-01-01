@@ -74,7 +74,7 @@ msgstr "Рукописні"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Акцидентні"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -294,7 +294,7 @@ msgstr "Латиниця"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "Грецька"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -309,12 +309,12 @@ msgstr "Вірменська"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "Єврейська"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "Арабська"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -370,9 +370,9 @@ msgid "Sinhala"
 msgstr "Сингальська"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
-msgstr "Тайська"
+msgstr "Тайське письмо"
 
 #. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
@@ -414,12 +414,12 @@ msgstr "Монгольська"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "Японська"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "Корейська"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -433,7 +433,7 @@ msgstr "Китайська, традиційна"
 
 #: apps/font-book/src/fonts.rs
 msgid "Yi"
-msgstr "Ї"
+msgstr "Письмо ї"
 
 #: apps/font-book/src/texts.rs
 msgid "English: fox"
@@ -555,6 +555,10 @@ msgstr "Арабська"
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "Гінді"
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "Тайська"
 
 #: apps/font-book/src/texts.rs
 msgid "Japanese"

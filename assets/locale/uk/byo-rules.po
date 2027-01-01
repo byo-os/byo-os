@@ -47,7 +47,7 @@ msgstr "Активність"
 #. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
-msgstr "Перевірити"
+msgstr "Перевірка"
 
 #: apps/rules/src/draw.rs
 msgid "Incoming Connections"
@@ -146,7 +146,7 @@ msgstr "Виконується"
 #. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
-msgstr "Не працює"
+msgstr "Не запущено"
 
 #: apps/rules/src/draw.rs
 msgid "In system.toml"
@@ -297,7 +297,7 @@ msgstr "Показує, яке правило визначає дію."
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "Перевірити"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "Протокол робочого стола"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "Запущені"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,8 +652,6 @@ msgid "Send events"
 msgstr "Надсилати події"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
 msgstr "Подія"

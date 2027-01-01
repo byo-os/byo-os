@@ -76,6 +76,7 @@ msgstr "Потребує доопрацювання"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Без перекладу"
 
@@ -182,7 +183,7 @@ msgstr "{number} із {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Показувати"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "За абеткою"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "Сортування"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Без перекладу"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,8 +238,6 @@ msgstr "Новий переклад…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
 msgstr "Оригінал"
@@ -251,6 +254,7 @@ msgstr "Попередній оригінал"
 msgid "Context: {context}"
 msgstr "Контекст: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -473,11 +477,9 @@ msgstr "Форми множини неприпустимі"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
-msgstr "Переклад тексту"
+msgstr "Перекладач"
 
 #: apps/translations/src/settings.rs
 msgid "Your name and email are saved in files that have a field for the last translator"

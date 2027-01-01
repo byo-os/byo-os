@@ -131,7 +131,7 @@ msgstr "Wyróżnienia"
 #: apps/reader/src/book.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Wyszukiwanie"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -150,6 +150,7 @@ msgid "Remove Highlight"
 msgstr "Usuń wyróżnienie"
 
 #: apps/reader/src/book.rs
+msgctxt "book"
 msgid "Note"
 msgstr "Notatka"
 
@@ -182,7 +183,7 @@ msgstr "Usuń zakładkę"
 #: apps/reader/src/book.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Pokaż"
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -283,6 +284,7 @@ msgstr "Przeczytane"
 
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
+msgctxt "articles"
 msgid "Saved"
 msgstr "Zachowane"
 
@@ -590,7 +592,7 @@ msgstr "Ręcznie"
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
-msgstr "Odczytywanie"
+msgstr "Czytanie"
 
 #: apps/reader/src/settings.rs
 msgid "Line spacing"
@@ -602,8 +604,6 @@ msgid "Tight"
 msgstr "Ciasny"
 
 #: apps/reader/src/settings.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "spacing"
 msgid "Normal"
 msgstr "Normalny"
@@ -672,6 +672,12 @@ msgstr "Wygląd tekstu"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Otwórz książkę w Czytniku"
+
+#~ msgid "Note"
+#~ msgstr "Notatka"
+
+#~ msgid "Saved"
+#~ msgstr "Zachowane"
 
 #~ msgid "Normal"
 #~ msgstr "Normalny"

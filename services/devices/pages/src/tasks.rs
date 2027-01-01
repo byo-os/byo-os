@@ -51,8 +51,8 @@ pub static TASKS: [Task; 6] = [
     },
     Task {
         name: "restart",
-        label: tr_later!("Restart"),
-        title: tr_later!("Restart"),
+        label: tr_later!("computer", "Restart"),
+        title: tr_later!("computer", "Restart"),
         warning: Some(tr_later!(
             "Whoever uses the device can lose what isn’t saved."
         )),

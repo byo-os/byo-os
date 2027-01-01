@@ -179,7 +179,7 @@ msgstr "लेंस"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "एक्सपोज़र समय"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -361,11 +361,9 @@ msgid "Cool"
 msgstr "ठंडा"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
-msgstr "फ़ेड"
+msgstr "फीका"
 
 #. A filter for photos
 #: apps/photos/src/look.rs
@@ -388,11 +386,9 @@ msgstr "सीपिया"
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
-msgstr "पुस्तकालय"
+msgstr "लाइब्रेरी"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
 msgstr "संपादित"

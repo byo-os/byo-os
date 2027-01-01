@@ -36,6 +36,7 @@ msgid "and {count} more"
 msgid_plural "and {count} more"
 msgstr[0] "和其他 {count} 個"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -105,6 +106,7 @@ msgstr "選擇資料夾"
 msgid "Choose"
 msgstr "選擇"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -632,8 +634,6 @@ msgstr[0] "{count} 個檔案"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
 msgstr "修改時間"
@@ -651,8 +651,6 @@ msgstr "位置"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
 msgstr "原始檔案"
@@ -749,15 +747,11 @@ msgid "The service that creates archives isn’t running"
 msgstr "製作壓縮檔的服務未執行"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "已鎖定"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
 msgstr "可執行"

@@ -78,7 +78,7 @@ msgstr "Matcha fönsterstorlek"
 #. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
-msgstr "Visa endast"
+msgstr "Endast visning"
 
 #: apps/remote-desktop/src/draw.rs
 #: apps/remote-desktop/src/main.rs
@@ -136,7 +136,7 @@ msgstr "Anslut via SSH"
 #: apps/remote-desktop/src/draw.rs
 #: apps/remote-desktop/src/viewer.rs
 msgid "View only"
-msgstr "Visa endast"
+msgstr "Endast visning"
 
 #: apps/remote-desktop/src/draw.rs
 msgid "Remove “{name}”?"

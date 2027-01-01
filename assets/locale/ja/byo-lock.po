@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "スリープ"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "再起動"
 
@@ -216,11 +217,9 @@ msgstr "このコンピューターではパスワードを確認できません
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "ロック"
+msgstr "ロック画面"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "試行回数が多すぎます。パスワードを入力してくださ
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "画面をロック"
+msgstr "ロック画面"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "16桁以下にしてください。"
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "このPINは簡単に推測されます。"
+
+#~ msgid "Restart"
+#~ msgstr "再起動"
 
 #~ msgid "Lock"
 #~ msgstr "ロック"

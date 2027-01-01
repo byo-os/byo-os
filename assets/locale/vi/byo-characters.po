@@ -53,9 +53,6 @@ msgid "Math"
 msgstr "Toán học"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
 msgstr "Tiền tệ"
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "Ký hiệu toán học"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Ký hiệu tiền tệ"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "Ký hiệu bổ nghĩa"
 
@@ -223,11 +225,9 @@ msgstr "Ký hiệu"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
-msgstr "Khoảng trắng"
+msgstr "Dấu cách"
 
 #: services/characters/src/details.rs
 msgid "Line separator"
@@ -260,7 +260,7 @@ msgstr "Vàng"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Sáng"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "Sáng vừa"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Trung bình"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "Tối vừa"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Tối"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

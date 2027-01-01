@@ -150,7 +150,7 @@ msgstr "Wszystkie osoby, z którymi masz kontakt, mają już ten folder."
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "Udostępnij"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

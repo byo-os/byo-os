@@ -38,7 +38,7 @@ msgstr "Gravar"
 #. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
-msgstr "Captura"
+msgstr "Capturar"
 
 #: services/capture/src/draw.rs
 msgid "Capture in {seconds} s"
@@ -58,8 +58,6 @@ msgstr "Outra Pasta…"
 
 #. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "Temporizador"

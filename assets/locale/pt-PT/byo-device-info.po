@@ -90,7 +90,7 @@ msgstr "Servidor"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Computador de secretária"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,11 +236,9 @@ msgstr "Partilhada"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Instalado"
+msgstr "Instalada"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -271,7 +269,7 @@ msgstr "Versão do controlador"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Em utilização"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -473,8 +471,6 @@ msgid "Card manufacturer"
 msgstr "Fabricante da placa"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "Ligação"
@@ -675,7 +671,7 @@ msgstr "Utilização"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Em utilização"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

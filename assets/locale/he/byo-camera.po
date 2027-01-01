@@ -83,8 +83,6 @@ msgstr "פלאש"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "טיימר"
@@ -92,7 +90,7 @@ msgstr "טיימר"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "קווי רשת"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -104,7 +102,7 @@ msgstr "בשמירה…"
 
 #: apps/camera/src/draw.rs
 msgid "Starting…"
-msgstr "בהתחלה…"
+msgstr "בהפעלה…"
 
 #: apps/camera/src/draw.rs
 msgid "Camera Unavailable"

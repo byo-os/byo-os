@@ -25,7 +25,7 @@ msgstr "부서"
 #. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
-msgstr "직업"
+msgstr "직함"
 
 #: services/contacts/src/contact.rs
 msgid "Birthday: {date}"

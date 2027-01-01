@@ -90,7 +90,7 @@ msgstr "Server"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Computer fisso"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,11 +236,9 @@ msgstr "Condivisa"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Installato"
+msgstr "Installata"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -271,7 +269,7 @@ msgstr "Versione del driver"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Utilizzo"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -473,11 +471,9 @@ msgid "Card manufacturer"
 msgstr "Produttore della scheda"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
-msgstr "Link"
+msgstr "Collegamento"
 
 #: apps/device-info/src/linux.rs
 msgid "Trackpad"
@@ -540,13 +536,13 @@ msgstr "In carica"
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Discharging"
-msgstr "In uso"
+msgstr "In scarica"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Full"
-msgstr "Carica"
+msgstr "Carica al massimo"
 
 #: apps/device-info/src/linux.rs
 msgid "Battery ({name})"
@@ -675,7 +671,7 @@ msgstr "Uso"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "In uso"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

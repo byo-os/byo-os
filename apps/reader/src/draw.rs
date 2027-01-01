@@ -219,7 +219,11 @@ fn places(app: &App) -> Vec<Place> {
         // Translators: The list of articles that weren’t read yet
         fixed(Choice::Unread, tr!("Unread"), "sf:tray fd:mail-unread"),
         // Translators: The articles that someone has saved for later
-        fixed(Choice::Saved, tr!("Saved"), "sf:bookmark fd:user-bookmarks"),
+        fixed(
+            Choice::Saved,
+            trc!("articles", "Saved"),
+            "sf:bookmark fd:user-bookmarks",
+        ),
         fixed(Choice::Books, tr!("Books"), BOOK),
     ];
     if app.store.subs().is_empty() {
@@ -392,7 +396,7 @@ fn title(app: &App) -> String {
     match &app.choice {
         Choice::Today => tr!("Today").into(),
         Choice::Unread => tr!("Unread").into(),
-        Choice::Saved => tr!("Saved").into(),
+        Choice::Saved => trc!("articles", "Saved").into(),
         Choice::Books => tr!("Books").into(),
         Choice::Folder(name) => name.clone(),
         Choice::Feed(id) => app

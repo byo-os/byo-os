@@ -152,6 +152,7 @@ msgstr ""
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr ""
 
@@ -369,6 +370,7 @@ msgid "Seeding"
 msgstr ""
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr ""
 

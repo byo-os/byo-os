@@ -110,7 +110,7 @@ msgstr "Воспроизвести или приостановить"
 #: apps/trackpad/src/keys.rs
 msgctxt "key"
 msgid "Next"
-msgstr "Далее"
+msgstr "Вперед"
 
 #: apps/trackpad/src/keys.rs
 msgctxt "key"

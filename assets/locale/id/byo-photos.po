@@ -178,7 +178,7 @@ msgstr "Lensa"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Waktu pajanan"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -360,8 +360,6 @@ msgid "Cool"
 msgstr "Sejuk"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "Pudar"
@@ -390,8 +388,6 @@ msgid "Library"
 msgstr "Perpustakaan"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
 msgstr "Diedit"

@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Gelezen"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Met vlag"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,8 +134,6 @@ msgid "Archive"
 msgstr "Archiveer"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
 msgstr "Spam"
@@ -285,11 +283,9 @@ msgstr "Aan: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Gelezen"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
 msgstr "Ongelezen"
@@ -797,8 +793,6 @@ msgstr "Je hebt eerder een ander certificaat vertrouwd. Ga niet door, tenzij je 
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Handtekening"
@@ -814,6 +808,10 @@ msgstr "Mail van {address} wordt van deze computer verwijderd, ook wijzigingen d
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Verwijder ook het bewaarde wachtwoord"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Met vlag"
 
 #~ msgid "Junk"
 #~ msgstr "Spam"

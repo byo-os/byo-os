@@ -148,7 +148,7 @@ msgstr "Tout votre entourage connecté a déjà ce dossier."
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "Partager"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

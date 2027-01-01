@@ -211,7 +211,7 @@ msgid "Back"
 msgstr "Quay lại"
 
 msgid "Forward"
-msgstr "Chuyển tiếp"
+msgstr "Tiến"
 
 msgid "Next"
 msgstr "Tiếp theo"

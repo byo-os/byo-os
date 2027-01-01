@@ -813,7 +813,7 @@ msgstr "في النوافذ"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "عائمة"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1826,7 +1826,7 @@ msgstr "إظهار المحتويات"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "البحث"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2237,8 +2237,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "شاشة شاشات دقة ترتيب"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "الطاقة"
@@ -2436,7 +2434,7 @@ msgstr "عزل صندوق معزول تقييد ملفات شبكة وصول ت�
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "قفل الشاشة"
+msgstr "شاشة القفل"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4075,11 +4073,9 @@ msgstr "الإسبات عند التوصيل بالكهرباء"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "إسبات"
+msgstr "الإسبات"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4105,11 +4101,9 @@ msgstr "اختيار مجلد…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "بدء"
+msgstr "البدء"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4294,7 +4288,7 @@ msgstr "تبقى على الشاشة، حتى إذا لم يكن هناك ما �
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "إظهار"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4414,7 +4408,7 @@ msgstr "لوحة مفاتيح كمبيوتر للماوس أو لشاشة لمس
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "كمبيوتر مكتبي"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4568,7 +4562,7 @@ msgstr "احتفاظ"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "استعادة"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4827,8 +4821,6 @@ msgid "Unpair…"
 msgstr "إلغاء الإقران…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
 msgstr "انضمام"
@@ -4915,11 +4907,9 @@ msgstr "وحدة تحكم بالألعاب"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "جهاز لوحي"
+msgstr "لوح رسم"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -5013,11 +5003,9 @@ msgstr "يظهر النص أثناء تحدثك إذا كان الكمبيوتر
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
-msgstr "الطراز"
+msgstr "النموذج"
 
 #: apps/preferences/src/speech.rs
 msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
@@ -5047,11 +5035,9 @@ msgstr "غير مثبت"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "العينة"
+msgstr "عينة صوتية"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5244,7 +5230,7 @@ msgstr "ملفات VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "الإدخال"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5294,13 +5280,13 @@ msgstr "الترتيب"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "إظهار"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "إخفاء"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

@@ -83,8 +83,6 @@ msgstr "Lampu Kilat"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "Timer"
@@ -92,7 +90,7 @@ msgstr "Timer"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "Kisi"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"

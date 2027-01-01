@@ -40,11 +40,9 @@ msgstr "Die App konnte nicht geöffnet werden: {error}"
 
 #. The name of the service, above a message that something couldn’t be shared
 #: services/share/src/give.rs
-#, fuzzy
-#| msgid "Shared"
 msgctxt "noun"
 msgid "Share"
-msgstr "Gemeinsam genutzt"
+msgstr "Teilen"
 
 #: services/share/src/give.rs
 msgid "Save {count} File"

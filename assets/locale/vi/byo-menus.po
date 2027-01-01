@@ -91,7 +91,7 @@ msgstr "Lấp đầy"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "Căn giữa"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

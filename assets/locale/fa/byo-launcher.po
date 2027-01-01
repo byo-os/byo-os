@@ -31,8 +31,6 @@ msgid "Office"
 msgstr "اداری"
 
 #: apps/launcher/src/draw.rs
-#, fuzzy
-#| msgid "Graphics"
 msgctxt "apps"
 msgid "Graphics"
 msgstr "گرافیک"
@@ -61,11 +59,9 @@ msgstr "ابزارها"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
-#, fuzzy
-#| msgid "Pinned"
 msgctxt "apps"
 msgid "Pinned"
-msgstr "سنجاق‌شده"
+msgstr "سنجاق‌شده‌ها"
 
 #. The folder with all files of a person
 #: apps/launcher/src/draw.rs

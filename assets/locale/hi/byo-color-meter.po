@@ -86,11 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} पिक्सेल"
 
 #: apps/color-meter/src/draw.rs
-#, fuzzy
-#| msgid "Aperture"
 msgctxt "size"
 msgid "Aperture"
-msgstr "अपर्चर"
+msgstr "सैंपल का क्षेत्र"
 
 #: apps/color-meter/src/draw.rs
 msgid "Format"

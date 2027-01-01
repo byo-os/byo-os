@@ -43,8 +43,9 @@ msgid "Text"
 msgstr "Текст"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
-msgstr "Заметка"
+msgstr "Примечание"
 
 #: services/pickers/src/annotate.rs
 msgctxt "mark"
@@ -171,8 +172,9 @@ msgstr "Мелки"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Серый"
+msgstr "Оттенки серого"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "Все файлы"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "Обычный"
+msgstr "Основные"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "Пастель"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Темные"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Бумага"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Ориентация"
 
@@ -946,6 +947,15 @@ msgstr "Черный"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Непрозрачность"
+
+#~ msgid "Note"
+#~ msgstr "Заметка"
+
+#~ msgid "Gray"
+#~ msgstr "Серый"
+
+#~ msgid "Orientation"
+#~ msgstr "Ориентация"
 
 #~ msgid "Basic"
 #~ msgstr "Обычный"

@@ -7,8 +7,6 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/licenses/src/catalog.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Mã"
@@ -257,7 +255,7 @@ msgstr "Phạm vi công cộng"
 #. A kind of software licenses that allow almost everything
 #: apps/licenses/src/spdx.rs
 msgid "Permissive"
-msgstr "Dễ dãi"
+msgstr "Thoáng"
 
 #: apps/licenses/src/spdx.rs
 msgid "Weak copyleft"

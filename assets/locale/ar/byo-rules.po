@@ -297,7 +297,7 @@ msgstr "يوضح القاعدة التي تحسم إجراءً ما."
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "اختبار"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "بروتوكول سطح المكتب"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "قيد التشغيل"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,8 +652,6 @@ msgid "Send events"
 msgstr "إرسال الأحداث"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
 msgstr "الحدث"

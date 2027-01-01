@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Текст"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Примітка"
 
@@ -171,8 +172,9 @@ msgstr "Крейди"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Сірий"
+msgstr "Відтінки сірого"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "Усі файли"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "Звичайний"
+msgstr "Основні"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "Пастель"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Темні"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Папір"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Орієнтація"
 
@@ -946,6 +947,15 @@ msgstr "Чорний"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Непрозорість"
+
+#~ msgid "Note"
+#~ msgstr "Примітка"
+
+#~ msgid "Gray"
+#~ msgstr "Сірий"
+
+#~ msgid "Orientation"
+#~ msgstr "Орієнтація"
 
 #~ msgid "Basic"
 #~ msgstr "Звичайний"

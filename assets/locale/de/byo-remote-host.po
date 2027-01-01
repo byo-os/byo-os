@@ -9,7 +9,7 @@ msgstr ""
 #. Stands in for the name of a screen that is shown on another computer
 #: services/remote-host/src/agent.rs
 msgid "Remote"
-msgstr "Entfernt"
+msgstr "Entfernter Bildschirm"
 
 #: services/remote-host/src/agent.rs
 msgid "Screen {number}"

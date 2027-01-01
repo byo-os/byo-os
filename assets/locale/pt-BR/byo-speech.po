@@ -32,11 +32,9 @@ msgstr "O formato de áudio {other} não é compatível."
 
 #. The name of the service that reads text aloud
 #: services/speech/src/service.rs
-#, fuzzy
-#| msgid "Speech"
 msgctxt "reading aloud"
 msgid "Speech"
-msgstr "Fala"
+msgstr "Leitura em Voz Alta"
 
 #: services/speech/src/service.rs
 msgid "There is no voice for {language}."
@@ -49,7 +47,7 @@ msgstr "Não é possível ler o texto em voz alta"
 #. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
-msgstr "Falando"
+msgstr "Lendo em voz alta"
 
 #: services/speech/src/service.rs
 msgid "Slower"

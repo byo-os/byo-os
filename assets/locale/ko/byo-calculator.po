@@ -67,7 +67,7 @@ msgstr "선택한 결과 복사"
 
 #: apps/calculator/src/draw.rs
 msgid "Clear History"
-msgstr "방문 기록 지우기"
+msgstr "기록 지우기"
 
 #: apps/calculator/src/draw.rs
 msgctxt "menu"
@@ -82,7 +82,7 @@ msgstr "불러오기"
 #: apps/calculator/src/draw.rs
 msgctxt "math"
 msgid "Add"
-msgstr ""
+msgstr "더하기"
 
 #. Subtracts what is shown from the number in the memory
 #: apps/calculator/src/draw.rs
@@ -91,7 +91,7 @@ msgstr "빼기"
 
 #: apps/calculator/src/draw.rs
 msgid "History"
-msgstr "방문 기록"
+msgstr "기록"
 
 #: apps/calculator/src/draw.rs
 msgctxt "menu"

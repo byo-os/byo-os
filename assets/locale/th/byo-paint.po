@@ -337,11 +337,9 @@ msgstr "เปิดไฟล์ไม่ได้"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "ปานกลาง"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "สูง"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "แม่นยำ"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "คล้ายกัน"
+msgstr "สีใกล้เคียง"
 
 #~ msgid "High"
 #~ msgstr "สูง"

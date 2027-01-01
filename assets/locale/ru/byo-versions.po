@@ -158,21 +158,17 @@ msgstr "Не отслеживается"
 #. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
-msgstr "Переименовано"
+msgstr "Переименован"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
-msgstr "Удаленные"
+msgstr "Удален"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
-msgstr "Добавлено"
+msgstr "Добавлен"
 
 #: services/versions/src/state.rs
 msgid "Conflict"

@@ -337,11 +337,9 @@ msgstr "फ़ाइल नहीं खोली जा सकी"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "मध्यम"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "उच्च"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "सटीक"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "मिलते-जुलते शब्द"
+msgstr "मिलते-जुलते"
 
 #~ msgid "High"
 #~ msgstr "उच्च"

@@ -31,7 +31,7 @@ msgstr "Şehir"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "İl veya eyalet"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "Ülke"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "Telefon"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "Adres"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -260,24 +260,18 @@ msgid "Call"
 msgstr "Ara"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
-msgstr "Mail"
+msgstr "E-posta"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
 msgstr "Harita"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
 msgstr "Mesaj"
@@ -293,16 +287,15 @@ msgid "Birthday"
 msgstr "Doğum günü"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Notlar"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
-msgstr "Mail"
+msgstr "E-posta Gönder"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -396,6 +389,9 @@ msgstr "Varsayılan adres defteri"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "Adres defteri seçili değilse yeni kişiler için"
+
+#~ msgid "Notes"
+#~ msgstr "Notlar"
 
 #~ msgid "Mail"
 #~ msgstr "Mail"

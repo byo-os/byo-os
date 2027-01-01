@@ -127,7 +127,7 @@ msgstr "已結束"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "已完成"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -161,8 +161,6 @@ msgstr "{used}，共 {total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
 msgstr "加入佇列"
@@ -361,11 +359,9 @@ msgid "The terminal output is no longer available"
 msgstr "終端機輸出已無法使用"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
-msgstr "已完成"
+msgstr "已結束"
 
 #: apps/agents/src/stage.rs
 msgid "Exited with status {code}"
@@ -391,8 +387,6 @@ msgstr "失敗"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "已停止"
@@ -577,6 +571,7 @@ msgstr "在瀏覽器中打開"
 msgid "Don’t Open"
 msgstr "不打開"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

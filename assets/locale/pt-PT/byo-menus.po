@@ -91,7 +91,7 @@ msgstr "Preencher ecrã"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "Centrar"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

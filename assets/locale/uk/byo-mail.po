@@ -223,6 +223,7 @@ msgstr "Перемістити в «Спам»"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Перемістити"
 
@@ -466,6 +467,9 @@ msgstr "Облікового запису, з якого його написан
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Лист надіслано, але не вдалося додати до папки «Надіслані»: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Перемістити"
 
 #~ msgid "Sent"
 #~ msgstr "Надіслано"

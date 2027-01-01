@@ -358,7 +358,7 @@ msgstr "Chọn cách lấy lại quyền truy cập nếu bạn mất tất cả
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Đã xong"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -650,8 +650,6 @@ msgstr "Truy cập từ xa"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Đã đặt"
@@ -1261,7 +1259,7 @@ msgstr "Nhóm"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Đã chặn"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2894,13 +2892,12 @@ msgid "Install App"
 msgstr "Cài đặt ứng dụng"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Khóa màn hình"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Khởi động lại"
 
@@ -3166,6 +3163,9 @@ msgstr "Thiết bị kia không phản hồi."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Thiết bị kia có phiên bản BYO/OS khác. Hãy cập nhật cả hai rồi thử lại."
+
+#~ msgid "Restart"
+#~ msgstr "Khởi động lại"
 
 #~ msgid "Set"
 #~ msgstr "Đã đặt"

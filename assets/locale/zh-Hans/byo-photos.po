@@ -178,11 +178,11 @@ msgstr "镜头"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "曝光时间"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "取样区域"
+msgstr "光圈"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -360,8 +360,6 @@ msgid "Cool"
 msgstr "冷色"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "褪色"
@@ -387,11 +385,9 @@ msgstr "棕褐色"
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
-msgstr "图书馆"
+msgstr "图库"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
 msgstr "已编辑"

@@ -74,6 +74,7 @@ msgstr ""
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr ""
 
@@ -200,6 +201,10 @@ msgstr ""
 msgid "Sort"
 msgstr ""
 
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr ""
+
 #. The state of a text
 #: apps/translations/src/draw.rs
 msgid "Translated"
@@ -247,6 +252,7 @@ msgstr ""
 msgid "Context: {context}"
 msgstr ""
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"

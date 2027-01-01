@@ -127,7 +127,7 @@ msgstr "종료됨"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "완료됨"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -161,11 +161,9 @@ msgstr "{total} 중 {used}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
-msgstr "대기열"
+msgstr "대기열에 추가"
 
 #: apps/agents/src/draw.rs
 msgid "Add Agent"
@@ -361,11 +359,9 @@ msgid "The terminal output is no longer available"
 msgstr "터미널 출력을 더 이상 사용할 수 없습니다"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
-msgstr "완료됨"
+msgstr "종료됨"
 
 #: apps/agents/src/stage.rs
 msgid "Exited with status {code}"
@@ -391,8 +387,6 @@ msgstr "실패"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "중단됨"
@@ -577,6 +571,7 @@ msgstr "브라우저에서 열기"
 msgid "Don’t Open"
 msgstr "열지 않음"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

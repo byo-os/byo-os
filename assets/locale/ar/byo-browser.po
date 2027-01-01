@@ -351,6 +351,7 @@ msgstr "مطابقة سطح المكتب"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "قياسي"
 
@@ -386,7 +387,7 @@ msgstr "مجلد التنزيلات"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "البحث"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -423,3 +424,6 @@ msgstr "الأزرار وحقول النص"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "يسمح لمواقع الويب باكتشاف السمة التي تستخدمها، إلا في النوافذ الخاصة"
+
+#~ msgid "Standard"
+#~ msgstr "قياسي"

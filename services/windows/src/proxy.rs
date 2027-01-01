@@ -11,8 +11,8 @@ use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
 use byo_kit::out::{flag as set, val};
 use byo_kit::page::{Page, shorten};
-use byo_kit::tr;
 use byo_kit::uri;
+use byo_kit::{tr, trc};
 
 use crate::manager::seat_prop;
 use crate::window::{Point, Window};
@@ -316,7 +316,7 @@ impl Daemon {
             title => title,
         };
         let edited = if flag(props, "edited") {
-            tr!("Edited")
+            trc!("document", "Edited")
         } else {
             ""
         };

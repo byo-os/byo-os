@@ -148,7 +148,7 @@ msgstr "Iedereen met wie je verbonden bent, heeft deze map al."
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "Deel"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

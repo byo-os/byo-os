@@ -45,8 +45,8 @@ msgstr "רשמקול"
 msgid "Export"
 msgstr "ייצוא"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "הקלטה"
 
@@ -89,8 +89,6 @@ msgstr "בהמתנה למיקרופון…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "בהקלטה"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "בקיצוץ…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "עצירת ההקלטה"
 
@@ -239,6 +238,12 @@ msgstr "לא הוקלט ביישום הזה"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "לא יישאר דבר"
+
+#~ msgid "Record"
+#~ msgstr "הקלטה"
+
+#~ msgid "Stop Recording"
+#~ msgstr "עצירת ההקלטה"
 
 #~ msgid "Recording"
 #~ msgstr "בהקלטה"

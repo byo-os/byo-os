@@ -967,10 +967,8 @@ msgid "Reminders"
 msgstr ""
 
 #. What kind of app it is
-#. An item in the menu of an app’s icon
 #: apps/reminders/app.toml
-#: apps/task-manager/app.toml
-msgid "Tasks"
+msgid "To-Do Lists"
 msgstr ""
 
 #. What an app is for
@@ -1162,6 +1160,11 @@ msgstr ""
 #. An item in the menu of an app’s icon
 #: apps/task-manager/app.toml
 msgid "Energy"
+msgstr ""
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
 msgstr ""
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added

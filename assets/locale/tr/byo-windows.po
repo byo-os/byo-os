@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "Menü Çubuğu"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
 msgstr "Düzenlendi"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "Uzak"
+msgstr "Uzak bilgisayar"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "{screen} Ekranına Taşı"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Masaüstü {number}"
+
+#~ msgid "Edited"
+#~ msgstr "Düzenlendi"
+
+#~ msgid "Remote"
+#~ msgstr "Uzak"
 
 #~ msgid "Zoom"
 #~ msgstr "Büyüt veya küçült"

@@ -223,6 +223,7 @@ msgstr "移到垃圾郵件"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "移動"
 
@@ -464,6 +465,9 @@ msgstr "撰寫此郵件所用的帳號已不存在。"
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "郵件已寄出，但無法加入「寄件備份」資料夾：{reason}"
+
+#~ msgid "Move"
+#~ msgstr "移動"
 
 #~ msgid "Sent"
 #~ msgstr "已傳送"

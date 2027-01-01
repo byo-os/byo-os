@@ -65,6 +65,7 @@ msgid "Sleep"
 msgstr ""
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr ""
 

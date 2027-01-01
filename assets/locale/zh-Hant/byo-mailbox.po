@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "已讀"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "已標旗"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,8 +134,6 @@ msgid "Archive"
 msgstr "封存"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
 msgstr "垃圾郵件"
@@ -285,14 +283,12 @@ msgstr "收件人：{people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "標示為已讀"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "未讀"
+msgstr "標示為未讀"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -654,7 +650,7 @@ msgstr "新郵件通知"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "正在讀取"
+msgstr "閱讀"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -788,8 +784,6 @@ msgstr "你先前信任的是另一個憑證。除非你知道它已更換，否
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "簽名"
@@ -805,6 +799,10 @@ msgstr "來自 {address} 的郵件將會從這部電腦刪除，包括尚未傳�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "同時刪除已儲存的密碼"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "已標旗"
 
 #~ msgid "Junk"
 #~ msgstr "垃圾郵件"

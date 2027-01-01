@@ -167,7 +167,7 @@ msgstr "Lesezeichen entfernen"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Lesezeichen"
+msgstr "Lesezeichen hinzufügen"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -347,6 +347,7 @@ msgstr "Wie das Thema"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Standard"
 
@@ -382,7 +383,7 @@ msgstr "Ordner „Downloads“"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Suche"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "Schaltflächen und Textfelder"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Websites können so dein Thema erkennen, außer in privaten Fenstern"
+
+#~ msgid "Standard"
+#~ msgstr "Standard"

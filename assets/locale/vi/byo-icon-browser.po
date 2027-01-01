@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "Thiên nhiên"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "Người"
 
@@ -74,7 +75,7 @@ msgstr "Văn bản"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "Thời gian"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -212,11 +213,9 @@ msgstr "Kích cỡ thông dụng"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
-msgstr "Mức sử dụng"
+msgstr "Cách dùng"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Source"
@@ -227,8 +226,6 @@ msgid "Equivalent icons"
 msgstr "Biểu tượng tương đương"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
 msgstr "Xuất"
@@ -354,6 +351,9 @@ msgstr "Không thể tạo hình ảnh"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Dịch vụ biểu tượng không cung cấp hình ảnh."
+
+#~ msgid "People"
+#~ msgstr "Người"
 
 #~ msgid "Usage"
 #~ msgstr "Mức sử dụng"

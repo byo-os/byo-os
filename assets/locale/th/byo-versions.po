@@ -145,7 +145,7 @@ msgstr "บันทึกไฟล์ไม่ได้: {error}"
 #. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
-msgstr "แก้ไขเมื่อ"
+msgstr "แก้ไขแล้ว"
 
 #: services/versions/src/state.rs
 msgid "Not tracked"
@@ -154,18 +154,14 @@ msgstr "ไม่ได้ติดตาม"
 #. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
-msgstr "เปลี่ยนชื่อ"
+msgstr "เปลี่ยนชื่อแล้ว"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
 msgstr "ลบแล้ว"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
 msgstr "เพิ่มแล้ว"

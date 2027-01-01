@@ -13,29 +13,30 @@ msgstr "イエロー"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "薄い"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
 msgid "Medium-light"
-msgstr "やや明るい"
+msgstr "やや薄い"
 
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "中間"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
 msgid "Medium-dark"
-msgstr "やや暗い"
+msgstr "やや濃い"
 
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "濃い"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "城"
 
@@ -211,8 +212,6 @@ msgstr "得点方式"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
 msgstr "標準"
@@ -248,6 +247,9 @@ msgstr "ステータスバーを表示"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "輪郭でドラッグ"
+
+#~ msgid "Castle"
+#~ msgstr "城"
 
 #~ msgid "Standard"
 #~ msgstr "標準"

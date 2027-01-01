@@ -37,7 +37,7 @@ msgstr "Normal Hız"
 
 #: apps/player/src/draw.rs
 msgid "Repeat"
-msgstr "Yineleme"
+msgstr "Yinele"
 
 #: apps/player/src/draw.rs
 msgid "Full Screen"

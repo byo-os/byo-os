@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "Gebalanceerd"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "Prestaties"
@@ -128,7 +126,7 @@ msgstr "Donkere modus"
 #. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
-msgstr "Stil"
+msgstr "Niet storen"
 
 #. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "Stop geforceerd…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Vergrendel scherm"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "Alle apps worden gesloten. Niet-bewaarde wijzigingen gaan verloren."
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Herstart"
 
@@ -236,7 +233,7 @@ msgstr "{app} (reageert niet)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Gereed"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "Nieuwe werkruimte"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Schermvullende weergave"
+
+#~ msgid "Restart"
+#~ msgstr "Herstart"
 
 #~ msgid "Balanced"
 #~ msgstr "Gebalanceerd"

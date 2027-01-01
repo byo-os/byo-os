@@ -67,8 +67,6 @@ msgid "Never Allow"
 msgstr "今後許可しない"
 
 #: libs/acp/src/asks.rs
-#, fuzzy
-#| msgid "Input"
 msgctxt "data"
 msgid "Input"
 msgstr "入力"
@@ -203,8 +201,6 @@ msgstr "エージェントが続行を拒否しました"
 
 #. Someone has stopped the agent
 #: libs/acp/src/link.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "停止しました"

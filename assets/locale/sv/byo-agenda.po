@@ -120,7 +120,7 @@ msgstr "Hela dagen"
 #. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
-msgstr "Startar"
+msgstr "Börjar"
 
 #. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
@@ -129,11 +129,9 @@ msgstr "Slutar"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
-msgstr "Upprepa"
+msgstr "Upprepning"
 
 #. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
@@ -148,7 +146,7 @@ msgstr "Datum eller ”{example}”"
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
-msgstr "Varning"
+msgstr "Notis"
 
 #: apps/agenda/src/draw.rs
 msgid "On day of event"
@@ -194,6 +192,7 @@ msgid "Link"
 msgstr "Länk"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Anteckningar"
 
@@ -201,6 +200,7 @@ msgstr "Anteckningar"
 msgid "No Events"
 msgstr "Inga händelser"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -299,6 +299,9 @@ msgstr "Varje månad"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Varje år"
+
+#~ msgid "Notes"
+#~ msgstr "Anteckningar"
 
 #~ msgid "View"
 #~ msgstr "Visning"

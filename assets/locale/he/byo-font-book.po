@@ -74,7 +74,7 @@ msgstr "כתב יד"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "גופני כותרת"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -294,7 +294,7 @@ msgstr "לטינית"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "יוונית"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -309,12 +309,12 @@ msgstr "ארמנית"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "עברית"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "ערבית"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -370,7 +370,7 @@ msgid "Sinhala"
 msgstr "סינהלה"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
 msgstr "תאית"
 
@@ -414,12 +414,12 @@ msgstr "מונגולית"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "יפנית"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "קוריאנית"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -469,7 +469,7 @@ msgstr "ספרדית"
 
 #: apps/font-book/src/texts.rs
 msgid "Portuguese"
-msgstr "פורטוגזית"
+msgstr "פורטוגלית"
 
 #: apps/font-book/src/texts.rs
 msgid "Italian"
@@ -555,6 +555,10 @@ msgstr "ערבית"
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "הינדי"
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "תאית"
 
 #: apps/font-book/src/texts.rs
 msgid "Japanese"

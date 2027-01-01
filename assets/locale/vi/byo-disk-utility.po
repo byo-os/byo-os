@@ -150,11 +150,9 @@ msgstr "Không khả dụng"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "Đã xác minh"
+msgstr "Đã kiểm tra"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "Xóa sạch “{name}”"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "Chưa đặt tên"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -654,12 +652,12 @@ msgstr "“{name}” đang được sử dụng bởi {by, select, swap {hệ th
 #. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
-msgstr "Trong"
+msgstr "Gắn trong"
 
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "External"
-msgstr "Ngoài"
+msgstr "Gắn ngoài"
 
 #: apps/disk-utility/src/model.rs
 msgid "Disk Images"
@@ -989,8 +987,6 @@ msgstr "Đang xóa sạch"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "Đang đọc"
@@ -1001,8 +997,6 @@ msgstr "Ảnh đĩa có kích cỡ {size}, lớn hơn “{name}” ({space})."
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "Đang ghi"

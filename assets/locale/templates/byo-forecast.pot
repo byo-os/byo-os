@@ -130,6 +130,7 @@ msgid "Wind"
 msgstr ""
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr ""
 
@@ -240,6 +241,7 @@ msgid "Units"
 msgstr ""
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr ""
 

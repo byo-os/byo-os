@@ -148,7 +148,7 @@ msgstr "आप जिन लोगों से कनेक्टेड है�
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "शेयर करें"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

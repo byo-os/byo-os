@@ -31,8 +31,6 @@ msgid "Office"
 msgstr "オフィス"
 
 #: apps/launcher/src/draw.rs
-#, fuzzy
-#| msgid "Graphics"
 msgctxt "apps"
 msgid "Graphics"
 msgstr "グラフィックス"
@@ -61,8 +59,6 @@ msgstr "ユーティリティ"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
-#, fuzzy
-#| msgid "Pinned"
 msgctxt "apps"
 msgid "Pinned"
 msgstr "固定済み"

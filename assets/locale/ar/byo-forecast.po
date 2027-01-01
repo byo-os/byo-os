@@ -42,7 +42,7 @@ msgstr "إذا وافقت، تُطلب التوقعات من هذا الخادم
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "بحث"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "الرياح"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "المطر"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "الوحدات"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "درجة الحرارة"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "شمال غرب"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "هادئة"
@@ -439,6 +439,12 @@ msgstr "اليوم بين {low} و{high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "غدًا بين {low} و{high}، {text}"
+
+#~ msgid "Rain"
+#~ msgstr "المطر"
+
+#~ msgid "Temperature"
+#~ msgstr "درجة الحرارة"
 
 #~ msgid "Calm"
 #~ msgstr "هادئة"

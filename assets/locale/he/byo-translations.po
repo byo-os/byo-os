@@ -76,8 +76,9 @@ msgstr "דרוש בדיקה"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
-msgstr "לא מתורגם"
+msgstr "לא מתורגמים"
 
 #: apps/translations/src/draw.rs
 msgid "With Problems"
@@ -182,7 +183,7 @@ msgstr "{number} מתוך {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "הצגה"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -202,10 +203,14 @@ msgstr "אלפביתי"
 msgid "Sort"
 msgstr "מיון"
 
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "לא מתורגמים"
+
 #. The state of a text
 #: apps/translations/src/draw.rs
 msgid "Translated"
-msgstr "מתורגמים"
+msgstr "מתורגם"
 
 #: apps/translations/src/draw.rs
 msgid "Texts"
@@ -233,8 +238,6 @@ msgstr "תרגום חדש…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
 msgstr "מקור"
@@ -251,6 +254,7 @@ msgstr "המקור הקודם"
 msgid "Context: {context}"
 msgstr "הקשר: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -473,8 +477,6 @@ msgstr "צורות הריבוי אינן תקינות"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
 msgstr "מתרגם"

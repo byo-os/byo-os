@@ -21,6 +21,7 @@ msgstr[0] "{name} і ще {count}"
 msgstr[1] "{name} і ще {count}"
 msgstr[2] "{name} і ще {count}"
 
+#. Files that were copied
 #: services/clipboard/src/look.rs
 msgid "{count} more"
 msgid_plural "{count} more"

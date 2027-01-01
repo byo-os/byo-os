@@ -55,7 +55,7 @@ msgstr "Клип"
 #. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
-msgstr "Обрезка"
+msgstr "Обрезать"
 
 #: apps/video-editor/src/draw.rs
 msgid "Flip Horizontally"
@@ -129,11 +129,9 @@ msgstr "Показать подробности"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
-msgstr "Свободно"
+msgstr "Произвольно"
 
 #: apps/video-editor/src/draw.rs
 msgctxt "shape"
@@ -235,11 +233,11 @@ msgstr "{rate} кадров/с"
 
 #: apps/video-editor/src/draw.rs
 msgid "Change Crop…"
-msgstr "Изменить кадрирование…"
+msgstr "Изменить обрезку…"
 
 #: apps/video-editor/src/draw.rs
 msgid "Crop…"
-msgstr "Кадрировать…"
+msgstr "Обрезать…"
 
 #: apps/video-editor/src/draw.rs
 msgid "Clip audio"
@@ -266,11 +264,9 @@ msgid "Fade out"
 msgstr "Затухание"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
-msgstr "Обычный"
+msgstr "Обычная"
 
 #: apps/video-editor/src/draw.rs
 msgid "Speed"
@@ -334,22 +330,18 @@ msgid "Format"
 msgstr "Формат"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
-msgstr "Оригинал"
+msgstr "Исходный"
 
 #: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Разрешение"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
-msgstr "Оригинал"
+msgstr "Исходная"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"

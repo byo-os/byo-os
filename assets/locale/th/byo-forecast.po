@@ -42,7 +42,7 @@ msgstr "หากคุณยินยอม ระบบจะขอพยา�
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "ค้นหา"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "ลม"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "ฝน"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "หน่วย"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "อุณหภูมิ"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "ต.ต.เฉียงเหนือ"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "ลมสงบ"
@@ -439,6 +439,12 @@ msgstr "วันนี้ระหว่าง {low} ถึง {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "พรุ่งนี้ระหว่าง {low} ถึง {high} {text}"
+
+#~ msgid "Rain"
+#~ msgstr "ฝน"
+
+#~ msgid "Temperature"
+#~ msgstr "อุณหภูมิ"
 
 #~ msgid "Calm"
 #~ msgstr "ลมสงบ"

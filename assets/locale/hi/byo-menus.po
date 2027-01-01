@@ -91,7 +91,7 @@ msgstr "स्क्रीन भरें"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "बीच में लाएँ"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

@@ -128,7 +128,7 @@ msgstr "지난번 탭 다시 열기"
 
 #: apps/browser/src/draw.rs
 msgid "Clear History"
-msgstr "방문 기록 지우기"
+msgstr "기록 지우기"
 
 #: apps/browser/src/draw.rs
 msgctxt "menu"
@@ -222,7 +222,7 @@ msgstr[0] "지난번 탭 {count}개 다시 열기"
 #: apps/browser/src/draw.rs
 #: apps/browser/src/tab.rs
 msgid "History"
-msgstr "방문 기록"
+msgstr "기록"
 
 #: apps/browser/src/draw.rs
 msgid "No history found"
@@ -346,6 +346,7 @@ msgstr "바탕 화면과 동일하게"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "표준"
 
@@ -381,7 +382,7 @@ msgstr "다운로드 폴더"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "검색"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -418,3 +419,6 @@ msgstr "버튼 및 텍스트 입력란"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "비공개 창을 제외하고 웹 사이트가 테마를 감지할 수 있습니다"
+
+#~ msgid "Standard"
+#~ msgstr "표준"

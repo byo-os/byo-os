@@ -129,11 +129,9 @@ msgstr "הצגת הפרטים"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
-msgstr "פנוי"
+msgstr "חופשי"
 
 #: apps/video-editor/src/draw.rs
 msgctxt "shape"
@@ -266,11 +264,9 @@ msgid "Fade out"
 msgstr "היעלמות הדרגתית"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
-msgstr "רגיל"
+msgstr "רגילה"
 
 #: apps/video-editor/src/draw.rs
 msgid "Speed"
@@ -334,22 +330,18 @@ msgid "Format"
 msgstr "פורמט"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
-msgstr "מקור"
+msgstr "מקורי"
 
 #: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "רזולוציה"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
-msgstr "מקור"
+msgstr "מקורית"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"

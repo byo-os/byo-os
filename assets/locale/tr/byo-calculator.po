@@ -82,7 +82,7 @@ msgstr "Geri Çağır"
 #: apps/calculator/src/draw.rs
 msgctxt "math"
 msgid "Add"
-msgstr ""
+msgstr "Topla"
 
 #. Subtracts what is shown from the number in the memory
 #: apps/calculator/src/draw.rs

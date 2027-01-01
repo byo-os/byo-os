@@ -229,7 +229,7 @@ msgstr "刪除和取消"
 #. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
-msgstr "正在儲存"
+msgstr "儲存"
 
 #. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs

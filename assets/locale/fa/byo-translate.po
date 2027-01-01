@@ -22,7 +22,7 @@ msgstr "ترجمه"
 #: apps/translate/src/draw.rs
 msgctxt "button"
 msgid "Translate"
-msgstr ""
+msgstr "ترجمه"
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -61,7 +61,7 @@ msgstr "ترجمه‌ها"
 #: apps/translate/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "نمایش"
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -166,11 +166,9 @@ msgid "All files"
 msgstr "همهٔ پرونده‌ها"
 
 #: apps/translate/src/words.rs
-#, fuzzy
-#| msgid "Basics"
 msgctxt "phrases"
 msgid "Basics"
-msgstr "مقدمات"
+msgstr "عبارت‌های پایه"
 
 #: apps/translate/src/words.rs
 msgid "Hello."

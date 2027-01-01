@@ -89,7 +89,7 @@ msgstr "Máy chủ"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Máy tính để bàn"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -147,7 +147,7 @@ msgstr "Nhân"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
-msgstr "Thời gian hoạt động"
+msgstr "Thời gian từ khi khởi động"
 
 #: apps/device-info/src/linux.rs
 msgid "Family {family}, model {model}, stepping {step}"
@@ -174,7 +174,7 @@ msgstr "Bộ xử lý"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Cores"
-msgstr "Nhân"
+msgstr "Số nhân"
 
 #. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
@@ -235,11 +235,9 @@ msgstr "Dùng chung"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Đã cài đặt"
+msgstr "Đã lắp"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -270,7 +268,7 @@ msgstr "Phiên bản trình điều khiển"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Đang sử dụng"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -441,7 +439,7 @@ msgstr "Bộ điều hợp {name}"
 #. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
-msgstr "Giao diện"
+msgstr "Giao diện mạng"
 
 #: apps/device-info/src/linux.rs
 msgid "Chips"
@@ -456,7 +454,7 @@ msgstr "Thiết bị không xác định"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
-msgstr "Nguồn điện"
+msgstr "Công suất"
 
 #: apps/device-info/src/linux.rs
 msgid "USB version"
@@ -472,8 +470,6 @@ msgid "Card manufacturer"
 msgstr "Nhà sản xuất card"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "Liên kết"
@@ -673,7 +669,7 @@ msgstr "Mức sử dụng"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Đang sử dụng"
 
 #: apps/device-info/src/live.rs
 msgid "Available"
@@ -784,12 +780,12 @@ msgstr "Đĩa"
 #: apps/device-info/src/mac.rs
 msgctxt "disk"
 msgid "Internal"
-msgstr "Trong"
+msgstr "Gắn trong"
 
 #: apps/device-info/src/mac.rs
 msgctxt "disk"
 msgid "External"
-msgstr "Ngoài"
+msgstr "Gắn ngoài"
 
 #: apps/device-info/src/mac.rs
 msgid "Location"
@@ -844,7 +840,7 @@ msgstr "Đầu ra"
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
-msgstr "Nội dung nhập"
+msgstr "Đầu vào"
 
 #: apps/device-info/src/mac.rs
 msgid "Default for"
@@ -890,7 +886,7 @@ msgstr "Tình trạng"
 
 #: apps/device-info/src/mac.rs
 msgid "Power supply"
-msgstr "Nguồn điện"
+msgstr "Bộ nguồn"
 
 #: apps/device-info/src/mac.rs
 msgid "Startup disk"

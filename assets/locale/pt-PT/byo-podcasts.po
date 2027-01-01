@@ -34,7 +34,7 @@ msgstr "Se concordar, este servidor também recebe as suas pesquisas posteriores
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Pesquisar"
 
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
@@ -120,11 +120,9 @@ msgstr "Recuar 15 segundos"
 
 #. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "timer"
 msgid "Sleep"
-msgstr "Suspender"
+msgstr "Suspensão"
 
 #: apps/podcasts/src/draw.rs
 msgid "Sleep: {minutes} min"
@@ -135,8 +133,6 @@ msgid "Sleep: at End"
 msgstr "Suspensão: no fim"
 
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Position"
 msgctxt "time"
 msgid "Position"
 msgstr "Posição"
@@ -464,13 +460,13 @@ msgstr "Em pausa · {progress}"
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Up Next"
-msgstr ""
+msgstr "A seguir"
 
 #. Marks an episode as played
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Played"
-msgstr ""
+msgstr "Reproduzido"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} new"
@@ -485,7 +481,7 @@ msgstr "Terminado"
 
 #: apps/podcasts/src/pages.rs
 msgid "Downloaded"
-msgstr "Transferidos"
+msgstr "Transferido"
 
 #: apps/podcasts/src/pages.rs
 msgid "No Episodes"
@@ -544,7 +540,7 @@ msgstr "Transcrição"
 #: apps/podcasts/src/pages.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Mostrar"
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -615,7 +611,7 @@ msgstr "Resultados"
 #: apps/podcasts/src/pages.rs
 msgctxt "state"
 msgid "Following"
-msgstr ""
+msgstr "Seguido"
 
 #. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs

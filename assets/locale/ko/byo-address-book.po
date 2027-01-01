@@ -31,7 +31,7 @@ msgstr "시/군/구"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "시/도"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "국가"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "전화"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "주소"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -258,24 +258,18 @@ msgid "Call"
 msgstr "전화"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
-msgstr "메일"
+msgstr "이메일"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
 msgstr "지도"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
 msgstr "메시지"
@@ -290,16 +284,15 @@ msgid "Birthday"
 msgstr "생일"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "메모"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
-msgstr "메일"
+msgstr "이메일"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -393,6 +386,9 @@ msgstr "기본 주소록"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "주소록을 선택하지 않은 경우 새 연락처에 사용됩니다"
+
+#~ msgid "Notes"
+#~ msgstr "메모"
 
 #~ msgid "Mail"
 #~ msgstr "메일"

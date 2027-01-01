@@ -13,7 +13,7 @@ msgstr "צהוב"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "בהיר"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -23,7 +23,7 @@ msgstr "בהיר בינוני"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "בינוני"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -33,9 +33,10 @@ msgstr "כהה בינוני"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "כהה"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "טירה"
 
@@ -213,8 +214,6 @@ msgstr "ניקוד"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
 msgstr "רגיל"
@@ -250,6 +249,9 @@ msgstr "הצגת שורת המצב"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "גרירה כקו מתאר"
+
+#~ msgid "Castle"
+#~ msgstr "טירה"
 
 #~ msgid "Standard"
 #~ msgstr "רגיל"

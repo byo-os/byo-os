@@ -85,8 +85,6 @@ msgid "Summarize"
 msgstr "Tóm tắt"
 
 #: services/assistant/src/prompts.rs
-#, fuzzy
-#| msgid "Translate"
 msgctxt "button"
 msgid "Translate"
 msgstr "Dịch"

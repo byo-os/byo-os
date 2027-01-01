@@ -84,7 +84,7 @@ msgstr "Вихід"
 #. For sound, such as a microphone
 #: apps/mixer/src/draw.rs
 msgid "Input"
-msgstr "Введення"
+msgstr "Вхід"
 
 #: apps/mixer/src/draw.rs
 msgid "No output devices"
@@ -129,24 +129,22 @@ msgstr "Джерела"
 #. Where sound goes, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Destinations"
-msgstr "Призначення"
+msgstr "Приймачі"
 
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "Лівий"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "Чорно-білий"
+msgstr "Моно"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "Центральний"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

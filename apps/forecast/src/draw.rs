@@ -548,7 +548,7 @@ fn details(weather: &Weather, now: &Now) -> Part {
             words::wind(now, &weather.wind_unit),
         ),
         (
-            tr!("Rain"),
+            trc!("amount", "Rain"),
             "sf:umbrella fd:weather-showers",
             words::rain(now, &weather.rain_unit),
         ),

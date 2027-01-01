@@ -31,7 +31,7 @@ msgstr "城市"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "州/省"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "國家或地區"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "電話"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "地址"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -258,24 +258,18 @@ msgid "Call"
 msgstr "撥打電話"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
-msgstr "郵件"
+msgstr "寄電子郵件"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
 msgstr "地圖"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
 msgstr "傳訊息"
@@ -290,16 +284,15 @@ msgid "Birthday"
 msgstr "生日"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "備忘錄"
+msgstr "備註"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
-msgstr "郵件"
+msgstr "寄電子郵件"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -393,6 +386,9 @@ msgstr "預設通訊錄"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "適用於新聯絡人，當未選取通訊錄時"
+
+#~ msgid "Notes"
+#~ msgstr "備忘錄"
 
 #~ msgid "Mail"
 #~ msgstr "郵件"

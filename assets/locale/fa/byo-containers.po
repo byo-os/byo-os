@@ -286,7 +286,7 @@ msgstr "{name} در دسترس نیست"
 #: apps/containers/src/draw.rs
 msgctxt "date"
 msgid "Created"
-msgstr "ایجاد"
+msgstr "تاریخ ایجاد"
 
 #. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
@@ -431,14 +431,12 @@ msgstr "کاربر"
 #. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
-msgstr "شروع"
+msgstr "زمان شروع"
 
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Ended"
 msgctxt "date"
 msgid "Ended"
-msgstr "پایان‌یافته"
+msgstr "زمان پایان"
 
 #: apps/containers/src/draw.rs
 msgctxt "noun"
@@ -447,12 +445,11 @@ msgstr "راه‌اندازی دوباره"
 
 #. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "count"
 msgid "Restarted"
 msgstr "دفعات راه‌اندازی دوباره"
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"

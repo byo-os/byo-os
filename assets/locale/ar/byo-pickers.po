@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "نص"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "ملاحظة"
 
@@ -171,8 +172,9 @@ msgstr "الأقلام الشمعية"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "رمادي"
+msgstr "تدرج الرمادي"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,8 +612,6 @@ msgid "All files"
 msgstr "جميع الملفات"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
 msgstr "أساسية"
@@ -623,7 +623,7 @@ msgstr "باستيل"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "داكنة"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "الورق"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "الاتجاه"
 
@@ -952,6 +953,15 @@ msgstr "أسود"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "العتامة"
+
+#~ msgid "Note"
+#~ msgstr "ملاحظة"
+
+#~ msgid "Gray"
+#~ msgstr "رمادي"
+
+#~ msgid "Orientation"
+#~ msgstr "الاتجاه"
 
 #~ msgid "Basic"
 #~ msgstr "أساسية"

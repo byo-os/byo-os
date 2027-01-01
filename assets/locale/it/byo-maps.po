@@ -72,7 +72,7 @@ msgstr "Se acconsenti, anche i luoghi delle indicazioni successive vengono invia
 #: apps/maps/src/consent.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Cerca"
 
 #: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
@@ -162,8 +162,6 @@ msgstr "Posizione attuale"
 #. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "map"
 msgid "Standard"
 msgstr "Standard"
@@ -224,7 +222,7 @@ msgstr "I luoghi che hai cercato appaiono qui"
 #: apps/maps/src/draw.rs
 msgctxt "places"
 msgid "Recent"
-msgstr ""
+msgstr "Recenti"
 
 #: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
@@ -232,8 +230,6 @@ msgstr "Rimuovi dai preferiti"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
-#, fuzzy
-#| msgid "From"
 msgctxt "route"
 msgid "From"
 msgstr "Da"
@@ -285,6 +281,11 @@ msgstr "Poi: {instruction}"
 #: apps/maps/src/draw.rs
 msgid "Step {number} of {count, number}"
 msgstr "Passo {number} di {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "Avanti"
 
 #: apps/maps/src/draw.rs
 msgid "Reroute from Here"
@@ -425,11 +426,9 @@ msgstr "Sposta la mappa"
 
 #. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Zoom"
 msgctxt "button"
 msgid "Zoom"
-msgstr "Zoom"
+msgstr "Ingrandisci o riduci"
 
 #: apps/maps/src/settings.rs
 msgid "Ask first"
@@ -567,8 +566,6 @@ msgid "Tram stop"
 msgstr "Fermata del tram"
 
 #: apps/maps/src/style.rs
-#, fuzzy
-#| msgid "Library"
 msgctxt "map"
 msgid "Library"
 msgstr "Biblioteca"

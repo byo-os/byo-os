@@ -43,8 +43,8 @@ msgstr ""
 msgid "Export"
 msgstr ""
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr ""
 
@@ -112,6 +112,7 @@ msgid "Trimming…"
 msgstr ""
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr ""
 

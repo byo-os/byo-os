@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "संतुलित"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "परफ़ॉर्मेंस"
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "ज़बरदस्ती बंद करें…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "स्क्रीन लॉक करें"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "सभी ऐप बंद हो जाएँगे। सेव न किए गए बदलाव खो जाएँगे।"
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "रीस्टार्ट करें"
 
@@ -236,7 +233,7 @@ msgstr "{app} (जवाब नहीं दे रहा)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "पूरा हुआ"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "नया स्पेस"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "फ़ुल स्क्रीन"
+
+#~ msgid "Restart"
+#~ msgstr "रीस्टार्ट करें"
 
 #~ msgid "Balanced"
 #~ msgstr "संतुलित"

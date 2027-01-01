@@ -188,6 +188,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr ""
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr ""
 

@@ -120,8 +120,9 @@ msgid "Website"
 msgstr "Witryna"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "Notatki"
+msgstr "Uwagi"
 
 #: apps/keyring/src/draw.rs
 msgid "You can paste it for 30 seconds."
@@ -133,6 +134,7 @@ msgstr "Zmieniono: {time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr "Kod"
 
@@ -330,3 +332,9 @@ msgstr "Unikaj podobnych znaków"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "Takich jak 0 i O"
+
+#~ msgid "Notes"
+#~ msgstr "Notatki"
+
+#~ msgid "Code"
+#~ msgstr "Kod"

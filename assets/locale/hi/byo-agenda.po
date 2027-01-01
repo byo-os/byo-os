@@ -129,11 +129,9 @@ msgstr "समाप्त"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
-msgstr "दोहराएँ"
+msgstr "दोहराव"
 
 #. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
@@ -194,13 +192,15 @@ msgid "Link"
 msgstr "लिंक"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "नोट्स"
+msgstr "टिप्पणियाँ"
 
 #: apps/agenda/src/draw.rs
 msgid "No Events"
 msgstr "कोई इवेंट नहीं"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -299,6 +299,9 @@ msgstr "हर महीने"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "हर साल"
+
+#~ msgid "Notes"
+#~ msgstr "नोट्स"
 
 #~ msgid "View"
 #~ msgstr "दृश्य"

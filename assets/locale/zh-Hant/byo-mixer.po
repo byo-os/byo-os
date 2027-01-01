@@ -132,19 +132,17 @@ msgstr "目的地"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "左"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "黑白"
+msgstr "單聲道"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "中置"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

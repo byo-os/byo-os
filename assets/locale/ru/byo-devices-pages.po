@@ -72,7 +72,7 @@ msgstr "Не удалось управлять этим устройством"
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
-msgstr "Позвонить"
+msgstr "Воспроизвести звук"
 
 #: services/devices/pages/src/actions.rs
 msgid "Can’t ring this device"
@@ -358,7 +358,7 @@ msgstr "Выберите, как вернуть доступ, если вы по
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -654,8 +654,6 @@ msgstr "Удалённый доступ"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Задана"
@@ -1265,7 +1263,7 @@ msgstr "Группы"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Заблокированные"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2904,15 +2902,14 @@ msgid "Install App"
 msgstr "Установить приложение"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Заблокировать экран"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
-msgstr "Перезапустить"
+msgstr "Перезагрузить"
 
 #: services/devices/pages/src/tasks.rs
 msgid "Whoever uses the device can lose what isn’t saved."
@@ -3176,6 +3173,9 @@ msgstr "Другое устройство не отвечает."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "На другом устройстве другая версия BYO/OS. Обновите оба устройства и повторите попытку."
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустить"
 
 #~ msgid "Set"
 #~ msgstr "Задана"

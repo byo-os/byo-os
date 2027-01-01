@@ -135,7 +135,7 @@ msgstr "Versões anteriores"
 #. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
-msgstr "Nenhuma ainda"
+msgstr "Nenhum ainda"
 
 #: apps/backup/src/draw.rs
 msgid "Last backup"
@@ -491,7 +491,7 @@ msgstr "{name} ({size} disponíveis)"
 #: apps/backup/src/draw.rs
 msgctxt "disk"
 msgid "On"
-msgstr ""
+msgstr "No disco"
 
 #. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs

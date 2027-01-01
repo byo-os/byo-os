@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "Alam"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "Orang"
 
@@ -74,7 +75,7 @@ msgstr "Teks"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "Waktu"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -212,8 +213,6 @@ msgstr "Ukuran umum"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "Penggunaan"
@@ -227,8 +226,6 @@ msgid "Equivalent icons"
 msgstr "Ikon yang setara"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
 msgstr "Ekspor"
@@ -354,6 +351,9 @@ msgstr "Tidak dapat membuat gambar"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Layanan ikon tidak memberikan gambar."
+
+#~ msgid "People"
+#~ msgstr "Orang"
 
 #~ msgid "Usage"
 #~ msgstr "Penggunaan"

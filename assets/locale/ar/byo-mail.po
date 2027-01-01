@@ -223,6 +223,7 @@ msgstr "نقل إلى البريد غير الهام"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "نقل"
 
@@ -469,6 +470,9 @@ msgstr "لم يعد الحساب الذي كُتبت به موجودًا."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "أُرسلت الرسالة، لكن تعذرت إضافتها إلى مجلد \"المرسل\": {reason}"
+
+#~ msgid "Move"
+#~ msgstr "نقل"
 
 #~ msgid "Sent"
 #~ msgstr "أُرسلت"

@@ -84,7 +84,7 @@ msgstr "Utgång"
 #. For sound, such as a microphone
 #: apps/mixer/src/draw.rs
 msgid "Input"
-msgstr "Inmatning"
+msgstr "Ingång"
 
 #: apps/mixer/src/draw.rs
 msgid "No output devices"
@@ -133,19 +133,17 @@ msgstr "Mål"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "Vänster"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "Svartvit"
+msgstr "Mono"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "Mitten"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

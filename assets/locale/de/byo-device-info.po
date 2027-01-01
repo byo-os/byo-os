@@ -90,7 +90,7 @@ msgstr "Server"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Desktop-Computer"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,8 +236,6 @@ msgstr "Gemeinsam genutzt"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
 msgstr "Installiert"
@@ -271,7 +269,7 @@ msgstr "Treiberversion"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Auslastung"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -457,7 +455,7 @@ msgstr "Unbekanntes Gerät"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
-msgstr "Energie"
+msgstr "Leistung"
 
 #: apps/device-info/src/linux.rs
 msgid "USB version"
@@ -473,11 +471,9 @@ msgid "Card manufacturer"
 msgstr "Kartenhersteller"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
-msgstr "Link"
+msgstr "Verbindung"
 
 #: apps/device-info/src/linux.rs
 msgid "Trackpad"
@@ -675,7 +671,7 @@ msgstr "Auslastung"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Belegt"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

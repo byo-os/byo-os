@@ -297,7 +297,7 @@ msgstr "Pokazuje, która reguła decyduje o czynności."
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "Sprawdź"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "Protokół biurka"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "Uruchomione"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,11 +652,9 @@ msgid "Send events"
 msgstr "Wysyłanie zdarzeń"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
-msgstr "Wydarzenie"
+msgstr "Zdarzenie"
 
 #: apps/rules/src/words.rs
 msgid "Read events"

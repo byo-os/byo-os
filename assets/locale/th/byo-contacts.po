@@ -25,7 +25,7 @@ msgstr "แผนก"
 #. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
-msgstr "งาน"
+msgstr "ตำแหน่งงาน"
 
 #: services/contacts/src/contact.rs
 msgid "Birthday: {date}"

@@ -31,8 +31,6 @@ msgid "Office"
 msgstr "Офис"
 
 #: apps/launcher/src/draw.rs
-#, fuzzy
-#| msgid "Graphics"
 msgctxt "apps"
 msgid "Graphics"
 msgstr "Графика"
@@ -61,8 +59,6 @@ msgstr "Утилиты"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
-#, fuzzy
-#| msgid "Pinned"
 msgctxt "apps"
 msgid "Pinned"
 msgstr "Закрепленные"

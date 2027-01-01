@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "خواب"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "راه‌اندازی دوباره"
 
@@ -216,11 +217,9 @@ msgstr "روی این رایانه نمی‌توان گذرواژه‌ها را 
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "قفل کردن"
+msgstr "قفل"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "تعداد تلاش‌ها بیش از حد بود. گذرواژهٔ خ�
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "قفل کردن صفحه"
+msgstr "صفحهٔ قفل"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "حداکثر ۱۶ رقم به کار ببرید."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "حدس زدن این پین بسیار آسان است."
+
+#~ msgid "Restart"
+#~ msgstr "راه‌اندازی دوباره"
 
 #~ msgid "Lock"
 #~ msgstr "قفل کردن"

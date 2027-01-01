@@ -33,7 +33,7 @@ msgstr "จัดการส่วนประกอบ…"
 #. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
-msgstr "บันทึกเสียง"
+msgstr "บันทึกวิดีโอ"
 
 #. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
@@ -58,8 +58,6 @@ msgstr "โฟลเดอร์อื่น…"
 
 #. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "ตัวตั้งเวลา"
@@ -99,7 +97,7 @@ msgstr "แสดงภาพย่อแบบลอย"
 #: services/capture/src/draw.rs
 #: services/capture/src/main.rs
 msgid "Stop Recording"
-msgstr "หยุดบันทึกเสียง"
+msgstr "หยุดบันทึก"
 
 #: services/capture/src/draw.rs
 msgid "Discard Recording"

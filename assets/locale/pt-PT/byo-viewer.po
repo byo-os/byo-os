@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "Texto"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Nota"
 
@@ -268,6 +269,9 @@ msgstr "Ocultação de conteúdo"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Espessura da linha"
+
+#~ msgid "Note"
+#~ msgstr "Nota"
 
 #~ msgid "Number"
 #~ msgstr "Número"

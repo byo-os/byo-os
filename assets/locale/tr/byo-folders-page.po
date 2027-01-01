@@ -148,7 +148,7 @@ msgstr "Bağlantınız olan herkeste bu klasör zaten var."
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "Paylaş"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

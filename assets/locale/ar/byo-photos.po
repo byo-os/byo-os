@@ -183,11 +183,11 @@ msgstr "العدسة"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "مدة التعريض"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "منطقة القياس"
+msgstr "فتحة العدسة"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -365,8 +365,6 @@ msgid "Cool"
 msgstr "بارد"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "باهت"
@@ -392,14 +390,12 @@ msgstr "بني داكن"
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
-msgstr "مكتبة"
+msgstr "المكتبة"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "حُررت"
+msgstr "المحررة"
 
 #: apps/photos/src/main.rs
 msgid "Places"

@@ -91,7 +91,7 @@ msgstr "채우기"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "가운데로"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

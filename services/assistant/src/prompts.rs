@@ -239,7 +239,7 @@ mod tests {
     fn names() {
         for (name, label, action) in ACTIONS {
             assert_eq!(Action::from_name(name), Some(action));
-            assert_eq!(action.label(), label);
+            assert_eq!(action.label(), byo_kit::localized::source(label));
         }
         assert_eq!(Action::from_name("obey"), None);
     }

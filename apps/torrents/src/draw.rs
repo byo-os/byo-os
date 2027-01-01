@@ -575,7 +575,7 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
     if details.is_private {
         let note = tr!("Yes, peers are only found through its trackers");
         // Translators: Whether others are only found through the trackers of a torrent: “Private: Yes”
-        facts.push(("private", tr!("Private"), note.to_owned()));
+        facts.push(("private", trc!("torrent", "Private"), note.to_owned()));
     }
     if !details.comment.trim().is_empty() {
         facts.push(("comment", tr!("Comment"), limit(&details.comment)));

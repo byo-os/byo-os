@@ -119,7 +119,7 @@ msgstr[1] "{number} de {count} ficheiros, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "Transferido"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -154,8 +154,9 @@ msgstr "Sim, os pares só são encontrados através dos respetivos trackers"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
-msgstr "Privada"
+msgstr "Privado"
 
 #: apps/torrents/src/draw.rs
 msgid "Comment"
@@ -287,7 +288,7 @@ msgstr "Erro do torrent"
 
 #: apps/torrents/src/main.rs
 msgid "Downloaded"
-msgstr "Transferidos"
+msgstr "Transferido"
 
 #: apps/torrents/src/main.rs
 msgid "From {count} peer"
@@ -361,8 +362,6 @@ msgid "No peers available"
 msgstr "Nenhum par disponível"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "A transferir"
@@ -373,6 +372,7 @@ msgid "Seeding"
 msgstr "A semear"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "Concluídos"
 
@@ -520,6 +520,12 @@ msgstr "“{name}” utiliza apenas BitTorrent v2, que o Transmission não supor
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Privada"
+
+#~ msgid "Completed"
+#~ msgstr "Concluídos"
 
 #~ msgid "Downloading"
 #~ msgstr "A transferir"

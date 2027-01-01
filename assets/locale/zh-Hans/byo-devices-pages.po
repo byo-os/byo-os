@@ -358,7 +358,7 @@ msgstr "选择丢失所有设备时如何重新登录。"
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "已完成"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -650,8 +650,6 @@ msgstr "远程访问"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "已设定"
@@ -1261,7 +1259,7 @@ msgstr "群组"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "已阻止"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2662,7 +2660,7 @@ msgstr "输入代码…"
 
 #: services/devices/pages/src/sheets.rs
 msgid "Scan Code…"
-msgstr "扫描代码…"
+msgstr "扫描二维码…"
 
 #: services/devices/pages/src/sheets.rs
 msgid "Hold the code of the other device in front of the camera."
@@ -2894,13 +2892,12 @@ msgid "Install App"
 msgstr "安装应用"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "锁定屏幕"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "重新启动"
 
@@ -3166,6 +3163,9 @@ msgstr "另一台设备无响应。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "另一台设备的 BYO/OS 版本不同。请更新两台设备后重试。"
+
+#~ msgid "Restart"
+#~ msgstr "重新启动"
 
 #~ msgid "Set"
 #~ msgstr "已设定"

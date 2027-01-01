@@ -316,8 +316,6 @@ msgid "Your wallpaper gets too warm."
 msgstr "Duvar kâğıdınız fazla ısındı."
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "screen savers"
 msgid "Basic"
 msgstr "Temel"
@@ -328,8 +326,6 @@ msgid "Classics"
 msgstr "Klasikler"
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "mood"
 msgid "Calm"
 msgstr "Sakin"

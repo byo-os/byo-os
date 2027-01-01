@@ -2,6 +2,7 @@
 
 use byo_kit::find::rank;
 use byo_kit::findable::Item;
+use byo_kit::localized::source;
 use byo_kit::{here, tr, tr_later, tr_now, trc_later};
 
 use crate::parts::app_icon;
@@ -84,7 +85,12 @@ pub fn findable(has_account: bool) -> impl Iterator<Item = Item> {
         key: page.name.into(),
         kind: "setting",
         title: page.shown_title().into(),
-        text: format!("{} {} {}", shown_words(page.words), page.title, page.words),
+        text: format!(
+            "{} {} {}",
+            shown_words(page.words),
+            source(page.title),
+            page.words
+        ),
         uri: format!("byo-settings:{}", page.name),
         ..Item::default()
     })
@@ -526,7 +532,7 @@ pub fn search(
             row: None,
             label: p.shown_title().to_owned(),
         };
-        (found, p.title, p.words)
+        (found, source(p.title), p.words)
     });
     let settings = SETTINGS.iter().map(|&(page, row, label, words)| {
         let found = Found {

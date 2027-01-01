@@ -13,7 +13,7 @@ msgstr "黄色"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "浅色"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -23,7 +23,7 @@ msgstr "中浅色"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "中等"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -33,9 +33,10 @@ msgstr "中深色"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "深色"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "城堡"
 
@@ -211,8 +212,6 @@ msgstr "计分"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
 msgstr "标准"
@@ -248,6 +247,9 @@ msgstr "显示状态栏"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "拖动时显示轮廓"
+
+#~ msgid "Castle"
+#~ msgstr "城堡"
 
 #~ msgid "Standard"
 #~ msgstr "标准"

@@ -150,11 +150,9 @@ msgstr "לא זמין"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "מאומת"
+msgstr "תקין"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "מחיקת ״{name}״"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "ללא שם"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -658,7 +656,7 @@ msgstr "״{name}״ בשימוש של {by, select, swap {המערכת כשטח ה
 #. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
-msgstr "פנימי"
+msgstr "פנימיים"
 
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
@@ -672,7 +670,7 @@ msgstr "אימג׳ים של דיסקים"
 #. A heading above disks that are made of others, such as with RAID
 #: apps/disk-utility/src/model.rs
 msgid "Virtual"
-msgstr "וירטואלי"
+msgstr "וירטואליים"
 
 #: apps/disk-utility/src/plan.rs
 msgid "This partition no longer exists."
@@ -995,11 +993,9 @@ msgstr "מחיקה"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
-msgstr "קריאה"
+msgstr "בקריאה"
 
 #: apps/disk-utility/src/work.rs
 msgid "The image is {size}, which is larger than “{name}” ({space})."
@@ -1007,11 +1003,9 @@ msgstr "גודל האימג׳ הוא {size}, והוא גדול מ-״{name}״ ({s
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
-msgstr "כתיבה"
+msgstr "בכתיבה"
 
 #: apps/disk-utility/src/work.rs
 msgid "Finishing"

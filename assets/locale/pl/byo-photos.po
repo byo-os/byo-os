@@ -180,11 +180,11 @@ msgstr "Obiektyw"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Czas naświetlania"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "Obszar"
+msgstr "Przysłona"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -362,8 +362,6 @@ msgid "Cool"
 msgstr "Chłodne"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "Wyblakły"
@@ -392,11 +390,9 @@ msgid "Library"
 msgstr "Biblioteka"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Edytowano"
+msgstr "Edytowane"
 
 #: apps/photos/src/main.rs
 msgid "Places"

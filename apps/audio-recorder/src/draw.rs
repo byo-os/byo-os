@@ -225,7 +225,11 @@ fn bar(app: &App) -> Vec<Part> {
 fn side(app: &App) -> Vec<Part> {
     let is_live = app.live.is_some();
     // Translators: A button that starts recording sound
-    let label = if is_live { tr!("Stop") } else { tr!("Record") };
+    let label = if is_live {
+        tr!("Stop")
+    } else {
+        trc!("sound", "Record")
+    };
     let is_done = app.live.as_ref().is_some_and(|l| l.is_done);
     // On a phone, it is where the thumb is, and looks as it does elsewhere.
     let round = Part::new("view", "do-record", |id, page| {
@@ -708,7 +712,7 @@ fn menus(app: &App) -> Vec<Part> {
         _ => has_one,
     };
     let label = |name: &str, label: &'static str| match name {
-        "record" if app.live.is_some() => tr!("Stop Recording"),
+        "record" if app.live.is_some() => trc!("sound", "Stop Recording"),
         "undo" | "redo" => app.history.label(name),
         _ => label,
     };

@@ -119,7 +119,7 @@ msgstr[1] "{number} van {count} bestanden, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "Gedownload"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -154,6 +154,7 @@ msgstr "Ja, peers worden alleen via de trackers ervan gevonden"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "Privé"
 
@@ -361,11 +362,9 @@ msgid "No peers available"
 msgstr "Geen peers beschikbaar"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
-msgstr "Downloaden"
+msgstr "Wordt gedownload"
 
 #. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
@@ -373,6 +372,7 @@ msgid "Seeding"
 msgstr "Seeden"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "Voltooid"
 
@@ -520,6 +520,12 @@ msgstr "‘{name}’ gebruikt alleen BitTorrent v2. Dat wordt niet ondersteund d
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Privé"
+
+#~ msgid "Completed"
+#~ msgstr "Voltooid"
 
 #~ msgid "Downloading"
 #~ msgstr "Downloaden"

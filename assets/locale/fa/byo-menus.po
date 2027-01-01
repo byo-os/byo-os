@@ -91,7 +91,7 @@ msgstr "پر کردن صفحه"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "بردن به وسط"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

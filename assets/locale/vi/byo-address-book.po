@@ -31,7 +31,7 @@ msgstr "Thành phố"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "Tỉnh/Bang"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "Quốc gia"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "Điện thoại"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "Địa chỉ"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -258,24 +258,18 @@ msgid "Call"
 msgstr "Gọi"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
-msgstr "Mail"
+msgstr "Gửi email"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
 msgstr "Bản đồ"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
 msgstr "Nhắn tin"
@@ -290,16 +284,15 @@ msgid "Birthday"
 msgstr "Sinh nhật"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Ghi chú"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
-msgstr "Mail"
+msgstr "Gửi email"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -393,6 +386,9 @@ msgstr "Sổ địa chỉ mặc định"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "Cho liên hệ mới, nếu không có sổ địa chỉ nào được chọn"
+
+#~ msgid "Notes"
+#~ msgstr "Ghi chú"
 
 #~ msgid "Mail"
 #~ msgstr "Mail"

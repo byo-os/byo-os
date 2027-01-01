@@ -120,6 +120,7 @@ msgid "Website"
 msgstr "وبگاه"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "یادداشت‌ها"
 
@@ -133,6 +134,7 @@ msgstr "تغییر در {time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr "کد"
 
@@ -181,7 +183,7 @@ msgstr "گروه"
 #. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Secret"
-msgstr "راز"
+msgstr "مقدار محرمانه"
 
 #. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
@@ -329,3 +331,9 @@ msgstr "پرهیز از نویسه‌های مشابه"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "مانند 0 و O"
+
+#~ msgid "Notes"
+#~ msgstr "یادداشت‌ها"
+
+#~ msgid "Code"
+#~ msgstr "کد"

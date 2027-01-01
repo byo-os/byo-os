@@ -371,7 +371,7 @@ msgstr "Adsız Aygıt"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Bilinmeyen"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -423,11 +423,9 @@ msgstr "Ekranı kilitledi"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "Yeniden başlatılma"
+msgstr "Aygıtı yeniden başlattı"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

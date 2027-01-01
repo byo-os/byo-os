@@ -35,7 +35,7 @@ msgstr "Vill du tillåta att ”{name}” styr den här skärmen?"
 #. A button that lets someone see the screen, but not control it
 #: services/remote-host/src/agent.rs
 msgid "View Only"
-msgstr "Visa endast"
+msgstr "Endast visning"
 
 #: services/remote-host/src/signs.rs
 msgid "Remote Desktop"

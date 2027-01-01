@@ -45,8 +45,8 @@ msgstr "مسجل الصوت"
 msgid "Export"
 msgstr "تصدير"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "تسجيل"
 
@@ -89,8 +89,6 @@ msgstr "في انتظار الميكروفون…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "جارٍ التسجيل"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "جارٍ القص…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "إيقاف التسجيل"
 
@@ -239,6 +238,12 @@ msgstr "لم يُسجل بهذا التطبيق"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "لن يتبقى شيء"
+
+#~ msgid "Record"
+#~ msgstr "تسجيل"
+
+#~ msgid "Stop Recording"
+#~ msgstr "إيقاف التسجيل"
 
 #~ msgid "Recording"
 #~ msgstr "جارٍ التسجيل"

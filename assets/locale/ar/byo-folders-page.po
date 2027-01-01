@@ -156,7 +156,7 @@ msgstr "هذا المجلد موجود بالفعل لدى كل من أنت عل
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "مشاركة"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

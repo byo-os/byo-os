@@ -238,7 +238,7 @@ msgstr "Apenas registado"
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Blocked"
-msgstr "Bloqueados"
+msgstr "Bloqueado"
 
 #. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
@@ -297,7 +297,7 @@ msgstr "Mostra que regra decide sobre uma ação."
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "Testar"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "Protocolo do ambiente de trabalho"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "Em execução"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,8 +652,6 @@ msgid "Send events"
 msgstr "Enviar eventos"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
 msgstr "Evento"

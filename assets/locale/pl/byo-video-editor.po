@@ -129,11 +129,9 @@ msgstr "Pokaż szczegóły"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
-msgstr "Wolne"
+msgstr "Dowolne"
 
 #: apps/video-editor/src/draw.rs
 msgctxt "shape"
@@ -266,11 +264,9 @@ msgid "Fade out"
 msgstr "Zanikanie"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
-msgstr "Normalny"
+msgstr "Normalna"
 
 #: apps/video-editor/src/draw.rs
 msgid "Speed"
@@ -334,22 +330,18 @@ msgid "Format"
 msgstr "Format"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
-msgstr "Oryginał"
+msgstr "Oryginalny"
 
 #: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Rozdzielczość"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
-msgstr "Oryginał"
+msgstr "Oryginalna"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"

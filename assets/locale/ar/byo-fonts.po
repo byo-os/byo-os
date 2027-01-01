@@ -39,7 +39,7 @@ msgstr "خط يدوي"
 #: services/fonts/src/choice.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "للعناوين"
 
 #: services/fonts/src/choice.rs
 msgid "Symbols"

@@ -800,7 +800,7 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
                             val("content", card.notes.trim_end()),
                             val("class", "text-sm text-fg w-full"),
                         ];
-                        line("notes", tr!("Notes"), page, |page| {
+                        line("notes", trc!("remarks", "Notes"), page, |page| {
                             page.put("text", "shown-notes", &props)
                         });
                     }
@@ -945,10 +945,10 @@ fn fields(contacts: &Contacts, form: &Form) -> Part {
                             short_date = card::show_birthday(day_of_year)
                         );
                         field(page, "birthday", &day, &hint, "change", "w-full shrink-0");
-                        page.text("form-notes", tr!("Notes"), class);
+                        page.text("form-notes", trc!("remarks", "Notes"), class);
                         let notes = [
                             val("value", &*form.first.notes),
-                            val("placeholder", tr!("Notes")),
+                            val("placeholder", trc!("remarks", "Notes")),
                             val("events", TYPED),
                             val("class", "w-full shrink-0"),
                             flag("multiline"),

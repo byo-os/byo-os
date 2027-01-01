@@ -46,11 +46,9 @@ msgstr "Jak grać"
 #: apps/minefield/src/draw.rs
 #: apps/minefield/src/lib.rs
 msgid "Minefield"
-msgstr "Pole minowe"
+msgstr "Saper"
 
 #: apps/minefield/src/draw.rs
-#, fuzzy
-#| msgid "Level"
 msgctxt "game"
 msgid "Level"
 msgstr "Poziom"

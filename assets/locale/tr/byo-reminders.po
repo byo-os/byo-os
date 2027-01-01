@@ -28,12 +28,12 @@ msgstr "Anımsatıcı"
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Completed"
-msgstr ""
+msgstr "Tamamlandı"
 
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Flagged"
-msgstr ""
+msgstr "Bayraklı"
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -243,7 +243,7 @@ msgstr "Bayrak Ekle"
 #: apps/reminders/src/draw.rs
 msgctxt "complete"
 msgid "Done"
-msgstr ""
+msgstr "Tamamla"
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -312,8 +312,6 @@ msgstr "Son tarih"
 
 #. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "Yineleme"
@@ -330,7 +328,7 @@ msgstr "Tarih veya “{example}”"
 #. A label for when to be reminded, such as “5 minutes before”
 #: apps/reminders/src/draw.rs
 msgid "Remind"
-msgstr "Anımsat"
+msgstr "Anımsatma"
 
 #: apps/reminders/src/draw.rs
 #: apps/reminders/src/lib.rs
@@ -523,11 +521,9 @@ msgstr "Düşük"
 #: apps/reminders/src/words.rs
 msgctxt "priority"
 msgid "Medium"
-msgstr ""
+msgstr "Orta"
 
 #: apps/reminders/src/words.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "priority"
 msgid "High"
 msgstr "Yüksek"

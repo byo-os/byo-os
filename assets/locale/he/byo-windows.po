@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "שורת התפריטים"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
-msgstr "נערכה"
+msgstr "נערך"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "מרוחק"
+msgstr "מחשב מרוחק"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "העברה אל {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "שולחן עבודה {number}"
+
+#~ msgid "Edited"
+#~ msgstr "נערכה"
+
+#~ msgid "Remote"
+#~ msgstr "מרוחק"
 
 #~ msgid "Zoom"
 #~ msgstr "הגדלה והקטנה"

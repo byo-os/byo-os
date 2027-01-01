@@ -13,7 +13,7 @@ msgstr "Жовтий"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Світлий"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -23,7 +23,7 @@ msgstr "Помірно світлий"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Середній"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -33,9 +33,10 @@ msgstr "Помірно темний"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Темний"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "Замок"
 
@@ -213,11 +214,9 @@ msgstr "Підрахунок очок"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
-msgstr "Стандартно"
+msgstr "Стандартний"
 
 #: apps/solitaire/src/settings.rs
 msgid "Vegas"
@@ -250,6 +249,9 @@ msgstr "Показувати рядок стану"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "Перетягування контуром"
+
+#~ msgid "Castle"
+#~ msgstr "Замок"
 
 #~ msgid "Standard"
 #~ msgstr "Стандартно"

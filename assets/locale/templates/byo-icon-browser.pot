@@ -61,6 +61,7 @@ msgid "Nature"
 msgstr ""
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr ""
 

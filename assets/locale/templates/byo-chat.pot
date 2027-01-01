@@ -181,6 +181,7 @@ msgid "No People"
 msgstr ""
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr ""
 

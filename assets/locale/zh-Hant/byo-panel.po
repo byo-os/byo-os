@@ -85,11 +85,9 @@ msgid "Balanced"
 msgstr "平衡"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
-msgstr "效能"
+msgstr "高效能"
 
 #: apps/panel/src/draw.rs
 msgid "A camera is in use"
@@ -128,7 +126,7 @@ msgstr "深色模式"
 #. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
-msgstr "靜音"
+msgstr "勿擾"
 
 #. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "強制結束…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "鎖定螢幕"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "所有 App 都會關閉。未儲存的更動將會遺失。"
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "重新啟動"
 
@@ -236,7 +233,7 @@ msgstr "{app}（沒有回應）"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "已完成"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "新增工作區"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "全螢幕"
+
+#~ msgid "Restart"
+#~ msgstr "重新啟動"
 
 #~ msgid "Balanced"
 #~ msgstr "平衡"

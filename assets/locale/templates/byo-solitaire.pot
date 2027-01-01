@@ -34,6 +34,7 @@ msgid "Dark"
 msgstr ""
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr ""
 

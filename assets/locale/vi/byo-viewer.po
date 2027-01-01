@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "Văn bản"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Ghi chú"
 
@@ -268,6 +269,9 @@ msgstr "Che nội dung"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Độ dày đường kẻ"
+
+#~ msgid "Note"
+#~ msgstr "Ghi chú"
 
 #~ msgid "Number"
 #~ msgstr "Số"

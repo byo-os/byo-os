@@ -152,7 +152,7 @@ msgstr "שם או סימול"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -360,7 +360,7 @@ msgstr "לשאול קודם"
 
 #: apps/stocks/src/settings.rs
 msgid "Currency"
-msgstr "מטבעות"
+msgstr "מטבע"
 
 #: apps/stocks/src/settings.rs
 msgid "For crypto and exchange rates"
@@ -483,11 +483,9 @@ msgid "Previous close"
 msgstr "הסגירה הקודמת"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
-msgstr "מחזור"
+msgstr "מחזור המסחר"
 
 #. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs

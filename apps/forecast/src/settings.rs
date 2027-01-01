@@ -35,7 +35,7 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "temperature",
                 "auto",
-                tr_later!("Temperature"),
+                tr_later!("weather", "Temperature"),
                 "",
                 TEMPERATURES,
             ),

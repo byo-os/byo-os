@@ -415,7 +415,7 @@ msgstr "ブラック"
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pointer.rs
 msgid "White"
-msgstr "白"
+msgstr "ホワイト"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/looks.rs
@@ -803,7 +803,7 @@ msgstr "ウィンドウ内"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "フローティング"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1801,7 +1801,7 @@ msgstr "内容を表示"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2202,8 +2202,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "画面 モニター 解像度 配置 スクリーン"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "電源"
@@ -2401,7 +2399,7 @@ msgstr "サンドボックス 制限 ファイル ネットワーク アクセ�
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "画面をロック"
+msgstr "ロック画面"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4015,11 +4013,9 @@ msgstr "電源接続時のスリープ"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "スリープ"
+msgstr "スリープまでの時間"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4045,11 +4041,9 @@ msgstr "フォルダーを選択…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "開始"
+msgstr "開始までの時間"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4234,7 +4228,7 @@ msgstr "テキストを入力する場所がなくても、画面に表示した
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "表示"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4354,7 +4348,7 @@ msgstr "マウスやタッチスクリーンで使うコンピューターのキ
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "デスクトップパソコン"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4503,7 +4497,7 @@ msgstr "維持"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "元に戻す"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4762,11 +4756,9 @@ msgid "Unpair…"
 msgstr "ペアリングを解除…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "参加"
+msgstr "接続"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4850,11 +4842,9 @@ msgstr "ゲームコントローラー"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "タブレット"
+msgstr "ペンタブレット"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4948,8 +4938,6 @@ msgstr "十分に高速なコンピューターでは話している間に、そ
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "モデル"
@@ -4982,8 +4970,6 @@ msgstr "未インストール"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
 msgstr "サンプル"
@@ -5179,7 +5165,7 @@ msgstr "VPNファイル"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "入力"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5229,13 +5215,13 @@ msgstr "順序"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "表示"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "非表示"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

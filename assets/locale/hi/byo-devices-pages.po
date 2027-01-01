@@ -358,7 +358,7 @@ msgstr "चुनें कि अगर आपके सभी डिवाइ�
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "पूरा हुआ"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -652,8 +652,6 @@ msgstr "रिमोट ऐक्सेस"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "सेट है"
@@ -1240,7 +1238,7 @@ msgstr "सहायता चाहिए"
 #. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
-msgstr "रिकवर किया गया"
+msgstr "खाता रिकवर किया"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New role"
@@ -1249,7 +1247,7 @@ msgstr "नई भूमिका"
 #. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
-msgstr "पूछा गया"
+msgstr "जवाब की प्रतीक्षा"
 
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
@@ -1263,7 +1261,7 @@ msgstr "समूह"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "ब्लॉक किए गए"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "ऐप इंस्टॉल करें"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "स्क्रीन लॉक करें"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "रीस्टार्ट करें"
 
@@ -3171,6 +3168,9 @@ msgstr "दूसरा डिवाइस जवाब नहीं दे र�
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "दूसरे डिवाइस पर BYO/OS का संस्करण अलग है। दोनों अपडेट करें, फिर दोबारा कोशिश करें।"
+
+#~ msgid "Restart"
+#~ msgstr "रीस्टार्ट करें"
 
 #~ msgid "Set"
 #~ msgstr "सेट है"

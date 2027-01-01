@@ -44,7 +44,7 @@ msgstr "วันต่างๆ ในเดือนนี้ ขนาดใ�
 #. The name of a widget
 #: services/widgets/widgets/calendar.toml
 msgid "Up Next"
-msgstr "รายการถัดไป"
+msgstr "กิจกรรมถัดไป"
 
 #. What a widget shows
 #: services/widgets/widgets/calendar.toml

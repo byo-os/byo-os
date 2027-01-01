@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "Sluimerstand"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Herstart"
 
@@ -216,11 +217,9 @@ msgstr "Wachtwoorden kunnen op deze computer niet worden gecontroleerd."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Vergrendel"
+msgstr "Schermvergrendeling"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Te veel pogingen. Voer je wachtwoord in."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Vergrendel scherm"
+msgstr "Vergrendelscherm"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Gebruik maximaal 16 cijfers."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Deze pincode is te makkelijk te raden."
+
+#~ msgid "Restart"
+#~ msgstr "Herstart"
 
 #~ msgid "Lock"
 #~ msgstr "Vergrendel"

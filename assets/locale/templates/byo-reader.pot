@@ -148,6 +148,7 @@ msgid "Remove Highlight"
 msgstr ""
 
 #: apps/reader/src/book.rs
+msgctxt "book"
 msgid "Note"
 msgstr ""
 
@@ -281,6 +282,7 @@ msgstr ""
 
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
+msgctxt "articles"
 msgid "Saved"
 msgstr ""
 

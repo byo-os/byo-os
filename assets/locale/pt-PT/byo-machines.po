@@ -270,8 +270,6 @@ msgstr "Portas reencaminhadas"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Partilha"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "O trabalho não guardado perder-se-á."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Reiniciar"
 
@@ -692,7 +691,7 @@ msgstr "Fechar a janela com máquinas em execução"
 #. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
-msgstr "Pedir"
+msgstr "Perguntar"
 
 #: apps/machines/src/settings.rs
 msgid "Keeps them running"
@@ -730,6 +729,9 @@ msgstr "Não tem permissão para utilizar o KVM. Adicione a sua conta ao grupo �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "O KVM não está disponível. A virtualização por hardware pode estar desativada nas definições de firmware deste computador."
+
+#~ msgid "Restart"
+#~ msgstr "Reiniciar"
 
 #~ msgid "Sharing"
 #~ msgstr "Partilha"

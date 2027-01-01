@@ -44,7 +44,7 @@ msgstr "Первая помощь"
 #. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
-msgstr "Раздел"
+msgstr "Разбить на разделы"
 
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
@@ -150,11 +150,9 @@ msgstr "Недоступно"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "Проверено"
+msgstr "Проверен"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "Стирание «{name}»"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "Без названия"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -995,8 +993,6 @@ msgstr "Стирание"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "Чтение"
@@ -1007,8 +1003,6 @@ msgstr "Размер образа — {size}, это больше, чем «{na
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "Запись"

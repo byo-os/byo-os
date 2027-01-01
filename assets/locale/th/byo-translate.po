@@ -22,7 +22,7 @@ msgstr "การแปล"
 #: apps/translate/src/draw.rs
 msgctxt "button"
 msgid "Translate"
-msgstr ""
+msgstr "แปล"
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -61,7 +61,7 @@ msgstr "คำแปล"
 #: apps/translate/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "แสดง"
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -99,7 +99,7 @@ msgstr "หยุดอ่านออกเสียง"
 #. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
-msgstr "พูด"
+msgstr "อ่านออกเสียง"
 
 #: apps/translate/src/draw.rs
 msgid "Remove from Favorites"
@@ -166,11 +166,9 @@ msgid "All files"
 msgstr "ไฟล์ทั้งหมด"
 
 #: apps/translate/src/words.rs
-#, fuzzy
-#| msgid "Basics"
 msgctxt "phrases"
 msgid "Basics"
-msgstr "พื้นฐาน"
+msgstr "วลีพื้นฐาน"
 
 #: apps/translate/src/words.rs
 msgid "Hello."

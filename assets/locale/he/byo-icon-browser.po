@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "טבע"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "אנשים"
 
@@ -74,7 +75,7 @@ msgstr "טקסט"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "זמן"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -216,8 +217,6 @@ msgstr "גדלים נפוצים"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "שימוש"
@@ -231,8 +230,6 @@ msgid "Equivalent icons"
 msgstr "צלמיות מקבילות"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
 msgstr "ייצוא"
@@ -360,6 +357,9 @@ msgstr "לא ניתן היה ליצור את התמונה"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "שירות הצלמיות לא סיפק תמונה."
+
+#~ msgid "People"
+#~ msgstr "אנשים"
 
 #~ msgid "Usage"
 #~ msgstr "שימוש"

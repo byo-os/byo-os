@@ -129,11 +129,9 @@ msgstr "Berakhir"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
-msgstr "Ulangi"
+msgstr "Pengulangan"
 
 #. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
@@ -194,6 +192,7 @@ msgid "Link"
 msgstr "Tautan"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Catatan"
 
@@ -201,6 +200,7 @@ msgstr "Catatan"
 msgid "No Events"
 msgstr "Tidak Ada Acara"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -298,6 +298,9 @@ msgstr "Setiap bulan"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Setiap tahun"
+
+#~ msgid "Notes"
+#~ msgstr "Catatan"
 
 #~ msgid "View"
 #~ msgstr "Tampilan"

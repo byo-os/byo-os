@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "อ่านแล้ว"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "ติดธงไว้"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,8 +134,6 @@ msgid "Archive"
 msgstr "เก็บถาวร"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
 msgstr "อีเมลขยะ"
@@ -285,11 +283,9 @@ msgstr "ถึง: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "อ่านแล้ว"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
 msgstr "ยังไม่ได้อ่าน"
@@ -654,7 +650,7 @@ msgstr "การแจ้งเตือนเมื่อมีเมลให
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "กำลังอ่าน"
+msgstr "การอ่าน"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -720,7 +716,7 @@ msgstr "กำลังเอาออก…"
 
 #: apps/mail/src/setup.rs
 msgid "Trust Anyway"
-msgstr "เชื่อถือต่อไป"
+msgstr "ยืนยันที่จะเชื่อถือ"
 
 #: apps/mail/src/setup.rs
 msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
@@ -788,8 +784,6 @@ msgstr "ก่อนหน้านี้คุณเชื่อถือใบ
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "ลายเซ็น"
@@ -805,6 +799,10 @@ msgstr "เมลจาก {address} จะถูกลบออกจากค�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "ลบรหัสผ่านที่บันทึกไว้ด้วย"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "ติดธงไว้"
 
 #~ msgid "Junk"
 #~ msgstr "อีเมลขยะ"

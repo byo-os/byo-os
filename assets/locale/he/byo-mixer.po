@@ -134,19 +134,17 @@ msgstr "יעדים"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "שמאל"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "מונוכרום"
+msgstr "מונו"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "מרכזי"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

@@ -129,8 +129,6 @@ msgstr "Кінець"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "Повторення"
@@ -194,13 +192,15 @@ msgid "Link"
 msgstr "Посилання"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "Нотатки"
+msgstr "Примітки"
 
 #: apps/agenda/src/draw.rs
 msgid "No Events"
 msgstr "Немає подій"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -300,6 +300,9 @@ msgstr "Щомісяця"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Щороку"
+
+#~ msgid "Notes"
+#~ msgstr "Нотатки"
 
 #~ msgid "View"
 #~ msgstr "Вигляд"

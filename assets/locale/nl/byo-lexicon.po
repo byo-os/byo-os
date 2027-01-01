@@ -7,8 +7,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/lexicon/src/downloads.rs
-#, fuzzy
-#| msgid "Available"
 msgctxt "downloads"
 msgid "Available"
 msgstr "Beschikbaar"
@@ -58,8 +56,6 @@ msgid "No results for “{text}”"
 msgstr "Geen resultaten voor ‘{text}’"
 
 #: apps/lexicon/src/draw.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "dictionaries"
 msgid "Installed"
 msgstr "Geïnstalleerd"

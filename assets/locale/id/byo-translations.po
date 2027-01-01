@@ -36,7 +36,7 @@ msgstr "Ini bukan file terjemahan."
 
 #: apps/translations/src/draw.rs
 msgid "New from Template…"
-msgstr "Baru dari Template…"
+msgstr "Baru dari Templat…"
 
 #: apps/translations/src/draw.rs
 msgid "Open Recent"
@@ -48,7 +48,7 @@ msgstr "Kembalikan ke Versi Tersimpan"
 
 #: apps/translations/src/draw.rs
 msgid "Update from Template…"
-msgstr "Perbarui dari Template…"
+msgstr "Perbarui dari Templat…"
 
 #: apps/translations/src/draw.rs
 msgid "Update from Source Code…"
@@ -76,6 +76,7 @@ msgstr "Perlu Diperiksa"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Belum Diterjemahkan"
 
@@ -172,7 +173,7 @@ msgstr "Tidak Ada Terjemahan yang Terbuka"
 
 #: apps/translations/src/draw.rs
 msgid "Open a PO file, or start a translation from a template."
-msgstr "Buka file PO, atau mulai terjemahan dari template."
+msgstr "Buka file PO, atau mulai terjemahan dari templat."
 
 #: apps/translations/src/draw.rs
 msgid "{number} of {count}"
@@ -182,7 +183,7 @@ msgstr "{number} dari {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Tampilkan"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "Menurut Abjad"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "Urutkan"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Belum Diterjemahkan"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -225,7 +230,7 @@ msgstr "Tidak Ada Teks yang Dipilih"
 
 #: apps/translations/src/draw.rs
 msgid "This is a template. Create a translation from it to translate its texts."
-msgstr "Ini adalah template. Buat terjemahan darinya untuk menerjemahkan teksnya."
+msgstr "Ini adalah templat. Buat terjemahan darinya untuk menerjemahkan teksnya."
 
 #: apps/translations/src/draw.rs
 msgid "New Translation…"
@@ -233,11 +238,9 @@ msgstr "Terjemahan Baru…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
-msgstr "Asli"
+msgstr "Teks Asli"
 
 #: apps/translations/src/draw.rs
 msgid "Plural"
@@ -251,6 +254,7 @@ msgstr "Teks Asli Sebelumnya"
 msgid "Context: {context}"
 msgstr "Konteks: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -323,7 +327,7 @@ msgstr "Semua file"
 
 #: apps/translations/src/lib.rs
 msgid "Templates"
-msgstr "Template"
+msgstr "Templat"
 
 #: apps/translations/src/lib.rs
 msgid "“{name}” can’t be opened"
@@ -387,7 +391,7 @@ msgstr "Buka Terjemahan"
 
 #: apps/translations/src/lib.rs
 msgid "Choose a Template"
-msgstr "Pilih Template"
+msgstr "Pilih Templat"
 
 #: apps/translations/src/lib.rs
 msgid "Save Translation"
@@ -463,8 +467,6 @@ msgstr "Bentuk jamak tidak valid"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
 msgstr "Penerjemah"

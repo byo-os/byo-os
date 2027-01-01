@@ -185,8 +185,9 @@ msgid "No People"
 msgstr "Нет людей"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
-msgstr "Запустить"
+msgstr "Начать"
 
 #: apps/chat/src/draw.rs
 msgid "Keeps it at the top of the list"
@@ -213,8 +214,6 @@ msgid "Pictures and Files"
 msgstr "Изображения и файлы"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "Пока нет"
@@ -393,6 +392,9 @@ msgstr "Автоматически сохранять изображения"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "До 20 МБ каждое"
+
+#~ msgid "Start"
+#~ msgstr "Запустить"
 
 #~ msgid "None yet"
 #~ msgstr "Пока нет"

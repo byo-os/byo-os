@@ -129,24 +129,22 @@ msgstr "Источники"
 #. Where sound goes, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Destinations"
-msgstr "Назначения"
+msgstr "Приемники"
 
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "Левый"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "Монохромный"
+msgstr "Моно"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "Центральный"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

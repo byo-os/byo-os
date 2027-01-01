@@ -337,11 +337,9 @@ msgstr "Не удалось открыть файл"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "Среднее"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "Высокое"
@@ -393,7 +391,7 @@ msgstr "Заливка с контуром"
 #. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
-msgstr "Заливка"
+msgstr "С заливкой"
 
 #: apps/paint/src/tools.rs
 msgid "Freeform Selection"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "Точно"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "Близкие по значению"
+msgstr "Похожие"
 
 #~ msgid "High"
 #~ msgstr "Высокое"

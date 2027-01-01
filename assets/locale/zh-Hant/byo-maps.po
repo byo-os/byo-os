@@ -71,7 +71,7 @@ msgstr "如果你同意，之後路線中的地點也會傳送到此伺服器。
 #: apps/maps/src/consent.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
 #: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
@@ -161,8 +161,6 @@ msgstr "目前位置"
 #. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "map"
 msgid "Standard"
 msgstr "標準"
@@ -223,7 +221,7 @@ msgstr "你搜尋過的地點會顯示在這裡"
 #: apps/maps/src/draw.rs
 msgctxt "places"
 msgid "Recent"
-msgstr ""
+msgstr "最近查看"
 
 #: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
@@ -231,8 +229,6 @@ msgstr "從喜好項目移除"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
-#, fuzzy
-#| msgid "From"
 msgctxt "route"
 msgid "From"
 msgstr "起點"
@@ -284,6 +280,11 @@ msgstr "接著：{instruction}"
 #: apps/maps/src/draw.rs
 msgid "Step {number} of {count, number}"
 msgstr "第 {number} 步，共 {count, number} 步"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "下一步"
 
 #: apps/maps/src/draw.rs
 msgid "Reroute from Here"
@@ -424,8 +425,6 @@ msgstr "移動地圖"
 
 #. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Zoom"
 msgctxt "button"
 msgid "Zoom"
 msgstr "縮放"
@@ -566,8 +565,6 @@ msgid "Tram stop"
 msgstr "路面電車站"
 
 #: apps/maps/src/style.rs
-#, fuzzy
-#| msgid "Library"
 msgctxt "map"
 msgid "Library"
 msgstr "圖書館"

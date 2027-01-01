@@ -200,6 +200,7 @@ msgid "Text"
 msgstr ""
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr ""
 

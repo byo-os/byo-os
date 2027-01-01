@@ -123,7 +123,7 @@ msgstr[5] "{number} من أصل {count} ملف، {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "المنزّل"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -158,6 +158,7 @@ msgstr "نعم، لا يُعثر على النظراء إلا من خلال مت
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "خاص"
 
@@ -381,11 +382,9 @@ msgid "No peers available"
 msgstr "لا يوجد نظراء متوفرون"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
-msgstr "جارٍ التنزيل"
+msgstr "قيد التنزيل"
 
 #. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
@@ -393,6 +392,7 @@ msgid "Seeding"
 msgstr "البذر"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "مكتملة"
 
@@ -540,6 +540,12 @@ msgstr "يستخدم \"{name}\" الإصدار BitTorrent v2 فقط، ولا ي�
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "التورنت {number}"
+
+#~ msgid "Private"
+#~ msgstr "خاص"
+
+#~ msgid "Completed"
+#~ msgstr "مكتملة"
 
 #~ msgid "Downloading"
 #~ msgstr "جارٍ التنزيل"

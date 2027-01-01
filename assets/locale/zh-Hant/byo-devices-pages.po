@@ -358,7 +358,7 @@ msgstr "選擇遺失所有裝置時重新登入的方式。"
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "已完成"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -650,8 +650,6 @@ msgstr "遠端取用"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "已設定"
@@ -1261,7 +1259,7 @@ msgstr "群組"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "已封鎖"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2894,13 +2892,12 @@ msgid "Install App"
 msgstr "安裝 App"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "鎖定螢幕"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "重新啟動"
 
@@ -3166,6 +3163,9 @@ msgstr "另一部裝置沒有回應。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "另一部裝置的 BYO/OS 版本不同。請更新兩部裝置，然後再試一次。"
+
+#~ msgid "Restart"
+#~ msgstr "重新啟動"
 
 #~ msgid "Set"
 #~ msgstr "已設定"

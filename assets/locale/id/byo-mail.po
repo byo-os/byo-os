@@ -223,6 +223,7 @@ msgstr "Pindahkan ke Sampah"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Pindahkan"
 
@@ -464,6 +465,9 @@ msgstr "Akun yang digunakan untuk menulisnya tidak ada lagi."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Pesan telah dikirim, tetapi tidak dapat ditambahkan ke folder Terkirim: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Pindahkan"
 
 #~ msgid "Sent"
 #~ msgstr "Terkirim"

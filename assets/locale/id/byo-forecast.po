@@ -42,7 +42,7 @@ msgstr "Jika Anda setuju, prakiraan diminta dari server ini untuk setiap tempat 
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Cari"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "Angin"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "Hujan"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "Satuan"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "Suhu"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "BL"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "Tenang"
@@ -439,6 +439,12 @@ msgstr "Hari ini antara {low} dan {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Besok antara {low} dan {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Hujan"
+
+#~ msgid "Temperature"
+#~ msgstr "Suhu"
 
 #~ msgid "Calm"
 #~ msgstr "Tenang"

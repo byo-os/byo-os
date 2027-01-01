@@ -139,7 +139,7 @@ msgstr "{path} или {other}"
 #. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
-msgstr "Вперед"
+msgstr "Перейти"
 
 #: apps/explorer/src/main.rs
 msgid "The file can’t be opened because byo-apps isn’t running"

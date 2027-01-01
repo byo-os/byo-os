@@ -221,6 +221,7 @@ msgstr ""
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr ""
 

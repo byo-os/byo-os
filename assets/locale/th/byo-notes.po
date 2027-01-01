@@ -28,7 +28,7 @@ msgstr "เลิกทำการลบ"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "ชื่อเรื่อง"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -78,11 +78,9 @@ msgid "Strikethrough"
 msgstr "ขีดทับ"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
-msgstr "รหัส"
+msgstr "โค้ด"
 
 #: apps/notes/src/draw.rs
 msgid "Add Link…"

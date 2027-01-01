@@ -525,6 +525,7 @@ impl View {
                     let top = scrub.map_or(0, |(_, top, _)| (*top).min(inside.len() - 1));
                     let label = match (top, inside.len()) {
                         (0, count) if is_more(&thing.path) => {
+                            // Translators: Files in a stack below the one that is shown
                             trn!("{count} more", "{count} more", count)
                         }
                         (0, count) => format!("{} ({count})", shorten(&name, most - 8)),

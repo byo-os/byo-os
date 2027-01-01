@@ -293,7 +293,7 @@ msgstr "Solo pueden enviar solicitudes las personas que pueden iniciar sesión e
 #. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "Solicitar"
+msgstr "Preguntar"
 
 #. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs

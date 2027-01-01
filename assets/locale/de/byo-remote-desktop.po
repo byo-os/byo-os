@@ -293,7 +293,7 @@ msgstr "Nur Personen, die sich über SSH bei diesem Computer anmelden können, k
 #. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "Anfragen"
+msgstr "Nachfragen"
 
 #. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs

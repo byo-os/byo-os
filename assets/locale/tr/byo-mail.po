@@ -223,6 +223,7 @@ msgstr "İstenmeyenlere Taşı"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Taşı"
 
@@ -465,6 +466,9 @@ msgstr "Yazıldığı hesap artık yok."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "İleti gönderildi ama Gönderilenler klasörüne eklenemedi: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Taşı"
 
 #~ msgid "Sent"
 #~ msgstr "Gönderildi"

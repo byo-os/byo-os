@@ -129,8 +129,6 @@ msgstr "종료"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "반복"
@@ -194,6 +192,7 @@ msgid "Link"
 msgstr "링크"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "메모"
 
@@ -201,6 +200,7 @@ msgstr "메모"
 msgid "No Events"
 msgstr "이벤트 없음"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -268,7 +268,7 @@ msgstr "새 이벤트"
 
 #: apps/agenda/src/settings.rs
 msgid "Duration"
-msgstr "기간"
+msgstr "길이"
 
 #. When to be reminded of an event
 #: apps/agenda/src/settings.rs
@@ -298,6 +298,9 @@ msgstr "매월"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "매년"
+
+#~ msgid "Notes"
+#~ msgstr "메모"
 
 #~ msgid "View"
 #~ msgstr "보기"

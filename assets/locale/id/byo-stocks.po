@@ -152,7 +152,7 @@ msgstr "Nama atau simbol"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Cari"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -481,8 +481,6 @@ msgid "Previous close"
 msgstr "Penutupan sebelumnya"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
 msgstr "Volume"

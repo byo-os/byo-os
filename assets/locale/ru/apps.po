@@ -969,11 +969,9 @@ msgid "Reminders"
 msgstr "Напоминания"
 
 #. What kind of app it is
-#. An item in the menu of an app’s icon
 #: apps/reminders/app.toml
-#: apps/task-manager/app.toml
-msgid "Tasks"
-msgstr "Задачи"
+msgid "To-Do Lists"
+msgstr "Списки дел"
 
 #. What an app is for
 #: apps/reminders/app.toml
@@ -1165,6 +1163,11 @@ msgstr "Производительность"
 #: apps/task-manager/app.toml
 msgid "Energy"
 msgstr "Энергопотребление"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "Задачи"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/task-manager/app.toml

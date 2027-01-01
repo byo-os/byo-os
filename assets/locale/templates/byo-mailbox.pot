@@ -118,7 +118,7 @@ msgid "Read"
 msgstr ""
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
 msgstr ""
 

@@ -371,7 +371,7 @@ msgstr "Dispositivo sem Nome"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Desconhecido"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -423,11 +423,9 @@ msgstr "Bloqueou a tela"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "Reinícios"
+msgstr "Reiniciou o dispositivo"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"
@@ -764,7 +762,7 @@ msgstr "Este dispositivo e aquele com que a conta foi recuperada poderão usar u
 
 #: services/devices/src/service/questions.rs
 msgid "Rejoin"
-msgstr "Voltar"
+msgstr "Entrar Novamente"
 
 #: services/devices/src/service/questions.rs
 msgid "{name}’s account was recovered on “{device}”"
@@ -776,7 +774,7 @@ msgstr "Até que este dispositivo volte à conta, ele não dá nada ao outro. Se
 
 #: services/devices/src/service/questions.rs
 msgid "Rejoin…"
-msgstr "Voltar…"
+msgstr "Entrar Novamente…"
 
 #: services/devices/src/service/questions.rs
 msgid "This Wasn’t Me"

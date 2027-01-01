@@ -39,7 +39,7 @@ msgstr "Block"
 #. A writing system, such as Latin or Arabic
 #: apps/character-map/src/draw.rs
 msgid "Script"
-msgstr "Schrift"
+msgstr "Schriftsystem"
 
 #: apps/character-map/src/draw.rs
 msgid "Category"
@@ -116,11 +116,9 @@ msgstr "Schlagwörter"
 
 #. A heading above characters that are related to this one
 #: apps/character-map/src/draw.rs
-#, fuzzy
-#| msgid "Related"
 msgctxt "characters"
 msgid "Related"
-msgstr "Verwandte"
+msgstr "Verwandte Zeichen"
 
 #~ msgid "Related"
 #~ msgstr "Verwandte"

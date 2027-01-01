@@ -46,6 +46,7 @@ msgstr[3] "و{count} عناصر أخرى"
 msgstr[4] "و{count} عنصرًا آخر"
 msgstr[5] "و{count} عنصر آخر"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -120,6 +121,7 @@ msgstr "اختيار مجلد"
 msgid "Choose"
 msgstr "اختيار"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -687,11 +689,9 @@ msgstr[5] "{count} ملف"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
-msgstr "التعديل"
+msgstr "تاريخ التعديل"
 
 #: services/files/src/panel.rs
 msgctxt "date"
@@ -706,8 +706,6 @@ msgstr "الموقع"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
 msgstr "الأصل"
@@ -814,15 +812,11 @@ msgid "The service that creates archives isn’t running"
 msgstr "خدمة إنشاء الأرشيفات لا تعمل"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "مقفل"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
 msgstr "قابل للتنفيذ"

@@ -13,7 +13,7 @@ msgstr "노란색"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "밝은색"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -23,7 +23,7 @@ msgstr "약간 밝은색"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "중간색"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -33,9 +33,10 @@ msgstr "약간 어두운색"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "어두운색"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "성"
 
@@ -211,8 +212,6 @@ msgstr "점수 계산"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
 msgstr "표준"
@@ -248,6 +247,9 @@ msgstr "상태 막대 표시"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "윤곽선으로 드래그"
+
+#~ msgid "Castle"
+#~ msgstr "성"
 
 #~ msgid "Standard"
 #~ msgstr "표준"

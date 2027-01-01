@@ -46,7 +46,7 @@ msgstr "Năng lượng"
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
 msgid "Tasks"
-msgstr "Nhiệm vụ"
+msgstr "Tác vụ"
 
 #: apps/task-manager/src/draw.rs
 msgid "As List"
@@ -76,7 +76,7 @@ msgstr "Người dùng"
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
-msgstr "Nguồn điện"
+msgstr "Công suất"
 
 #. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
@@ -113,6 +113,7 @@ msgstr "{number}%"
 msgid "Not responding"
 msgstr "Không phản hồi"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -176,7 +177,7 @@ msgstr "Tiến trình cha"
 #. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
-msgstr "Đã khởi động"
+msgstr "Khởi động lúc"
 
 #: apps/task-manager/src/draw.rs
 msgid "Running for"
@@ -218,7 +219,7 @@ msgstr "Đế cắm CPU"
 
 #: apps/task-manager/src/machine.rs
 msgid "Cores"
-msgstr "Nhân"
+msgstr "Số nhân"
 
 #: apps/task-manager/src/machine.rs
 msgid "Logical processors"
@@ -320,7 +321,7 @@ msgstr "Luồng"
 
 #: apps/task-manager/src/perf.rs
 msgid "Uptime"
-msgstr "Thời gian hoạt động"
+msgstr "Thời gian từ khi khởi động"
 
 #: apps/task-manager/src/perf.rs
 msgid "Utilization (%)"
@@ -332,11 +333,9 @@ msgstr "Mức sử dụng mỗi nhân (%)"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
-msgstr "Đang dùng"
+msgstr "Đang sử dụng"
 
 #. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
@@ -384,7 +383,7 @@ msgstr "Nhận (nét liền), gửi (nét đứt)"
 #. A network interface, such as eth0
 #: apps/task-manager/src/perf.rs
 msgid "Interface"
-msgstr "Giao diện"
+msgstr "Giao diện mạng"
 
 #: apps/task-manager/src/perf.rs
 msgid "Addresses"
@@ -428,7 +427,7 @@ msgstr "Công suất sạc"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "Nguồn điện"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -504,6 +503,7 @@ msgstr "{number} V"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
 msgstr "Tình trạng"
 
@@ -570,23 +570,19 @@ msgstr "10 giây một lần"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "Mở bằng"
+msgstr "Trang khi mở"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
-msgstr "Cập nhật tiến trình"
+msgstr "Tần suất cập nhật tiến trình"
 
 #: apps/task-manager/src/settings.rs
 msgid "Ask before quitting apps and processes"
 msgstr "Hỏi trước khi thoát ứng dụng và tiến trình"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
 msgstr "Nền"
@@ -611,7 +607,7 @@ msgstr "Không thành công"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Đã xong"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -633,7 +629,7 @@ msgstr "Các lượt tải về, sao chép và tác vụ dài khác xuất hiệ
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "Gần đây"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -659,6 +655,9 @@ msgstr "{hours} giờ {minutes} phút"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} ngày {hours} giờ"
+
+#~ msgid "Health"
+#~ msgstr "Tình trạng"
 
 #~ msgid "View"
 #~ msgstr "Xem"

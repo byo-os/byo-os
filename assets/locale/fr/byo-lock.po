@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "Suspendre l’activité"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Redémarrer"
 
@@ -216,11 +217,9 @@ msgstr "Les mots de passe ne peuvent pas être vérifiés sur cet ordinateur."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Verrouiller"
+msgstr "Verrouillage"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Trop de tentatives. Saisissez votre mot de passe."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Verrouiller l’écran"
+msgstr "Écran verrouillé"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Utilisez au plus 16 chiffres."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Ce code PIN est trop facile à deviner."
+
+#~ msgid "Restart"
+#~ msgstr "Redémarrer"
 
 #~ msgid "Lock"
 #~ msgstr "Verrouiller"

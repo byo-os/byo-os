@@ -127,7 +127,7 @@ msgstr "Terminée"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Terminé"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -162,11 +162,9 @@ msgstr "{used} sur {total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
-msgstr "Mettre en attente"
+msgstr "Mettre en file d’attente"
 
 #: apps/agents/src/draw.rs
 msgid "Add Agent"
@@ -365,8 +363,6 @@ msgid "The terminal output is no longer available"
 msgstr "La sortie du terminal n’est plus disponible"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
 msgstr "Terminé"
@@ -395,8 +391,6 @@ msgstr "Échec"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "Arrêté"
@@ -581,6 +575,7 @@ msgstr "Ouvrir dans le navigateur"
 msgid "Don’t Open"
 msgstr "Ne pas ouvrir"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

@@ -90,7 +90,7 @@ msgstr "سرور"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "رایانهٔ رومیزی"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,8 +236,6 @@ msgstr "مشترک"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
 msgstr "نصب‌شده"
@@ -271,7 +269,7 @@ msgstr "نسخهٔ راه‌انداز"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "میزان استفاده"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -473,11 +471,9 @@ msgid "Card manufacturer"
 msgstr "سازندهٔ کارت"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
-msgstr "پیوند"
+msgstr "اتصال"
 
 #: apps/device-info/src/linux.rs
 msgid "Trackpad"
@@ -485,7 +481,7 @@ msgstr "صفحهٔ لمسی"
 
 #: apps/device-info/src/linux.rs
 msgid "Touchscreen"
-msgstr "صفحهٔ لمسی"
+msgstr "صفحه‌نمایش لمسی"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
@@ -675,7 +671,7 @@ msgstr "مصرف"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "استفاده‌شده"
 
 #: apps/device-info/src/live.rs
 msgid "Available"
@@ -867,7 +863,7 @@ msgstr "نرخ نمونه‌برداری"
 #. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
-msgstr "شکاف"
+msgstr "اسلات"
 
 #: apps/device-info/src/mac.rs
 msgid "Link speed"

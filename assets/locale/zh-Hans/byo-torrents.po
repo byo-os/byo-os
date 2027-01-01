@@ -118,7 +118,7 @@ msgstr[0] "{number}/{count} 个文件，{size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "已下载"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -153,8 +153,9 @@ msgstr "是，仅通过其 Tracker 查找节点"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
-msgstr "无痕浏览"
+msgstr "私有"
 
 #: apps/torrents/src/draw.rs
 msgid "Comment"
@@ -356,8 +357,6 @@ msgid "No peers available"
 msgstr "没有可用的节点"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "正在下载"
@@ -368,6 +367,7 @@ msgid "Seeding"
 msgstr "正在做种"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "已完成"
 
@@ -515,6 +515,12 @@ msgstr "“{name}”仅使用 BitTorrent v2，而 Transmission 不支持该版�
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "无痕浏览"
+
+#~ msgid "Completed"
+#~ msgstr "已完成"
 
 #~ msgid "Downloading"
 #~ msgstr "正在下载"

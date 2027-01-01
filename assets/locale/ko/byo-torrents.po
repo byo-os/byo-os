@@ -118,7 +118,7 @@ msgstr[0] "파일 {count}개 중 {number}개, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "다운로드됨"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -153,6 +153,7 @@ msgstr "예, 트래커를 통해서만 피어를 찾습니다"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "비공개"
 
@@ -356,8 +357,6 @@ msgid "No peers available"
 msgstr "사용 가능한 피어 없음"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "다운로드 중"
@@ -368,6 +367,7 @@ msgid "Seeding"
 msgstr "시드 중"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "완료됨"
 
@@ -515,6 +515,12 @@ msgstr "‘{name}’ 파일은 Transmission에서 지원하지 않는 BitTorrent
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "토렌트 {number}"
+
+#~ msgid "Private"
+#~ msgstr "비공개"
+
+#~ msgid "Completed"
+#~ msgstr "완료됨"
 
 #~ msgid "Downloading"
 #~ msgstr "다운로드 중"

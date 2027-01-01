@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "ข้อความ"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "โน้ต"
 
@@ -150,7 +151,7 @@ msgstr "เส้นทางต้องเป็นแบบสัมบูร
 #. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
-msgstr "วงล้อ"
+msgstr "วงล้อสี"
 
 #: services/pickers/src/chooser.rs
 msgid "Sliders"
@@ -171,8 +172,9 @@ msgstr "สีเทียน"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "สีเทา"
+msgstr "ระดับสีเทา"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "ไฟล์ทั้งหมด"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "พื้นฐาน"
+msgstr "สีพื้นฐาน"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "พาสเทล"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "สีเข้ม"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "กระดาษ"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "แนวกระดาษ"
 
@@ -942,6 +943,15 @@ msgstr "สีดำ"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "ความทึบแสง"
+
+#~ msgid "Note"
+#~ msgstr "โน้ต"
+
+#~ msgid "Gray"
+#~ msgstr "สีเทา"
+
+#~ msgid "Orientation"
+#~ msgstr "แนวกระดาษ"
 
 #~ msgid "Basic"
 #~ msgstr "พื้นฐาน"

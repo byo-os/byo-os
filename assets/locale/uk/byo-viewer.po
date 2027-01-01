@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "Текст"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Примітка"
 
@@ -268,6 +269,9 @@ msgstr "Приховування"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Товщина лінії"
+
+#~ msgid "Note"
+#~ msgstr "Примітка"
 
 #~ msgid "Number"
 #~ msgstr "Число"

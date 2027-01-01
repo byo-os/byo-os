@@ -223,6 +223,7 @@ msgstr "انتقال به هرزنامه"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "انتقال"
 
@@ -465,6 +466,9 @@ msgstr "حسابی که با آن نوشته شده بود دیگر وجود ن�
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "پیام ارسال شد، اما به پوشهٔ «ارسال‌شده» اضافه نشد: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "انتقال"
 
 #~ msgid "Sent"
 #~ msgstr "ارسال شد"

@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "Tidur"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Mulai Ulang"
 
@@ -216,11 +217,9 @@ msgstr "Kata sandi tidak dapat diperiksa di komputer ini."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Kunci"
+msgstr "Kunci Layar"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Terlalu banyak percobaan. Masukkan kata sandi Anda."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Kunci Layar"
+msgstr "Layar Kunci"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Gunakan maksimal 16 angka."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "PIN ini terlalu mudah ditebak."
+
+#~ msgid "Restart"
+#~ msgstr "Mulai Ulang"
 
 #~ msgid "Lock"
 #~ msgstr "Kunci"

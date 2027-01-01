@@ -179,11 +179,11 @@ msgstr "Lens"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Poz süresi"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "Örnekleme Alanı"
+msgstr "Diyafram"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -343,7 +343,7 @@ msgstr "Ton"
 #. A photo without a filter
 #: apps/photos/src/look.rs
 msgid "Original"
-msgstr "Özgün Öge"
+msgstr "Özgün"
 
 #. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
@@ -361,8 +361,6 @@ msgid "Cool"
 msgstr "Soğuk"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "Soluk"
@@ -391,11 +389,9 @@ msgid "Library"
 msgstr "Kitaplık"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Düzenlendi"
+msgstr "Düzenlenenler"
 
 #: apps/photos/src/main.rs
 msgid "Places"

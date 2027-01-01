@@ -97,8 +97,6 @@ msgid "Stay"
 msgstr "とどまる"
 
 #: services/webview/src/asks.rs
-#, fuzzy
-#| msgid "Leave"
 msgctxt "page"
 msgid "Leave"
 msgstr "離れる"

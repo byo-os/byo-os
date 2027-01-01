@@ -167,7 +167,7 @@ msgstr "Ta bort bokmärke"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Bokmärke"
+msgstr "Lägg till bokmärke"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -347,6 +347,7 @@ msgstr "Samma som skrivbordet"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Standard"
 
@@ -382,7 +383,7 @@ msgstr "Mappen Hämtade filer"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Sökning"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "Knappar och textfält"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Låter webbplatser känna av temat, utom i privata fönster"
+
+#~ msgid "Standard"
+#~ msgstr "Standard"

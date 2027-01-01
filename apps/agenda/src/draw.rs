@@ -708,7 +708,13 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 flag("grow"),
                 val("rows", "3"),
             ];
-            field(page, "notes", &details.notes, tr!("Notes"), &notes);
+            field(
+                page,
+                "notes",
+                &details.notes,
+                trc!("remarks", "Notes"),
+                &notes,
+            );
             if !is_locked {
                 let props = [val("label", tr!("Delete")), val("class", "w-full shrink-0")];
                 page.put("button", "do-delete", &props);
@@ -1119,6 +1125,7 @@ fn month(agenda: &Agenda) -> Vec<Part> {
                             val("height", format!("{LINE}")),
                         ];
                         page.put_with("view", &format!("{id}-{i}-m"), &props, |page| {
+                            // Translators: Events of a day that there is no space for
                             let text = trn!("{count} more", "{count} more", more[i as usize]);
                             page.text(&format!("{id}-{i}-mt"), &text, "text-xs text-fg-muted");
                         });

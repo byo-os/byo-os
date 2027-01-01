@@ -42,7 +42,7 @@ msgstr "同意すると、ここかメニューバーに表示されている場
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,8 +132,9 @@ msgid "Wind"
 msgstr "風"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
-msgstr "雨"
+msgstr "降水量"
 
 #: apps/forecast/src/draw.rs
 msgid "Humidity"
@@ -242,8 +243,9 @@ msgid "Units"
 msgstr "単位"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
-msgstr "温度"
+msgstr "気温"
 
 #: apps/forecast/src/settings.rs
 msgid "Show weather in the menu bar"
@@ -369,11 +371,9 @@ msgid "NW"
 msgstr "北西"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
-msgstr "無風"
+msgstr "静穏"
 
 #. {wind} is a speed, and {from} a direction such as SW.
 #: apps/forecast/src/words.rs
@@ -439,6 +439,12 @@ msgstr "今日は{low}〜{high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "明日は{low}〜{high}、{text}"
+
+#~ msgid "Rain"
+#~ msgstr "雨"
+
+#~ msgid "Temperature"
+#~ msgstr "気温"
 
 #~ msgid "Calm"
 #~ msgstr "無風"

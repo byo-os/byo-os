@@ -492,6 +492,7 @@ pub fn status(manager: &Manager) -> String {
     let mut parts = Vec::new();
     let chosen = manager.chosen.len();
     if chosen > 1 {
+        // Translators: Processes
         parts.push(trn!("{count} selected", "{count} selected", chosen));
     }
     parts.push(trn!(

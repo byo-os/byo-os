@@ -7,11 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/licenses/src/catalog.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
-msgstr "รหัส"
+msgstr "โค้ด"
 
 #: apps/licenses/src/catalog.rs
 msgid "Fonts and Images"

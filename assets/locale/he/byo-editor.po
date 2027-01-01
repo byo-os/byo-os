@@ -137,7 +137,7 @@ msgstr "החלפה ב"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "החלפה"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -223,7 +223,7 @@ msgstr "הסרת קישור"
 #. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
-msgstr "קדימה"
+msgstr "מעבר"
 
 #: apps/editor/src/draw.rs
 msgid "Save changes to “{name}”?"
@@ -333,8 +333,6 @@ msgid "Go to Line…"
 msgstr "מעבר לשורה…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "קוד"

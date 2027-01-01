@@ -90,7 +90,7 @@ msgstr "Servidor"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Ordenador de sobremesa"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,11 +236,9 @@ msgstr "Compartida"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Instalado"
+msgstr "Instalada"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -271,7 +269,7 @@ msgstr "Versión del controlador"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "En uso"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -473,8 +471,6 @@ msgid "Card manufacturer"
 msgstr "Fabricante de la tarjeta"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "Enlace"
@@ -675,7 +671,7 @@ msgstr "Uso"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "En uso"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

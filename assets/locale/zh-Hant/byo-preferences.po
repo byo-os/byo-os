@@ -420,7 +420,7 @@ msgstr "白色"
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/looks.rs
 msgid "Gray"
-msgstr "灰階"
+msgstr "灰色"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/looks.rs
@@ -803,7 +803,7 @@ msgstr "在視窗中"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "浮動"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1248,7 +1248,7 @@ msgstr "淡化和縮放"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "褪色"
+msgstr "淡入淡出"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1420,7 +1420,7 @@ msgstr "Nudge Flat"
 #. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
-msgstr "原始檔案"
+msgstr "原始"
 
 #: apps/preferences/src/matching.rs
 msgid "Rounded"
@@ -1801,7 +1801,7 @@ msgstr "顯示內容"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2202,8 +2202,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "螢幕 顯示器 監視器 解析度 排列"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "電源"
@@ -4015,11 +4013,9 @@ msgstr "接上電源時睡眠"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "睡眠"
+msgstr "進入睡眠"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4045,8 +4041,6 @@ msgstr "選擇資料夾…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
 msgstr "開始"
@@ -4234,7 +4228,7 @@ msgstr "保持顯示在螢幕上，即使沒有可輸入文字的地方"
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "顯示"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4254,7 +4248,7 @@ msgstr "橫向時的位置"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Typing"
-msgstr "輸入"
+msgstr "打字"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Download the most common words of about 40 languages"
@@ -4354,7 +4348,7 @@ msgstr "供滑鼠或觸控螢幕使用的電腦鍵盤"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "桌上型電腦"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4503,7 +4497,7 @@ msgstr "保留"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "還原"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4762,8 +4756,6 @@ msgid "Unpair…"
 msgstr "取消配對…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
 msgstr "加入"
@@ -4850,11 +4842,9 @@ msgstr "遊戲控制器"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "平板電腦"
+msgstr "繪圖板"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4948,11 +4938,9 @@ msgstr "如果電腦夠快，文字會在你說話時出現，否則會在每句
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
-msgstr "機型"
+msgstr "模型"
 
 #: apps/preferences/src/speech.rs
 msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
@@ -4982,11 +4970,9 @@ msgstr "未安裝"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "範例"
+msgstr "試聽"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5179,7 +5165,7 @@ msgstr "VPN 檔案"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "輸入"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5229,13 +5215,13 @@ msgstr "順序"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "顯示"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "隱藏"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

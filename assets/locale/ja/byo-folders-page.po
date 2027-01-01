@@ -146,7 +146,7 @@ msgstr "接続している人は全員、すでにこのフォルダーを使え
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "共有"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

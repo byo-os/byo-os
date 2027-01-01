@@ -44,7 +44,7 @@ msgstr "Pertolongan Pertama"
 #. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
-msgstr "Partisi"
+msgstr "Buat Partisi"
 
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
@@ -150,8 +150,6 @@ msgstr "Tidak tersedia"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
 msgstr "Terverifikasi"
@@ -250,7 +248,7 @@ msgstr "Hapus “{name}”"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "Tanpa Judul"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -989,8 +987,6 @@ msgstr "Menghapus"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "Membaca"
@@ -1001,8 +997,6 @@ msgstr "Ukuran image adalah {size}, lebih besar dari “{name}” ({space})."
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "Menulis"

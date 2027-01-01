@@ -152,7 +152,7 @@ msgstr "名称或代码"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -188,12 +188,12 @@ msgstr "1周"
 #. 1 month, as short as possible, for a button
 #: apps/stocks/src/item.rs
 msgid "1M"
-msgstr "1月"
+msgstr "1个月"
 
 #. 3 months, as short as possible, for a button
 #: apps/stocks/src/item.rs
 msgid "3M"
-msgstr "3月"
+msgstr "3个月"
 
 #. 1 year, as short as possible, for a button
 #: apps/stocks/src/item.rs
@@ -481,8 +481,6 @@ msgid "Previous close"
 msgstr "昨收"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
 msgstr "成交量"

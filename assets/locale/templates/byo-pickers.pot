@@ -41,6 +41,7 @@ msgid "Text"
 msgstr ""
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr ""
 
@@ -169,6 +170,7 @@ msgstr ""
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
 msgstr ""
 
@@ -761,6 +763,7 @@ msgid "Paper"
 msgstr ""
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr ""
 

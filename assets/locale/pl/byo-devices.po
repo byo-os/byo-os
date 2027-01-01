@@ -374,7 +374,7 @@ msgstr "Urządzenie bez nazwy"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Ktoś nieznany"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -426,8 +426,6 @@ msgstr "Zablokowano ekran"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
 msgstr "Uruchomiono ponownie"

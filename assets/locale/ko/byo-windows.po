@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "메뉴 막대"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
 msgstr "편집됨"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "원격"
+msgstr "원격 컴퓨터"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "{screen} 화면으로 이동"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "바탕 화면 {number}"
+
+#~ msgid "Edited"
+#~ msgstr "편집됨"
+
+#~ msgid "Remote"
+#~ msgstr "원격"
 
 #~ msgid "Zoom"
 #~ msgstr "확대/축소"

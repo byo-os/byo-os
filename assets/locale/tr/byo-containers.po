@@ -434,11 +434,9 @@ msgid "Started"
 msgstr "Başlatılma"
 
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Ended"
 msgctxt "date"
 msgid "Ended"
-msgstr "Sona erdi"
+msgstr "Bitiş"
 
 #: apps/containers/src/draw.rs
 msgctxt "noun"
@@ -447,12 +445,11 @@ msgstr "Yeniden başlatma"
 
 #. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "count"
 msgid "Restarted"
 msgstr "Yeniden başlatılma"
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"

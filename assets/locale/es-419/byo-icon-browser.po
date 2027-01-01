@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "Naturaleza"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "Personas"
 
@@ -74,7 +75,7 @@ msgstr "Texto"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "Tiempo"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -214,8 +215,6 @@ msgstr "Tamaños comunes"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "Uso"
@@ -229,11 +228,9 @@ msgid "Equivalent icons"
 msgstr "Íconos equivalentes"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
-msgstr "Exportar"
+msgstr "Exportación"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Image file"
@@ -357,6 +354,9 @@ msgstr "No se pudo crear la imagen"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "El servicio de íconos no proporcionó ninguna imagen."
+
+#~ msgid "People"
+#~ msgstr "Personas"
 
 #~ msgid "Usage"
 #~ msgstr "Uso"

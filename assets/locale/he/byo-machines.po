@@ -69,7 +69,7 @@ msgstr "מכונה"
 
 #: apps/machines/src/draw.rs
 msgid "Start"
-msgstr "התחלה"
+msgstr "הפעלה"
 
 #: apps/machines/src/draw.rs
 msgid "Shut Down"
@@ -143,7 +143,7 @@ msgstr "צרו מכונה, או שחררו כאן אימג׳ של דיסק או 
 #: apps/machines/src/draw.rs
 #: apps/machines/src/main.rs
 msgid "Starting…"
-msgstr "בהתחלה…"
+msgstr "בהפעלה…"
 
 #: apps/machines/src/draw.rs
 msgid "This machine can’t be opened"
@@ -270,8 +270,6 @@ msgstr "פתחות מועברות"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "שיתוף"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "עבודה שלא נשמרה תאבד."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "הפעלה מחדש"
 
@@ -731,6 +730,9 @@ msgstr "אין לכם הרשאה להשתמש ב-KVM. הוסיפו את החשב
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM לא זמין. ייתכן שהווירטואליזציה בחומרה כבויה בהגדרות הקושחה של המחשב הזה."
+
+#~ msgid "Restart"
+#~ msgstr "הפעלה מחדש"
 
 #~ msgid "Sharing"
 #~ msgstr "שיתוף"

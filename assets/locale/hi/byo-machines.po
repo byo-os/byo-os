@@ -270,8 +270,6 @@ msgstr "फ़ॉरवर्ड किए गए पोर्ट"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "शेयरिंग"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "सेव न किया गया काम खो जाएगा।"
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "रीस्टार्ट करें"
 
@@ -730,6 +729,9 @@ msgstr "आपको KVM का उपयोग करने की अनुम
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM उपलब्ध नहीं है। हो सकता है कि इस कंप्यूटर की फ़र्मवेयर सेटिंग्ज़ में हार्डवेयर वर्चुअलाइज़ेशन बंद हो।"
+
+#~ msgid "Restart"
+#~ msgstr "रीस्टार्ट करें"
 
 #~ msgid "Sharing"
 #~ msgstr "शेयरिंग"

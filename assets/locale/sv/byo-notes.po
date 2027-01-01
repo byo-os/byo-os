@@ -28,7 +28,7 @@ msgstr "Ångra radering"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "Titel"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -78,8 +78,6 @@ msgid "Strikethrough"
 msgstr "Genomstruken"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Kod"
@@ -96,7 +94,7 @@ msgstr "Anteckning"
 #. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
-msgstr "Fästa"
+msgstr "Fäst"
 
 #: apps/notes/src/draw.rs
 msgid "Move To"

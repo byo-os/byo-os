@@ -223,8 +223,9 @@ msgstr "Mover a Correo no deseado"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
-msgstr "Pasar"
+msgstr "Mover"
 
 #: services/mail/src/lists.rs
 msgid "Messages can’t be moved between accounts."
@@ -465,6 +466,9 @@ msgstr "La cuenta con la que se escribió ya no existe."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "El mensaje se envió, pero no se pudo agregar a la carpeta Enviados: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Pasar"
 
 #~ msgid "Sent"
 #~ msgstr "Enviado"

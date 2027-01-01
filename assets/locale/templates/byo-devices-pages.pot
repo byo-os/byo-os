@@ -2900,6 +2900,7 @@ msgid "Lock Screen"
 msgstr ""
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr ""
 

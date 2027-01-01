@@ -55,11 +55,9 @@ msgid "Server"
 msgstr "服务器"
 
 #: services/dictation/src/consent.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
-msgstr "型号"
+msgstr "模型"
 
 #. Something like a password for a server
 #: services/dictation/src/consent.rs

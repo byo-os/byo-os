@@ -316,8 +316,6 @@ msgid "Your wallpaper gets too warm."
 msgstr "배경화면이 더위를 먹었습니다."
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "screen savers"
 msgid "Basic"
 msgstr "기본"
@@ -328,8 +326,6 @@ msgid "Classics"
 msgstr "클래식"
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "mood"
 msgid "Calm"
 msgstr "차분함"

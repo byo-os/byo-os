@@ -133,11 +133,9 @@ msgstr "गंतव्य"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "बायाँ"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
 msgstr "मोनो"
@@ -145,7 +143,7 @@ msgstr "मोनो"
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "बीच का"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

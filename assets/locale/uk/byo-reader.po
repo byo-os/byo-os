@@ -131,7 +131,7 @@ msgstr "Виділення"
 #: apps/reader/src/book.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Пошук"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -150,8 +150,9 @@ msgid "Remove Highlight"
 msgstr "Прибрати виділення"
 
 #: apps/reader/src/book.rs
+msgctxt "book"
 msgid "Note"
-msgstr "Примітка"
+msgstr "Нотатка"
 
 #: apps/reader/src/book.rs
 msgid "Export Highlights"
@@ -182,7 +183,7 @@ msgstr "Прибрати закладку"
 #: apps/reader/src/book.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Показувати"
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -274,7 +275,7 @@ msgstr "Читання"
 #. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
-msgstr "Непрочитано"
+msgstr "Непрочитані"
 
 #: apps/reader/src/draw.rs
 msgctxt "state"
@@ -283,6 +284,7 @@ msgstr "Прочитано"
 
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
+msgctxt "articles"
 msgid "Saved"
 msgstr "Збережені"
 
@@ -602,8 +604,6 @@ msgid "Tight"
 msgstr "Щільний"
 
 #: apps/reader/src/settings.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "spacing"
 msgid "Normal"
 msgstr "Звичайний"
@@ -672,6 +672,12 @@ msgstr "Вигляд тексту"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Відкрийте книгу в програмі «Читання»"
+
+#~ msgid "Note"
+#~ msgstr "Примітка"
+
+#~ msgid "Saved"
+#~ msgstr "Збережені"
 
 #~ msgid "Normal"
 #~ msgstr "Звичайний"

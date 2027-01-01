@@ -39,7 +39,7 @@ msgstr "Manuscrito"
 #: services/fonts/src/choice.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Para títulos"
 
 #: services/fonts/src/choice.rs
 msgid "Symbols"

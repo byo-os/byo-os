@@ -140,6 +140,7 @@ pub fn preview(
                     file(&format!("{id}-{i}"), path, page);
                 }
                 if count > MOST_FILES {
+                    // Translators: Files that were copied
                     let more = trn!("{count} more", "{count} more", count - MOST_FILES);
                     page.text(&format!("{id}-more"), &more, "text-xs text-fg-muted");
                 }

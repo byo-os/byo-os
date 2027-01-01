@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "읽음"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "깃발 표시됨"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "보관"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "정크"
+msgstr "정크로 표시"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,14 +283,12 @@ msgstr "받는 사람: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "읽음으로 표시"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "읽지 않음"
+msgstr "읽지 않음으로 표시"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -654,7 +650,7 @@ msgstr "새 메일 알림"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "읽는 중"
+msgstr "읽기"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -788,8 +784,6 @@ msgstr "이전에 다른 인증서를 신뢰했습니다. 인증서가 교체되
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "서명"
@@ -805,6 +799,10 @@ msgstr "아직 서버에 전송되지 않은 변경 사항을 포함하여 {addr
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "저장된 암호도 삭제"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "깃발 표시됨"
 
 #~ msgid "Junk"
 #~ msgstr "정크"

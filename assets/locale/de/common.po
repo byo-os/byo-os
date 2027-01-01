@@ -362,7 +362,7 @@ msgid "Disconnect"
 msgstr "Trennen"
 
 msgid "Connecting…"
-msgstr "Verbinden …"
+msgstr "Wird verbunden …"
 
 msgid "Connected"
 msgstr "Verbunden"

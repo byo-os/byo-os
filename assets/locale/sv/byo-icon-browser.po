@@ -63,8 +63,9 @@ msgid "Nature"
 msgstr "Natur"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
-msgstr "Personer"
+msgstr "Människor"
 
 #: apps/icon-browser/src/catalog.rs
 msgid "Text"
@@ -74,7 +75,7 @@ msgstr "Text"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "Tid"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -214,8 +215,6 @@ msgstr "Vanliga storlekar"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "Användning"
@@ -229,11 +228,9 @@ msgid "Equivalent icons"
 msgstr "Motsvarande symboler"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
-msgstr "Exportera"
+msgstr "Export"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Image file"
@@ -357,6 +354,9 @@ msgstr "Det gick inte att skapa bilden"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Symboltjänsten tillhandahöll ingen bild."
+
+#~ msgid "People"
+#~ msgstr "Personer"
 
 #~ msgid "Usage"
 #~ msgstr "Användning"

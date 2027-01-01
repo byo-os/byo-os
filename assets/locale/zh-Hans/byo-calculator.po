@@ -82,7 +82,7 @@ msgstr "读取"
 #: apps/calculator/src/draw.rs
 msgctxt "math"
 msgid "Add"
-msgstr ""
+msgstr "加上"
 
 #. Subtracts what is shown from the number in the memory
 #: apps/calculator/src/draw.rs

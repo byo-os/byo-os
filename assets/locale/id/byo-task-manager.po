@@ -113,6 +113,7 @@ msgstr "{number}%"
 msgid "Not responding"
 msgstr "Tidak merespons"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -193,7 +194,7 @@ msgstr "Ditulis ke disk"
 #. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
-msgstr "Dapat dijalankan"
+msgstr "File program"
 
 #: apps/task-manager/src/draw.rs
 msgid "Command"
@@ -332,11 +333,9 @@ msgstr "Pemakaian per inti (%)"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
-msgstr "Digunakan"
+msgstr "Terpakai"
 
 #. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
@@ -428,7 +427,7 @@ msgstr "Daya pengisian"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "Daya"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -504,8 +503,9 @@ msgstr "{number} V"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
-msgstr "Kondisi"
+msgstr "Kesehatan"
 
 #: apps/task-manager/src/power.rs
 msgid "Cycle count"
@@ -570,11 +570,9 @@ msgstr "Setiap 10 detik"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "Buka dengan"
+msgstr "Halaman awal"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
@@ -585,8 +583,6 @@ msgid "Ask before quitting apps and processes"
 msgstr "Tanya sebelum keluar dari aplikasi dan proses"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
 msgstr "Latar Belakang"
@@ -611,7 +607,7 @@ msgstr "Gagal"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Selesai"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -633,7 +629,7 @@ msgstr "Unduhan, penyalinan, dan tugas panjang lainnya muncul di sini selama ber
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "Terbaru"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -659,6 +655,9 @@ msgstr "{hours} jam {minutes} mnt"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} hr {hours} jam"
+
+#~ msgid "Health"
+#~ msgstr "Kesehatan"
 
 #~ msgid "View"
 #~ msgstr "Tampilan"

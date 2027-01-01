@@ -90,7 +90,7 @@ msgstr "Sunucu"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Masaüstü bilgisayar"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,11 +236,9 @@ msgstr "Paylaşılan"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Yüklü"
+msgstr "Takılı"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -271,7 +269,7 @@ msgstr "Sürücü sürümü"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Kullanılan"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -473,8 +471,6 @@ msgid "Card manufacturer"
 msgstr "Kart üreticisi"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "Bağlantı"
@@ -675,7 +671,7 @@ msgstr "Kullanım"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Kullanılan"
 
 #: apps/device-info/src/live.rs
 msgid "Available"
@@ -1033,7 +1029,7 @@ msgstr "Sesi kapalı"
 #. Whether this device plays or records the sound: “In use: Yes”
 #: apps/device-info/src/objects.rs
 msgid "In use"
-msgstr "Kullanılan"
+msgstr "Kullanımda"
 
 #: apps/device-info/src/objects.rs
 msgid "Volume"

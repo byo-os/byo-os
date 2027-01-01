@@ -51,7 +51,6 @@ msgid "Math"
 msgstr ""
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
 msgctxt "characters"
 msgid "Currency"
 msgstr ""
@@ -207,6 +206,11 @@ msgstr ""
 
 #: services/characters/src/details.rs
 msgid "Math symbol"
+msgstr ""
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
 msgstr ""
 
 #: services/characters/src/details.rs

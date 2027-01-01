@@ -600,7 +600,7 @@ msgid "Right"
 msgstr "Destra"
 
 msgid "Center"
-msgstr "Centro"
+msgstr "Centra"
 
 #. The edge
 msgid "Top"

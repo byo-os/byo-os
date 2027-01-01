@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "متن"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "یادداشت"
 
@@ -171,8 +172,9 @@ msgstr "مداد شمعی‌ها"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "خاکستری"
+msgstr "طیف خاکستری"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,8 +612,6 @@ msgid "All files"
 msgstr "همهٔ پرونده‌ها"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
 msgstr "پایه"
@@ -623,7 +623,7 @@ msgstr "پاستلی"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "تیره"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "کاغذ"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "جهت"
 
@@ -944,6 +945,15 @@ msgstr "سیاه"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "ماتی"
+
+#~ msgid "Note"
+#~ msgstr "یادداشت"
+
+#~ msgid "Gray"
+#~ msgstr "خاکستری"
+
+#~ msgid "Orientation"
+#~ msgstr "جهت"
 
 #~ msgid "Basic"
 #~ msgstr "پایه"

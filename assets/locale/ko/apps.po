@@ -969,11 +969,9 @@ msgid "Reminders"
 msgstr "미리 알림"
 
 #. What kind of app it is
-#. An item in the menu of an app’s icon
 #: apps/reminders/app.toml
-#: apps/task-manager/app.toml
-msgid "Tasks"
-msgstr "할 일"
+msgid "To-Do Lists"
+msgstr "할 일 목록"
 
 #. What an app is for
 #: apps/reminders/app.toml
@@ -1165,6 +1163,11 @@ msgstr "성능"
 #: apps/task-manager/app.toml
 msgid "Energy"
 msgstr "에너지"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "작업"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/task-manager/app.toml

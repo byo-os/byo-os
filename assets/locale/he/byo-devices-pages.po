@@ -358,7 +358,7 @@ msgstr "בחרו איך תחזרו לחשבון אם תאבדו את כל המכ
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "הושלם"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -654,8 +654,6 @@ msgstr "גישה מרחוק"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "מוגדר"
@@ -727,7 +725,7 @@ msgstr "אחרת לילדים…"
 
 #: services/devices/pages/src/draw/allowed.rs
 msgid "Members"
-msgstr "חברים"
+msgstr "חברי הקבוצה"
 
 #: services/devices/pages/src/draw/allowed.rs
 msgid "Children"
@@ -1265,7 +1263,7 @@ msgstr "קבוצות"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "חסומים"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1357,7 +1355,7 @@ msgstr "ביטול החסימה"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "Blocked"
-msgstr "חסומים"
+msgstr "חסום"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
@@ -2904,13 +2902,12 @@ msgid "Install App"
 msgstr "התקנת יישום"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "נעילת המסך"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "הפעלה מחדש"
 
@@ -3176,6 +3173,9 @@ msgstr "המכשיר האחר לא מגיב."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "במכשיר האחר מותקנת גרסה אחרת של BYO/OS. עדכנו את שני המכשירים ונסו שוב."
+
+#~ msgid "Restart"
+#~ msgstr "הפעלה מחדש"
 
 #~ msgid "Set"
 #~ msgstr "מוגדר"

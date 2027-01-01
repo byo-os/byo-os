@@ -919,7 +919,7 @@ pub fn ask(ask: &Ask, entry: &Entry, page: &mut Page) {
             .danger("yes", tr!("Force Stop")),
         Ask::Reset => Alert::new(&tr!("Restart “{name}” without shutting it down?", name))
             .text(tr!("Unsaved work will be lost."))
-            .danger("yes", tr!("Restart")),
+            .danger("yes", trc!("computer", "Restart")),
         Ask::Trash => Alert::new(&tr!("Move “{name}” to the trash?", name))
             .text(tr!("This includes its disk and all snapshots."))
             .danger("yes", tr!("Move to Trash")),

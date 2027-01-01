@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "प्रकृति"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "लोग"
 
@@ -74,7 +75,7 @@ msgstr "टेक्स्ट"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "समय"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -214,8 +215,6 @@ msgstr "आम आकार"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "उपयोग"
@@ -229,11 +228,9 @@ msgid "Equivalent icons"
 msgstr "समान आइकन"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
-msgstr "एक्सपोर्ट करें"
+msgstr "एक्सपोर्ट"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Image file"
@@ -357,6 +354,9 @@ msgstr "इमेज नहीं बनाई जा सकी"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "आइकन सेवा ने इमेज नहीं दी।"
+
+#~ msgid "People"
+#~ msgstr "लोग"
 
 #~ msgid "Usage"
 #~ msgstr "उपयोग"

@@ -28,12 +28,12 @@ msgstr "Promemoria"
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Completed"
-msgstr ""
+msgstr "Completato"
 
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Flagged"
-msgstr ""
+msgstr "Contrassegnato"
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -243,7 +243,7 @@ msgstr "Contrassegna"
 #: apps/reminders/src/draw.rs
 msgctxt "complete"
 msgid "Done"
-msgstr ""
+msgstr "Completa"
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -312,8 +312,6 @@ msgstr "Scadenza"
 
 #. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "Ripetizione"
@@ -523,11 +521,9 @@ msgstr "Bassa"
 #: apps/reminders/src/words.rs
 msgctxt "priority"
 msgid "Medium"
-msgstr ""
+msgstr "Media"
 
 #: apps/reminders/src/words.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "priority"
 msgid "High"
 msgstr "Alta"

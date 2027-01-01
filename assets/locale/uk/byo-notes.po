@@ -28,7 +28,7 @@ msgstr "Відмінити видалення"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "Назва"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -78,8 +78,6 @@ msgid "Strikethrough"
 msgstr "Закреслений"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Код"
@@ -96,7 +94,7 @@ msgstr "Нотатка"
 #. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
-msgstr "Пришпилені"
+msgstr "Пришпилено"
 
 #: apps/notes/src/draw.rs
 msgid "Move To"

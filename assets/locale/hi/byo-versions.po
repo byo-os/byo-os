@@ -159,18 +159,14 @@ msgid "Renamed"
 msgstr "नाम बदला गया"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
-msgstr "डिलीट किए गए"
+msgstr "डिलीट की गई"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
-msgstr "जोड़ा गया"
+msgstr "जोड़ी गई"
 
 #: services/versions/src/state.rs
 msgid "Conflict"

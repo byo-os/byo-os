@@ -314,7 +314,7 @@ msgstr "Dung lượng còn lại trên các đĩa của bạn."
 #. The name of a widget
 #: services/widgets/widgets/tasks.toml
 msgid "Tasks"
-msgstr "Nhiệm vụ"
+msgstr "Tác vụ"
 
 #. What a widget shows
 #: services/widgets/widgets/tasks.toml

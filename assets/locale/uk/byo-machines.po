@@ -69,7 +69,7 @@ msgstr "Машина"
 
 #: apps/machines/src/draw.rs
 msgid "Start"
-msgstr "Почати"
+msgstr "Запустити"
 
 #: apps/machines/src/draw.rs
 msgid "Shut Down"
@@ -270,11 +270,9 @@ msgstr "Переспрямовані порти"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
-msgstr "Поширення"
+msgstr "Спільний доступ"
 
 #: apps/machines/src/draw.rs
 msgid "Requires “spice-vdagent” in the machine"
@@ -418,8 +416,9 @@ msgid "Unsaved work will be lost."
 msgstr "Незбережену роботу буде втрачено."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
-msgstr "Перезапустити"
+msgstr "Перезавантажити"
 
 #: apps/machines/src/draw.rs
 msgid "Move “{name}” to the trash?"
@@ -731,6 +730,9 @@ msgstr "У вас немає дозволу користуватися KVM. До
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM недоступна. Можливо, апаратну віртуалізацію вимкнено в параметрах мікропрограми цього комп’ютера."
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустити"
 
 #~ msgid "Sharing"
 #~ msgstr "Поширення"

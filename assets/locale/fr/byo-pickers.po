@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Texte"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Note"
 
@@ -171,8 +172,9 @@ msgstr "Crayons"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Gris"
+msgstr "Niveaux de gris"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -562,7 +564,7 @@ msgstr "Redresser"
 
 #: services/pickers/src/images.rs
 msgid "Zoom"
-msgstr "Zoomer"
+msgstr "Zoom"
 
 #: services/pickers/src/images.rs
 #: services/pickers/src/print.rs
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "Tous les fichiers"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "Simple"
+msgstr "De base"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "Pastel"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Sombres"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Papier"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Orientation"
 
@@ -944,6 +945,15 @@ msgstr "Noir"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opacité"
+
+#~ msgid "Note"
+#~ msgstr "Note"
+
+#~ msgid "Gray"
+#~ msgstr "Gris"
+
+#~ msgid "Orientation"
+#~ msgstr "Orientation"
 
 #~ msgid "Basic"
 #~ msgstr "Simple"

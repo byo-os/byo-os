@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "พักเครื่อง"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "เริ่มการทำงานใหม่"
 
@@ -216,11 +217,9 @@ msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเ
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "ล็อก"
+msgstr "หน้าจอล็อก"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "ลองหลายครั้งเกินไป ป้อนร�
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "ล็อกหน้าจอ"
+msgstr "หน้าจอล็อก"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "ใช้ไม่เกิน 16 หลัก"
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "PIN นี้เดาได้ง่ายเกินไป"
+
+#~ msgid "Restart"
+#~ msgstr "เริ่มการทำงานใหม่"
 
 #~ msgid "Lock"
 #~ msgstr "ล็อก"

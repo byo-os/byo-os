@@ -85,11 +85,9 @@ msgid "Summarize"
 msgstr "सारांश बनाएँ"
 
 #: services/assistant/src/prompts.rs
-#, fuzzy
-#| msgid "Translate"
 msgctxt "button"
 msgid "Translate"
-msgstr "अनुवादक"
+msgstr "अनुवाद करें"
 
 #: services/assistant/src/prompts.rs
 msgid "Describe Your Change"

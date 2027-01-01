@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "Doğa"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "Kişiler"
 
@@ -74,7 +75,7 @@ msgstr "Metin"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "Zaman"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -214,8 +215,6 @@ msgstr "Yaygın boyutlar"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "Kullanım"
@@ -229,11 +228,9 @@ msgid "Equivalent icons"
 msgstr "Eş değer simgeler"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
-msgstr "Dışa Aktar"
+msgstr "Dışa aktarma"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Image file"
@@ -357,6 +354,9 @@ msgstr "Görüntü oluşturulamadı"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Simge servisi görüntü sağlamadı."
+
+#~ msgid "People"
+#~ msgstr "Kişiler"
 
 #~ msgid "Usage"
 #~ msgstr "Kullanım"

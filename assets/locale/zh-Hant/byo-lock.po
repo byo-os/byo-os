@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "睡眠"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "重新啟動"
 
@@ -216,11 +217,9 @@ msgstr "無法在這部電腦上檢查密碼。"
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "鎖定"
+msgstr "鎖定螢幕"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -494,6 +493,9 @@ msgstr "最多使用 16 位數字。"
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "此 PIN 碼太容易猜到。"
+
+#~ msgid "Restart"
+#~ msgstr "重新啟動"
 
 #~ msgid "Lock"
 #~ msgstr "鎖定"

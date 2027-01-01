@@ -37,7 +37,7 @@ msgstr "Normalna prędkość"
 
 #: apps/player/src/draw.rs
 msgid "Repeat"
-msgstr "Powtarzanie"
+msgstr "Powtarzaj"
 
 #: apps/player/src/draw.rs
 msgid "Full Screen"

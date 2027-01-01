@@ -91,7 +91,7 @@ msgstr "Сервер"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Настольный компьютер"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -237,8 +237,6 @@ msgstr "Общая"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
 msgstr "Установлено"
@@ -272,7 +270,7 @@ msgstr "Версия драйвера"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Используется"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -474,11 +472,9 @@ msgid "Card manufacturer"
 msgstr "Производитель карты"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
-msgstr "Ссылка"
+msgstr "Соединение"
 
 #: apps/device-info/src/linux.rs
 msgid "Trackpad"
@@ -677,7 +673,7 @@ msgstr "Использование"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Используется"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

@@ -55,11 +55,9 @@ msgid "Server"
 msgstr "Máy chủ"
 
 #: services/dictation/src/consent.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
-msgstr "Kiểu máy"
+msgstr "Mô hình"
 
 #. Something like a password for a server
 #: services/dictation/src/consent.rs

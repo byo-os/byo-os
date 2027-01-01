@@ -270,8 +270,6 @@ msgstr "Porte inoltrate"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Condivisione"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Il lavoro non salvato andrà perso."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Riavvia"
 
@@ -730,6 +729,9 @@ msgstr "Non hai il permesso di usare KVM. Aggiungi il tuo account al gruppo “k
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM non è disponibile. La virtualizzazione hardware potrebbe essere disattivata nelle impostazioni del firmware di questo computer."
+
+#~ msgid "Restart"
+#~ msgstr "Riavvia"
 
 #~ msgid "Sharing"
 #~ msgstr "Condivisione"

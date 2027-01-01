@@ -807,7 +807,7 @@ msgstr "В окнах"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Плавающая панель"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1256,7 +1256,7 @@ msgstr "Растворение и масштаб"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Выцветание"
+msgstr "Плавное появление"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1701,7 +1701,7 @@ msgstr "В другой сети"
 #. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
-msgstr "Защищен"
+msgstr "Заблокировано"
 
 #: apps/preferences/src/neighbors.rs
 msgid "Doesn’t allow control"
@@ -1811,7 +1811,7 @@ msgstr "Показывать содержимое"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2216,8 +2216,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "экран экраны монитор мониторы дисплей разрешение расположение"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Питание"
@@ -2415,7 +2413,7 @@ msgstr "песочница ограничить файлы сеть доступ
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Заблокировать экран"
+msgstr "Экран блокировки"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4039,8 +4037,6 @@ msgstr "Режим сна при питании от сети"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
 msgstr "Режим сна"
@@ -4069,11 +4065,9 @@ msgstr "Выбрать папку…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "Запустить"
+msgstr "Запуск"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4163,7 +4157,7 @@ msgstr "Раздельная"
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
 msgid "Floating"
-msgstr "Плавающее"
+msgstr "Плавающая"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4191,11 +4185,11 @@ msgstr "Китайский, традиционный"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Japanese"
-msgstr "Японское письмо"
+msgstr "Японский"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Korean"
-msgstr "Корейское письмо"
+msgstr "Корейский"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Romaji"
@@ -4258,7 +4252,7 @@ msgstr "Остается на экране, даже если вводить т�
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Показывать"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4378,7 +4372,7 @@ msgstr "Компьютерная клавиатура для мыши или с�
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Настольный компьютер"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4529,7 +4523,7 @@ msgstr "Оставить"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Восстановить"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4788,11 +4782,9 @@ msgid "Unpair…"
 msgstr "Разорвать пару…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "Вступить"
+msgstr "Подключиться"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4876,11 +4868,9 @@ msgstr "Игровой контроллер"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Планшет"
+msgstr "Графический планшет"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4927,7 +4917,7 @@ msgstr "Быстрая"
 #. A speech model that is neither the fastest nor the most accurate
 #: apps/preferences/src/speech.rs
 msgid "Balanced"
-msgstr "Сбалансированный"
+msgstr "Сбалансированная"
 
 #. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
@@ -4974,8 +4964,6 @@ msgstr "Если компьютер достаточно быстрый, тек�
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Модель"
@@ -5008,11 +4996,9 @@ msgstr "Не установлено"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "Образец"
+msgstr "Пример"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5151,7 +5137,7 @@ msgstr "Принтеры не найдены"
 
 #: apps/preferences/src/system.rs
 msgid "Printing"
-msgstr "Печать"
+msgstr "Печатает"
 
 #. The state of a printer
 #: apps/preferences/src/system.rs
@@ -5205,7 +5191,7 @@ msgstr "Файлы VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Ввод"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5255,13 +5241,13 @@ msgstr "Порядок"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Показывать"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Скрывать"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

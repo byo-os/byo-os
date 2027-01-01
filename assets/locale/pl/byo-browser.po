@@ -167,7 +167,7 @@ msgstr "Usuń zakładkę"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Zakładka"
+msgstr "Dodaj zakładkę"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -296,7 +296,7 @@ msgstr "Nie powtarzaj"
 
 #: apps/browser/src/draw.rs
 msgid "Repeat"
-msgstr "Powtarzanie"
+msgstr "Powtarzaj"
 
 #: apps/browser/src/draw.rs
 msgid "Hide Controls"
@@ -348,8 +348,9 @@ msgstr "Dopasowane do systemu"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
-msgstr "Standardowe"
+msgstr "Standardowy"
 
 #: apps/browser/src/settings.rs
 msgid "Move the page"
@@ -383,7 +384,7 @@ msgstr "Folder pobranych rzeczy"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Wyszukiwanie"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -420,3 +421,6 @@ msgstr "Przyciski i pola tekstowe"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Pozwala witrynom rozpoznać motyw, z wyjątkiem okien prywatnych"
+
+#~ msgid "Standard"
+#~ msgstr "Standardowe"

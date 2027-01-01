@@ -152,7 +152,7 @@ msgstr "名前または銘柄コード"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -481,8 +481,6 @@ msgid "Previous close"
 msgstr "前日終値"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
 msgstr "出来高"

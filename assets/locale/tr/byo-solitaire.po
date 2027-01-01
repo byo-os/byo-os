@@ -13,7 +13,7 @@ msgstr "Sarı"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Açık"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -23,7 +23,7 @@ msgstr "Orta açık"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Orta"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -33,16 +33,17 @@ msgstr "Orta koyu"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Koyu"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "Kale"
 
 #. A pattern on the back of playing cards, not the suit
 #: apps/solitaire/src/backs.rs
 msgid "Diamonds"
-msgstr "Karolar"
+msgstr "Baklava Deseni"
 
 #: apps/solitaire/src/backs.rs
 msgid "Fish"
@@ -212,8 +213,6 @@ msgstr "Puanlama"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
 msgstr "Standart"
@@ -249,6 +248,9 @@ msgstr "Durum çubuğunu göster"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "Ana hatlarla sürükleme"
+
+#~ msgid "Castle"
+#~ msgstr "Kale"
 
 #~ msgid "Standard"
 #~ msgstr "Standart"

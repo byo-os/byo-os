@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "Сбалансированный"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "Производительность"
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "Принудительно завершить…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Заблокировать экран"
@@ -194,8 +190,9 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "Все приложения будут закрыты. Несохраненные изменения будут потеряны."
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
-msgstr "Перезапустить"
+msgstr "Перезагрузить"
 
 #: apps/panel/src/system.rs
 msgid "Shut down the computer?"
@@ -236,7 +233,7 @@ msgstr "{app} (не отвечает)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "Новое пространство"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Во весь экран"
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустить"
 
 #~ msgid "Balanced"
 #~ msgstr "Сбалансированный"

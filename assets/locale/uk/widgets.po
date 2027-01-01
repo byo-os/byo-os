@@ -194,7 +194,7 @@ msgstr "Кількість непрочитаних повідомлень аб�
 #. The name of a widget
 #: services/widgets/widgets/moon.toml
 msgid "Moon"
-msgstr "Місяць"
+msgstr "Фаза Місяця"
 
 #. What a widget shows
 #: services/widgets/widgets/moon.toml

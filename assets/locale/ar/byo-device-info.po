@@ -94,7 +94,7 @@ msgstr "خادم"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "كمبيوتر مكتبي"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -240,11 +240,9 @@ msgstr "مشتركة"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "مثبت"
+msgstr "المثبتة"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -275,7 +273,7 @@ msgstr "إصدار برنامج التشغيل"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "الاستخدام"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -477,11 +475,9 @@ msgid "Card manufacturer"
 msgstr "الشركة المصنعة للبطاقة"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
-msgstr "الرابط"
+msgstr "الارتباط"
 
 #: apps/device-info/src/linux.rs
 msgid "Trackpad"
@@ -683,7 +679,7 @@ msgstr "الاستخدام"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "المستخدم"
 
 #: apps/device-info/src/live.rs
 msgid "Available"
@@ -879,11 +875,11 @@ msgstr "الفتحة"
 
 #: apps/device-info/src/mac.rs
 msgid "Link speed"
-msgstr "سرعة الرابط"
+msgstr "سرعة الارتباط"
 
 #: apps/device-info/src/mac.rs
 msgid "Link width"
-msgstr "عرض الرابط"
+msgstr "عرض الارتباط"
 
 #: apps/device-info/src/mac.rs
 msgid "Mouse or trackpad"

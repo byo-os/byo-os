@@ -135,7 +135,7 @@ msgstr "Thay thế bằng"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "Thay thế"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -325,8 +325,6 @@ msgid "Go to Line…"
 msgstr "Đi tới dòng…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Mã"

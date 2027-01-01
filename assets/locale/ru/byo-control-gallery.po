@@ -56,7 +56,7 @@ msgstr "Смешанное состояние"
 #. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
-msgstr "Недоступно"
+msgstr "Отключено"
 
 #. A control that is on or off
 #: apps/gallery/src/draw.rs

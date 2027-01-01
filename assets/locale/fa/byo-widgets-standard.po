@@ -27,7 +27,7 @@ msgstr "ناموفق"
 #: services/widgets/standard/src/apps.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "انجام شد"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
@@ -44,11 +44,9 @@ msgstr "صفحه"
 
 #. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
-#, fuzzy
-#| msgid "Selection"
 msgctxt "area"
 msgid "Selection"
-msgstr "انتخاب"
+msgstr "بخش انتخابی"
 
 #. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
@@ -431,7 +429,7 @@ msgstr "{day} · {age} ساله می‌شود"
 
 #: services/widgets/standard/src/people.rs
 msgid "Birthdays"
-msgstr "زادروز"
+msgstr "زادروزها"
 
 #: services/widgets/standard/src/people.rs
 msgid "Turns {age}"

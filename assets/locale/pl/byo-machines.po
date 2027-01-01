@@ -270,8 +270,6 @@ msgstr "Przekierowane porty"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Udostępnianie"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Niezachowana praca zostanie utracona."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Uruchom ponownie"
 
@@ -731,6 +730,9 @@ msgstr "Nie masz uprawnień do używania KVM. Dodaj swoje konto do grupy „kvm�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM jest niedostępny. Wirtualizacja sprzętowa może być wyłączona w ustawieniach oprogramowania układowego tego komputera."
+
+#~ msgid "Restart"
+#~ msgstr "Uruchom ponownie"
 
 #~ msgid "Sharing"
 #~ msgstr "Udostępnianie"

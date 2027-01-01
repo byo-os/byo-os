@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "Uśpij"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Uruchom ponownie"
 
@@ -216,11 +217,9 @@ msgstr "Na tym komputerze nie można sprawdzać haseł."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Zablokuj"
+msgstr "Blokada ekranu"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Za dużo prób. Wpisz hasło."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Zablokuj ekran"
+msgstr "Ekran blokady"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Użyj najwyżej 16 cyfr."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Ten kod PIN zbyt łatwo odgadnąć."
+
+#~ msgid "Restart"
+#~ msgstr "Uruchom ponownie"
 
 #~ msgid "Lock"
 #~ msgstr "Zablokuj"

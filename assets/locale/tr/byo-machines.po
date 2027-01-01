@@ -270,8 +270,6 @@ msgstr "Yönlendirilen portlar"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Paylaşım"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Kaydedilmemiş çalışmalar kaybolur."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Yeniden Başlat"
 
@@ -730,6 +729,9 @@ msgstr "KVM’yi kullanma izniniz yok. Hesabınızı “kvm” grubuna ekleyin, 
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM kullanılamıyor. Donanımsal sanallaştırma bu bilgisayarın ürün yazılımı ayarlarında kapalı olabilir."
+
+#~ msgid "Restart"
+#~ msgstr "Yeniden Başlat"
 
 #~ msgid "Sharing"
 #~ msgstr "Paylaşım"

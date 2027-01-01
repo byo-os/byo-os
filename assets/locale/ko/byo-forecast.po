@@ -42,7 +42,7 @@ msgstr "동의하면 여기나 메뉴 막대에 장소가 표시되는 동안 �
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "검색"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,8 +132,9 @@ msgid "Wind"
 msgstr "바람"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
-msgstr "비"
+msgstr "강수량"
 
 #: apps/forecast/src/draw.rs
 msgid "Humidity"
@@ -242,8 +243,9 @@ msgid "Units"
 msgstr "단위"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
-msgstr "온도"
+msgstr "기온"
 
 #: apps/forecast/src/settings.rs
 msgid "Show weather in the menu bar"
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "북서"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "고요"
@@ -439,6 +439,12 @@ msgstr "오늘 {low}~{high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "내일 {low}~{high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "비"
+
+#~ msgid "Temperature"
+#~ msgstr "온도"
 
 #~ msgid "Calm"
 #~ msgstr "고요"

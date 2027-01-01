@@ -132,11 +132,9 @@ msgstr "Tujuan"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "Kiri"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
 msgstr "Mono"
@@ -144,7 +142,7 @@ msgstr "Mono"
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "Tengah"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

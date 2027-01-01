@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "Ruhezustand"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Neustart"
 
@@ -216,11 +217,9 @@ msgstr "Auf diesem Computer können keine Passwörter überprüft werden."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Sperren"
+msgstr "Bildschirmsperre"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Zu viele Versuche. Gib dein Passwort ein."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Bildschirm sperren"
+msgstr "Sperrbildschirm"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Verwende höchstens 16 Ziffern."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Diese PIN ist zu leicht zu erraten."
+
+#~ msgid "Restart"
+#~ msgstr "Neustart"
 
 #~ msgid "Lock"
 #~ msgstr "Sperren"

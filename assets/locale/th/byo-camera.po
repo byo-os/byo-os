@@ -83,8 +83,6 @@ msgstr "แฟลช"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "ตัวตั้งเวลา"
@@ -92,7 +90,7 @@ msgstr "ตัวตั้งเวลา"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "เส้นตาราง"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -125,7 +123,7 @@ msgstr "ไม่พบกล้อง"
 #. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
-msgstr "บันทึกเสียง"
+msgstr "บันทึกวิดีโอ"
 
 #: apps/camera/src/draw.rs
 msgid "Cancel Timer"
@@ -133,7 +131,7 @@ msgstr "ยกเลิกตัวตั้งเวลา"
 
 #: apps/camera/src/draw.rs
 msgid "Stop Recording"
-msgstr "หยุดบันทึกเสียง"
+msgstr "หยุดบันทึก"
 
 #. A button that starts recording a video
 #: apps/camera/src/draw.rs

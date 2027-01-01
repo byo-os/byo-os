@@ -120,6 +120,7 @@ msgid "Website"
 msgstr "Situs web"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Catatan"
 
@@ -133,6 +134,7 @@ msgstr "Diubah pada {time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr "Kode"
 
@@ -328,3 +330,9 @@ msgstr "Hindari karakter yang mirip"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "Seperti 0 dan O"
+
+#~ msgid "Notes"
+#~ msgstr "Catatan"
+
+#~ msgid "Code"
+#~ msgstr "Kode"

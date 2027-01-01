@@ -120,7 +120,7 @@ msgstr[2] "{number} z {count} plików, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "Pobrano"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -155,8 +155,9 @@ msgstr "Tak, peery są znajdowane tylko przez jego trackery"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
-msgstr "Prywatne"
+msgstr "Prywatny"
 
 #: apps/torrents/src/draw.rs
 msgid "Comment"
@@ -366,8 +367,6 @@ msgid "No peers available"
 msgstr "Brak dostępnych peerów"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "Pobieranie"
@@ -378,6 +377,7 @@ msgid "Seeding"
 msgstr "Seedowanie"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "Ukończone"
 
@@ -525,6 +525,12 @@ msgstr "„{name}” używa tylko BitTorrent v2, którego Transmission nie obsł
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Prywatne"
+
+#~ msgid "Completed"
+#~ msgstr "Ukończone"
 
 #~ msgid "Downloading"
 #~ msgstr "Pobieranie"

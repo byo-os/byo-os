@@ -803,7 +803,7 @@ msgstr "창 안"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "떠 있음"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1801,7 +1801,7 @@ msgstr "내용 보기"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "검색"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1973,7 +1973,7 @@ msgstr "BYO/OS를 창에서 실행하는 경우 바깥의 시스템과 복사 �
 
 #: apps/preferences/src/others.rs
 msgid "History"
-msgstr "방문 기록"
+msgstr "기록"
 
 #: apps/preferences/src/others.rs
 msgid "Turning this off deletes the history, including pinned items"
@@ -2202,8 +2202,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "화면 모니터 해상도 정렬 배치"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "전원"
@@ -2401,7 +2399,7 @@ msgstr "샌드박스 제한 파일 네트워크 접근 앱"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "화면 잠금"
+msgstr "잠금 화면"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4015,11 +4013,9 @@ msgstr "전원 연결 시 잠자기"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "잠자기"
+msgstr "잠자기까지의 시간"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4045,11 +4041,9 @@ msgstr "폴더 선택…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "시작"
+msgstr "시작까지의 시간"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4234,7 +4228,7 @@ msgstr "텍스트를 입력할 곳이 없어도 화면에 계속 표시됩니다
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "표시 항목"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4354,7 +4348,7 @@ msgstr "마우스나 터치스크린으로 사용하는 컴퓨터 키보드"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "데스크톱 컴퓨터"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4382,7 +4376,7 @@ msgstr "패널이 가장자리에 고정되어 있거나 화면을 가득 채울
 
 #: apps/preferences/src/screens.rs
 msgid "Arrangement"
-msgstr "정렬"
+msgstr "배치"
 
 #: apps/preferences/src/screens.rs
 msgid "Drag displays to arrange them"
@@ -4503,7 +4497,7 @@ msgstr "유지"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "되돌리기"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4762,11 +4756,9 @@ msgid "Unpair…"
 msgstr "페어링 해제…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "가입"
+msgstr "연결"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4850,11 +4842,9 @@ msgstr "게임 컨트롤러"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "태블릿"
+msgstr "펜 태블릿"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4948,8 +4938,6 @@ msgstr "컴퓨터가 충분히 빠르면 말하는 동안, 그렇지 않으면 �
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "모델"
@@ -4982,11 +4970,9 @@ msgstr "설치되지 않음"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "예시"
+msgstr "미리 듣기"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5179,7 +5165,7 @@ msgstr "VPN 파일"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "입력"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5229,13 +5215,13 @@ msgstr "순서"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "표시"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "가리기"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

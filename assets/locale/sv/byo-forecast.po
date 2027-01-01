@@ -42,7 +42,7 @@ msgstr "Om du godkänner det hämtas prognoser från servern för varje plats me
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "Vind"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "Regn"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "Enheter"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "Temperatur"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "NV"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "Vindstilla"
@@ -439,6 +439,12 @@ msgstr "Idag mellan {low} och {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Imorgon mellan {low} och {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Regn"
+
+#~ msgid "Temperature"
+#~ msgstr "Temperatur"
 
 #~ msgid "Calm"
 #~ msgstr "Vindstilla"

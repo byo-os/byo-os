@@ -97,11 +97,9 @@ msgid "Stay"
 msgstr "Sayfada Kal"
 
 #: services/webview/src/asks.rs
-#, fuzzy
-#| msgid "Leave"
 msgctxt "page"
 msgid "Leave"
-msgstr "Ayrıl"
+msgstr "Sayfadan Ayrıl"
 
 #: services/webview/src/downloads.rs
 msgid "Downloaded from {site}"

@@ -152,7 +152,7 @@ msgstr "نام یا نماد"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "جستجو"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -482,8 +482,6 @@ msgid "Previous close"
 msgstr "قیمت پایانی قبلی"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
 msgstr "حجم معاملات"

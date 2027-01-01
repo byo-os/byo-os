@@ -68,7 +68,11 @@ static TOOLS: [&[(&str, &str, &str)]; 4] = [
     ],
     &[
         ("text", "sf:textformat fd:draw-text", tr_later!("Text")),
-        ("note", "sf:note.text fd:note", tr_later!("Note")),
+        (
+            "note",
+            "sf:note.text fd:note",
+            tr_later!("annotation", "Note"),
+        ),
         (
             "number",
             "sf:1.circle fd:draw-number",

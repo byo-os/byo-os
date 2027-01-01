@@ -803,7 +803,7 @@ msgstr "Di jendela"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Mengambang"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1248,7 +1248,7 @@ msgstr "Memudar dan zoom"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Pudar"
+msgstr "Memudar"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1801,7 +1801,7 @@ msgstr "Tampilkan isinya"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Pencarian"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2202,8 +2202,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "layar monitor display resolusi susunan"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Daya"
@@ -2401,7 +2399,7 @@ msgstr "sandbox batasi file jaringan akses aplikasi"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Kunci Layar"
+msgstr "Layar Kunci"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4015,11 +4013,9 @@ msgstr "Tidur saat tersambung ke listrik"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "Tidur"
+msgstr "Mode tidur"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4045,8 +4041,6 @@ msgstr "Pilih Folder…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
 msgstr "Mulai"
@@ -4234,7 +4228,7 @@ msgstr "Tetap di layar, meskipun tidak ada yang menerima teks"
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Tampilkan"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4354,7 +4348,7 @@ msgstr "Papan ketik komputer untuk mouse atau layar sentuh"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Komputer Desktop"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4503,7 +4497,7 @@ msgstr "Pertahankan"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Pulihkan"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4762,11 +4756,9 @@ msgid "Unpair…"
 msgstr "Batalkan Pemasangan…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "Bergabung"
+msgstr "Gabung"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4850,11 +4842,9 @@ msgstr "Pengontrol game"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Tablet"
+msgstr "Tablet Grafis"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4948,8 +4938,6 @@ msgstr "Teks muncul saat Anda berbicara jika komputer Anda cukup cepat; jika tid
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Model"
@@ -4982,8 +4970,6 @@ msgstr "Belum Diinstal"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
 msgstr "Contoh"
@@ -5179,7 +5165,7 @@ msgstr "File VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Input"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5229,13 +5215,13 @@ msgstr "Urutan"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Tampilkan"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Sembunyikan"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

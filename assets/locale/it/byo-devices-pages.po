@@ -358,7 +358,7 @@ msgstr "Scegli come accedere di nuovo se perdi tutti i dispositivi."
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Completato"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -652,8 +652,6 @@ msgstr "Accesso remoto"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Impostata"
@@ -1263,7 +1261,7 @@ msgstr "Gruppi"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Persone bloccate"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "Installa app"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Blocca schermo"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Riavvia"
 
@@ -3171,6 +3168,9 @@ msgstr "L’altro dispositivo non risponde."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "L’altro dispositivo ha una versione diversa di BYO/OS. Aggiorna entrambi, poi riprova."
+
+#~ msgid "Restart"
+#~ msgstr "Riavvia"
 
 #~ msgid "Set"
 #~ msgstr "Impostata"

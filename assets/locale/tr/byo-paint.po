@@ -337,11 +337,9 @@ msgstr "Dosya açılamadı"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "Orta"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "Yüksek"
@@ -462,8 +460,6 @@ msgid "Exact"
 msgstr "Tam"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
 msgstr "Benzer"

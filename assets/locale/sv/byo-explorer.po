@@ -45,7 +45,7 @@ msgstr "Symboler"
 #. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
-msgstr "Träd"
+msgstr "Trädstruktur"
 
 #. A view of files with one column for each folder
 #: apps/explorer/src/main.rs

@@ -118,7 +118,7 @@ msgstr[0] "{number} / {count}ファイル、{size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "ダウンロード済み"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -153,6 +153,7 @@ msgstr "はい、ピアはトラッカー経由でのみ検索されます"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "プライベート"
 
@@ -356,8 +357,6 @@ msgid "No peers available"
 msgstr "利用できるピアがありません"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "ダウンロード中"
@@ -368,6 +367,7 @@ msgid "Seeding"
 msgstr "シード中"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "完了済み"
 
@@ -515,6 +515,12 @@ msgstr "「{name}」はBitTorrent v2のみを使用していますが、Transmis
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "トレント{number}"
+
+#~ msgid "Private"
+#~ msgstr "プライベート"
+
+#~ msgid "Completed"
+#~ msgstr "完了済み"
 
 #~ msgid "Downloading"
 #~ msgstr "ダウンロード中"

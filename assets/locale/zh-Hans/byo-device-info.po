@@ -89,7 +89,7 @@ msgstr "服务器"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "台式电脑"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -235,8 +235,6 @@ msgstr "共享"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
 msgstr "已安装"
@@ -270,7 +268,7 @@ msgstr "驱动程序版本"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "使用率"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -456,7 +454,7 @@ msgstr "未知设备"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
-msgstr "电源"
+msgstr "功率"
 
 #: apps/device-info/src/linux.rs
 msgid "USB version"
@@ -472,11 +470,9 @@ msgid "Card manufacturer"
 msgstr "显卡制造商"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
-msgstr "链接"
+msgstr "链路"
 
 #: apps/device-info/src/linux.rs
 msgid "Trackpad"
@@ -673,7 +669,7 @@ msgstr "使用情况"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "已使用"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

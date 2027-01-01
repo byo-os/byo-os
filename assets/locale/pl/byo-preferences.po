@@ -807,7 +807,7 @@ msgstr "W oknach"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Pływające"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1256,7 +1256,7 @@ msgstr "Zanikanie i powiększanie"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Wyblakły"
+msgstr "Zanikanie"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1701,7 +1701,7 @@ msgstr "Nie w tej samej sieci"
 #. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
-msgstr "Zablokowany"
+msgstr "Zablokowane"
 
 #: apps/preferences/src/neighbors.rs
 msgid "Doesn’t allow control"
@@ -1811,7 +1811,7 @@ msgstr "Pokaż zawartość"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Wyszukiwanie"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2216,8 +2216,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "ekran ekrany monitor monitory rozdzielczość układ wyświetlacz"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Zasilanie"
@@ -2415,7 +2413,7 @@ msgstr "piaskownica sandbox ograniczenia pliki sieć dostęp aplikacje"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Zablokuj ekran"
+msgstr "Ekran blokady"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4039,11 +4037,9 @@ msgstr "Usypiaj przy podłączonym zasilaniu"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "Uśpij"
+msgstr "Usypianie"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4069,11 +4065,9 @@ msgstr "Wybierz folder…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "Start"
+msgstr "Włączanie"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4163,7 +4157,7 @@ msgstr "Podzielona"
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
 msgid "Floating"
-msgstr "Pływające"
+msgstr "Pływająca"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4258,7 +4252,7 @@ msgstr "Pozostaje na ekranie, nawet gdy nie ma gdzie wpisać tekstu"
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Pokaż"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4378,11 +4372,11 @@ msgstr "Klawiatura komputera do obsługi myszą lub na ekranie dotykowym"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Komputer stacjonarny"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
-msgstr "Zadokowany"
+msgstr "Zadokowana"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Entire Screen"
@@ -4523,13 +4517,13 @@ msgstr "Zachować tę rozdzielczość?"
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
-msgstr "Zatrzymaj"
+msgstr "Zachowaj"
 
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Przywróć"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4788,8 +4782,6 @@ msgid "Unpair…"
 msgstr "Usuń parowanie…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
 msgstr "Dołącz"
@@ -4876,11 +4868,9 @@ msgstr "Kontroler do gier"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Tablet"
+msgstr "Tablet graficzny"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4922,7 +4912,7 @@ msgstr "Usługa online"
 #. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
-msgstr "Szybko"
+msgstr "Szybki"
 
 #. A speech model that is neither the fastest nor the most accurate
 #: apps/preferences/src/speech.rs
@@ -4932,7 +4922,7 @@ msgstr "Zrównoważony"
 #. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
-msgstr "Dokładnie"
+msgstr "Dokładny"
 
 #: apps/preferences/src/speech.rs
 msgid "What you say is sent to {server}"
@@ -4974,8 +4964,6 @@ msgstr "Tekst pojawia się podczas mówienia, jeśli komputer jest wystarczając
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Model"
@@ -5008,11 +4996,9 @@ msgstr "Nie zainstalowano"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "Przykład"
+msgstr "Próbka"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5205,7 +5191,7 @@ msgstr "Pliki VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Klawiatura i mysz"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5255,13 +5241,13 @@ msgstr "Kolejność"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Widoczna"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Ukryta"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

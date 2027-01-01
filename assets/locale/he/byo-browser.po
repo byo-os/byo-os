@@ -167,7 +167,7 @@ msgstr "הסרת הסימנייה"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "סימנייה"
+msgstr "הוספת סימנייה"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -296,7 +296,7 @@ msgstr "הפסקת החזרה"
 
 #: apps/browser/src/draw.rs
 msgid "Repeat"
-msgstr "חזרה"
+msgstr "השמעה חוזרת"
 
 #: apps/browser/src/draw.rs
 msgid "Hide Controls"
@@ -348,6 +348,7 @@ msgstr "התאמה לשולחן העבודה"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "רגיל"
 
@@ -383,7 +384,7 @@ msgstr "תיקיית ההורדות"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -420,3 +421,6 @@ msgstr "כפתורים ושדות טקסט"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "מאפשר לאתרים לזהות את ערכת הנושא שלכם, למעט בחלונות פרטיים"
+
+#~ msgid "Standard"
+#~ msgstr "רגיל"

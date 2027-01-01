@@ -85,8 +85,6 @@ msgid "Summarize"
 msgstr "סיכום"
 
 #: services/assistant/src/prompts.rs
-#, fuzzy
-#| msgid "Translate"
 msgctxt "button"
 msgid "Translate"
 msgstr "תרגום"

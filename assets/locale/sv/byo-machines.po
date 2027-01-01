@@ -270,8 +270,6 @@ msgstr "Vidarebefordrade portar"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Delning"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Arbete som inte har sparats går förlorat."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Starta om"
 
@@ -730,6 +729,9 @@ msgstr "Du har inte behörighet att använda KVM. Lägg till ditt konto i gruppe
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM är inte tillgängligt. Maskinvaruvirtualisering kan vara avstängd i inställningarna för datorns fasta programvara."
+
+#~ msgid "Restart"
+#~ msgstr "Starta om"
 
 #~ msgid "Sharing"
 #~ msgstr "Delning"

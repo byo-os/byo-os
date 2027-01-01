@@ -117,12 +117,12 @@ msgstr "फ़ॉरवर्ड करें"
 
 #: apps/mail/src/draw.rs
 msgid "Read"
-msgstr "पढ़ लिया गया"
+msgstr "पढ़ा हुआ"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "फ़्लैग किया गया"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "आर्काइव करें"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "जंक"
+msgstr "जंक चिह्नित करें"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,14 +283,12 @@ msgstr "प्रति: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "पढ़ा हुआ चिह्नित करें"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "बिना पढ़ा"
+msgstr "बिना पढ़ा चिह्नित करें"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -663,7 +659,7 @@ msgstr "नई मेल की सूचनाएँ"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "पढ़ा जा रहा है"
+msgstr "पढ़ना"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -797,8 +793,6 @@ msgstr "आपने पहले किसी दूसरे सर्टि�
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "हस्ताक्षर"
@@ -814,6 +808,10 @@ msgstr "{address} की मेल इस कंप्यूटर से डि
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "सेव किया गया पासवर्ड भी डिलीट करें"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "फ़्लैग किया गया"
 
 #~ msgid "Junk"
 #~ msgstr "जंक"

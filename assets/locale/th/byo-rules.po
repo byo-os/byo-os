@@ -297,7 +297,7 @@ msgstr "แสดงว่ากฎข้อใดเป็นตัวตัด
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "ทดสอบ"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "โปรโตคอลเดสก์ท็อป"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "กำลังทำงาน"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,11 +652,9 @@ msgid "Send events"
 msgstr "ส่งเหตุการณ์"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
-msgstr "กิจกรรม"
+msgstr "เหตุการณ์"
 
 #: apps/rules/src/words.rs
 msgid "Read events"

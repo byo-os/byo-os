@@ -28,12 +28,12 @@ msgstr "Herinnering"
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Completed"
-msgstr ""
+msgstr "Voltooid"
 
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Flagged"
-msgstr ""
+msgstr "Met vlag"
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -243,7 +243,7 @@ msgstr "Voeg vlag toe"
 #: apps/reminders/src/draw.rs
 msgctxt "complete"
 msgid "Done"
-msgstr ""
+msgstr "Voltooi"
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -312,11 +312,9 @@ msgstr "Einddatum"
 
 #. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
-msgstr "Herhaal"
+msgstr "Herhaling"
 
 #. A label for the date on which a reminder stops repeating
 #: apps/reminders/src/draw.rs
@@ -523,11 +521,9 @@ msgstr "Laag"
 #: apps/reminders/src/words.rs
 msgctxt "priority"
 msgid "Medium"
-msgstr ""
+msgstr "Gemiddeld"
 
 #: apps/reminders/src/words.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "priority"
 msgid "High"
 msgstr "Hoog"
@@ -540,7 +536,7 @@ msgstr "{day} om {time}"
 #. It is repeated in some way that can’t be said in short
 #: apps/reminders/src/words.rs
 msgid "Repeats"
-msgstr "Herhaling"
+msgstr "Wordt herhaald"
 
 #. {days} are days of the week, such as “Mon and Thu”.
 #: apps/reminders/src/words.rs

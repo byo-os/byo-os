@@ -67,11 +67,9 @@ msgid "Never Allow"
 msgstr "Nigdy nie pozwalaj"
 
 #: libs/acp/src/asks.rs
-#, fuzzy
-#| msgid "Input"
 msgctxt "data"
 msgid "Input"
-msgstr "Wejście"
+msgstr "Dane wejściowe"
 
 #: libs/acp/src/asks.rs
 msgid "“{title}” is required"
@@ -203,8 +201,6 @@ msgstr "Agent odmówił kontynuowania"
 
 #. Someone has stopped the agent
 #: libs/acp/src/link.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "Zatrzymano"

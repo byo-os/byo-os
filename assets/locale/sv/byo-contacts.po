@@ -25,7 +25,7 @@ msgstr "Avdelning"
 #. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
-msgstr "Arbete"
+msgstr "Befattning"
 
 #: services/contacts/src/contact.rs
 msgid "Birthday: {date}"

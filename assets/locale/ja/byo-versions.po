@@ -145,7 +145,7 @@ msgstr "ファイルを保存できません：{error}"
 #. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
-msgstr "変更日"
+msgstr "変更済み"
 
 #: services/versions/src/state.rs
 msgid "Not tracked"
@@ -157,15 +157,11 @@ msgid "Renamed"
 msgstr "名称変更済み"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
 msgstr "削除済み"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
 msgstr "追加済み"

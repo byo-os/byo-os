@@ -32,11 +32,9 @@ msgstr "不支援音訊格式 {other}。"
 
 #. The name of the service that reads text aloud
 #: services/speech/src/service.rs
-#, fuzzy
-#| msgid "Speech"
 msgctxt "reading aloud"
 msgid "Speech"
-msgstr "語音"
+msgstr "朗讀"
 
 #: services/speech/src/service.rs
 msgid "There is no voice for {language}."

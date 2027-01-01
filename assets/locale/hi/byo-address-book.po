@@ -31,7 +31,7 @@ msgstr "शहर"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "राज्य"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "देश"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "फ़ोन"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "पता"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -260,24 +260,18 @@ msgid "Call"
 msgstr "कॉल करें"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
-msgstr "मेल"
+msgstr "मेल करें"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
 msgstr "मानचित्र"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
 msgstr "संदेश भेजें"
@@ -293,16 +287,15 @@ msgid "Birthday"
 msgstr "जन्मदिन"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "नोट्स"
+msgstr "टिप्पणियाँ"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
-msgstr "मेल"
+msgstr "ईमेल करें"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -396,6 +389,9 @@ msgstr "डिफ़ॉल्ट पता पुस्तिका"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "नए संपर्कों के लिए, अगर कोई पता पुस्तिका नहीं चुनी गई है"
+
+#~ msgid "Notes"
+#~ msgstr "नोट्स"
 
 #~ msgid "Mail"
 #~ msgstr "मेल"

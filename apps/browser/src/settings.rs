@@ -14,7 +14,7 @@ const STARTS: Control = Control::Select(&[
 const LOOKS: Control = Control::Select(&[
     ("theme", tr_later!("Match the desktop")),
     // Translators: The ordinary look of the browser, next to “Match the desktop”
-    ("plain", tr_later!("Standard")),
+    ("plain", tr_later!("look", "Standard")),
 ]);
 
 /// What going back or forward with fingers looks like, see `swipe.rs`

@@ -133,19 +133,17 @@ msgstr "مقصدها"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "چپ"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "تک‌رنگ"
+msgstr "مونو"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "مرکزی"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

@@ -72,7 +72,7 @@ msgstr "Det går inte att styra enheten"
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
-msgstr "Ring"
+msgstr "Spela upp ljud"
 
 #: services/devices/pages/src/actions.rs
 msgid "Can’t ring this device"
@@ -301,7 +301,7 @@ msgstr "Det går inte att tillåta detta utan att fråga. Avmarkera kryssrutorna
 
 #: services/devices/pages/src/begin.rs
 msgid "Test Server"
-msgstr "Testa servern"
+msgstr "Testserver"
 
 #: services/devices/pages/src/begin.rs
 msgid "Other…"
@@ -358,7 +358,7 @@ msgstr "Välj hur du kommer in igen om du förlorar alla dina enheter."
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Klart"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -652,8 +652,6 @@ msgstr "Fjärråtkomst"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Angiven"
@@ -1249,7 +1247,7 @@ msgstr "Ny roll"
 #. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
-msgstr "Frågade"
+msgstr "Tillfrågad"
 
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
@@ -1263,7 +1261,7 @@ msgstr "Grupper"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Blockerade"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "Installera app"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Lås skärmen"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Starta om"
 
@@ -3171,6 +3168,9 @@ msgstr "Den andra enheten svarar inte."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Den andra enheten har en annan version av BYO/OS. Uppdatera båda och försök igen."
+
+#~ msgid "Restart"
+#~ msgstr "Starta om"
 
 #~ msgid "Set"
 #~ msgstr "Angiven"

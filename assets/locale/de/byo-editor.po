@@ -136,7 +136,7 @@ msgstr "Ersetzen durch"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "Ersetzen"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -219,7 +219,7 @@ msgstr "Link entfernen"
 #. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
-msgstr "Gehe zu"
+msgstr "Los"
 
 #: apps/editor/src/draw.rs
 msgid "Save changes to “{name}”?"
@@ -329,8 +329,6 @@ msgid "Go to Line…"
 msgstr "Gehe zu Zeile …"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Code"

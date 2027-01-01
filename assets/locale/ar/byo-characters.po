@@ -53,9 +53,6 @@ msgid "Math"
 msgstr "الرياضيات"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
 msgstr "العملات"
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "رمز رياضي"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "رمز عملة"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "رمز مُعدِّل"
 
@@ -223,8 +225,6 @@ msgstr "رمز"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
 msgstr "مسافة"
@@ -260,7 +260,7 @@ msgstr "أصفر"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "فاتح"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "فاتح متوسط"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "داكن متوسط"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "داكن"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

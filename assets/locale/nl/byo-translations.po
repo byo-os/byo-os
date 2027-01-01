@@ -76,6 +76,7 @@ msgstr "Moet worden nagekeken"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Onvertaald"
 
@@ -182,7 +183,7 @@ msgstr "{number} van {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Toon"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "Alfabetisch"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "Sorteer"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Onvertaald"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,8 +238,6 @@ msgstr "Nieuwe vertaling…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
 msgstr "Origineel"
@@ -251,6 +254,7 @@ msgstr "Vorig origineel"
 msgid "Context: {context}"
 msgstr "Context: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -468,8 +472,6 @@ msgstr "De meervoudsvormen zijn ongeldig"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
 msgstr "Vertaler"

@@ -316,8 +316,6 @@ msgid "Your wallpaper gets too warm."
 msgstr "Hình nền của bạn nóng quá rồi."
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "screen savers"
 msgid "Basic"
 msgstr "Cơ bản"
@@ -328,11 +326,9 @@ msgid "Classics"
 msgstr "Cổ điển"
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "mood"
 msgid "Calm"
-msgstr "Êm dịu"
+msgstr "Yên bình"
 
 #: libs/scenes/src/savers.rs
 #: libs/scenes/src/walls.rs

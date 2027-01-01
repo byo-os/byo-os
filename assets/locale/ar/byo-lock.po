@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "إسبات"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "إعادة التشغيل"
 
@@ -216,11 +217,9 @@ msgstr "لا يمكن التحقق من كلمات السر على هذا الك
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "قفل"
+msgstr "القفل"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "محاولات كثيرة جدًا. أدخل كلمة السر."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "قفل الشاشة"
+msgstr "شاشة القفل"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "استخدم 16 رقمًا على الأكثر."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "رمز PIN هذا سهل التخمين جدًا."
+
+#~ msgid "Restart"
+#~ msgstr "إعادة التشغيل"
 
 #~ msgid "Lock"
 #~ msgstr "قفل"

@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "자연"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "사람"
 
@@ -74,7 +75,7 @@ msgstr "텍스트"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "시간"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -212,11 +213,9 @@ msgstr "일반적인 크기"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
-msgstr "사용량"
+msgstr "용도"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Source"
@@ -227,8 +226,6 @@ msgid "Equivalent icons"
 msgstr "해당하는 아이콘"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
 msgstr "내보내기"
@@ -354,6 +351,9 @@ msgstr "이미지를 생성할 수 없습니다"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "아이콘 서비스에서 이미지를 제공하지 않았습니다."
+
+#~ msgid "People"
+#~ msgstr "사람"
 
 #~ msgid "Usage"
 #~ msgstr "사용량"

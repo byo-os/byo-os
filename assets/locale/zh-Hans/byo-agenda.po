@@ -129,8 +129,6 @@ msgstr "结束"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "重复"
@@ -194,13 +192,15 @@ msgid "Link"
 msgstr "链接"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "备忘录"
+msgstr "备注"
 
 #: apps/agenda/src/draw.rs
 msgid "No Events"
 msgstr "无日程"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -298,6 +298,9 @@ msgstr "每月"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "每年"
+
+#~ msgid "Notes"
+#~ msgstr "备忘录"
 
 #~ msgid "View"
 #~ msgstr "显示"

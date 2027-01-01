@@ -83,8 +83,6 @@ msgstr "閃光燈"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "計時器"
@@ -92,7 +90,7 @@ msgstr "計時器"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "格線"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"

@@ -223,6 +223,7 @@ msgstr "Verplaats naar Spam"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Verplaats"
 
@@ -465,6 +466,9 @@ msgstr "Het account waarmee het is geschreven, bestaat niet meer."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Het bericht is verstuurd, maar kon niet aan de map ‘Verzonden’ worden toegevoegd: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Verplaats"
 
 #~ msgid "Sent"
 #~ msgstr "Verzonden"

@@ -434,11 +434,9 @@ msgid "Started"
 msgstr "เริ่มเมื่อ"
 
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Ended"
 msgctxt "date"
 msgid "Ended"
-msgstr "สิ้นสุดแล้ว"
+msgstr "สิ้นสุดเมื่อ"
 
 #: apps/containers/src/draw.rs
 msgctxt "noun"
@@ -447,12 +445,11 @@ msgstr "การเริ่มใหม่"
 
 #. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "count"
 msgid "Restarted"
-msgstr "เริ่มใหม่แล้ว"
+msgstr "จำนวนครั้งที่เริ่มใหม่"
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"
@@ -523,7 +520,7 @@ msgstr "ว่างเปล่า"
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
-msgstr "สภาพแวดล้อม"
+msgstr "ตัวแปรสภาพแวดล้อม"
 
 #: apps/containers/src/draw.rs
 msgid "Hide Values"

@@ -84,7 +84,7 @@ msgstr "Đầu ra"
 #. For sound, such as a microphone
 #: apps/mixer/src/draw.rs
 msgid "Input"
-msgstr "Nội dung nhập"
+msgstr "Đầu vào"
 
 #: apps/mixer/src/draw.rs
 msgid "No output devices"
@@ -132,19 +132,17 @@ msgstr "Đích"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "Trái"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "Đơn sắc"
+msgstr "Mono"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "Giữa"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

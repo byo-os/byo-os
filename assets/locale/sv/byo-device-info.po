@@ -90,7 +90,7 @@ msgstr "Server"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Stationär dator"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,11 +236,9 @@ msgstr "Delat"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Installerad"
+msgstr "Installerat"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -271,7 +269,7 @@ msgstr "Drivrutinsversion"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Belastning"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -457,7 +455,7 @@ msgstr "Okänd enhet"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
-msgstr "Ström"
+msgstr "Effekt"
 
 #: apps/device-info/src/linux.rs
 msgid "USB version"
@@ -473,8 +471,6 @@ msgid "Card manufacturer"
 msgstr "Kortets tillverkare"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "Länk"
@@ -563,7 +559,7 @@ msgstr "Nivå"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
-msgstr "Skick"
+msgstr "Hälsa"
 
 #: apps/device-info/src/linux.rs
 msgid "Full charge capacity"
@@ -675,7 +671,7 @@ msgstr "Användning"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Används"
 
 #: apps/device-info/src/live.rs
 msgid "Available"
@@ -846,7 +842,7 @@ msgstr "Utgång"
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
-msgstr "Inmatning"
+msgstr "Ingång"
 
 #: apps/device-info/src/mac.rs
 msgid "Default for"
@@ -867,7 +863,7 @@ msgstr "Samplingsfrekvens"
 #. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
-msgstr "Plats"
+msgstr "Kortplats"
 
 #: apps/device-info/src/mac.rs
 msgid "Link speed"

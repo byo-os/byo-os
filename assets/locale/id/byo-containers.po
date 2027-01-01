@@ -434,8 +434,6 @@ msgid "Started"
 msgstr "Dimulai"
 
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Ended"
 msgctxt "date"
 msgid "Ended"
 msgstr "Berakhir"
@@ -447,12 +445,11 @@ msgstr "Mulai Ulang"
 
 #. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "count"
 msgid "Restarted"
 msgstr "Dimulai ulang"
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"

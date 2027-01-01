@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Dibaca"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Diberi Bendera"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,8 +134,6 @@ msgid "Archive"
 msgstr "Arsipkan"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
 msgstr "Sampah"
@@ -285,11 +283,9 @@ msgstr "Kepada: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Dibaca"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
 msgstr "Belum Dibaca"
@@ -788,8 +784,6 @@ msgstr "Sebelumnya Anda memercayai sertifikat yang berbeda. Kecuali Anda tahu ba
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Tanda tangan"
@@ -805,6 +799,10 @@ msgstr "Email dari {address} akan dihapus dari komputer ini, termasuk perubahan 
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Hapus juga kata sandi yang disimpan"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Diberi Bendera"
 
 #~ msgid "Junk"
 #~ msgstr "Sampah"

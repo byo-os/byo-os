@@ -67,7 +67,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("forward", trc_later!("mail", "Forward"), "Ctrl+Shift+J"),
             LINE,
             ("read", tr_later!("Read"), "Ctrl+Shift+U"),
-            ("flag", tr_later!("state", "Flagged"), "Ctrl+Shift+L"),
+            ("flag", tr_later!("message", "Flagged"), "Ctrl+Shift+L"),
             ("summarize", tr_later!("Summarize"), ""),
             LINE,
             // Translators: The verb: moves messages to the archive
@@ -101,7 +101,7 @@ pub const FOR_MAIL: [Item; 13] = [
     ("forward", trc_later!("mail", "Forward"), ""),
     LINE,
     ("read", tr_later!("Read"), ""),
-    ("flag", tr_later!("state", "Flagged"), ""),
+    ("flag", tr_later!("message", "Flagged"), ""),
     LINE,
     // Translators: The verb: moves messages to the archive
     ("archive", tr_later!("Archive"), ""),

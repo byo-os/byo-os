@@ -127,7 +127,7 @@ msgstr "Berakhir"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Selesai"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -161,11 +161,9 @@ msgstr "{used} dari {total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
-msgstr "Antrean"
+msgstr "Antrekan"
 
 #: apps/agents/src/draw.rs
 msgid "Add Agent"
@@ -361,8 +359,6 @@ msgid "The terminal output is no longer available"
 msgstr "Output terminal tidak lagi tersedia"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
 msgstr "Selesai"
@@ -391,8 +387,6 @@ msgstr "Gagal"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "Dihentikan"
@@ -577,6 +571,7 @@ msgstr "Buka di Browser"
 msgid "Don’t Open"
 msgstr "Jangan Buka"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

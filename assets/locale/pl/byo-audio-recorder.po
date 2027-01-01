@@ -45,8 +45,8 @@ msgstr "Dyktafon"
 msgid "Export"
 msgstr "Eksportuj"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "Nagraj"
 
@@ -89,8 +89,6 @@ msgstr "Oczekiwanie na mikrofon…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "Nagrywanie"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "Przycinanie…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "Zatrzymaj nagrywanie"
 
@@ -239,6 +238,12 @@ msgstr "nie nagrano w tej aplikacji"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "nic by nie zostało"
+
+#~ msgid "Record"
+#~ msgstr "Nagraj"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Zatrzymaj nagrywanie"
 
 #~ msgid "Recording"
 #~ msgstr "Nagrywanie"

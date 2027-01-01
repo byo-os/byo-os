@@ -31,7 +31,7 @@ msgstr "Ort"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "Region"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "Land"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "Telefon"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "Adress"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -260,24 +260,18 @@ msgid "Call"
 msgstr "Ring"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
 msgstr "Mejl"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
 msgstr "Karta"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
 msgstr "Meddelande"
@@ -293,16 +287,15 @@ msgid "Birthday"
 msgstr "Födelsedag"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Anteckningar"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
-msgstr "Mejl"
+msgstr "Skicka mejl"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -396,6 +389,9 @@ msgstr "Förvald adressbok"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "För nya kontakter, om ingen adressbok har markerats"
+
+#~ msgid "Notes"
+#~ msgstr "Anteckningar"
 
 #~ msgid "Mail"
 #~ msgstr "Mejl"

@@ -34,7 +34,7 @@ msgstr "如果你同意，此服务器也会收到你之后的搜索。请求包
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
@@ -120,11 +120,9 @@ msgstr "快退 15 秒"
 
 #. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "timer"
 msgid "Sleep"
-msgstr "睡眠"
+msgstr "睡眠定时"
 
 #: apps/podcasts/src/draw.rs
 msgid "Sleep: {minutes} min"
@@ -135,8 +133,6 @@ msgid "Sleep: at End"
 msgstr "睡眠：结束时"
 
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Position"
 msgctxt "time"
 msgid "Position"
 msgstr "播放位置"
@@ -461,13 +457,13 @@ msgstr "已暂停 · {progress}"
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Up Next"
-msgstr ""
+msgstr "添加到待播"
 
 #. Marks an episode as played
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Played"
-msgstr ""
+msgstr "标记为已播放"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} new"
@@ -540,7 +536,7 @@ msgstr "文字稿"
 #: apps/podcasts/src/pages.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "显示"
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -610,7 +606,7 @@ msgstr "结果"
 #: apps/podcasts/src/pages.rs
 msgctxt "state"
 msgid "Following"
-msgstr ""
+msgstr "已关注"
 
 #. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs

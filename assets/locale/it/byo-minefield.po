@@ -49,8 +49,6 @@ msgid "Minefield"
 msgstr "Campo minato"
 
 #: apps/minefield/src/draw.rs
-#, fuzzy
-#| msgid "Level"
 msgctxt "game"
 msgid "Level"
 msgstr "Livello"

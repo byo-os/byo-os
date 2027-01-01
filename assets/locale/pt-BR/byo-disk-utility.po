@@ -44,7 +44,7 @@ msgstr "Primeiros Socorros"
 #. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
-msgstr "Partição"
+msgstr "Particionar"
 
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
@@ -150,11 +150,9 @@ msgstr "Indisponível"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "Identidade verificada"
+msgstr "Verificado"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "Apagar “{name}”"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "Sem nome"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -992,8 +990,6 @@ msgstr "Apagando"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "Lendo"
@@ -1004,8 +1000,6 @@ msgstr "A imagem tem {size}, mais do que “{name}” ({space})."
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "Gravando"

@@ -298,7 +298,7 @@ msgstr "確認"
 #. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
-msgstr "回答しない"
+msgstr "拒否"
 
 #: apps/remote-desktop/src/ssh.rs
 msgid "OpenSSH isn’t installed on this computer"

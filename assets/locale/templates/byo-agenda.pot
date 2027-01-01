@@ -190,6 +190,7 @@ msgid "Link"
 msgstr ""
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr ""
 
@@ -197,6 +198,7 @@ msgstr ""
 msgid "No Events"
 msgstr ""
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"

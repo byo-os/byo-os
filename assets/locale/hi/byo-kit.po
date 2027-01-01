@@ -154,6 +154,7 @@ msgstr "विवरण छिपाएँ"
 msgid "Show Details"
 msgstr "विवरण दिखाएँ"
 
+#. How often something repeats before it ends. People can also type it
 #: libs/kit/src/dates.rs
 msgid "{count} time"
 msgid_plural "{count} times"
@@ -481,11 +482,9 @@ msgstr "“अनुवादक” में खोलें"
 
 #. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
-#, fuzzy
-#| msgid "Translate"
 msgctxt "button"
 msgid "Translate"
-msgstr "अनुवादक"
+msgstr "अनुवाद करें"
 
 #: libs/kit/src/text_tools.rs
 msgid "Writing Tools"

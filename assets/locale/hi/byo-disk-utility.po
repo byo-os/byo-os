@@ -44,7 +44,7 @@ msgstr "फ़र्स्ट एड"
 #. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
-msgstr "पार्टीशन"
+msgstr "पार्टीशन बनाएँ"
 
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
@@ -150,11 +150,9 @@ msgstr "उपलब्ध नहीं"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "सत्यापित"
+msgstr "ठीक है"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "“{name}” को मिटाएँ"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "बिना नाम"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -992,8 +990,6 @@ msgstr "मिटाया जा रहा है"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "पढ़ा जा रहा है"
@@ -1004,8 +1000,6 @@ msgstr "इमेज {size} की है, जो “{name}” ({space}) से 
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "लिखा जा रहा है"

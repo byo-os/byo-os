@@ -337,11 +337,9 @@ msgstr "Không thể mở tệp"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "Trung bình"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "Cao"
@@ -393,7 +391,7 @@ msgstr "Tô màu có đường viền"
 #. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
-msgstr "Tô màu"
+msgstr "Có tô màu"
 
 #: apps/paint/src/tools.rs
 msgid "Freeform Selection"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "Chính xác"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "Tương tự"
+msgstr "Màu tương tự"
 
 #~ msgid "High"
 #~ msgstr "Cao"

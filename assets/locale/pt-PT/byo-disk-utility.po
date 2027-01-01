@@ -150,11 +150,9 @@ msgstr "Não disponível"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "Identidade verificada"
+msgstr "Verificado"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "Apagar “{name}”"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "Sem nome"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -992,8 +990,6 @@ msgstr "A apagar"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "A ler"
@@ -1004,11 +1000,9 @@ msgstr "A imagem tem {size}, mais do que “{name}” ({space})."
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
-msgstr "A escrever"
+msgstr "A gravar"
 
 #: apps/disk-utility/src/work.rs
 msgid "Finishing"

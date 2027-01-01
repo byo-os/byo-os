@@ -297,7 +297,7 @@ msgstr "Toont welke regel over een actie beslist."
 #: apps/rules/src/draw.rs
 msgctxt "button"
 msgid "Test"
-msgstr ""
+msgstr "Test"
 
 #. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
@@ -338,7 +338,7 @@ msgstr "Bureaubladprotocol"
 #: apps/rules/src/main.rs
 msgctxt "programs"
 msgid "Running"
-msgstr ""
+msgstr "Actieve programma’s"
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -652,11 +652,9 @@ msgid "Send events"
 msgstr "Gebeurtenissen sturen"
 
 #: apps/rules/src/words.rs
-#, fuzzy
-#| msgid "Event"
 msgctxt "program"
 msgid "Event"
-msgstr "Activiteit"
+msgstr "Gebeurtenis"
 
 #: apps/rules/src/words.rs
 msgid "Read events"

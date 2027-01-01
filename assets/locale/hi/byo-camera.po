@@ -83,8 +83,6 @@ msgstr "फ़्लैश"
 
 #. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "टाइमर"
@@ -92,7 +90,7 @@ msgstr "टाइमर"
 #: apps/camera/src/draw.rs
 msgctxt "lines"
 msgid "Grid"
-msgstr ""
+msgstr "ग्रिड"
 
 #: apps/camera/src/draw.rs
 msgid "Effect"

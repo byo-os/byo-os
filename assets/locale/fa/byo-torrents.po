@@ -119,7 +119,7 @@ msgstr[1] "{number} از {count} پرونده، {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "بارگیری‌شده"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -154,6 +154,7 @@ msgstr "بله، همتاها فقط از طریق ردیاب‌های آن یا
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "خصوصی"
 
@@ -170,7 +171,7 @@ msgstr[1] "{count} قطعهٔ {size}"
 #. a program for torrents
 #: apps/torrents/src/draw.rs
 msgid "Client"
-msgstr "کارخواه"
+msgstr "برنامه"
 
 #. how much of a torrent someone else has
 #: apps/torrents/src/draw.rs
@@ -361,8 +362,6 @@ msgid "No peers available"
 msgstr "همتایی در دسترس نیست"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "در حال بارگیری"
@@ -373,8 +372,9 @@ msgid "Seeding"
 msgstr "در حال بذرپاشی"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
-msgstr "انجام‌شده"
+msgstr "کامل‌شده"
 
 #. Torrents that have failed
 #: apps/torrents/src/model.rs
@@ -520,6 +520,12 @@ msgstr "«{name}» فقط از BitTorrent v2 استفاده می‌کند که T
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "تورنت {number}"
+
+#~ msgid "Private"
+#~ msgstr "خصوصی"
+
+#~ msgid "Completed"
+#~ msgstr "انجام‌شده"
 
 #~ msgid "Downloading"
 #~ msgstr "در حال بارگیری"

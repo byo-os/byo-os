@@ -150,7 +150,7 @@ msgstr "התיקייה הזו כבר נמצאת אצל כל מי שאתם מחו
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "שיתוף"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

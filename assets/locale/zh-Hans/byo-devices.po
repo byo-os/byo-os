@@ -368,7 +368,7 @@ msgstr "未命名设备"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "未知"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -420,11 +420,9 @@ msgstr "锁定了屏幕"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "已重新启动"
+msgstr "重新启动了设备"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

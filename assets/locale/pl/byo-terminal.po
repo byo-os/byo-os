@@ -21,7 +21,7 @@ msgstr "Bezpieczne wprowadzanie z klawiatury"
 
 #: apps/terminal/src/main.rs
 msgid "Bigger"
-msgstr "Większy"
+msgstr "Większa"
 
 #: apps/terminal/src/main.rs
 msgid "Smaller"

@@ -301,7 +301,7 @@ msgstr "Ces actions ne peuvent pas être autorisées sans confirmation. Décoche
 
 #: services/devices/pages/src/begin.rs
 msgid "Test Server"
-msgstr "Tester le serveur"
+msgstr "Serveur de test"
 
 #: services/devices/pages/src/begin.rs
 msgid "Other…"
@@ -358,7 +358,7 @@ msgstr "Choisissez comment récupérer l’accès si vous perdez tous vos appare
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Terminé"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -652,8 +652,6 @@ msgstr "Accès à distance"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Définie"
@@ -1263,7 +1261,7 @@ msgstr "Groupes"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Personnes bloquées"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "Installer une app"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Verrouiller l’écran"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Redémarrer"
 
@@ -3171,6 +3168,9 @@ msgstr "L’autre appareil ne répond pas."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "L’autre appareil a une version différente de BYO/OS. Mettez les deux à jour, puis réessayez."
+
+#~ msgid "Restart"
+#~ msgstr "Redémarrer"
 
 #~ msgid "Set"
 #~ msgstr "Définie"

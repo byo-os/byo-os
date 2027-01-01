@@ -148,7 +148,7 @@ msgstr "Alla som du är ansluten till har redan den här mappen."
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "Dela"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Metin"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Not"
 
@@ -171,8 +172,9 @@ msgstr "Pastel Boyalar"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Gri"
+msgstr "Gri tonlama"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,8 +612,6 @@ msgid "All files"
 msgstr "Tüm dosyalar"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
 msgstr "Temel"
@@ -623,7 +623,7 @@ msgstr "Pastel"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Koyu"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Kâğıt"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Yön"
 
@@ -944,6 +945,15 @@ msgstr "Siyah"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opaklık"
+
+#~ msgid "Note"
+#~ msgstr "Not"
+
+#~ msgid "Gray"
+#~ msgstr "Gri"
+
+#~ msgid "Orientation"
+#~ msgstr "Yön"
 
 #~ msgid "Basic"
 #~ msgstr "Temel"

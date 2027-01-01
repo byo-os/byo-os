@@ -86,7 +86,7 @@ msgstr "Облікові записи"
 
 #: apps/mail/src/draw.rs
 msgid "Empty Folder"
-msgstr "Порожня папка"
+msgstr "Спорожнити папку"
 
 #: apps/mail/src/draw.rs
 msgid "Search on Server"
@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Прочитано"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "З прапорцем"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "Архівувати"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "Спам"
+msgstr "У спам"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,14 +283,12 @@ msgstr "Кому: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Прочитано"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "Непрочитано"
+msgstr "Не прочитано"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -462,7 +458,7 @@ msgstr "Списки"
 #. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
-msgstr "Вставити"
+msgstr "Вставлення"
 
 #. The people who get an email
 #: apps/mail/src/letter.rs
@@ -734,7 +730,7 @@ msgstr "Введіть пароль для {address}. Він зберігаєт�
 
 #: apps/mail/src/setup.rs
 msgid "Removing…"
-msgstr "Прибирання…"
+msgstr "Видалення…"
 
 #: apps/mail/src/setup.rs
 msgid "Trust Anyway"
@@ -806,8 +802,6 @@ msgstr "Раніше ви довіряли іншому сертифікату. 
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Підпис"
@@ -823,6 +817,10 @@ msgstr "Пошту з {address} буде видалено з цього комп
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Також видалити збережений пароль"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "З прапорцем"
 
 #~ msgid "Junk"
 #~ msgstr "Спам"

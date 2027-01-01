@@ -28,7 +28,7 @@ msgstr "واگرد حذف"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "عنوان"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -43,7 +43,7 @@ msgstr "زیرعنوان"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Body"
-msgstr "بدنه"
+msgstr "متن اصلی"
 
 #: apps/notes/src/draw.rs
 msgid "Quote"
@@ -78,8 +78,6 @@ msgid "Strikethrough"
 msgstr "خط‌خورده"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "کد"

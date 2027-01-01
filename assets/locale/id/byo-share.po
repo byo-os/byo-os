@@ -39,11 +39,9 @@ msgstr "Aplikasi tidak dapat dibuka: {error}"
 
 #. The name of the service, above a message that something couldn’t be shared
 #: services/share/src/give.rs
-#, fuzzy
-#| msgid "Shared"
 msgctxt "noun"
 msgid "Share"
-msgstr "Dibagikan"
+msgstr "Bagikan"
 
 #: services/share/src/give.rs
 msgid "Save {count} File"

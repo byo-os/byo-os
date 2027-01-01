@@ -76,6 +76,7 @@ msgstr "Por revisar"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Sin traducir"
 
@@ -182,7 +183,7 @@ msgstr "{number} de {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Mostrar"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "Alfabético"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "Ordenar"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Sin traducir"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,8 +238,6 @@ msgstr "Nueva traducción…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
 msgstr "Original"
@@ -251,6 +254,7 @@ msgstr "Original anterior"
 msgid "Context: {context}"
 msgstr "Contexto: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -468,11 +472,9 @@ msgstr "Las formas del plural no son válidas"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
-msgstr "Traductor"
+msgstr "Persona que traduce"
 
 #: apps/translations/src/settings.rs
 msgid "Your name and email are saved in files that have a field for the last translator"

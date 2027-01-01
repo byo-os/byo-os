@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Okundu"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Bayraklı"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "Arşivle"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "İstenmeyen"
+msgstr "İstenmeyen Olarak İşaretle"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,14 +283,12 @@ msgstr "Kime: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Okundu"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "Okunmamış"
+msgstr "Okunmadı"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -663,7 +659,7 @@ msgstr "Yeni e-posta bildirimleri"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "Okunuyor"
+msgstr "Okuma"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -797,8 +793,6 @@ msgstr "Daha önce farklı bir sertifikaya güvendiniz. Değiştirildiğini bilm
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "İmza"
@@ -814,6 +808,10 @@ msgstr "{address} adresinin e-postaları, henüz sunucuya ulaşmamış değişik
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Kayıtlı parolayı da sil"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Bayraklı"
 
 #~ msgid "Junk"
 #~ msgstr "İstenmeyen"

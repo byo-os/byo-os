@@ -368,7 +368,7 @@ msgstr "هم‌اندازه با صفحه"
 
 #: apps/preferences/src/desktop.rs
 msgid "Tile"
-msgstr "کاشی"
+msgstr "کاشی‌وار"
 
 #: apps/preferences/src/desktop.rs
 msgid "Extra small"
@@ -805,7 +805,7 @@ msgstr "در پنجره‌ها"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "شناور"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1252,7 +1252,7 @@ msgstr "محو شدن و بزرگ‌نمایی"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "رنگ‌پریده"
+msgstr "محو شدن"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1424,7 +1424,7 @@ msgstr "Nudge تخت"
 #. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
-msgstr "پروندهٔ اصلی"
+msgstr "اصلی"
 
 #: apps/preferences/src/matching.rs
 msgid "Rounded"
@@ -1806,7 +1806,7 @@ msgstr "محتوا نمایش داده شود"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "جستجو"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2209,8 +2209,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "صفحه نمایشگر مانیتور وضوح رزولوشن چیدمان"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "برق"
@@ -2408,7 +2406,7 @@ msgstr "سندباکس sandbox محدود پرونده فایل شبکه دست�
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "قفل کردن صفحه"
+msgstr "صفحهٔ قفل"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4027,8 +4025,6 @@ msgstr "خواب هنگام اتصال به برق"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
 msgstr "خواب"
@@ -4057,8 +4053,6 @@ msgstr "انتخاب پوشه…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
 msgstr "شروع"
@@ -4232,7 +4226,7 @@ msgstr "برای جابه‌جایی بین صفحه‌کلیدها، کلید �
 
 #: apps/preferences/src/screen_keys.rs
 msgid "For phones and touchscreens"
-msgstr "برای تلفن‌ها و صفحه‌های لمسی"
+msgstr "برای تلفن‌ها و صفحه‌نمایش‌های لمسی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "On phones, and elsewhere when you select a text field"
@@ -4246,7 +4240,7 @@ msgstr "روی صفحه می‌ماند، حتی اگر جایی برای متن
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "نمایش"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4360,13 +4354,13 @@ msgstr "بازخورد"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
-msgstr "صفحه‌کلید رایانه برای موشی یا صفحهٔ لمسی"
+msgstr "صفحه‌کلید رایانه برای موشی یا صفحه‌نمایش لمسی"
 
 #: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "رایانهٔ رومیزی"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4516,7 +4510,7 @@ msgstr "نگه داشتن"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "بازگردانی"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4775,8 +4769,6 @@ msgid "Unpair…"
 msgstr "لغو جفت‌سازی…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
 msgstr "پیوستن"
@@ -4863,11 +4855,9 @@ msgstr "دستهٔ بازی"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "رایانهٔ لوحی"
+msgstr "تبلت طراحی"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4961,8 +4951,6 @@ msgstr "اگر رایانهٔ شما به اندازهٔ کافی سریع با�
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "مدل"
@@ -4995,11 +4983,9 @@ msgstr "نصب نیست"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "نمونه"
+msgstr "نمونهٔ صدا"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5192,7 +5178,7 @@ msgstr "پرونده‌های VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "ورودی"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5242,13 +5228,13 @@ msgstr "ترتیب"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "نمایان"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "پنهان"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -6032,7 +6018,7 @@ msgstr "در حالت تمام‌صفحه، برای نمایش همهٔ پنج�
 
 #: apps/preferences/src/windows.rs
 msgid "On touchscreens"
-msgstr "در صفحه‌های لمسی"
+msgstr "در صفحه‌نمایش‌های لمسی"
 
 #: apps/preferences/src/windows.rs
 msgid "What happens when you move the pointer to a corner of the screen"

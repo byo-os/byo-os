@@ -74,7 +74,7 @@ msgstr "Viết tay"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Trưng bày"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -288,7 +288,7 @@ msgstr "Chữ Latinh"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "Chữ Hy Lạp"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -303,12 +303,12 @@ msgstr "Chữ Armenia"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "Chữ Do Thái"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "Chữ Ả Rập"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -364,7 +364,7 @@ msgid "Sinhala"
 msgstr "Chữ Sinhala"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
 msgstr "Chữ Thái"
 
@@ -408,12 +408,12 @@ msgstr "Chữ Mông Cổ"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "Chữ Nhật"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "Chữ Hàn"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -549,6 +549,10 @@ msgstr "Chữ Ả Rập"
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "Tiếng Hindi"
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "Chữ Thái"
 
 #: apps/font-book/src/texts.rs
 msgid "Japanese"

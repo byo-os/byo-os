@@ -346,6 +346,7 @@ msgstr "與桌面一致"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "標準"
 
@@ -381,7 +382,7 @@ msgstr "「下載項目」資料夾"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -418,3 +419,6 @@ msgstr "按鈕和文字欄位"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "讓網站偵測你的佈景主題，私密瀏覽視窗除外"
+
+#~ msgid "Standard"
+#~ msgstr "標準"

@@ -36,6 +36,7 @@ msgid_plural "and {count} more"
 msgstr[0] ""
 msgstr[1] ""
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -104,6 +105,7 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"

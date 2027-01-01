@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "متوازن"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "الأداء"
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "فرض الإنهاء…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "قفل الشاشة"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "ستُغلق جميع التطبيقات. ستُفقد التغييرات غير المحفوظة."
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "إعادة التشغيل"
 
@@ -236,7 +233,7 @@ msgstr "{app} (لا يستجيب)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "تم"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "مساحة عمل جديدة"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "ملء الشاشة"
+
+#~ msgid "Restart"
+#~ msgstr "إعادة التشغيل"
 
 #~ msgid "Balanced"
 #~ msgstr "متوازن"

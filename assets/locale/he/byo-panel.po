@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "מאוזן"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "ביצועים"
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "סיום מיידי…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "נעילת המסך"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "כל היישומים ייסגרו. שינויים שלא נשמרו יאבדו."
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "הפעלה מחדש"
 
@@ -236,7 +233,7 @@ msgstr "{app} (לא מגיב)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "הושלם"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "מרחב עבודה חדש"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "מסך מלא"
+
+#~ msgid "Restart"
+#~ msgstr "הפעלה מחדש"
 
 #~ msgid "Balanced"
 #~ msgstr "מאוזן"

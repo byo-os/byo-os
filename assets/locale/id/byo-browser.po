@@ -167,7 +167,7 @@ msgstr "Hapus Markah"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Markah"
+msgstr "Tambah Markah"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -346,6 +346,7 @@ msgstr "Cocokkan dengan desktop"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Standar"
 
@@ -381,7 +382,7 @@ msgstr "Folder Unduhan"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Pencarian"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -418,3 +419,6 @@ msgstr "Tombol dan bidang teks"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Memungkinkan situs web mendeteksi tema Anda, kecuali di jendela pribadi"
+
+#~ msgid "Standard"
+#~ msgstr "Standar"

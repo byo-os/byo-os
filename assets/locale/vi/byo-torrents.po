@@ -118,7 +118,7 @@ msgstr[0] "{number}/{count} tệp, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "Đã tải về"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -153,6 +153,7 @@ msgstr "Có, máy ngang hàng chỉ được tìm qua tracker của torrent"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "Riêng tư"
 
@@ -179,12 +180,12 @@ msgstr "Hoàn thành"
 #: apps/torrents/src/draw.rs
 msgctxt "speed"
 msgid "Down"
-msgstr "Xuống"
+msgstr "Tải về"
 
 #: apps/torrents/src/draw.rs
 msgctxt "speed"
 msgid "Up"
-msgstr "Lên"
+msgstr "Tải lên"
 
 #: apps/torrents/src/draw.rs
 msgid "This torrent has no trackers. Peers are found through other peers instead."
@@ -356,8 +357,6 @@ msgid "No peers available"
 msgstr "Không có máy ngang hàng nào"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "Đang tải về"
@@ -368,6 +367,7 @@ msgid "Seeding"
 msgstr "Đang seed"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "Đã hoàn thành"
 
@@ -515,6 +515,12 @@ msgstr "“{name}” chỉ dùng BitTorrent v2, Transmission không hỗ trợ p
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Riêng tư"
+
+#~ msgid "Completed"
+#~ msgstr "Đã hoàn thành"
 
 #~ msgid "Downloading"
 #~ msgstr "Đang tải về"

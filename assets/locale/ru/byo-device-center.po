@@ -44,7 +44,7 @@ msgstr "Использовать как трекпад и клавиатуру"
 #. Makes the other device play a sound so that it can be found
 #: apps/devices/src/draw.rs
 msgid "Ring"
-msgstr "Позвонить"
+msgstr "Воспроизвести звук"
 
 #: apps/devices/src/draw.rs
 msgid "Lost Device…"

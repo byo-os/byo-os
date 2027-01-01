@@ -178,11 +178,11 @@ msgstr "เลนส์"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "เวลาเปิดรับแสง"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "ช่องวัดสี"
+msgstr "รูรับแสง"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -360,11 +360,9 @@ msgid "Cool"
 msgstr "โทนเย็น"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
-msgstr "จาง"
+msgstr "ซีดจาง"
 
 #. A filter for photos
 #: apps/photos/src/look.rs
@@ -387,11 +385,9 @@ msgstr "ซีเปีย"
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
-msgstr "ห้องสมุด"
+msgstr "คลังรูปภาพ"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
 msgstr "แก้ไขแล้ว"

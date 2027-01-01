@@ -314,7 +314,7 @@ msgstr "디스크에 남은 공간."
 #. The name of a widget
 #: services/widgets/widgets/tasks.toml
 msgid "Tasks"
-msgstr "할 일"
+msgstr "작업"
 
 #. What a widget shows
 #: services/widgets/widgets/tasks.toml

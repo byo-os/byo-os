@@ -116,11 +116,9 @@ msgstr "Nyckelord"
 
 #. A heading above characters that are related to this one
 #: apps/character-map/src/draw.rs
-#, fuzzy
-#| msgid "Related"
 msgctxt "characters"
 msgid "Related"
-msgstr "Relaterade"
+msgstr "Relaterade tecken"
 
 #~ msgid "Related"
 #~ msgstr "Relaterade"

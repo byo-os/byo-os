@@ -53,12 +53,9 @@ msgid "Math"
 msgstr "Matematyka"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
-msgstr "Waluty"
+msgstr "Symbol waluty"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "Symbol matematyczny"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Symbol waluty"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "Symbol modyfikujący"
 
@@ -223,11 +225,9 @@ msgstr "Symbol"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
-msgstr "Spacja"
+msgstr "Odstęp"
 
 #: services/characters/src/details.rs
 msgid "Line separator"
@@ -260,7 +260,7 @@ msgstr "Żółty"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Jasny"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "Średnio jasny"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Średni"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "Średnio ciemny"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Ciemny"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

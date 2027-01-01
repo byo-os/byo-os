@@ -37,7 +37,7 @@ msgstr "Vitesse normale"
 
 #: apps/player/src/draw.rs
 msgid "Repeat"
-msgstr "Récurrence"
+msgstr "Lire en boucle"
 
 #: apps/player/src/draw.rs
 msgid "Full Screen"

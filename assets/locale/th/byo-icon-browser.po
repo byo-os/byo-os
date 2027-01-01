@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "ธรรมชาติ"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "คน"
 
@@ -74,7 +75,7 @@ msgstr "ข้อความ"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "เวลา"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -212,8 +213,6 @@ msgstr "ขนาดที่ใช้บ่อย"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "การใช้งาน"
@@ -227,11 +226,9 @@ msgid "Equivalent icons"
 msgstr "ไอคอนที่เทียบเท่ากัน"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
-msgstr "ส่งออก"
+msgstr "การส่งออก"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Image file"
@@ -354,6 +351,9 @@ msgstr "สร้างรูปภาพไม่ได้"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "บริการไอคอนไม่ได้ให้รูปภาพมา"
+
+#~ msgid "People"
+#~ msgstr "คน"
 
 #~ msgid "Usage"
 #~ msgstr "การใช้งาน"

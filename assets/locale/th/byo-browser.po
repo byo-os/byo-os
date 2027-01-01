@@ -346,6 +346,7 @@ msgstr "เหมือนกับเดสก์ท็อป"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "มาตรฐาน"
 
@@ -381,7 +382,7 @@ msgstr "โฟลเดอร์ดาวน์โหลด"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "การค้นหา"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -418,3 +419,6 @@ msgstr "ปุ่มและช่องข้อความ"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "ทำให้เว็บไซต์ตรวจพบธีมของคุณได้ ยกเว้นในหน้าต่างส่วนตัว"
+
+#~ msgid "Standard"
+#~ msgstr "มาตรฐาน"

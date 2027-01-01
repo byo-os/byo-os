@@ -120,8 +120,9 @@ msgid "Website"
 msgstr "वेबसाइट"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "नोट्स"
+msgstr "टिप्पणियाँ"
 
 #: apps/keyring/src/draw.rs
 msgid "You can paste it for 30 seconds."
@@ -133,6 +134,7 @@ msgstr "{time} को बदला गया"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr "कोड"
 
@@ -329,3 +331,9 @@ msgstr "मिलते-जुलते वर्णों से बचें"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "जैसे 0 और O"
+
+#~ msgid "Notes"
+#~ msgstr "नोट्स"
+
+#~ msgid "Code"
+#~ msgstr "कोड"

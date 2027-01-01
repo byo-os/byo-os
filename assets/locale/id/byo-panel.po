@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "Seimbang"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "Kinerja"
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "Paksa Keluar…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Kunci Layar"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "Semua aplikasi akan ditutup. Perubahan yang belum disimpan akan hilang."
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Mulai Ulang"
 
@@ -236,7 +233,7 @@ msgstr "{app} (tidak merespons)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Selesai"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "Ruang Kerja Baru"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Layar Penuh"
+
+#~ msgid "Restart"
+#~ msgstr "Mulai Ulang"
 
 #~ msgid "Balanced"
 #~ msgstr "Seimbang"

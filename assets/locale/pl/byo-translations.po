@@ -76,6 +76,7 @@ msgstr "Wymaga poprawek"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Nieprzetłumaczone"
 
@@ -182,7 +183,7 @@ msgstr "{number} z {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Pokaż"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -200,7 +201,11 @@ msgstr "Alfabetycznie"
 #. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
-msgstr "Sortuj"
+msgstr "Sortowanie"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Nieprzetłumaczone"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,8 +238,6 @@ msgstr "Nowe tłumaczenie…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
 msgstr "Oryginał"
@@ -251,6 +254,7 @@ msgstr "Poprzedni oryginał"
 msgid "Context: {context}"
 msgstr "Kontekst: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -473,11 +477,9 @@ msgstr "Formy liczby mnogiej są nieprawidłowe"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
-msgstr "Tłumacz"
+msgstr "Osoba tłumacząca"
 
 #: apps/translations/src/settings.rs
 msgid "Your name and email are saved in files that have a field for the last translator"

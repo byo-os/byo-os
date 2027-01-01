@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Texto"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Nota"
 
@@ -171,8 +172,9 @@ msgstr "Lápis de cera"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Cinzento"
+msgstr "Escala de cinzentos"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "Todos os ficheiros"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "Básica"
+msgstr "Básicas"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "Pastel"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Escuras"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Papel"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Orientação"
 
@@ -944,6 +945,15 @@ msgstr "Preto"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opacidade"
+
+#~ msgid "Note"
+#~ msgstr "Nota"
+
+#~ msgid "Gray"
+#~ msgstr "Cinzento"
+
+#~ msgid "Orientation"
+#~ msgstr "Orientação"
 
 #~ msgid "Basic"
 #~ msgstr "Básica"

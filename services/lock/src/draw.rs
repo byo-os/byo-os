@@ -3,7 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::people::Person;
 use crate::ways::Way;
@@ -423,7 +423,7 @@ pub fn end(screen: &Screen, id: &str, class: &str, page: &mut Page) {
         if is_greeter {
             button(
                 "restart",
-                tr!("Restart"),
+                trc!("computer", "Restart"),
                 "sf:arrow.clockwise fd:system-reboot",
                 page,
             );

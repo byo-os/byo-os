@@ -76,6 +76,7 @@ msgstr "Üzerinde Çalışılmalı"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Çevrilmemiş"
 
@@ -182,7 +183,7 @@ msgstr "{number}/{count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Göster"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -200,7 +201,11 @@ msgstr "Alfabetik"
 #. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
-msgstr "Sırala"
+msgstr "Sıralama"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Çevrilmemiş"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,11 +238,9 @@ msgstr "Yeni Çeviri…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
-msgstr "Özgün Öge"
+msgstr "Özgün metin"
 
 #: apps/translations/src/draw.rs
 msgid "Plural"
@@ -251,6 +254,7 @@ msgstr "Önceki Özgün Metin"
 msgid "Context: {context}"
 msgstr "Bağlam: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -468,8 +472,6 @@ msgstr "Çoğul biçimler geçerli değil"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
 msgstr "Çevirmen"

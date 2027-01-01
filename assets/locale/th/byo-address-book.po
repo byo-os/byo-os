@@ -31,7 +31,7 @@ msgstr "เมือง"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "จังหวัด/รัฐ"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "ประเทศ"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "โทรศัพท์"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "ที่อยู่"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -258,24 +258,18 @@ msgid "Call"
 msgstr "โทร"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
-msgstr "เมล"
+msgstr "ส่งอีเมล"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
 msgstr "แผนที่"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
 msgstr "ส่งข้อความ"
@@ -290,16 +284,15 @@ msgid "Birthday"
 msgstr "วันเกิด"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "โน้ต"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
-msgstr "เมล"
+msgstr "ส่งอีเมล"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -393,6 +386,9 @@ msgstr "สมุดที่อยู่เริ่มต้น"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "สำหรับรายชื่อติดต่อใหม่ หากไม่ได้เลือกสมุดที่อยู่"
+
+#~ msgid "Notes"
+#~ msgstr "โน้ต"
 
 #~ msgid "Mail"
 #~ msgstr "เมล"

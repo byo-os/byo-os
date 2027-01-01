@@ -40,7 +40,7 @@ msgstr "Менеджер пакетів не знайдено."
 
 #: services/components/src/main.rs
 msgid "Removing…"
-msgstr "Прибирання…"
+msgstr "Видалення…"
 
 #: services/components/src/main.rs
 msgid "There is no version for this computer."

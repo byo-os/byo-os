@@ -28,7 +28,7 @@ msgstr "ביטול המחיקה"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "כותרת ראשית"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -78,8 +78,6 @@ msgid "Strikethrough"
 msgstr "קו חוצה"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "קוד"
@@ -96,7 +94,7 @@ msgstr "פתק"
 #. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
-msgstr "נעוצים"
+msgstr "נעוץ"
 
 #: apps/notes/src/draw.rs
 msgid "Move To"

@@ -150,11 +150,9 @@ msgstr "ไม่พร้อมใช้งาน"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "ยืนยันแล้ว"
+msgstr "ตรวจสอบแล้ว"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "ลบข้อมูล “{name}”"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "ไม่มีชื่อ"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -737,7 +735,7 @@ msgstr "หมายเลขประจำเครื่อง {number}"
 
 #: apps/disk-utility/src/words.rs
 msgid "encrypted"
-msgstr "เข้ารหัส"
+msgstr "เข้ารหัสแล้ว"
 
 #. {part} is such as “3.1 of 16.0 GB”
 #: apps/disk-utility/src/words.rs
@@ -989,8 +987,6 @@ msgstr "กำลังลบข้อมูล"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "กำลังอ่าน"
@@ -1001,8 +997,6 @@ msgstr "อิมเมจมีขนาด {size} ซึ่งใหญ่ก�
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "กำลังเขียน"

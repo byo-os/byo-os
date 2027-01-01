@@ -89,7 +89,7 @@ msgstr "서버"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "데스크톱 컴퓨터"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -235,11 +235,9 @@ msgstr "공유됨"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "설치됨"
+msgstr "설치된 용량"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -270,7 +268,7 @@ msgstr "드라이버 버전"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "사용률"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -456,7 +454,7 @@ msgstr "알 수 없는 기기"
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
-msgstr "전원"
+msgstr "전력"
 
 #: apps/device-info/src/linux.rs
 msgid "USB version"
@@ -472,8 +470,6 @@ msgid "Card manufacturer"
 msgstr "카드 제조업체"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
 msgstr "링크"
@@ -673,7 +669,7 @@ msgstr "사용량"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "사용 중"
 
 #: apps/device-info/src/live.rs
 msgid "Available"

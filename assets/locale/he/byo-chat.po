@@ -185,6 +185,7 @@ msgid "No People"
 msgstr "אין אנשים"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "התחלה"
 
@@ -198,7 +199,7 @@ msgstr "מכבה את העדכונים עליה"
 
 #: apps/chat/src/draw.rs
 msgid "Members"
-msgstr "חברים"
+msgstr "חברי הקבוצה"
 
 #: apps/chat/src/draw.rs
 msgid "Show Group in Settings"
@@ -213,8 +214,6 @@ msgid "Pictures and Files"
 msgstr "תמונות וקבצים"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "עדיין אין"
@@ -355,7 +354,7 @@ msgstr "לא נמסרה"
 #: apps/chat/src/model.rs
 msgctxt "state"
 msgid "Read"
-msgstr "נקרא"
+msgstr "נקראה"
 
 #: apps/chat/src/model.rs
 msgid "Read by {people}"
@@ -393,6 +392,9 @@ msgstr "שמירה אוטומטית של תמונות"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "עד 20 MB כל אחת"
+
+#~ msgid "Start"
+#~ msgstr "הפעלה"
 
 #~ msgid "None yet"
 #~ msgstr "עדיין אין"

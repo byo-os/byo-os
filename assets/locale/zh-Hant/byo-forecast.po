@@ -42,7 +42,7 @@ msgstr "如果你同意，當地點顯示在這裡或選單列中時，會向此
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,8 +132,9 @@ msgid "Wind"
 msgstr "風"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
-msgstr "雨"
+msgstr "降雨量"
 
 #: apps/forecast/src/draw.rs
 msgid "Humidity"
@@ -242,8 +243,9 @@ msgid "Units"
 msgstr "單位"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
-msgstr "溫度"
+msgstr "氣溫"
 
 #: apps/forecast/src/settings.rs
 msgid "Show weather in the menu bar"
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "西北"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "無風"
@@ -439,6 +439,12 @@ msgstr "今天 {low} 到 {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "明天 {low} 到 {high}，{text}"
+
+#~ msgid "Rain"
+#~ msgstr "雨"
+
+#~ msgid "Temperature"
+#~ msgstr "溫度"
 
 #~ msgid "Calm"
 #~ msgstr "無風"

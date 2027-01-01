@@ -13,7 +13,7 @@ msgstr "Vàng"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Sáng"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -23,7 +23,7 @@ msgstr "Sáng vừa"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Trung bình"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
@@ -33,9 +33,10 @@ msgstr "Tối vừa"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Tối"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "Lâu đài"
 
@@ -211,8 +212,6 @@ msgstr "Tính điểm"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
 msgstr "Tiêu chuẩn"
@@ -248,6 +247,9 @@ msgstr "Hiển thị thanh trạng thái"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "Kéo bằng đường viền"
+
+#~ msgid "Castle"
+#~ msgstr "Lâu đài"
 
 #~ msgid "Standard"
 #~ msgstr "Tiêu chuẩn"

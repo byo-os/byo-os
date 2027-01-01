@@ -58,7 +58,7 @@ msgstr "Authentifizierung erforderlich"
 
 #: services/permissions/src/login.rs
 msgid "Authenticating…"
-msgstr "Authentifizieren …"
+msgstr "Wird authentifiziert …"
 
 #: services/permissions/src/login.rs
 msgid "Enter the password for {name}."

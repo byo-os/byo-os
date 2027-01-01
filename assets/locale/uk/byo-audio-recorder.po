@@ -45,8 +45,8 @@ msgstr "Диктофон"
 msgid "Export"
 msgstr "Експортувати"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "Записати"
 
@@ -89,8 +89,6 @@ msgstr "Очікування мікрофона…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "Триває запис"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "Обрізання…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "Зупинити запис"
 
@@ -239,6 +238,12 @@ msgstr "записано не цією програмою"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "нічого б не залишилося"
+
+#~ msgid "Record"
+#~ msgstr "Записати"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Зупинити запис"
 
 #~ msgid "Recording"
 #~ msgstr "Триває запис"

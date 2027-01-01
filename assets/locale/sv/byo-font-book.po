@@ -74,7 +74,7 @@ msgstr "Handstil"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Dekorativt"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -291,7 +291,7 @@ msgstr "Latinskt"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "Grekiskt"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -306,12 +306,12 @@ msgstr "Armeniskt"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "Hebreiskt"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "Arabiskt"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -367,7 +367,7 @@ msgid "Sinhala"
 msgstr "Singalesiskt"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
 msgstr "Thailändskt"
 
@@ -411,12 +411,12 @@ msgstr "Mongoliskt"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "Japanskt"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "Koreanskt"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -539,27 +539,31 @@ msgstr "Bulgariska"
 
 #: apps/font-book/src/texts.rs
 msgid "Greek"
-msgstr "Grekiskt"
+msgstr "Grekiska"
 
 #: apps/font-book/src/texts.rs
 msgid "Hebrew"
-msgstr "Hebreiskt"
+msgstr "Hebreiska"
 
 #: apps/font-book/src/texts.rs
 msgid "Arabic"
-msgstr "Arabiskt"
+msgstr "Arabiska"
 
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "Hindi"
 
 #: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "Thailändska"
+
+#: apps/font-book/src/texts.rs
 msgid "Japanese"
-msgstr "Japanskt"
+msgstr "Japanska"
 
 #: apps/font-book/src/texts.rs
 msgid "Korean"
-msgstr "Koreanskt"
+msgstr "Koreanska"
 
 #~ msgid "View"
 #~ msgstr "Visning"

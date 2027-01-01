@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Văn bản"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Ghi chú"
 
@@ -171,8 +172,9 @@ msgstr "Bút sáp màu"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Xám"
+msgstr "Thang xám"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,8 +612,6 @@ msgid "All files"
 msgstr "Tất cả tệp"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
 msgstr "Cơ bản"
@@ -623,7 +623,7 @@ msgstr "Pastel"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Tối"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Giấy"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Hướng"
 
@@ -942,6 +943,15 @@ msgstr "Đen"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Độ mờ đục"
+
+#~ msgid "Note"
+#~ msgstr "Ghi chú"
+
+#~ msgid "Gray"
+#~ msgstr "Xám"
+
+#~ msgid "Orientation"
+#~ msgstr "Hướng"
 
 #~ msgid "Basic"
 #~ msgstr "Cơ bản"

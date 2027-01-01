@@ -55,7 +55,7 @@ msgstr "ก่อนหน้า"
 
 #: apps/backup/src/draw.rs
 msgid "Later"
-msgstr "ภายหลัง"
+msgstr "ถัดไป"
 
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
@@ -489,7 +489,7 @@ msgstr "{name} (ว่าง {size})"
 #: apps/backup/src/draw.rs
 msgctxt "disk"
 msgid "On"
-msgstr ""
+msgstr "เก็บบนดิสก์"
 
 #. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs

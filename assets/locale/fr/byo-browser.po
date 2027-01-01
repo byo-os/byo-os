@@ -295,7 +295,7 @@ msgstr "Ne plus lire en boucle"
 
 #: apps/browser/src/draw.rs
 msgid "Repeat"
-msgstr "Récurrence"
+msgstr "Lire en boucle"
 
 #: apps/browser/src/draw.rs
 msgid "Hide Controls"
@@ -347,6 +347,7 @@ msgstr "Comme le bureau"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Standard"
 
@@ -382,7 +383,7 @@ msgstr "Dossier Téléchargements"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Recherche"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "Boutons et champs de texte"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Permet aux sites web de détecter votre thème, sauf dans les fenêtres privées"
+
+#~ msgid "Standard"
+#~ msgstr "Standard"

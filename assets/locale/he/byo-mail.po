@@ -223,6 +223,7 @@ msgstr "העברה לדואר הזבל"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "העברה"
 
@@ -466,6 +467,9 @@ msgstr "החשבון שבו היא נכתבה כבר לא קיים."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "ההודעה נשלחה, אבל לא ניתן היה להוסיף אותה לתיקייה ״דואר שנשלח״: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "העברה"
 
 #~ msgid "Sent"
 #~ msgstr "נשלחה"

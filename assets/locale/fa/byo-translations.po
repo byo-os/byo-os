@@ -76,6 +76,7 @@ msgstr "نیازمند بازبینی"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "ترجمه‌نشده"
 
@@ -182,7 +183,7 @@ msgstr "{number} از {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "نمایش"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "الفبایی"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "مرتب‌سازی"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "ترجمه‌نشده"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,11 +238,9 @@ msgstr "ترجمهٔ جدید…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
-msgstr "پروندهٔ اصلی"
+msgstr "متن اصلی"
 
 #: apps/translations/src/draw.rs
 msgid "Plural"
@@ -251,6 +254,7 @@ msgstr "متن اصلی قبلی"
 msgid "Context: {context}"
 msgstr "زمینهٔ متن: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -468,8 +472,6 @@ msgstr "صورت‌های جمع معتبر نیستند"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
 msgstr "مترجم"

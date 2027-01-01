@@ -371,7 +371,7 @@ msgstr "Naamloos apparaat"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Onbekend"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -423,11 +423,9 @@ msgstr "Heeft het scherm vergrendeld"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "Herstart"
+msgstr "Heeft het apparaat herstart"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"
@@ -764,7 +762,7 @@ msgstr "Dit apparaat en het apparaat waarmee het account is hersteld, kunnen elk
 
 #: services/devices/src/service/questions.rs
 msgid "Rejoin"
-msgstr "Sluit opnieuw aan"
+msgstr "Neem opnieuw deel"
 
 #: services/devices/src/service/questions.rs
 msgid "{name}’s account was recovered on “{device}”"
@@ -776,7 +774,7 @@ msgstr "Totdat dit apparaat opnieuw is aangesloten, geeft het niets aan het ande
 
 #: services/devices/src/service/questions.rs
 msgid "Rejoin…"
-msgstr "Sluit opnieuw aan…"
+msgstr "Neem opnieuw deel…"
 
 #: services/devices/src/service/questions.rs
 msgid "This Wasn’t Me"

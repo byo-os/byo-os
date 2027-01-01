@@ -202,8 +202,9 @@ msgid "Text"
 msgstr "טקסט"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
-msgstr "פתק"
+msgstr "הערה"
 
 #: apps/viewer/src/tools.rs
 msgctxt "mark"
@@ -268,6 +269,9 @@ msgstr "הסתרת מידע"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "עובי הקו"
+
+#~ msgid "Note"
+#~ msgstr "פתק"
 
 #~ msgid "Number"
 #~ msgstr "מספר"

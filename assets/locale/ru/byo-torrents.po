@@ -120,7 +120,7 @@ msgstr[2] "{number} из {count} файлов, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "Загружено"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -155,8 +155,9 @@ msgstr "Да, пиры находятся только через его тре�
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
-msgstr "Частный доступ"
+msgstr "Закрытый"
 
 #: apps/torrents/src/draw.rs
 msgid "Comment"
@@ -366,8 +367,6 @@ msgid "No peers available"
 msgstr "Нет доступных пиров"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "Загрузка"
@@ -378,8 +377,9 @@ msgid "Seeding"
 msgstr "Раздача"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
-msgstr "Выполненные"
+msgstr "Завершенные"
 
 #. Torrents that have failed
 #: apps/torrents/src/model.rs
@@ -525,6 +525,12 @@ msgstr "«{name}» использует только BitTorrent v2, которы
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Торрент {number}"
+
+#~ msgid "Private"
+#~ msgstr "Частный доступ"
+
+#~ msgid "Completed"
+#~ msgstr "Выполненные"
 
 #~ msgid "Downloading"
 #~ msgstr "Загрузка"

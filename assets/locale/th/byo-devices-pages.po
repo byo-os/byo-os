@@ -358,7 +358,7 @@ msgstr "เลือกวิธีกลับเข้าใช้งานห
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "เสร็จแล้ว"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -650,8 +650,6 @@ msgstr "การเข้าถึงระยะไกล"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "ตั้งไว้แล้ว"
@@ -996,7 +994,7 @@ msgstr "คุณออกได้ทุกเมื่อ"
 
 #: services/devices/pages/src/draw/groups.rs
 msgid "Someone"
-msgstr "มีคน"
+msgstr "ใครบางคน"
 
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
@@ -1261,7 +1259,7 @@ msgstr "กลุ่ม"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "บุคคลที่ปิดกั้น"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2894,13 +2892,12 @@ msgid "Install App"
 msgstr "ติดตั้งแอป"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "ล็อกหน้าจอ"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "เริ่มการทำงานใหม่"
 
@@ -3166,6 +3163,9 @@ msgstr "อุปกรณ์อีกเครื่องไม่ตอบส
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "อุปกรณ์อีกเครื่องมี BYO/OS คนละเวอร์ชัน อัปเดตทั้งสองเครื่องแล้วลองอีกครั้ง"
+
+#~ msgid "Restart"
+#~ msgstr "เริ่มการทำงานใหม่"
 
 #~ msgid "Set"
 #~ msgstr "ตั้งไว้แล้ว"

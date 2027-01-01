@@ -55,8 +55,6 @@ msgid "Server"
 msgstr "Сервер"
 
 #: services/dictation/src/consent.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Модель"

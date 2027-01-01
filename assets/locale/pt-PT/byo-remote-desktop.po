@@ -293,7 +293,7 @@ msgstr "Só as pessoas que podem iniciar sessão neste computador através de SS
 #. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
-msgstr "Pedir"
+msgstr "Perguntar"
 
 #. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs

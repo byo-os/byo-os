@@ -144,11 +144,9 @@ msgid "Not scanned"
 msgstr "Não analisado"
 
 #: apps/disk-usage/src/draw.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "file"
 msgid "Link"
-msgstr "Ligação"
+msgstr "Ligação simbólica"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Small files in {path}"

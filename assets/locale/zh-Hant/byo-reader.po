@@ -131,7 +131,7 @@ msgstr "螢光標記"
 #: apps/reader/src/book.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "搜尋"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -150,8 +150,9 @@ msgid "Remove Highlight"
 msgstr "移除螢光標記"
 
 #: apps/reader/src/book.rs
+msgctxt "book"
 msgid "Note"
-msgstr "附註"
+msgstr "筆記"
 
 #: apps/reader/src/book.rs
 msgid "Export Highlights"
@@ -182,7 +183,7 @@ msgstr "移除書籤"
 #: apps/reader/src/book.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "顯示"
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -283,6 +284,7 @@ msgstr "已讀"
 
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
+msgctxt "articles"
 msgid "Saved"
 msgstr "已儲存"
 
@@ -586,7 +588,7 @@ msgstr "手動"
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
-msgstr "正在讀取"
+msgstr "閱讀"
 
 #: apps/reader/src/settings.rs
 msgid "Line spacing"
@@ -598,11 +600,9 @@ msgid "Tight"
 msgstr "緊密"
 
 #: apps/reader/src/settings.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "spacing"
 msgid "Normal"
-msgstr "一般"
+msgstr "標準"
 
 #. Much space between lines of text
 #: apps/reader/src/settings.rs
@@ -668,6 +668,12 @@ msgstr "文字外觀"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "在「閱讀器」中打開書籍"
+
+#~ msgid "Note"
+#~ msgstr "附註"
+
+#~ msgid "Saved"
+#~ msgstr "已儲存"
 
 #~ msgid "Normal"
 #~ msgstr "一般"

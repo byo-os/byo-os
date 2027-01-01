@@ -45,8 +45,8 @@ msgstr "錄音機"
 msgid "Export"
 msgstr "匯出"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "錄製"
 
@@ -89,8 +89,6 @@ msgstr "正在等待麥克風…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "錄音中"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "正在修剪…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "停止錄製"
 
@@ -239,6 +238,12 @@ msgstr "不是使用此 App 錄製"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "將沒有任何內容保留"
+
+#~ msgid "Record"
+#~ msgstr "錄製"
+
+#~ msgid "Stop Recording"
+#~ msgstr "停止錄製"
 
 #~ msgid "Recording"
 #~ msgstr "錄音中"

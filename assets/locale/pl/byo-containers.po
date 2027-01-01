@@ -434,8 +434,6 @@ msgid "Started"
 msgstr "Uruchomiono"
 
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Ended"
 msgctxt "date"
 msgid "Ended"
 msgstr "Zakończono"
@@ -447,12 +445,11 @@ msgstr "Ponowne uruchomienie"
 
 #. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "count"
 msgid "Restarted"
-msgstr "Uruchomiono ponownie"
+msgstr "Ponowne uruchomienia"
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"
@@ -499,7 +496,7 @@ msgstr "Tylko na tym komputerze"
 #. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
-msgstr "Zamontowane"
+msgstr "Punkty montowania"
 
 #: apps/containers/src/draw.rs
 msgid "Unnamed volume ({id})"

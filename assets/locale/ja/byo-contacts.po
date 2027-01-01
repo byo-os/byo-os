@@ -25,7 +25,7 @@ msgstr "部署"
 #. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
-msgstr "仕事"
+msgstr "役職"
 
 #: services/contacts/src/contact.rs
 msgid "Birthday: {date}"

@@ -76,6 +76,7 @@ msgstr "À revoir"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Non traduits"
 
@@ -182,7 +183,7 @@ msgstr "{number} sur {count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Afficher"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -200,7 +201,11 @@ msgstr "Alphabétique"
 #. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
-msgstr "Trier"
+msgstr "Tri"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Non traduits"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,8 +238,6 @@ msgstr "Nouvelle traduction…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
 msgstr "Original"
@@ -251,6 +254,7 @@ msgstr "Original précédent"
 msgid "Context: {context}"
 msgstr "Contexte : {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -468,8 +472,6 @@ msgstr "Les formes du pluriel ne sont pas valides"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
 msgstr "Traducteur"

@@ -97,11 +97,9 @@ msgid "Stay"
 msgstr "ماندن"
 
 #: services/webview/src/asks.rs
-#, fuzzy
-#| msgid "Leave"
 msgctxt "page"
 msgid "Leave"
-msgstr "ترک کردن"
+msgstr "ترک صفحه"
 
 #: services/webview/src/downloads.rs
 msgid "Downloaded from {site}"

@@ -40,11 +40,9 @@ msgstr "برنامه باز نشد: {error}"
 
 #. The name of the service, above a message that something couldn’t be shared
 #: services/share/src/give.rs
-#, fuzzy
-#| msgid "Shared"
 msgctxt "noun"
 msgid "Share"
-msgstr "مشترک"
+msgstr "هم‌رسانی"
 
 #: services/share/src/give.rs
 msgid "Save {count} File"

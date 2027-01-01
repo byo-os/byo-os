@@ -146,7 +146,7 @@ msgstr "與你連接的所有人都已有此資料夾。"
 #: services/folders/page/src/draw.rs
 msgctxt "button"
 msgid "Share"
-msgstr ""
+msgstr "分享"
 
 #: services/folders/page/src/draw.rs
 msgid "Not shared yet"

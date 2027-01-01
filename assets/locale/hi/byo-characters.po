@@ -53,12 +53,9 @@ msgid "Math"
 msgstr "गणित"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
-msgstr "मुद्रा"
+msgstr "मुद्रा चिह्न"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "गणित चिह्न"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "मुद्रा चिह्न"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "मॉडिफ़ायर चिह्न"
 
@@ -223,8 +225,6 @@ msgstr "चिह्न"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
 msgstr "स्पेस"
@@ -260,7 +260,7 @@ msgstr "पीला"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "हल्का"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "मध्यम हल्का"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "मध्यम"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "मध्यम गहरा"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "गहरा"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

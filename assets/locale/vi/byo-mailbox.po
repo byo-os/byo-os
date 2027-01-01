@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Đã đọc"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Đã gắn cờ"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,8 +134,6 @@ msgid "Archive"
 msgstr "Lưu trữ"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
 msgstr "Thư rác"
@@ -285,14 +283,12 @@ msgstr "Đến: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Đánh dấu là đã đọc"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "Chưa đọc"
+msgstr "Đánh dấu là chưa đọc"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -654,7 +650,7 @@ msgstr "Thông báo khi có thư mới"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "Đang đọc"
+msgstr "Đọc"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -788,8 +784,6 @@ msgstr "Trước đây bạn đã tin cậy một chứng chỉ khác. Đừng t
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Chữ ký"
@@ -805,6 +799,10 @@ msgstr "Thư từ {address} sẽ bị xóa khỏi máy tính này, kể cả nh�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Xóa cả mật khẩu đã lưu"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Đã gắn cờ"
 
 #~ msgid "Junk"
 #~ msgstr "Thư rác"

@@ -151,7 +151,7 @@ msgstr "Uitpakken"
 
 #: apps/explorer/src/settings.rs
 msgid "Show contents"
-msgstr "Inhoud tonen"
+msgstr "Toon inhoud"
 
 #: apps/explorer/src/settings.rs
 msgid "New windows open in"

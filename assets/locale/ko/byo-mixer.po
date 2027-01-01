@@ -132,19 +132,17 @@ msgstr "대상"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "왼쪽"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "흑백"
+msgstr "모노"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "센터"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

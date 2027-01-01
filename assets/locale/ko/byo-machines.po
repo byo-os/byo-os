@@ -270,8 +270,6 @@ msgstr "전달된 포트"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "공유"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "저장하지 않은 작업은 손실됩니다."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "다시 시작"
 
@@ -729,6 +728,9 @@ msgstr "KVM을 사용할 권한이 없습니다. 계정을 ‘kvm’ 그룹에 �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM을 사용할 수 없습니다. 이 컴퓨터의 펌웨어 설정에서 하드웨어 가상화가 꺼져 있을 수 있습니다."
+
+#~ msgid "Restart"
+#~ msgstr "다시 시작"
 
 #~ msgid "Sharing"
 #~ msgstr "공유"

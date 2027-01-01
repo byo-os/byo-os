@@ -33,7 +33,7 @@ msgstr "구성요소 관리…"
 #. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
-msgstr "녹음"
+msgstr "녹화"
 
 #. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
@@ -58,8 +58,6 @@ msgstr "다른 폴더…"
 
 #. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
-#, fuzzy
-#| msgid "Timer"
 msgctxt "camera"
 msgid "Timer"
 msgstr "타이머"
@@ -99,7 +97,7 @@ msgstr "떠 있는 축소판 보기"
 #: services/capture/src/draw.rs
 #: services/capture/src/main.rs
 msgid "Stop Recording"
-msgstr "녹음 정지"
+msgstr "녹화 정지"
 
 #: services/capture/src/draw.rs
 msgid "Discard Recording"

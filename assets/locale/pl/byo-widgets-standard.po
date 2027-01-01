@@ -28,7 +28,7 @@ msgstr "Nie powiodło się"
 #: services/widgets/standard/src/apps.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Ukończono"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
@@ -45,11 +45,9 @@ msgstr "Ekran"
 
 #. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
-#, fuzzy
-#| msgid "Selection"
 msgctxt "area"
 msgid "Selection"
-msgstr "Zaznaczenie"
+msgstr "Zaznaczony obszar"
 
 #. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs

@@ -167,7 +167,7 @@ msgstr "Rimuovi segnalibro"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Segnalibro"
+msgstr "Aggiungi segnalibro"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -295,7 +295,7 @@ msgstr "Interrompi ripetizione"
 
 #: apps/browser/src/draw.rs
 msgid "Repeat"
-msgstr "Ripetizione"
+msgstr "Ripeti"
 
 #: apps/browser/src/draw.rs
 msgid "Hide Controls"
@@ -347,6 +347,7 @@ msgstr "Come il desktop"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "Standard"
 
@@ -382,7 +383,7 @@ msgstr "Cartella Download"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Ricerca"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "Pulsanti e campi di testo"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Consente ai siti web di rilevare il tema, tranne nelle finestre private"
+
+#~ msgid "Standard"
+#~ msgstr "Standard"

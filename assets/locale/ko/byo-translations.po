@@ -76,6 +76,7 @@ msgstr "검토 필요"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "번역되지 않음"
 
@@ -182,7 +183,7 @@ msgstr "{count}개 중 {number}번째"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "표시 항목"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "가나다순"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "정렬"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "번역되지 않음"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,11 +238,9 @@ msgstr "새 번역…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
-msgstr "원본"
+msgstr "원문"
 
 #: apps/translations/src/draw.rs
 msgid "Plural"
@@ -251,6 +254,7 @@ msgstr "이전 원문"
 msgid "Context: {context}"
 msgstr "문맥: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -463,11 +467,9 @@ msgstr "복수형이 유효하지 않습니다"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
-msgstr "번역기"
+msgstr "번역자"
 
 #: apps/translations/src/settings.rs
 msgid "Your name and email are saved in files that have a field for the last translator"

@@ -223,6 +223,7 @@ msgstr "In „Spam“ bewegen"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Bewegen"
 
@@ -465,6 +466,9 @@ msgstr "Das Konto, mit dem sie geschrieben wurde, ist nicht mehr vorhanden."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Die Nachricht wurde gesendet, konnte aber nicht zum Ordner „Gesendet“ hinzugefügt werden: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Bewegen"
 
 #~ msgid "Sent"
 #~ msgstr "Gesendet"

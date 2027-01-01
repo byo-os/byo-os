@@ -150,16 +150,14 @@ msgstr "사용할 수 없음"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "본인 확인됨"
+msgstr "확인됨"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
 msgid "Failing"
-msgstr "오류 발생"
+msgstr "고장 임박"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Capacity"
@@ -250,7 +248,7 @@ msgstr "‘{name}’ 지우기"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "이름 없음"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -989,8 +987,6 @@ msgstr "지우는 중"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "읽는 중"
@@ -1001,8 +997,6 @@ msgstr "이미지가 {size}이므로 ‘{name}’({space})보다 큽니다."
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "쓰는 중"

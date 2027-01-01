@@ -53,12 +53,9 @@ msgid "Math"
 msgstr "מתמטיקה"
 
 #: services/characters/src/categories.rs
-#: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Currency"
 msgctxt "characters"
 msgid "Currency"
-msgstr "מטבעות"
+msgstr "סמלי מטבע"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
@@ -84,7 +81,7 @@ msgstr "כוכבים ועיטורים"
 #. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
-msgstr "טכני"
+msgstr "טכניים"
 
 #: services/characters/src/categories.rs
 msgid "Lines and Blocks"
@@ -214,6 +211,11 @@ msgid "Math symbol"
 msgstr "סמל מתמטי"
 
 #: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "סמל מטבע"
+
+#: services/characters/src/details.rs
 msgid "Modifier symbol"
 msgstr "סמל מאפיין"
 
@@ -223,8 +225,6 @@ msgstr "סמל"
 
 #. The category of characters such as the space between words
 #: services/characters/src/details.rs
-#, fuzzy
-#| msgid "Space"
 msgctxt "characters"
 msgid "Space"
 msgstr "רווח"
@@ -260,7 +260,7 @@ msgstr "צהוב"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "בהיר"
 
 #: services/characters/src/view.rs
 msgid "Medium Light"
@@ -269,7 +269,7 @@ msgstr "בהיר בינוני"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "בינוני"
 
 #: services/characters/src/view.rs
 msgid "Medium Dark"
@@ -278,7 +278,7 @@ msgstr "כהה בינוני"
 #: services/characters/src/view.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "כהה"
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"

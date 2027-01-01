@@ -129,11 +129,9 @@ msgstr "显示详细信息"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
-msgstr "可用"
+msgstr "自由"
 
 #: apps/video-editor/src/draw.rs
 msgctxt "shape"
@@ -266,8 +264,6 @@ msgid "Fade out"
 msgstr "淡出"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
 msgstr "正常"
@@ -334,8 +330,6 @@ msgid "Format"
 msgstr "格式"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
 msgstr "原始"
@@ -345,8 +339,6 @@ msgid "Resolution"
 msgstr "分辨率"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
 msgstr "原始"

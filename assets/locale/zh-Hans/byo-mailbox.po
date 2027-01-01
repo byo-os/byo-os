@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "已读"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "已加旗标"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,8 +134,6 @@ msgid "Archive"
 msgstr "归档"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
 msgstr "垃圾邮件"
@@ -285,14 +283,12 @@ msgstr "收件人：{people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "标记为已读"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "未读"
+msgstr "标记为未读"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -654,7 +650,7 @@ msgstr "新邮件通知"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "正在读取"
+msgstr "阅读"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -788,8 +784,6 @@ msgstr "你之前信任的是另一份证书。除非你知道证书已更换，
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "签名"
@@ -805,6 +799,10 @@ msgstr "{address} 的邮件将从这台电脑上删除，包括尚未到达服�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "同时删除已保存的密码"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "已加旗标"
 
 #~ msgid "Junk"
 #~ msgstr "垃圾邮件"

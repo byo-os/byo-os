@@ -32,11 +32,11 @@ msgstr "คัดลอกเส้นทาง"
 
 #: apps/disk-usage/src/draw.rs
 msgid "List and Map"
-msgstr "รายการและแผนที่"
+msgstr "รายการและแผนผัง"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Map Only"
-msgstr "แผนที่เท่านั้น"
+msgstr "แผนผังเท่านั้น"
 
 #: apps/disk-usage/src/draw.rs
 msgid "List Only"
@@ -67,7 +67,7 @@ msgstr "ประเภท"
 
 #: apps/disk-usage/src/draw.rs
 msgid "Map of files"
-msgstr "แผนที่ของไฟล์"
+msgstr "แผนผังของไฟล์"
 
 #: apps/disk-usage/src/draw.rs
 msgctxt "noun"
@@ -144,8 +144,6 @@ msgid "Not scanned"
 msgstr "ไม่ได้สแกน"
 
 #: apps/disk-usage/src/draw.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "file"
 msgid "Link"
 msgstr "ลิงก์"

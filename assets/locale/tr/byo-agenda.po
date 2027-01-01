@@ -129,8 +129,6 @@ msgstr "Bitiş"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
 msgstr "Yineleme"
@@ -194,6 +192,7 @@ msgid "Link"
 msgstr "Bağlantı"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Notlar"
 
@@ -201,6 +200,7 @@ msgstr "Notlar"
 msgid "No Events"
 msgstr "Etkinlik Yok"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -299,6 +299,9 @@ msgstr "Her ay"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Her yıl"
+
+#~ msgid "Notes"
+#~ msgstr "Notlar"
 
 #~ msgid "View"
 #~ msgstr "Görünüş"

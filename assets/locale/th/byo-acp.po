@@ -67,11 +67,9 @@ msgid "Never Allow"
 msgstr "ไม่อนุญาตเลย"
 
 #: libs/acp/src/asks.rs
-#, fuzzy
-#| msgid "Input"
 msgctxt "data"
 msgid "Input"
-msgstr "อินพุต"
+msgstr "ข้อมูลเข้า"
 
 #: libs/acp/src/asks.rs
 msgid "“{title}” is required"
@@ -203,8 +201,6 @@ msgstr "เอเจนต์ปฏิเสธที่จะทำต่อ"
 
 #. Someone has stopped the agent
 #: libs/acp/src/link.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "หยุดแล้ว"

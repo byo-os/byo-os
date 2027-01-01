@@ -431,14 +431,12 @@ msgstr "Người dùng"
 #. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
-msgstr "Đã khởi động"
+msgstr "Khởi động lúc"
 
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Ended"
 msgctxt "date"
 msgid "Ended"
-msgstr "Đã kết thúc"
+msgstr "Ngày kết thúc"
 
 #: apps/containers/src/draw.rs
 msgctxt "noun"
@@ -447,12 +445,11 @@ msgstr "Khởi động lại"
 
 #. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "count"
 msgid "Restarted"
-msgstr "Đã khởi động lại"
+msgstr "Số lần khởi động lại"
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"

@@ -131,7 +131,7 @@ msgstr "Đoạn tô sáng"
 #: apps/reader/src/book.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Tìm kiếm"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -150,6 +150,7 @@ msgid "Remove Highlight"
 msgstr "Gỡ bỏ tô sáng"
 
 #: apps/reader/src/book.rs
+msgctxt "book"
 msgid "Note"
 msgstr "Ghi chú"
 
@@ -182,7 +183,7 @@ msgstr "Gỡ bỏ dấu trang"
 #: apps/reader/src/book.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Hiển thị"
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -283,6 +284,7 @@ msgstr "Đã đọc"
 
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
+msgctxt "articles"
 msgid "Saved"
 msgstr "Đã lưu"
 
@@ -586,7 +588,7 @@ msgstr "Thủ công"
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
-msgstr "Đang đọc"
+msgstr "Đọc"
 
 #: apps/reader/src/settings.rs
 msgid "Line spacing"
@@ -598,8 +600,6 @@ msgid "Tight"
 msgstr "Hẹp"
 
 #: apps/reader/src/settings.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "spacing"
 msgid "Normal"
 msgstr "Bình thường"
@@ -668,6 +668,12 @@ msgstr "Giao diện văn bản"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Mở một cuốn sách trong Trình đọc"
+
+#~ msgid "Note"
+#~ msgstr "Ghi chú"
+
+#~ msgid "Saved"
+#~ msgstr "Đã lưu"
 
 #~ msgid "Normal"
 #~ msgstr "Bình thường"

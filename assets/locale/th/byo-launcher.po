@@ -31,8 +31,6 @@ msgid "Office"
 msgstr "สำนักงาน"
 
 #: apps/launcher/src/draw.rs
-#, fuzzy
-#| msgid "Graphics"
 msgctxt "apps"
 msgid "Graphics"
 msgstr "กราฟิก"
@@ -61,8 +59,6 @@ msgstr "ยูทิลิตี้"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
-#, fuzzy
-#| msgid "Pinned"
 msgctxt "apps"
 msgid "Pinned"
 msgstr "ปักหมุดไว้"

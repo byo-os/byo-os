@@ -212,7 +212,7 @@ msgstr "ผังอักขระ"
 #. What kind of app it is
 #: apps/character-map/app.toml
 msgid "Characters and Emoji"
-msgstr "อักขระและอิโมจิ"
+msgstr "อักขระและอีโมจิ"
 
 #. What an app is for
 #: apps/character-map/app.toml
@@ -969,11 +969,9 @@ msgid "Reminders"
 msgstr "เตือนความจำ"
 
 #. What kind of app it is
-#. An item in the menu of an app’s icon
 #: apps/reminders/app.toml
-#: apps/task-manager/app.toml
-msgid "Tasks"
-msgstr "งาน"
+msgid "To-Do Lists"
+msgstr "รายการสิ่งที่ต้องทำ"
 
 #. What an app is for
 #: apps/reminders/app.toml
@@ -1165,6 +1163,11 @@ msgstr "ประสิทธิภาพ"
 #: apps/task-manager/app.toml
 msgid "Energy"
 msgstr "พลังงาน"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "งาน"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/task-manager/app.toml

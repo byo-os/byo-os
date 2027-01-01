@@ -127,7 +127,7 @@ msgstr "終了済み"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "完了"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -161,8 +161,6 @@ msgstr "{used} / {total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
 msgstr "キューに追加"
@@ -361,11 +359,9 @@ msgid "The terminal output is no longer available"
 msgstr "ターミナルの出力はもう利用できません"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
-msgstr "完了"
+msgstr "終了しました"
 
 #: apps/agents/src/stage.rs
 msgid "Exited with status {code}"
@@ -391,8 +387,6 @@ msgstr "失敗"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "停止しました"
@@ -567,7 +561,7 @@ msgstr "このセッションの間コマンドを許可"
 
 #: apps/agents/src/stage.rs
 msgid "Decline"
-msgstr "回答しない"
+msgstr "拒否"
 
 #: apps/agents/src/stage.rs
 msgid "Open in Browser"
@@ -577,6 +571,7 @@ msgstr "ブラウザで開く"
 msgid "Don’t Open"
 msgstr "開かない"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

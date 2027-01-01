@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Lu"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Avec drapeau"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "Archiver"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "Indésirables"
+msgstr "Indésirable"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,11 +283,9 @@ msgstr "À : {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Lu"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
 msgstr "Non lu"
@@ -460,7 +456,7 @@ msgstr "Listes"
 #. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
-msgstr "Insérer"
+msgstr "Insertion"
 
 #. The people who get an email
 #: apps/mail/src/letter.rs
@@ -797,8 +793,6 @@ msgstr "Vous aviez fait confiance à un autre certificat auparavant. Ne continue
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Signature"
@@ -814,6 +808,10 @@ msgstr "Les e-mails de {address} seront supprimés de cet ordinateur, y compris 
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Supprimer aussi le mot de passe enregistré"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Avec drapeau"
 
 #~ msgid "Junk"
 #~ msgstr "Indésirables"

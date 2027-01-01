@@ -34,7 +34,7 @@ msgstr "同意すると、今後の検索内容もこのサーバーに送信さ
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
@@ -120,8 +120,6 @@ msgstr "15秒戻る"
 
 #. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "timer"
 msgid "Sleep"
 msgstr "スリープ"
@@ -135,8 +133,6 @@ msgid "Sleep: at End"
 msgstr "スリープ：終了時"
 
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Position"
 msgctxt "time"
 msgid "Position"
 msgstr "再生位置"
@@ -461,13 +457,13 @@ msgstr "一時停止中 · {progress}"
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Up Next"
-msgstr ""
+msgstr "次に再生"
 
 #. Marks an episode as played
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Played"
-msgstr ""
+msgstr "再生済みにする"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} new"
@@ -540,7 +536,7 @@ msgstr "文字起こし"
 #: apps/podcasts/src/pages.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "表示"
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -610,7 +606,7 @@ msgstr "検索結果"
 #: apps/podcasts/src/pages.rs
 msgctxt "state"
 msgid "Following"
-msgstr ""
+msgstr "フォロー中"
 
 #. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs

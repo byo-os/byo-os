@@ -337,11 +337,9 @@ msgstr "無法打開檔案"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "高"
@@ -375,7 +373,7 @@ msgstr "在 600% 以上"
 #. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
-msgstr "正在儲存"
+msgstr "儲存"
 
 #: apps/paint/src/settings.rs
 msgid "JPEG quality"
@@ -462,11 +460,9 @@ msgid "Exact"
 msgstr "精確"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
-msgstr "近義詞"
+msgstr "相近顏色"
 
 #~ msgid "High"
 #~ msgstr "高"

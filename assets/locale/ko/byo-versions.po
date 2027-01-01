@@ -145,7 +145,7 @@ msgstr "파일을 저장할 수 없습니다: {error}"
 #. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
-msgstr "수정일"
+msgstr "수정됨"
 
 #: services/versions/src/state.rs
 msgid "Not tracked"
@@ -157,15 +157,11 @@ msgid "Renamed"
 msgstr "이름 변경됨"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
 msgstr "삭제됨"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
 msgstr "추가됨"

@@ -301,7 +301,7 @@ msgstr "Esto no se puede permitir sin preguntar. Desmarca las casillas y vuelve 
 
 #: services/devices/pages/src/begin.rs
 msgid "Test Server"
-msgstr "Probar servidor"
+msgstr "Servidor de prueba"
 
 #: services/devices/pages/src/begin.rs
 msgid "Other…"
@@ -358,7 +358,7 @@ msgstr "Elige cómo volverás a entrar si pierdes todos tus dispositivos."
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Completado"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -652,8 +652,6 @@ msgstr "Acceso remoto"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "Definida"
@@ -1263,7 +1261,7 @@ msgstr "Grupos"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "Personas bloqueadas"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1571,7 +1569,7 @@ msgstr "Preguntar la primera vez"
 #. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
-msgstr "Solicitar"
+msgstr "Preguntar"
 
 #. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "Instalar app"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Bloquear pantalla"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Reiniciar"
 
@@ -3171,6 +3168,9 @@ msgstr "El otro dispositivo no responde."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "El otro dispositivo tiene una versión distinta de BYO/OS. Actualiza los dos y vuelve a intentarlo."
+
+#~ msgid "Restart"
+#~ msgstr "Reiniciar"
 
 #~ msgid "Set"
 #~ msgstr "Definida"

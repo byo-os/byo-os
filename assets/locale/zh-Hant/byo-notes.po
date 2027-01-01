@@ -28,7 +28,7 @@ msgstr "復原刪除"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "大標題"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -78,11 +78,9 @@ msgid "Strikethrough"
 msgstr "刪除線"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
-msgstr "代碼"
+msgstr "程式碼"
 
 #: apps/notes/src/draw.rs
 msgid "Add Link…"

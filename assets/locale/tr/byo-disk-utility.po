@@ -150,8 +150,6 @@ msgstr "Kullanılamıyor"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
 msgstr "Doğrulandı"
@@ -250,7 +248,7 @@ msgstr "“{name}” Ögesini Sil"
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "Adsız"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -992,8 +990,6 @@ msgstr "Siliniyor"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "Okunuyor"
@@ -1004,8 +1000,6 @@ msgstr "Kalıbın boyutu {size}. Bu, “{name}” ögesinden ({space}) daha büy
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "Yazılıyor"

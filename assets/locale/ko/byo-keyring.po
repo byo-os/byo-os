@@ -120,6 +120,7 @@ msgid "Website"
 msgstr "웹 사이트"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "메모"
 
@@ -133,6 +134,7 @@ msgstr "변경일: {time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr "코드"
 
@@ -328,3 +330,9 @@ msgstr "비슷한 문자 피하기"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "예: 0과 O"
+
+#~ msgid "Notes"
+#~ msgstr "메모"
+
+#~ msgid "Code"
+#~ msgstr "코드"

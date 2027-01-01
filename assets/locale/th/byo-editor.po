@@ -135,7 +135,7 @@ msgstr "แทนที่ด้วย"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "แทนที่"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -190,7 +190,7 @@ msgstr "โหลดเวอร์ชันใหม่"
 
 #: apps/editor/src/draw.rs
 msgid "Save Anyway"
-msgstr "บันทึกต่อไป"
+msgstr "ยืนยันที่จะบันทึก"
 
 #: apps/editor/src/draw.rs
 msgid "Save as UTF-8"
@@ -325,11 +325,9 @@ msgid "Go to Line…"
 msgstr "ไปที่บรรทัด…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
-msgstr "รหัส"
+msgstr "โค้ด"
 
 #: apps/editor/src/lib.rs
 msgid "Add Link…"

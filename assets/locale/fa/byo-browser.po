@@ -167,7 +167,7 @@ msgstr "برداشتن نشانک"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "نشانک"
+msgstr "نشانک‌گذاری"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -347,6 +347,7 @@ msgstr "هماهنگ با میزکار"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
 msgstr "استاندارد"
 
@@ -382,7 +383,7 @@ msgstr "پوشهٔ بارگیری‌ها"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "جستجو"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -419,3 +420,6 @@ msgstr "دکمه‌ها و کادرهای متن"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "به وبگاه‌ها امکان می‌دهد زمینهٔ شما را تشخیص دهند، مگر در پنجره‌های خصوصی"
+
+#~ msgid "Standard"
+#~ msgstr "استاندارد"

@@ -67,11 +67,9 @@ msgid "Never Allow"
 msgstr "عدم السماح أبدًا"
 
 #: libs/acp/src/asks.rs
-#, fuzzy
-#| msgid "Input"
 msgctxt "data"
 msgid "Input"
-msgstr "الإدخال"
+msgstr "المدخلات"
 
 #: libs/acp/src/asks.rs
 msgid "“{title}” is required"
@@ -203,11 +201,9 @@ msgstr "رفض الوكيل المتابعة"
 
 #. Someone has stopped the agent
 #: libs/acp/src/link.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
-msgstr "متوقف"
+msgstr "تم الإيقاف"
 
 #: libs/acp/src/link.rs
 msgid "{agent} couldn’t finish"

@@ -28,12 +28,12 @@ msgstr "Lembrete"
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Completed"
-msgstr ""
+msgstr "Concluído"
 
 #: apps/reminders/src/draw.rs
 msgctxt "state"
 msgid "Flagged"
-msgstr ""
+msgstr "Sinalizado"
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -243,7 +243,7 @@ msgstr "Sinalizar"
 #: apps/reminders/src/draw.rs
 msgctxt "complete"
 msgid "Done"
-msgstr ""
+msgstr "Concluir"
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -312,11 +312,9 @@ msgstr "Data limite"
 
 #. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
-msgstr "Repetir"
+msgstr "Repetição"
 
 #. A label for the date on which a reminder stops repeating
 #: apps/reminders/src/draw.rs
@@ -523,11 +521,9 @@ msgstr "Baixa"
 #: apps/reminders/src/words.rs
 msgctxt "priority"
 msgid "Medium"
-msgstr ""
+msgstr "Média"
 
 #: apps/reminders/src/words.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "priority"
 msgid "High"
 msgstr "Alta"

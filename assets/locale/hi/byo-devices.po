@@ -371,7 +371,7 @@ msgstr "बिना नाम का डिवाइस"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "अज्ञात"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -423,11 +423,9 @@ msgstr "स्क्रीन लॉक की"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "रीस्टार्ट हुआ"
+msgstr "डिवाइस रीस्टार्ट किया"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

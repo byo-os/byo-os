@@ -37,7 +37,7 @@ msgstr "แผงต่อสาย"
 
 #: apps/mixer/src/draw.rs
 msgid "Show Channels"
-msgstr "แสดงช่องสัญญาณ"
+msgstr "แสดงช่องเสียง"
 
 #: apps/mixer/src/draw.rs
 #: apps/mixer/src/main.rs
@@ -132,19 +132,17 @@ msgstr "ปลายทาง"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "ซ้าย"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "ขาวดำ"
+msgstr "โมโน"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "กลาง"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

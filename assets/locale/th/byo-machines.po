@@ -270,8 +270,6 @@ msgstr "พอร์ตที่ส่งต่อ"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "การแชร์"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "งานที่ยังไม่ได้บันทึกจะหายไป"
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "เริ่มการทำงานใหม่"
 
@@ -729,6 +728,9 @@ msgstr "คุณไม่มีสิทธิ์ใช้ KVM เพิ่ม�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM ไม่พร้อมใช้งาน การจำลองเสมือนด้วยฮาร์ดแวร์อาจปิดอยู่ในการตั้งค่าเฟิร์มแวร์ของคอมพิวเตอร์เครื่องนี้"
+
+#~ msgid "Restart"
+#~ msgstr "เริ่มการทำงานใหม่"
 
 #~ msgid "Sharing"
 #~ msgstr "การแชร์"

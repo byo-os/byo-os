@@ -129,11 +129,9 @@ msgstr "สิ้นสุด"
 
 #. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
-#, fuzzy
-#| msgid "Repeat"
 msgctxt "noun"
 msgid "Repeat"
-msgstr "ทำซ้ำ"
+msgstr "การทำซ้ำ"
 
 #. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
@@ -194,6 +192,7 @@ msgid "Link"
 msgstr "ลิงก์"
 
 #: apps/agenda/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "โน้ต"
 
@@ -201,6 +200,7 @@ msgstr "โน้ต"
 msgid "No Events"
 msgstr "ไม่มีกิจกรรม"
 
+#. Events of a day that there is no space for
 #: apps/agenda/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -298,6 +298,9 @@ msgstr "ทุกเดือน"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "ทุกปี"
+
+#~ msgid "Notes"
+#~ msgstr "โน้ต"
 
 #~ msgid "View"
 #~ msgstr "มุมมอง"

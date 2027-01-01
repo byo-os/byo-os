@@ -131,7 +131,7 @@ msgstr "Markeringar"
 #: apps/reader/src/book.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Sökning"
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -150,6 +150,7 @@ msgid "Remove Highlight"
 msgstr "Ta bort markering"
 
 #: apps/reader/src/book.rs
+msgctxt "book"
 msgid "Note"
 msgstr "Anteckning"
 
@@ -182,7 +183,7 @@ msgstr "Ta bort bokmärke"
 #: apps/reader/src/book.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Visa"
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -274,7 +275,7 @@ msgstr "Läsare"
 #. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
-msgstr "Oläst"
+msgstr "Olästa"
 
 #: apps/reader/src/draw.rs
 msgctxt "state"
@@ -283,8 +284,9 @@ msgstr "Läst"
 
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
+msgctxt "articles"
 msgid "Saved"
-msgstr "Sparad"
+msgstr "Sparade"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -588,7 +590,7 @@ msgstr "Manuellt"
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
-msgstr "Läser"
+msgstr "Läsning"
 
 #: apps/reader/src/settings.rs
 msgid "Line spacing"
@@ -600,8 +602,6 @@ msgid "Tight"
 msgstr "Tätt"
 
 #: apps/reader/src/settings.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "spacing"
 msgid "Normal"
 msgstr "Normalt"
@@ -670,6 +670,12 @@ msgstr "Textens utseende"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Öppna en bok i Läsare"
+
+#~ msgid "Note"
+#~ msgstr "Anteckning"
+
+#~ msgid "Saved"
+#~ msgstr "Sparade"
 
 #~ msgid "Normal"
 #~ msgstr "Normalt"

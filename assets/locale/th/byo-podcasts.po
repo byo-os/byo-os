@@ -34,7 +34,7 @@ msgstr "หากคุณยินยอม เซิร์ฟเวอร์�
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "ค้นหา"
 
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
@@ -120,11 +120,9 @@ msgstr "ข้ามกลับ 15 วินาที"
 
 #. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "timer"
 msgid "Sleep"
-msgstr "พักเครื่อง"
+msgstr "ตั้งเวลาหยุดเล่น"
 
 #: apps/podcasts/src/draw.rs
 msgid "Sleep: {minutes} min"
@@ -135,11 +133,9 @@ msgid "Sleep: at End"
 msgstr "ตั้งเวลาหยุด: เมื่อจบ"
 
 #: apps/podcasts/src/draw.rs
-#, fuzzy
-#| msgid "Position"
 msgctxt "time"
 msgid "Position"
-msgstr "ตำแหน่ง"
+msgstr "ตำแหน่งการเล่น"
 
 #: apps/podcasts/src/draw.rs
 msgid "Show {title}"
@@ -461,13 +457,13 @@ msgstr "พักอยู่ · {progress}"
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Up Next"
-msgstr ""
+msgstr "คิวถัดไป"
 
 #. Marks an episode as played
 #: apps/podcasts/src/pages.rs
 msgctxt "button"
 msgid "Played"
-msgstr ""
+msgstr "เล่นแล้ว"
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} new"
@@ -540,7 +536,7 @@ msgstr "บทถอดเสียง"
 #: apps/podcasts/src/pages.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "แสดง"
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -610,7 +606,7 @@ msgstr "ผลลัพธ์"
 #: apps/podcasts/src/pages.rs
 msgctxt "state"
 msgid "Following"
-msgstr ""
+msgstr "กำลังติดตาม"
 
 #. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs

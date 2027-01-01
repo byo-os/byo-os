@@ -13,29 +13,30 @@ msgstr "Giallo"
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Light"
-msgstr ""
+msgstr "Chiara"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
 msgid "Medium-light"
-msgstr "Medio chiaro"
+msgstr "Medio-chiara"
 
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Medium"
-msgstr ""
+msgstr "Media"
 
 #. A skin tone
 #: apps/solitaire/src/backs.rs
 msgid "Medium-dark"
-msgstr "Medio scuro"
+msgstr "Medio-scura"
 
 #: apps/solitaire/src/backs.rs
 msgctxt "skin tone"
 msgid "Dark"
-msgstr ""
+msgstr "Scura"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "picture"
 msgid "Castle"
 msgstr "Castello"
 
@@ -212,8 +213,6 @@ msgstr "Punteggio"
 
 #. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "scoring"
 msgid "Standard"
 msgstr "Standard"
@@ -249,6 +248,9 @@ msgstr "Mostra la barra di stato"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "Trascina solo contorni"
+
+#~ msgid "Castle"
+#~ msgstr "Castello"
 
 #~ msgid "Standard"
 #~ msgstr "Standard"

@@ -63,7 +63,7 @@ msgstr "پاک کردن منو"
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
 msgid "Body"
-msgstr "بدنه"
+msgstr "متن اصلی"
 
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
@@ -136,7 +136,7 @@ msgstr "جایگزینی با"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "جایگزینی"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -329,8 +329,6 @@ msgid "Go to Line…"
 msgstr "رفتن به خط…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "کد"

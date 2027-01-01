@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "نوار منو"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
 msgstr "ویرایش‌شده"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "راه دور"
+msgstr "رایانهٔ راه دور"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "انتقال به {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "میزکار {number}"
+
+#~ msgid "Edited"
+#~ msgstr "ویرایش‌شده"
+
+#~ msgid "Remote"
+#~ msgstr "راه دور"
 
 #~ msgid "Zoom"
 #~ msgstr "بزرگ‌نمایی"

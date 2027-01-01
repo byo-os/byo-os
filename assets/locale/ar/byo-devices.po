@@ -383,7 +383,7 @@ msgstr "جهاز بدون اسم"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "غير معروف"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -435,11 +435,9 @@ msgstr "قفل الشاشة"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "أُعيد التشغيل"
+msgstr "أعاد التشغيل"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

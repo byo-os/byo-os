@@ -969,11 +969,9 @@ msgid "Reminders"
 msgstr "Lời nhắc"
 
 #. What kind of app it is
-#. An item in the menu of an app’s icon
 #: apps/reminders/app.toml
-#: apps/task-manager/app.toml
-msgid "Tasks"
-msgstr "Nhiệm vụ"
+msgid "To-Do Lists"
+msgstr "Danh sách việc cần làm"
 
 #. What an app is for
 #: apps/reminders/app.toml
@@ -1165,6 +1163,11 @@ msgstr "Hiệu năng"
 #: apps/task-manager/app.toml
 msgid "Energy"
 msgstr "Năng lượng"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "Tác vụ"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/task-manager/app.toml

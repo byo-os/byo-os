@@ -31,8 +31,6 @@ msgid "Office"
 msgstr "ऑफ़िस"
 
 #: apps/launcher/src/draw.rs
-#, fuzzy
-#| msgid "Graphics"
 msgctxt "apps"
 msgid "Graphics"
 msgstr "ग्राफ़िक्स"
@@ -61,8 +59,6 @@ msgstr "यूटिलिटी"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
-#, fuzzy
-#| msgid "Pinned"
 msgctxt "apps"
 msgid "Pinned"
 msgstr "पिन किए गए"

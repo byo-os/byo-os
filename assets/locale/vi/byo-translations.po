@@ -76,6 +76,7 @@ msgstr "Cần xem lại"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "Chưa dịch"
 
@@ -182,7 +183,7 @@ msgstr "{number}/{count}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Hiển thị"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "Theo bảng chữ cái"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "Sắp xếp"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Chưa dịch"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,11 +238,9 @@ msgstr "Bản dịch mới…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
-msgstr "Bản gốc"
+msgstr "Văn bản gốc"
 
 #: apps/translations/src/draw.rs
 msgid "Plural"
@@ -251,6 +254,7 @@ msgstr "Bản gốc trước đây"
 msgid "Context: {context}"
 msgstr "Ngữ cảnh: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -463,11 +467,9 @@ msgstr "Các dạng số nhiều không hợp lệ"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
-msgstr "Trình dịch"
+msgstr "Người dịch"
 
 #: apps/translations/src/settings.rs
 msgid "Your name and email are saved in files that have a field for the last translator"

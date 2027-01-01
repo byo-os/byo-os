@@ -82,7 +82,7 @@ msgstr "เรียกค่า"
 #: apps/calculator/src/draw.rs
 msgctxt "math"
 msgid "Add"
-msgstr ""
+msgstr "บวก"
 
 #. Subtracts what is shown from the number in the memory
 #: apps/calculator/src/draw.rs

@@ -489,7 +489,7 @@ msgstr "{name}（空き{size}）"
 #: apps/backup/src/draw.rs
 msgctxt "disk"
 msgid "On"
-msgstr ""
+msgstr "保存先ディスク"
 
 #. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs

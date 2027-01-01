@@ -7,11 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: apps/lexicon/src/downloads.rs
-#, fuzzy
-#| msgid "Available"
 msgctxt "downloads"
 msgid "Available"
-msgstr "Доступно"
+msgstr "Доступные"
 
 #: apps/lexicon/src/downloads.rs
 msgid "Show Fewer"
@@ -58,11 +56,9 @@ msgid "No results for “{text}”"
 msgstr "По запросу «{text}» ничего не найдено"
 
 #: apps/lexicon/src/draw.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "dictionaries"
 msgid "Installed"
-msgstr "Установлено"
+msgstr "Установленные"
 
 #: apps/lexicon/src/draw.rs
 msgid "Remove “{name}”?"

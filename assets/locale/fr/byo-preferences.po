@@ -805,7 +805,7 @@ msgstr "Dans les fenêtres"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "Flottants"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1019,7 +1019,7 @@ msgstr "Sortie"
 #. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Input"
-msgstr "Saisie"
+msgstr "Entrée"
 
 #: apps/preferences/src/hardware.rs
 #: apps/preferences/src/pages.rs
@@ -1252,7 +1252,7 @@ msgstr "Fondu et zoom"
 #. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
-msgstr "Délavé"
+msgstr "Fondu"
 
 #: apps/preferences/src/looks.rs
 msgid "Fade and tilt"
@@ -1806,7 +1806,7 @@ msgstr "Afficher le contenu"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Recherche"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2209,8 +2209,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "écran écrans moniteur moniteurs résolution disposition"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "Alimentation"
@@ -2408,7 +2406,7 @@ msgstr "sandbox bac à sable restreindre fichiers réseau accès apps"
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "Verrouiller l’écran"
+msgstr "Écran verrouillé"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4027,11 +4025,9 @@ msgstr "Suspendre l’activité sur secteur"
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "Suspendre l’activité"
+msgstr "Suspension d’activité"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4057,11 +4053,9 @@ msgstr "Choisir un dossier…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "Démarrer"
+msgstr "Démarrage"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4151,7 +4145,7 @@ msgstr "Divisé"
 #. The on-screen keyboard floats above everything else
 #: apps/preferences/src/screen_keys.rs
 msgid "Floating"
-msgstr "Flottants"
+msgstr "Flottant"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4246,7 +4240,7 @@ msgstr "Reste à l’écran, même si rien n’attend de texte"
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "Afficher"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4366,7 +4360,7 @@ msgstr "Un clavier d’ordinateur pour la souris ou un écran tactile"
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Ordinateur de bureau"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4516,7 +4510,7 @@ msgstr "Conserver"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "Rétablir"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4775,8 +4769,6 @@ msgid "Unpair…"
 msgstr "Annuler le jumelage…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
 msgstr "Rejoindre"
@@ -4863,11 +4855,9 @@ msgstr "Manette de jeu"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "Tablette"
+msgstr "Tablette graphique"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4961,8 +4951,6 @@ msgstr "Le texte apparaît pendant que vous parlez si l’ordinateur est assez r
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
 msgstr "Modèle"
@@ -4995,8 +4983,6 @@ msgstr "Non installé"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
 msgstr "Exemple"
@@ -5192,11 +5178,11 @@ msgstr "Fichiers VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "Clavier et souris"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
-msgstr "Moderne"
+msgstr "Modernes"
 
 #. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
@@ -5242,13 +5228,13 @@ msgstr "Ordre"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "Affichée"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "Masquée"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

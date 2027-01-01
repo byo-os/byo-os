@@ -223,6 +223,7 @@ msgstr "Placer dans Indésirables"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Déplacer"
 
@@ -465,6 +466,9 @@ msgstr "Le compte avec lequel il a été rédigé n’existe plus."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Le message a été envoyé, mais n’a pas pu être ajouté au dossier Envoyés : {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Déplacer"
 
 #~ msgid "Sent"
 #~ msgstr "Envoyé"

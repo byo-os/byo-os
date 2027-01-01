@@ -45,8 +45,8 @@ msgstr "Audiorecorder"
 msgid "Export"
 msgstr "Exporteer"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "Neem op"
 
@@ -89,11 +89,9 @@ msgstr "Wachten op de microfoon…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
-msgstr "Opname"
+msgstr "Neemt op"
 
 #: apps/audio-recorder/src/draw.rs
 msgid "No sound from the microphone."
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "Inkorten…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "Stop opname"
 
@@ -239,6 +238,12 @@ msgstr "niet met deze app opgenomen"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "er zou niets overblijven"
+
+#~ msgid "Record"
+#~ msgstr "Neem op"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Stop opname"
 
 #~ msgid "Recording"
 #~ msgstr "Opname"

@@ -127,7 +127,7 @@ msgstr "สิ้นสุดแล้ว"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "เสร็จแล้ว"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -161,8 +161,6 @@ msgstr "{used} จาก {total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
 msgstr "เข้าคิว"
@@ -361,8 +359,6 @@ msgid "The terminal output is no longer available"
 msgstr "เอาต์พุตของเทอร์มินัลไม่มีให้ดูแล้ว"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
 msgstr "เสร็จแล้ว"
@@ -391,8 +387,6 @@ msgstr "ล้มเหลว"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "หยุดแล้ว"
@@ -577,6 +571,7 @@ msgstr "เปิดในเบราว์เซอร์"
 msgid "Don’t Open"
 msgstr "ไม่เปิด"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

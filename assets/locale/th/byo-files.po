@@ -36,6 +36,7 @@ msgid "and {count} more"
 msgid_plural "and {count} more"
 msgstr[0] "และอีก {count} รายการ"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -105,6 +106,7 @@ msgstr "เลือกโฟลเดอร์"
 msgid "Choose"
 msgstr "เลือก"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -632,8 +634,6 @@ msgstr[0] "{count} ไฟล์"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
 msgstr "แก้ไขเมื่อ"
@@ -647,12 +647,10 @@ msgstr "สร้างเมื่อ"
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
 msgid "Where"
-msgstr "ที่อยู่"
+msgstr "ตำแหน่งที่ตั้ง"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
 msgstr "ต้นฉบับ"
@@ -749,15 +747,11 @@ msgid "The service that creates archives isn’t running"
 msgstr "บริการสร้างไฟล์เก็บถาวรไม่ได้ทำงานอยู่"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "ล็อกอยู่"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
 msgstr "เรียกใช้ได้"

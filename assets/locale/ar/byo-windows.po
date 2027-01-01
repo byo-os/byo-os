@@ -62,13 +62,15 @@ msgid "Menu Bar"
 msgstr "شريط القوائم"
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
-msgstr "حُررت"
+msgstr "مُحرَّر"
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
-msgstr "عن بُعد"
+msgstr "كمبيوتر بعيد"
 
 #: services/windows/src/remote.rs
 msgid "Reconnecting…"
@@ -102,6 +104,12 @@ msgstr "نقل إلى {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "سطح المكتب {number}"
+
+#~ msgid "Edited"
+#~ msgstr "حُررت"
+
+#~ msgid "Remote"
+#~ msgstr "عن بُعد"
 
 #~ msgid "Zoom"
 #~ msgstr "التكبير"

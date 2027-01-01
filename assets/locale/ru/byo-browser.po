@@ -167,7 +167,7 @@ msgstr "Убрать закладку"
 #. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
-msgstr "Закладка"
+msgstr "Добавить закладку"
 
 #: apps/browser/src/draw.rs
 msgid "Private: search or enter address"
@@ -348,8 +348,9 @@ msgstr "Как на рабочем столе"
 
 #. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
+msgctxt "look"
 msgid "Standard"
-msgstr "Стандартные"
+msgstr "Стандартный"
 
 #: apps/browser/src/settings.rs
 msgid "Move the page"
@@ -383,7 +384,7 @@ msgstr "Папка загрузок"
 #: apps/browser/src/settings.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"
@@ -420,3 +421,6 @@ msgstr "Кнопки и текстовые поля"
 #: apps/browser/src/settings.rs
 msgid "Lets websites detect your theme, except in private windows"
 msgstr "Позволяет сайтам определять вашу тему, кроме частных окон"
+
+#~ msgid "Standard"
+#~ msgstr "Стандартные"

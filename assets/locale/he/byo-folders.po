@@ -304,7 +304,7 @@ msgstr "מושהה בזמן שימוש בנתונים סלולריים"
 
 #: services/folders/src/sync/model.rs
 msgid "Starting…"
-msgstr "בהתחלה…"
+msgstr "בהפעלה…"
 
 #: services/folders/src/sync/model.rs
 msgid "Looking for changes"

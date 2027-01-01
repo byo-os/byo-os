@@ -28,7 +28,7 @@ msgstr "Помилка"
 #: services/widgets/standard/src/apps.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
@@ -45,11 +45,9 @@ msgstr "Екран"
 
 #. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
-#, fuzzy
-#| msgid "Selection"
 msgctxt "area"
 msgid "Selection"
-msgstr "Виділення"
+msgstr "Вибрана ділянка"
 
 #. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs

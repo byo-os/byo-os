@@ -145,7 +145,7 @@ msgstr "Không thể lưu tệp: {error}"
 #. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
-msgstr "Ngày sửa đổi"
+msgstr "Đã sửa đổi"
 
 #: services/versions/src/state.rs
 msgid "Not tracked"
@@ -157,15 +157,11 @@ msgid "Renamed"
 msgstr "Đã đổi tên"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
 msgstr "Đã xóa"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
 msgstr "Đã thêm"

@@ -67,6 +67,7 @@ msgid "Sleep"
 msgstr "שינה"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "הפעלה מחדש"
 
@@ -216,11 +217,9 @@ msgstr "לא ניתן לבדוק סיסמאות במחשב הזה."
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "נעילה"
+msgstr "נעילת המסך"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "יותר מדי ניסיונות. הזינו את הסיסמה."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "נעילת המסך"
+msgstr "מסך הנעילה"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -368,7 +367,7 @@ msgstr "שימוש באצבעות מוכרות"
 
 #: services/lock/src/setup.rs
 msgid "Start"
-msgstr "התחלה"
+msgstr "הפעלה"
 
 #: services/lock/src/setup.rs
 msgid "Enter your password to change how the screen is unlocked."
@@ -494,6 +493,9 @@ msgstr "השתמשו ב-16 ספרות לכל היותר."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "קל מדי לנחש את קוד ה-PIN הזה."
+
+#~ msgid "Restart"
+#~ msgstr "הפעלה מחדש"
 
 #~ msgid "Lock"
 #~ msgstr "נעילה"

@@ -223,6 +223,7 @@ msgstr "Przenieś do Niechcianych"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Przenieś"
 
@@ -466,6 +467,9 @@ msgstr "Konto, z którego ją napisano, już nie istnieje."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Wiadomość została wysłana, ale nie udało się dodać jej do folderu „Wysłane”: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Przenieś"
 
 #~ msgid "Sent"
 #~ msgstr "Wysłano"

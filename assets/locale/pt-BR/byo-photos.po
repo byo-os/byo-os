@@ -179,7 +179,7 @@ msgstr "Lente"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Tempo de exposição"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -361,8 +361,6 @@ msgid "Cool"
 msgstr "Frio"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "Desbotado"
@@ -391,11 +389,9 @@ msgid "Library"
 msgstr "Biblioteca"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Editada"
+msgstr "Editadas"
 
 #: apps/photos/src/main.rs
 msgid "Places"

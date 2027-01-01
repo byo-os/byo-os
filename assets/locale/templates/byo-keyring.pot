@@ -118,6 +118,7 @@ msgid "Website"
 msgstr ""
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr ""
 
@@ -131,6 +132,7 @@ msgstr ""
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr ""
 

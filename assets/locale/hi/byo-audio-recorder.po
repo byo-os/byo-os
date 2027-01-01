@@ -45,8 +45,8 @@ msgstr "ऑडियो रिकॉर्डर"
 msgid "Export"
 msgstr "एक्सपोर्ट करें"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "रिकॉर्ड करें"
 
@@ -89,11 +89,9 @@ msgstr "माइक्रोफ़ोन की प्रतीक्षा ह
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
-msgstr "रिकॉर्डिंग"
+msgstr "रिकॉर्ड हो रहा है"
 
 #: apps/audio-recorder/src/draw.rs
 msgid "No sound from the microphone."
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "ट्रिम हो रहा है…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "रिकॉर्डिंग रोकें"
 
@@ -182,7 +181,7 @@ msgstr "“{name}” को एक्सपोर्ट किया जा र�
 #. The quality for recordings of people who talk, next to “Music”
 #: apps/audio-recorder/src/settings.rs
 msgid "Speech"
-msgstr "बोली"
+msgstr "बोलने की आवाज़"
 
 #: apps/audio-recorder/src/settings.rs
 msgid "App folder"
@@ -239,6 +238,12 @@ msgstr "इस ऐप से रिकॉर्ड नहीं की गई"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "कुछ भी नहीं बचेगा"
+
+#~ msgid "Record"
+#~ msgstr "रिकॉर्ड करें"
+
+#~ msgid "Stop Recording"
+#~ msgstr "रिकॉर्डिंग रोकें"
 
 #~ msgid "Recording"
 #~ msgstr "रिकॉर्डिंग"

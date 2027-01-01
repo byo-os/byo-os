@@ -374,7 +374,7 @@ msgstr "Пристрій без назви"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Невідомо"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -426,11 +426,9 @@ msgstr "Замкнено екран"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "Перезапущено"
+msgstr "Перезапуск"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

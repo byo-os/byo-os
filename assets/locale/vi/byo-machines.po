@@ -270,8 +270,6 @@ msgstr "Cổng được chuyển tiếp"
 
 #. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
-#, fuzzy
-#| msgid "Sharing"
 msgctxt "machine"
 msgid "Sharing"
 msgstr "Chia sẻ"
@@ -418,6 +416,7 @@ msgid "Unsaved work will be lost."
 msgstr "Nội dung chưa lưu sẽ bị mất."
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Khởi động lại"
 
@@ -729,6 +728,9 @@ msgstr "Bạn không có quyền dùng KVM. Hãy thêm tài khoản của bạn 
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM không khả dụng. Có thể ảo hóa phần cứng đã bị tắt trong cài đặt firmware của máy tính này."
+
+#~ msgid "Restart"
+#~ msgstr "Khởi động lại"
 
 #~ msgid "Sharing"
 #~ msgstr "Chia sẻ"

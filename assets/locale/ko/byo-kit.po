@@ -154,6 +154,7 @@ msgstr "세부사항 가리기"
 msgid "Show Details"
 msgstr "세부사항 보기"
 
+#. How often something repeats before it ends. People can also type it
 #: libs/kit/src/dates.rs
 msgid "{count} time"
 msgid_plural "{count} times"
@@ -343,7 +344,7 @@ msgstr "책갈피"
 
 #: libs/kit/src/found.rs
 msgid "History"
-msgstr "방문 기록"
+msgstr "기록"
 
 #: libs/kit/src/found.rs
 msgid "Other Devices"
@@ -469,8 +470,6 @@ msgstr "번역 앱에서 열기"
 
 #. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
-#, fuzzy
-#| msgid "Translate"
 msgctxt "button"
 msgid "Translate"
 msgstr "번역"

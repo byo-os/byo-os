@@ -111,6 +111,7 @@ msgstr ""
 msgid "Not responding"
 msgstr ""
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -504,6 +505,7 @@ msgstr ""
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
 msgstr ""
 

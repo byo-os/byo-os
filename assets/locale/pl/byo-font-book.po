@@ -74,7 +74,7 @@ msgstr "Odręczne"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "Ozdobne"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -294,7 +294,7 @@ msgstr "Łaciński"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "Grecki"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -309,12 +309,12 @@ msgstr "Ormiański"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "Hebrajski"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "Arabski"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -370,7 +370,7 @@ msgid "Sinhala"
 msgstr "Syngaleski"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
 msgstr "Tajski"
 
@@ -414,12 +414,12 @@ msgstr "Mongolski"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "Japoński"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "Koreański"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -555,6 +555,10 @@ msgstr "Arabski"
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "Hindi"
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "Tajski"
 
 #: apps/font-book/src/texts.rs
 msgid "Japanese"

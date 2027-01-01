@@ -120,8 +120,9 @@ msgid "Website"
 msgstr "אתר אינטרנט"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
-msgstr "פתקים"
+msgstr "הערות"
 
 #: apps/keyring/src/draw.rs
 msgid "You can paste it for 30 seconds."
@@ -133,6 +134,7 @@ msgstr "השתנתה ב-{time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr "קוד"
 
@@ -330,3 +332,9 @@ msgstr "הימנעות מתווים דומים"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "כמו 0 ו-O"
+
+#~ msgid "Notes"
+#~ msgstr "פתקים"
+
+#~ msgid "Code"
+#~ msgstr "קוד"

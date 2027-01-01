@@ -24,6 +24,7 @@ msgstr[3] "{name} و{count} عناصر أخرى"
 msgstr[4] "{name} و{count} عنصرًا آخر"
 msgstr[5] "{name} و{count} عنصر آخر"
 
+#. Files that were copied
 #: services/clipboard/src/look.rs
 msgid "{count} more"
 msgid_plural "{count} more"

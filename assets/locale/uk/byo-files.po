@@ -40,6 +40,7 @@ msgstr[0] "і ще {count}"
 msgstr[1] "і ще {count}"
 msgstr[2] "і ще {count}"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -111,6 +112,7 @@ msgstr "Виберіть папку"
 msgid "Choose"
 msgstr "Вибрати"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -654,11 +656,9 @@ msgstr[2] "{count} файлів"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
-msgstr "Змінено"
+msgstr "Дата зміни"
 
 #: services/files/src/panel.rs
 msgctxt "date"
@@ -673,8 +673,6 @@ msgstr "Розташування"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
 msgstr "Оригінал"
@@ -775,15 +773,11 @@ msgid "The service that creates archives isn’t running"
 msgstr "Служба створення архівів не працює"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
-msgstr "Замкнено"
+msgstr "Захищено"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
 msgstr "Виконуваний"

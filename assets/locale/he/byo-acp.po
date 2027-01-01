@@ -67,11 +67,9 @@ msgid "Never Allow"
 msgstr "לא לאפשר אף פעם"
 
 #: libs/acp/src/asks.rs
-#, fuzzy
-#| msgid "Input"
 msgctxt "data"
 msgid "Input"
-msgstr "קלט"
+msgstr "נתוני קלט"
 
 #: libs/acp/src/asks.rs
 msgid "“{title}” is required"
@@ -203,8 +201,6 @@ msgstr "הסוכן סירב להמשיך"
 
 #. Someone has stopped the agent
 #: libs/acp/src/link.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "נעצר"

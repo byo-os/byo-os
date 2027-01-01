@@ -183,6 +183,7 @@ msgid "No People"
 msgstr "Geen mensen"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "Start"
 
@@ -211,8 +212,6 @@ msgid "Pictures and Files"
 msgstr "Afbeeldingen en bestanden"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "Nog geen"
@@ -390,6 +389,9 @@ msgstr "Bewaar afbeeldingen automatisch"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Tot 20 MB per stuk"
+
+#~ msgid "Start"
+#~ msgstr "Start"
 
 #~ msgid "None yet"
 #~ msgstr "Nog geen"

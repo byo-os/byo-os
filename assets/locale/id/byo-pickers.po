@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "Teks"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Catatan"
 
@@ -171,8 +172,9 @@ msgstr "Krayon"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "Abu-abu"
+msgstr "Skala abu-abu"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,8 +612,6 @@ msgid "All files"
 msgstr "Semua file"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
 msgstr "Dasar"
@@ -623,7 +623,7 @@ msgstr "Pastel"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "Gelap"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "Kertas"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "Orientasi"
 
@@ -942,6 +943,15 @@ msgstr "Hitam"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opasitas"
+
+#~ msgid "Note"
+#~ msgstr "Catatan"
+
+#~ msgid "Gray"
+#~ msgstr "Abu-abu"
+
+#~ msgid "Orientation"
+#~ msgstr "Orientasi"
 
 #~ msgid "Basic"
 #~ msgstr "Dasar"

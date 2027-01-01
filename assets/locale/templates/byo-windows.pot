@@ -60,11 +60,13 @@ msgid "Menu Bar"
 msgstr ""
 
 #: services/windows/src/proxy.rs
+msgctxt "document"
 msgid "Edited"
 msgstr ""
 
 #. Stands in for the name of another computer
 #: services/windows/src/remote.rs
+msgctxt "computer"
 msgid "Remote"
 msgstr ""
 

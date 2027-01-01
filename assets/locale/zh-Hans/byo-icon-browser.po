@@ -63,8 +63,9 @@ msgid "Nature"
 msgstr "自然"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
-msgstr "联系人"
+msgstr "人物"
 
 #: apps/icon-browser/src/catalog.rs
 msgid "Text"
@@ -74,7 +75,7 @@ msgstr "文本"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "时间"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -212,11 +213,9 @@ msgstr "常用大小"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
-msgstr "使用情况"
+msgstr "用法"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Source"
@@ -227,8 +226,6 @@ msgid "Equivalent icons"
 msgstr "等效图标"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
 msgstr "导出"
@@ -354,6 +351,9 @@ msgstr "无法创建图像"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "图标服务未提供图像。"
+
+#~ msgid "People"
+#~ msgstr "联系人"
 
 #~ msgid "Usage"
 #~ msgstr "使用情况"

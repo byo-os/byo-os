@@ -431,14 +431,12 @@ msgstr "사용자"
 #. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
-msgstr "시작됨"
+msgstr "시작 시간"
 
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Ended"
 msgctxt "date"
 msgid "Ended"
-msgstr "종료됨"
+msgstr "종료 시간"
 
 #: apps/containers/src/draw.rs
 msgctxt "noun"
@@ -447,12 +445,11 @@ msgstr "다시 시작"
 
 #. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "count"
 msgid "Restarted"
-msgstr "다시 시작됨"
+msgstr "다시 시작한 횟수"
 
+#. How often a container was restarted
 #: apps/containers/src/draw.rs
 msgid "{count} time"
 msgid_plural "{count} times"
@@ -523,7 +520,7 @@ msgstr "비어 있음"
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
-msgstr "환경"
+msgstr "환경 변수"
 
 #: apps/containers/src/draw.rs
 msgid "Hide Values"

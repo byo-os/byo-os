@@ -365,7 +365,7 @@ msgid "Sinhala"
 msgstr ""
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
 msgstr ""
 
@@ -549,6 +549,10 @@ msgstr ""
 
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
 msgstr ""
 
 #: apps/font-book/src/texts.rs

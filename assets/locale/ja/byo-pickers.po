@@ -43,6 +43,7 @@ msgid "Text"
 msgstr "テキスト"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "メモ"
 
@@ -171,8 +172,9 @@ msgstr "クレヨン"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "グレイ"
+msgstr "グレイスケール"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "すべてのファイル"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "基本"
+msgstr "基本色"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "パステル"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "暗い色"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "用紙"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "方向"
 
@@ -942,6 +943,15 @@ msgstr "ブラック"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "不透明度"
+
+#~ msgid "Note"
+#~ msgstr "メモ"
+
+#~ msgid "Gray"
+#~ msgstr "グレイ"
+
+#~ msgid "Orientation"
+#~ msgstr "方向"
 
 #~ msgid "Basic"
 #~ msgstr "基本"

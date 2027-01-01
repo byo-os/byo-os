@@ -76,7 +76,7 @@ msgstr "Benutzer"
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
-msgstr "Energie"
+msgstr "Leistung"
 
 #. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
@@ -113,6 +113,7 @@ msgstr "{number} %"
 msgid "Not responding"
 msgstr "Reagiert nicht"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -197,7 +198,7 @@ msgstr "Auf Festplatte geschrieben"
 #. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
-msgstr "Ausführbar"
+msgstr "Programmdatei"
 
 #: apps/task-manager/src/draw.rs
 msgid "Command"
@@ -336,8 +337,6 @@ msgstr "Auslastung pro Kern (%)"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
 msgstr "Belegt"
@@ -432,7 +431,7 @@ msgstr "Ladeleistung"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "Energie"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -508,6 +507,7 @@ msgstr "{number} V"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
 msgstr "Zustand"
 
@@ -574,11 +574,9 @@ msgstr "Alle 10 Sekunden"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "Öffnen mit"
+msgstr "Beim Öffnen anzeigen"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
@@ -589,11 +587,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "Vor dem Beenden von Apps und Prozessen fragen"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
-msgstr "Hintergrund"
+msgstr "Hintergrundprozesse"
 
 #: apps/task-manager/src/tasks.rs
 msgid "{number} {unit}/s"
@@ -615,7 +611,7 @@ msgstr "Fehlgeschlagen"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Fertig"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -637,7 +633,7 @@ msgstr "Downloads, Kopiervorgänge und andere lange Aufgaben erscheinen hier, w�
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "Kürzlich beendet"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -663,6 +659,9 @@ msgstr "{hours} Std. {minutes} Min."
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} Tg. {hours} Std."
+
+#~ msgid "Health"
+#~ msgstr "Zustand"
 
 #~ msgid "View"
 #~ msgstr "Darstellung"

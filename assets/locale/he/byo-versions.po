@@ -149,7 +149,7 @@ msgstr "לא ניתן לשמור את הקובץ: {error}"
 #. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
-msgstr "תאריך שינוי"
+msgstr "השתנה"
 
 #: services/versions/src/state.rs
 msgid "Not tracked"
@@ -161,15 +161,11 @@ msgid "Renamed"
 msgstr "השם השתנה"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
-msgstr "נמחקו"
+msgstr "נמחק"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
 msgstr "נוסף"

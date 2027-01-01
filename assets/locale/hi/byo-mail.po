@@ -223,6 +223,7 @@ msgstr "जंक में ले जाएँ"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "ले जाएँ"
 
@@ -465,6 +466,9 @@ msgstr "जिस खाते से यह लिखा गया था, व�
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "संदेश भेजा गया, लेकिन उसे “भेजे गए” फ़ोल्डर में नहीं जोड़ा जा सका: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "ले जाएँ"
 
 #~ msgid "Sent"
 #~ msgstr "भेजा गया"

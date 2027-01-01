@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Przeczytano"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Oflagowane"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,8 +134,6 @@ msgid "Archive"
 msgstr "Archiwizuj"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
 msgstr "Niechciane"
@@ -285,11 +283,9 @@ msgstr "Do: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Przeczytane"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
 msgstr "Nieprzeczytane"
@@ -462,7 +458,7 @@ msgstr "Listy"
 #. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
-msgstr "Wstaw"
+msgstr "Wstawianie"
 
 #. The people who get an email
 #: apps/mail/src/letter.rs
@@ -672,7 +668,7 @@ msgstr "Powiadomienia o nowej poczcie"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "Odczytywanie"
+msgstr "Czytanie"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -806,8 +802,6 @@ msgstr "Wcześniej zaufano innemu certyfikatowi. Nie kontynuuj, chyba że wiesz,
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Podpis"
@@ -823,6 +817,10 @@ msgstr "Poczta z adresu {address} zostanie usunięta z tego komputera, wraz ze z
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Usuń także zachowane hasło"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Oflagowane"
 
 #~ msgid "Junk"
 #~ msgstr "Niechciane"

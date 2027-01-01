@@ -223,6 +223,7 @@ msgstr "Flytta till skräppost"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "Flytta"
 
@@ -465,6 +466,9 @@ msgstr "Kontot som det skrevs med finns inte längre."
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "Meddelandet skickades men kunde inte läggas till i mappen Skickat: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Flytta"
 
 #~ msgid "Sent"
 #~ msgstr "Skickat"

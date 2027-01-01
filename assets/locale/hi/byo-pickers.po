@@ -43,8 +43,9 @@ msgid "Text"
 msgstr "टेक्स्ट"
 
 #: services/pickers/src/annotate.rs
+msgctxt "annotation"
 msgid "Note"
-msgstr "नोट"
+msgstr "टिप्पणी"
 
 #: services/pickers/src/annotate.rs
 msgctxt "mark"
@@ -171,8 +172,9 @@ msgstr "क्रेयॉन"
 
 #: services/pickers/src/chooser.rs
 #: services/pickers/src/tone.rs
+msgctxt "color model"
 msgid "Gray"
-msgstr "स्लेटी"
+msgstr "ग्रेस्केल"
 
 #: services/pickers/src/chooser.rs
 msgid "More"
@@ -610,11 +612,9 @@ msgid "All files"
 msgstr "सभी फ़ाइलें"
 
 #: services/pickers/src/palettes.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "colors"
 msgid "Basic"
-msgstr "साधारण"
+msgstr "मूल रंग"
 
 #: services/pickers/src/palettes.rs
 msgid "Pastel"
@@ -623,7 +623,7 @@ msgstr "पेस्टल"
 #: services/pickers/src/palettes.rs
 msgctxt "colors"
 msgid "Dark"
-msgstr ""
+msgstr "गहरे रंग"
 
 #. Colors that were used lately
 #: services/pickers/src/palettes.rs
@@ -765,6 +765,7 @@ msgid "Paper"
 msgstr "काग़ज़"
 
 #: services/pickers/src/print.rs
+msgctxt "paper"
 msgid "Orientation"
 msgstr "ओरिएंटेशन"
 
@@ -944,6 +945,15 @@ msgstr "काला"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "अपारदर्शिता"
+
+#~ msgid "Note"
+#~ msgstr "नोट"
+
+#~ msgid "Gray"
+#~ msgstr "स्लेटी"
+
+#~ msgid "Orientation"
+#~ msgstr "ओरिएंटेशन"
 
 #~ msgid "Basic"
 #~ msgstr "साधारण"

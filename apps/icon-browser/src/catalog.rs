@@ -2,6 +2,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
+use byo_kit::localized::source;
 use byo_kit::{find, types};
 use byo_kit::{tr, tr_later, tr_now, trc_later};
 
@@ -144,7 +145,7 @@ const TOPICS: &[(&str, &str)] = &[
          drop bolt atom globe fossil teddybear",
     ),
     (
-        tr_later!("People"),
+        tr_later!("symbols", "People"),
         "person figure hand eye eyes face mouth nose ear brain eyebrow mustache hands",
     ),
     (
@@ -194,15 +195,17 @@ fn topics(name: &str) -> Vec<String> {
     }
     let topics = TOPICS.iter();
     let topics = topics.filter(|(_, words)| parts.iter().any(|p| is_in(words, p)));
-    topics.map(|(topic, _)| (*topic).to_owned()).collect()
+    topics.map(|(topic, _)| source(topic).to_owned()).collect()
 }
 
 /// What a group is called
 fn label_of(set: Set, group: &str) -> String {
     let known = match (set, group) {
         (Set::Files, _) => return group.to_owned(),
-        // One of the topics
-        (Set::Symbols, _) => tr_now!(group),
+        (Set::Symbols, _) => {
+            let topic = TOPICS.iter().find(|(topic, _)| source(topic) == group);
+            tr_now!(topic.map_or(group, |t| t.0))
+        }
         (_, SYMBOLIC) => tr!("Single Color"),
         (Set::Theme, "mimetypes") => tr!("File Types"),
         (Set::Theme, "ui") => tr!("Interface Elements"),

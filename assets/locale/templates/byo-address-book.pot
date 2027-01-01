@@ -285,6 +285,7 @@ msgid "Birthday"
 msgstr ""
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr ""
 

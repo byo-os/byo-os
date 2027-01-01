@@ -127,7 +127,7 @@ msgstr "समाप्त"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "पूरा हुआ"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -162,11 +162,9 @@ msgstr "{total} में से {used}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
-msgstr "कतार में डालें"
+msgstr "कतार में जोड़ें"
 
 #: apps/agents/src/draw.rs
 msgid "Add Agent"
@@ -365,11 +363,9 @@ msgid "The terminal output is no longer available"
 msgstr "टर्मिनल का आउटपुट अब उपलब्ध नहीं है"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
-msgstr "पूरा हुआ"
+msgstr "समाप्त हुई"
 
 #: apps/agents/src/stage.rs
 msgid "Exited with status {code}"
@@ -395,8 +391,6 @@ msgstr "विफल"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "रोका गया"
@@ -581,6 +575,7 @@ msgstr "ब्राउज़र में खोलें"
 msgid "Don’t Open"
 msgstr "न खोलें"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

@@ -145,7 +145,7 @@ msgstr "無法儲存檔案：{error}"
 #. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
-msgstr "修改時間"
+msgstr "已修改"
 
 #: services/versions/src/state.rs
 msgid "Not tracked"
@@ -157,15 +157,11 @@ msgid "Renamed"
 msgstr "已重新命名"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Deleted"
 msgctxt "file"
 msgid "Deleted"
 msgstr "已刪除"
 
 #: services/versions/src/state.rs
-#, fuzzy
-#| msgid "Added"
 msgctxt "file"
 msgid "Added"
 msgstr "已加入"

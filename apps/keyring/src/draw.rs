@@ -10,7 +10,7 @@ use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
-use byo_kit::{tr, tr_later, trc_later};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, Details, Entry, Form, Keyring, Vault};
 
@@ -556,7 +556,7 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
     if !details.notes.is_empty() {
         rows.push(row(
             "row-notes".into(),
-            tr!("Notes"),
+            trc!("remarks", "Notes"),
             &details.notes,
             "",
             &[],
@@ -618,7 +618,7 @@ fn code_row(keyring: &Keyring, copy: (String, &str)) -> Part {
         page.view(id, ROW, |page| {
             page.view("code-box", "flex-1 min-w-0 flex-col gap-0.5", |page| {
                 // Translators: A one-time code to sign in
-                page.text("code-label", tr!("Code"), LABEL);
+                page.text("code-label", trc!("one-time code", "Code"), LABEL);
                 page.text("code-value", &text, "text-xl font-medium text-fg");
             });
             page.view("code-time", "w-20 flex-col items-end gap-1", |page| {
@@ -705,7 +705,7 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
             &[],
         ),
         field("group", tr!("Group"), &groups, &[]),
-        field("notes", tr!("Notes"), "", &long),
+        field("notes", trc!("remarks", "Notes"), "", &long),
     ];
     for (i, extra) in form.extras.iter().enumerate().filter(|(_, e)| !e.is_gone) {
         let name = [

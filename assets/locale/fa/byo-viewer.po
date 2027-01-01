@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "متن"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "یادداشت"
 
@@ -268,6 +269,9 @@ msgstr "پوشاندن اطلاعات"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "ضخامت خط"
+
+#~ msgid "Note"
+#~ msgstr "یادداشت"
 
 #~ msgid "Number"
 #~ msgstr "عدد"

@@ -74,7 +74,7 @@ msgstr "ลายมือ"
 #: apps/font-book/src/draw.rs
 msgctxt "font"
 msgid "Display"
-msgstr ""
+msgstr "ตัวพาดหัว"
 
 #: apps/font-book/src/draw.rs
 msgid "Symbols"
@@ -158,7 +158,7 @@ msgstr "ป้อนข้อความตัวอย่าง"
 #. The state of a font
 #: apps/font-book/src/draw.rs
 msgid "Disabled"
-msgstr "ปิดใช้งาน"
+msgstr "ปิดใช้งานอยู่"
 
 #: apps/font-book/src/draw.rs
 msgid "{count} style"
@@ -172,7 +172,7 @@ msgstr "อีโมจิ"
 #. A font whose weight and so on can be changed freely
 #: apps/font-book/src/draw.rs
 msgid "variable"
-msgstr "ปรับแต่งได้"
+msgstr "แปรผันได้"
 
 #: apps/font-book/src/draw.rs
 msgid "disabled in all apps"
@@ -288,7 +288,7 @@ msgstr "ละติน"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Greek"
-msgstr ""
+msgstr "กรีก"
 
 #. The script, not the language
 #: apps/font-book/src/fonts.rs
@@ -303,12 +303,12 @@ msgstr "อาร์เมเนีย"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Hebrew"
-msgstr ""
+msgstr "ฮีบรู"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Arabic"
-msgstr ""
+msgstr "อาหรับ"
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -364,9 +364,9 @@ msgid "Sinhala"
 msgstr "สิงหล"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Thai"
-msgstr "ไทย"
+msgstr "อักษรไทย"
 
 #. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
@@ -408,12 +408,12 @@ msgstr "มองโกเลีย"
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Japanese"
-msgstr ""
+msgstr "ญี่ปุ่น"
 
 #: apps/font-book/src/fonts.rs
 msgctxt "script"
 msgid "Korean"
-msgstr ""
+msgstr "เกาหลี"
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -549,6 +549,10 @@ msgstr "อาหรับ"
 #: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "ฮินดี"
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "ไทย"
 
 #: apps/font-book/src/texts.rs
 msgid "Japanese"

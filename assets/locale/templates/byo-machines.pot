@@ -414,6 +414,7 @@ msgid "Unsaved work will be lost."
 msgstr ""
 
 #: apps/machines/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr ""
 

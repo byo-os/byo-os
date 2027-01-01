@@ -81,7 +81,7 @@ msgstr "{name} sözlüğü yüklü değil"
 #. Shown as “The Japanese dictionary isn’t installed”, and in lists
 #: services/input/src/sources.rs
 msgid "Japanese"
-msgstr "Japon"
+msgstr "Japonca"
 
 #: services/input/src/sources.rs
 msgid "Korean (2-Set)"

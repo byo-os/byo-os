@@ -31,8 +31,6 @@ msgid "Office"
 msgstr "Biuro"
 
 #: apps/launcher/src/draw.rs
-#, fuzzy
-#| msgid "Graphics"
 msgctxt "apps"
 msgid "Graphics"
 msgstr "Grafika"
@@ -61,8 +59,6 @@ msgstr "Narzędzia"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
-#, fuzzy
-#| msgid "Pinned"
 msgctxt "apps"
 msgid "Pinned"
 msgstr "Przypięte"

@@ -129,8 +129,6 @@ msgstr "نمایش جزئیات"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
 msgstr "آزاد"
@@ -266,11 +264,9 @@ msgid "Fade out"
 msgstr "محو تدریجی"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
-msgstr "معمولی"
+msgstr "عادی"
 
 #: apps/video-editor/src/draw.rs
 msgid "Speed"
@@ -334,22 +330,18 @@ msgid "Format"
 msgstr "قالب"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
-msgstr "پروندهٔ اصلی"
+msgstr "اصلی"
 
 #: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "وضوح"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
-msgstr "پروندهٔ اصلی"
+msgstr "اصلی"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"

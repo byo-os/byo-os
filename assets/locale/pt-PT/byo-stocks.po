@@ -152,7 +152,7 @@ msgstr "Nome ou símbolo"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Pesquisar"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -482,8 +482,6 @@ msgid "Previous close"
 msgstr "Fecho anterior"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
 msgstr "Volume"

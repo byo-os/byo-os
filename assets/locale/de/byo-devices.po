@@ -371,7 +371,7 @@ msgstr "Unbenanntes Gerät"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Unbekannt"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -423,8 +423,6 @@ msgstr "Bildschirm gesperrt"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
 msgstr "Neu gestartet"

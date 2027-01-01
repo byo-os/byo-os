@@ -32,11 +32,9 @@ msgstr "Das Audioformat {other} wird nicht unterstützt."
 
 #. The name of the service that reads text aloud
 #: services/speech/src/service.rs
-#, fuzzy
-#| msgid "Speech"
 msgctxt "reading aloud"
 msgid "Speech"
-msgstr "Sprache"
+msgstr "Vorlesen"
 
 #: services/speech/src/service.rs
 msgid "There is no voice for {language}."

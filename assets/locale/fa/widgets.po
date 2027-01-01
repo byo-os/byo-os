@@ -194,7 +194,7 @@ msgstr "تعداد پیام‌های خوانده‌نشده، یا جدیدتر
 #. The name of a widget
 #: services/widgets/widgets/moon.toml
 msgid "Moon"
-msgstr "ماه"
+msgstr "کرهٔ ماه"
 
 #. What a widget shows
 #: services/widgets/widgets/moon.toml
@@ -224,7 +224,7 @@ msgstr "یک یادداشت، مانند روی کاغذ."
 #. The name of a widget
 #: services/widgets/widgets/people.toml
 msgid "Birthdays"
-msgstr "زادروز"
+msgstr "زادروزها"
 
 #. What a widget shows
 #: services/widgets/widgets/people.toml

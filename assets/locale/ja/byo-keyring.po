@@ -120,6 +120,7 @@ msgid "Website"
 msgstr "ウェブサイト"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "メモ"
 
@@ -133,8 +134,9 @@ msgstr "変更日時：{time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
-msgstr "コード"
+msgstr "確認コード"
 
 #. Seconds that are left
 #: apps/keyring/src/draw.rs
@@ -328,3 +330,9 @@ msgstr "似た文字を使わない"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "0とOなど"
+
+#~ msgid "Notes"
+#~ msgstr "メモ"
+
+#~ msgid "Code"
+#~ msgstr "コード"

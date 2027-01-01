@@ -28,7 +28,7 @@ msgstr "削除を取り消す"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "タイトル"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -78,8 +78,6 @@ msgid "Strikethrough"
 msgstr "取り消し線"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "コード"

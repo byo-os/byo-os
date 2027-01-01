@@ -152,7 +152,7 @@ msgstr "Tên hoặc mã"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Tìm kiếm"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -481,8 +481,6 @@ msgid "Previous close"
 msgstr "Giá đóng cửa trước"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
 msgstr "Khối lượng"

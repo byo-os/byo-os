@@ -71,7 +71,7 @@ msgstr "同意すると、今後調べる経路の地点もこのサーバーに
 #: apps/maps/src/consent.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
@@ -161,8 +161,6 @@ msgstr "現在地"
 #. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "map"
 msgid "Standard"
 msgstr "標準"
@@ -223,7 +221,7 @@ msgstr "検索した場所がここに表示されます"
 #: apps/maps/src/draw.rs
 msgctxt "places"
 msgid "Recent"
-msgstr ""
+msgstr "最近使った場所"
 
 #: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
@@ -231,8 +229,6 @@ msgstr "お気に入りから取り除く"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
-#, fuzzy
-#| msgid "From"
 msgctxt "route"
 msgid "From"
 msgstr "出発地"
@@ -284,6 +280,11 @@ msgstr "次：{instruction}"
 #: apps/maps/src/draw.rs
 msgid "Step {number} of {count, number}"
 msgstr "ステップ{number} / {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "次へ"
 
 #: apps/maps/src/draw.rs
 msgid "Reroute from Here"
@@ -424,8 +425,6 @@ msgstr "地図を移動"
 
 #. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Zoom"
 msgctxt "button"
 msgid "Zoom"
 msgstr "拡大/縮小"
@@ -566,8 +565,6 @@ msgid "Tram stop"
 msgstr "路面電車の停留所"
 
 #: apps/maps/src/style.rs
-#, fuzzy
-#| msgid "Library"
 msgctxt "map"
 msgid "Library"
 msgstr "図書館"
@@ -654,7 +651,7 @@ msgstr "駐車場"
 
 #: apps/maps/src/style.rs
 msgid "Sports"
-msgstr "スポーツ施設"
+msgstr "スポーツ"
 
 #. A swimming pool on the map
 #: apps/maps/src/style.rs

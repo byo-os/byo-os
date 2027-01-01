@@ -113,6 +113,7 @@ msgstr "{number} %"
 msgid "Not responding"
 msgstr "Не відповідає"
 
+#. Processes
 #: apps/task-manager/src/draw.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -340,8 +341,6 @@ msgstr "Завантаженість кожного ядра (%)"
 
 #. How much memory is used
 #: apps/task-manager/src/perf.rs
-#, fuzzy
-#| msgid "In use"
 msgctxt "memory"
 msgid "In use"
 msgstr "Використовується"
@@ -436,7 +435,7 @@ msgstr "Потужність заряджання"
 #: apps/task-manager/src/perf.rs
 msgctxt "battery"
 msgid "Power"
-msgstr ""
+msgstr "Живлення"
 
 #. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
@@ -512,6 +511,7 @@ msgstr "{number} В"
 
 #. How worn a battery is
 #: apps/task-manager/src/power.rs
+msgctxt "battery"
 msgid "Health"
 msgstr "Стан"
 
@@ -578,11 +578,9 @@ msgstr "Кожні 10 секунд"
 
 #. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
-#, fuzzy
-#| msgid "Open with"
 msgctxt "page"
 msgid "Open with"
-msgstr "Відкрити в програмі"
+msgstr "Сторінка під час запуску"
 
 #: apps/task-manager/src/settings.rs
 msgid "Update processes"
@@ -593,11 +591,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "Запитувати перед завершенням програм і процесів"
 
 #: apps/task-manager/src/table.rs
-#, fuzzy
-#| msgid "Background"
 msgctxt "processes"
 msgid "Background"
-msgstr "Тло"
+msgstr "Фонові процеси"
 
 #: apps/task-manager/src/tasks.rs
 msgid "{number} {unit}/s"
@@ -619,7 +615,7 @@ msgstr "Помилка"
 #: apps/task-manager/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -641,7 +637,7 @@ msgstr "Тут з’являються завантаження, копіюва�
 #: apps/task-manager/src/tasks.rs
 msgctxt "tasks"
 msgid "Recent"
-msgstr ""
+msgstr "Недавні"
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -667,6 +663,9 @@ msgstr "{hours} год {minutes} хв"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} д {hours} год"
+
+#~ msgid "Health"
+#~ msgstr "Стан"
 
 #~ msgid "View"
 #~ msgstr "Вигляд"

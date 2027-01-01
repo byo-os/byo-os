@@ -417,7 +417,7 @@ msgid "Custom"
 msgstr "Anpassat"
 
 msgid "Custom…"
-msgstr "Anpassa …"
+msgstr "Anpassat …"
 
 #. A state
 msgid "On"
@@ -716,7 +716,7 @@ msgid "Unpin"
 msgstr "Lossa"
 
 msgid "Preview"
-msgstr "Förhandsvisa"
+msgstr "Förhandsvisning"
 
 msgid "Options"
 msgstr "Alternativ"

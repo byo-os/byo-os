@@ -42,7 +42,7 @@ msgstr "Nếu bạn đồng ý, dự báo được yêu cầu từ máy chủ n�
 #: apps/forecast/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "Tìm kiếm"
 
 #: apps/forecast/src/consent.rs
 msgid "Get Forecast"
@@ -132,6 +132,7 @@ msgid "Wind"
 msgstr "Gió"
 
 #: apps/forecast/src/draw.rs
+msgctxt "amount"
 msgid "Rain"
 msgstr "Mưa"
 
@@ -242,6 +243,7 @@ msgid "Units"
 msgstr "Đơn vị"
 
 #: apps/forecast/src/settings.rs
+msgctxt "weather"
 msgid "Temperature"
 msgstr "Nhiệt độ"
 
@@ -369,8 +371,6 @@ msgid "NW"
 msgstr "TB"
 
 #: apps/forecast/src/words.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "wind"
 msgid "Calm"
 msgstr "Lặng gió"
@@ -439,6 +439,12 @@ msgstr "Hôm nay từ {low} đến {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Ngày mai từ {low} đến {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Mưa"
+
+#~ msgid "Temperature"
+#~ msgstr "Nhiệt độ"
 
 #~ msgid "Calm"
 #~ msgstr "Lặng gió"

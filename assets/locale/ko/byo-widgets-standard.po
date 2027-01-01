@@ -26,7 +26,7 @@ msgstr "실패"
 #: services/widgets/standard/src/apps.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "완료됨"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
@@ -43,8 +43,6 @@ msgstr "화면"
 
 #. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
-#, fuzzy
-#| msgid "Selection"
 msgctxt "area"
 msgid "Selection"
 msgstr "선택 영역"

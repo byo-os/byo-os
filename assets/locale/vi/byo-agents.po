@@ -127,7 +127,7 @@ msgstr "Đã kết thúc"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Đã xong"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -161,11 +161,9 @@ msgstr "{used}/{total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
-msgstr "Xếp hàng"
+msgstr "Thêm vào hàng đợi"
 
 #: apps/agents/src/draw.rs
 msgid "Add Agent"
@@ -361,11 +359,9 @@ msgid "The terminal output is no longer available"
 msgstr "Kết quả terminal không còn khả dụng"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
-msgstr "Đã hoàn tất"
+msgstr "Đã kết thúc"
 
 #: apps/agents/src/stage.rs
 msgid "Exited with status {code}"
@@ -391,8 +387,6 @@ msgstr "Không thành công"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "Đã dừng"
@@ -577,6 +571,7 @@ msgstr "Mở trong trình duyệt"
 msgid "Don’t Open"
 msgstr "Không mở"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

@@ -73,7 +73,7 @@ msgstr "אם תסכימו, גם המקומות של הוראות הגעה הבא
 #: apps/maps/src/consent.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "חיפוש"
 
 #: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
@@ -163,8 +163,6 @@ msgstr "המיקום הנוכחי"
 #. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Standard"
 msgctxt "map"
 msgid "Standard"
 msgstr "רגיל"
@@ -225,7 +223,7 @@ msgstr "מקומות שחיפשתם מופיעים כאן"
 #: apps/maps/src/draw.rs
 msgctxt "places"
 msgid "Recent"
-msgstr ""
+msgstr "אחרונים"
 
 #: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
@@ -233,8 +231,6 @@ msgstr "הסרה מהמועדפים"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
-#, fuzzy
-#| msgid "From"
 msgctxt "route"
 msgid "From"
 msgstr "מוצא"
@@ -286,6 +282,11 @@ msgstr "הבא: {instruction}"
 #: apps/maps/src/draw.rs
 msgid "Step {number} of {count, number}"
 msgstr "שלב {number} מתוך {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "הבא"
 
 #: apps/maps/src/draw.rs
 msgid "Reroute from Here"
@@ -426,8 +427,6 @@ msgstr "הזזת המפה"
 
 #. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
-#, fuzzy
-#| msgid "Zoom"
 msgctxt "button"
 msgid "Zoom"
 msgstr "הגדלה והקטנה"
@@ -568,8 +567,6 @@ msgid "Tram stop"
 msgstr "תחנת רכבת קלה"
 
 #: apps/maps/src/style.rs
-#, fuzzy
-#| msgid "Library"
 msgctxt "map"
 msgid "Library"
 msgstr "ספרייה"

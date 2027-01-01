@@ -179,11 +179,11 @@ msgstr "لنز"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "زمان نوردهی"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "ناحیهٔ نمونه‌برداری"
+msgstr "دیافراگم"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -343,7 +343,7 @@ msgstr "ته‌رنگ"
 #. A photo without a filter
 #: apps/photos/src/look.rs
 msgid "Original"
-msgstr "پروندهٔ اصلی"
+msgstr "اصلی"
 
 #. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
@@ -361,8 +361,6 @@ msgid "Cool"
 msgstr "سرد"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "رنگ‌پریده"
@@ -383,7 +381,7 @@ msgstr "نوآر"
 
 #: apps/photos/src/look.rs
 msgid "Sepia"
-msgstr "قهوه‌ای"
+msgstr "سپیا"
 
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
@@ -391,11 +389,9 @@ msgid "Library"
 msgstr "کتابخانه"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "ویرایش‌شده"
+msgstr "ویرایش‌شده‌ها"
 
 #: apps/photos/src/main.rs
 msgid "Places"

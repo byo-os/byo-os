@@ -573,6 +573,7 @@ msgstr ""
 msgid "Don’t Open"
 msgstr ""
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

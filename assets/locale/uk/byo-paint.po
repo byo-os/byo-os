@@ -248,7 +248,7 @@ msgstr "Розмір полотна…"
 
 #: apps/paint/src/main.rs
 msgid "Rotate 180°"
-msgstr "Повернути на 180°"
+msgstr "Обернути на 180°"
 
 #: apps/paint/src/main.rs
 msgid "Flip Horizontal"
@@ -337,11 +337,9 @@ msgstr "Не вдалося відкрити файл"
 #: apps/paint/src/settings.rs
 msgctxt "quality"
 msgid "Medium"
-msgstr ""
+msgstr "Середня"
 
 #: apps/paint/src/settings.rs
-#, fuzzy
-#| msgid "High"
 msgctxt "quality"
 msgid "High"
 msgstr "Висока"
@@ -393,7 +391,7 @@ msgstr "Заливка з контуром"
 #. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
-msgstr "Заливка"
+msgstr "Із заливкою"
 
 #: apps/paint/src/tools.rs
 msgid "Freeform Selection"
@@ -462,8 +460,6 @@ msgid "Exact"
 msgstr "Точно"
 
 #: apps/paint/src/tools.rs
-#, fuzzy
-#| msgid "Similar"
 msgctxt "colors"
 msgid "Similar"
 msgstr "Подібні"

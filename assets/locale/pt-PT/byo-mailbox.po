@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Lida"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Sinalizada"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,11 +134,9 @@ msgid "Archive"
 msgstr "Arquivar"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
-msgstr "Spam"
+msgstr "Marcar como spam"
 
 #: apps/mail/src/draw.rs
 msgid "Not Junk"
@@ -285,14 +283,12 @@ msgstr "Para: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Lida"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
-msgstr "Não lidas"
+msgstr "Não lida"
 
 #: apps/mail/src/draw.rs
 msgid "No subject"
@@ -646,7 +642,7 @@ msgstr "30 segundos"
 #. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
-msgstr "Pedir"
+msgstr "Perguntar"
 
 #: apps/mail/src/settings.rs
 msgid "Check for new mail"
@@ -663,7 +659,7 @@ msgstr "Notificações de novo correio"
 #. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
-msgstr "A ler"
+msgstr "Leitura"
 
 #: apps/mail/src/settings.rs
 msgid "Organize by conversation"
@@ -797,8 +793,6 @@ msgstr "Anteriormente, confiou num certificado diferente. A menos que saiba que 
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Assinatura"
@@ -814,6 +808,10 @@ msgstr "O correio de {address} será eliminado deste computador, incluindo alter
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Eliminar também a palavra-passe guardada"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Sinalizado"
 
 #~ msgid "Junk"
 #~ msgstr "Spam"

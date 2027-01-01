@@ -45,8 +45,8 @@ msgstr "Gravador de áudio"
 msgid "Export"
 msgstr "Exportar"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "Gravar"
 
@@ -89,8 +89,6 @@ msgstr "A aguardar o microfone…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "A gravar"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "A cortar…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "Parar gravação"
 
@@ -239,6 +238,12 @@ msgstr "não foi gravado com esta app"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "não restaria nada"
+
+#~ msgid "Record"
+#~ msgstr "Gravar"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Parar gravação"
 
 #~ msgid "Recording"
 #~ msgstr "A gravar"

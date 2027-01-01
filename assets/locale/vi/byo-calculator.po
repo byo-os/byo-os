@@ -82,7 +82,7 @@ msgstr "Gọi lại"
 #: apps/calculator/src/draw.rs
 msgctxt "math"
 msgid "Add"
-msgstr ""
+msgstr "Cộng"
 
 #. Subtracts what is shown from the number in the memory
 #: apps/calculator/src/draw.rs

@@ -28,7 +28,7 @@ msgstr "Anular eliminação"
 #: apps/notes/src/settings.rs
 msgctxt "heading"
 msgid "Title"
-msgstr ""
+msgstr "Título principal"
 
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
@@ -78,8 +78,6 @@ msgid "Strikethrough"
 msgstr "Rasurado"
 
 #: apps/notes/src/draw.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "Código"
@@ -96,7 +94,7 @@ msgstr "Nota"
 #. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
-msgstr "Afixadas"
+msgstr "Afixada"
 
 #: apps/notes/src/draw.rs
 msgid "Move To"

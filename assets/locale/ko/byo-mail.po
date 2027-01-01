@@ -223,6 +223,7 @@ msgstr "정크로 이동"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "이동"
 
@@ -464,6 +465,9 @@ msgstr "이 메시지를 작성한 계정이 더 이상 존재하지 않습니�
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "메시지를 보냈지만 보낸 편지함에 추가할 수 없습니다: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "이동"
 
 #~ msgid "Sent"
 #~ msgstr "보냄"

@@ -31,7 +31,7 @@ msgstr "市区町村"
 #: apps/contacts/src/card.rs
 msgctxt "address"
 msgid "Region"
-msgstr ""
+msgstr "都道府県"
 
 #: apps/contacts/src/card.rs
 msgid "Country"
@@ -40,12 +40,12 @@ msgstr "国"
 #: apps/contacts/src/card.rs
 msgctxt "contact"
 msgid "Phone"
-msgstr ""
+msgstr "電話"
 
 #: apps/contacts/src/card.rs
 msgctxt "street"
 msgid "Address"
-msgstr ""
+msgstr "住所"
 
 #: apps/contacts/src/card.rs
 msgid "Website"
@@ -258,24 +258,18 @@ msgid "Call"
 msgstr "電話"
 
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Mail"
 msgstr "メール"
 
 #. Shows the address on a map
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Map"
 msgctxt "button"
 msgid "Map"
 msgstr "地図"
 
 #. Writes a message to this person
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Message"
 msgctxt "button"
 msgid "Message"
 msgstr "メッセージ"
@@ -290,13 +284,12 @@ msgid "Birthday"
 msgstr "誕生日"
 
 #: apps/contacts/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "メモ"
 
 #. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
-#, fuzzy
-#| msgid "Mail"
 msgctxt "button"
 msgid "Email"
 msgstr "メール"
@@ -393,6 +386,9 @@ msgstr "デフォルトのアドレス帳"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "アドレス帳が選択されていない場合に、新規連絡先に使われます"
+
+#~ msgid "Notes"
+#~ msgstr "メモ"
 
 #~ msgid "Mail"
 #~ msgstr "メール"

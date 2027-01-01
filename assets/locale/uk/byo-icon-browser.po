@@ -63,6 +63,7 @@ msgid "Nature"
 msgstr "Природа"
 
 #: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
 msgid "People"
 msgstr "Люди"
 
@@ -74,7 +75,7 @@ msgstr "Текст"
 #: apps/icon-browser/src/catalog.rs
 msgctxt "noun"
 msgid "Time"
-msgstr ""
+msgstr "Час"
 
 #. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
@@ -216,8 +217,6 @@ msgstr "Поширені розміри"
 
 #. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Usage"
 msgctxt "icon"
 msgid "Usage"
 msgstr "Використання"
@@ -231,11 +230,9 @@ msgid "Equivalent icons"
 msgstr "Відповідні іконки"
 
 #: apps/icon-browser/src/draw.rs
-#, fuzzy
-#| msgid "Export"
 msgctxt "noun"
 msgid "Export"
-msgstr "Експортувати"
+msgstr "Експорт"
 
 #: apps/icon-browser/src/draw.rs
 msgid "Image file"
@@ -360,6 +357,9 @@ msgstr "Не вдалося створити зображення"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Служба іконок не надала зображення."
+
+#~ msgid "People"
+#~ msgstr "Люди"
 
 #~ msgid "Usage"
 #~ msgstr "Використання"

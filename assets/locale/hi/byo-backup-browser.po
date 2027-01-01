@@ -491,7 +491,7 @@ msgstr "{name} ({size} उपलब्ध)"
 #: apps/backup/src/draw.rs
 msgctxt "disk"
 msgid "On"
-msgstr ""
+msgstr "डिस्क"
 
 #. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs

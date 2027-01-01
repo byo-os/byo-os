@@ -135,7 +135,7 @@ msgstr "取代為"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "取代"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -325,11 +325,9 @@ msgid "Go to Line…"
 msgstr "前往行…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
-msgstr "代碼"
+msgstr "程式碼"
 
 #: apps/editor/src/lib.rs
 msgid "Add Link…"

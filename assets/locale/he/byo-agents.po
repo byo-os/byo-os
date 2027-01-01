@@ -112,7 +112,7 @@ msgstr "בעבודה…"
 
 #: apps/agents/src/draw.rs
 msgid "Starting…"
-msgstr "בהתחלה…"
+msgstr "בהפעלה…"
 
 #: apps/agents/src/draw.rs
 msgid "Sign-in required"
@@ -127,7 +127,7 @@ msgstr "הסתיימה"
 #: apps/agents/src/stage.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "הושלם"
 
 #: apps/agents/src/draw.rs
 msgid "Show Earlier"
@@ -163,8 +163,6 @@ msgstr "{used} מתוך {total}"
 
 #. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
-#, fuzzy
-#| msgid "Queue"
 msgctxt "button"
 msgid "Queue"
 msgstr "הוספה לתור"
@@ -208,7 +206,7 @@ msgstr "פחות מידע"
 
 #: apps/agents/src/draw.rs
 msgid "Start"
-msgstr "התחלה"
+msgstr "הפעלה"
 
 #: apps/agents/src/draw.rs
 msgid "The agent"
@@ -369,8 +367,6 @@ msgid "The terminal output is no longer available"
 msgstr "הפלט של המסוף כבר לא זמין"
 
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Finished"
 msgctxt "process"
 msgid "Finished"
 msgstr "הסתיים"
@@ -399,8 +395,6 @@ msgstr "נכשל"
 
 #. Someone has stopped this step
 #: apps/agents/src/stage.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "נעצר"
@@ -585,6 +579,7 @@ msgstr "פתיחה בדפדפן"
 msgid "Don’t Open"
 msgstr "לא לפתוח"
 
+#. Questions of the agent that come after this one
 #: apps/agents/src/stage.rs
 msgid "{count} more"
 msgid_plural "{count} more"

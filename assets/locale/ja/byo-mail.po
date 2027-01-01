@@ -223,6 +223,7 @@ msgstr "迷惑メールにする"
 
 #. What was done to messages and can be undone
 #: services/mail/src/lists.rs
+msgctxt "message"
 msgid "Move"
 msgstr "移動"
 
@@ -464,6 +465,9 @@ msgstr "作成に使ったアカウントはもうありません。"
 #: services/mail/src/writing.rs
 msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
 msgstr "メッセージは送信されましたが、「送信済み」フォルダーに追加できませんでした：{reason}"
+
+#~ msgid "Move"
+#~ msgstr "移動"
 
 #~ msgid "Sent"
 #~ msgstr "送信済み"

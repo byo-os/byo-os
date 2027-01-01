@@ -119,7 +119,7 @@ msgstr[1] "{number} von {count} Dateien, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "Geladen"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -154,6 +154,7 @@ msgstr "Ja, Peers werden nur über seine Tracker gefunden"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "Privat"
 
@@ -361,8 +362,6 @@ msgid "No peers available"
 msgstr "Keine Peers verfügbar"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "Wird geladen"
@@ -373,8 +372,9 @@ msgid "Seeding"
 msgstr "Seeden"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
-msgstr "Erledigt"
+msgstr "Abgeschlossen"
 
 #. Torrents that have failed
 #: apps/torrents/src/model.rs
@@ -520,6 +520,12 @@ msgstr "„{name}“ verwendet nur BitTorrent v2, das Transmission nicht unterst
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Privat"
+
+#~ msgid "Completed"
+#~ msgstr "Erledigt"
 
 #~ msgid "Downloading"
 #~ msgstr "Wird geladen"

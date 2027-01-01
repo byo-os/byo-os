@@ -316,8 +316,6 @@ msgid "Your wallpaper gets too warm."
 msgstr "Gambar desktop Anda kepanasan."
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Basic"
 msgctxt "screen savers"
 msgid "Basic"
 msgstr "Dasar"
@@ -328,8 +326,6 @@ msgid "Classics"
 msgstr "Klasik"
 
 #: libs/scenes/src/savers.rs
-#, fuzzy
-#| msgid "Calm"
 msgctxt "mood"
 msgid "Calm"
 msgstr "Tenang"

@@ -150,11 +150,9 @@ msgstr "غير متوفر"
 
 #. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
-#, fuzzy
-#| msgid "Verified"
 msgctxt "disk"
 msgid "Verified"
-msgstr "تم التحقق منه"
+msgstr "سليم"
 
 #. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
@@ -250,7 +248,7 @@ msgstr "مسح \"{name}\""
 #: apps/disk-utility/src/model.rs
 msgctxt "disk"
 msgid "Untitled"
-msgstr ""
+msgstr "بدون عنوان"
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -1004,8 +1002,6 @@ msgstr "جارٍ المسح"
 
 #. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Reading"
 msgctxt "state"
 msgid "Reading"
 msgstr "جارٍ القراءة"
@@ -1016,8 +1012,6 @@ msgstr "حجم الصورة {size}، وهو أكبر من \"{name}\" ({space})."
 
 #. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
-#, fuzzy
-#| msgid "Writing"
 msgctxt "state"
 msgid "Writing"
 msgstr "جارٍ الكتابة"

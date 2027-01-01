@@ -202,6 +202,7 @@ msgid "Text"
 msgstr "Text"
 
 #: apps/viewer/src/tools.rs
+msgctxt "annotation"
 msgid "Note"
 msgstr "Anteckning"
 
@@ -217,7 +218,7 @@ msgstr "Signatur"
 #. A tool that makes a part of a page unreadable
 #: apps/viewer/src/tools.rs
 msgid "Blur"
-msgstr "Oskärpa"
+msgstr "Gör oskarp"
 
 #. A tool that hides a part of a picture under large squares
 #: apps/viewer/src/tools.rs
@@ -268,6 +269,9 @@ msgstr "Maskering"
 #: apps/viewer/src/tools.rs
 msgid "Line Width"
 msgstr "Linjebredd"
+
+#~ msgid "Note"
+#~ msgstr "Anteckning"
 
 #~ msgid "Number"
 #~ msgstr "Tal"

@@ -64,7 +64,11 @@ pub const MENUS: [(&str, &[Item]); 5] = [
         &[
             ("show-all", tr_later!("All"), "Ctrl+Alt+1"),
             // Translators: Shows only texts without a translation
-            ("show-untranslated", tr_later!("Untranslated"), "Ctrl+Alt+2"),
+            (
+                "show-untranslated",
+                tr_later!("filter", "Untranslated"),
+                "Ctrl+Alt+2",
+            ),
             ("show-needs-work", tr_later!("Needs Work"), "Ctrl+Alt+3"),
             ("show-problems", tr_later!("With Problems"), "Ctrl+Alt+4"),
             LINE,
@@ -434,7 +438,7 @@ fn navigation(app: &App, doc: &Doc, drawn: &mut Drawn, page: &mut Page) {
 fn filter_name(filter: Filter) -> &'static str {
     match filter {
         Filter::All => tr!("All"),
-        Filter::Untranslated => tr!("Untranslated"),
+        Filter::Untranslated => trc!("filter", "Untranslated"),
         Filter::NeedsWork => tr!("Needs Work"),
         Filter::Problems => tr!("With Problems"),
     }
@@ -763,6 +767,7 @@ fn source(doc: &Doc, i: usize, entry: &Entry) -> Part {
                 let mut text = places.join("\n");
                 if more > 0 {
                     text += "\n";
+                    // Translators: Places in the source where a text is used
                     text += &trn!("{count} more", "{count} more", more);
                 }
                 let class = "w-full text-xs font-mono text-fg-muted opacity-80";

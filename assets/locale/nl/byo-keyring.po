@@ -120,6 +120,7 @@ msgid "Website"
 msgstr "Website"
 
 #: apps/keyring/src/draw.rs
+msgctxt "remarks"
 msgid "Notes"
 msgstr "Notities"
 
@@ -133,6 +134,7 @@ msgstr "Gewijzigd op {time}"
 
 #. A one-time code to sign in
 #: apps/keyring/src/draw.rs
+msgctxt "one-time code"
 msgid "Code"
 msgstr "Code"
 
@@ -329,3 +331,9 @@ msgstr "Vermijd tekens die op elkaar lijken"
 #: apps/keyring/src/settings.rs
 msgid "Such as 0 and O"
 msgstr "Zoals 0 en O"
+
+#~ msgid "Notes"
+#~ msgstr "Notities"
+
+#~ msgid "Code"
+#~ msgstr "Code"

@@ -358,7 +358,7 @@ msgstr "انتخاب کنید که اگر همهٔ دستگاه‌هایتان �
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "انجام شد"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -652,8 +652,6 @@ msgstr "دسترسی از راه دور"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "تنظیم شده"
@@ -1249,7 +1247,7 @@ msgstr "نقش جدید"
 #. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
-msgstr "پرسیده شد"
+msgstr "در انتظار پاسخ"
 
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
@@ -1263,7 +1261,7 @@ msgstr "گروه‌ها"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "مسدودشده‌ها"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2899,13 +2897,12 @@ msgid "Install App"
 msgstr "نصب برنامه"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "قفل کردن صفحه"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "راه‌اندازی دوباره"
 
@@ -3171,6 +3168,9 @@ msgstr "دستگاه دیگر پاسخ نمی‌دهد."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "نسخهٔ BYO/OS دستگاه دیگر متفاوت است. هر دو را به‌روزرسانی و سپس دوباره تلاش کنید."
+
+#~ msgid "Restart"
+#~ msgstr "راه‌اندازی دوباره"
 
 #~ msgid "Set"
 #~ msgstr "تنظیم شده"

@@ -67,11 +67,9 @@ msgid "Never Allow"
 msgstr "Không bao giờ cho phép"
 
 #: libs/acp/src/asks.rs
-#, fuzzy
-#| msgid "Input"
 msgctxt "data"
 msgid "Input"
-msgstr "Nội dung nhập"
+msgstr "Dữ liệu đầu vào"
 
 #: libs/acp/src/asks.rs
 msgid "“{title}” is required"
@@ -203,8 +201,6 @@ msgstr "Tác nhân đã từ chối tiếp tục"
 
 #. Someone has stopped the agent
 #: libs/acp/src/link.rs
-#, fuzzy
-#| msgid "Stopped"
 msgctxt "canceled"
 msgid "Stopped"
 msgstr "Đã dừng"

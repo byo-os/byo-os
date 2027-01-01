@@ -803,7 +803,7 @@ msgstr "ในหน้าต่าง"
 #: apps/preferences/src/matching.rs
 msgctxt "menu"
 msgid "Floating"
-msgstr ""
+msgstr "ลอย"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1801,7 +1801,7 @@ msgstr "แสดงเนื้อหา"
 #: apps/preferences/src/undo.rs
 msgctxt "noun"
 msgid "Search"
-msgstr ""
+msgstr "การค้นหา"
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -2202,8 +2202,6 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "หน้าจอ จอ จอภาพ มอนิเตอร์ monitor ความละเอียด การจัดเรียง"
 
 #: apps/preferences/src/pages.rs
-#, fuzzy
-#| msgid "Power"
 msgctxt "battery"
 msgid "Power"
 msgstr "พลังงาน"
@@ -2401,7 +2399,7 @@ msgstr "แซนด์บ็อกซ์ sandbox จำกัด ไฟล์ �
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
-msgstr "ล็อกหน้าจอ"
+msgstr "หน้าจอล็อก"
 
 #. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
@@ -4015,11 +4013,9 @@ msgstr "พักเครื่องเมื่อเสียบปลั๊
 
 #. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Sleep"
 msgctxt "noun"
 msgid "Sleep"
-msgstr "พักเครื่อง"
+msgstr "การพักเครื่อง"
 
 #. A different screen saver each time
 #: apps/preferences/src/saver.rs
@@ -4045,11 +4041,9 @@ msgstr "เลือกโฟลเดอร์…"
 
 #. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
-#, fuzzy
-#| msgid "Start"
 msgctxt "noun"
 msgid "Start"
-msgstr "เริ่ม"
+msgstr "เวลาก่อนเริ่ม"
 
 #: apps/preferences/src/saver.rs
 msgid "Choose Folder"
@@ -4234,7 +4228,7 @@ msgstr "อยู่บนหน้าจอตลอด แม้ไม่ม�
 #: apps/preferences/src/screen_keys.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "แสดง"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4354,7 +4348,7 @@ msgstr "แป้นพิมพ์คอมพิวเตอร์สำหร
 #: apps/preferences/src/screens.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "คอมพิวเตอร์ตั้งโต๊ะ"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4461,7 +4455,7 @@ msgstr "แนวนอน"
 
 #: apps/preferences/src/screens.rs
 msgid "Orientation"
-msgstr "แนวกระดาษ"
+msgstr "การวางแนว"
 
 #: apps/preferences/src/screens.rs
 msgid "Orientation of {display}"
@@ -4503,7 +4497,7 @@ msgstr "เก็บไว้"
 #: apps/preferences/src/sheet.rs
 msgctxt "settings"
 msgid "Restore"
-msgstr ""
+msgstr "คืนค่าเดิม"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4762,11 +4756,9 @@ msgid "Unpair…"
 msgstr "เลิกจับคู่…"
 
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Join"
 msgctxt "network"
 msgid "Join"
-msgstr "เข้าร่วม"
+msgstr "เชื่อมต่อ"
 
 #: apps/preferences/src/sheet.rs
 msgctxt "button"
@@ -4850,11 +4842,9 @@ msgstr "อุปกรณ์ควบคุมเกม"
 
 #. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
-#, fuzzy
-#| msgid "Tablet"
 msgctxt "drawing"
 msgid "Tablet"
-msgstr "แท็บเล็ต"
+msgstr "แท็บเล็ตวาดภาพ"
 
 #: apps/preferences/src/sheet.rs
 msgid "Printer"
@@ -4948,11 +4938,9 @@ msgstr "ข้อความจะปรากฏขณะที่คุณพ
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
-#, fuzzy
-#| msgid "Model"
 msgctxt "AI"
 msgid "Model"
-msgstr "รุ่น"
+msgstr "โมเดล"
 
 #: apps/preferences/src/speech.rs
 msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
@@ -4982,11 +4970,9 @@ msgstr "ไม่ได้ติดตั้ง"
 
 #. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
-#, fuzzy
-#| msgid "Sample"
 msgctxt "sound"
 msgid "Sample"
-msgstr "ตัวอย่าง"
+msgstr "ตัวอย่างเสียง"
 
 #: apps/preferences/src/spelling.rs
 msgid "No dictionaries are installed. Download one below."
@@ -5179,7 +5165,7 @@ msgstr "ไฟล์ VPN"
 #: apps/preferences/src/system.rs
 msgctxt "keyboard and mouse"
 msgid "Input"
-msgstr ""
+msgstr "การป้อนข้อมูล"
 
 #: apps/preferences/src/themes.rs
 msgid "Modern"
@@ -5229,13 +5215,13 @@ msgstr "ลำดับ"
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Show"
-msgstr ""
+msgstr "แสดง"
 
 #. A choice for an icon in the menu bar: it is never shown
 #: apps/preferences/src/tray.rs
 msgctxt "state"
 msgid "Hide"
-msgstr ""
+msgstr "ซ่อน"
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"

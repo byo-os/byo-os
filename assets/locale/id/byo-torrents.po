@@ -118,7 +118,7 @@ msgstr[0] "{number} dari {count} file, {size}"
 #: apps/torrents/src/draw.rs
 msgctxt "bytes"
 msgid "Downloaded"
-msgstr ""
+msgstr "Diunduh"
 
 #. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
@@ -153,6 +153,7 @@ msgstr "Ya, peer hanya ditemukan melalui trackernya"
 
 #. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
+msgctxt "torrent"
 msgid "Private"
 msgstr "Pribadi"
 
@@ -356,8 +357,6 @@ msgid "No peers available"
 msgstr "Tidak ada peer yang tersedia"
 
 #: apps/torrents/src/model.rs
-#, fuzzy
-#| msgid "Downloading"
 msgctxt "state"
 msgid "Downloading"
 msgstr "Mengunduh"
@@ -368,6 +367,7 @@ msgid "Seeding"
 msgstr "Seeding"
 
 #: apps/torrents/src/model.rs
+msgctxt "torrent"
 msgid "Completed"
 msgstr "Selesai"
 
@@ -515,6 +515,12 @@ msgstr "“{name}” hanya menggunakan BitTorrent v2, yang tidak didukung Transm
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Pribadi"
+
+#~ msgid "Completed"
+#~ msgstr "Selesai"
 
 #~ msgid "Downloading"
 #~ msgstr "Mengunduh"

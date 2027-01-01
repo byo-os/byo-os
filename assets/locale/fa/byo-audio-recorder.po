@@ -45,8 +45,8 @@ msgstr "ضبط صدا"
 msgid "Export"
 msgstr "صدور"
 
-#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Record"
 msgstr "ضبط"
 
@@ -89,8 +89,6 @@ msgstr "در انتظار میکروفون…"
 
 #. A recording is being made
 #: apps/audio-recorder/src/draw.rs
-#, fuzzy
-#| msgid "Recording"
 msgctxt "state"
 msgid "Recording"
 msgstr "در حال ضبط"
@@ -116,6 +114,7 @@ msgid "Trimming…"
 msgstr "در حال کوتاه کردن…"
 
 #: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
 msgid "Stop Recording"
 msgstr "توقف ضبط"
 
@@ -239,6 +238,12 @@ msgstr "با این برنامه ضبط نشده است"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "چیزی باقی نمی‌ماند"
+
+#~ msgid "Record"
+#~ msgstr "ضبط"
+
+#~ msgid "Stop Recording"
+#~ msgstr "توقف ضبط"
 
 #~ msgid "Recording"
 #~ msgstr "در حال ضبط"

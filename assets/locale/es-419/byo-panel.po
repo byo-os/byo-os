@@ -85,8 +85,6 @@ msgid "Balanced"
 msgstr "Equilibrado"
 
 #: apps/panel/src/controls.rs
-#, fuzzy
-#| msgid "Performance"
 msgctxt "power"
 msgid "Performance"
 msgstr "Rendimiento"
@@ -179,8 +177,6 @@ msgid "Force Quit…"
 msgstr "Forzar salida…"
 
 #: apps/panel/src/system.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "Bloquear pantalla"
@@ -194,6 +190,7 @@ msgid "All apps will close. Unsaved changes will be lost."
 msgstr "Se cerrarán todas las apps. Se perderán los cambios sin guardar."
 
 #: apps/panel/src/system.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "Reiniciar"
 
@@ -236,7 +233,7 @@ msgstr "{app} (no responde)"
 #: apps/panel/src/tasks.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "Completado"
 
 #: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
@@ -339,6 +336,9 @@ msgstr "Nuevo espacio"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Pantalla completa"
+
+#~ msgid "Restart"
+#~ msgstr "Reiniciar"
 
 #~ msgid "Balanced"
 #~ msgstr "Equilibrado"

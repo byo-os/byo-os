@@ -90,7 +90,7 @@ msgstr "Serveur"
 #: apps/device-info/src/mac.rs
 msgctxt "computer"
 msgid "Desktop"
-msgstr ""
+msgstr "Ordinateur de bureau"
 
 #: apps/device-info/src/linux.rs
 msgid "Single board"
@@ -236,11 +236,9 @@ msgstr "Partagée"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
-#, fuzzy
-#| msgid "Installed"
 msgctxt "memory"
 msgid "Installed"
-msgstr "Installé"
+msgstr "Installée"
 
 #: apps/device-info/src/linux.rs
 msgid "Module {place}"
@@ -271,7 +269,7 @@ msgstr "Version du pilote"
 #: apps/device-info/src/live.rs
 msgctxt "usage"
 msgid "In use"
-msgstr ""
+msgstr "Utilisation"
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
@@ -473,11 +471,9 @@ msgid "Card manufacturer"
 msgstr "Fabricant de la carte"
 
 #: apps/device-info/src/linux.rs
-#, fuzzy
-#| msgid "Link"
 msgctxt "connection"
 msgid "Link"
-msgstr "Lien"
+msgstr "Liaison"
 
 #: apps/device-info/src/linux.rs
 msgid "Trackpad"
@@ -675,7 +671,7 @@ msgstr "Utilisation"
 #: apps/device-info/src/live.rs
 msgctxt "memory"
 msgid "In use"
-msgstr ""
+msgstr "Utilisé"
 
 #: apps/device-info/src/live.rs
 msgid "Available"
@@ -846,7 +842,7 @@ msgstr "Sortie"
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
-msgstr "Saisie"
+msgstr "Entrée"
 
 #: apps/device-info/src/mac.rs
 msgid "Default for"

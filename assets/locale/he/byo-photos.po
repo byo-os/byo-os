@@ -180,11 +180,11 @@ msgstr "עדשה"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "זמן חשיפה"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
-msgstr "אזור דגימה"
+msgstr "צמצם"
 
 #: apps/photos/src/draw.rs
 msgid "Focal length"
@@ -362,11 +362,9 @@ msgid "Cool"
 msgstr "קר"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
-msgstr "דהייה"
+msgstr "דהוי"
 
 #. A filter for photos
 #: apps/photos/src/look.rs
@@ -392,11 +390,9 @@ msgid "Library"
 msgstr "ספרייה"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "נערכה"
+msgstr "נערכו"
 
 #: apps/photos/src/main.rs
 msgid "Places"

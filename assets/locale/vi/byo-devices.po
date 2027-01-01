@@ -368,7 +368,7 @@ msgstr "Thiết bị chưa đặt tên"
 #: services/devices/src/service/manage.rs
 msgctxt "person"
 msgid "Unknown"
-msgstr ""
+msgstr "Không rõ"
 
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
@@ -420,11 +420,9 @@ msgstr "Đã khóa màn hình"
 
 #. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
-#, fuzzy
-#| msgid "Restarted"
 msgctxt "done"
 msgid "Restarted"
-msgstr "Đã khởi động lại"
+msgstr "Đã khởi động lại thiết bị"
 
 #: services/devices/src/service/manage.rs
 msgid "Ran “{text}”"

@@ -152,7 +152,7 @@ msgstr "नाम या सिंबल"
 #: apps/stocks/src/draw.rs
 msgctxt "button"
 msgid "Search"
-msgstr ""
+msgstr "खोजें"
 
 #: apps/stocks/src/draw.rs
 msgid "Results"
@@ -482,11 +482,9 @@ msgid "Previous close"
 msgstr "पिछला बंद भाव"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
-#, fuzzy
-#| msgid "Volume"
 msgctxt "shares"
 msgid "Volume"
-msgstr "वॉल्यूम"
+msgstr "कारोबार की मात्रा"
 
 #. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs

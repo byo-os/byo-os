@@ -331,7 +331,7 @@ msgstr "Mapy"
 
 #: apps/config-editor/src/known.rs
 msgid "Minefield"
-msgstr "Pole minowe"
+msgstr "Saper"
 
 #: apps/config-editor/src/known.rs
 msgid "Audio Mixer"

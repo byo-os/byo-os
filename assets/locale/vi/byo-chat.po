@@ -181,6 +181,7 @@ msgid "No People"
 msgstr "Không có ai"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "Bắt đầu"
 
@@ -209,8 +210,6 @@ msgid "Pictures and Files"
 msgstr "Hình và tệp"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "Chưa có"
@@ -387,6 +386,9 @@ msgstr "Tự động lưu hình"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Tối đa 20 MB mỗi hình"
+
+#~ msgid "Start"
+#~ msgstr "Bắt đầu"
 
 #~ msgid "None yet"
 #~ msgstr "Chưa có"

@@ -67,8 +67,9 @@ msgid "Sleep"
 msgstr "Режим сна"
 
 #: services/lock/src/draw.rs
+msgctxt "computer"
 msgid "Restart"
-msgstr "Перезапустить"
+msgstr "Перезагрузить"
 
 #: services/lock/src/draw.rs
 msgid "Shut Down"
@@ -216,11 +217,9 @@ msgstr "На этом компьютере невозможно проверит
 
 #. The name of the program that locks the screen
 #: services/lock/src/main.rs
-#, fuzzy
-#| msgid "Lock"
 msgctxt "noun"
 msgid "Lock"
-msgstr "Заблокировать"
+msgstr "Блокировка экрана"
 
 #: services/lock/src/main.rs
 #: services/lock/src/setup.rs
@@ -247,7 +246,7 @@ msgstr "Слишком много попыток. Введите пароль."
 #. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
-msgstr "Заблокировать экран"
+msgstr "Экран блокировки"
 
 #: services/lock/src/main.rs
 msgid "Too many attempts. Enter your PIN."
@@ -494,6 +493,9 @@ msgstr "Используйте не более 16 цифр."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Этот PIN-код слишком легко угадать."
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустить"
 
 #~ msgid "Lock"
 #~ msgstr "Заблокировать"

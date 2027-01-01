@@ -38,6 +38,7 @@ msgid_plural "and {count} more"
 msgstr[0] "ve {count} tane daha"
 msgstr[1] "ve {count} tane daha"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -108,6 +109,7 @@ msgstr "Klasör Seçin"
 msgid "Choose"
 msgstr "Seç"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -643,8 +645,6 @@ msgstr[1] "{count} dosya"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
 msgstr "Değiştirilme"
@@ -662,11 +662,9 @@ msgstr "Konum"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
-msgstr "Özgün Öge"
+msgstr "Özgün öge"
 
 #: services/files/src/panel.rs
 msgid "Can’t change this file: {error}"
@@ -762,15 +760,11 @@ msgid "The service that creates archives isn’t running"
 msgstr "Arşiv oluşturan servis çalışmıyor"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "Kilitli"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
 msgstr "Çalıştırılabilir"

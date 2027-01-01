@@ -32,11 +32,9 @@ msgstr "ऑडियो फ़ॉर्मैट {other} सपोर्ट न�
 
 #. The name of the service that reads text aloud
 #: services/speech/src/service.rs
-#, fuzzy
-#| msgid "Speech"
 msgctxt "reading aloud"
 msgid "Speech"
-msgstr "बोली"
+msgstr "टेक्स्ट पढ़कर सुनाना"
 
 #: services/speech/src/service.rs
 msgid "There is no voice for {language}."

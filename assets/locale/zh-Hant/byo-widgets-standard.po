@@ -26,7 +26,7 @@ msgstr "失敗"
 #: services/widgets/standard/src/apps.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "已完成"
 
 #: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
@@ -43,11 +43,9 @@ msgstr "螢幕"
 
 #. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
-#, fuzzy
-#| msgid "Selection"
 msgctxt "area"
 msgid "Selection"
-msgstr "選取範圍"
+msgstr "所選區域"
 
 #. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs

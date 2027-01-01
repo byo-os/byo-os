@@ -358,7 +358,7 @@ msgstr "すべてのデバイスを紛失した場合に、アカウントに戻
 #: services/devices/pages/src/sheets.rs
 msgctxt "state"
 msgid "Done"
-msgstr ""
+msgstr "完了"
 
 #: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
@@ -650,8 +650,6 @@ msgstr "リモートアクセス"
 
 #. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
-#, fuzzy
-#| msgid "Set"
 msgctxt "state"
 msgid "Set"
 msgstr "設定済み"
@@ -1001,7 +999,7 @@ msgstr "誰か"
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Decline"
-msgstr "回答しない"
+msgstr "拒否"
 
 #. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
@@ -1261,7 +1259,7 @@ msgstr "グループ"
 #: services/devices/pages/src/draw/people.rs
 msgctxt "people"
 msgid "Blocked"
-msgstr ""
+msgstr "ブロックした人"
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -2894,13 +2892,12 @@ msgid "Install App"
 msgstr "アプリをインストール"
 
 #: services/devices/pages/src/tasks.rs
-#, fuzzy
-#| msgid "Lock Screen"
 msgctxt "button"
 msgid "Lock Screen"
 msgstr "画面をロック"
 
 #: services/devices/pages/src/tasks.rs
+msgctxt "computer"
 msgid "Restart"
 msgstr "再起動"
 
@@ -3166,6 +3163,9 @@ msgstr "もう一方のデバイスが応答していません。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "もう一方のデバイスはBYO/OSのバージョンが異なります。両方をアップデートしてからもう一度試してください。"
+
+#~ msgid "Restart"
+#~ msgstr "再起動"
 
 #~ msgid "Set"
 #~ msgstr "設定済み"

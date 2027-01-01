@@ -183,6 +183,7 @@ msgid "No People"
 msgstr "Keine Personen"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "Starten"
 
@@ -211,11 +212,9 @@ msgid "Pictures and Files"
 msgstr "Bilder und Dateien"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
-msgstr "Noch keins"
+msgstr "Noch keine"
 
 #: apps/chat/src/main.rs
 msgid "The message couldn’t be changed"
@@ -390,6 +389,9 @@ msgstr "Bilder automatisch speichern"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Jeweils bis zu 20 MB"
+
+#~ msgid "Start"
+#~ msgstr "Starten"
 
 #~ msgid "None yet"
 #~ msgstr "Noch keins"

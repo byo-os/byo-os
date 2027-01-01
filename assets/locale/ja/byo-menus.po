@@ -91,7 +91,7 @@ msgstr "画面いっぱいに広げる"
 #: services/menus/src/lib.rs
 msgctxt "window"
 msgid "Center"
-msgstr ""
+msgstr "中央に配置"
 
 #: services/menus/src/lib.rs
 msgid "Move & Resize"

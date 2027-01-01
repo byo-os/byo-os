@@ -36,6 +36,7 @@ msgid "and {count} more"
 msgid_plural "and {count} more"
 msgstr[0] "và {count} mục khác"
 
+#. Files in a stack below the one that is shown
 #: services/files/src/desk.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -105,6 +106,7 @@ msgstr "Chọn một thư mục"
 msgid "Choose"
 msgstr "Chọn"
 
+#. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
@@ -632,8 +634,6 @@ msgstr[0] "{count} tệp"
 #. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
-#, fuzzy
-#| msgid "Modified"
 msgctxt "date"
 msgid "Modified"
 msgstr "Ngày sửa đổi"
@@ -651,8 +651,6 @@ msgstr "Nơi chứa"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "file"
 msgid "Original"
 msgstr "Bản gốc"
@@ -749,18 +747,14 @@ msgid "The service that creates archives isn’t running"
 msgstr "Dịch vụ tạo tệp nén không chạy"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Locked"
 msgctxt "file"
 msgid "Locked"
 msgstr "Đã khóa"
 
 #: services/files/src/system.rs
-#, fuzzy
-#| msgid "Executable"
 msgctxt "state"
 msgid "Executable"
-msgstr "Thực thi được"
+msgstr "Có thể thực thi"
 
 #: services/files/src/system.rs
 msgid "Windows only allows links to be created in Developer Mode"

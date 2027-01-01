@@ -179,7 +179,7 @@ msgstr "Obiettivo"
 #: apps/photos/src/draw.rs
 msgctxt "time"
 msgid "Exposure"
-msgstr ""
+msgstr "Tempo di esposizione"
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -361,8 +361,6 @@ msgid "Cool"
 msgstr "Freddo"
 
 #: apps/photos/src/look.rs
-#, fuzzy
-#| msgid "Fade"
 msgctxt "photo"
 msgid "Fade"
 msgstr "Sbiadito"
@@ -388,14 +386,12 @@ msgstr "Seppia"
 #. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
-msgstr "Biblioteca"
+msgstr "Libreria"
 
 #: apps/photos/src/main.rs
-#, fuzzy
-#| msgid "Edited"
 msgctxt "photos"
 msgid "Edited"
-msgstr "Modificato"
+msgstr "Modificate"
 
 #: apps/photos/src/main.rs
 msgid "Places"

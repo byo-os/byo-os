@@ -20,6 +20,7 @@ msgid_plural "{name} and {count} more"
 msgstr[0] "{name} और {count} अन्य"
 msgstr[1] "{name} और {count} अन्य"
 
+#. Files that were copied
 #: services/clipboard/src/look.rs
 msgid "{count} more"
 msgid_plural "{count} more"

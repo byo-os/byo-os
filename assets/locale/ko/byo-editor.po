@@ -135,7 +135,7 @@ msgstr "바꿀 내용"
 #: apps/editor/src/draw.rs
 msgctxt "text"
 msgid "Replace"
-msgstr ""
+msgstr "바꾸기"
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -325,8 +325,6 @@ msgid "Go to Line…"
 msgstr "행으로 이동…"
 
 #: apps/editor/src/lib.rs
-#, fuzzy
-#| msgid "Code"
 msgctxt "programming"
 msgid "Code"
 msgstr "코드"

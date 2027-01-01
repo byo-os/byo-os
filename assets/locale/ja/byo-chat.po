@@ -181,6 +181,7 @@ msgid "No People"
 msgstr "人がいません"
 
 #: apps/chat/src/draw.rs
+msgctxt "conversation"
 msgid "Start"
 msgstr "開始"
 
@@ -209,8 +210,6 @@ msgid "Pictures and Files"
 msgstr "画像とファイル"
 
 #: apps/chat/src/draw.rs
-#, fuzzy
-#| msgid "None yet"
 msgctxt "files"
 msgid "None yet"
 msgstr "まだありません"
@@ -387,6 +386,9 @@ msgstr "画像を自動的に保存"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "1枚20 MBまで"
+
+#~ msgid "Start"
+#~ msgstr "開始"
 
 #~ msgid "None yet"
 #~ msgstr "まだありません"

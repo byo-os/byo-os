@@ -76,6 +76,7 @@ msgstr "सुधार बाक़ी"
 
 #. Shows only texts without a translation
 #: apps/translations/src/draw.rs
+msgctxt "filter"
 msgid "Untranslated"
 msgstr "अनुवाद बाक़ी"
 
@@ -182,7 +183,7 @@ msgstr "{count} में से {number}"
 #: apps/translations/src/draw.rs
 msgctxt "label"
 msgid "Show"
-msgstr ""
+msgstr "दिखाएँ"
 
 #: apps/translations/src/draw.rs
 msgid "Order in File"
@@ -201,6 +202,10 @@ msgstr "वर्णक्रम"
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "क्रमबद्ध करें"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "अनुवाद बाक़ी"
 
 #. The state of a text
 #: apps/translations/src/draw.rs
@@ -233,11 +238,9 @@ msgstr "नया अनुवाद…"
 
 #. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "text"
 msgid "Original"
-msgstr "मूल"
+msgstr "मूल टेक्स्ट"
 
 #: apps/translations/src/draw.rs
 msgid "Plural"
@@ -251,6 +254,7 @@ msgstr "पिछला मूल"
 msgid "Context: {context}"
 msgstr "संदर्भ: {context}"
 
+#. Places in the source where a text is used
 #: apps/translations/src/draw.rs
 msgid "{count} more"
 msgid_plural "{count} more"
@@ -468,11 +472,9 @@ msgstr "बहुवचन रूप मान्य नहीं हैं"
 
 #. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
-#, fuzzy
-#| msgid "Translator"
 msgctxt "person"
 msgid "Translator"
-msgstr "अनुवाद ऐप"
+msgstr "अनुवादक"
 
 #: apps/translations/src/settings.rs
 msgid "Your name and email are saved in files that have a field for the last translator"

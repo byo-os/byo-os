@@ -129,11 +129,9 @@ msgstr "Ayrıntıları Göster"
 
 #. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Free"
 msgctxt "crop"
 msgid "Free"
-msgstr "Boş"
+msgstr "Serbest"
 
 #: apps/video-editor/src/draw.rs
 msgctxt "shape"
@@ -266,8 +264,6 @@ msgid "Fade out"
 msgstr "Kararma"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Normal"
 msgctxt "speed"
 msgid "Normal"
 msgstr "Normal"
@@ -334,22 +330,18 @@ msgid "Format"
 msgstr "Biçim"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "size"
 msgid "Original"
-msgstr "Özgün Öge"
+msgstr "Özgün"
 
 #: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Çözünürlük"
 
 #: apps/video-editor/src/draw.rs
-#, fuzzy
-#| msgid "Original"
 msgctxt "speed"
 msgid "Original"
-msgstr "Özgün Öge"
+msgstr "Özgün"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"

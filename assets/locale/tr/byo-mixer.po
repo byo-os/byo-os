@@ -133,19 +133,17 @@ msgstr "Hedefler"
 #: apps/mixer/src/model.rs
 msgctxt "sound"
 msgid "Left"
-msgstr ""
+msgstr "Sol"
 
 #: apps/mixer/src/model.rs
-#, fuzzy
-#| msgid "Mono"
 msgctxt "sound"
 msgid "Mono"
-msgstr "Tek renk"
+msgstr "Mono"
 
 #: apps/mixer/src/model.rs
 msgctxt "loudspeaker"
 msgid "Center"
-msgstr ""
+msgstr "Orta"
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"

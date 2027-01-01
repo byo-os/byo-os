@@ -120,9 +120,9 @@ msgid "Read"
 msgstr "Letto"
 
 #: apps/mail/src/draw.rs
-msgctxt "state"
+msgctxt "message"
 msgid "Flagged"
-msgstr ""
+msgstr "Contrassegnato"
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
@@ -134,8 +134,6 @@ msgid "Archive"
 msgstr "Archivia"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Junk"
 msgctxt "button"
 msgid "Junk"
 msgstr "Indesiderata"
@@ -285,11 +283,9 @@ msgstr "A: {people}"
 #: apps/mail/src/draw.rs
 msgctxt "button"
 msgid "Read"
-msgstr ""
+msgstr "Letto"
 
 #: apps/mail/src/draw.rs
-#, fuzzy
-#| msgid "Unread"
 msgctxt "button"
 msgid "Unread"
 msgstr "Non letto"
@@ -460,7 +456,7 @@ msgstr "Elenchi"
 #. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
-msgstr "Inserisci"
+msgstr "Inserimento"
 
 #. The people who get an email
 #: apps/mail/src/letter.rs
@@ -797,8 +793,6 @@ msgstr "In passato hai considerato attendibile un certificato diverso. Non conti
 
 #. The text at the end of each email
 #: apps/mail/src/setup.rs
-#, fuzzy
-#| msgid "Signature"
 msgctxt "mail"
 msgid "Signature"
 msgstr "Firma"
@@ -814,6 +808,10 @@ msgstr "La posta di {address} verrà eliminata da questo computer, comprese le m
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Elimina anche la password salvata"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Contrassegnato"
 
 #~ msgid "Junk"
 #~ msgstr "Indesiderata"
