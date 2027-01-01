@@ -1,9 +1,9 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use byo_host_gtk::props::{Line, Props, theme_icons};
+use byo_host_gtk::props::{Line, Props};
+use gtk::glib;
 use gtk::prelude::*;
-use gtk::{gdk, glib};
 
 use super::{Kind, Teller};
 
@@ -139,14 +139,10 @@ fn rows(menu: &gtk::DropDown, shown: Rc<RefCell<Shown>>) -> gtk::SignalListItemF
 
 /// Icons are only for lines that can be chosen, in their order.
 fn icons(lines: &[Line], names: &str) -> Vec<Option<String>> {
-    let theme = gdk::Display::default().map(|d| gtk::IconTheme::for_display(&d));
     let mut names = names.split('\n');
     let icon = |line: &Line| {
         let names = line.value().and_then(|_| names.next())?;
-        let theme = theme.as_ref()?;
-        theme_icons(names)
-            .find(|n| theme.has_icon(n))
-            .map(str::to_owned)
+        super::icon(names)
     };
     lines.iter().map(icon).collect()
 }

@@ -145,14 +145,14 @@ fn place(content: &Content, event: &gdk::Event) -> Option<(f64, f64)> {
     Some((f64::from(point.x()), f64::from(point.y())))
 }
 
-/// A widget of GTK is there, not only something that the engine has us draw.
+/// A widget of GTK is there that takes pointers, not only something that the engine has us draw.
 fn is_on_widget(content: &Content, (x, y): (f64, f64)) -> bool {
     let picked = content.pick(x, y, gtk::PickFlags::DEFAULT);
     let element = picked.and_then(|p| match p.downcast::<ByoElement>() {
         Ok(element) => Some(element),
         Err(other) => other.ancestor(ByoElement::static_type()).and_downcast(),
     });
-    element.is_some_and(|e| e.native_widget().is_some())
+    element.is_some_and(|e| e.native_widget().is_some_and(|n| n.takes_pointers()))
 }
 
 fn button_name(number: u32) -> &'static str {

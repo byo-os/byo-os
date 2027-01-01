@@ -102,6 +102,11 @@ impl Content {
         root.set_parent(self);
     }
 
+    /// The buttons of the window are on top of it, so a toolbar there is its title bar.
+    pub fn is_below_buttons(&self) -> bool {
+        self.parent().is_some_and(|p| p.is::<gtk::Overlay>())
+    }
+
     /// Tells the engine how large it is, if it doesn't know.
     pub fn tell(&self, width: f32, height: f32) {
         let surface = self.native().and_then(|n| n.surface());

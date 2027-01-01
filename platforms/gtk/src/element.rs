@@ -4,7 +4,8 @@ use std::collections::BTreeMap;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use byo_compositor::engine::{Element, Look, Text};
+use byo_compositor::engine::{Element, Look, Text, Widget};
+use byo_host_gtk::props::Props;
 use byo_host_gtk::shapes;
 use gtk::accessible::{Property, State};
 use gtk::prelude::*;
@@ -12,7 +13,7 @@ use gtk::subclass::prelude::*;
 use gtk::{glib, graphene, gsk};
 
 use crate::text::Piece;
-use crate::widgets::Native;
+use crate::widgets::{Native, Slot};
 use crate::{draw, resources, text};
 
 /// Much more than any window, for the direction that nothing is cut off in
@@ -68,6 +69,7 @@ mod imp {
                 return;
             };
             if let Some(native) = &*self.native.borrow() {
+                native.place(&self.obj().slots());
                 native.allocate([data.rect[2], data.rect[3]]);
             }
             let clip = self.clip.borrow();
@@ -328,11 +330,27 @@ fn role(name: &str) -> gtk::AccessibleRole {
     }
 }
 
+/// That of a widget with others in it, which is its element for screen readers. All others have their own.
+fn role_of_widget(widget: &Widget) -> gtk::AccessibleRole {
+    use gtk::AccessibleRole as Role;
+    match widget.name.as_str() {
+        "toolbar" => Role::Toolbar,
+        "button-group" => Role::Group,
+        "source-item" if Props(&widget.props).has("heading") => Role::Heading,
+        "source-item" => Role::ListItem,
+        _ => Role::Generic,
+    }
+}
+
 impl ByoElement {
     pub fn new(element: &Element) -> Self {
         let role = match &element.look {
             Look::Text(_) => gtk::AccessibleRole::Label,
-            _ => role(element.aria.get("role").map_or("", String::as_str)),
+            look => match (element.aria.get("role"), look) {
+                (Some(name), _) => role(name),
+                (None, Look::Widget(widget)) => role_of_widget(widget),
+                _ => role(""),
+            },
         };
         glib::Object::builder()
             .property("accessible-role", role)
@@ -374,6 +392,76 @@ impl ByoElement {
         }
     }
 
+    /// The same for a widget with others in it, whose props say that
+    fn say_widget(&self, widget: &Widget) {
+        let props = Props(&widget.props);
+        let is_row = widget.name == "source-item";
+        if !is_row && !matches!(widget.name.as_str(), "toolbar" | "button-group") {
+            return;
+        }
+        let label = props.get("aria-label").unwrap_or(props.text("label"));
+        self.update_property(&[Property::Label(label)]);
+        self.update_state(&[State::Disabled(props.has("disabled"))]);
+        if !is_row {
+            return;
+        }
+        let more = ["detail", "count", "badge"].map(|name| props.text(name));
+        let more: Vec<&str> = more.into_iter().filter(|m| !m.is_empty()).collect();
+        self.update_property(&[Property::Description(&more.join(", "))]);
+        let can_close = props.has("heading") && props.has("collapsible");
+        self.update_state(&[
+            State::Selected((!props.has("heading")).then(|| props.has("selected"))),
+            State::Expanded(can_close.then(|| !props.has("collapsed"))),
+        ]);
+    }
+
+    /// Those that are directly in it, from the back to the front
+    pub fn inside(&self) -> Vec<ByoElement> {
+        let clip = self.imp().clip.borrow().clone();
+        let mut next = match clip {
+            Some(clip) => clip.first_child(),
+            None => self.first_child(),
+        };
+        let mut all = Vec::new();
+        while let Some(child) = next {
+            next = child.next_sibling();
+            all.extend(child.downcast::<ByoElement>());
+        }
+        all
+    }
+
+    /// The boxes in it that have a name
+    fn slots(&self) -> Vec<Slot> {
+        let slot = |element: ByoElement| {
+            let data = element.imp().data.borrow();
+            let data = data.as_ref()?;
+            Some(Slot {
+                name: data.slot.clone()?,
+                rect: data.rect,
+                is_empty: data.children.is_empty(),
+            })
+        };
+        self.inside().into_iter().filter_map(slot).collect()
+    }
+
+    /// How far it is from the top of its window, if nothing is turned
+    pub fn top(&self) -> f32 {
+        let mut top = 0.0;
+        let mut next: Option<gtk::Widget> = Some(self.clone().upcast());
+        while let Some(widget) = next {
+            if let Some(element) = widget.downcast_ref::<ByoElement>() {
+                top += element
+                    .imp()
+                    .data
+                    .borrow()
+                    .as_ref()
+                    .map_or(0.0, |d| d.rect[1]);
+            }
+            next = widget.parent();
+        }
+        top
+    }
+
     pub fn native_widget(&self) -> Option<Rc<Native>> {
         self.imp().native.borrow().clone()
     }
@@ -406,9 +494,20 @@ impl ByoElement {
         if is_other(&|o| o.is_inert != new.is_inert) {
             self.update_state(&[gtk::accessible::State::Hidden(new.is_inert)]);
         }
-        if is_other(&|o| o.aria != new.aria) {
+        let is_said_anew = is_other(&|o| o.aria != new.aria);
+        if is_said_anew {
             self.say(&new.aria);
         }
+        if let Look::Widget(widget) = &new.look
+            && (is_said_anew || is_other(&|o| o.look != new.look))
+        {
+            self.say_widget(widget);
+        }
+        // What it is in may draw something into it, but only as long as nothing else is there.
+        let is_filled = new.slot.is_some()
+            && is_other(&|o| {
+                o.slot != new.slot || o.children.is_empty() != new.children.is_empty()
+            });
         if let Look::Text(text) = &new.look {
             let content =
                 |o: &Element| matches!(&o.look, Look::Text(t) if t.content == text.content);
@@ -419,7 +518,9 @@ impl ByoElement {
             imp.letters.take();
         }
         imp.data.replace(Some(new));
-        if is_moved && let Some(parent) = self.parent() {
+        if (is_moved || is_filled)
+            && let Some(parent) = self.parent()
+        {
             parent.queue_allocate();
         }
         if is_resized || is_cut {
@@ -450,10 +551,26 @@ impl ByoElement {
             if new.widget.parent().is_some() {
                 new.widget.unparent();
             }
-            new.widget.set_parent(self);
+            // It is behind all that is in it.
+            new.widget.insert_after(self, None::<&gtk::Widget>);
+            if !new.takes_pointers() {
+                self.watch_pointer(new);
+            }
         }
         imp.native.replace(native);
         self.queue_allocate();
+    }
+
+    /// The pointer is also on a widget that doesn't take it while it is on something in there, such as a button at the end of a row.
+    fn watch_pointer(&self, native: &Rc<Native>) {
+        let motion = gtk::EventControllerMotion::new();
+        let native = Rc::downgrade(native);
+        motion.connect_contains_pointer_notify(move |motion| {
+            if let Some(native) = native.upgrade() {
+                native.hover(motion.contains_pointer());
+            }
+        });
+        self.add_controller(motion);
     }
 
     /// Puts these into it, from the back to the front, and nothing else.
@@ -479,6 +596,10 @@ impl ByoElement {
             (_, old) => old,
         };
         imp.clip.replace(clip.clone());
+        let mut last = match &clip {
+            Some(_) => None,
+            None => self.native_widget().map(|n| n.widget.clone()),
+        };
         let holder: gtk::Widget = match clip {
             Some(clip) => {
                 release(self.upcast_ref(), None);
@@ -486,7 +607,6 @@ impl ByoElement {
             }
             None => self.clone().upcast(),
         };
-        let mut last: Option<gtk::Widget> = None;
         for child in wanted {
             let child: &gtk::Widget = child.upcast_ref();
             let parent = child.parent();

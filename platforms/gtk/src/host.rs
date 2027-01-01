@@ -198,6 +198,10 @@ impl Host {
                 widgets::key(&key.key);
             }
         }
+        let headers = widgets::settle();
+        for window in self.windows.values() {
+            window.set_has_header(headers.contains(&window.content));
+        }
         widgets::tidy();
         widgets::show_rings();
         for id in frame.unused {
@@ -237,9 +241,12 @@ impl Host {
                 _ => None,
             };
             if let Some(native) = &native {
-                native.widget.set_can_target(!element.is_inert);
+                native
+                    .widget
+                    .set_can_target(native.takes_pointers() && !element.is_inert);
             }
             inside.push((widget.clone(), element.children.clone()));
+            widgets::note(id, &widget, &element.look);
             widget.set(element);
             widget.set_native(native);
         }

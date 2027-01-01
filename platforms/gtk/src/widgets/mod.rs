@@ -1,11 +1,13 @@
 //! Real widgets of GTK and Adwaita for those in `platforms/WIDGETS.md`
 
+mod bars;
 mod button;
 mod checks;
 mod choices;
 mod progress;
 mod select;
 mod slider;
+mod source_item;
 mod stepper;
 
 use std::cell::{Cell, RefCell};
@@ -13,15 +15,17 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use byo_compositor::engine::{Asking, Input, Measured, NodeId, Widget, Widgets};
-use byo_host_gtk::props::Props;
+use byo_host_gtk::props::{self, Props};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use crate::content::Content;
 use crate::inbox;
 
+pub use bars::{note, settle};
+
 /// All that this host has, for `types`
-pub const TYPES: [&str; 11] = [
+pub const TYPES: [&str; 14] = [
     "window",
     "menu-button",
     "button",
@@ -33,9 +37,12 @@ pub const TYPES: [&str; 11] = [
     "slider",
     "stepper",
     "progress-bar",
+    "toolbar",
+    "button-group",
+    "source-item",
 ];
 
-/// Sizes that Adwaita has no classes for
+/// Sizes that Adwaita has no classes for, and what it only does for its own containers
 const STYLE: &str = "
 .byo-window-buttons { margin: 6px; }
 button.byo-sm, .byo-sm button { min-height: 20px; padding: 2px 8px; font-size: smaller; }
@@ -47,6 +54,16 @@ button.image-button.byo-lg { min-width: 30px; padding: 6px; }
 button.image-button.byo-xl { min-width: 36px; padding: 8px; }
 label.byo-sm, .byo-sm:not(button) > label { font-size: smaller; }
 label.byo-xl, .byo-xl:not(button) > label { font-size: larger; }
+.toolbar.byo-bar { padding: 0; }
+.byo-header, .byo-window-buttons { transition: filter 200ms ease-out; }
+.byo-header:backdrop, .byo-has-header .byo-window-buttons:backdrop { filter: opacity(0.5); }
+button.osd.byo-tool { min-width: 24px; min-height: 24px; }
+.linked button.byo-middle { border-radius: 0; margin-left: -1px; }
+.linked button.byo-last:dir(ltr), .linked button.byo-first:dir(rtl) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+.linked button.byo-first:dir(ltr), .linked button.byo-last:dir(rtl) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.byo-row, .byo-row > row { min-height: 0; margin: 0; padding: 0; }
+.byo-row > row.byo-over { box-shadow: inset 0 0 0 2px @accent_bg_color; }
+.byo-badge { min-width: 8px; padding: 1px 5px; border-radius: 9999px; background-color: @accent_bg_color; color: @accent_fg_color; }
 ";
 
 /// What GTK writes its own labels in, such as `Cantarell` of `Cantarell 11`
@@ -67,6 +84,24 @@ pub fn load_style() {
         &provider,
         gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
     );
+}
+
+/// How large icons in buttons and rows are, as in all of GTK
+const ICON: i32 = 16;
+
+/// The name of the icon that the theme of the desktop has for one of these
+fn icon(names: &str) -> Option<String> {
+    let theme = gtk::IconTheme::for_display(&gdk::Display::default()?);
+    props::theme_icons(names)
+        .into_iter()
+        .find(|name| theme.has_icon(name))
+}
+
+fn set_class(widget: &impl IsA<gtk::Widget>, class: &str, is_on: bool) {
+    match is_on {
+        true => widget.add_css_class(class),
+        false => widget.remove_css_class(class),
+    }
 }
 
 /// What a widget tells the daemon that it is from
@@ -103,6 +138,15 @@ impl Teller {
     }
 }
 
+/// A box that our layout has reserved in a widget
+pub struct Slot {
+    pub name: String,
+    /// `x y width height` in the widget
+    pub rect: [f32; 4],
+    /// The app has put nothing into it.
+    pub is_empty: bool,
+}
+
 /// One of the widgets
 trait Kind {
     fn widget(&self) -> gtk::Widget;
@@ -131,6 +175,22 @@ trait Kind {
     /// How narrow it can be, if its label isn't cut off then
     fn min_width(&self) -> Option<i32> {
         None
+    }
+
+    /// Whether GTK gives it what people do with pointers. Otherwise, the engine gets that, as if we had drawn it.
+    fn takes_pointers(&self) -> bool {
+        true
+    }
+
+    /// The pointer is on its element, or not any more. Only those hear it that don't take pointers.
+    fn hover(&self, _is_over: bool) {}
+
+    /// Where the boxes in it are
+    fn place(&self, _slots: &[Slot]) {}
+
+    /// What it needs around others that are in it: top, right, bottom and left
+    fn insets(&self) -> [f32; 4] {
+        [0.0; 4]
     }
 }
 
@@ -163,6 +223,8 @@ fn make(node: NodeId, name: &str) -> Option<Native> {
         "slider" => Box::new(slider::Slider::new(&teller)),
         "stepper" => Box::new(stepper::Stepper::new(&teller)),
         "progress-bar" => Box::new(progress::Progress::new()),
+        "button-group" => Box::new(bars::Group::new()),
+        "source-item" => Box::new(source_item::SourceItem::new()),
         _ => {
             eprintln!("byo-host-gtk: there is no widget {name}");
             return None;
@@ -180,6 +242,9 @@ fn make(node: NodeId, name: &str) -> Option<Native> {
 
 /// The widget of a node, which now shows what its props say
 fn updated(node: NodeId, name: &str, props: Props) -> Option<Rc<Native>> {
+    if bars::is_only_style(name) {
+        return None;
+    }
     let known = NATIVES.with_borrow(|all| all.get(&node).cloned());
     let native = match known.filter(|n| n.name == name) {
         Some(native) => native,
@@ -243,6 +308,17 @@ impl Native {
             named.update_property(&[gtk::accessible::Property::Label(label)]);
         }
         self.teller.is_quiet.set(false);
+        // With a label next to it, one can do without.
+        let needs_it = self.name == "source-item"
+            || self.name == "button" && (props.has("toolbar") || props.text("label").is_empty());
+        if let Some(names) = props.get("icon").filter(|i| needs_it && !i.is_empty())
+            && !props.has("drawn-icon")
+            && icon(names).is_none()
+        {
+            let size = ICON.to_string();
+            self.teller
+                .tell("no-icon", &[("icon", names), ("size", &size)]);
+        }
     }
 
     /// The ring is where the engine has the focus. All keys go there, so what GTK thinks only matters to screen readers.
@@ -287,8 +363,20 @@ impl Native {
             width: width as f32,
             height: height as f32,
             min_width: self.kind.min_width().map(|w| w.max(least) as f32),
-            insets: [0.0; 4],
+            insets: self.kind.insets(),
         }
+    }
+
+    pub fn takes_pointers(&self) -> bool {
+        self.kind.takes_pointers()
+    }
+
+    pub fn hover(&self, is_over: bool) {
+        self.kind.hover(is_over);
+    }
+
+    pub fn place(&self, slots: &[Slot]) {
+        self.kind.place(slots);
     }
 }
 

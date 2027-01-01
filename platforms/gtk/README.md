@@ -15,7 +15,7 @@ cargo build -p byo-host-gtk --features gtk
 | `window.rs`, `content.rs` | An `AdwWindow` for each window, with its title bar, and what is below it |
 | `element.rs`, `draw.rs`, `text.rs` | A widget for each element, which places what is in it, and draws itself with GSK |
 | `input.rs`, `keys.rs` | Pointers, fingers and keys |
-| `widgets/` | The controls, one file for each kind |
+| `widgets/` | The controls, one file for each kind. `bars.rs` has the styles of toolbars and groups of buttons, and `source_item.rs` the rows of sidebars |
 | `shapes.rs`, `outlines.rs`, `props.rs` | What can be tested without a display |
 | `shot.rs` | `BYO_HOST_SHOT` |
 
@@ -24,6 +24,9 @@ cargo build -p byo-host-gtk --features gtk
   or the scale change.
 - **Input** is caught on its way down. A widget gets the buttons and fingers that go down on it. The engine gets all others, all scrolling and all keys, and also knows where the pointer is over a widget.
 - **The focus** is the engine's. GTK's is put on the same widget for screen readers, and the ring is shown for as long as the engine says so.
+- **Toolbars** are elements with style classes, without a widget of their own, as header bars have no background. One at the top of a window with `decorations=overlay` is its title bar: it is faint while another window is in use,
+  like the buttons of the window. Moving the window and pressing twice is up to `byo-windows`. How high title bars are is measured, and told as `toolbar-size` and `tool-size` of the palette.
+- **Icons** are the symbolic ones of the theme, if it has them, and then those in colors. Without any, a button has words, and a row of a sidebar only its space.
 - A window is shown once something is in it. With `decorations=overlay`, only the buttons are on top of the content, and `Covered` says how large they are.
 - `BYO_HOST_SHOT=<path.png>` saves a picture of the first window once nothing has changed for 700 ms, or after 10 seconds if something always moves. With `BYO_HOST_SHOT_EXIT=1`, that is the end.
 
@@ -32,4 +35,5 @@ cargo build -p byo-host-gtk --features gtk
 - GTK can't limit how large a window gets, so `max` does nothing.
 - Wayland doesn't say whether a window is minimized, so that only comes with X11.
 - A `GtkScale` is only filled from its start. A slider with another `from` isn't filled, and has a line there.
+- Pressing a title bar twice does what our settings say, not `gtk-titlebar-double-click`.
 - In the menu of a `select`, only `icons` that the theme has are shown, no pictures such as `$img(3)`.

@@ -55,11 +55,26 @@ impl<'a> Props<'a> {
     }
 }
 
-/// The names that a freedesktop icon theme can have, of all in the name of an `icon`
-pub fn theme_icons(names: &str) -> impl Iterator<Item = &str> {
-    names
-        .split_whitespace()
-        .filter_map(|n| n.strip_prefix("fd:"))
+/// What arrows are called in a freedesktop icon theme, for apps that don't say that
+fn arrow(name: &str) -> Option<&'static str> {
+    match name {
+        "sf:chevron.left" | "sf:arrow.left" => Some("go-previous"),
+        "sf:chevron.right" | "sf:arrow.right" => Some("go-next"),
+        _ => None,
+    }
+}
+
+/// The names that a freedesktop icon theme can have, of all in the name of an `icon`, the best first. Symbols in the color of the text
+/// are, as GNOME has those on its controls.
+pub fn theme_icons(names: &str) -> Vec<String> {
+    let all: Vec<&str> = names.split_whitespace().collect();
+    let own = all.iter().filter_map(|n| n.strip_prefix("fd:"));
+    let arrows = all.iter().filter_map(|n| -> Option<&str> { arrow(n) });
+    let all: Vec<&str> = own.chain(arrows).collect();
+    let symbolic = all.iter().map(|n| n.trim_end_matches("-symbolic"));
+    let symbolic = symbolic.map(|n| format!("{n}-symbolic"));
+    let others = all.iter().filter(|n| !n.ends_with("-symbolic"));
+    symbolic.chain(others.map(|n| (*n).to_owned())).collect()
 }
 
 /// How many digits a number has after its point. More than 6 only come from how computers count.
@@ -132,7 +147,18 @@ mod tests {
 
     #[test]
     fn names_of_icons() {
-        let names: Vec<&str> = theme_icons("sf:xmark fd:window-close fd:close").collect();
-        assert_eq!(names, ["window-close", "close"]);
+        let names = theme_icons("sf:xmark fd:window-close fd:close");
+        let wanted = [
+            "window-close-symbolic",
+            "close-symbolic",
+            "window-close",
+            "close",
+        ];
+        assert_eq!(names, wanted);
+        assert_eq!(theme_icons("fd:a-symbolic"), ["a-symbolic"]);
+        let first = theme_icons("fd:a-symbolic fd:b");
+        assert_eq!(first, ["a-symbolic", "b-symbolic", "b"]);
+        let back = theme_icons("sf:chevron.left");
+        assert_eq!(back, ["go-previous-symbolic", "go-previous"]);
     }
 }

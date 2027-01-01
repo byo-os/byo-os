@@ -207,6 +207,14 @@ impl Window {
         self.window.present();
     }
 
+    /// Whether a toolbar is next to its buttons. Both are faint then while another window is in use, as title bars are.
+    pub fn set_has_header(&self, has_header: bool) {
+        match has_header {
+            true => self.window.add_css_class("byo-has-header"),
+            false => self.window.remove_css_class("byo-has-header"),
+        }
+    }
+
     pub fn is_shown(&self) -> bool {
         self.is_shown
     }
@@ -270,7 +278,6 @@ fn tell_state(window: NodeId, state: gdk::ToplevelState, told: &Cell<[bool; 3]>)
     }
 }
 
-/// How much of the top the buttons of an `overlay` need, with the space around them
 /// The button with the menus of the app, as in other programs of GNOME. What opens there isn't ours.
 fn menu_button(content: &Content) -> gtk::Button {
     let button = gtk::Button::from_icon_name("open-menu-symbolic");
@@ -292,6 +299,7 @@ fn menu_button(content: &Content) -> gtk::Button {
     button
 }
 
+/// How much of the top the buttons of an `overlay` need, with the space around them
 fn tell_covered(window: NodeId, left: &gtk::Box, right: &gtk::Box) {
     let size = |buttons: &gtk::Box| {
         let children = buttons.observe_children();
