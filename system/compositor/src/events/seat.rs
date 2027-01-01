@@ -251,7 +251,6 @@ impl Seats {
     }
 
     /// What has the focus of a seat
-
     pub fn focus_of(&self, seat: &str) -> Option<&str> {
         Some(&self.seats.get(seat)?.focus.last()?.target)
     }
