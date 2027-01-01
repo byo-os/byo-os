@@ -416,35 +416,6 @@ impl Calendar {
         }
         all
     }
-
-    /// How much is due today, next to what the icon always has
-    fn reminders_icon(ask: &Ask, answers: &Answers) -> Timeline {
-        let today = ask.time().date().to_string();
-        let all = rows(answers.first().map_or(&[], |a| a), ["ids", "dues"]);
-        let due = all
-            .iter()
-            .filter(|[_, due]| !due.is_empty() && due[..10.min(due.len())] <= *today)
-            .count();
-        Timeline::new().at(ask.now, "bg-linear-to-b from-[#ffffff] to-[#e9ecf3]", |page| {
-            page.view("lines", "w-full h-full flex-col justify-center gap-[11px] px-[18px]", |page| {
-                for (i, color) in ["#3478f6", "#ff9500", "#34c759"].into_iter().enumerate() {
-                    page.view(&format!("line-{i}"), "w-full flex-row items-center gap-[10px]", |page| {
-                        let is_done = i >= due.min(3);
-                        let inside = if is_done { format!("bg-[{color}]") } else { String::new() };
-                        let class = format!("w-[20px] h-[20px] shrink-0 rounded-full border-[3px] border-[{color}] {inside}");
-                        page.view(&format!("line-{i}-dot"), &class, |_| ());
-                        page.view(&format!("line-{i}-text"), "flex-1 h-[7px] rounded-full bg-[#c3c9d6]", |_| ());
-                    });
-                }
-            });
-            if due > 0 {
-                let class = "absolute right-[8px] bottom-[8px] h-[40px] min-w-[40px] px-[8px] rounded-full bg-[#e0342c] flex-row items-center justify-center";
-                page.view("due", class, |page| {
-                    page.text("due-count", &due.min(99).to_string(), "text-[26px] leading-none font-bold text-white");
-                });
-            }
-        })
-    }
 }
 
 impl Provider for Calendar {
@@ -456,7 +427,7 @@ impl Provider for Calendar {
     fn questions(&mut self, ask: &Ask, _: &ObjectTree) -> Vec<Question> {
         let today = ask.time().date();
         match &*ask.kind {
-            "reminders" | "reminders-icon" => vec![Question::new("reminders", SERVICE, vec![])],
+            "reminders" => vec![Question::new("reminders", SERVICE, vec![])],
             "day-icon" => Vec::new(),
             "month" if !ask.is(Size::Large) => Vec::new(),
             kind => {
@@ -475,7 +446,6 @@ impl Provider for Calendar {
             "month" => Self::month(ask, &events(answers, tree)),
             "reminders" => Self::reminders(ask, tree, answers),
             "day-icon" => Self::day_icon(ask),
-            "reminders-icon" => Self::reminders_icon(ask, answers),
             _ => Self::next(ask, &events(answers, tree)),
         }
     }

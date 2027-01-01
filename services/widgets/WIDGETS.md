@@ -183,8 +183,7 @@ the app doesn't run. An app that runs can have another one meanwhile:
 ```
 
 An app can only do that for itself. Settings > Appearance can turn all of them off, which is `live-icons` in the domain [`widgets`](../settings/SETTINGS.md).
-There are icons for Calendar,
-Reminders, Weather, Task Manager (while it runs), and the clocks of GNOME and KDE.
+There are icons for Calendar, Weather, Task Manager (while it runs), and the clocks of GNOME and KDE.
 
 ## Live activities
 
