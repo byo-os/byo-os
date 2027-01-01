@@ -265,8 +265,11 @@ jobs:
             powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
           }
           is_good=true
-          ls -la target/native/winui/gallery target/native/winui/gallery/bin
-          (cd target/native/winui/gallery && BYO_CONFIG=system.toml timeout 10 bin/byo-orchestrator.exe) 2>&1 | head -n 40; echo "ended with ${PIPESTATUS[*]}"
+          cd target/native/winui/gallery
+          for one in byo-orchestrator byo-attach byo-host-winui byo-text; do
+            /c/mingw64/bin/gdb -q -batch -ex "set width 200" -ex run -ex bt -ex "info registers" -ex "x/12i \$pc-24" -ex "info files" bin/$one.exe 2>&1 < /dev/null | tail -n 90 || true
+          done
+          cd -
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             # With two slashes, the shell doesn't make a path of it.
