@@ -11,7 +11,7 @@
 
 #include <cmath>
 
-const char *const Widget::TYPES = "window button checkbox radio-group segmented tabs select slider stepper progress-bar "
+const char *const Widget::TYPES = "window button checkbox radio-group segmented tabs select slider stepper progress-bar scroll-bar "
                                   "toolbar button-group source-item list-item text-frame menu menu-bar alert file-dialog";
 
 namespace {
@@ -43,6 +43,7 @@ std::unique_ptr<Widget> Widget::make(const WidgetLook &look, NodeId id, WidgetHo
         {QStringLiteral("select"), makeSelect},
         {QStringLiteral("slider"), makeSlider},
         {QStringLiteral("stepper"), makeStepper},
+        {QStringLiteral("scroll-bar"), makeScrollBar},
         {QStringLiteral("progress-bar"), makeProgressBar},
         {QStringLiteral("text-frame"), makeTextFrame},
     };

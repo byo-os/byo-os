@@ -19,6 +19,10 @@ pub struct Held {
     pub is_inside: bool,
     /// Its value follows the pointer.
     pub is_dragging: bool,
+    /// How, if it is the thumb of a scroll bar
+    grip: Option<scroll_bar::Grip>,
+    /// Where the pointer is, in the window
+    at: (f32, f32),
     /// It has done what it does already.
     is_done: bool,
     /// When it does that again
@@ -87,7 +91,8 @@ impl Widgets {
 
     /// The pointer is there now, over this one or none.
     pub fn moved(&mut self, around: &Around, over: Option<NodeId>, at: (f32, f32)) -> Vec<Said> {
-        if let Some(held) = &self.held {
+        if let Some(held) = &mut self.held {
+            held.at = at;
             let (id, part, is_dragging) = (held.id, held.part, held.is_dragging);
             if is_dragging {
                 return self.drag(around, id, at);
@@ -149,17 +154,21 @@ impl Widgets {
         if widget.name == "select" {
             return vec![Said::Menu(id)];
         }
+        let is_thumb = widget.name == "scroll-bar" && part == scroll_bar::THUMB;
+        let grip = self.with(around, id, at, scroll_bar::grip);
         let mut held = Held {
             id,
             part,
             is_inside: true,
-            is_dragging: widget.name == "slider",
+            is_dragging: widget.name == "slider" || is_thumb,
+            grip: grip.filter(|_| is_thumb),
+            at,
             is_done: false,
             again: None,
         };
         let mut said = Vec::new();
         match widget.name.as_str() {
-            "stepper" => {
+            "stepper" | "scroll-bar" if !is_thumb => {
                 said = self.step(around, id, part);
                 held.is_done = true;
                 held.again = Some(Instant::now() + FIRST);
@@ -241,7 +250,11 @@ impl Widgets {
     }
 
     fn drag(&mut self, around: &Around, id: NodeId, at: (f32, f32)) -> Vec<Said> {
-        let value = self.with(around, id, at, |d, x, _| slider::value_at(d, x));
+        let grip = self.held.as_ref().and_then(|held| held.grip);
+        let value = self.with(around, id, at, |d, x, y| match grip {
+            Some(grip) => scroll_bar::value_at(d, grip, x, y),
+            None => slider::value_at(d, x),
+        });
         let Some(value) = value.map(|v| v.to_string()) else {
             return Vec::new();
         };
@@ -264,7 +277,11 @@ impl Widgets {
     }
 
     fn step(&mut self, around: &Around, id: NodeId, part: usize) -> Vec<Said> {
-        let next = self.with(around, id, (0.0, 0.0), |d, _, _| stepper::next(d, part));
+        let is_bar = around.scene.widget(id).map(|w| w.name.as_str()) == Some("scroll-bar");
+        let next = self.with(around, id, (0.0, 0.0), |d, _, _| match is_bar {
+            true => scroll_bar::next(d, part),
+            false => stepper::next(d, part),
+        });
         match next.flatten() {
             Some(value) => self.choose(id, value.to_string()),
             None => Vec::new(),
@@ -286,7 +303,9 @@ impl Widgets {
             return Vec::new();
         }
         held.again = Some(now + NEXT);
-        let (id, part, is_inside) = (held.id, held.part, held.is_inside);
+        let (id, part, at, is_inside) = (held.id, held.part, held.at, held.is_inside);
+        // The thumb of a scroll bar stops below the pointer.
+        let is_inside = is_inside && self.part_at(around, id, at) == Some(part);
         match is_inside {
             true => self.step(around, id, part),
             false => Vec::new(),

@@ -41,6 +41,7 @@ add_executable(byo-qt
     src/widgets/frame.cpp
     src/widgets/options.cpp
     src/widgets/progress.cpp
+    src/widgets/scrollbar.cpp
     src/widgets/select.cpp
     src/widgets/slider.cpp
     src/widgets/source.cpp

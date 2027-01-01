@@ -83,6 +83,7 @@ void addSizes(QJsonObject &all)
     put("toolbar-padding", around, 0, 24);
     put("tool-size", tool.height(), 18, 44);
     put("tool-wide-size", tool.width(), 20, 56);
+    put("scroll-bar-padding", QApplication::style()->pixelMetric(QStyle::PM_ScrollBarExtent), 8, 32);
     put("tool-padding", QApplication::style()->pixelMetric(QStyle::PM_ToolBarItemSpacing), 0, 16);
 }
 

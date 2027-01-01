@@ -25,6 +25,7 @@ pub enum Class {
     Combobox,
     Trackbar,
     Spin,
+    ScrollBar,
     Edit,
     Progress,
     Toolbar,
@@ -38,12 +39,14 @@ impl Class {
             (Self::Button, true) => "DarkMode_Explorer::Button",
             (Self::Combobox, true) => "DarkMode_CFD::Combobox",
             (Self::Spin, true) => "DarkMode_Explorer::Spin",
+            (Self::ScrollBar, true) => "DarkMode_Explorer::ScrollBar",
             (Self::Edit, true) => "DarkMode_CFD::Edit",
             (Self::TreeView, true) => "DarkMode_Explorer::TreeView",
             (Self::Button, _) => "Button",
             (Self::Combobox, _) => "Combobox",
             (Self::Trackbar, _) => "Trackbar",
             (Self::Spin, _) => "Spin",
+            (Self::ScrollBar, _) => "ScrollBar",
             (Self::Edit, _) => "Edit",
             (Self::Progress, _) => "Progress",
             (Self::Toolbar, _) => "Toolbar",
@@ -633,6 +636,29 @@ fn classic(context: HDC, rect: *mut RECT, class: Class, part: i32, state: i32) {
                 };
                 frame(DFC_SCROLL, way | pushed(state == 3));
             }
+            (Class::ScrollBar, 1) => {
+                let (way, state) = match state {
+                    17.. => (state - 17, 1),
+                    _ => ((state - 1) / 4, (state - 1) % 4 + 1),
+                };
+                let way = match way {
+                    0 => DFCS_SCROLLUP,
+                    1 => DFCS_SCROLLDOWN,
+                    2 => DFCS_SCROLLLEFT,
+                    _ => DFCS_SCROLLRIGHT,
+                };
+                let off = if state == 4 {
+                    DFCS_INACTIVE
+                } else {
+                    DFCS_STATE(0)
+                };
+                frame(DFC_SCROLL, way | pushed(state == 3) | off);
+            }
+            (Class::ScrollBar, 2 | 3) => {
+                fill(COLOR_BTNFACE);
+                edge(EDGE_RAISED);
+            }
+            (Class::ScrollBar, _) => fill(COLOR_SCROLLBAR),
             (Class::Combobox | Class::Edit, _) => {
                 fill(COLOR_WINDOW);
                 edge(EDGE_SUNKEN);

@@ -8,7 +8,7 @@ use byo::protocol::{EventKind, MessageKind, Prop};
 use byo::{byo_read_props, byo_write};
 use tracing::debug;
 
-use crate::expand::{page_step, patch_scrollbar_state};
+use crate::expand::page_step;
 use crate::fit::Step;
 use crate::refresh::Pull;
 use crate::state::{ControlKind, ControlState, Daemon, KindState};
@@ -146,13 +146,13 @@ pub fn emit_scrollbar_patches_and_timers<W: io::Write>(
         && let Some(qid) = &axes.sb_y_qid
         && let Some(sb_state) = daemon.get(qid)
     {
-        patch_scrollbar_state(em, sb_state)?;
+        emit_visual_patch(em, sb_state)?;
     }
     if axes.scroll_x_enabled
         && let Some(qid) = &axes.sb_x_qid
         && let Some(sb_state) = daemon.get(qid)
     {
-        patch_scrollbar_state(em, sb_state)?;
+        emit_visual_patch(em, sb_state)?;
     }
     if let Some(timer_id) = &axes.fade_y_timer {
         byo_write!(em, +timer {timer_id.as_str()} delay=2000)?;

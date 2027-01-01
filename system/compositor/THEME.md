@@ -100,7 +100,7 @@ These have names as well, so that controls look alike wherever they come from:
 | `p-sidebar`, `px-side-item` | around the list at the side of a window, and in each of its lines |
 | `p-list`, `px-tab`, `px-card`, `px-status` | around what is in a list, and in a tab, a card, and the line at the bottom of a window |
 | `p-page`, `p-dialog`, `gap-stack` | around all that is in a window or a dialog, and between things below each other, such as a title and its card |
-| `pl-document-tab`, `p-switcher`, `px-switcher-item`, `pl-shortcut`, `inset-tool-back` | a tab with a document, the switcher and a window in it, before the keys in a menu, and around what is behind a button in a group |
+| `pl-document-tab`, `p-switcher`, `px-switcher-item`, `pl-shortcut`, `inset-tool-back`, `w-scroll-bar` | a tab with a document, the switcher and a window in it, before the keys in a menu, around what is behind a button in a group, and what a scroll bar takes from what scrolls |
 | `gap-buttons` | between the buttons of a dialog |
 | `h-toolbar`, `h-toolbar-md`, `h-toolbar-sm` | toolbars: 52, 48 and 44 px. Usually as `h-safe-top-or-toolbar` |
 | `h-tool`, `w-tool-wide`, `h-tool-field`, `h-document-bar`, `h-document-tab`, `h-list-header` | what is in toolbars, a button in a group, a field there, the tabs of documents and the bar around them, and the names of columns. None of these grow with `text-scale` |

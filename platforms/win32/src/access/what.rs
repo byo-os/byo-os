@@ -56,6 +56,7 @@ impl Is {
             "button" => Self::Button,
             "checkbox" => Self::Checkbox,
             "select" => Self::Select,
+            "scroll-bar" => Self::ScrollBar,
             "slider" => Self::Slider,
             "stepper" => Self::Stepper,
             "progress-bar" => Self::Progress,

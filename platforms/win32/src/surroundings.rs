@@ -7,6 +7,8 @@ use windows::Win32::Graphics::Gdi::{
     COLOR_BTNFACE, COLOR_INFOBK, COLOR_INFOTEXT, COLOR_WINDOW, COLOR_WINDOWTEXT,
 };
 use windows::Win32::System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RegGetValueW};
+use windows::Win32::UI::HiDpi::GetSystemMetricsForDpi;
+use windows::Win32::UI::WindowsAndMessaging::SM_CXVSCROLL;
 use windows::core::PCWSTR;
 
 use crate::theme::{font_family, font_size, system, wide};
@@ -65,6 +67,9 @@ fn palette(is_dark: bool) -> BTreeMap<String, String> {
         .collect();
     all.extend(font_family().map(|font| ("font".to_owned(), font)));
     all.extend(font_size().map(|size| ("font-size".to_owned(), size.to_string())));
+    // SAFETY: this only reads a number, for a screen with the usual size.
+    let bar = unsafe { GetSystemMetricsForDpi(SM_CXVSCROLL, 96) };
+    all.insert("scroll-bar-padding".to_owned(), bar.to_string());
     all
 }
 

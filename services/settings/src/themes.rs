@@ -252,7 +252,7 @@ const TOLD: [&str; 12] = [
 ];
 
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 52] = [
+const SIZES: [(&str, f64, f64); 53] = [
     ("font-weight", 300.0, 500.0),
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
@@ -294,6 +294,7 @@ const SIZES: [(&str, f64, f64); 52] = [
     ("switcher-item-padding", 2.0, 16.0),
     ("shortcut-padding", 8.0, 32.0),
     ("tool-back-padding", 0.0, 8.0),
+    ("scroll-bar-padding", 8.0, 32.0),
     ("toolbar-size", 28.0, 72.0),
     ("toolbar-md-size", 28.0, 72.0),
     ("toolbar-sm-size", 28.0, 72.0),

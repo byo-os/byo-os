@@ -132,7 +132,7 @@ fn themes_can_want_other_scroll_bars() {
     assert_eq!(out, "", "nothing has changed");
     let out = t.send("@appearance settings:look scroll-bars=always scroll-arrows");
     has(&out, "@view app_-s-viewport");
-    has(&out, "mr-4");
+    has(&out, "mr-scroll-bar");
     has(&out, "@scrollbar app_-s-scrollbar-y style=classic arrows");
     let bar = "controls:app_-s-scrollbar-y kind=scrollbar style=classic scroll-position=0";
     let out = t.send(&format!("?expand 2 {bar} arrows"));
@@ -155,14 +155,14 @@ fn themes_can_want_other_scroll_bars() {
     // Without the theme, all is as before.
     let out = t.send("@appearance settings:look ~scroll-bars ~scroll-arrows");
     has(&out, "@scrollbar app_-s-scrollbar-y style=modern ~arrows");
-    has_not(&out, "mr-4");
+    has_not(&out, "mr-scroll-bar");
     // At the other side
     let out = t.send("@appearance settings:look scroll-bars=always scroll-bar-side=left");
-    has(&out, "ml-4");
+    has(&out, "ml-scroll-bar");
     has(&out, "style=classic ~arrows mirrored");
     let bar = "controls:app_-s-scrollbar-y kind=scrollbar style=classic scroll-position=0";
     let out = t.send(&format!("?expand 3 {bar} mirrored"));
-    has(&out, "absolute left-0 top-0 bottom-0 w-4");
+    has(&out, "absolute left-0 top-0 bottom-0 w-scroll-bar");
     let out = t.send("@appearance settings:look ~scroll-bars ~scroll-bar-side");
     has(&out, "style=modern ~arrows ~mirrored");
 }
@@ -236,12 +236,15 @@ fn bars_go_away_if_all_fits() {
     t.send("+appearance settings:look scroll-bars=always");
     let out = t.send("?expand 0 app:s kind=scroll-view");
     has(&out, " away");
-    has_not(&out, "mr-4");
+    has_not(&out, "mr-scroll-bar");
     let bar = "?expand 1 controls:app_-s-scrollbar-y kind=scrollbar style=classic";
-    has(&t.send(&format!("{bar} away")), "skin-scroll-bar hidden\"");
+    has(
+        &t.send(&format!("{bar} away")),
+        "w-scroll-bar hidden pointer-events-none",
+    );
     let size = "!resize 0 app_-s-viewport width=100 height=100 content-width=100";
     let out = t.send(&format!("{size} content-height=1000"));
-    has(&out, "mr-4");
+    has(&out, "mr-scroll-bar");
     has(&out, "~away");
     // It waits before that is taken back.
     let out = t.send(&format!("{size} content-height=90"));
@@ -249,7 +252,7 @@ fn bars_go_away_if_all_fits() {
     has_not(&out, "@view app_-s-viewport");
     let out = t.send("!fire 0 app_-s-bars");
     has(&out, "@view app_-s-viewport");
-    has_not(&out, "mr-4");
+    has_not(&out, "mr-scroll-bar");
     has(&out, "@scrollbar app_-s-scrollbar-y style=classic");
     has(&out, " away");
     has(&t.send(bar), "skin-scroll-bar\"");
@@ -264,13 +267,13 @@ fn bars_wait_in_windows_as_high_as_their_content() {
     let size = "!resize 0 app_-s-viewport width=100 content-width=100 content-height=200";
     let out = t.send(&format!("{size} height=100"));
     has(&out, "+timer app_-s-bars delay=150");
-    has_not(&out, "mr-4");
+    has_not(&out, "mr-scroll-bar");
     // It did.
     t.send(&format!("{size} height=200"));
-    has_not(&t.send("!fire 0 app_-s-bars"), "mr-4");
+    has_not(&t.send("!fire 0 app_-s-bars"), "mr-scroll-bar");
     // It can't.
     has(&t.send(&format!("{size} height=150")), "+timer app_-s-bars");
-    has(&t.send("!fire 0 app_-s-bars"), "mr-4");
+    has(&t.send("!fire 0 app_-s-bars"), "mr-scroll-bar");
 }
 
 #[test]

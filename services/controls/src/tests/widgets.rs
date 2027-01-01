@@ -217,6 +217,31 @@ fn a_select() {
 }
 
 #[test]
+fn a_scroll_bar() {
+    let mut t = Test::new();
+    t.send("+native-widgets host:w types=scroll-bar");
+    // One on top of the content is ours.
+    let bar = "?expand 0 controls:app_-s-scrollbar-y kind=scrollbar direction=vertical";
+    has_not(&t.send(bar), "widget=");
+    t.send("+appearance settings:look scroll-bars=always");
+    t.send("?expand 0 app:s kind=scroll-view");
+    let root = "controls_-app_-s-scrollbar-y-root";
+    let out = t.send(&format!("{bar} style=classic away"));
+    has(&out, &format!("+native {root} widget=scroll-bar"));
+    has(&out, "w-scroll-bar hidden");
+    t.send(&format!("{bar} style=classic"));
+    let size = "!resize 0 app_-s-viewport width=100 height=100 content-width=100";
+    let out = t.send(&format!("{size} content-height=1000"));
+    has(&out, "direction=vertical value=0 max=900 page=100");
+    let out = t.send(&format!("!input 0 {root} value=200.5"));
+    has(&out, "!ack input 0 handled=true");
+    has(&out, " value=200.5 ");
+    has(&out, ".scroll-to app_-s-viewport y=200.5");
+    let out = t.send(&format!("!change 0 {root} value=5000"));
+    has(&out, ".scroll-to app_-s-viewport y=900");
+}
+
+#[test]
 fn a_slider() {
     let mut t = on_a_platform();
     let out = t.send("?expand 0 app:s kind=slider label=Size max=10 step=0.5 default-value=2");

@@ -9,7 +9,8 @@ use byo::protocol::{EventKind, Prop};
 use byo_kit::native::Native;
 use byo_kit::props::get;
 
-use crate::expand::{format_value, sign_of, slider_ticks, spoken};
+use crate::expand::{format_value, scrollbar_place, sign_of, slider_ticks, spoken};
+use crate::scrolling::emit_scroll_to;
 use crate::signs::Sign;
 use crate::state::{ControlKind, ControlState, KindState, number};
 use crate::{StdinHandler, ack_only, draw_control, keys, native_bars, toolbar};
@@ -189,7 +190,9 @@ pub fn is_widget(native: &Native, state: &ControlState) -> bool {
         ControlKind::Button => native.has("button"),
         ControlKind::Checkbox => native.has("checkbox"),
         ControlKind::Slider => native.has("slider"),
-        ControlKind::Scrollbar | ControlKind::ScrollView => false,
+        // Those on top of the content are ours.
+        ControlKind::Scrollbar => native.has("scroll-bar") && state.scrollbar_style() == "classic",
+        ControlKind::ScrollView => false,
     }
 }
 
@@ -197,6 +200,14 @@ pub fn is_widget(native: &Native, state: &ControlState) -> bool {
 pub fn draw<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     let mut props = match state.kind() {
         ControlKind::ButtonGroup => return native_bars::patch_group(em, state),
+        // It never has the focus.
+        ControlKind::Scrollbar => {
+            return em.upsert(
+                "native",
+                &format!("{}-root", state.id_prefix),
+                &scroll_bar(state),
+            );
+        }
         ControlKind::Checkbox => checkbox(state),
         ControlKind::Slider => slider(state),
         _ => button(state),
@@ -327,6 +338,31 @@ fn checkbox(state: &ControlState) -> Vec<Prop> {
     all
 }
 
+fn scroll_bar(state: &ControlState) -> Vec<Prop> {
+    let KindState::Scrollbar {
+        content_size,
+        viewport_size,
+        ..
+    } = &state.kind_state
+    else {
+        return Vec::new();
+    };
+    let most = (content_size - viewport_size).max(0.0);
+    let now = state.props.get("scroll-position").and_then(|v| number(v));
+    let way = match state.is_vertical() {
+        true => "vertical",
+        false => "horizontal",
+    };
+    vec![
+        Prop::val("widget", "scroll-bar"),
+        Prop::val("class", scrollbar_place(state)),
+        Prop::val("direction", way),
+        Prop::val("value", now.unwrap_or(0.0).clamp(0.0, most).to_string()),
+        Prop::val("max", most.to_string()),
+        Prop::val("page", viewport_size.to_string()),
+    ]
+}
+
 fn slider(state: &ControlState) -> Vec<Prop> {
     let mut all = common("slider", &state.props);
     let (min, max) = (state.slider_min(), state.slider_max());
@@ -407,7 +443,7 @@ impl StdinHandler {
         Ok(true)
     }
 
-    /// Someone has done something with the widget of a button, checkbox or slider.
+    /// Someone has done something with the widget of a button, checkbox, slider or scroll bar.
     pub fn on_widget(
         &mut self,
         kind: &EventKind,
@@ -421,6 +457,7 @@ impl StdinHandler {
         };
         match (state.kind(), kind) {
             (ControlKind::Slider, _) => self.on_slider_widget(kind, seq, id, props),
+            (ControlKind::Scrollbar, _) => self.on_scroll_bar_widget(kind, seq, id, props),
             (ControlKind::Checkbox, EventKind::Change) => {
                 let new = get(props, "checked").map(|v| v != "false");
                 match new.is_some() && new == state.checked() && !state.is_mixed() {
@@ -431,6 +468,44 @@ impl StdinHandler {
             (_, EventKind::Press) => self.press(name, seq, id, props),
             _ => ack_only(&mut self.stdout, name, seq),
         }
+    }
+
+    /// Scroll to where its thumb is now. While that is dragged, it says `!input`.
+    fn on_scroll_bar_widget(
+        &mut self,
+        kind: &EventKind,
+        seq: u64,
+        id: &str,
+        props: &[Prop],
+    ) -> io::Result<()> {
+        let name = kind.as_str();
+        let (Some(wanted), Some(state)) = (
+            get(props, "value").and_then(number),
+            self.daemon.get_mut(id),
+        ) else {
+            return ack_only(&mut self.stdout, name, seq);
+        };
+        let is_vertical = state.is_vertical();
+        let KindState::Scrollbar {
+            content_size,
+            viewport_size,
+            thumb_pressed,
+            ..
+        } = &mut state.kind_state
+        else {
+            return ack_only(&mut self.stdout, name, seq);
+        };
+        *thumb_pressed = *kind == EventKind::Input;
+        let position = wanted.clamp(0.0, (*content_size - *viewport_size).max(0.0));
+        let parent = self.scroll_to(id, position);
+        let Some(state) = self.daemon.get(id) else {
+            return Ok(());
+        };
+        Emitter::new(&mut self.stdout).frame(|em| {
+            em.ack(name, seq, &[Prop::val("handled", "true")])?;
+            draw(em, state)?;
+            emit_scroll_to(em, parent.as_deref(), is_vertical, position)
+        })
     }
 
     /// It is dragged as long as it says `!input`, and released with `!change`.
