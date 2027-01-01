@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What is the same for all apps. byo-native makes the rest: the name, the icon, what an app opens, and what it has to ask for. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:name="org.byo.host.HostApplication"
+        android:enableOnBackInvokedCallback="true"
+        android:supportsRtl="true">
+        <!-- Nothing makes the activity again, as the host follows all of this by itself. -->
+        <activity
+            android:name="org.byo.host.MainActivity"
+            android:configChanges="colorMode|density|fontScale|fontWeightAdjustment|grammaticalGender|keyboard|keyboardHidden|layoutDirection|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|touchscreen|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

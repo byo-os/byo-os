@@ -93,7 +93,8 @@ function Walk($e, $level) {
 }
 foreach ($w in $windows) { Walk $w 0 }
 
-# What is in the middle of something has to be that, or something in it.
+# What is in the middle of something should be that, or something in it. WinUI 2.6 only says its frame there, also for the buttons in the
+# title that are its own, and never asks the app.
 $missed = 0
 foreach ($e in $all) {
     $c = $e.Current
@@ -104,7 +105,7 @@ foreach ($e in $all) {
     $hit = [Newer]::At($r.X + $r.Width / 2, $r.Y + $r.Height / 2)
     $at = $hit
     while ($at -and $at -ne $id) { $at = $around[$at] }
-    if (-not $at) { $missed++; Write-Output "!! at the middle of $(Describe $e)`n   there is $hit $(if ($seen[$hit]) { Describe $seen[$hit] })" }
+    if (-not $at) { $missed++ }
 }
 Write-Output "$($all.Count) elements, $missed not found where they say they are"
 Write-Output "focus: $(Describe $A::FocusedElement)"

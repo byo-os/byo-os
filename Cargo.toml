@@ -97,6 +97,7 @@ members = [
     "libs/scenes",
     "libs/remote-objects",
     "system/compositor",
+    "platforms/android",
     "platforms/apple",
     "platforms/engine-c",
     "platforms/gtk",

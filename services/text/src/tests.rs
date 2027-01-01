@@ -1021,6 +1021,18 @@ fn search_fields_have_a_sign_in_some_themes() {
 }
 
 #[test]
+fn screen_readers_hear_what_a_field_is() {
+    let mut t = Test::new("placeholder=Name disabled");
+    let out = t.send("?expand 1 app:g kind=text-field placeholder=Name disabled");
+    has(&out, "role=textbox aria-label=Name aria-disabled=true");
+    // Nobody has written that.
+    has(&out, "aria-hidden=true");
+    let out = t.send("?expand 2 app:g kind=text-field placeholder=Name value=Ana");
+    has(&out, "role=textbox aria-label=Name");
+    has_not(&out, "aria-hidden");
+}
+
+#[test]
 fn fields_that_become_passwords_arent_saved() {
     let mut t = Test::new("");
     has(&t.event("textinput", "text=hunter2"), "@state app_-f-state");

@@ -1,22 +1,21 @@
-//! `byo_compositor::engine` for hosts in Swift, C++ and so on. `byo_engine.h` says what everything is for.
+//! `byo_compositor::engine` for hosts in Swift, C++ and so on. `byo_engine.h` says what everything is for. Hosts that come with
+//! Rust of their own use [`Session`], which is the same without C.
 
+mod session;
 #[cfg(all(test, unix))]
 mod tests;
 
-use std::collections::HashMap;
 use std::ffi::{CStr, CString, c_char, c_void};
 use std::fs::File;
 use std::io::{self, BufWriter, Read, Write};
-use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, PoisonError};
-use std::time::Instant;
 
-use byo_compositor::engine::{
-    Asking, Engine, Font, FontId, ImageId, Input, Measured, Options, Picture, Widgets,
-};
-use serde_json::json;
+pub use byo_compositor::engine::{Asking, Measured, Options, Widgets};
 use tracing::{error, warn};
+
+use session::guarded;
+pub use session::{Session, asked, sized};
 
 #[repr(C)]
 #[derive(Clone, Copy, Debug)]
@@ -57,16 +56,10 @@ pub struct ByoFont {
 }
 
 pub struct ByoEngine {
-    engine: Engine,
+    session: Session,
     /// The last frame, as the host has it
     frame: CString,
-    images: HashMap<ImageId, Picture>,
-    /// Those that go with the next update
-    unused: Vec<ImageId>,
-    fonts: HashMap<FontId, Font>,
     waking: Waking,
-    /// After a panic, nobody knows what state it is in.
-    is_broken: bool,
 }
 
 /// Whom to wake. Nobody any more once the engine is freed, as threads of it can still be there.
@@ -103,31 +96,14 @@ impl Widgets for Sizes {
             min_width: -1.0,
             insets: [0.0; 4],
         };
-        let mut props = widget.props.0.clone();
-        props.remove("widget");
-        let node = widget.entity.to_bits();
-        let asked = json!({ "node": node, "name": widget.name, "props": props });
-        if let (Some(measure), Ok(asked)) = (self.0, CString::new(asked.to_string())) {
+        if let (Some(measure), Ok(asked)) = (self.0, CString::new(asked(widget))) {
             // SAFETY: The host has given both. It is called on its thread, and what it gets is there until it returns.
             unsafe { measure(self.1, asked.as_ptr(), &raw mut measured) };
         }
-        let length = |v: f32| if v.is_finite() { v.max(0.0) } else { 0.0 };
-        Measured {
-            width: length(measured.width),
-            height: length(measured.height),
-            min_width: (measured.min_width >= 0.0).then(|| length(measured.min_width)),
-            insets: measured.insets.map(length),
-        }
+        let size = [measured.width, measured.height];
+        let min_width = (measured.min_width >= 0.0).then_some(measured.min_width);
+        sized(size, min_width, measured.insets)
     }
-}
-
-/// Run something that must not panic into the host.
-fn guarded<T>(what: &str, or: T, run: impl FnOnce() -> T) -> T {
-    catch_unwind(AssertUnwindSafe(run)).unwrap_or_else(|_| {
-        // Whoever panics has said why already.
-        error!("{what} has failed");
-        or
-    })
 }
 
 /// # Safety
@@ -195,7 +171,7 @@ unsafe fn open(options: &ByoOptions) -> Result<ByoEngine, String> {
     let waking = Waking(Arc::new(Mutex::new(target)));
     let other = waking.clone();
     let types = types.unwrap_or_default().split_whitespace();
-    let engine = Engine::new(Options {
+    let session = Session::new(Options {
         input,
         output,
         wake: Box::new(move || other.wake()),
@@ -205,30 +181,10 @@ unsafe fn open(options: &ByoOptions) -> Result<ByoEngine, String> {
         assets: assets.map(PathBuf::from),
     });
     Ok(ByoEngine {
-        engine,
+        session,
         frame: CString::default(),
-        images: HashMap::new(),
-        unused: Vec::new(),
-        fonts: HashMap::new(),
         waking,
-        is_broken: false,
     })
-}
-
-impl ByoEngine {
-    fn update(&mut self) -> Result<(), String> {
-        for id in self.unused.drain(..) {
-            self.images.remove(&id);
-        }
-        let frame = self.engine.update();
-        let text = serde_json::to_string(&frame).map_err(|e| e.to_string())?;
-        // JSON has no zeros in it.
-        self.frame = CString::new(text).map_err(|e| e.to_string())?;
-        self.images.extend(frame.images);
-        self.unused = frame.unused;
-        self.fonts.extend(frame.fonts);
-        Ok(())
-    }
 }
 
 /// # Safety
@@ -273,25 +229,17 @@ pub unsafe extern "C" fn byo_engine_free(engine: *mut ByoEngine) {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn byo_engine_input(engine: *mut ByoEngine, json: *const c_char) -> bool {
     // SAFETY: See above.
-    let Some(engine) = (unsafe { engine.as_mut() }).filter(|e| !e.is_broken) else {
+    let (engine, text) = unsafe { (engine.as_mut(), text_of(json)) };
+    let Some(engine) = engine else {
         return false;
     };
-    let done = guarded("input", None, || {
-        // SAFETY: See above.
-        let text = unsafe { text_of(json) };
-        let text = text.and_then(|t| t.ok_or_else(|| "there is none".into()));
-        let input = text.and_then(|t| serde_json::from_str::<Input>(t).map_err(|e| e.to_string()));
-        match input {
-            Ok(input) => engine.engine.input(input),
-            Err(e) => {
-                warn!("input isn't understood: {e}");
-                return Some(false);
-            }
+    match text.and_then(|t| t.ok_or_else(|| "there is none".into())) {
+        Ok(text) => engine.session.input(text),
+        Err(e) => {
+            warn!("input isn't understood: {e}");
+            false
         }
-        Some(true)
-    });
-    engine.is_broken |= done.is_none();
-    done.unwrap_or(false)
+    }
 }
 
 /// # Safety
@@ -299,15 +247,15 @@ pub unsafe extern "C" fn byo_engine_input(engine: *mut ByoEngine, json: *const c
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn byo_engine_update(engine: *mut ByoEngine) -> *const c_char {
     // SAFETY: See above.
-    let Some(engine) = (unsafe { engine.as_mut() }).filter(|e| !e.is_broken) else {
+    let Some(engine) = (unsafe { engine.as_mut() }) else {
         return std::ptr::null();
     };
-    let done = guarded("an update", Err("panicked".to_owned()), || engine.update());
-    if let Err(e) = done {
-        error!("the engine is broken: {e}");
-        engine.is_broken = true;
+    // JSON has no zeros in it.
+    let frame = engine.session.update().and_then(|f| CString::new(f).ok());
+    let Some(frame) = frame else {
         return std::ptr::null();
-    }
+    };
+    engine.frame = frame;
     engine.frame.as_ptr()
 }
 
@@ -316,17 +264,7 @@ pub unsafe extern "C" fn byo_engine_update(engine: *mut ByoEngine) -> *const c_c
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn byo_engine_next(engine: *const ByoEngine) -> i64 {
     // SAFETY: See above.
-    let Some(engine) = (unsafe { engine.as_ref() }).filter(|e| !e.is_broken) else {
-        return -1;
-    };
-    guarded("asking for the next update", -1, || {
-        let Some(next) = engine.engine.next() else {
-            return -1;
-        };
-        let left = next.saturating_duration_since(Instant::now());
-        // Not a bit too early
-        i64::try_from(left.as_micros().div_ceil(1000)).unwrap_or(i64::MAX)
-    })
+    unsafe { engine.as_ref() }.map_or(-1, |e| e.session.next())
 }
 
 /// # Safety
@@ -334,10 +272,7 @@ pub unsafe extern "C" fn byo_engine_next(engine: *const ByoEngine) -> i64 {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn byo_engine_is_over(engine: *const ByoEngine) -> bool {
     // SAFETY: See above.
-    let Some(engine) = (unsafe { engine.as_ref() }) else {
-        return true;
-    };
-    engine.is_broken || guarded("asking for the end", true, || engine.engine.is_over())
+    unsafe { engine.as_ref() }.is_none_or(|e| e.session.is_over())
 }
 
 /// # Safety
@@ -349,7 +284,7 @@ pub unsafe extern "C" fn byo_engine_image(
     picture: *mut ByoPicture,
 ) -> bool {
     // SAFETY: See above.
-    let found = unsafe { engine.as_ref() }.and_then(|e| e.images.get(&id));
+    let found = unsafe { engine.as_ref() }.and_then(|e| e.session.image(id));
     let Some(found) = found.filter(|_| !picture.is_null()) else {
         return false;
     };
@@ -370,7 +305,7 @@ pub unsafe extern "C" fn byo_engine_image(
 pub unsafe extern "C" fn byo_engine_free_image(engine: *mut ByoEngine, id: u64) {
     // SAFETY: See above.
     if let Some(engine) = unsafe { engine.as_mut() } {
-        engine.images.remove(&id);
+        engine.session.free_image(id);
     }
 }
 
@@ -383,7 +318,7 @@ pub unsafe extern "C" fn byo_engine_font(
     font: *mut ByoFont,
 ) -> bool {
     // SAFETY: See above.
-    let found = unsafe { engine.as_ref() }.and_then(|e| e.fonts.get(&id));
+    let found = unsafe { engine.as_ref() }.and_then(|e| e.session.font(id));
     let Some(found) = found.filter(|_| !font.is_null()) else {
         return false;
     };
@@ -403,6 +338,6 @@ pub unsafe extern "C" fn byo_engine_font(
 pub unsafe extern "C" fn byo_engine_free_font(engine: *mut ByoEngine, id: u64) {
     // SAFETY: See above.
     if let Some(engine) = unsafe { engine.as_mut() } {
-        engine.fonts.remove(&id);
+        engine.session.free_font(id);
     }
 }

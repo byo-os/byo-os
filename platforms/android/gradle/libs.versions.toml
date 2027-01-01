@@ -7,6 +7,9 @@ kotlin = "2.5.0"
 compose-bom = "2026.12.00"
 activity = "1.13.1"
 core = "1.20.0"
+# Only for tests, which run without a device
+robolectric = "4.18.1"
+junit = "4.13.2"
 compile-sdk = "37"
 compile-sdk-minor = "1"
 target-sdk = "37"
@@ -22,6 +25,8 @@ compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
 core = { module = "androidx.core:core-ktx", version.ref = "core" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

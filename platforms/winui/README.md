@@ -54,5 +54,6 @@ Whatever doesn't work is said on stderr, and the host goes on. At the start, it 
 ## Not there yet
 
 - Of a field that we draw, screen readers know the text, but not where the caret is. The host for Win32 doesn't say that, either.
+- Asked what is at a place, Windows App SDK 2.6 says its own frame, also for its buttons in the title, and never asks us. So that only works by going through the tree.
 - The message about a missing runtime is only in English, as it comes before there is any WinUI that could have words for it.
 - `tabs` and rows of lists are ours.
