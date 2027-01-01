@@ -16,6 +16,8 @@ env:
   CARGO_INCREMENTAL: 0
   # One with nothing but buttons, and one with a toolbar, a sidebar, menus and fields
   APPS: gallery calculator reminders notes
+  # What to show in the pictures, with the page that it begins with
+  SHOWN: gallery calculator reminders notes gallery/buttons gallery/fields gallery/lists gallery/dialogs
 
 permissions:
   contents: read
@@ -45,9 +47,10 @@ jobs:
       - name: Start them
         run: |
           mkdir shots
-          for app in $APPS; do
-            BYO_HOST_SHOT=$PWD/shots/$app.png BYO_HOST_SHOT_EXIT=1 \
-              timeout 60 dbus-run-session xvfb-run -a target/native/${{ matrix.platform }}/$app/$app
+          for shown in $SHOWN; do
+            app=${shown%%/*} page=${shown#"${shown%%/*}"}
+            BYO_HOST_SHOT=$PWD/shots/${shown/\//-}.png BYO_HOST_SHOT_EXIT=1 \
+              timeout 60 dbus-run-session xvfb-run -a target/native/${{ matrix.platform }}/$app/$app $page
           done
       - uses: actions/upload-artifact@v4
         if: always()
@@ -74,15 +77,21 @@ jobs:
       - name: Start them
         run: |
           mkdir shots
-          for name in $APPS; do
-            app=$(find target/native/macos/$name -name '*.app' -maxdepth 1 | head -1)
+          for shown in $SHOWN; do
+            name=${shown/\//-} page=${shown#"${shown%%/*}"}
+            app=$(find target/native/macos/${shown%%/*} -name '*.app' -maxdepth 1 | head -1)
             program="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
-            RUST_LOG=info,byo_messages=trace BYO_HOST_SHOT=$PWD/shots/$name.png "$program" > shots/$name.log 2>&1 & pid=$!
+            RUST_LOG=info,byo_messages=trace BYO_HOST_SHOT=$PWD/shots/$name.png "$program" $page > shots/$name.log 2>&1 & pid=$!
             for i in $(seq 60); do [ -s shots/$name.png ] && break; kill -0 $pid || break; sleep 1; done
             # If there is none, what it does instead says why.
             [ -s shots/$name.png ] || sample $pid 2 -file shots/$name.txt || true
             # The whole screen also has the menu bar.
             sleep 2; screencapture -x shots/$name-screen.png || true
+            # A question, with the shortcut of its menu item
+            if [ "$page" = /dialogs ]; then
+              osascript -e 'tell application "System Events" to keystroke "o" using command down' || true
+              sleep 3; screencapture -x shots/$name-question.png || true
+            fi
             kill $pid || true; wait $pid || true
             # It can be very long, and what it says at the end is what it never stops with.
             tail -c 2000000 shots/$name.log > shots/log && mv shots/log shots/$name.log
@@ -109,11 +118,12 @@ jobs:
           mkdir shots
           phone=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
           xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone" -b
-          for name in $APPS; do
-            app=$(find target/native/ios/$name -name '*.app' -maxdepth 2 | head -1)
+          for shown in $SHOWN; do
+            name=${shown/\//-} page=${shown#"${shown%%/*}"}
+            app=$(find target/native/ios/${shown%%/*} -name '*.app' -maxdepth 2 | head -1)
             xcrun simctl install "$phone" "$app"
             id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
-            xcrun simctl launch --stderr=$PWD/shots/$name.log "$phone" "$id"
+            xcrun simctl launch --stderr=$PWD/shots/$name.log "$phone" "$id" $page
             sleep 20
             xcrun simctl io "$phone" screenshot shots/$name.png
             xcrun simctl terminate "$phone" "$id" || echo "$name has ended by itself"
@@ -139,9 +149,11 @@ jobs:
       - name: Start them
         run: |
           mkdir shots
-          for name in $APPS; do
+          for shown in $SHOWN; do
+            name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/$name.png"
-            (cd target/native/win32/$name && cmd //c $name.cmd)
+            # With two slashes, the shell doesn't make a path of it.
+            (cd target/native/win32/$app && cmd //c $app.cmd ${page:+/$page})
             for i in $(seq 60); do [ -s shots/$name.png ] && break; sleep 1; done
             # The whole screen also has the frame of the window.
             sleep 2
