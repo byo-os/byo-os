@@ -7,7 +7,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 
 use crate::draw::{avatar, end, note_card, people};
-use crate::layouts::{self, LAYOUTS, Layout, large};
+use crate::layouts::{self, Layout};
 use crate::people::Person;
 use crate::talk::Secret;
 use crate::{Mode, Screen};
@@ -98,7 +98,7 @@ impl Default for Keys {
             held: None,
             board: Board::Letters,
             is_large: false,
-            layouts: vec![&LAYOUTS[0]],
+            layouts: vec![&layouts::languages()[0]],
             layout: 0,
         }
     }
@@ -112,7 +112,7 @@ impl Keys {
     /// Those of the setting of the keyboard on the screen
     pub fn set_layouts(&mut self, setting: &str) {
         let guess = || layouts::guess(&layouts::of_keyboards(), &layouts::language());
-        self.layouts = layouts::parse(setting).unwrap_or_else(guess);
+        self.layouts = layouts::with_latin(layouts::parse(setting).unwrap_or_else(guess));
         self.layout = 0;
     }
 
@@ -176,7 +176,7 @@ impl Keys {
             }
             Act::Type(c) => {
                 let c = match self.is_large {
-                    true => large(c).unwrap_or(c),
+                    true => self.layouts[self.layout].with_shift(c),
                     false => c,
                 };
                 self.insert(c.encode_utf8(&mut [0; 4]));
@@ -223,7 +223,9 @@ impl Keys {
                 let mut rows = vec![signs("1234567890")];
                 rows.extend(letters.iter().map(|r| signs(r)));
                 let last = rows.last_mut()?;
-                last.insert(0, (1.5, Act::Shift));
+                if self.layouts[layout].has_shift {
+                    last.insert(0, (1.5, Act::Shift));
+                }
                 last.push((1.5, Act::Backspace));
                 rows
             }
@@ -256,8 +258,8 @@ impl Keys {
     fn label(&self, act: Act) -> String {
         match act {
             Act::Type(' ') => self.layouts[self.layout].name.to_owned(),
-            Act::Type(c) if self.is_large => large(c).unwrap_or(c).to_string(),
-            Act::Type(c) | Act::Instead(c) => c.to_string(),
+            Act::Type(c) if self.is_large => layouts::label(self.layouts[self.layout].with_shift(c)),
+            Act::Type(c) | Act::Instead(c) => layouts::label(c),
             Act::Shift => "⇧".to_owned(),
             Act::Backspace => "⌫".to_owned(),
             Act::Enter => "↩".to_owned(),

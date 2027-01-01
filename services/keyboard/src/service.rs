@@ -18,7 +18,7 @@ use crate::board::{Act, Board, CANDIDATES, Key, Page, Purpose, Sign, Wants};
 use crate::desk::{self, Around, Desk};
 use crate::draw::{self, Look, Popup, ShiftLook};
 use crate::field::{Capitals, Field};
-use crate::layouts::{self, LAYOUTS, Layout};
+use crate::layouts::{self, Layout};
 
 /// The settings, in the domain `keyboard`, and what they are by default
 pub const SETTINGS: [(&str, &str); 9] = [
@@ -189,6 +189,8 @@ pub struct Service {
     has_declined: bool,
     choices: Vec<Choice>,
     choice: usize,
+    /// The one that was used before a field that wants Latin letters
+    left: Option<usize>,
     fingers: Vec<Finger>,
     /// The last key was a space, at that time.
     spaced_at: Option<Instant>,
@@ -263,7 +265,8 @@ fn choices(sources: &[String], layouts: &[&'static Layout]) -> Vec<Choice> {
 impl Service {
     /// `xkb` is what the keyboards of the computer have, and `language` its own one, until someone says more.
     pub fn new(out: SharedOut, xkb: String, language: String) -> Self {
-        let choices = choices(&[], &layouts::guess(&xkb, &language));
+        let layouts = layouts::with_latin(layouts::guess(&xkb, &language));
+        let choices = choices(&[], &layouts);
         Self {
             out,
             board: Board::default(),
@@ -296,6 +299,7 @@ impl Service {
             has_declined: false,
             choices,
             choice: 0,
+            left: None,
             fingers: Vec::new(),
             spaced_at: None,
             lingering: Vec::new(),
@@ -427,9 +431,12 @@ impl Service {
     fn update_choices(&mut self) {
         let layouts = self.layouts.clone();
         let layouts = layouts.unwrap_or_else(|| layouts::guess(&self.xkb, &self.language));
-        let new = choices(&self.sources, &layouts);
+        self.left = None;
+        // English that is only there for addresses isn't what someone has chosen.
+        let chosen = choices(&self.sources, &layouts);
         let now = self.choice();
-        self.choice = new.iter().position(|c| c.is(&now)).unwrap_or(0);
+        self.choice = chosen.iter().position(|c| c.is(&now)).unwrap_or(0);
+        let new = choices(&self.sources, &layouts::with_latin(layouts));
         self.choices = new;
         if let Some(source) = self.source.clone() {
             self.hear_source(&source);
@@ -439,7 +446,7 @@ impl Service {
     fn choice(&self) -> Choice {
         let first = Choice {
             source: None,
-            layout: &LAYOUTS[0],
+            layout: &layouts::languages()[0],
         };
         self.choices.get(self.choice).copied().unwrap_or(first)
     }
@@ -448,14 +455,29 @@ impl Service {
     fn layout(&self) -> &'static Layout {
         let layout = self.choice().layout;
         let is_secret = self.field().is_some_and(Field::is_secret);
-        if layout.is_plain() || !is_secret {
+        if layout.has_latin() || !is_secret {
             return layout;
         }
         let mut all = self.choices.iter().map(|c| c.layout);
-        all.find(|l| l.is_plain()).unwrap_or(&LAYOUTS[0])
+        all.find(|l| l.has_latin()).unwrap_or(&layouts::languages()[0])
+    }
+
+    /// Have Latin letters for an address or password, and what there was before for anything else.
+    fn find_letters(&mut self) {
+        let wants_latin = self.field().is_some_and(|f| f.purpose.wants_latin());
+        let layout = self.choice().layout;
+        if !wants_latin {
+            self.choice = self.left.take().unwrap_or(self.choice);
+        } else if layout.is_plain() && !layout.has_latin() {
+            let mut all = self.choices.iter();
+            if let Some(index) = all.position(|c| c.layout.has_latin() && c.is_plain()) {
+                self.left = Some(std::mem::replace(&mut self.choice, index));
+            }
+        }
     }
 
     fn choose(&mut self, index: usize) {
+        self.left = None;
         let Some(new) = self.choices.get(index).copied() else {
             return;
         };
@@ -670,6 +692,7 @@ impl Service {
 
     fn changed_field(&mut self) {
         self.drop_fingers();
+        self.find_letters();
         self.page = Page::Letters;
         self.shift = Shift::Off;
         self.has_declined = false;
@@ -791,13 +814,15 @@ impl Service {
         let is_plain = self.choice().is_plain();
         let is_second = self.spaced_at.is_some_and(|at| self.now - at < TWICE);
         let can_end = self.field().is_some_and(Field::can_end);
-        if is_second && can_end && is_plain && self.has_full_stops {
+        let has_stop = self.has_full_stops && !self.layout().stop.is_empty();
+        if is_second && can_end && is_plain && has_stop {
             // As keys, so that it can't overtake the first space.
             self.press_named("Backspace");
             if let Some(field) = self.fields.last_mut() {
                 field.deleted();
             }
-            self.type_sign(&Sign::of('.'));
+            let stop = self.layout().stop;
+            self.type_sign(&Sign::of_text(stop));
         }
         let space = Sign {
             text: " ".to_owned(),
@@ -819,7 +844,7 @@ impl Service {
         }
         let is_start = self.field().is_some_and(Field::is_at_start);
         let is_wanted =
-            self.has_capitals && is_start && !self.has_declined && self.choice().is_plain();
+            self.has_capitals && is_start && !self.has_declined && self.layout().has_capitals();
         self.shift = if is_wanted { Shift::Auto } else { Shift::Off };
     }
 

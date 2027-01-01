@@ -1,22 +1,29 @@
 //! What is on the keys: the letters of each language, their variants, signs, and which layout someone needs. `byo-lock` has
-//! this file, too, for its own keys.
+//! this file, too, for its own keys, and `byo-preferences` for the names.
+
+use std::sync::LazyLock;
 
 /// What the keys of a layout are
 #[derive(Debug, Clone, Copy)]
 pub enum Script {
-    /// They have exactly these letters on them, and Shift makes them large.
-    Latin,
+    /// They type exactly what is on them.
+    Letters,
     /// They are those of an English keyboard, as an input method makes something else of them. This is what they are
     /// labeled with, for the key and the one with Shift.
     Places(fn(char) -> Option<char>),
 }
 
+#[derive(Clone, Copy)]
 pub struct Layout {
     pub id: &'static str,
     /// As its speakers call it, for the space bar
     pub name: &'static str,
+    /// For the settings
+    pub english: &'static str,
     /// What the keys type, or the keys of an English keyboard
     pub rows: &'static [&'static str],
+    /// The same with Shift, if that isn't just the capital letters
+    pub shifted: &'static [&'static str],
     pub script: Script,
     pub has_shift: bool,
     /// What comes first if a letter is held, before all the others that there are
@@ -24,14 +31,42 @@ pub struct Layout {
     pub currency: &'static str,
     /// For addresses
     pub domain: &'static str,
+    /// The five signs next to each other that are used most
+    pub marks: &'static str,
+    /// What two spaces make of the first one
+    pub stop: &'static str,
+    pub digits: &'static str,
+    /// The computer keyboard for it, in `tables.rs`
+    pub table: &'static str,
 }
 
 const QWERTY: &[&str] = &["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+const QWERTZ: &[&str] = &["qwertzuiop", "asdfghjkl", "yxcvbnm"];
+const AZERTY: &[&str] = &["azertyuiop", "qsdfghjklm", "wxcvbn'"];
 const NORDIC: &[(char, &str)] = &[('a', "åä"), ('o', "ö"), ('e', "é")];
+const DANISH: &[(char, &str)] = &[('a', "åæ"), ('o', "ø"), ('e', "é")];
 
-const fn latin(
+const USUAL: Layout = Layout {
+    id: "",
+    name: "",
+    english: "",
+    rows: QWERTY,
+    shifted: &[],
+    script: Script::Letters,
+    has_shift: true,
+    own: &[],
+    currency: "€",
+    domain: "",
+    marks: ".,?!'",
+    stop: ".",
+    digits: "1234567890",
+    table: "",
+};
+
+const fn letters(
     id: &'static str,
     name: &'static str,
+    english: &'static str,
     rows: &'static [&'static str],
     own: &'static [(char, &'static str)],
     currency: &'static str,
@@ -40,39 +75,162 @@ const fn latin(
     Layout {
         id,
         name,
+        english,
         rows,
-        script: Script::Latin,
-        has_shift: true,
         own,
         currency,
         domain,
+        table: id,
+        ..USUAL
     }
 }
 
-/// Those that people can choose
+/// Those that people can choose, sorted by what they call themselves, after English. The first is for everyone else.
 #[rustfmt::skip]
-pub static LAYOUTS: [Layout; 12] = [
-    latin("en", "English", QWERTY, &[], "$", ""),
-    latin("en-gb", "English (UK)", QWERTY, &[], "£", ".co.uk"),
-    latin("de", "Deutsch", &["qwertzuiopü", "asdfghjklöä", "yxcvbnm"],
-        &[('a', "ä"), ('o', "ö"), ('u', "ü"), ('s', "ß")], "€", ".de"),
-    latin("fr", "Français", &["azertyuiop", "qsdfghjklm", "wxcvbn'"],
-        &[('a', "àâæ"), ('c', "ç"), ('e', "éèêë"), ('i', "îï"), ('o', "ôœ"), ('u', "ùûü"), ('y', "ÿ")], "€", ".fr"),
-    latin("es", "Español", &["qwertyuiop", "asdfghjklñ", "zxcvbnm"],
-        &[('a', "á"), ('e', "é"), ('i', "í"), ('n', "ñ"), ('o', "ó"), ('u', "úü")], "€", ".es"),
-    latin("pt", "Português", &["qwertyuiop", "asdfghjklç", "zxcvbnm"],
-        &[('a', "ãáâà"), ('c', "ç"), ('e', "éê"), ('i', "í"), ('o', "õóô"), ('u', "ú")], "€", ".pt"),
-    latin("pt-br", "Português (Brasil)", &["qwertyuiop", "asdfghjklç", "zxcvbnm"],
-        &[('a', "ãáâà"), ('c', "ç"), ('e', "éê"), ('i', "í"), ('o', "õóô"), ('u', "ú")], "$", ".com.br"),
-    latin("it", "Italiano", QWERTY,
+static LANGUAGES: [Layout; 51] = [
+    letters("en", "English", "English (US)", QWERTY,
+        &[], "$", ""),
+    letters("en-gb", "English (UK)", "English (UK)", QWERTY,
+        &[], "£", ".co.uk"),
+    letters("ca", "Català", "Catalan", &["qwertyuiop", "asdfghjklç", "zxcvbnm"],
+        &[('a', "à"), ('c', "ç"), ('e', "èé"), ('i', "íï"), ('o', "òó"), ('u', "úü"), ('-', "·"), ('"', "«»")], "€", ".cat"),
+    letters("cs", "Čeština", "Czech", QWERTZ,
+        &[('a', "á"), ('c', "č"), ('d', "ď"), ('e', "ěé"), ('i', "í"), ('n', "ň"), ('o', "ó"), ('r', "ř"), ('s', "š"), ('t', "ť"), ('u', "ůú"), ('y', "ý"), ('z', "ž"), ('"', "„“")], "Kč", ".cz"),
+    letters("da", "Dansk", "Danish", &["qwertyuiopå", "asdfghjklæø", "zxcvbnm"],
+        DANISH, "kr", ".dk"),
+    letters("de", "Deutsch", "German", &["qwertzuiopü", "asdfghjklöä", "yxcvbnm"],
+        &[('a', "ä"), ('o', "ö"), ('u', "ü"), ('s', "ß"), ('"', "„“"), ('\'', "‚‘")], "€", ".de"),
+    letters("de-ch", "Deutsch (Schweiz)", "German (Switzerland)", &["qwertzuiopü", "asdfghjklöä", "yxcvbnm"],
+        &[('a', "äà"), ('o', "ö"), ('u', "ü"), ('e', "éè"), ('c', "ç"), ('"', "«»")], "Fr", ".ch"),
+    letters("et", "Eesti", "Estonian", &["qwertyuiopü", "asdfghjklöä", "zxcvbnm"],
+        &[('a', "ä"), ('o', "õö"), ('u', "ü"), ('s', "š"), ('z', "ž"), ('"', "„“")], "€", ".ee"),
+    letters("es", "Español", "Spanish", &["qwertyuiop", "asdfghjklñ", "zxcvbnm"],
+        &[('a', "á"), ('e', "é"), ('i', "í"), ('n', "ñ"), ('o', "ó"), ('u', "úü"), ('"', "«»")], "€", ".es"),
+    letters("es-419", "Español (Latinoamérica)", "Spanish (Latin America)", &["qwertyuiop", "asdfghjklñ", "zxcvbnm"],
+        &[('a', "á"), ('e', "é"), ('i', "í"), ('n', "ñ"), ('o', "ó"), ('u', "úü")], "$", ".com.mx"),
+    letters("fr", "Français", "French", AZERTY,
+        &[('a', "àâæ"), ('c', "ç"), ('e', "éèêë"), ('i', "îï"), ('o', "ôœ"), ('u', "ùûü"), ('y', "ÿ"), ('"', "«»")], "€", ".fr"),
+    letters("fr-ca", "Français (Canada)", "French (Canada)", QWERTY,
+        &[('a', "àâæ"), ('c', "ç"), ('e', "éèêë"), ('i', "îï"), ('o', "ôœ"), ('u', "ùûü"), ('y', "ÿ"), ('"', "«»")], "$", ".ca"),
+    letters("fr-ch", "Français (Suisse)", "French (Switzerland)", QWERTZ,
+        &[('a', "àâæ"), ('c', "ç"), ('e', "éèêë"), ('i', "îï"), ('o', "ôœ"), ('u', "ùûü"), ('y', "ÿ"), ('"', "«»")], "Fr", ".ch"),
+    letters("hr", "Hrvatski", "Croatian", &["qwertzuiopšđ", "asdfghjklčćž", "yxcvbnm"],
+        &[('c', "čć"), ('d', "đ"), ('s', "š"), ('z', "ž")], "€", ".hr"),
+    Layout { table: "en", ..letters("id", "Indonesia", "Indonesian", QWERTY,
+        &[], "Rp", ".id") },
+    letters("is", "Íslenska", "Icelandic", &["qwertyuiopð", "asdfghjklæö", "zxcvbnmþ"],
+        &[('a', "áæ"), ('d', "ð"), ('e', "é"), ('i', "í"), ('o', "óö"), ('t', "þ"), ('u', "ú"), ('y', "ý")], "kr", ".is"),
+    letters("it", "Italiano", "Italian", QWERTY,
         &[('a', "à"), ('e', "èé"), ('i', "ì"), ('o', "ò"), ('u', "ù")], "€", ".it"),
-    latin("sv", "Svenska", &["qwertyuiopå", "asdfghjklöä", "zxcvbnm"], NORDIC, "kr", ".se"),
-    latin("fi", "Suomi", &["qwertyuiopå", "asdfghjklöä", "zxcvbnm"], NORDIC, "€", ".fi"),
-    latin("da", "Dansk", &["qwertyuiopå", "asdfghjklæø", "zxcvbnm"],
-        &[('a', "åæ"), ('o', "ø"), ('e', "é")], "kr", ".dk"),
-    latin("no", "Norsk", &["qwertyuiopå", "asdfghjkløæ", "zxcvbnm"],
-        &[('a', "åæ"), ('o', "ø"), ('e', "é")], "kr", ".no"),
+    letters("lv", "Latviešu", "Latvian", QWERTY,
+        &[('a', "ā"), ('c', "č"), ('e', "ē"), ('g', "ģ"), ('i', "ī"), ('k', "ķ"), ('l', "ļ"), ('n', "ņ"), ('s', "š"), ('u', "ū"), ('z', "ž")], "€", ".lv"),
+    letters("lt", "Lietuvių", "Lithuanian", QWERTY,
+        &[('a', "ą"), ('c', "č"), ('e', "ęė"), ('i', "į"), ('s', "š"), ('u', "ųū"), ('z', "ž"), ('"', "„“")], "€", ".lt"),
+    letters("hu", "Magyar", "Hungarian", &["qwertzuiop", "asdfghjkléá", "yxcvbnm"],
+        &[('a', "á"), ('e', "é"), ('i', "í"), ('o', "óöő"), ('u', "úüű"), ('"', "„”")], "Ft", ".hu"),
+    letters("nl", "Nederlands", "Dutch", QWERTY,
+        &[('e', "ëé"), ('i', "ïĳ"), ('a', "äá"), ('o', "öó"), ('u', "üú")], "€", ".nl"),
+    letters("nl-be", "Nederlands (België)", "Dutch (Belgium)", AZERTY,
+        &[('e', "ëéè"), ('i', "ïĳ"), ('a', "äà"), ('o', "öó"), ('u', "üù"), ('c', "ç")], "€", ".be"),
+    letters("no", "Norsk", "Norwegian", &["qwertyuiopå", "asdfghjkløæ", "zxcvbnm"],
+        DANISH, "kr", ".no"),
+    letters("pl", "Polski", "Polish", QWERTY,
+        &[('a', "ą"), ('c', "ć"), ('e', "ę"), ('l', "ł"), ('n', "ń"), ('o', "ó"), ('s', "ś"), ('z', "żź"), ('"', "„”")], "zł", ".pl"),
+    letters("pt", "Português", "Portuguese", &["qwertyuiop", "asdfghjklç", "zxcvbnm"],
+        &[('a', "ãáâà"), ('c', "ç"), ('e', "éê"), ('i', "í"), ('o', "õóô"), ('u', "ú"), ('"', "«»")], "€", ".pt"),
+    letters("pt-br", "Português (Brasil)", "Portuguese (Brazil)", &["qwertyuiop", "asdfghjklç", "zxcvbnm"],
+        &[('a', "ãáâà"), ('c', "ç"), ('e', "éê"), ('i', "í"), ('o', "õóô"), ('u', "ú")], "$", ".com.br"),
+    letters("ro", "Română", "Romanian", QWERTY,
+        &[('a', "ăâ"), ('i', "î"), ('s', "ș"), ('t', "ț"), ('"', "„”")], "lei", ".ro"),
+    letters("sq", "Shqip", "Albanian", &["qwertzuiopç", "asdfghjklë", "yxcvbnm"],
+        &[('c', "ç"), ('e', "ë")], "L", ".al"),
+    letters("sl", "Slovenščina", "Slovenian", &["qwertzuiopš", "asdfghjklčž", "yxcvbnm"],
+        &[('c', "čć"), ('s', "š"), ('z', "ž"), ('d', "đ")], "€", ".si"),
+    letters("sk", "Slovenčina", "Slovak", QWERTZ,
+        &[('a', "áä"), ('c', "č"), ('d', "ď"), ('e', "é"), ('i', "í"), ('l', "ľĺ"), ('n', "ň"), ('o', "óô"), ('r', "ŕ"), ('s', "š"), ('t', "ť"), ('u', "ú"), ('y', "ý"), ('z', "ž"), ('"', "„“")], "€", ".sk"),
+    letters("sr-latn", "Srpski (latinica)", "Serbian (Latin)", &["qwertzuiopšđ", "asdfghjklčćž", "yxcvbnm"],
+        &[('c', "čć"), ('d', "đ"), ('s', "š"), ('z', "ž")], "din", ".rs"),
+    letters("fi", "Suomi", "Finnish", &["qwertyuiopå", "asdfghjklöä", "zxcvbnm"],
+        NORDIC, "€", ".fi"),
+    letters("sv", "Svenska", "Swedish", &["qwertyuiopå", "asdfghjklöä", "zxcvbnm"],
+        NORDIC, "kr", ".se"),
+    letters("tr", "Türkçe", "Turkish", &["qwertyuıopğü", "asdfghjklşi", "zxcvbnmöç"],
+        &[('a', "â"), ('c', "ç"), ('g', "ğ"), ('i', "ıî"), ('ı', "iî"), ('o', "ö"), ('s', "ş"), ('u', "üû")], "₺", ".com.tr"),
+    Layout { marks: ".,;!'", ..letters("el", "Ελληνικά", "Greek", &["ςερτυθιοπ", "ασδφγηξκλ", "ζχψωβνμ"],
+        &[('α', "ά"), ('ε', "έ"), ('η', "ή"), ('ι', "ίϊΐ"), ('ο', "ό"), ('υ', "ύϋΰ"), ('ω', "ώ"), ('"', "«»")], "€", ".gr") },
+    letters("be", "Беларуская", "Belarusian", &["йцукенгшўзх", "фывапролджэ", "ячсмітьбю"],
+        &[('е', "ё"), ('ь', "’'"), ('"', "«»")], "Br", ".by"),
+    letters("bg", "Български", "Bulgarian", &["уеишщксдзц", "ьяаожгтнвмч", "юйъэфхпрлб"],
+        &[('и', "ѝ"), ('"', "„“")], "лв", ".bg"),
+    Layout { table: "bg-phonetic", ..letters("bg-phonetic", "Български (фонетична)", "Bulgarian (Phonetic)", &["явертъуиопч", "асдфгхйклшщ", "зьцжбнмю"],
+        &[('и', "ѝ"), ('"', "„“")], "лв", ".bg") },
+    letters("kk", "Қазақша", "Kazakh", &["әіңғүұқөһ", "йцукенгшщзх", "фывапролджэ", "ячсмитьбю"],
+        &[('е', "ё"), ('ь', "ъ"), ('"', "«»")], "₸", ".kz"),
+    letters("mk", "Македонски", "Macedonian", &["љњертѕуиопш", "асдфгхјклчќ", "зџцвбнмѓж"],
+        &[('е', "ѐ"), ('и', "ѝ"), ('"', "„“")], "ден", ".mk"),
+    letters("ru", "Русский", "Russian", &["йцукенгшщзх", "фывапролджэ", "ячсмитьбю"],
+        &[('е', "ё"), ('ь', "ъ"), ('"', "«»")], "₽", ".ru"),
+    letters("sr", "Српски", "Serbian", &["љњертзуиопш", "асдфгхјклчћ", "џцвбнмђж"],
+        &[('"', "„“")], "дин", ".rs"),
+    letters("uk", "Українська", "Ukrainian", &["йцукенгшщзхї", "фівапролджє", "ячсмитьбю"],
+        &[('г', "ґ"), ('ь', "’'"), ('"', "«»")], "₴", ".ua"),
+    Layout { shifted: &["ქჭეღთყუიოპ", "აშდფგჰჟკლ", "ძხჩვბნმ"], ..letters("ka", "ქართული", "Georgian", &["ქწერტყუიოპ", "ასდფგჰჯკლ", "ზხცვბნმ"],
+        &[('"', "„“")], "₾", ".ge") },
+    Layout { marks: "։,՞՜՛", stop: "։", ..letters("hy", "Հայերեն", "Armenian", &["էթփձջրչճժծ", "քոեռտըւիօպ", "ասդֆգհյկլխ", "զղցվբնմշ"],
+        &[('ե', "և"), ('"', "«»")], "֏", ".am") },
+    Layout { has_shift: false, ..letters("he", "עברית", "Hebrew", &["קראטוןםפ", "שדגכעיחלךף", "זסבהנמצתץ"],
+        &[('\'', "׳"), ('"', "״"), ('-', "־")], "₪", ".co.il") },
+    Layout { has_shift: false, marks: ".،؟!؛", digits: "١٢٣٤٥٦٧٨٩٠", ..letters("ar", "العربية", "Arabic", &["ضصثقفغعهخحج", "شسيبلاتنمك", "ءظطذدزروةى"],
+        &[('ا', "أإآٱ"), ('و', "ؤ"), ('ي', "ئى"), ('ى', "ئ"), ('ه', "ة"), ('ك', "گ"), ('ف', "ڤ"), ('ج', "چ"), ('ب', "پ"), ('ز', "ژ"), ('ء', "أإؤئ"), ('.', "\u{64e}\u{64b}\u{64f}\u{64c}\u{650}\u{64d}\u{651}\u{652}"), ('"', "«»")], "$", ".com") },
+    Layout { has_shift: false, marks: ".،؟!؛", digits: "۱۲۳۴۵۶۷۸۹۰", ..letters("fa", "فارسی", "Persian", &["ضصثقفغعهخحجچ", "شسیبلاتنمکگ", "ظطژزرذدپوئ\u{200c}"],
+        &[('ا', "آأإ"), ('و', "ؤ"), ('ی', "ئي"), ('ک', "ك"), ('ه', "ةۀ"), ('ئ', "ءأؤ"), ('.', "\u{64e}\u{64b}\u{64f}\u{64c}\u{650}\u{64d}\u{651}\u{652}"), ('"', "«»")], "﷼", ".ir") },
+    Layout { shifted: &["\u{652}ؤ\u{670}ڑٹ\u{64e}ئ\u{650}ۃ\u{64f}", "آصڈ\u{651}غھضخ\u{654}", "ذژثظۂںۓ"], marks: "۔،؟!؛", stop: "۔", ..letters("ur", "اردو", "Urdu", &["قوعرتےءیہپ", "اسدفگحجکل", "زشچطبنم"],
+        &[('ا', "آأ"), ('ی', "ئي"), ('"', "“”")], "₨", ".pk") },
+    Layout { shifted: &["औऐआईऊभङघधझढ", "ओएअइउफऱखथछठ", "ऑ\u{901}ण\u{903}ऴळशष\u{943}"], marks: "।,?!'", stop: "।", ..letters("hi", "हिन्दी", "Hindi", &["\u{94c}\u{948}\u{93e}\u{940}\u{942}बहगदजड", "\u{94b}\u{947}\u{94d}\u{93f}\u{941}परकतचट", "\u{949}\u{902}मनवलसयञ"],
+        &[('क', "\u{958}"), ('ख', "\u{959}"), ('ग', "\u{95a}"), ('ज', "\u{95b}"), ('ड', "\u{95c}"), ('ढ', "\u{95d}"), ('फ', "\u{95e}"), ('र', "ऋ\u{943}")], "₹", ".in") },
+    Layout { shifted: &["+๑๒๓๔\u{e39}฿๕๖๗๘๙", "๐\"ฎฑธ\u{e4d}\u{e4a}ณฯญฐ,", "ฤฆฏโฌ\u{e47}\u{e4b}ษศซ.ฅ", "()ฉฮ\u{e3a}\u{e4c}?ฒฬฦ"], stop: "", ..letters("th", "ไทย", "Thai", &["ๅ/-ภถ\u{e38}\u{e36}คตจขช", "ๆไำพะ\u{e31}\u{e35}รนยบล", "ฟหกดเ\u{e49}\u{e48}าสวงฃ", "ผปแอ\u{e34}\u{e37}ทมใฝ"],
+        &[], "฿", ".co.th") },
 ];
+
+/// Other places for the letters, which every language with Latin letters can have: `fr+dvorak`. What has no key then can be
+/// had by holding one.
+#[rustfmt::skip]
+pub const ARRANGEMENTS: [(&str, &str, &[&str]); 7] = [
+    ("qwerty", "QWERTY", QWERTY),
+    ("qwertz", "QWERTZ", QWERTZ),
+    ("azerty", "AZERTY", AZERTY),
+    ("dvorak", "Dvorak", &["',.pyfgcrl", "aoeuidhtns", "qjkxbmwvz"]),
+    ("colemak", "Colemak", &["qwfpgjluy'", "arstdhneio", "zxcvbkm"]),
+    ("colemak-dh", "Colemak-DH", &["qwfpbjluy'", "arstgmneio", "zxcdvkh"]),
+    ("bepo", "BÉPO", &["bépoèvdljzw", "auiectsrnm", "àyxkqghfç"]),
+];
+
+/// All of them, first those without another arrangement
+pub static LAYOUTS: LazyLock<Vec<Layout>> = LazyLock::new(|| {
+    let own = |text: String| &*Box::leak(text.into_boxed_str());
+    let mut all = LANGUAGES.to_vec();
+    for language in LANGUAGES.iter().filter(|l| l.has_latin()) {
+        all.extend(ARRANGEMENTS.iter().map(|(id, name, rows)| Layout {
+            id: own(format!("{}+{id}", language.id)),
+            name: own(format!("{} ({name})", language.name)),
+            english: own(format!("{}, {name}", language.english)),
+            rows,
+            table: match *id {
+                "qwerty" => "en",
+                "qwertz" => "de",
+                "azerty" => "fr",
+                _ => own(format!("+{id}")),
+            },
+            ..*language
+        }));
+    }
+    all
+});
+
+/// Those without another arrangement, for a list of languages
+pub fn languages() -> &'static [Layout] {
+    &LANGUAGES
+}
 
 const fn places(
     id: &'static str,
@@ -89,9 +247,10 @@ const fn places(
         rows,
         script: Script::Places(label),
         has_shift,
-        own: &[],
         currency,
         domain,
+        table: "en",
+        ..USUAL
     }
 }
 
@@ -100,16 +259,18 @@ const FOUR_ROWS: &[&str] = &["1234567890", "qwertyuiop", "asdfghjkl;'", "zxcvbnm
 /// Those of the sources of `byo-input`, by their names there
 #[rustfmt::skip]
 static SOURCES: [Layout; 6] = [
-    places("korean", "한국어", QWERTY, two_sets, true, "₩", ".kr"),
-    places("korean-3", "한국어 (세벌식)", FOUR_ROWS, three_sets, true, "₩", ".kr"),
-    places("japanese", "日本語", &["qwertyuiop", "asdfghjkl-", "zxcvbnm"], romaji, true, "¥", ".jp"),
+    Layout { table: "korean", ..places("korean", "한국어", QWERTY, two_sets, true, "₩", ".kr") },
+    Layout { table: "korean", ..places("korean-3", "한국어 (세벌식)", FOUR_ROWS, three_sets, true, "₩", ".kr") },
+    Layout { table: "japanese", ..places("japanese", "日本語", &["qwertyuiop", "asdfghjkl-", "zxcvbnm"], romaji, true, "¥", ".jp") },
     places("pinyin", "简体拼音", QWERTY, same, true, "¥", ".cn"),
     places("pinyin-traditional", "繁體拼音", QWERTY, same, true, "$", ".tw"),
     places("zhuyin", "注音", &["1234567890-", "qwertyuiop", "asdfghjkl;", "zxcvbnm,./"], zhuyin, false, "$", ".tw"),
 ];
 
 pub fn find(id: &str) -> Option<&'static Layout> {
-    LAYOUTS.iter().find(|l| l.id == id)
+    // Most have none of the other arrangements, and need no list of those.
+    let all = LANGUAGES.iter().find(|l| l.id == id);
+    all.or_else(|| LAYOUTS.iter().find(|l| l.id == id))
 }
 
 /// What a source of `byo-input` needs. `abc` has none, as it is any of [`LAYOUTS`].
@@ -170,9 +331,9 @@ fn zhuyin(key: char) -> Option<char> {
 
 /// What is similar to a letter or a sign, for when it is held
 #[rustfmt::skip]
-const VARIANTS: [(char, &str); 38] = [
-    ('a', "àáâäæãåāą"), ('c', "çćč"), ('d', "ďđð"), ('e', "éèêëēęě"), ('g', "ğ"), ('i', "íìîïīįı"), ('l', "łľ"),
-    ('n', "ñńň"), ('o', "óòôöõøœōő"), ('r', "ř"), ('s', "ßśšş"), ('t', "ťþ"), ('u', "úùûüūůű"), ('y', "ýÿ"),
+const VARIANTS: [(char, &str); 40] = [
+    ('a', "àáâäæãåāą"), ('c', "çćč"), ('d', "ďđð"), ('e', "éèêëēęě"), ('g', "ğģ"), ('i', "íìîïīįı"), ('k', "ķ"),
+    ('l', "łľļ"), ('n', "ñńňņ"), ('o', "óòôöõøœōő"), ('r', "řŕ"), ('s', "ßśšșş"), ('t', "ťțþ"), ('ı', "i"), ('u', "úùûüūůű"), ('y', "ýÿ"),
     ('z', "žźż"),
     ('0', "°"), ('-', "–—·"), ('/', "\\"), ('$', "€£¥₩¢"), ('€', "$£¥₩¢"), ('£', "$€¥₩¢"), ('¥', "$€£₩¢"), ('₩', "$€£¥¢"),
     ('&', "§"), ('"', "“”„«»"), ('.', "…"), ('?', "¿"), ('!', "¡"), ('\'', "’‘‚‹›`"), ('%', "‰"), ('=', "≠≈"), ('+', "±"),
@@ -182,8 +343,16 @@ const VARIANTS: [(char, &str); 38] = [
 impl Layout {
     /// What holding a letter offers, those of the language first. The letter itself isn't among them.
     pub fn variants(&self, of: char) -> Vec<char> {
+        let digit = self.digits.chars().position(|d| d == of);
+        if let Some(digit) = digit.filter(|_| !of.is_ascii_digit()) {
+            return "1234567890".chars().skip(digit).take(1).collect();
+        }
         let is_large = of.is_uppercase();
-        let small = of.to_lowercase().next().unwrap_or(of);
+        let small = match of {
+            'I' if self.is_turkish() => 'ı',
+            'İ' => 'i',
+            _ => of.to_lowercase().next().unwrap_or(of),
+        };
         let own = self.own.iter().find(|(c, _)| *c == small);
         let others = VARIANTS.iter().find(|(c, _)| *c == small);
         let mut all: Vec<char> = Vec::new();
@@ -191,19 +360,65 @@ impl Layout {
         for one in found.flat_map(|(_, all)| all.chars()) {
             // What has a key of its own doesn't have to be here, too.
             let has_key = self.is_plain() && self.rows.iter().any(|r| r.contains(one));
-            if !all.contains(&one) && (!has_key || self.own.iter().any(|(_, o)| o.contains(one))) {
+            if one != small && !all.contains(&one) && (!has_key || self.own.iter().any(|(_, o)| o.contains(one))) {
                 all.push(one);
             }
         }
         if is_large {
-            all = all.into_iter().filter_map(large).collect();
+            all = all.into_iter().filter_map(|c| self.large(c)).collect();
         }
         all
     }
 
     /// Whether its keys type what is on them, without an input method
     pub fn is_plain(&self) -> bool {
-        matches!(self.script, Script::Latin)
+        matches!(self.script, Script::Letters)
+    }
+
+    /// Whether it has the letters for addresses and most passwords
+    pub fn has_latin(&self) -> bool {
+        self.is_plain() && self.rows.iter().any(|r| r.contains('a'))
+    }
+
+    /// Whether sentences begin with another letter
+    pub fn has_capitals(&self) -> bool {
+        self.is_plain() && self.has_shift && self.shifted.is_empty()
+    }
+
+    fn is_turkish(&self) -> bool {
+        self.id.split('+').next() == Some("tr")
+    }
+
+    /// The capital letter, as this language has it
+    pub fn large(&self, letter: char) -> Option<char> {
+        match letter {
+            'i' if self.is_turkish() => Some('İ'),
+            'ı' if self.is_turkish() => Some('I'),
+            _ => large(letter),
+        }
+    }
+
+    /// What a key types with Shift
+    pub fn with_shift(&self, key: char) -> char {
+        for (row, shifted) in self.rows.iter().zip(self.shifted) {
+            if let Some(at) = row.chars().position(|c| c == key) {
+                return shifted.chars().nth(at).unwrap_or(key);
+            }
+        }
+        self.large(key).unwrap_or(key)
+    }
+}
+
+/// What is on a key for a character that one couldn't see otherwise
+pub fn label(character: char) -> String {
+    match character {
+        '\u{200c}' => "⎸⎹".to_owned(),
+        '\u{200d}' => "⁀".to_owned(),
+        // They are written above, below or next to a letter.
+        '\u{300}'..='\u{36f}' | '\u{64b}'..='\u{65f}' | '\u{670}' | '\u{591}'..='\u{5c7}'
+        | '\u{900}'..='\u{903}' | '\u{93a}'..='\u{93c}' | '\u{93e}'..='\u{94f}' | '\u{962}'..='\u{963}'
+        | '\u{e31}' | '\u{e34}'..='\u{e3a}' | '\u{e47}'..='\u{e4e}' => format!("◌{character}"),
+        _ => character.to_string(),
     }
 }
 
@@ -265,16 +480,38 @@ fn of_xkb(name: &str) -> Option<&'static str> {
     Some(match name {
         "us" => "en",
         "gb" | "uk" | "ie" => "en-gb",
-        "de" | "at" | "ch" => "de",
-        "fr" | "be" => "fr",
-        "es" | "latam" => "es",
-        "pt" => "pt",
+        "at" => "de",
+        "ch" => "de-ch",
+        "be" => "nl-be",
+        "latam" => "es-419",
         "br" => "pt-br",
-        "it" => "it",
+        "ca" => "fr-ca",
+        "cz" => "cs",
         "se" => "sv",
-        "fi" => "fi",
         "dk" => "da",
-        "no" => "no",
+        "ee" => "et",
+        "si" => "sl",
+        "ba" => "hr",
+        "al" => "sq",
+        "rs" => "sr",
+        "gr" => "el",
+        "ua" => "uk",
+        "by" => "be",
+        "kz" => "kk",
+        "il" => "he",
+        "ara" => "ar",
+        "ir" => "fa",
+        "pk" => "ur",
+        "in" => "hi",
+        "ge" => "ka",
+        "am" => "hy",
+        "us(dvorak)" => "en+dvorak",
+        "us(colemak)" => "en+colemak",
+        "us(colemak_dh)" => "en+colemak-dh",
+        "fr(bepo)" => "fr+bepo",
+        // These are languages, or countries that are called like other languages.
+        "de" | "fr" | "es" | "pt" | "it" | "nl" | "fi" | "no" | "is" | "pl" | "sk" | "hu" | "ro" | "hr" | "tr"
+        | "lv" | "lt" | "ru" | "bg" | "mk" | "th" => find(name)?.id,
         _ => return None,
     })
 }
@@ -288,8 +525,15 @@ pub fn of_language(name: &str) -> Option<&'static str> {
         ("en" | "C" | "POSIX", _) => "en",
         ("pt", "BR") => "pt-br",
         ("nb" | "nn" | "no", _) => "no",
-        ("de" | "fr" | "es" | "pt" | "it" | "sv" | "fi" | "da", _) => find(language)?.id,
-        _ => return None,
+        ("de", "CH" | "LI") => "de-ch",
+        ("fr", "CA") => "fr-ca",
+        ("fr", "CH") => "fr-ch",
+        ("nl", "BE") => "nl-be",
+        ("es", country) if !matches!(country, "" | "ES") => "es-419",
+        ("bs", _) => "hr",
+        ("sr", _) if name.contains("Latn") || name.contains("latin") => "sr-latn",
+        ("ko" | "ja" | "zh", _) => return None,
+        _ => LANGUAGES.iter().find(|l| l.id == language)?.id,
     })
 }
 
@@ -351,9 +595,17 @@ pub fn guess(xkb: &str, language: &str) -> Vec<&'static Layout> {
         }
     }
     if found.is_empty() {
-        found.push(&LAYOUTS[0]);
+        found.push(&LANGUAGES[0]);
     }
     found
+}
+
+/// With English at the end if none of them has the letters for addresses and most passwords
+pub fn with_latin(mut layouts: Vec<&'static Layout>) -> Vec<&'static Layout> {
+    if !layouts.iter().any(|l| l.has_latin()) {
+        layouts.push(&LANGUAGES[0]);
+    }
+    layouts
 }
 
 /// Those of the setting, one per line, or `None` if it is `auto` or nothing that there is
@@ -377,14 +629,42 @@ mod tests {
 
     #[test]
     fn rows_have_all_letters() {
-        for layout in &LAYOUTS {
+        for layout in LAYOUTS.iter() {
             let all = layout.rows.concat();
-            for letter in 'a'..='z' {
+            for letter in all.chars() {
                 assert_eq!(all.matches(letter).count(), 1, "{} {letter}", layout.id);
             }
-            assert_eq!(layout.rows.len(), 3);
-            assert!(layout.rows.iter().all(|r| r.chars().count() <= 11));
+            if layout.has_latin() {
+                assert!(('a'..='z').all(|c| all.contains(c)), "{}", layout.id);
+            }
+            assert!(matches!(layout.rows.len(), 3 | 4), "{}", layout.id);
+            assert!(layout.rows.iter().all(|r| r.chars().count() <= 12));
+            assert_eq!(layout.marks.chars().count(), 5, "{}", layout.id);
+            assert_eq!(layout.digits.chars().count(), 10, "{}", layout.id);
+            for (row, shifted) in layout.rows.iter().zip(layout.shifted) {
+                assert_eq!(row.chars().count(), shifted.chars().count(), "{}", layout.id);
+            }
         }
+        // What a key of its own has in one arrangement can be held in the others.
+        for language in LANGUAGES.iter().filter(|l| l.has_latin()) {
+            let dvorak = find(&format!("{}+dvorak", language.id)).unwrap();
+            for letter in language.rows.concat().chars().filter(|c| !c.is_ascii()) {
+                let has = |c| dvorak.variants(c).contains(&letter);
+                assert!(('a'..='z').any(has), "{} {letter}", language.id);
+            }
+        }
+    }
+
+    #[test]
+    fn letters_with_shift() {
+        let with_shift = |id, c| find(id).unwrap().with_shift(c);
+        assert_eq!((with_shift("tr", 'i'), with_shift("tr", 'ı')), ('İ', 'I'));
+        assert_eq!((with_shift("de", 'i'), with_shift("ru", 'ж')), ('I', 'Ж'));
+        assert_eq!((with_shift("ka", 'წ'), with_shift("ka", 'რ')), ('ჭ', 'ღ'));
+        assert_eq!((with_shift("th", 'ก'), with_shift("he", 'ק')), ('ฏ', 'ק'));
+        assert_eq!(find("tr").unwrap().variants('I').first(), Some(&'İ'));
+        assert_eq!(find("ar").unwrap().variants('٣'), ['3']);
+        assert!(!find("hi").unwrap().has_capitals() && find("el").unwrap().has_capitals());
     }
 
     #[test]
@@ -419,9 +699,9 @@ mod tests {
         assert_eq!(first("en", 'x'), None);
         let all = find("fr").unwrap().variants('e');
         assert_eq!(all.iter().filter(|c| **c == 'é').count(), 1);
-        for layout in &LAYOUTS {
-            for letter in 'a'..='z' {
-                assert!(layout.variants(letter).len() <= 9, "{} {letter}", layout.id);
+        for layout in LAYOUTS.iter() {
+            for letter in layout.rows.concat().chars() {
+                assert!(layout.variants(letter).len() <= 11, "{} {letter}", layout.id);
             }
         }
     }
@@ -445,6 +725,12 @@ mod tests {
         assert_eq!(ids(guess("", "")), ["en"]);
         assert_eq!(of_language("en_GB.UTF-8"), Some("en-gb"));
         assert_eq!(of_language("nb_NO"), Some("no"));
+        assert_eq!(of_language("es_AR.UTF-8"), Some("es-419"));
+        assert_eq!(of_language("uk_UA.UTF-8"), Some("uk"));
+        assert_eq!(ids(guess("us,ru", "")), ["en", "ru"]);
+        // Belarusian and Belgium, and Ukrainian and the United Kingdom
+        assert_eq!(ids(guess("by,be,ua,uk", "")), ["be", "nl-be", "uk", "en-gb"]);
+        assert_eq!(ids(parse("fr+dvorak fr").unwrap()), ["fr+dvorak", "fr"]);
         assert_eq!(ids(parse("fr\nde\nxx\nfr").unwrap()), ["fr", "de"]);
         assert!(parse("auto").is_none() && parse("").is_none());
     }

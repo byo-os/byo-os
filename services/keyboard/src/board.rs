@@ -1,6 +1,6 @@
 //! Which keys there are, where they are, and which one a finger means.
 
-use crate::layouts::{Layout, Script, large, place_of, shifted};
+use crate::layouts::{self, Layout, Script, place_of, shifted};
 
 /// Wider than that, and thumbs would have to go too far.
 const WIDEST: f64 = 760.0;
@@ -121,6 +121,11 @@ impl Purpose {
         matches!(self, Self::Digits | Self::Number | Self::Phone)
     }
 
+    /// Addresses and most passwords have Latin letters.
+    pub fn wants_latin(self) -> bool {
+        matches!(self, Self::Email | Self::Url | Self::Password)
+    }
+
     fn has_emoji(self) -> bool {
         matches!(self, Self::Text | Self::Search)
     }
@@ -169,7 +174,7 @@ impl Sign {
     pub fn of(character: char) -> Self {
         let (code, has_shift) = place_of(character).unwrap_or_default();
         Self {
-            label: character.to_string(),
+            label: layouts::label(character),
             text: character.to_string(),
             code,
             has_shift,
@@ -303,12 +308,9 @@ fn sign(wide: f64, text: &str) -> Cell {
 /// A letter, or whatever an input method makes of that key
 fn letter(layout: &Layout, key: char, is_shifted: bool) -> Sign {
     match layout.script {
-        Script::Latin if is_shifted => {
-            let large = large(key).unwrap_or(key);
-            // The apostrophe of French isn't another sign then.
-            Sign::of(large)
-        }
-        Script::Latin => Sign::of(key),
+        // The apostrophe of French isn't another sign with Shift.
+        Script::Letters if is_shifted => Sign::of(layout.with_shift(key)),
+        Script::Letters => Sign::of(key),
         Script::Places(label) => {
             let key = if is_shifted { shifted(key) } else { key };
             let mut sign = Sign::of(key);
@@ -485,13 +487,14 @@ fn numbers(wants: &Wants, rows: &mut Rows) {
             let mut second: Vec<Cell> = signs("-/:;()").collect();
             second.push(sign(1.0, money));
             second.extend(signs("&@\""));
-            ("1234567890", second, Page::Symbols)
+            (wants.layout.digits, second, Page::Symbols)
         }
     };
     rows.add(10.0, signs(first).collect());
     rows.add(10.0, second);
     let mut third = vec![Cell(1.5, "page", Act::Page(other))];
-    third.extend([".", ",", "?", "!", "'"].map(|c| sign(1.4, c)));
+    let marks = wants.layout.marks.chars();
+    third.extend(marks.map(|c| Cell(1.4, "", Act::Type(Sign::of(c)))));
     third.push(Cell(1.5, "backspace", Act::Backspace));
     rows.add(10.0, third);
     rows.add(10.0, bottom(wants, Page::Letters));

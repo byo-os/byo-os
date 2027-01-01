@@ -186,7 +186,7 @@ impl Rows {
     }
 
     fn signs(&mut self, full: &Full, row: usize) {
-        for code in full::CODES[row].iter().filter(|c| full.has_key(c)) {
+        for code in full::CODES[row].iter().filter(|c| full.form.has(c)) {
             self.add(1.0, code, Act::Sign, "");
         }
     }
@@ -226,13 +226,13 @@ fn place(
     rows.begin(HIGH);
     rows.add(1.5, "Tab", Act::Named("Tab"), "⇥");
     rows.signs(full, 1);
-    if !full.is_iso {
+    if !full.form.has_high_enter() {
         rows.add(1.5, "Backslash", Act::Sign, "");
     }
 
     rows.begin(HIGH);
     rows.add(1.75, "CapsLock", Act::Caps, "⇪");
-    match full.is_iso {
+    match full.form.has_high_enter() {
         true => {
             rows.signs(full, 2);
             rows.add(1.25, "Enter", Act::Named("Enter"), "↩");
@@ -253,13 +253,13 @@ fn place(
     rows.begin(HIGH);
     let shift = Act::Mod(Mod::Shift);
     rows.add(
-        if full.is_iso { 1.25 } else { 2.25 },
+        if full.form.has_high_enter() { 1.25 } else { 2.25 },
         "ShiftLeft",
         shift,
         "⇧",
     );
-    for code in full::CODES[3].iter().filter(|c| full.has_key(c)) {
-        if full.is_iso || *code != "IntlBackslash" {
+    for code in full::CODES[3].iter().filter(|c| full.form.has(c)) {
+        if full.form.has_high_enter() || *code != "IntlBackslash" {
             rows.add(1.0, code, Act::Sign, "");
         }
     }
@@ -806,7 +806,7 @@ mod tests {
 
     #[test]
     fn keys_fill_the_rows() {
-        for layout in &LAYOUTS {
+        for layout in LAYOUTS.iter() {
             for (functions, globe) in [(false, false), (true, true)] {
                 let full = full::of(layout);
                 let (keys, height) = place(full, 40.0, functions, globe, false);
@@ -823,7 +823,7 @@ mod tests {
                 }
                 let ends = keys.iter().filter(|k| k.at.x + k.at.w > 590.0).count();
                 // A high Enter key is at the end of two of them.
-                let rows = 5 + usize::from(functions) - usize::from(full.is_iso);
+                let rows = 5 + usize::from(functions) - usize::from(full.form.has_high_enter());
                 assert_eq!(ends, rows, "{}", layout.id);
             }
         }

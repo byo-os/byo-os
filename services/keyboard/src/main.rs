@@ -7,6 +7,7 @@ mod field;
 mod full;
 mod layouts;
 mod service;
+mod tables;
 
 use std::io;
 use std::sync::mpsc::{self, RecvTimeoutError};

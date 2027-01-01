@@ -766,3 +766,17 @@ fn a_phone_has_no_panel() {
     lacks(&out, "tray-item");
     has(&t.focus(""), "+reserve space");
 }
+
+#[test]
+fn addresses_have_latin_letters() {
+    let mut t = start();
+    t.set("layouts", "ru");
+    t.focus("");
+    assert!(t.service.has_key("ж"));
+    t.send("!blur 0 screen-ime target=text:f1-root seat=c:s");
+    t.focus("purpose=email");
+    assert!(t.service.has_key("q") && !t.service.has_key("ж"));
+    t.send("!blur 0 screen-ime target=text:f1-root seat=c:s");
+    t.focus("");
+    assert!(t.service.has_key("ж"));
+}
