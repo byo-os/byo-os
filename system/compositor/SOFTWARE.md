@@ -15,7 +15,9 @@ pretends to be a GPU, as only what has changed is drawn.
 `./run.sh` takes them, too. Without any, a GPU is used if there is one. On Linux, that is if there is a `/dev/dri/renderD*`, `/dev/nvidia0`
 or `/dev/dxg`. On other systems, there always is one.
 
-They work with `--headless`, screenshots, `virtual-screen` and `screen-copy`, too.
+They work with `--headless`, screenshots, `virtual-screen` and `screen-copy`, too, and with [`--kms`](KMS.md), which needs no other desktop below.
+
+The compositor can also be built without any support for GPUs, and needs about half of the memory then, see [`MEMORY.md`](MEMORY.md).
 
 ## Composited or direct
 
@@ -83,7 +85,8 @@ picture with what has changed in it, see [`SCREENS.md`](SCREENS.md).
 
 `software/collect.rs` finds what each camera would draw after Bevy has done the layout, as a list for [`byo-raster`](../../libs/raster/RASTER.md).
 `painter.rs` compares it with the last one and draws the difference, and `present.rs` puts it into the windows, with only the changed parts
-where the system can do that. Bevy has no renderer then. If you add something that is drawn, it needs to be there as well.
+where the system can do that. Each window is an `Output` (`output.rs`), and so are the screens of [`--kms`](KMS.md). If one of these has fewer colors, `store.rs` writes
+the pixels as it has them. Bevy has no renderer then. If you add something that is drawn, it needs to be there as well.
 
 `RUST_LOG=byo_compositor::software=trace` says how many pixels were drawn and how long it took. The tests compare what was drawn bit by bit with
 the same from the start, for each of the flags.

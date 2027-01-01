@@ -726,7 +726,15 @@ blur and reflections, `--software=direct` draws right into the picture of the sc
 paper with few colors. Reverse video is `backdrop-invert`
 for areas and `edges="inverted"` for lines. Letters of whole pixels are made from any font, and single ones can be drawn by hand, see
 [`TUNED.md`](assets/fonts/tuned/TUNED.md). A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
-[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md).
+[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md). It can be built without the feature
+`gpu`, so types of Bevy's renderer come from `crate::gpu` there, and only what draws with a GPU may use it directly. How to keep components small is in
+[`MEMORY.md`](system/compositor/MEMORY.md).
+
+### Without another desktop
+
+`byo-compositor --kms` has the whole screen of a Linux console by itself, without winit, a GPU, cage or Wayland: screens on KMS or `/dev/fb0`, input from libinput or the
+kernel, and changing consoles. A screen has `mode` and `depth`, which can change while it runs. What draws only knows an `Output` (`software/output.rs`), which windows
+are, too. `kms-test/run.py` tries all of it in QEMU. See [`system/compositor/KMS.md`](system/compositor/KMS.md).
 
 ### Several screens
 

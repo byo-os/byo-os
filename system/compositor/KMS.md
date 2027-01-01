@@ -92,10 +92,22 @@ outside, such as those of QEMU, don't have the other one.
 Everything that isn't needed for this can be left out:
 
 ```sh
-cargo build -p byo-compositor --profile small --no-default-features --features kms
+./build.sh --only-kms
+cargo build -p byo-compositor --bin byo-compositor --profile small --no-default-features --features kms     # only that, in target/small
 ```
 
-MEASURED
+That leaves out winit, Wayland, X11, wgpu and the renderer of Bevy. Measured in a virtual machine with one app, without the files that the kernel can drop again:
+
+| | |
+|---|---|
+| The program | 29 MB |
+| Its own memory at 1280 × 800 | 20 MB |
+| at 640 × 480 | 14 MB |
+| With the parts of the program and fonts that are in use | 47 and 41 MB |
+| All of Linux, the orchestrator, the app and this | 73 MB |
+| Work while nothing changes | none |
+
+[`MEMORY.md`](MEMORY.md) has what the rest is for.
 
 ## With a GPU
 

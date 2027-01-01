@@ -6,6 +6,7 @@
 #   ./build.sh --release   faster programs that take longer to build (also for ./run.sh)
 #   ./build.sh --without-gpu   a compositor that only draws without a GPU, and needs much less memory (takes longer to
 #                          build, see system/compositor/MEMORY.md)
+#   ./build.sh --only-kms      the same, but it isn't even a window of another desktop, see system/compositor/KMS.md
 #   ./build.sh --helpers   also the helper of Remote Apps for all other systems, which is built when it is needed otherwise
 set -eu
 cd "$(dirname "$0")"
@@ -15,7 +16,8 @@ for option; do
   case $option in
     --release) profile=release build=--release ;;
     --helpers) helpers=yes ;;
-    --without-gpu) without_gpu=yes ;;
+    --without-gpu) without_gpu=windows,kms ;;
+    --only-kms) without_gpu=kms ;;
     *)
       sed -n '2,/^set/s/^# \{0,1\}//p' "$0"
       case $option in -h | --help) exit ;; *) exit 2 ;; esac
@@ -41,7 +43,7 @@ if [ -n "$without_gpu" ]; then
     "glibc 2."3[6-9]* | "glibc 2."[4-9]?*) link="-C link-arg=-Wl,-z,pack-relative-relocs" ;;
   esac
   # shellcheck disable=SC2086 # Nothing, or two words
-  cargo rustc -p byo-compositor --bin byo-compositor --profile small --no-default-features -- $link
+  cargo rustc -p byo-compositor --bin byo-compositor --profile small --no-default-features --features "$without_gpu" -- $link
   # Not into the old file, which cargo has somewhere else, too
   rm -f "target/$profile/byo-compositor"
   cp target/small/byo-compositor "target/$profile/"
