@@ -6,98 +6,526 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "Chương trình"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "Từ điển"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "Giọng nói"
+
+#: libs/kit/src/component/list.rs
+msgid "Speech Models"
+msgstr "Mô hình giọng nói"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "Phông chữ"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "“{name}” cần có URL https, mã SHA-256 và tên"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "Cài đặt {name} để {to} bằng cách chạy {command} trong terminal."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "Cài đặt {name} để {to}. Có tại {website}."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "Lệnh này yêu cầu Homebrew, hiện chưa được cài đặt. Bạn có thể tải Homebrew từ brew.sh."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "Thay đổi chưa được cấp quyền."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Hệ thống của bạn không có cách nào để hỏi mật khẩu tại đây."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "Lỗi không xác định"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "Hệ thống của bạn có thể hỏi mật khẩu trước."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "Đang dừng…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "Không thể dừng quá trình cài đặt được nữa."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew chạy lệnh này:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "Cài đặt gói “{name}” từ Nixpkgs chỉ cho tài khoản của bạn. Bạn cũng có thể chạy lệnh này trong terminal rồi thử lại:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "Cài đặt gói “{name}” và các gói phụ thuộc từ nguồn gói của hệ thống."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "Bạn cũng có thể chạy lệnh này trong terminal rồi thử lại:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "Chạy lệnh này trong terminal rồi thử lại."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} không cung cấp {name} cho máy tính này."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "Cài đặt {name} bằng trình quản lý gói của hệ thống rồi thử lại."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "Đang tải về {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "Đang cài đặt {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "Cài đặt {name} để {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "Ít thông tin hơn"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "Ẩn hướng dẫn"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "Hiển thị hướng dẫn"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "Quản lý thành phần…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "Đang tải về…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "Đang cài đặt…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "Không thể tải về {name}: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "Không thể cài đặt {name}: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "Bạn chỉ được hỏi một lần. Bạn có thể thay đổi lựa chọn này trong Cài đặt."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "Ẩn chi tiết"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "Hiển thị chi tiết"
+
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} lần"
+
 #: libs/kit/src/dates.rs
 msgid "yesterday at {clock}"
-msgstr ""
+msgstr "hôm qua lúc {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "today at {clock}"
-msgstr ""
+msgstr "hôm nay lúc {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "tomorrow at {clock}"
-msgstr ""
+msgstr "ngày mai lúc {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "Từ đồng nghĩa"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "Từ trái nghĩa"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "Tương tự"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "Tổng quát hơn"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "Cụ thể hơn"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "Liên quan"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "Xem thêm"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "Có phải ý bạn là"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "đây không phải là tệp"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "Tên không được chứa < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "Tên không được kết thúc bằng dấu chấm hoặc dấu cách"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "Tên này được Windows dành riêng"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "Tên không được chứa “/”"
+
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "Công khai"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "Gỡ bỏ {what}"
 
 #: libs/kit/src/formats.rs
 msgid "just now"
-msgstr ""
+msgstr "vừa xong"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
-msgstr[0] ""
+msgstr[0] "{count} phút trước"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
-msgstr[0] ""
+msgstr[0] "{count} giờ trước"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
-msgstr[0] ""
+msgstr[0] "{count} ngày trước"
 
 #: libs/kit/src/formats.rs
 msgid "{count} month ago"
 msgid_plural "{count} months ago"
-msgstr[0] ""
+msgstr[0] "{count} tháng trước"
 
 #: libs/kit/src/formats.rs
 msgid "{count} year ago"
 msgid_plural "{count} years ago"
-msgstr[0] ""
+msgstr[0] "{count} năm trước"
 
 #. After the names of people or things: “Ana, Ben and 3 more”
 #: libs/kit/src/formats.rs
 msgid "{count} more"
 msgid_plural "{count} more"
-msgstr[0] ""
+msgstr[0] "{count} mục khác"
 
 #. Two of a list with more than two things
 #: libs/kit/src/formats.rs
 msgid "{start}, {next}"
-msgstr ""
+msgstr "{start}, {next}"
 
 #. The end of a list of things
 #: libs/kit/src/formats.rs
 msgid "{start} and {last}"
-msgstr ""
+msgstr "{start} và {last}"
 
 #: libs/kit/src/formats.rs
 msgid "{count} byte"
 msgid_plural "{count} bytes"
-msgstr[0] ""
+msgstr[0] "{count} byte"
 
 #. How much is done or used: “3.1 of 16.0 GB”
 #: libs/kit/src/formats.rs
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done}/{total}"
 
 #: libs/kit/src/formats.rs
 msgid "a few seconds remaining"
-msgstr ""
+msgstr "còn vài giây"
 
 #: libs/kit/src/formats.rs
 msgid "{count} second remaining"
 msgid_plural "{count} seconds remaining"
-msgstr[0] ""
+msgstr[0] "còn {count} giây"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute remaining"
 msgid_plural "{count} minutes remaining"
-msgstr[0] ""
+msgstr[0] "còn {count} phút"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour remaining"
 msgid_plural "{count} hours remaining"
-msgstr[0] ""
+msgstr[0] "còn {count} giờ"
 
 #. Both are short, as in “2 h 15 min”.
 #: libs/kit/src/formats.rs
 msgid "{hours} h {minutes} min remaining"
-msgstr ""
+msgstr "còn {hours} giờ {minutes} phút"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day remaining"
 msgid_plural "{count} days remaining"
-msgstr[0] ""
+msgstr[0] "còn {count} ngày"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "Danh bạ"
+
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "Sự kiện"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "Lời nhắc"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "Tin nhắn"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "Dấu trang"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "Lịch sử"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "Thiết bị khác"
+
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "Đang ngủ"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "Ngoại tuyến"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "Máy tính xách tay"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "Máy tính để bàn"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "Máy tính bảng"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "Máy chủ"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "Thiết bị chưa đặt tên"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "Dịch vụ kết nối từ xa không chạy."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "“{name}” không còn được liên kết với thiết bị này."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Không thể kết nối với “{name}”."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "“{name}” không cho phép truy cập từ xa."
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "Cài đặt cho {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "Chọn một thư mục"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "Sửa lỗi"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "Viết lại"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "Viết súc tích"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "Viết thân thiện"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "Viết chuyên nghiệp"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "Văn bản đã thay đổi"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "Văn bản gốc đã thay đổi nên không được thay thế."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "Văn bản quá dài"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "Chọn một đoạn ngắn hơn."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "Công cụ viết không khả dụng"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "Kiểm tra cài đặt của Công cụ viết."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "Tra cứu “{text}”"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "Mô tả thay đổi…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "Tóm tắt"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "Mở trong Dịch"
+
+#: libs/kit/src/text_tools.rs
+msgid "Translate"
+msgstr "Dịch"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Công cụ viết"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "Dừng đọc"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "Đọc phần đã chọn"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "Đọc văn bản"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "Bắt đầu đọc chính tả"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "không thể chuyển vùng đĩa này vào Thùng rác"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "vùng đĩa này không có Thùng rác"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "bạn không có quyền sử dụng Thùng rác của vùng đĩa này"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "Bạn không có quyền."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "Mục này không còn tồn tại."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "Vùng đĩa chỉ cho phép đọc."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "Đã có mục mang tên này."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "Mục đang được sử dụng."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "Thùng rác nằm trên một vùng đĩa khác."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "Không có gì để hoàn tác."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "Một chương trình khác đã thay đổi mục này nên không thể hoàn tác."
