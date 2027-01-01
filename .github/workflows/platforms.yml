@@ -217,19 +217,36 @@ jobs:
           path: shots
           if-no-files-found: error
 
-  winui:
+  # Linux is much faster at this, and the job before tests that Windows can build, too.
+  winui-build:
     if: ${{ !inputs.only || inputs.only == 'winui' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev
+      - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run -p byo-native -- build winui $APPS
+      - run: x86_64-w64-mingw32-strip target/native/winui/*/bin/*.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winui-apps
+          path: target/native/winui
+          retention-days: 1
+
+  winui:
+    needs: winui-build
     runs-on: windows-latest
     defaults:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
-      - uses: Swatinem/rust-cache@v2
-      # Icons and symbols. Without them, there would be simpler ones.
-      - run: assets/nudge/fetch.sh
-      - run: cargo run -p byo-native -- build winui $APPS
+      - uses: actions/download-artifact@v4
+        with:
+          name: winui-apps
+          path: target/native/winui
       - name: Get the Windows App Runtime
         run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
       - name: Start them

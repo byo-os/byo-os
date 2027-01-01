@@ -233,13 +233,19 @@ pub fn free_area(window: HWND) -> Option<RECT> {
     is_known.then_some(screen.rcWork)
 }
 
-/// Give the content a size, in logical pixels. New dialogs are in the middle of their owner.
+/// Give the content a size, in logical pixels, or as much of it as the screen has space for. New dialogs are in the middle
+/// of their owner.
 pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
     // SAFETY: only calls with values that live long enough
     unsafe {
         let dpi = GetDpiForWindow(shape.handle).max(96);
         let [left, top, right, bottom] = around(shape, dpi);
-        let px = size.map(|v| (v * dpi as f32 / 96.0).round().max(1.0) as i32);
+        let mut px = size.map(|v| (v * dpi as f32 / 96.0).round().max(1.0) as i32);
+        let free = free_area(center_on.unwrap_or(shape.handle));
+        if let Some(free) = free {
+            px[0] = px[0].min(free.right - free.left - left - right).max(1);
+            px[1] = px[1].min(free.bottom - free.top - top - bottom).max(1);
+        }
         let (width, height) = (px[0] + left + right, px[1] + top + bottom);
         let mut flags = SWP_NOZORDER | SWP_NOACTIVATE;
         let mut at = POINT::default();
@@ -251,7 +257,7 @@ pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
             {
                 at.x = (rect.left + rect.right - width) / 2;
                 at.y = ((rect.top + rect.bottom - height) / 2).max(rect.top);
-                if let Some(free) = free_area(owner) {
+                if let Some(free) = free {
                     at.x = at.x.min(free.right - width).max(free.left);
                     at.y = at.y.min(free.bottom - height).max(free.top);
                 }
