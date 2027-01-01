@@ -36,6 +36,8 @@ pub struct WindowProps {
     /// `overlay` if the content goes below the title bar, or `none`
     pub decorations: Option<String>,
     pub has_no_minimize: bool,
+    /// The title bar has a button with the menus of the app.
+    pub has_menu_button: bool,
 }
 
 /// Of windows that don't say how large they want to be
@@ -63,6 +65,7 @@ impl WindowProps {
             is_modal: props.has("modal"),
             decorations: props.get("decorations").map(str::to_owned),
             has_no_minimize: props.get("minimizable") == Some("false"),
+            has_menu_button: props.has("menu-button"),
         }
     }
 

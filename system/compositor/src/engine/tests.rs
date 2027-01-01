@@ -158,12 +158,13 @@ fn a_window_with_things_in_it() {
     let around = |is_dark, accent: &str| Input::Surroundings {
         is_dark,
         accent: Some(accent.into()),
+        palette: [("surface".into(), "#fafafa".into())].into(),
     };
     host.engine.input(around(false, "#3584e4"));
     host.settle();
     let said = host.said();
     assert!(
-        said.contains("types=\"button window\" color-scheme=light accent=\"#3584e4\""),
+        said.contains("types=\"button window\" color-scheme=light accent=\"#3584e4\" theme=platform surface=\"#fafafa\""),
         "{said}"
     );
     host.engine.input(around(false, "#3584e4"));
@@ -293,6 +294,14 @@ fn what_people_do_is_heard() {
         [node]
     );
     assert!(host.engine.next().is_none());
+
+    let at = [350.0, -40.0, 34.0, 34.0];
+    host.engine.input(Input::Menu { window, at });
+    let said = host.said();
+    assert!(
+        said.contains("!menu 0 w:a x=350 y=-40 width=34 height=34"),
+        "{said}"
+    );
 
     host.engine.input(Input::Close { window });
     host.settle();

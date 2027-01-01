@@ -1,10 +1,15 @@
-//! What people have chosen in the settings of Windows: whether apps are dark, and the accent color.
+//! What people have chosen in the settings of Windows: whether apps are dark, the accent color, and the colors and font of windows.
+
+use std::collections::BTreeMap;
 
 use byo_compositor::engine::Input;
+use windows::Win32::Graphics::Gdi::{
+    COLOR_BTNFACE, COLOR_INFOBK, COLOR_INFOTEXT, COLOR_WINDOW, COLOR_WINDOWTEXT,
+};
 use windows::Win32::System::Registry::{HKEY_CURRENT_USER, RRF_RT_REG_DWORD, RegGetValueW};
 use windows::core::PCWSTR;
 
-use crate::theme::wide;
+use crate::theme::{font_family, font_size, system, wide};
 
 const THEMES: &str = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
 const WINDOWS: &str = r"Software\Microsoft\Windows\DWM";
@@ -30,10 +35,37 @@ fn number(key: &str, name: &str) -> Option<u32> {
 
 /// Older versions have no such choice, and are light.
 pub fn read() -> Input {
+    let is_dark = number(THEMES, "AppsUseLightTheme") == Some(0);
     Input::Surroundings {
-        is_dark: number(THEMES, "AppsUseLightTheme") == Some(0),
+        is_dark,
         accent: number(WINDOWS, "AccentColor").map(color),
+        palette: palette(is_dark),
     }
+}
+
+/// The colors of classic windows are always those for the light, or of a theme for more contrast.
+fn palette(is_dark: bool) -> BTreeMap<String, String> {
+    let colors = [
+        ("surface", COLOR_BTNFACE),
+        ("raised", COLOR_WINDOW),
+        ("titlebar", COLOR_WINDOW),
+        ("titlebar-inactive", COLOR_WINDOW),
+        ("field", COLOR_WINDOW),
+        ("on-field", COLOR_WINDOWTEXT),
+        ("fg", COLOR_WINDOWTEXT),
+        ("tooltip", COLOR_INFOBK),
+        ("on-tooltip", COLOR_INFOTEXT),
+    ];
+    let colors = colors.into_iter().filter(|_| !is_dark);
+    let mut all: BTreeMap<String, String> = colors
+        .map(|(name, color)| {
+            let [r, g, b] = system(color);
+            (name.to_owned(), format!("#{r:02x}{g:02x}{b:02x}"))
+        })
+        .collect();
+    all.extend(font_family().map(|font| ("font".to_owned(), font)));
+    all.extend(font_size().map(|size| ("font-size".to_owned(), size.to_string())));
+    all
 }
 
 /// The red part is the lowest byte.

@@ -34,6 +34,8 @@ First take in `fonts` and `images`, then `windows`, `changed` and `removed`, the
   something goes back that the app has refused, after a second. While someone drags or types, `value` waits until they let go.
 - Input over widgets: the platform gives a widget what is for it. Pointers over anything else go to the engine, and all keys do, unless a text field of the platform has the focus. Those that nobody has used come back in
   `keys`: a widget with the focus can use them (such as Enter for a `select`), and the system those with ⌘ or Ctrl. If someone presses a widget and the platform gives it the focus then, say `Input::TakeFocus`.
+- **Colors and fonts**: `palette` of `Input::Surroundings` has those of the system by their names in [themes](../../assets/themes/THEMES.md#palette), for the scheme that the system
+  has now. What it doesn't say is in `look.toml` of the platform.
 - **Dark and light**: send `Input::Surroundings` before the first update, and whenever people change it in the system. `is_dark` of a frame is what the app has to be, which can be something else.
 - **Typing**: while `typing` is on, something that takes text has the focus. A phone shows its keyboard then, and input methods are on. What they have is `Input::Text` and `Input::Compose`. `caret` says where it is in `node`, for lists of words.
 - **Screen readers** get `aria` of elements that we draw (`role=button`, `aria-label` …), the `content` of texts, and widgets.

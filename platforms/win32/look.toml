@@ -1,0 +1,198 @@
+# What we draw ourselves in the look of Windows, in the same format as themes (assets/themes/THEMES.md). The host says which colors and
+# fonts there are now (src/surroundings.rs), so those here only count for what it doesn't say. Skins only use colors by their names.
+
+name = "Windows"
+
+[appearance]
+symbol-theme = "NudgeMonochrome"
+toolbar-look = "icons"
+# What a dialog about one window is
+sheet-look = "window"
+menu-look = "plain"
+group-look = "etched"
+switch-look = "check"
+tab-look = "folder"
+stepper-look = "stacked"
+select-look = "list"
+scroll-bars = "always"
+search-sign = "right"
+
+[palette]
+control-radius = 0
+check-radius = 0
+item-radius = 0
+menu-radius = 0
+card-radius = 0
+window-radius = 0
+control-size = 23
+control-sm-size = 21
+control-lg-size = 28
+control-xl-size = 32
+item-size = 22
+control-padding = 10
+field-padding = 4
+item-padding = 6
+menu-padding = 2
+toolbar-size = 34
+toolbar-md-size = 34
+toolbar-sm-size = 34
+toolbar-padding = 4
+tool-size = 24
+tool-wide-size = 24
+sidebar-padding = 0
+side-item-padding = 8
+list-padding = 0
+dialog-padding = 11
+buttons-padding = 7
+font-size = 12
+effects = "flat"
+
+[palette.light]
+surface = "#f0f0f0"
+raised = "#ffffff"
+field = "#ffffff"
+titlebar = "#ffffff"
+titlebar-inactive = "#ffffff"
+control = "#e1e1e1"
+control-hover = "#e5f1fb"
+control-pressed = "#cce4f7"
+control-line = "#adadad"
+hover = "#e5f3ff"
+line = "#d9d9d9"
+line-faint = "#e5e5e5"
+line-strong = "#adadad"
+fg = "#000000"
+fg-muted = "#6d6d6d"
+fg-faint = "#838383"
+danger = "#c42b1c"
+on-danger = "#ffffff"
+success = "#0f7b0f"
+warning = "#9d5d00"
+
+[palette.dark]
+surface = "#202020"
+raised = "#2b2b2b"
+field = "#191919"
+titlebar = "#202020"
+titlebar-inactive = "#202020"
+control = "#333333"
+control-hover = "#454545"
+control-pressed = "#666666"
+control-line = "#9b9b9b"
+hover = "#4d4d4d"
+line = "#4a4a4a"
+line-faint = "#383838"
+line-strong = "#6b6b6b"
+fg = "#ffffff"
+fg-muted = "#c5c5c5"
+fg-faint = "#8f8f8f"
+danger = "#c42b1c"
+on-danger = "#ffffff"
+success = "#6ccb5f"
+warning = "#fce100"
+
+[skins]
+button = "border border-control-line bg-control inside-fg-normal"
+button-hover = "border-accent bg-control-hover"
+button-pressed = "border-accent bg-control-pressed"
+button-disabled = "opacity-50"
+button-focus = "border-accent"
+button-primary = "border-accent bg-control"
+button-danger = "border-control-line bg-control"
+button-ghost = "border-transparent bg-transparent inside-fg-inherit"
+button-ghost-hover = "bg-hover"
+button-ghost-pressed = "bg-accent/30"
+button-label = "text-fg"
+button-primary-label = "text-fg"
+button-danger-label = "text-danger"
+card-button = "border border-control-line bg-control inside-fg-normal"
+focus-ring = "edge-dotted"
+canvas = "bg-field"
+
+toolbar = "bg-titlebar border-b border-line"
+toolbar-shade = "bg-transparent"
+bubble = "bg-transparent inside-fg-normal"
+bubble-solid = "border border-line bg-raised"
+bubble-disabled = "opacity-50"
+bubble-accent = "bg-accent/25"
+bubble-danger = "bg-danger/25"
+bubble-quiet = "bg-transparent"
+bubble-raised = "border border-line bg-raised"
+bubble-back = "bg-fg/0"
+bubble-hover = "bg-accent/15"
+bubble-pressed = "bg-accent/30"
+bubble-selected = "bg-accent/20 ring-1 ring-accent/50"
+bubble-toned-hover = "bg-accent/15"
+bubble-toned-pressed = "bg-accent/30"
+bubble-label = "text-fg"
+bubble-accent-label = "text-fg"
+bubble-danger-label = "text-fg"
+group = "inside-fg-normal"
+group-lines = "bg-transparent"
+group-solid = "border border-line bg-raised"
+group-disabled = "bg-transparent"
+group-item = "bg-transparent"
+group-line = "bg-transparent"
+group-back = "bg-transparent"
+group-selected = "bg-accent/20 ring-1 ring-accent/50"
+
+field = "border border-line-strong bg-field inside-fg-normal"
+field-focus = "border-accent"
+field-disabled = "opacity-50"
+field-inline = "border border-accent bg-field inside-fg-normal"
+field-bubble = "border border-line-strong bg-field inside-fg-normal"
+field-bubble-focus = "border-accent"
+document = "bg-field inside-fg-normal"
+well = "border border-line-strong bg-field inside-fg-normal"
+select = "border border-control-line bg-control inside-fg-normal"
+select-hover = "border-accent bg-control-hover"
+select-disabled = "opacity-50"
+select-label = "text-fg"
+select-bubble = "border border-control-line bg-control"
+font-well = "border border-control-line bg-control inside-fg-normal"
+
+segmented = "border border-control-line bg-control inside-fg-normal"
+segmented-item = "bg-transparent"
+segmented-hover = "bg-control-hover"
+segmented-selected = "bg-accent/30"
+segmented-label = "text-fg"
+segmented-label-selected = "text-fg"
+document-tab-bar = "bg-surface border-b border-line inside-fg-normal"
+document-tab = "bg-transparent"
+document-tab-hover = "bg-hover"
+document-tab-selected = "border border-line bg-field"
+
+form-group = "border border-line px-3"
+form-group-title = "text-fg"
+form-separator = "bg-line-faint"
+card = "border border-line bg-raised inside-fg-normal"
+group-box = "border border-line"
+
+list-header = "border-b border-line bg-field"
+list-item = "bg-transparent"
+list-selected = "bg-accent/25"
+list-selected-inactive = "bg-fg/15"
+side-item = "bg-transparent"
+side-item-selected = "bg-accent/25"
+status-bar = "bg-surface border-t border-line"
+separator = "bg-line"
+tooltip = "border border-line-strong bg-raised"
+alert = "bg-surface"
+sheet = "bg-surface"
+dialog = "bg-surface"
+popover = "border border-line-strong bg-raised shadow-md"
+
+menu = "p-menu border border-line-strong bg-raised shadow-md inside-fg-normal"
+menu-plain = "bg-raised"
+menu-item = "bg-transparent"
+menu-item-active = "bg-accent/25"
+menu-item-plain = "bg-accent/25"
+menu-item-label = "text-fg"
+menu-item-label-danger = "text-fg"
+menu-item-label-disabled = "text-fg/50"
+menu-item-keys = "text-fg"
+menu-separator = "h-px my-menu bg-line"
+menu-bar = "bg-titlebar inside-fg-normal"
+menu-bar-item = "bg-transparent"
+menu-bar-item-active = "bg-accent/25"
+menu-bar-label = "text-fg"

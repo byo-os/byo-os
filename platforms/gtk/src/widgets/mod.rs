@@ -21,8 +21,9 @@ use crate::content::Content;
 use crate::inbox;
 
 /// All that this host has, for `types`
-pub const TYPES: [&str; 10] = [
+pub const TYPES: [&str; 11] = [
     "window",
+    "menu-button",
     "button",
     "checkbox",
     "switch",

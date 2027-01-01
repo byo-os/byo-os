@@ -261,14 +261,33 @@ impl Engine {
                 self.type_text(MessageKind::Compose, vec![Prop::val("text", text), caret]);
                 return;
             }
-            Input::Surroundings { is_dark, accent } => {
+            Input::Surroundings {
+                is_dark,
+                accent,
+                palette,
+            } => {
+                let mut old = self.app.world_mut().resource_mut::<Surroundings>();
+                old.set_if_neq(Surroundings {
+                    is_dark: Some(is_dark),
+                    accent,
+                    palette,
+                });
+                return;
+            }
+            Input::Menu { window, at } => {
                 let world = self.app.world_mut();
-                // Our look has a color of its own, which everything in it goes with.
-                let accent =
-                    accent.filter(|_| world.resource::<Types>().0.iter().any(|t| t != "window"));
-                let is_dark = Some(is_dark);
-                let mut old = world.resource_mut::<Surroundings>();
-                old.set_if_neq(Surroundings { is_dark, accent });
+                let of = Entity::try_from_bits(window).and_then(|e| world.get::<WindowOf>(e));
+                let Some(id) = of.map(|of| of.id.clone()) else {
+                    return;
+                };
+                let seq = world.resource_mut::<native::Told>().next("menu");
+                let names = ["x", "y", "width", "height"].into_iter();
+                let props: Vec<_> = names
+                    .zip(at)
+                    .map(|(name, v)| Prop::val(name, v.to_string()))
+                    .collect();
+                let emitter = world.resource::<StdoutEmitter>();
+                emitter.frame(|em| em.event("menu", seq, &id, &props));
                 return;
             }
             Input::Restyle => {
@@ -428,6 +447,7 @@ impl Engine {
                 parent: parent.map(Entity::to_bits),
                 is_modal: new.is_modal,
                 decorations: new.decorations,
+                has_menu_button: new.has_menu_button,
                 is_new_size: known != Some(&new.size),
             });
             self.sizes.insert(entity, new.size);

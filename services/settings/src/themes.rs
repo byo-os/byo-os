@@ -1638,6 +1638,9 @@ fn is_fine_size(skin: &str, class: &str) -> bool {
 
 // -- Files ---------------------------------------------------------------------------------------
 
+/// Where the look of the platform is in a folder with data. `byo-native` puts it there.
+const PLATFORM: &str = "byo-os/looks/platform.toml";
+
 /// All themes that there are, by their IDs: the names of their files
 #[derive(Default)]
 pub struct Themes {
@@ -1648,6 +1651,8 @@ pub struct Themes {
     all: BTreeMap<String, (String, Theme)>,
     /// What there is to say about our own look, which isn't in a file: only what it looks like
     standard: Vec<Prop>,
+    /// The look of the platform that an app runs on without our desktop. Nobody chooses that one.
+    platform: Option<Theme>,
 }
 
 impl Themes {
@@ -1657,8 +1662,14 @@ impl Themes {
             pictures: Self::folders_of_pictures(),
             all: BTreeMap::new(),
             standard: Vec::new(),
+            platform: None,
         };
         themes.read();
+        themes.platform = byo_kit::types::data_folders()
+            .into_iter()
+            .rev()
+            .find_map(|f| read_theme(&f.join(PLATFORM), None))
+            .map(|(_, theme)| theme);
         themes
     }
 
@@ -1703,26 +1714,12 @@ impl Themes {
                 let Some(id) = id.filter(is_id).filter(|_| is_theme) else {
                     continue;
                 };
-                let is_file =
-                    std::fs::metadata(&path).is_ok_and(|m| m.is_file() && m.len() <= MOST);
-                if !is_file || self.all.contains_key(id) {
+                if self.all.contains_key(id) {
                     continue;
                 }
-                let text = match std::fs::read_to_string(&path) {
-                    Ok(text) => text,
-                    Err(e) => {
-                        tracing::warn!("{}: {e}", path.display());
-                        continue;
-                    }
+                let Some((text, mut theme)) = read_theme(&path, old.remove(id)) else {
+                    continue;
                 };
-                let known = old.remove(id).filter(|(old, _)| *old == text);
-                let (text, mut theme) = known.unwrap_or_else(|| {
-                    let theme = Theme::read(&text);
-                    for (line, what) in &theme.mistakes {
-                        tracing::warn!("{}:{line}: {what}", path.display());
-                    }
-                    (text, theme)
-                });
                 let near = folder.join(id);
                 theme.folder = match near.is_dir() {
                     true => Some(near),
@@ -1749,6 +1746,29 @@ impl Themes {
         (!self.standard.is_empty()).then(|| (object, self.standard.clone()))
     }
 
+    /// The look of the platform, with what it says itself about how it is now, in the props of `native-widgets`
+    pub fn platform(&self, around: &[Prop]) -> Option<Theme> {
+        let mut theme = self.platform.clone()?;
+        let scheme = byo_kit::props::get(around, "color-scheme");
+        for (name, palette) in SCHEMES.into_iter().zip(&mut theme.palettes) {
+            let Some(palette) = palette else {
+                continue;
+            };
+            for prop in around {
+                // Its colors are only those of the scheme that it has now.
+                let is_of_both = !COLORS.contains(&prop.key());
+                if let Prop::Value { key, value } = prop
+                    && **key != *"accent"
+                    && (is_of_both || scheme == Some(name))
+                    && check(key, value).is_ok()
+                {
+                    palette.insert(key.to_string(), value.to_string());
+                }
+            }
+        }
+        Some(theme)
+    }
+
     pub fn get(&self, id: &str) -> Option<&Theme> {
         self.all.get(id).map(|(_, theme)| theme)
     }
@@ -1756,6 +1776,24 @@ impl Themes {
     pub fn iter(&self) -> impl Iterator<Item = (&str, &Theme)> {
         self.all.iter().map(|(id, (_, theme))| (id.as_str(), theme))
     }
+}
+
+/// A theme from a file, with the text there. `old` is what it was before, and stays if the text is the same.
+fn read_theme(path: &Path, old: Option<(String, Theme)>) -> Option<(String, Theme)> {
+    if !std::fs::metadata(path).is_ok_and(|m| m.is_file() && m.len() <= MOST) {
+        return None;
+    }
+    let text = std::fs::read_to_string(path);
+    let text = text.inspect_err(|e| tracing::warn!("{}: {e}", path.display()));
+    let text = text.ok()?;
+    let known = old.filter(|(old, _)| *old == text);
+    Some(known.unwrap_or_else(|| {
+        let theme = Theme::read(&text);
+        for (line, what) in &theme.mistakes {
+            tracing::warn!("{}:{line}: {what}", path.display());
+        }
+        (text, theme)
+    }))
 }
 
 /// Pictures of our own look, in light and dark
@@ -1784,6 +1822,38 @@ pub fn renamed(id: &str) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn looks_of_platforms() {
+        for name in ["gtk", "qt", "win32", "macos", "ios"] {
+            let path = format!(
+                "{}/../../platforms/{name}/look.toml",
+                env!("CARGO_MANIFEST_DIR")
+            );
+            let (_, theme) = read_theme(Path::new(&path), None).unwrap();
+            assert!(theme.mistakes.is_empty(), "{name}: {:?}", theme.mistakes);
+            let themes = Themes {
+                platform: Some(theme),
+                ..Themes::default()
+            };
+            let around = [
+                val("color-scheme", "dark"),
+                val("theme", "platform"),
+                val("surface", "#123456"),
+                val("font", "Cantarell"),
+                val("types", "button"),
+            ];
+            let shown = themes.platform(&around).unwrap();
+            let [light, dark] = shown.palettes.map(Option::unwrap);
+            assert_eq!(dark["surface"], "#123456");
+            assert_ne!(light["surface"], "#123456");
+            assert_eq!(
+                (&*light["font"], &*dark["font"]),
+                ("Cantarell", "Cantarell")
+            );
+            assert!(!dark.contains_key("types") && !dark.contains_key("theme"));
+        }
+    }
 
     const OURS: [(&str, &str); 14] = [
         (

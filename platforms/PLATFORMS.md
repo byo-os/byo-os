@@ -62,6 +62,18 @@ Without it, nobody does anything else than before. A daemon that sees a type of 
 
 `look=byo` in `appearance` has the daemons ignore `native-widgets`. If it changes, everything is drawn again while the app runs.
 
+### What we draw next to them
+
+Much is still drawn by us in the look of the platform, too, such as toolbars and lists, and has to fit. `platforms/<name>/look.toml` is a [theme](../assets/themes/THEMES.md) for that, which nobody
+chooses: `byo-native` puts it into `share/byo-os/looks/platform.toml`, and `byo-settings` uses it if `native-widgets` has `theme=platform`, unless someone has chosen a theme. The host says in
+the same object what the system has now, as people can change it, and that counts more than the file:
+
+```
++native-widgets widgets types="…" color-scheme=light accent="#3584e4" theme=platform surface="#fafafa" fg="#323232" font=Cantarell font-size=14.75
+```
+
+So skins in these files only use colors by their names. A new platform should begin with one of these files, and with the colors of its system.
+
 ### Containers
 
 This isn’t there yet: dialogs, toolbars, menus, tabs and lists are drawn by us in both looks. Such widgets have others in them. Then the platform decides where these are. Each child of a `native` object is an *island*: the backend says how large it is, and the engine does the

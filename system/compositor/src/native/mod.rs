@@ -5,6 +5,8 @@
 mod widgets;
 mod windows;
 
+use std::collections::BTreeMap;
+
 use bevy::prelude::*;
 use bevy::ui::UiSystems;
 use byo::Prop;
@@ -30,6 +32,11 @@ impl Types {
         }
         self
     }
+
+    /// Whether something has the look of the platform. Windows always do.
+    fn has_look(&self) -> bool {
+        self.0.iter().any(|name| name != "window")
+    }
 }
 
 /// What people have chosen in the system around us. Whoever has the settings takes it, unless they have chosen something else here.
@@ -38,6 +45,8 @@ pub struct Surroundings {
     pub is_dark: Option<bool>,
     /// Such as `#3584e4`
     pub accent: Option<String>,
+    /// Colors, fonts and sizes, by their names in themes
+    pub palette: BTreeMap<String, String>,
 }
 
 /// The ID of the `native-widgets` object
@@ -82,12 +91,14 @@ fn announce(
             if is_dark { "dark" } else { "light" },
         ));
     }
-    props.extend(
-        surroundings
-            .accent
-            .as_deref()
-            .map(|a| Prop::val("accent", a)),
-    );
+    // Our look has colors of its own, which everything in it goes with.
+    if types.has_look() {
+        let accent = surroundings.accent.as_deref();
+        props.extend(accent.map(|a| Prop::val("accent", a)));
+        props.push(Prop::val("theme", "platform"));
+        let palette = surroundings.palette.iter();
+        props.extend(palette.map(|(name, value)| Prop::val(name.clone(), value.clone())));
+    }
     emitter.frame(|em| em.upsert("native-widgets", WIDGETS, &props));
 }
 

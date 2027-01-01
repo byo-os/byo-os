@@ -10,7 +10,7 @@ import AppKit
   UserDefaults.standard.register(defaults: ["ApplePressAndHoldEnabled": false])
   let app = NSApplication.shared
   let host = MacHost()
-  guard let engine = Engine(input: input, output: output, types: widgetTypes, assets: nil) else {
+  guard let engine = Engine(input: input, output: output, types: widgetTypes + ["sheet"], assets: nil) else {
     return 1
   }
   let session = Session(engine: engine, windows: host)
@@ -65,12 +65,39 @@ import AppKit
     let isDark: Bool = settings.string(forKey: "AppleInterfaceStyle") == "Dark"
     let hasAccent: Bool = settings.object(forKey: "AppleAccentColor") != nil
     let color: NSColor? = hasAccent ? NSColor.controlAccentColor.usingColorSpace(.sRGB) : nil
-    let accent: String? = color.map { (color: NSColor) -> String in
-      let parts: [CGFloat] = [color.redComponent, color.greenComponent, color.blueComponent]
-      let bytes: [Int] = parts.map { Int((min(max($0, 0), 1) * 255).rounded()) }
-      return "#" + bytes.map { String(format: "%02x", $0) }.joined()
+    let accent: String? = color.map(hex)
+    return Surroundings(isDark: isDark, accent: accent, palette: palette(isDark))
+  }
+
+  /// The colors of AppKit are others in the dark, whatever the app is.
+  private func palette(_ isDark: Bool) -> [String: String] {
+    let names: [String: NSColor] = [
+      "surface": .windowBackgroundColor,
+      "titlebar": .windowBackgroundColor,
+      "field": .textBackgroundColor,
+      "on-field": .textColor,
+      "fg": .labelColor,
+      "fg-muted": .secondaryLabelColor,
+      "line": .separatorColor,
+    ]
+    var all: [String: String] = [:]
+    NSAppearance(named: isDark ? .darkAqua : .aqua)?.performAsCurrentDrawingAppearance {
+      guard let back: NSColor = NSColor.windowBackgroundColor.usingColorSpace(.sRGB) else { return }
+      for (name, color) in names {
+        guard let color: NSColor = color.usingColorSpace(.sRGB) else { continue }
+        // Text has to be readable on these, so nothing can be seen through them.
+        let solid: NSColor? = back.blended(
+          withFraction: color.alphaComponent, of: color.withAlphaComponent(1))
+        all[name] = solid.map(hex)
+      }
     }
-    return Surroundings(isDark: isDark, accent: accent)
+    return all
+  }
+
+  private func hex(_ color: NSColor) -> String {
+    let parts: [CGFloat] = [color.redComponent, color.greenComponent, color.blueComponent]
+    let bytes: [Int] = parts.map { Int((min(max($0, 0), 1) * 255).rounded()) }
+    return "#" + bytes.map { String(format: "%02x", $0) }.joined()
   }
 
   /// The app may want to save something, so its windows are closed as if someone had closed each. It ends with the last one.

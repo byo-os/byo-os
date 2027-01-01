@@ -1,5 +1,7 @@
 //! What people do, as a host hears it from its platform. Bevy gets it as if it came from a window of winit.
 
+use std::collections::BTreeMap;
+
 use bevy::input::ButtonState;
 use bevy::input::gestures::PinchGesture;
 use bevy::input::keyboard::{
@@ -109,6 +111,12 @@ pub enum Input {
         area: [f32; 4],
         corners: [f32; 4],
     },
+    /// Someone has pressed the button with the menus of the app. `at` is where it is in the content, which can be above it: how far
+    /// from the left and the top, and how wide and high.
+    Menu {
+        window: NodeId,
+        at: [f32; 4],
+    },
     /// Someone wants to close the window. It stays until its object is gone.
     Close {
         window: NodeId,
@@ -134,6 +142,10 @@ pub enum Input {
         is_dark: bool,
         #[serde(default)]
         accent: Option<String>,
+        /// Colors, fonts and sizes of the system as it is now, by their names in the `[palette]` of a theme, such as `surface` and
+        /// `#fafafa`. What isn't there is as in `look.toml` of the platform.
+        #[serde(default)]
+        palette: BTreeMap<String, String>,
     },
     /// Someone has used a widget. `platforms/WIDGETS.md` has the events and their props.
     Widget {
@@ -158,6 +170,7 @@ impl Input {
             | Self::State { window, .. }
             | Self::Covered { window, .. }
             | Self::Close { window }
+            | Self::Menu { window, .. }
             | Self::Widget { node: window, .. }
             | Self::TakeFocus { node: window } => *window,
             Self::Text { .. }
@@ -385,6 +398,7 @@ pub fn write(world: &mut World, window: Entity, input: Input) {
         Input::Close { .. } => send(world, WindowCloseRequested { window }),
         // These aren't about a window, see `Engine::input`.
         Input::Widget { .. }
+        | Input::Menu { .. }
         | Input::TakeFocus { .. }
         | Input::Text { .. }
         | Input::Compose { .. }

@@ -95,6 +95,7 @@ void Host::tellSurroundings()
         {QStringLiteral("type"), QStringLiteral("surroundings")},
         {QStringLiteral("is_dark"), now.isDark},
         {QStringLiteral("accent"), now.accent},
+        {QStringLiteral("palette"), now.palette},
     });
     updateSoon();
 }

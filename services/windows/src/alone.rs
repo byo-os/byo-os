@@ -6,7 +6,7 @@
 use super::*;
 use crate::controls::{Menus, Opening};
 use crate::density::is_near;
-use crate::menubar::MENUS;
+use crate::menubar::{MENUS, MENUS_BUTTON};
 use crate::screens::Display;
 use crate::window::{length, window_skin};
 use byo_kit::native::Native;
@@ -90,9 +90,22 @@ pub struct Own {
     /// Nobody sees it. It is as large as before.
     is_minimized: bool,
     safe: Safe,
+    /// Where the platform has the button with all menus: how far from the left and the top of the content, and how large
+    menus_at: [f64; 4],
 }
 
 impl Own {
+    fn below_menus(&self) -> Vec<Prop> {
+        let [left, top, width, height] = self.menus_at;
+        vec![
+            val("class", "absolute pointer-events-none"),
+            length("left", left),
+            length("top", top.max(0.0)),
+            length("width", width),
+            length("height", (top + height).max(0.0) - top.max(0.0)),
+        ]
+    }
+
     fn want(&mut self, size: Size) {
         // What was the real size until now doesn't count any more.
         (self.wish, self.settles) = (size, None);
@@ -129,6 +142,11 @@ impl Window {
 
     fn native_id(&self) -> String {
         format!("{}-{PART}", self.prefix)
+    }
+
+    /// What its menu opens at, as the button itself is none of our objects
+    fn menus_place(&self) -> String {
+        format!("{}-{MENUS_BUTTON}", self.prefix)
     }
 
     fn native_root(&self) -> Vec<Prop> {
@@ -175,6 +193,9 @@ impl Window {
         em.upsert_with(KIND, &self.native_id(), &own.told, |em| {
             em.upsert_with("view", &root, &self.native_root(), |em| {
                 self.draw_menus_row(em)?;
+                if self.has_menus_button() {
+                    em.upsert("view", &self.menus_place(), &own.below_menus())?;
+                }
                 self.put_content(em, &self.native_content(), is_answer)
             })
         })
@@ -225,7 +246,9 @@ impl Daemon {
         };
         let menus = match look.menus {
             _ if alone.native.has("menu-bar") => Menus::Elsewhere,
-            Menus::Elsewhere => Menus::Rows,
+            // Only the platform can have a button next to its own.
+            Menus::Button if alone.native.has("menu-button") => Menus::Button,
+            Menus::Elsewhere | Menus::Button => Menus::Rows,
             menus => menus,
         };
         Look {
@@ -332,7 +355,7 @@ impl Daemon {
             return self.use_screen_of(id, HOST);
         }
         let window = self.windows.get_mut(id).expect("just added");
-        if window.is_sheet_of && alone.native.has("dialog") {
+        if window.is_sheet_of && alone.native.has("sheet") {
             window.is_sheet_of = false;
             window.use_sheet_look();
         }
@@ -565,6 +588,7 @@ impl Daemon {
             Decorations::Overlay if row == 0.0 => props.push(val("decorations", "overlay")),
             _ => {}
         }
+        props.extend(window.has_menus_button().then(|| is_set("menu-button")));
         props
     }
 
@@ -697,7 +721,7 @@ impl Daemon {
         props: &[Prop],
     ) -> io::Result<Option<bool>> {
         let kind = kind.as_str();
-        if self.alone.is_none() || !matches!(kind, "resize" | "close" | "focus" | "blur") {
+        if self.alone.is_none() || !matches!(kind, "resize" | "close" | "focus" | "blur" | "menu") {
             return Ok(None);
         }
         if part == HOST {
@@ -717,6 +741,20 @@ impl Daemon {
         match kind {
             "resize" => self.native_resized(&id, props)?,
             "close" => self.emit("close", &id, &[])?,
+            "menu" => {
+                let number = |name| prop(props, name).and_then(|n| n.parse().ok());
+                let at = ["x", "y", "width", "height"];
+                own.menus_at = at.map(|name| number(name).unwrap_or_default());
+                let window = &self.windows[&id];
+                if window.has_menus_button() {
+                    let (place, own) = (window.menus_place(), window.native.as_ref());
+                    let place_props = own.map(Own::below_menus).unwrap_or_default();
+                    Emitter::new(&mut self.out)
+                        .frame(|em| em.patch("view", &place, &place_props))?;
+                    let seat = prop(props, "seat").unwrap_or_default();
+                    self.press_menus(&id, seat)?;
+                }
+            }
             "focus" => {
                 own.is_in_front = true;
                 // A dialog in it may be what people used last.

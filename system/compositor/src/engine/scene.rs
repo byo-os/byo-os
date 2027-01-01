@@ -91,6 +91,9 @@ pub struct WindowState {
     pub is_modal: bool,
     /// `overlay`: what is in it goes below the title bar. `none`: there is none.
     pub decorations: Option<String>,
+    /// There is a button with the menus of the app next to those of the window, if the platform has `menu-button`. Pressing it
+    /// is an [`Input::Menu`](super::Input::Menu).
+    pub has_menu_button: bool,
     /// It was made after all others, or its size has changed.
     pub is_new_size: bool,
 }

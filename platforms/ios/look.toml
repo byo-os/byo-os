@@ -1,0 +1,44 @@
+# What we draw ourselves in the look of iOS, in the same format as themes (assets/themes/THEMES.md). The host says which colors and
+# fonts there are now (../apple/Phone/Host.swift), so those here only count for what it doesn't say. Skins only use colors by their names.
+
+name = "iOS"
+# What isn't here is as in our own look on phones.
+
+[appearance]
+symbol-theme = "NudgeMonochrome"
+
+[palette.light]
+surface = "#f2f2f7"
+raised = "#ffffff"
+field = "#ffffff"
+titlebar = "#f2f2f7"
+control = "#e5e5ea"
+control-hover = "#dcdce1"
+control-pressed = "#c7c7cc"
+line = "#c6c6c8"
+line-faint = "#e0e0e3"
+fg = "#000000"
+fg-muted = "#6d6d72"
+fg-faint = "#8e8e93"
+danger = "#e0352b"
+on-danger = "#ffffff"
+success = "#1f8a3b"
+warning = "#b25b00"
+
+[palette.dark]
+surface = "#000000"
+raised = "#1c1c1e"
+field = "#1c1c1e"
+titlebar = "#000000"
+control = "#2c2c2e"
+control-hover = "#3a3a3c"
+control-pressed = "#48484a"
+line = "#38383a"
+line-faint = "#2c2c2e"
+fg = "#ffffff"
+fg-muted = "#a0a0a8"
+fg-faint = "#8e8e93"
+danger = "#e5453b"
+on-danger = "#ffffff"
+success = "#30d158"
+warning = "#ff9f0a"

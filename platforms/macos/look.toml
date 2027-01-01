@@ -1,0 +1,49 @@
+# What we draw ourselves in the look of macOS, in the same format as themes (assets/themes/THEMES.md). The host says which colors and
+# fonts there are now (../apple/Mac/Host.swift), so those here only count for what it doesn't say. Skins only use colors by their names.
+
+name = "macOS"
+# What isn't here is as in our own look, which has the shapes and sizes of a Mac already.
+
+[appearance]
+symbol-theme = "NudgeMonochrome"
+menu-look = "plain"
+search-sign = "left"
+
+[palette]
+control-size = 24
+item-size = 24
+font-size = 13
+
+[palette.light]
+surface = "#f6f6f6"
+raised = "#ffffff"
+field = "#ffffff"
+titlebar = "#f6f6f6"
+titlebar-inactive = "#f0f0f0"
+line = "#dcdcdc"
+line-faint = "#e8e8e8"
+line-strong = "#c0c0c0"
+fg = "#262626"
+fg-muted = "#767676"
+fg-faint = "#9c9c9c"
+danger = "#e0352b"
+on-danger = "#ffffff"
+success = "#1f8a3b"
+warning = "#b25b00"
+
+[palette.dark]
+surface = "#282828"
+raised = "#363636"
+field = "#1e1e1e"
+titlebar = "#323232"
+titlebar-inactive = "#282828"
+line = "#454545"
+line-faint = "#363636"
+line-strong = "#5e5e5e"
+fg = "#dfdfdf"
+fg-muted = "#a0a0a0"
+fg-faint = "#767676"
+danger = "#e5453b"
+on-danger = "#ffffff"
+success = "#32d74b"
+warning = "#ff9f0a"

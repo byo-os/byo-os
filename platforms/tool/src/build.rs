@@ -263,6 +263,14 @@ pub fn build(all: &Workspace, platform: &Platform, app: &App, options: &Options)
             data::put(&from, &place.share.join(to), way)?;
         }
     }
+    // What we draw in the look of the platform. byo-settings reads it.
+    let theme = root
+        .join("platforms")
+        .join(&platform.name)
+        .join("look.toml");
+    if theme.is_file() {
+        data::put(&theme, &place.share.join("byo-os/looks/platform.toml"), way)?;
+    }
     if !missing.is_empty() {
         let missing = missing.join(", ");
         println!("Going on without these files, which ./build.sh gets or makes: {missing}");

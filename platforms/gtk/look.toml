@@ -1,0 +1,211 @@
+# What we draw ourselves in the look of GNOME, in the same format as themes (assets/themes/THEMES.md). The host says which colors and
+# fonts there are now (src/surroundings.rs), so those here only count for what it doesn't say. Skins only use colors by their names.
+
+name = "GNOME"
+
+[appearance]
+symbol-theme = "NudgeMonochrome"
+toolbar-look = "icons"
+# What a dialog about one window is
+sheet-look = "box"
+menu-look = "plain"
+# Menus are behind one button in GNOME.
+menu-bar = "window"
+menu-bar-style = "button"
+group-look = "card"
+switch-look = "slide"
+tab-look = "pill"
+stepper-look = "sides"
+select-look = "menu"
+scroll-bars = "overlay"
+search-sign = "left"
+
+[palette]
+control-radius = 6
+check-radius = 6
+item-radius = 6
+menu-radius = 12
+card-radius = 12
+window-radius = 12
+control-size = 34
+control-sm-size = 28
+control-lg-size = 40
+control-xl-size = 46
+item-size = 34
+control-padding = 16
+field-padding = 9
+item-padding = 12
+menu-padding = 6
+toolbar-size = 46
+toolbar-md-size = 46
+toolbar-sm-size = 46
+toolbar-padding = 6
+tool-size = 34
+tool-wide-size = 34
+sidebar-padding = 6
+side-item-padding = 10
+dialog-padding = 24
+
+[palette.light]
+surface = "#fafafa"
+raised = "#ffffff"
+field = "#ffffff"
+titlebar = "#ffffff"
+titlebar-inactive = "#fafafa"
+control = "#e6e6e6"
+control-hover = "#dcdcdc"
+control-pressed = "#c0c0c0"
+hover = "#eeeeee"
+line = "#dcdcdc"
+line-faint = "#ececec"
+line-strong = "#c8c8c8"
+fg = "#323232"
+fg-muted = "#707070"
+fg-faint = "#969696"
+danger = "#e01b24"
+on-danger = "#ffffff"
+success = "#1b8553"
+warning = "#9c6e03"
+
+[palette.dark]
+surface = "#242424"
+raised = "#383838"
+field = "#1e1e1e"
+titlebar = "#303030"
+titlebar-inactive = "#242424"
+control = "#3a3a3a"
+control-hover = "#454545"
+control-pressed = "#666666"
+hover = "#333333"
+line = "#454545"
+line-faint = "#333333"
+line-strong = "#5c5c5c"
+fg = "#ffffff"
+fg-muted = "#a6a6a6"
+fg-faint = "#7c7c7c"
+danger = "#c01c28"
+on-danger = "#ffffff"
+success = "#8ff0a4"
+warning = "#f8e45c"
+
+[skins]
+# Buttons are flat shapes in a bit of the color of text. Those in bars have nothing around them until the pointer is there.
+button = "rounded-control bg-fg/10 transition-colors duration-200 ease-out inside-fg-normal"
+button-hover = "bg-fg/15"
+button-pressed = "bg-fg/30"
+button-disabled = "bg-fg/10 opacity-50"
+button-focus = "ring-2 ring-accent/50"
+button-primary = "bg-accent"
+button-primary-hover = "bg-accent-hover"
+button-primary-pressed = "bg-accent-pressed"
+button-danger = "bg-danger"
+button-danger-hover = "bg-danger-hover"
+button-danger-pressed = "bg-danger-pressed"
+button-ghost = "bg-transparent inside-fg-inherit"
+button-ghost-hover = "bg-fg/7"
+button-ghost-pressed = "bg-fg/16"
+button-label = "font-bold text-fg"
+button-primary-label = "text-on-accent"
+button-danger-label = "text-on-danger"
+card-button = "rounded-card bg-raised inside-fg-normal"
+focus-ring = "ring-2 ring-accent/50"
+canvas = "bg-surface"
+
+toolbar = "bg-titlebar"
+toolbar-shade = "bg-transparent"
+bubble = "rounded-control bg-transparent transition-colors duration-200 ease-out inside-fg-normal"
+bubble-solid = "bg-raised shadow-md"
+bubble-disabled = "bg-transparent opacity-50"
+bubble-accent = "rounded-control bg-accent"
+bubble-danger = "rounded-control bg-danger"
+bubble-quiet = "bg-transparent"
+bubble-raised = "rounded-control bg-fg/10"
+bubble-back = "rounded-control bg-fg/0 transition-colors duration-200 ease-out"
+bubble-hover = "bg-fg/7"
+bubble-pressed = "bg-fg/16"
+bubble-selected = "bg-fg/10"
+bubble-toned-hover = "bg-fg/7"
+bubble-toned-pressed = "bg-fg/16"
+bubble-label = "font-bold text-fg"
+bubble-accent-label = "text-on-accent"
+bubble-danger-label = "text-on-danger"
+group = "rounded-control inside-fg-normal"
+group-lines = "bg-transparent"
+group-solid = "bg-raised shadow-md"
+group-disabled = "bg-transparent"
+group-item = "rounded-control"
+group-line = "bg-transparent"
+group-back = "rounded-control bg-transparent"
+group-first = "rounded-control"
+group-last = "rounded-control"
+group-only = "rounded-control"
+group-selected = "rounded-control bg-fg/10"
+
+field = "rounded-control bg-fg/10 border-2 border-transparent transition-colors duration-200 ease-out inside-fg-normal"
+field-focus = "border-accent/50"
+field-disabled = "opacity-50"
+field-inline = "rounded-control bg-field border-2 border-accent/50 inside-fg-normal"
+field-bubble = "rounded-control bg-fg/10 border-2 border-transparent inside-fg-normal"
+field-bubble-focus = "border-accent/50"
+document = "bg-field inside-fg-normal"
+well = "rounded-control bg-fg/10 inside-fg-normal"
+select = "rounded-control bg-fg/10 transition-colors duration-200 ease-out inside-fg-normal"
+select-hover = "bg-fg/15"
+select-disabled = "opacity-50"
+select-label = "font-bold text-fg"
+select-bubble = "rounded-control bg-fg/10"
+font-well = "rounded-control bg-fg/10 inside-fg-normal"
+
+segmented = "rounded-control bg-fg/10 inside-fg-normal"
+segmented-item = "rounded-control transition-colors duration-200 ease-out"
+segmented-hover = "bg-fg/7"
+segmented-selected = "bg-fg/30"
+segmented-label = "font-bold text-fg"
+segmented-label-selected = "text-fg"
+tab-bar = "rounded-control bg-fg/10 inside-fg-normal"
+document-tab-bar = "bg-titlebar inside-fg-normal"
+document-tab = "rounded-control transition-colors duration-200 ease-out"
+document-tab-hover = "bg-fg/7"
+document-tab-selected = "bg-fg/10"
+
+# Rows in boxes, as in the settings of GNOME
+form-group = "rounded-card light:bg-white dark:bg-fg/8 ring-1 ring-fg/7 px-3"
+form-group-title = "font-bold text-fg"
+form-group-note = "text-fg-muted"
+form-row = "gap-3 py-2 min-h-[48px]"
+form-separator = "bg-fg/10"
+form-label = "text-fg"
+form-note = "text-fg-muted"
+card = "rounded-card light:bg-white dark:bg-fg/8 ring-1 ring-fg/7 inside-fg-normal"
+group-box = "rounded-card light:bg-white dark:bg-fg/8 ring-1 ring-fg/7"
+
+list-header = "border-b border-fg/10"
+list-item = "rounded-item"
+list-selected = "bg-accent/25"
+list-selected-inactive = "bg-fg/10"
+side-item = "rounded-item"
+side-item-selected = "bg-fg/10"
+status-bar = "bg-surface"
+separator = "bg-fg/15"
+sidebar = "light:bg-[#ebebeb] dark:bg-[#303030]"
+tooltip = "rounded-control bg-black/80 inside-fg-white"
+alert = "light:bg-surface dark:bg-raised"
+sheet = "light:bg-surface dark:bg-raised"
+dialog = "light:bg-surface dark:bg-raised"
+popover = "rounded-menu bg-raised ring-1 ring-fg/10 shadow-md"
+
+menu = "p-menu rounded-menu bg-raised ring-1 ring-fg/10 shadow-md inside-fg-normal"
+menu-plain = "bg-raised"
+menu-item = "rounded-item"
+menu-item-active = "bg-fg/10"
+menu-item-plain = "bg-fg/10"
+menu-item-label = "text-fg"
+menu-item-label-danger = "text-danger"
+menu-item-label-disabled = "text-fg/50"
+menu-item-keys = "text-fg-muted"
+menu-separator = "h-px my-menu bg-fg/10"
+menu-title-label = "font-bold text-fg-muted"
+menu-bar = "bg-surface inside-fg-normal"
+menu-bar-item = "rounded-control"
+menu-bar-item-active = "bg-fg/10"
+menu-bar-label = "text-fg"

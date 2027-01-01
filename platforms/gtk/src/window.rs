@@ -1,6 +1,7 @@
 //! Windows of Adwaita, one for each of the engine
 
 use std::cell::Cell;
+use std::rc::Rc;
 
 use adw::prelude::*;
 use byo_compositor::engine::{Input, NodeId, WindowAsk, WindowState};
@@ -14,6 +15,7 @@ pub struct Window {
     pub window: adw::Window,
     pub content: Content,
     decorations: Option<String>,
+    has_menu_button: bool,
     /// The title bar, if it isn't on top of the content
     header: Option<adw::HeaderBar>,
     hands: Hands,
@@ -64,11 +66,12 @@ impl Window {
             window,
             content,
             decorations: None,
+            has_menu_button: false,
             header: None,
             hands,
             is_shown: false,
         };
-        new.decorate(state.decorations.clone());
+        new.decorate(state);
         // Nothing is laid out before the engine knows a size.
         new.content.tell(state.size[0], state.size[1]);
         new
@@ -76,8 +79,10 @@ impl Window {
 
     /// `parent` is the window that this one is about.
     pub fn set(&mut self, state: &WindowState, parent: Option<&adw::Window>, is_new: bool) {
-        if !is_new && self.decorations != state.decorations {
-            self.decorate(state.decorations.clone());
+        let is_same =
+            self.decorations == state.decorations && self.has_menu_button == state.has_menu_button;
+        if !is_new && !is_same {
+            self.decorate(state);
         }
         let window = &self.window;
         window.set_title(Some(&state.title));
@@ -86,16 +91,42 @@ impl Window {
         window.set_modal(state.is_modal && parent.is_some());
         self.content.set_sizes(state.min, state.size);
         if is_new || state.is_new_size {
-            let bar = self
-                .header
-                .as_ref()
-                .map_or(0, |h| h.measure(gtk::Orientation::Vertical, -1).1);
-            let [width, height] = state.size.map(|v| v.ceil() as i32);
-            window.set_default_size(width.max(1), height.max(1) + bar);
+            let [width, height] = state.size.map(|v| (v.ceil() as i32).max(1));
+            if window.is_mapped() && self.content.width() > 0 {
+                fit(window, &self.content, [width, height]);
+            } else {
+                let bar = self.header.as_ref();
+                let bar = bar.map_or(0, |h| h.measure(gtk::Orientation::Vertical, -1).1);
+                window.set_default_size(width, height + bar);
+                self.fit_once_shown([width, height]);
+            }
         }
     }
 
-    fn decorate(&mut self, decorations: Option<String>) {
+    /// Only then it is known what is around the content.
+    fn fit_once_shown(&self, size: [i32; 2]) {
+        let known = Rc::new(Cell::new(None));
+        let own = known.clone();
+        let content = self.content.downgrade();
+        let handler = self.window.connect_map(move |window| {
+            if let Some(handler) = own.take() {
+                window.disconnect(handler);
+            }
+            let (window, content) = (window.downgrade(), content.clone());
+            glib::idle_add_local_once(move || {
+                if let (Some(window), Some(content)) = (window.upgrade(), content.upgrade())
+                    && content.width() > 0
+                    && !(window.is_maximized() || window.is_fullscreen())
+                {
+                    fit(&window, &content, size);
+                }
+            });
+        });
+        known.set(Some(handler));
+    }
+
+    fn decorate(&mut self, state: &WindowState) {
+        let decorations = state.decorations.clone();
         // It can only be in one of them.
         if self.content.parent().is_some() {
             if let Some(view) = self.content.parent().and_downcast::<gtk::Overlay>() {
@@ -121,43 +152,40 @@ impl Window {
                 let view = gtk::Overlay::new();
                 view.set_child(Some(&self.content));
                 // Only the buttons, so that all else at the top still belongs to the content.
-                let sides = [
-                    (
-                        gtk::WindowControls::new(gtk::PackType::Start),
-                        gtk::Align::Start,
-                    ),
-                    (
-                        gtk::WindowControls::new(gtk::PackType::End),
-                        gtk::Align::End,
-                    ),
-                ];
+                let side = |pack: gtk::PackType, align: gtk::Align| {
+                    let all = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+                    all.set_halign(align);
+                    all.set_valign(gtk::Align::Start);
+                    all.add_css_class("byo-window-buttons");
+                    let buttons = gtk::WindowControls::new(pack);
+                    all.append(&buttons);
+                    view.add_overlay(&all);
+                    (all, buttons)
+                };
                 let id = self.content.id();
-                for (buttons, align) in &sides {
-                    buttons.set_halign(*align);
-                    buttons.set_valign(gtk::Align::Start);
-                    buttons.add_css_class("byo-window-buttons");
-                    view.add_overlay(buttons);
+                let (left, left_buttons) = side(gtk::PackType::Start, gtk::Align::Start);
+                let (right, right_buttons) = side(gtk::PackType::End, gtk::Align::End);
+                if state.has_menu_button {
+                    right.prepend(&menu_button(&self.content));
                 }
                 self.window.set_content(Some(&view));
-                let [left, right] = sides.map(|(buttons, _)| buttons);
                 tell_covered(id, &left, &right);
                 // People can choose which buttons there are, and where.
-                let other = right.downgrade();
-                left.connect_empty_notify(move |left| {
-                    if let Some(right) = other.upgrade() {
-                        tell_covered(id, left, &right);
-                    }
-                });
-                let other = left.downgrade();
-                right.connect_empty_notify(move |right| {
-                    if let Some(left) = other.upgrade() {
-                        tell_covered(id, &left, right);
-                    }
-                });
+                for buttons in [left_buttons, right_buttons] {
+                    let (left, right) = (left.downgrade(), right.downgrade());
+                    buttons.connect_empty_notify(move |_| {
+                        if let (Some(left), Some(right)) = (left.upgrade(), right.upgrade()) {
+                            tell_covered(id, &left, &right);
+                        }
+                    });
+                }
             }
             _ => {
                 let view = adw::ToolbarView::new();
                 let header = adw::HeaderBar::new();
+                if state.has_menu_button {
+                    header.pack_end(&menu_button(&self.content));
+                }
                 view.add_top_bar(&header);
                 view.set_content(Some(&self.content));
                 self.window.set_content(Some(&view));
@@ -167,6 +195,7 @@ impl Window {
         self.window
             .set_decorated(decorations.as_deref() != Some("none"));
         self.decorations = decorations;
+        self.has_menu_button = state.has_menu_button;
     }
 
     /// Shows it once something is in it.
@@ -242,9 +271,35 @@ fn tell_state(window: NodeId, state: gdk::ToplevelState, told: &Cell<[bool; 3]>)
 }
 
 /// How much of the top the buttons of an `overlay` need, with the space around them
-fn tell_covered(window: NodeId, left: &gtk::WindowControls, right: &gtk::WindowControls) {
-    let size = |buttons: &gtk::WindowControls| {
-        if buttons.is_empty() {
+/// The button with the menus of the app, as in other programs of GNOME. What opens there isn't ours.
+fn menu_button(content: &Content) -> gtk::Button {
+    let button = gtk::Button::from_icon_name("open-menu-symbolic");
+    button.add_css_class("flat");
+    button.set_valign(gtk::Align::Center);
+    button.set_tooltip_text(Some("Main Menu"));
+    let content = content.downgrade();
+    button.connect_clicked(move |button| {
+        let Some(content) = content.upgrade() else {
+            return;
+        };
+        if let Some(at) = button.compute_bounds(&content) {
+            inbox::push(Input::Menu {
+                window: content.id(),
+                at: [at.x(), at.y(), at.width(), at.height()],
+            });
+        }
+    });
+    button
+}
+
+fn tell_covered(window: NodeId, left: &gtk::Box, right: &gtk::Box) {
+    let size = |buttons: &gtk::Box| {
+        let mut all = buttons.observe_children().into_iter().flatten();
+        let is_empty = |child: glib::Object| {
+            let controls = child.downcast::<gtk::WindowControls>();
+            controls.is_ok_and(|controls| controls.is_empty())
+        };
+        if all.all(is_empty) {
             return [0.0; 2];
         }
         let natural = |way| buttons.measure(way, -1).1 as f32;
@@ -285,4 +340,14 @@ pub fn name_program(state: &WindowState) {
     {
         glib::set_prgname(Some(id.as_str()));
     }
+}
+
+/// Title bars aren't all there is around the content: without a window manager, there is a border, too. So this asks for what is
+/// missing now.
+fn fit(window: &adw::Window, content: &Content, [width, height]: [i32; 2]) {
+    let (old_width, old_height) = window.default_size();
+    window.set_default_size(
+        old_width + width - content.width(),
+        old_height + height - content.height(),
+    );
 }

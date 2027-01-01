@@ -445,13 +445,19 @@ impl Settings {
             theme.choose(of("colors", &id), &accent);
             theme
         });
+        // Without one, an app looks like others on its platform, unless people want our look.
+        let is_ours = theme.is_some() || get(props, "look") == Some("byo");
+        let has_platform = !is_ours && get(&self.around, "theme").is_some();
+        let platform = || self.themes.platform(&self.around);
+        let theme = theme.or_else(|| has_platform.then(platform)?);
         let listed = self.themes.iter().map(|(id, theme)| {
             let (colors, saved) = (of("colors", id), of("saved-colors", id));
             theme.listed_with(id, &accent, colors, saved)
         });
         let mut new: BTreeMap<_, _> = listed.chain(self.themes.standard()).collect();
-        let is_chosen = theme.as_ref().and_then(|t| t.has_chosen_accent(&accent));
-        let has_one = theme.as_ref().is_none_or(|t| t.has_one_accent());
+        let named = theme.as_ref().filter(|_| !has_platform);
+        let is_chosen = named.and_then(|t| t.has_chosen_accent(&accent));
+        let has_one = named.is_none_or(|t| t.has_one_accent());
         settle_accents(props, is_chosen, has_one);
         match theme {
             Some(theme) => {
@@ -463,8 +469,11 @@ impl Settings {
                 }
                 theme.apply(props, own);
             }
-            // Ours has no name. It also counts if the file isn't there any more.
-            None => props.retain(|p| p.key() != "theme"),
+            None => {}
+        }
+        // Ours has no name. It also counts if the file isn't there any more.
+        if self.themes.get(&id).is_none() {
+            props.retain(|p| p.key() != "theme");
         }
         // A title bar already says what a dialog is about. Themes only know what they recommend.
         let title = ("skin", "skin-sheet-title".to_owned());

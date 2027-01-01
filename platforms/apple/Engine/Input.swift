@@ -38,10 +38,11 @@ struct Input: Encodable {
   var corners: [Double]?
   var isDark: Bool?
   var accent: String?
+  var palette: [String: String]?
 
   enum CodingKeys: String, CodingKey {
     case type, window, node, x, y, button, down, phase, finger, by, key, code, text, width, height
-    case scale, event, props, caret, area, corners, accent
+    case scale, event, props, caret, area, corners, accent, palette
     case isDark = "is_dark"
     case isFullscreen = "fullscreen"
     case isMaximized = "maximized"
@@ -172,6 +173,7 @@ struct Input: Encodable {
     var input = Input("surroundings")
     input.isDark = around.isDark
     input.accent = around.accent
+    input.palette = around.palette
     return input
   }
 }
@@ -181,6 +183,8 @@ struct Surroundings: Equatable {
   let isDark: Bool
   /// Such as `#007aff`, or nothing if each app has its own
   let accent: String?
+  /// Colors, by their names in themes
+  var palette: [String: String] = [:]
 }
 
 /// A key with the names of the W3C

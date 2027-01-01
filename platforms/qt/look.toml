@@ -1,0 +1,200 @@
+# What we draw ourselves in the look of KDE, in the same format as themes (assets/themes/THEMES.md). The host says which colors and
+# fonts there are now (src/appearance.cpp), so those here only count for what it doesn't say. Skins only use colors by their names.
+
+name = "KDE"
+
+[appearance]
+symbol-theme = "NudgeMonochrome"
+toolbar-look = "icons"
+# What a dialog about one window is
+sheet-look = "window"
+menu-look = "plain"
+group-look = "card"
+switch-look = "slide"
+tab-look = "folder"
+stepper-look = "stacked"
+select-look = "menu"
+scroll-bars = "always"
+search-sign = "left"
+
+[palette]
+control-radius = 5
+check-radius = 3
+item-radius = 4
+menu-radius = 5
+card-radius = 5
+window-radius = 5
+control-size = 32
+control-sm-size = 26
+control-lg-size = 36
+control-xl-size = 42
+item-size = 28
+control-padding = 12
+field-padding = 8
+item-padding = 8
+menu-padding = 4
+toolbar-size = 44
+toolbar-md-size = 44
+toolbar-sm-size = 40
+toolbar-padding = 6
+tool-size = 32
+tool-wide-size = 32
+sidebar-padding = 4
+side-item-padding = 8
+dialog-padding = 16
+
+[palette.light]
+surface = "#eff0f1"
+raised = "#f7f8f8"
+field = "#ffffff"
+titlebar = "#eff0f1"
+titlebar-inactive = "#eff0f1"
+control = "#fcfcfc"
+control-hover = "#f4f5f5"
+control-pressed = "#d7dadb"
+hover = "#e3e5e6"
+line = "#c5c8ca"
+line-faint = "#d9dbdc"
+line-strong = "#a4a8ab"
+fg = "#232629"
+fg-muted = "#5f666c"
+fg-faint = "#8b9196"
+danger = "#da4453"
+on-danger = "#ffffff"
+success = "#1e8449"
+warning = "#b65619"
+
+[palette.dark]
+surface = "#2a2e32"
+raised = "#31363b"
+field = "#1b1e20"
+titlebar = "#2a2e32"
+titlebar-inactive = "#2a2e32"
+control = "#31363b"
+control-hover = "#3b4147"
+control-pressed = "#454c53"
+hover = "#373c41"
+line = "#535a60"
+line-faint = "#41474c"
+line-strong = "#6e767d"
+fg = "#fcfcfc"
+fg-muted = "#a1a9b1"
+fg-faint = "#7a828a"
+danger = "#da4453"
+on-danger = "#ffffff"
+success = "#27ae60"
+warning = "#f67400"
+
+[skins]
+# Buttons have a fine line around them, which gets the accent color below the pointer. In bars, there is nothing around them until then.
+button = "rounded-control border border-line bg-control inside-fg-normal"
+button-hover = "border-accent"
+button-pressed = "border-accent bg-accent/30"
+button-disabled = "opacity-50"
+button-focus = "border-accent"
+button-primary = "border-accent bg-accent/30"
+button-primary-hover = "border-accent"
+button-primary-pressed = "bg-accent/50"
+button-danger = "border-danger bg-danger/30"
+button-danger-hover = "border-danger"
+button-danger-pressed = "bg-danger/50"
+button-ghost = "border-transparent bg-transparent inside-fg-inherit"
+button-ghost-hover = "border-accent"
+button-ghost-pressed = "border-accent bg-accent/30"
+button-label = "text-fg"
+button-primary-label = "text-fg"
+button-danger-label = "text-fg"
+card-button = "rounded-card border border-line bg-control inside-fg-normal"
+focus-ring = "ring-1 ring-accent"
+canvas = "bg-field"
+
+toolbar = "bg-titlebar border-b border-line"
+toolbar-shade = "bg-transparent"
+bubble = "rounded-control border border-transparent bg-transparent inside-fg-normal"
+bubble-solid = "border-line bg-control"
+bubble-disabled = "opacity-50"
+bubble-accent = "border-accent bg-accent/30"
+bubble-danger = "border-danger bg-danger/30"
+bubble-quiet = "bg-transparent"
+bubble-raised = "border-line bg-control"
+bubble-back = "rounded-control bg-fg/0"
+bubble-hover = "ring-1 ring-accent"
+bubble-pressed = "ring-1 ring-accent bg-accent/30"
+bubble-selected = "ring-1 ring-line bg-fg/10"
+bubble-toned-hover = "ring-1 ring-accent"
+bubble-toned-pressed = "bg-accent/50"
+bubble-label = "text-fg"
+bubble-accent-label = "text-fg"
+bubble-danger-label = "text-fg"
+group = "rounded-control inside-fg-normal"
+group-lines = "bg-transparent"
+group-solid = "border border-line bg-control"
+group-disabled = "bg-transparent"
+group-item = "rounded-control"
+group-line = "bg-transparent"
+group-back = "rounded-control bg-transparent"
+group-first = "rounded-control"
+group-last = "rounded-control"
+group-only = "rounded-control"
+group-selected = "rounded-control ring-1 ring-line bg-fg/10"
+
+field = "rounded-control border border-line bg-field inside-fg-normal"
+field-focus = "border-accent"
+field-disabled = "opacity-50"
+field-inline = "rounded-control border border-accent bg-field inside-fg-normal"
+field-bubble = "rounded-control border border-line bg-field inside-fg-normal"
+field-bubble-focus = "border-accent"
+document = "bg-field inside-fg-normal"
+well = "rounded-control border border-line bg-field inside-fg-normal"
+select = "rounded-control border border-line bg-control inside-fg-normal"
+select-hover = "border-accent"
+select-disabled = "opacity-50"
+select-label = "text-fg"
+select-bubble = "rounded-control border border-line bg-control"
+font-well = "rounded-control border border-line bg-control inside-fg-normal"
+
+segmented = "rounded-control border border-line bg-control inside-fg-normal"
+segmented-item = "rounded-control"
+segmented-hover = "ring-1 ring-accent"
+segmented-selected = "bg-fg/15"
+segmented-label = "text-fg"
+segmented-label-selected = "text-fg"
+document-tab-bar = "bg-titlebar border-b border-line inside-fg-normal"
+document-tab = "rounded-t-control"
+document-tab-hover = "bg-fg/5"
+document-tab-selected = "bg-field border-t-2 border-accent"
+
+form-group = "rounded-card border border-line-faint bg-raised px-3"
+form-group-title = "font-bold text-fg"
+form-separator = "bg-line-faint"
+card = "rounded-card border border-line-faint bg-raised inside-fg-normal"
+group-box = "rounded-card border border-line-faint bg-raised"
+
+list-header = "border-b border-line bg-surface"
+list-item = "rounded-item"
+list-selected = "bg-accent/30 ring-1 ring-accent"
+list-selected-inactive = "bg-fg/10"
+side-item = "rounded-item"
+side-item-selected = "bg-accent/30 ring-1 ring-accent"
+status-bar = "bg-surface border-t border-line"
+separator = "bg-line"
+tooltip = "rounded-control border border-line bg-raised"
+alert = "bg-surface"
+sheet = "bg-surface"
+dialog = "bg-surface"
+popover = "rounded-menu border border-line bg-surface shadow-md"
+
+menu = "p-menu rounded-menu border border-line bg-surface shadow-md inside-fg-normal"
+menu-plain = "bg-surface"
+menu-item = "rounded-item"
+menu-item-active = "bg-accent/30 ring-1 ring-accent"
+menu-item-plain = "bg-accent/30"
+menu-item-label = "text-fg"
+menu-item-label-danger = "text-danger"
+menu-item-label-disabled = "text-fg/50"
+menu-item-keys = "text-fg-muted"
+menu-separator = "h-px my-menu bg-line"
+menu-bar = "bg-surface inside-fg-normal"
+menu-bar-item = "rounded-control"
+menu-bar-item-active = "bg-accent/30 ring-1 ring-accent"
+menu-bar-label = "text-fg"

@@ -1,6 +1,8 @@
 #include "appearance.h"
 
 #include <QApplication>
+#include <QFontDatabase>
+#include <QFontInfo>
 #include <QIcon>
 #include <QPalette>
 #include <QStyleHints>
@@ -40,6 +42,47 @@ bool isDarkNow()
     return all;
 }
 
+/// How much of the second color is in the first one
+QColor mixed(const QColor &back, const QColor &text, qreal part)
+{
+    const auto mix = [part](int a, int b) { return qRound(a * (1 - part) + b * part); };
+    return QColor(mix(back.red(), text.red()), mix(back.green(), text.green()), mix(back.blue(), text.blue()));
+}
+
+/// What we draw ourselves looks like the widgets with these.
+QJsonObject colorsOf(const QPalette &palette)
+{
+    const auto of = [&palette](QPalette::ColorRole role) { return palette.color(QPalette::Active, role); };
+    const QColor window = of(QPalette::Window), text = of(QPalette::WindowText), button = of(QPalette::Button);
+    QJsonObject all;
+    const auto put = [&all](const char *name, const QColor &color) { all.insert(QLatin1String(name), color.name()); };
+    put("surface", window);
+    put("titlebar", window);
+    put("titlebar-inactive", window);
+    put("raised", mixed(window, of(QPalette::Base), 0.5));
+    put("field", of(QPalette::Base));
+    put("on-field", of(QPalette::Text));
+    put("control", button);
+    put("control-hover", mixed(button, text, 0.04));
+    put("control-pressed", mixed(button, text, 0.15));
+    put("hover", mixed(window, text, 0.06));
+    put("fg", text);
+    put("fg-muted", mixed(window, text, 0.7));
+    put("fg-faint", mixed(window, text, 0.5));
+    put("line", mixed(window, text, 0.2));
+    put("line-faint", mixed(window, text, 0.1));
+    put("line-strong", mixed(window, text, 0.35));
+    put("tooltip", of(QPalette::ToolTipBase));
+    put("on-tooltip", of(QPalette::ToolTipText));
+
+    const QFontInfo font(QApplication::font());
+    all.insert(QLatin1String("font"), font.family());
+    all.insert(QLatin1String("font-size"), QString::number(font.pixelSize()));
+    const QFontInfo fixed(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+    all.insert(QLatin1String("monospace-font"), fixed.family());
+    return all;
+}
+
 Surroundings now()
 {
     const QPalette palette = QApplication::palette();
@@ -48,7 +91,7 @@ Surroundings now()
 #else
     const QColor accent = palette.color(QPalette::Active, QPalette::Highlight);
 #endif
-    return {isDarkNow(), accent.name()};
+    return {isDarkNow(), accent.name(), colorsOf(palette)};
 }
 
 /// What the desktop said last, while the app is something else

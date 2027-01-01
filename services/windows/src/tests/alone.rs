@@ -218,7 +218,7 @@ fn sheets_are_in_their_window() {
 #[test]
 fn sheets_that_the_platform_has() {
     let mut t = alone();
-    t.send("+native-widgets c:widgets types=\"menu-bar dialog\"");
+    t.send("+native-widgets c:widgets types=\"menu-bar sheet\"");
     t.open("a", "width=600 height=400");
     let out = t.open("s", "width=300 height=200 parent=a sheet modal");
     has(&out, "+native-window app_-s-native");
@@ -266,6 +266,23 @@ fn menus_are_below_the_title_bar() {
     has(&out, "decorations=overlay");
     has_no(&out, "app_-a-menus");
     assert_eq!(t.window("a").covered(), Covered::default());
+}
+
+#[test]
+fn a_button_of_the_platform_for_all_menus() {
+    let mut t = alone();
+    t.send("+native-widgets c:w types=\"window menu-button\"");
+    t.send("+appearance settings:look menu-bar=window menu-bar-style=button");
+    let out = t.open("a", "width=400 height=300 decorations=overlay");
+    has(&out, "menu-button");
+    has(&out, "decorations=overlay");
+    has_no(&out, "app_-a-menus ");
+    let press = "!menu 0 windows:app_-a-native x=350 y=6 width=34 height=34";
+    let out = t.send(press);
+    has(&out, "@view app_-a-menusbutton class=");
+    has(&out, "+popup app-menu-more at=app_-a-menusbutton");
+    // Once more closes it.
+    has(&t.send(press), "-popup app-menu-more");
 }
 
 #[test]

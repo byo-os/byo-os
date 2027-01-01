@@ -226,8 +226,8 @@ impl Window {
     fn menus(&self) -> Menus {
         let is_row = self.chosen_menu_bar.or(self.wants_menu_bar);
         match self.look.menus {
-            // There are no buttons of ours that another one could be next to.
-            Menus::Auto | Menus::Button if self.native.is_some() => Menus::Rows,
+            // There are no buttons of ours that another one could be next to. With `Button`, the platform has it.
+            Menus::Auto if self.native.is_some() => Menus::Rows,
             Menus::Auto if is_row.unwrap_or(self.decorations == Decorations::Bar) => Menus::Rows,
             Menus::Auto => Menus::Button,
             menus => menus,
@@ -276,7 +276,7 @@ impl Window {
         self.can_have_menus()
             && self.menus() == Menus::Button
             && self.mode != Mode::Fullscreen
-            && self.around_buttons_without_menus() > 0.0
+            && (self.native.is_some() || self.around_buttons_without_menus() > 0.0)
     }
 
     /// Whoever has a menu bar for all apps leaves out those of this window.
@@ -387,7 +387,11 @@ impl Window {
     /// Show which one is open.
     fn mark_title<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         if self.has_menus_button() {
-            return self.draw_controls(em);
+            // That of the platform isn't ours.
+            return match self.native {
+                Some(_) => Ok(()),
+                None => self.draw_controls(em),
+            };
         }
         if !self.has_shown_row() {
             return Ok(());
@@ -650,6 +654,14 @@ impl Daemon {
             em.raw(&page.commands)?;
             window.mark_title(em)
         })
+    }
+
+    /// Someone has pressed the button for all menus that the platform has.
+    pub fn press_menus(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        match &self.bars.open {
+            Some((open, _)) if open == id => self.close_app_menu(),
+            _ => self.open_app_menu(id, Which::Rest, seat),
+        }
     }
 
     /// Something happens in the menus of a window. `None` if it is about something else.

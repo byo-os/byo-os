@@ -173,6 +173,11 @@ pub fn font_family() -> Option<String> {
     Some(String::from_utf16_lossy(&name[..end])).filter(|name| !name.is_empty())
 }
 
+/// How large it is at 100%, in pixels, usually 12. Windows says it as something below zero.
+pub fn font_size() -> Option<i32> {
+    Some(message_font(96).lfHeight.abs()).filter(|size| *size > 0)
+}
+
 impl Theme {
     /// The theme, the font or a color of the system has changed.
     pub fn forget(&self) {

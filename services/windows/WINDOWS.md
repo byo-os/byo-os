@@ -810,8 +810,9 @@ window with a `screen` of its own for. The code is in `alone.rs`.
   and `!blur` `!configure` without `active`.
 - `.minimize`, `.maximize`, `.fullscreen`, `.move`, `.resize` and `.activate` are passed on as `.minimize`, `.maximize`, `.fullscreen`, `.move`, `.resize edge=top-left` and
   `.raise`. `.unmaximize` and `.unfullscreen` are `.restore`. `.tile`, `.to-space` and `.to-screen` do nothing.
-- Menus are in a row at the top of the window, unless `native-widgets` has `menu-bar`. With that row, `decorations=overlay` gets a title bar.
-- Sheets, panels and menus are drawn in the window that they belong to, as always. If `native-widgets` has `dialog`, sheets are windows, too.
+- Menus are in a row at the top of the window, unless `native-widgets` has `menu-bar`. If it has `menu-button` and the theme wants a button (`menu-bar-style=button`), a window gets
+  the flag `menu-button`, and `!menu x= y= width= height=` says that someone has pressed it, and where it is in the content. With a row, `decorations=overlay` gets a title bar.
+- Sheets, panels and menus are drawn in the window that they belong to, as always. If `native-widgets` has `sheet`, sheets are windows with that flag, which the platform shows in its own way, as AppKit does. Themes with another `sheet-look` have windows for them anyway.
 - On a phone, there is one `native-window`, `native`, and all windows are in it as [above](#on-a-phone), without a home screen, cards and the bar at the bottom. `!close` of it goes to the
   window that one sees, and `.minimize` to it.
 - Spaces, the overview, snapping, the switcher, corners of the screen, flying windows and their keys aren't there. Nothing remembers where windows were but the system.
