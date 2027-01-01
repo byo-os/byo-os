@@ -1,5 +1,6 @@
 //! What the mouse pointer looks like: the `cursor` prop of what it is over, or of what
 //! that is in. Its shapes are ours, from `byo-pointers`. It grows when someone shakes it, to be found.
+//! In a window that stands for a phone, it is round, as it is a finger there.
 
 use std::collections::{HashMap, VecDeque};
 use std::time::Duration;
@@ -22,7 +23,7 @@ use crate::events::observers::pointer_id_to_i64;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::scale;
-use crate::screens::window_of_mouse;
+use crate::screens::{RemoteHand, Screens, window_of_mouse};
 use crate::style::resolve_view_props;
 use crate::style::theme::{AppearanceProps, Made};
 
@@ -344,7 +345,13 @@ pub struct Pointers<'w, 's> {
 }
 
 impl Pointers<'_, '_> {
-    fn icon(&mut self, icon: CursorIcon, density: f32, images: &mut Assets<Image>) -> CursorIcon {
+    fn icon(
+        &mut self,
+        icon: CursorIcon,
+        is_finger: bool,
+        density: f32,
+        images: &mut Assets<Image>,
+    ) -> CursorIcon {
         let last = self.appearances.iter().max_by_key(|(_, made)| made.0);
         let props = last.map(|(props, _)| props.clone()).unwrap_or_default();
         let now = self.time.elapsed();
@@ -352,12 +359,14 @@ impl Pointers<'_, '_> {
             self.shaking.moved(moved.position.x, now);
         }
         let (mut larger, is_moving) = self.shaking.grow(now, self.time.delta());
-        if props.pointer_shake.as_deref() == Some("off") {
+        // Fingers go back and forth to scroll and to write, and nobody loses them.
+        if is_finger || props.pointer_shake.as_deref() == Some("off") {
             larger = 1.0;
         } else if is_moving {
             self.redraw.write(RequestRedraw);
         }
         let name = match icon {
+            _ if is_finger => byo_pointers::FINGER,
             CursorIcon::System(_)
                 if props.pointer_theme.as_deref() == Some("system") && larger == 1.0 =>
             {
@@ -422,7 +431,7 @@ pub fn update_cursor(
         Has<PrimaryWindow>,
     )>,
     mut shown: Option<ResMut<Shown>>,
-    hand: Option<Res<crate::screens::RemoteHand>>,
+    (hand, screens): (Option<Res<RemoteHand>>, Res<Screens>),
 ) {
     let all = windows
         .iter()
@@ -475,7 +484,8 @@ pub fn update_cursor(
     if let Cursor::Icon(new) = cursor {
         // Pointers have a size of their own, whatever that of the rest is.
         let density = window.resolution.base_scale_factor();
-        let new = pointers.icon(new, density, &mut images);
+        let is_finger = screens.is_simulated_phone(in_window, window);
+        let new = pointers.icon(new, is_finger, density, &mut images);
         if icon != Some(&new) {
             commands.entity(in_window).insert(new);
         }

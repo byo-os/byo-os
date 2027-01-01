@@ -24,7 +24,7 @@ use std::collections::HashMap;
 use bevy::camera::ImageRenderTarget;
 use bevy::prelude::*;
 use bevy::render::renderer::RenderDevice;
-use bevy::window::{Monitor, PrimaryWindow};
+use bevy::window::{Monitor, PrimaryWindow, WindowMode};
 use byo::screens::{self, Place, settle_apart};
 use byo::{FromProps, Prop};
 
@@ -251,6 +251,14 @@ impl Screens {
         // The edge itself belongs to the next one.
         let max = min + Vec2::new(screen.width(), screen.height()) - 1.0;
         at.clamp(min, max.max(min))
+    }
+
+    /// Whether a window on a computer stands for a phone, so that the mouse is the finger there. A real one has the whole
+    /// display, and a mouse that is connected to it is a mouse.
+    pub fn is_simulated_phone(&self, entity: Entity, window: &Window) -> bool {
+        let is_in = |s: &&Screen| matches!(s.source, Source::Window(e, _) if e == entity);
+        window.mode == WindowMode::Windowed
+            && self.all.iter().find(is_in).is_some_and(Screen::is_phone)
     }
 
     /// Whether a mouse has to stay away from phones: there is something else for it.

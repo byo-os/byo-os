@@ -11,6 +11,9 @@ pub mod xcursor;
 /// How wide and high all are without scaling. What is seen is smaller.
 pub const SIZE: f32 = 32.0;
 
+/// What a mouse looks like that stands for a finger. It isn't one that programs can ask for, so it isn't in [`NAMES`].
+pub const FINGER: &str = "finger";
+
 /// All that there are. Others, such as `n-resize`, are the same as one of these.
 pub const NAMES: [&str; 25] = [
     "default",
@@ -245,6 +248,13 @@ fn content(shape: &str, turn: f32) -> Option<(String, (f32, f32))> {
             ),
             MIDDLE,
         ),
+        // One sees through it, as what is below is what one wants to press.
+        FINGER => (
+            "<circle cx='16' cy='16' r='11' fill='F' fill-opacity='.3' stroke='O' stroke-width='3'/>\
+             <circle cx='16' cy='16' r='11' fill='none' stroke='F' stroke-opacity='.75' stroke-width='1.2'/>"
+                .to_owned(),
+            MIDDLE,
+        ),
         "zoom-in" => (
             lines(&format!("{glass} M11.2 14 H16.8 M14 11.2 V16.8"), 1.9),
             (14.0, 14.0),
@@ -295,7 +305,7 @@ mod tests {
 
     #[test]
     fn all_can_be_drawn() {
-        for name in NAMES.into_iter().chain(["move", "se-resize"]) {
+        for name in NAMES.into_iter().chain(["move", "se-resize", FINGER]) {
             let picture = draw(name, 1.5, &Look::default(), 0.3).expect(name);
             assert_eq!((picture.width, picture.pixels.len()), (48, 48 * 48 * 4));
             let alpha = |x, y| picture.pixels[((y * 48 + x) * 4 + 3) as usize];

@@ -3201,6 +3201,30 @@ fn cursor_over(app: &mut App, id: &str) -> (bevy::window::CursorIcon, bool) {
 }
 
 #[test]
+fn a_mouse_that_is_a_finger_is_round() {
+    use bevy::window::{MonitorSelection, PrimaryWindow, WindowMode};
+    let mut app = app();
+    send(&mut app, "+view t cursor=text +view v +view n cursor=none");
+    let arrow = cursor_over(&mut app, "v");
+    assert_ne!(cursor_over(&mut app, "t"), arrow);
+    send(&mut app, "+appearance a device=phone");
+    let finger = cursor_over(&mut app, "v");
+    assert!(finger != arrow && finger.1);
+    assert_eq!(
+        cursor_over(&mut app, "t"),
+        finger,
+        "it is the same everywhere"
+    );
+    assert!(!cursor_over(&mut app, "n").1);
+    // It is a mouse if someone connects one to a real phone.
+    let world = app.world_mut();
+    let mut windows = world.query_filtered::<&mut Window, With<PrimaryWindow>>();
+    windows.single_mut(world).unwrap().mode =
+        WindowMode::BorderlessFullscreen(MonitorSelection::Current);
+    assert_eq!(cursor_over(&mut app, "v"), arrow);
+}
+
+#[test]
 fn cursors_are_those_of_what_the_pointer_is_over() {
     use bevy::window::{CursorIcon, SystemCursorIcon};
     let mut app = app();
