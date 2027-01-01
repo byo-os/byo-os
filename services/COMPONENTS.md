@@ -25,6 +25,8 @@ to get it: `byo_kit::component`.
 | OpenSSH Server | [`byo-remote-shell`](remote/REMOTE.md#linked-devices) | a package |
 | firewalld, OpenSnitch | [`byo-rules`](network-firewall/NETWORK-FIREWALL.md) on Linux | a package. `byo-network-firewall` installs it, as the app is in a sandbox |
 | Fonts of themes, such as Roboto for “Paper” and Go for “Cupertino Pinstripe” | the compositor and [`byo-fonts`](fonts/FONTS.md) find them in `~/.local/share/byo/fonts`. The page Appearance in Settings offers them | downloads |
+| libfido2, fprintd | [`byo-lock`](lock/LOCK.md#other-ways-to-unlock) for security keys and fingerprints | a package |
+| Models for faces | [`byo-lock`](lock/LOCK.md#face-recognition), with [`byo-faces`](../libs/faces/FACES.md) | a download |
 | Xwayland | `byo-wayland` on Linux, for X11 apps | a package |
 | Coding agents | [`byo-agents`](../apps/agents/AGENTS-APP.md) | they have a list of their own, which people can add to |
 

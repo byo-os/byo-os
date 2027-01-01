@@ -835,6 +835,16 @@ anyone can write (see [`services/menus/MENUS.md`](services/menus/MENUS.md)). `by
 [`services/DESKTOP.md`](services/DESKTOP.md) and
 [`services/dbus/DBUS.md`](services/dbus/DBUS.md).
 
+### Widgets, live activities and icons that change
+
+`byo-widgets` shows small pieces of other programs, which say ahead of time what there is to see, and are only started for that: widgets in Control
+Center, icons such as the calendar with its day (wherever there is `app:byo-agenda`), and the `ui` of a `task`, `notification` or `tray-item`. A `task`
+with `ui-leading` and `ui-trailing` is also in the bar, and around the camera of a screen. Each provider has a file in `services/widgets/widgets` or next to the
+person's other settings. In Rust, implement `byo_kit::widgets::Provider`. Ours are in `services/widgets/standard` (a group for each file), `services/widgets/tiny` (a
+program for each) and `widgets.rs` of apps that have a mode `--widgets`. If what an app's widget shows has changed, it says so with `widgets::changed`. Nobody gets to
+know when someone looks at a widget without a `widget-watcher`, which others have to ask for. A new widget that needs something of a daemon needs a profile in `firewall.toml`.
+See [`services/widgets/WIDGETS.md`](services/widgets/WIDGETS.md).
+
 ### GTK, Qt and Wine
 
 `byo-toolkits` makes themes for them that look like our controls, with the colors, corners and
@@ -875,6 +885,17 @@ someone has allowed it, and only while a `weather-viewer` shows it. The app is `
 `byo-wallpapers` gets pictures for the desktop from Wikimedia Commons, the Art Institute of Chicago or The Met, once someone chooses one
 of them, and another one every hour, day or week. They are `wallpaper` objects, with who made them, which has to be shown. See
 [`services/wallpapers/WALLPAPERS.md`](services/wallpapers/WALLPAPERS.md).
+
+They can also be looked at and chosen one by one (`?browse`, `?choose`). `collection` is our own selection of photos.
+
+### Wallpapers and screen savers that are drawn
+
+`libs/scenes` (`byo-scenes`) draws them in software, for any size. A wallpaper is `drawn:<id>` in the setting, which `byo_kit::wallpaper::of` (feature `scenes`)
+takes like a path. Never add pictures to the repository for that. Scenes for Blender are in `assets/wallpapers`. See [`SCENES.md`](libs/scenes/SCENES.md) and
+[`assets/wallpapers/WALLPAPERS.md`](assets/wallpapers/WALLPAPERS.md).
+
+`byo-screensaver` shows a saver, turns displays off and lets the computer sleep while nobody uses it. `byo-lock` shows the same picture while the screen is
+locked. `.start screensaver:all` starts it, and a `screensaver-view` is a small one. See [`SCREENSAVER.md`](services/screensaver/SCREENSAVER.md).
 
 ### Stocks
 
@@ -1054,7 +1075,8 @@ those itself. Only programs with the profile `passwords` get what is in them, wi
 ### Locking the screen, and logging in
 
 `byo-lock` makes a `lock`, which hides everything else and gets all input, and asks PAM. With `--greeter`, it is the login screen
-for greetd. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
+for greetd. A screen that is locked also opens with a PIN, a pattern, a fingerprint (fprintd), a security key (libfido2) or a face (`libs/faces`, which runs
+models with `rten`), if someone has set that up. Signals from the system bus have to be checked with `bus::is_from`, as anyone can forge them. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
 
 ### The browser
 

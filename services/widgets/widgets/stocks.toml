@@ -1,0 +1,9 @@
+command = "byo-stocks --widgets"
+app = "byo-stocks"
+
+[[widget]]
+id = "watchlist"
+name = "Stocks"
+about = "The first prices of your watchlist."
+icon = "sf:chart.line.uptrend.xyaxis fd:office-chart-line"
+sizes = ["medium", "small", "large"]

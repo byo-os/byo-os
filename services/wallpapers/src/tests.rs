@@ -427,3 +427,119 @@ fn waiting() {
     assert_eq!(after(Trouble::Offline, 0), 2 * MINUTE);
     assert_eq!(after(Trouble::Offline, 40), 2 * HOUR);
 }
+
+#[test]
+fn someone_looks_at_pictures_and_chooses_one() {
+    let mut t = Test::with("browse", "");
+    assert!(t.questions().is_empty());
+    let out = t.send("?browse 4 wallpapers:all source=commons topic=birds");
+    assert!(out.contains(".browse 4"), "{out}");
+    assert!(
+        out.contains("browse-state=loading") && out.contains("browse-topic=birds"),
+        "{out}"
+    );
+    // It is still off, so the wallpaper stays.
+    assert!(out.contains("state=off"), "{out}");
+    let asked = t.questions();
+    assert!(asked.len() == 1 && asked[0].url.contains("birds") && !asked[0].is_small);
+
+    let reply = Reply::of(200, &[], EXAMPLE.as_bytes());
+    let give = |t: &mut Test, question: &Question, reply: Option<Reply>| {
+        let checked = question.file.clone().filter(|_| reply.is_some());
+        let checked = checked.map(|file| {
+            let file = file.with_extension("jpg");
+            std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+            std::fs::write(&file, b"x").unwrap();
+            Checked {
+                file,
+                width: 3840,
+                height: 2560,
+                light: 90,
+            }
+        });
+        let answer = Answer {
+            number: question.number,
+            reply,
+            checked,
+        };
+        t.wallpapers.answer(answer, t.now);
+        (t.take)()
+    };
+    give(&mut t, &asked[0], Some(reply.clone()));
+    let asked = t.questions();
+    assert!(
+        asked[0].is_small && asked[0].url.contains("/500px-"),
+        "{asked:?}"
+    );
+    let out = give(&mut t, &asked[0], Some(Reply::of(200, &[], b"")));
+    assert!(
+        out.contains("+wallpaper-choice commons-101") && out.contains("by=Ana"),
+        "{out}"
+    );
+
+    // The next part of the list is asked for by itself, until there are enough. That doesn't work.
+    let asked = t.questions();
+    assert!(asked[0].url.contains("gsroffset=50"), "{asked:?}");
+    let out = give(&mut t, &asked[0], None);
+    assert!(
+        out.contains("browse-state=trouble") && out.contains("browse-more"),
+        "{out}"
+    );
+    assert!(t.questions().is_empty());
+    t.send("?browse 5 wallpapers:all more");
+    assert!(t.questions()[0].url.contains("gsroffset=50"));
+
+    let out = t.send("?choose 6 wallpapers:all picture=commons-9");
+    assert!(out.contains(".choose 6 error"), "{out}");
+    assert!(
+        !t.send("?choose 7 wallpapers:all picture=commons-101")
+            .contains(".choose")
+    );
+    let asked = t.questions();
+    assert!(asked[0].url.contains("/3840px-"), "{asked:?}");
+    let out = give(&mut t, &asked[0], Some(Reply::of(200, &[], b"")));
+    assert!(out.contains(".choose 7") && !out.contains("error"), "{out}");
+    assert!(out.contains(".set set-source value=commons"), "{out}");
+    assert!(out.contains(".set set-change value=manual"), "{out}");
+    assert!(
+        out.contains("+wallpaper now") && out.contains("commons-101.jpg"),
+        "{out}"
+    );
+    // `byo-settings` says so, too, and nothing else is downloaded.
+    t.settings("source=commons topic=birds change=manual");
+    t.now = "2027-12-27T10:00:00Z".parse().unwrap();
+    t.wallpapers.tick(t.now);
+    assert!(t.questions().is_empty());
+
+    let out = t.send("?browse 8 wallpapers:all");
+    assert!(out.contains("-wallpaper-choice commons-101"), "{out}");
+    assert!(!out.contains("browse-source"), "{out}");
+}
+
+#[test]
+fn our_own_selection() {
+    use crate::collection::Collection;
+    let mut seen = BTreeSet::new();
+    for (topic, _) in Collection.topics() {
+        let url = Collection.list(topic, "0", (1920, 1080));
+        let pages = url.split_once("pageids=").unwrap().1;
+        let pages = pages.split_once('&').unwrap().0;
+        let all: Vec<_> = pages.split("%7C").collect();
+        assert!(all.len() >= 6, "{topic}: {all:?}");
+        assert!(
+            all.iter().all(|n| n.parse::<u64>().is_ok()),
+            "{topic}: {all:?}"
+        );
+        for page in all {
+            assert!(seen.insert(page.to_owned()), "{page} twice");
+        }
+    }
+    let part = Collection
+        .read_list("quiet", "0", EXAMPLE.as_bytes())
+        .unwrap();
+    assert_eq!(part.entries[0].id, "collection-101");
+    assert_eq!(
+        part.entries[0].picture.as_ref().unwrap().id,
+        "collection-101"
+    );
+}

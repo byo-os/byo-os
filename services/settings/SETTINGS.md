@@ -136,6 +136,8 @@ The logo at the start of the menu bar has the color of text. `byo-settings write
 gives it its own colors. `windows` has the
 [buttons and the bar](../windows/WINDOWS.md#our-buttons-on-your-content) of windows.
 
+`live-icons` in the domain `widgets` says whether [icons of apps](../widgets/WIDGETS.md#icons-of-apps) may change by themselves, `true` or `false`.
+
 The domain `launcher` is about the [menu with all apps](../../apps/launcher/ALL-APPS.md): `style`, `view`, `pinned` and `on-desktop`.
 
 These are about [phones](../PHONES.md) and touchscreens:

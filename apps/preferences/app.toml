@@ -6,7 +6,7 @@ comment = "Customize your system"
 keywords = [
   "preferences", "account", "family", "people", "groups", "sync", "theme", "dark", "light", "accent", "contrast",
   "motion", "keyboard", "shortcuts", "wallpaper", "dock", "pointer", "network", "bluetooth", "sound", "battery",
-  "screenshots",
+  "screenshots", "screensaver", "sleep",
 ]
 categories = ["Settings", "System"]
 icon = "preferences-system"
@@ -16,7 +16,8 @@ schemes = ["byo-settings"]
 part-of = "desktop"
 services = [
   "assistant", "calendar", "components", "devices", "dictation", "dictionary", "files", "folders", "hardware",
-  "pickers", "preview", "reach", "search", "share", "speech", "together", "transfer", "wallpapers",
+  "pickers", "preview", "reach", "screensaver", "search", "share", "speech", "together", "transfer",
+  "wallpapers",
 ]
 needs = []
 

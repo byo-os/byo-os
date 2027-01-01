@@ -1,0 +1,8 @@
+command = "byo-widgets-standard media"
+
+[[widget]]
+id = "player"
+name = "Now Playing"
+about = "What is playing, with buttons to pause and skip."
+icon = "sf:music.note fd:audio-x-generic"
+sizes = ["medium", "small"]

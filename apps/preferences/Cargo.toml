@@ -8,7 +8,8 @@ license.workspace = true
 byo.workspace = true
 byo-about = { path = "../about" }
 byo-devices-pages = { path = "../../services/devices/pages" }
-byo-kit.workspace = true
+byo-kit = { workspace = true, features = ["scenes"] }
+byo-scenes.workspace = true
 base64 = "0.22"
 jiff = "0.2"
 tracing-subscriber.workspace = true

@@ -1,0 +1,38 @@
+command = "byo-widgets-standard system"
+
+[[widget]]
+id = "processor"
+name = "CPU"
+about = "How busy the processor is."
+icon = "sf:cpu fd:cpu"
+sizes = ["small", "medium"]
+live = true
+
+[[widget]]
+id = "memory"
+name = "Memory"
+about = "How much memory is used."
+icon = "sf:memorychip fd:media-flash"
+sizes = ["small", "mini"]
+live = true
+
+[[widget]]
+id = "network-speed"
+name = "Network Speed"
+about = "How much is received and sent."
+icon = "sf:arrow.up.arrow.down fd:network-transmit-receive"
+sizes = ["small", "medium"]
+live = true
+
+[[widget]]
+id = "storage"
+name = "Storage"
+about = "How much space is left on your disks."
+icon = "sf:internaldrive.fill fd:drive-harddisk"
+sizes = ["small", "medium"]
+
+[[icon]]
+app = "byo-task-manager"
+widget = "icon"
+while-running = true
+live = true

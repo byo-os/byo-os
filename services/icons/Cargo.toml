@@ -7,5 +7,6 @@ license.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
+ttf-parser = "0.25"
 tracing.workspace = true
 tracing-subscriber.workspace = true

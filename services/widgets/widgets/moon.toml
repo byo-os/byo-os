@@ -1,0 +1,8 @@
+command = "byo-widget-moon"
+
+[[widget]]
+id = "phase"
+name = "Moon"
+about = "What the moon looks like tonight."
+icon = "sf:moon.stars.fill fd:weather-clear-night"
+sizes = ["small", "medium"]

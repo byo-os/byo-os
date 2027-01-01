@@ -1,4 +1,4 @@
-<!-- 5 | sf:paintbrush.fill fd:preferences-desktop-theme | theme, dark, light, wallpaper, accent color, text size, contrast, motion, accessibility, scaling -->
+<!-- 5 | sf:paintbrush.fill fd:preferences-desktop-theme | theme, dark, light, wallpaper, screen saver, sleep, accent color, text size, contrast, motion, accessibility, scaling -->
 # Appearance
 
 Choose a light or dark desktop, a theme, an accent color and a wallpaper.
@@ -40,8 +40,21 @@ If you don’t like a change, choose Undo in the Edit menu of Settings, or press
 ## Wallpaper
 
 1. Open [Desktop](byo-settings:desktop) in Settings.
-2. Press Choose… next to “Image”.
-3. To have another wallpaper in the dark, choose one next to “Image in Dark Mode”.
+2. Choose a picture or a color. Press Show All below a group to see the rest of it. Many pictures have a dark version for Dark Mode.
+
+To use an image of your own, press Choose File…. To have another one in the dark, choose one next to “Image in Dark Mode”.
+
+To find photos and paintings online, open [Online Wallpapers](byo-settings:online-wallpapers), choose a source, and press Show Images. The source can see your IP address. To get another image every hour, day or week, choose a source in [Desktop](byo-settings:desktop) instead.
+
+## Screen saver and sleep
+
+1. Open [Screen Saver](byo-settings:screensaver) in Settings.
+2. Choose one. The large picture shows how it moves. To see it on the whole screen, press Start Now, and move the pointer to come back.
+3. Next to “Start”, choose how long the computer has to be idle before it starts.
+
+To change when the display turns off or the computer sleeps, open [Power](byo-settings:power). Videos keep it awake. To be asked for your password afterward, turn on locking in [Lock Screen](byo-settings:lock).
+
+To start it with the pointer, choose “Start screen saver” for a corner of the screen in [Windows](byo-settings:windows).
 
 ## Make everything easier to see
 

@@ -602,7 +602,8 @@ If there are a phone and a desktop, these messages are about the one that someon
 [entries](../apps/APPS.md#entries-that-send-a-message) among the apps, which can be kept in the dock.
 
 Corners of the screen can do it, too. `corner-top-left`, `corner-top-right`, `corner-bottom-left` and
-`corner-bottom-right` in the domain `windows` are `none`, `windows`, `app-windows` or `desktop`.
+`corner-bottom-right` in the domain `windows` are `none`, `windows`, `app-windows` or `desktop`. With `screensaver` or `display-off`, they start
+a [screen saver](../screensaver/SCREENSAVER.md) or turn the display off.
 
 ## How windows move
 

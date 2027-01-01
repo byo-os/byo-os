@@ -6,6 +6,7 @@ use byo_kit::uri;
 use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
 
+use crate::collection::Collection;
 use crate::commons::Commons;
 use crate::museums::{Chicago, Met};
 
@@ -82,6 +83,8 @@ pub trait Source: Sync {
     /// The address of a part of a list, for a screen of this size
     fn list(&self, topic: &str, from: &str, size: (u32, u32)) -> String;
     fn read_list(&self, topic: &str, from: &str, data: &[u8]) -> Result<Part, Trouble>;
+    /// The address of a small version, to choose from
+    fn small(&self, picture: &Picture) -> String;
     /// The address of what there is to know about something in a list that only had numbers
     fn details(&self, _id: &str) -> String {
         String::new()
@@ -92,7 +95,7 @@ pub trait Source: Sync {
     }
 }
 
-pub static ALL: [&dyn Source; 3] = [&Commons, &Chicago, &Met];
+pub static ALL: [&dyn Source; 4] = [&Collection, &Commons, &Chicago, &Met];
 
 pub fn find(name: &str) -> Option<&'static dyn Source> {
     ALL.iter().find(|s| s.name() == name).copied()

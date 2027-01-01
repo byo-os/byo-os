@@ -16,6 +16,11 @@ pub const AGENT: &str = concat!(
 
 /// How long to wait at least between two requests
 const BETWEEN: Duration = Duration::from_millis(1500);
+/// The same before a small picture
+const BETWEEN_SMALL: Duration = Duration::from_millis(400);
+/// If someone looks at a page with pictures, and for lists, waiting a few seconds is better than having none.
+const TRIES: usize = 8;
+const WAIT: i64 = 15;
 /// How large a picture can be, in bytes, and how long it can take
 const LARGEST: u64 = 40_000_000;
 const PATIENCE: Duration = Duration::from_secs(180);
@@ -31,6 +36,8 @@ pub struct Question {
     /// Only computers whose names end like this are asked, also if a server sends us on.
     pub family: &'static str,
     pub header: Option<String>,
+    /// A small picture, of which there are many. Servers allow more of these.
+    pub is_small: bool,
     /// Where to put it, without the end of its name, if it is a picture
     pub file: Option<PathBuf>,
 }
@@ -78,11 +85,24 @@ impl Web for Curl {
 }
 
 fn run(questions: &Receiver<Question>, tell: impl Fn(Answer)) {
-    let mut pace = Pace::new(BETWEEN);
+    let (mut pace, mut small_pace) = (Pace::new(BETWEEN), Pace::new(BETWEEN_SMALL));
     while let Ok(question) = questions.recv() {
-        pace.wait();
+        match question.is_small {
+            true => small_pace.wait(),
+            false => pace.wait(),
+        }
         let mut reply = get(&question, &Program);
+        for _ in 1..TRIES {
+            let wait = reply.as_ref().filter(|r| r.status == 429);
+            let wait = wait.and_then(|r| r.wait(jiff::Timestamp::now()));
+            let Some(wait) = wait.filter(|w| *w <= WAIT) else {
+                break;
+            };
+            std::thread::sleep(Duration::from_secs(wait.max(0) as u64 + 1));
+            reply = get(&question, &Program);
+        }
         pace.note();
+        small_pace.note();
         let mut checked = None;
         if let (Some(file), Some(reply)) = (&question.file, &mut reply) {
             let data = std::mem::take(&mut reply.body);
@@ -182,6 +202,7 @@ mod tests {
             url: "https://images.a.org/1.jpg".into(),
             family: "a.org",
             header: Some("A: b".into()),
+            is_small: false,
             file: Some("/x/1".into()),
         };
         let get = |says| get(&question, &Says(says)).map(|r| r.status);

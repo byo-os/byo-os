@@ -253,14 +253,14 @@ pub fn icons(tree: &ObjectTree) -> Vec<(&'static str, &'static str, &'static str
     there.map(|(icon, _)| icon).collect()
 }
 
-/// The one in the bar, if there is anything to control. `is_shown` says whether someone wants to see one of the
+/// The one in the bar. `is_shown` says whether someone wants to see one of the
 /// [`icons`], by its name and whether there is something special about it.
 pub fn button(
     controls: &Controls,
     tree: &ObjectTree,
     is_shown: impl Fn(&str, bool) -> bool,
     look: &Look,
-) -> Option<Part> {
+) -> Part {
     let mut icons = Vec::new();
     let wifi = radio(tree, "wifi");
     let used = network(tree);
@@ -290,12 +290,8 @@ pub fn button(
         icons.push("sf:bell.slash.fill fd:notifications-disabled");
     }
     if icons.is_empty() {
-        // All that it could show is hidden, but one still needs what it opens.
-        let has_any = !self::icons(tree).is_empty();
-        icons.extend(has_any.then_some("sf:slider.horizontal.3 fd:preferences-system"));
-    }
-    if icons.is_empty() {
-        return None;
+        // All that it could show is hidden or not there, but one still needs what it opens, which has the widgets, too.
+        icons.push("sf:slider.horizontal.3 fd:preferences-system");
     }
     let mut inside = String::new();
     for (i, icon) in icons.iter().enumerate() {
@@ -313,7 +309,7 @@ pub fn button(
         "+view controls events=\"click, scroll\"
             class=\"flex flex-row items-center gap-2 h-6 px-2 rounded {back}\" {{ {inside} }}"
     );
-    Some(Part::new("controls", commands))
+    Part::new("controls", commands)
 }
 
 fn row(id: &str, icon: &str, inside: &str) -> String {
@@ -350,8 +346,17 @@ pub fn slider(id: &str, level: f64) -> String {
     )
 }
 
+/// How high the card can be, with the bar and a dock around it
+fn room(tree: &ObjectTree) -> f64 {
+    let screens = tree.objects_of_type("screen");
+    let screen = screens.iter().find(|s| is(s, "main")).or(screens.first());
+    let height = screen.and_then(|s| text(s, "height").parse::<f64>().ok());
+    (height.unwrap_or(800.0) - 120.0).clamp(240.0, 1000.0)
+}
+
 /// What the button opens
 pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
+    let most = room(tree);
     let mut groups: Vec<String> = Vec::new();
     let mut radios = String::new();
     let used = network(tree);
@@ -452,6 +457,8 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         );
     }
     groups.push(power);
+    // What is in it, and where, is up to `byo-widgets`.
+    groups.push("+widget-board ctl-widgets place=control-center class=\"w-full\"".to_owned());
     groups.push(
         "+button ctl-settings label=\"Settings…\" size=sm variant=bubble events=press".to_owned(),
     );
@@ -465,8 +472,8 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
                 "+view ctl-line{i} class=\"w-full h-px skin-separator skin-tile-line\""
             );
         }
-        // The last one is only a button.
-        let _ = match group.starts_with("+button") {
+        // Some are only one thing, which has no need for something around it.
+        let _ = match group.starts_with("+button") || group.starts_with("+widget-board") {
             true => writeln!(inside, "{group}"),
             false => writeln!(
                 inside,
@@ -475,8 +482,9 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         };
     }
     let commands = format!(
-        "+view ctl class=\"flex flex-col gap-2 p-3 ml-10
-                pointer-events-auto {}\" {{ {inside} }}",
+        "+view ctl class=\"flex flex-col ml-10 overflow-clip pointer-events-auto {}\" {{
+            +scroll-view controls-scroll events=none class=\"w-full flex-col gap-2 p-3 max-h-[{most}px]\" {{
+                {inside} }} }}",
         look.card
     );
     Part {

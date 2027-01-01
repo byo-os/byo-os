@@ -125,6 +125,10 @@ impl Source for Chicago {
         format!("https://api.artic.edu/api/v1/artworks/search?params={query}")
     }
 
+    fn small(&self, picture: &Picture) -> String {
+        picture.url.replace(&format!("/{WIDEST},/"), "/400,/")
+    }
+
     fn read_list(&self, _topic: &str, from: &str, data: &[u8]) -> Result<Part, Trouble> {
         let all = read(data)?;
         let works = all["data"].as_array().ok_or(Trouble::Broken)?;
@@ -212,6 +216,11 @@ impl Source for Met {
             "{COLLECTION}/v1.1/search?q={tag}&tags=true&hasImages=true&medium=Paintings\
              &isPublicDomain=true&limit={COUNT}&offset={from}"
         )
+    }
+
+    /// `primaryImageSmall` is always called that.
+    fn small(&self, picture: &Picture) -> String {
+        picture.url.replace("/original/", "/web-large/")
     }
 
     fn read_list(&self, _topic: &str, from: &str, data: &[u8]) -> Result<Part, Trouble> {

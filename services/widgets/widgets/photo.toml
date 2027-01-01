@@ -1,0 +1,9 @@
+command = "byo-widget-photo"
+
+[[widget]]
+id = "photo"
+name = "Photo"
+about = "A photo from a folder, and another one every hour."
+icon = "sf:photo.fill fd:image-x-generic"
+sizes = ["small", "medium", "large"]
+settings = true

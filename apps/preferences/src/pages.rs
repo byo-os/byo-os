@@ -4,7 +4,7 @@ use byo_kit::find::rank;
 use byo_kit::findable::Item;
 
 use crate::parts::app_icon;
-use crate::{account, components, devices, home, privacy, programs, speech};
+use crate::{account, components, devices, home, privacy, programs, saver, speech, wallpapers};
 
 pub struct Info {
     /// Also in addresses such as `byo-settings:dock`
@@ -85,7 +85,7 @@ pub fn findable(has_account: bool) -> impl Iterator<Item = Item> {
 }
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 45] = [
+pub static PAGES: [Info; 47] = [
     // Without an account, the first of them is the only one, so it can be found with the words of all.
     page(ACCOUNT, account::NAME, "Account", "sf:person.crop.circle.fill fd:avatar-default",
         "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"),
@@ -103,6 +103,10 @@ pub static PAGES: [Info; 45] = [
     page("", "looks", "Appearance", "sf:paintbrush.fill fd:preferences-desktop-theme", "theme look dark light"),
     page("", WORKSPACE, "Desktop and Dock", "sf:menubar.dock.rectangle fd:user-desktop", "wallpaper windows menu bar"),
     inside(WORKSPACE, "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
+    inside("desktop", wallpapers::NAME, "Online Wallpapers", "sf:photo.on.rectangle fd:folder-pictures",
+        "photos paintings commons museum browse download background"),
+    inside(WORKSPACE, saver::NAME, "Screen Saver", "sf:sparkles.tv fd:preferences-desktop-screensaver",
+        "screensaver idle animation pipes flying"),
     inside(WORKSPACE, "dock", "Dock and Menu Bar", "sf:menubar.dock.rectangle fd:user-desktop", "panel taskbar"),
     inside(WORKSPACE, "windows", "Windows", "sf:rectangle.on.rectangle fd:preferences-system-windows", "hot corners"),
     page("", home::NAME, "Home Screen", "sf:square.grid.3x3.fill fd:view-app-grid", "apps folders dock reset"),
@@ -151,7 +155,7 @@ pub static PAGES: [Info; 45] = [
         "permissions apps sandbox contacts calendars notifications recording"),
     inside(privacy::NAME, privacy::SANDBOXES, "Sandboxes", "sf:shippingbox.fill fd:security-high",
         "sandbox restrict files network access apps"),
-    inside(privacy::NAME, "lock", "Lock Screen", "sf:lock.fill fd:system-lock-screen", "locking passwords security privacy"),
+    inside(privacy::NAME, "lock", "Lock Screen", "sf:lock.fill fd:system-lock-screen", "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"),
     page(SYSTEM, ACCESSIBILITY, "Accessibility", "sf:accessibility fd:preferences-desktop-accessibility",
         "text size contrast motion zoom pointer larger keyboard dictation"),
     inside(ACCESSIBILITY, speech::NAME, "Spoken Text", "sf:waveform fd:preferences-desktop-accessibility",
@@ -299,7 +303,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 147] = [
+pub static SETTINGS: [Setting; 158] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -307,6 +311,7 @@ pub static SETTINGS: [Setting; 147] = [
     ("looks", "icons", "Icon theme", "icons"),
     ("looks", "icon-shape-r", "App icon shape", "icons tiles rounded squircle circle ios android squares corners"),
     ("looks", "icon-back-r", "App icon background", "icons tiles color white black"),
+    ("looks", "live-icons-r", "Live app icons", "widgets dynamic calendar day weather clock changing"),
     ("looks", "icon-shading-r", "App icon shading", "icons tiles light shadows depth gradient flat"),
     ("looks", "scroll-bars-r", "Scroll bars", "always show hide scrolling overlay"),
     ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stretch glow light stop none"),
@@ -321,6 +326,7 @@ pub static SETTINGS: [Setting; 147] = [
     ("desktop", "wall-topic-r", "Wallpaper topic", "landscapes animals cities online images"),
     ("desktop", "wall-change-r", "Change wallpaper automatically", "every hour day week next rotate slideshow"),
     ("desktop", "wall-dark", "Wallpaper in Dark Mode", "when everything is dark background picture image"),
+    ("desktop", "plain", "Solid color as wallpaper", "plain background"),
     ("desktop", "fit", "Wallpaper scaling", "size of the background fill fit center tile stretch"),
     ("desktop", "wall-color-r", "Wallpaper background color", "around"),
     ("desktop", "files-icons-r", "Show files on the desktop", "icons hide"),
@@ -411,6 +417,10 @@ pub static SETTINGS: [Setting; 147] = [
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Power mode", "speed low saving high performance balanced fast battery"),
     ("power", "bright", "Brightness", "screen display light"),
+    ("power", "display-off-r", "Turn the display off", "screen black idle minutes time energy"),
+    ("power", "sleep-battery-r", "Sleep on battery power", "suspend idle minutes time standby"),
+    ("power", "sleep-power-r", "Sleep automatically", "suspend when plugged in idle minutes time standby"),
+    (saver::NAME, "saver-after-r", "Start screen saver", "screensaver idle minutes time never"),
     ("apps", "default-web-r", "Default web browser", "websites internet"),
     ("apps", "default-mail-r", "Default email app", "for mail"),
     ("together", "together-clipboard-r", "Shared Clipboard", "copy paste other devices"),
@@ -441,6 +451,11 @@ pub static SETTINGS: [Setting; 147] = [
     ("writing", "writing-provider-r", "Writing Tools provider", "ai language model who local ollama agent claude codex"),
     ("writing", "writing-languages-r", "Languages in Translate menu", "translate add language"),
     (privacy::NAME, "dp-receive", "Receive from anyone nearby", "files send strangers localsend unknown"),
+    ("lock", "unlock-pin-r", "Unlock with a PIN", "passcode digits code"),
+    ("lock", "unlock-pattern-r", "Unlock with a pattern", "dots draw gesture"),
+    ("lock", "unlock-fingerprint-r", "Unlock with a fingerprint", "finger reader touch biometric"),
+    ("lock", "unlock-key-r", "Unlock with a security key", "yubikey fido u2f usb passkey nitrokey"),
+    ("lock", "unlock-face-r", "Unlock with your face", "face recognition camera biometric"),
     ("lock", "lock-after-r", "Lock the screen automatically", "by itself minutes idle time"),
     ("lock", "lock-sleep-r", "Lock the screen before sleep", "sleeping suspend"),
     ("lock", "passwords-r", "Lock passwords automatically", "by themselves minutes keyring time"),
@@ -548,7 +563,13 @@ mod tests {
             assert!(info.parent.is_empty() || find(info.parent).is_some());
             // There are two pages above each other in the window, and not more.
             let parent = place.parent().map(|p| p.parent());
-            assert!(parent.is_none_or(|p| p.is_none()), "{}", info.name);
+            // One of them is behind another one, and takes its place.
+            let is_third = info.name == wallpapers::NAME;
+            assert!(
+                parent.is_none_or(|p| p.is_none() || is_third),
+                "{}",
+                info.name
+            );
             // A name of a page never means a single app.
             assert!(
                 SINGLE
@@ -569,6 +590,6 @@ mod tests {
         assert_eq!(app.parent(), Some(Place::page(programs::NAME)));
         assert_eq!(app.root().name, programs::NAME);
         assert_eq!(Place::page("lock").root().name, privacy::NAME);
-        assert_eq!(all_inside(WORKSPACE).len(), 3);
+        assert_eq!(all_inside(WORKSPACE).len(), 4);
     }
 }

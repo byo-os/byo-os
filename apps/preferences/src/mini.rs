@@ -113,7 +113,7 @@ impl Source {
         let picture = match back {
             Back::Color(_) => None,
             Back::File(path, fit) => {
-                let read = wallpaper::of_file(Path::new(path), PIXELS, *fit, [0; 3]);
+                let read = wallpaper::of(Path::new(path), PIXELS, *fit, [0; 3], is_light);
                 Some(read.unwrap_or_else(ours))
             }
             Back::Ours => Some(ours()),

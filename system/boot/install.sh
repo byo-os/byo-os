@@ -16,8 +16,11 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files archives devices devices-pipe remote remote-run remote-helper remote-shell transfer folders backup store buffer-feeds remote-host reach together remote-apps remote-desktop icons hardware search capture contacts permissions pickers share shelf mail mailbox messages chat preview media characters dictionary input keyboard speech dictation conversion-build wayland dbus install-package calendar weather network-firewall wallpapers versions components assistant passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast stocks reader feedback address-book clipboard-history torrents containers disk-utility backup-browser device-center machines maps color-meter trackpad video-editor agents screenshot audio-recorder camera browser webview web-app keyring calculator photos solitaire minefield mixer editor notes paint font-book help icon-browser character-map lexicon task-manager disk-usage config-editor rules device-info licenses open; do
+for name in orchestrator attach compositor controls text clipboard windows files archives devices devices-pipe remote remote-run remote-helper remote-shell transfer folders backup store buffer-feeds remote-host reach together remote-apps remote-desktop icons widgets widgets-standard hardware search capture contacts permissions pickers share shelf mail mailbox messages chat preview media characters dictionary input keyboard speech dictation conversion-build wayland dbus install-package calendar weather network-firewall wallpapers versions components assistant passwords lock screensaver fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast stocks reader feedback address-book clipboard-history torrents containers disk-utility backup-browser device-center machines maps color-meter trackpad video-editor agents screenshot audio-recorder camera browser webview web-app keyring calculator photos solitaire minefield mixer editor notes paint font-book help icon-browser character-map lexicon task-manager disk-usage config-editor rules device-info licenses open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
+done
+for name in moon photo timer word; do
+  install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-widget-$name" "$root/usr/bin/byo-widget-$name"
 done
 # The helper of Remote Apps for other systems, if ./build.sh --release --helpers has made them
 for file in "${CARGO_TARGET_DIR:-target}/$profile"/byo-remote-helper-linux-* \
@@ -106,6 +109,8 @@ fi
 ln -sfn assets/themes "$root/usr/share/byo-os/themes"
 mkdir -p "$root/usr/share/byo-os/menus"
 cp services/menus/menus/*.toml "$root/usr/share/byo-os/menus/"
+mkdir -p "$root/usr/share/byo-os/widgets"
+cp services/widgets/widgets/*.toml "$root/usr/share/byo-os/widgets/"
 # The pages of Help: one next to each app, and those about everything else
 mkdir -p "$root/usr/share/byo-os/help"
 cp apps/help/pages/*.md "$root/usr/share/byo-os/help/"
