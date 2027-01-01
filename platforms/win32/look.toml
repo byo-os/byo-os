@@ -109,6 +109,8 @@ button-danger-label = "text-danger"
 card-button = "border border-control-line bg-control inside-fg-normal"
 focus-ring = "edge-dotted"
 canvas = "bg-field"
+# Lists are on the color of fields, as those of the system are.
+list = "bg-field"
 
 toolbar = "bg-titlebar border-b border-line"
 toolbar-shade = "bg-transparent"

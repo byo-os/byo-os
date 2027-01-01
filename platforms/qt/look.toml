@@ -177,6 +177,8 @@ list-header = "border-b border-line bg-surface"
 list-item = "rounded-item"
 list-selected = "bg-accent/30 ring-1 ring-accent"
 list-selected-inactive = "bg-fg/10"
+# Lists are on the color of fields, as those of the system are.
+list = "bg-field"
 list-selected-inside = "inside-fg-on-accent"
 side-item = "rounded-item"
 side-item-selected = "bg-accent/30 ring-1 ring-accent"
