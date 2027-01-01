@@ -15,7 +15,7 @@ language, everything changes while apps run, and they don't even hear of it.
 
 `@t left arg-count=4` changes it wherever it is shown.
 
-This is a plan, of which a part is there. [What is there](#what-is-there) says which.
+This is the plan, most of which is there. [What is there](#what-is-there) says which.
 
 ## Texts
 

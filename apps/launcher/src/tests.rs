@@ -521,7 +521,7 @@ fn panels_come_out_of_the_dock() {
     // Right above its place, and from the middle of the icons
     has(
         &out,
-        "enter=\"translate-x-[0px] translate-y-[238px] scale-[0.1] opacity-0\"",
+        "enter=\"translate-start-[0px] translate-y-[238px] scale-[0.1] opacity-0\"",
     );
 }
 
