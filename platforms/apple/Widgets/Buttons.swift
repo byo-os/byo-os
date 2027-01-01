@@ -32,9 +32,14 @@ struct ButtonWidget: View {
     #if os(macOS)
       if let height = height {
         let isPrimary: Bool = widget.text("variant") == "primary" || widget.has("default")
-        button.buttonStyle(
-          TallButtonStyle(
-            height: height, isPrimary: isPrimary, isDanger: widget.text("variant") == "danger"))
+        if widget.hasDrawnIcon {
+          button.buttonStyle(
+            TallButtonStyle(
+              height: height, isPrimary: isPrimary, isDanger: widget.text("variant") == "danger"))
+        } else {
+          TallButton(
+            widget: widget, height: height, isPrimary: isPrimary, press: { act.press() })
+        }
       } else {
         usual
       }
@@ -133,8 +138,10 @@ struct TallLabel: ViewModifier {
     private static let most: CGFloat = 28
   #endif
 
+  static func size(_ height: CGFloat) -> CGFloat { min(max(height * 0.36, least), most) }
+
   func body(content: Content) -> some View {
-    let size: CGFloat = min((height ?? 0) * 0.36, TallLabel.most)
+    let size: CGFloat = TallLabel.size(height ?? 0)
     // The usual one follows the text size that people have chosen.
     if size > TallLabel.least {
       content.font(.system(size: size)).minimumScaleFactor(0.5)

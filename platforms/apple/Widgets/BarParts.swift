@@ -51,6 +51,14 @@ extension Item {
   var buttons: [Item] { children.filter { $0.look.widget?.name == "button" } }
 }
 
+extension Item {
+  /// The pop-up button that this is, or that is the only thing in it
+  var onlySelect: Item? {
+    guard let widget = look.widget else { return children.count == 1 ? children[0].onlySelect : nil }
+    return widget.name == "select" ? self : nil
+  }
+}
+
 extension Widget {
   /// What a button in a bar is called in a hint: what it does, or more about that
   var hint: String { props["tooltip"] ?? spoken }

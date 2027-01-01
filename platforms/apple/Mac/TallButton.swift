@@ -1,7 +1,55 @@
-// Buttons of AppKit have a few heights. This is for those that our layout has made higher, such as the keys of a calculator.
+// Ordinary buttons have a few heights. These are for those that our layout has made higher.
 
+import AppKit
 import SwiftUI
 
+/// The push button of AppKit that is as high as its place
+struct TallButton: NSViewRepresentable {
+  let widget: Widget
+  let height: CGFloat
+  let isPrimary: Bool
+  let press: () -> Void
+
+  @MainActor final class Coordinator: NSObject {
+    var onPress: () -> Void = {}
+    @objc func press(_: NSButton) { onPress() }
+  }
+
+  func makeCoordinator() -> Coordinator { Coordinator() }
+
+  func makeNSView(context: Context) -> NSButton {
+    let button = NSButton(
+      title: "", target: context.coordinator, action: #selector(Coordinator.press(_:)))
+    button.bezelStyle = .flexiblePush
+    button.imagePosition = .imageLeading
+    for way in [NSLayoutConstraint.Orientation.horizontal, .vertical] {
+      button.setContentHuggingPriority(.defaultLow, for: way)
+      button.setContentCompressionResistancePriority(.defaultLow, for: way)
+    }
+    return button
+  }
+
+  func updateNSView(_ button: NSButton, context: Context) {
+    context.coordinator.onPress = press
+    button.title = widget.props["label"] ?? widget.spoken
+    button.font = NSFont.systemFont(ofSize: TallLabel.size(height))
+    button.image = symbol(widget.text("icon")).flatMap {
+      NSImage(systemSymbolName: $0, accessibilityDescription: nil)
+    }
+    if button.image != nil && widget.text("label").isEmpty { button.imagePosition = .imageOnly }
+    button.isEnabled = !widget.has("disabled")
+    button.bezelColor = isPrimary ? .controlAccentColor : nil
+    button.contentTintColor = widget.text("variant") == "danger" ? .systemRed : nil
+    button.setAccessibilityLabel(widget.spoken)
+  }
+
+  func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSButton, context: Context) -> CGSize? {
+    let own: CGSize = nsView.intrinsicContentSize
+    return CGSize(width: proposal.width ?? own.width, height: proposal.height ?? height)
+  }
+}
+
+/// The same for one with an icon of ours in it, for which AppKit has no space
 struct TallButtonStyle: ButtonStyle {
   let height: CGFloat
   let isPrimary: Bool

@@ -125,6 +125,8 @@ Our layout knows which view in a toolbar takes the space that is left, but doesn
 A sidebar below a toolbar that is above both panes still goes up to the top of the window, as in all apps of a Mac: `Item.reach` has the panes begin below the toolbar, and what is in them stays where our layout has it.
 The button with `toggles` is above the sidebar then, and all others are next to it.
 
+If a sidebar has two panes itself, such as the folders and notes of Notes, only the folders are a sidebar for AppKit. The pane with both is one for a list (`Item.hasPanesInSidebar`).
+
 The lists only draw, scroll and talk to screen readers. The engine gets pointers and fingers there, too, so selecting, dragging and menus are the same as in our own. A background that fills all of a sidebar is left out, as the
 system has a material for that.
 

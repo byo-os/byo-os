@@ -26,6 +26,16 @@ extension Item {
     return false
   }
 
+  /// Whether its sidebar has two panes itself, such as folders and what is in one. Then only the first of them is a sidebar for
+  /// the system, and the other one a list.
+  var hasPanesInSidebar: Bool {
+    func isIn(_ item: Item) -> Bool {
+      guard let widget = item.look.widget else { return item.children.contains(where: isIn) }
+      return widget.name == "navigation-view" && item.shownPage == "both"
+    }
+    return page("sidebar").map(isIn) ?? false
+  }
+
   /// The one that the other one is above
   var firstPage: String { look.widget?.text("first") == "content" ? "content" : "sidebar" }
 

@@ -116,7 +116,8 @@ import AppKit
       guard let widget = item.look.widget, let parts = BarPart.all(in: item) else { return }
       if widget.has("back") { add("back-\(item.id)") { BackPiece($0, toolbar: item) } }
       if let own = widget.props["title"], !own.isEmpty { title = own }
-      let edge: Section? = below.popLast()
+      // If a sidebar has two panes itself, the first of those is the sidebar that one sees.
+      let edge: Section? = below.isEmpty ? nil : below.removeFirst()
       // Only what shows and hides the sidebar belongs to that, and is at its end.
       let hasToggle: Bool = parts.first?.item.look.widget?.has("toggles") == true
       if let edge = edge {
@@ -130,6 +131,9 @@ import AppKit
           add("button-\(button.id)") { ButtonPiece($0, item: button, stage: stage) }
         case .group(let group):
           add("group-\(group.id)") { GroupPiece($0, item: group, stage: stage) }
+        case .view(let view, _) where view.onlySelect != nil:
+          guard let select = view.onlySelect else { continue }
+          add("select-\(select.id)") { PopUpPiece($0, item: select, stage: stage) }
         case .view(let view, let isFlexible):
           add("view-\(view.id)") {
             ViewPiece($0, item: view, isFlexible: isFlexible, stage: stage)

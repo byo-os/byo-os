@@ -12,12 +12,12 @@ struct SplitWidget: View {
     let shown: String = item.shownPage
     if shown == "both" {
       SplitPanes(
-        item: item, widget: widget, chosen: item.chosen, side: item.page("sidebar"),
+        item: item, widget: widget, kind: kind, chosen: item.chosen, side: item.page("sidebar"),
         reach: item.reach, content: item.page("content")
       )
       .padding(.top, -item.reach)
       // AppKit can't change what kind of pane one is.
-      .id(widget.text("side"))
+      .id(kind)
     } else {
       ZStack {
         if let page = item.page(shown) {
@@ -32,6 +32,11 @@ struct SplitWidget: View {
     }
   }
 
+  private var kind: SplitController.Kind {
+    if item.hasPanesInSidebar { return .list }
+    return widget.text("side") == "right" ? .inspector : .sidebar
+  }
+
   /// The engine has the first page at the left in all languages.
   private func edge(_ shown: String) -> Edge { shown == item.firstPage ? .leading : .trailing }
 }
@@ -39,13 +44,14 @@ struct SplitWidget: View {
 private struct SplitPanes: NSViewControllerRepresentable {
   let item: Item
   let widget: Widget
+  let kind: SplitController.Kind
   let chosen: String?
   let side: Item?
   let reach: CGFloat
   let content: Item?
 
   func makeNSViewController(context: Context) -> SplitController {
-    SplitController(item: item, isRight: widget.text("side") == "right")
+    SplitController(item: item, kind: kind, isRight: widget.text("side") == "right")
   }
 
   func updateNSViewController(_ controller: SplitController, context: Context) {
@@ -125,6 +131,9 @@ private struct SplitPanes: NSViewControllerRepresentable {
 }
 
 @MainActor final class SplitController: NSSplitViewController, Keeper {
+  /// What the sidebar is for AppKit
+  enum Kind { case sidebar, list, inspector }
+
   private let item: Item
   let isRight: Bool
   private let side = PageController()
@@ -145,13 +154,14 @@ private struct SplitPanes: NSViewControllerRepresentable {
     }
   }
 
-  init(item: Item, isRight: Bool) {
+  init(item: Item, kind: Kind, isRight: Bool) {
     self.item = item
     self.isRight = isRight
-    sideItem =
-      isRight
-      ? NSSplitViewItem(inspectorWithViewController: side)
-      : NSSplitViewItem(sidebarWithViewController: side)
+    switch kind {
+    case .sidebar: sideItem = NSSplitViewItem(sidebarWithViewController: side)
+    case .list: sideItem = NSSplitViewItem(contentListWithViewController: side)
+    case .inspector: sideItem = NSSplitViewItem(inspectorWithViewController: side)
+    }
     super.init(nibName: nil, bundle: nil)
     let split = SplitView()
     split.isVertical = true
@@ -238,6 +248,8 @@ private struct SplitPanes: NSViewControllerRepresentable {
   var edge: CGFloat? {
     guard !isClosed, !sideItem.isCollapsed, item.shownPage == "both" else { return nil }
     let first: NSView = isRight ? content.view : side.view
+    // It can be in a sidebar that is closed.
+    guard !first.isHiddenOrHasHiddenAncestor else { return nil }
     guard let place = first.stageAround?.place(of: first), place.width > 0 else { return nil }
     return place.maxX
   }

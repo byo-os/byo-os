@@ -3,58 +3,54 @@
 import AppKit
 import SwiftUI
 
-struct SelectWidget: NSViewRepresentable {
-  let widget: Widget
-  let chosen: String?
-  let act: Act
+@MainActor final class PopUpButton: NSPopUpButton {
+  private let isInToolbar: Bool
+  private var shown: Widget?
+  private var onChoose: (String) -> Void = { _ in }
 
-  @MainActor final class Coordinator: NSObject {
-    var shown: Widget?
-    var onChoose: (String) -> Void = { _ in }
-
-    @objc func choose(_ button: NSPopUpButton) {
-      if let value = button.selectedItem?.representedObject as? String { onChoose(value) }
-    }
+  init(isInToolbar: Bool) {
+    self.isInToolbar = isInToolbar
+    super.init(frame: .zero, pullsDown: false)
+    autoenablesItems = false
+    setContentHuggingPriority(.defaultLow, for: .horizontal)
+    setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+    target = self
+    action = #selector(choose(_:))
   }
 
-  func makeCoordinator() -> Coordinator { Coordinator() }
+  @available(*, unavailable)
+  required init?(coder: NSCoder) { fatalError("it isn't in a file") }
 
-  func makeNSView(context: Context) -> NSPopUpButton {
-    let button = NSPopUpButton(frame: .zero, pullsDown: false)
-    button.autoenablesItems = false
-    button.setContentHuggingPriority(.defaultLow, for: .horizontal)
-    button.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
-    button.target = context.coordinator
-    button.action = #selector(Coordinator.choose(_:))
-    return button
+  @objc private func choose(_ sender: Any?) {
+    if let value = selectedItem?.representedObject as? String { onChoose(value) }
   }
 
-  func updateNSView(_ button: NSPopUpButton, context: Context) {
-    let act: Act = self.act
-    context.coordinator.onChoose = { (value: String) in act.change("value", value) }
+  func show(_ widget: Widget, chosen: String?, act: Act) {
+    onChoose = { (value: String) in act.change("value", value) }
     // Arrows and Space open it, as everywhere on a Mac. It returns once the menu is closed.
-    act.item?.onKey = { [weak button] (key: String) -> Bool in
-      guard let button = button, button.isEnabled,
-        ["Enter", " ", "ArrowDown", "ArrowUp"].contains(key)
+    act.item?.onKey = { [weak self] (key: String) -> Bool in
+      guard let self = self, self.isEnabled, ["Enter", " ", "ArrowDown", "ArrowUp"].contains(key)
       else { return false }
-      button.performClick(nil)
+      self.performClick(nil)
       return true
     }
-    let old: Widget? = context.coordinator.shown
+    let old: Widget? = shown
     let isSame: Bool = ["options", "icons", "placeholder"].allSatisfy {
       old?.props[$0] == widget.props[$0]
     }
-    if old == nil || !isSame { fill(button) }
-    context.coordinator.shown = widget
-    button.isEnabled = !widget.has("disabled")
-    button.controlSize = nativeSize
-    button.bezelStyle = bezel
-    button.font = NSFont.systemFont(ofSize: NSFont.systemFontSize(for: nativeSize))
-    button.setAccessibilityLabel(widget.spoken)
-    select(button)
+    if old == nil || !isSame { fill(widget) }
+    shown = widget
+    isEnabled = !widget.has("disabled")
+    controlSize = nativeSize(widget)
+    bezelStyle = bezel(widget)
+    font = NSFont.systemFont(ofSize: NSFont.systemFontSize(for: controlSize))
+    setAccessibilityLabel(widget.spoken)
+    choose(value: chosen ?? widget.props["value"])
   }
 
-  private var bezel: NSButton.BezelStyle {
+  private func bezel(_ widget: Widget) -> NSButton.BezelStyle {
+    // The toolbar has the glass around it.
+    if isInToolbar { return .toolbar }
     guard widget.text("variant") == "bubble" else { return .push }
     #if compiler(>=6.2)
       if #available(macOS 26, *) { return .glass }
@@ -62,7 +58,7 @@ struct SelectWidget: NSViewRepresentable {
     return .toolbar
   }
 
-  private var nativeSize: NSControl.ControlSize {
+  private func nativeSize(_ widget: Widget) -> NSControl.ControlSize {
     switch widget.text("size") {
     case "sm": return .small
     case "lg", "xl": return .large
@@ -70,7 +66,7 @@ struct SelectWidget: NSViewRepresentable {
     }
   }
 
-  private func fill(_ button: NSPopUpButton) {
+  private func fill(_ widget: Widget) {
     let menu = NSMenu()
     menu.autoenablesItems = false
     // This is only what one sees as long as nothing is chosen.
@@ -89,19 +85,30 @@ struct SelectWidget: NSViewRepresentable {
       }
       menu.addItem(item)
     }
-    button.menu = menu
+    self.menu = menu
   }
 
-  private func select(_ button: NSPopUpButton) {
-    let value: String? = chosen ?? widget.props["value"]
-    let index: Int? = button.itemArray.firstIndex { (item: NSMenuItem) in
+  private func choose(value: String?) {
+    let index: Int? = itemArray.firstIndex { (item: NSMenuItem) in
       guard let own = item.representedObject as? String else { return false }
       return own == value
     }
-    if button.indexOfSelectedItem != (index ?? 0) { button.selectItem(at: index ?? 0) }
+    if indexOfSelectedItem != (index ?? 0) { selectItem(at: index ?? 0) }
+  }
+}
+
+struct SelectWidget: NSViewRepresentable {
+  let widget: Widget
+  let chosen: String?
+  let act: Act
+
+  func makeNSView(context: Context) -> PopUpButton { PopUpButton(isInToolbar: false) }
+
+  func updateNSView(_ button: PopUpButton, context: Context) {
+    button.show(widget, chosen: chosen, act: act)
   }
 
-  func sizeThatFits(_ proposal: ProposedViewSize, nsView: NSPopUpButton, context: Context)
+  func sizeThatFits(_ proposal: ProposedViewSize, nsView: PopUpButton, context: Context)
     -> CGSize?
   {
     var size: CGSize = nsView.intrinsicContentSize
