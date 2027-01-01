@@ -113,12 +113,12 @@ impl Backdrop {
     }
 
     /// Behind all else in a view that is `relative`. It keeps its shape where there is less space.
-    fn show(&self, id: &str, page: &mut Page) {
+    fn show(&self, id: &str, place: &str, page: &mut Page) {
         let (width, height) = self.size;
         for (image, scheme) in self.images.iter().zip(["light", "dark"]) {
             let other = if scheme == "light" { "dark" } else { "light" };
             let class =
-                format!("absolute left-0 top-0 w-[{width}px] h-[{height}px] {other}:hidden");
+                format!("absolute left-0 {place} w-[{width}px] h-[{height}px] {other}:hidden");
             let props = [val("class", class), image.prop("background-image")];
             page.put("view", &format!("{id}-{scheme}"), &props);
         }
@@ -163,9 +163,9 @@ impl Look {
             "relative hidden @2xl:flex w-[{}px] h-full flex-none flex-col gap-8 px-5 pt-7 pb-6 bg-surface overflow-clip rounded-bl-concentric",
             SIDE.0
         );
-        let props = [val("class", class), val("clip-corners", "true")];
-        page.put_with("layer", "side", &props, |page| {
-            self.side.show("side-back", page);
+        page.view("side", &class, |page| {
+            self.side
+                .show("side-back", "bottom-0 rounded-bl-concentric", page);
             if let Some((logo, height)) = &self.logo {
                 let class = format!("flex-none w-[{LOGO_WIDTH}px] h-[{height}px] rounded-md");
                 let props = [
@@ -232,7 +232,7 @@ impl Look {
             );
             let props = [val("class", class), val("clip-corners", "true")];
             page.put_with("layer", "stage", &props, |page| {
-                self.stage.show("stage-back", page);
+                self.stage.show("stage-back", "top-0", page);
                 page.view("stage-icons", "relative flex-row", |_| ());
             });
             page.view("words", "w-full flex-col items-center gap-2 min-h-[84px]", |page| {

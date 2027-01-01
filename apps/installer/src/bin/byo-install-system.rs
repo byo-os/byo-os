@@ -186,9 +186,9 @@ fn read_plan() -> Result<Plan, String> {
     let read = std::io::stdin().take(1 << 20).read_to_string(&mut text);
     read.map_err(|e| e.to_string())?;
     // The error of the library could have a part of a password in it.
-    let plan: Plan = serde_json::from_str(&text).map_err(|_| "This isn’t a plan".to_owned())?;
+    let mut plan: Plan = serde_json::from_str(&text).map_err(|_| "This isn’t a plan".to_owned())?;
     plan.check()?;
-    plan.check_disk(&disks::list()?)?;
+    plan.disk = plan.check_disk(&disks::list()?)?;
     Ok(plan)
 }
 
@@ -223,11 +223,11 @@ fn set_keyboard(keyboard: &str) -> Result<(), String> {
 }
 
 /// Do this again where nobody else sees what is mounted. Otherwise, services that have their own view of the files would get the
-/// new system as well, keep it, and with it the disk, which couldn't be closed in the end.
+/// new system as well, keep it, and with it the disk, which couldn't be closed in the end. What others unmount is gone here, too.
 fn apart() -> Result<(), String> {
     let program = std::env::current_exe().map_err(|e| e.to_string())?;
     let mut command = Command::new("unshare");
-    command.args(["--mount", "--propagation", "private"]);
+    command.args(["--mount", "--propagation", "slave"]);
     let why = command.arg(program).args(["--install", "apart"]).exec();
     Err(format!("unshare can’t be started: {why}"))
 }

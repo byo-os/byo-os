@@ -208,17 +208,22 @@ impl<'a> Engine<'a> {
         let has_uefi = self.system.has_uefi();
         let (wanted, script) = layout(self.plan, has_uefi);
         for part in self.plan.disk.parts.iter().filter(|p| p.is_open) {
-            let closed = self.run("umount", &["--all-targets", &part.path]);
-            closed.map_err(|why| {
-                let name = if part.label.is_empty() {
-                    &part.path
-                } else {
-                    &part.label
-                };
-                format!(
-                    "“{name}” is still in use. Close the apps that have files of it open. {why}"
-                )
-            })?;
+            // Where everybody else is. We hear of it, but others don't hear what is unmounted here.
+            let arguments = [
+                "--target=1",
+                "--mount",
+                "umount",
+                "--all-targets",
+                &part.path,
+            ];
+            let name = if part.label.is_empty() {
+                &part.path
+            } else {
+                &part.label
+            };
+            let why =
+                format!("“{name}” is still in use. Close the apps that have files of it open.");
+            self.run("nsenter", &arguments).map_err(|_| why)?;
         }
         if self.plan.place == Place::Whole {
             // What is left of an old file system could be found again at the same place.
@@ -802,7 +807,7 @@ mod tests {
         install(&plan, &mut system).unwrap();
         let log = system.log.join("\n");
         for part in [
-            "umount --all-targets /dev/nvme0n1p2\nwipefs --all --force /dev/nvme0n1p1\n",
+            "nsenter --target=1 --mount umount --all-targets /dev/nvme0n1p2\nwipefs --all --force /dev/nvme0n1p1\n",
             "label: gpt\nstart=1MiB, size=1MiB, type=21686148",
             "start=2MiB, size=1024MiB, type=c12a7328",
             "start=1026MiB, type=4f68bce3",

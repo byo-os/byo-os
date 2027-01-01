@@ -160,14 +160,19 @@ impl Plan {
         Ok(())
     }
 
-    /// Whether the disk is still the same one, and nothing has changed on it. `now` are all that there are.
-    pub fn check_disk(&self, now: &[Disk]) -> Result<(), String> {
+    /// The disk as it is now, if it is still the same one, and nothing has changed on it. `now` are all that there are.
+    pub fn check_disk(&self, now: &[Disk]) -> Result<Disk, String> {
         let found = now.iter().find(|d| d.path == self.disk.path);
         let found = found.ok_or("The disk is no longer connected")?;
         if let Some(why) = found.problem() {
             return Err(format!("“{}” can’t be used: {why}", found.name()));
         }
-        if *found != self.disk {
+        // Someone may have opened or closed a folder on it since.
+        let mut before = self.disk.clone();
+        for (part, now) in before.parts.iter_mut().zip(&found.parts) {
+            part.is_open = now.is_open;
+        }
+        if *found != before {
             return Err(format!(
                 "“{}” has changed since you chose it. Nothing was written to it.",
                 found.name()
@@ -177,7 +182,7 @@ impl Plan {
             Place::Free(gap) if found.gap() != Some(gap) => {
                 Err("There is no longer enough free space on the disk".to_owned())
             }
-            _ => Ok(()),
+            _ => Ok(found.clone()),
         }
     }
 
@@ -253,6 +258,9 @@ pub mod tests {
             now.iter_mut().filter(|d| d.model == "Fast SSD").for_each(f);
             plan().check_disk(&now)
         };
+        // That doesn't matter, but has to be known.
+        let opened = change(|d| d.parts[1].is_open = true).unwrap();
+        assert!(opened.parts[1].is_open);
         // Another one got its name.
         assert!(change(|d| d.serial = "other".into()).is_err());
         assert!(change(|d| d.parts[1].size += 1).is_err());

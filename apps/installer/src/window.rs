@@ -244,7 +244,7 @@ impl App {
         let look = look::Look::new(&out);
         // This is enough to know whether there is the service. The rest comes when someone is at that step.
         out.batch(|em| em.observe("link-account"));
-        let pages = Pages::new(out.clone(), "w", Home::Settings);
+        let pages = Pages::new(out.clone(), "w", Home::Settings).within(APP);
         let mut choices = Choices::default();
         let mut step = Step::Welcome;
         match work::remembered() {

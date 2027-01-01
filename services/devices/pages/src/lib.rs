@@ -209,6 +209,8 @@ struct Expected {
 pub struct Pages {
     out: SharedOut,
     home: Home,
+    /// What sheets and questions belong to, in the dock and so on
+    app_id: &'static str,
     /// The window that sheets and dialogs belong to
     window: String,
     /// The path of the picture of whoever uses this computer, if the app knows it
@@ -300,12 +302,19 @@ pub fn now() -> i64 {
 }
 
 impl Pages {
+    /// For an app that is neither of the two, but shows these pages, too, such as the installer
+    pub fn within(mut self, app_id: &'static str) -> Self {
+        self.app_id = app_id;
+        self
+    }
+
     /// `window` is the ID of the `app-window`. The app has to observe `opener` and `link-account` itself. All else is
     /// observed with [`Self::observe`] or [`Self::show`].
     pub fn new(out: SharedOut, window: &str, home: Home) -> Self {
         Self {
             out,
             home,
+            app_id: home.app_id(),
             window: window.to_owned(),
             picture: None,
             name: None,

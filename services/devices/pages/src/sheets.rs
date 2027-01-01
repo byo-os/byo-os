@@ -436,7 +436,7 @@ impl Drawn {
 fn open(app: &Pages, title: &str, page: &mut Page) {
     let window = [
         val("title", title),
-        val("app-id", app.home.app_id()),
+        val("app-id", app.app_id),
         val("parent", &*app.window),
         val("width", WIDTH.to_string()),
         flag("fixed"),
