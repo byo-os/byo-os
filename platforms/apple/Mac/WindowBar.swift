@@ -38,7 +38,7 @@ import AppKit
     for item in containers {
       let place: CGRect = item.place
       let isInside: Bool = place.minX > -1 && place.maxX < stage.bounds.width + 1
-      guard isInside, abs(place.minY) < 1, place.width > 0, item.root.id == id else { continue }
+      guard isInside, abs(place.minY - item.reach) < 1, place.width > 0, item.root.id == id else { continue }
       if item.look.widget?.name == "toolbar" {
         found.append(Section(x: place.minX, item: item, split: nil))
       } else if let split = item.keeper as? SplitController, let edge = split.edge {
@@ -51,6 +51,22 @@ import AppKit
     }
   }
 
+  /// As in all apps of a Mac, a sidebar goes up to the top, below a toolbar that is above both panes. Our layout has it
+  /// below that, and doesn't have to know.
+  private func settleReach() {
+    guard let all = session?.containers.values else { return }
+    for item in all where item.root.id == id && item.keeper is SplitController {
+      let place: CGRect = item.place
+      let isBelow: Bool = taken.contains { (bar: Item) -> Bool in
+        let above: CGRect = bar.place
+        return abs(above.minY) < 1 && abs(above.maxY - place.minY) < 2
+          && above.minX < place.minX + 1 && above.maxX > place.maxX - 1
+      }
+      let reach: CGFloat = isBelow && item.shownPage == "both" ? place.minY : 0
+      if item.reach != reach { item.reach = reach }
+    }
+  }
+
   /// After each frame
   func update(isAllowed: Bool) {
     let all: [Section] = isAllowed ? sections() : []
@@ -60,6 +76,7 @@ import AppKit
       for part in old.children { part.giveBack() }
     }
     taken.removeAll { (old: Item) in !bars.contains { $0 === old } }
+    defer { settleReach() }
     guard !bars.isEmpty else {
       remove()
       return
@@ -77,17 +94,33 @@ import AppKit
     }
     var hasCaptions = false
     var title: String?
+    /// The edge of a sidebar that is below a toolbar above both panes
+    var below: [Section] = all.filter { (section: Section) -> Bool in
+      guard let split = section.item.keeper as? SplitController else { return false }
+      return section.item.reach > 0 && !split.isRight
+    }
+    func addEdge(_ section: Section) {
+      guard let split = section.split else { return }
+      add("edge-\(section.item.id)") { EdgePiece($0, split: split) }
+    }
     for section in all {
       let item: Item = section.item
-      if let split = section.split {
-        add("edge-\(item.id)") { EdgePiece($0, split: split) }
+      if section.split != nil {
+        if item.reach == 0 { addEdge(section) }
         continue
       }
       // It is known soon what takes the space that is left. Until then, all stays as it is.
       guard let widget = item.look.widget, let parts = BarPart.all(in: item) else { return }
       if widget.has("back") { add("back-\(item.id)") { BackPiece($0, toolbar: item) } }
       if let own = widget.props["title"], !own.isEmpty { title = own }
-      for part in parts {
+      let edge: Section? = below.popLast()
+      // Only what shows and hides the sidebar belongs to that, and is at its end.
+      let hasToggle: Bool = parts.first?.item.look.widget?.has("toggles") == true
+      if let edge = edge {
+        if hasToggle { next.append(.flexibleSpace) } else { addEdge(edge) }
+      }
+      for (index, part) in parts.enumerated() {
+        if index == 1, hasToggle, let edge = edge { addEdge(edge) }
         if part.item.look.widget?.has("caption") == true { hasCaptions = true }
         switch part {
         case .button(let button):
@@ -110,6 +143,13 @@ import AppKit
     let mode: NSToolbar.DisplayMode = hasCaptions ? .iconAndLabel : .iconOnly
     if toolbar?.displayMode != mode { toolbar?.displayMode = mode }
     arrange()
+  }
+
+  /// What is at the top of the content is glass since macOS 26, and has no line below it.
+  private func showLine() {
+    guard #available(macOS 26, *), let window = window else { return }
+    let wanted: NSTitlebarSeparatorStyle = toolbar == nil ? .automatic : .none
+    if window.titlebarSeparatorStyle != wanted { window.titlebarSeparatorStyle = wanted }
   }
 
   private func make() {
@@ -137,6 +177,7 @@ import AppKit
     let frame: NSRect = window.frame
     window.toolbarStyle = .unified
     window.toolbar = toolbar
+    showLine()
     if window.frame != frame { window.setFrame(frame, display: true) }
   }
 

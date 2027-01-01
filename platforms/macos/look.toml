@@ -49,3 +49,9 @@ danger = "#e5453b"
 on-danger = "#ffffff"
 success = "#32d74b"
 warning = "#ff9f0a"
+
+[skins]
+# As in a table of AppKit
+list-selected = "bg-accent inside-fg-white"
+list-selected-inactive = "bg-fg/15"
+grid-selected = "bg-fg/10 inside-fg-normal"

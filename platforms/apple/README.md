@@ -119,6 +119,9 @@ event, but only if something is different. So pointers still go to what the engi
 
 Our layout knows which view in a toolbar takes the space that is left, but doesn't say so. `Item.learnStretch` finds out: it has the engine lay the view out in the row, and then as wide as it wants to be.
 
+A sidebar below a toolbar that is above both panes still goes up to the top of the window, as in all apps of a Mac: `Item.reach` has the panes begin below the toolbar, and what is in them stays where our layout has it.
+The button with `toggles` is above the sidebar then, and all others are next to it.
+
 The lists only draw, scroll and talk to screen readers. The engine gets pointers and fingers there, too, so selecting, dragging and menus are the same as in our own. A background that fills all of a sidebar is left out, as the
 system has a material for that.
 

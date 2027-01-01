@@ -89,7 +89,9 @@ final class HostWindow: NSWindow {
     let isOverlay: Bool = state.decorations == "overlay"
     let title: String = bar.title ?? state.title
     if window.title != title { window.title = title }
-    let isClear: Bool = isOverlay && !bar.isShown
+    // Nothing of ours scrolls below a toolbar, so it has the color of the window, as at the start of what scrolls in other apps.
+    var isClear: Bool = isOverlay
+    if #available(macOS 26, *), bar.isShown { isClear = false }
     if window.titlebarAppearsTransparent != isClear { window.titlebarAppearsTransparent = isClear }
     let isHidden: Bool = isOverlay && bar.title == nil
     let visibility: NSWindow.TitleVisibility = isHidden ? .hidden : .visible

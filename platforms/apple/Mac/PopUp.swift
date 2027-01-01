@@ -48,9 +48,18 @@ struct SelectWidget: NSViewRepresentable {
     context.coordinator.shown = widget
     button.isEnabled = !widget.has("disabled")
     button.controlSize = nativeSize
+    button.bezelStyle = bezel
     button.font = NSFont.systemFont(ofSize: NSFont.systemFontSize(for: nativeSize))
     button.setAccessibilityLabel(widget.spoken)
     select(button)
+  }
+
+  private var bezel: NSButton.BezelStyle {
+    guard widget.text("variant") == "bubble" else { return .push }
+    #if compiler(>=6.2)
+      if #available(macOS 26, *) { return .glass }
+    #endif
+    return .toolbar
   }
 
   private var nativeSize: NSControl.ControlSize {

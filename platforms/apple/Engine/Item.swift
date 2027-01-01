@@ -14,6 +14,8 @@ import Observation
   private(set) var slot: String?
   /// Where a toolbar is, which can be in something of the platform
   var bar: BarPlace = .here
+  /// How far up panes of the platform go, below the toolbar above them
+  var reach: CGFloat = 0
   /// What someone has chosen in a widget, until its props say what is so
   var chosen: String?
   /// Someone drags it, so its value waits.

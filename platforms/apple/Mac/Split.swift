@@ -13,8 +13,9 @@ struct SplitWidget: View {
     if shown == "both" {
       SplitPanes(
         item: item, widget: widget, chosen: item.chosen, side: item.page("sidebar"),
-        content: item.page("content")
+        reach: item.reach, content: item.page("content")
       )
+      .padding(.top, -item.reach)
       // AppKit can't change what kind of pane one is.
       .id(widget.text("side"))
     } else {
@@ -40,6 +41,7 @@ private struct SplitPanes: NSViewControllerRepresentable {
   let widget: Widget
   let chosen: String?
   let side: Item?
+  let reach: CGFloat
   let content: Item?
 
   func makeNSViewController(context: Context) -> SplitController {
@@ -48,6 +50,7 @@ private struct SplitPanes: NSViewControllerRepresentable {
 
   func updateNSViewController(_ controller: SplitController, context: Context) {
     controller.show(widget, chosen: chosen, side: side, content: content)
+    controller.reach = reach
   }
 
   func sizeThatFits(
@@ -77,6 +80,12 @@ private struct SplitPanes: NSViewControllerRepresentable {
 @MainActor final class PageController: NSViewController {
   private let host = NSHostingView(rootView: IslandView(item: nil))
   var onLayout: () -> Void = {}
+  /// How much of it is below a toolbar, where our layout has nothing
+  var reach: CGFloat = 0 {
+    didSet {
+      if reach != oldValue { placeHost() }
+    }
+  }
   /// A closed sidebar is gone at once, but one sees it until it is out of sight.
   var page: Item? {
     didSet {
@@ -90,11 +99,22 @@ private struct SplitPanes: NSViewControllerRepresentable {
     host.sizingOptions = []
     host.safeAreaRegions = []
     let around = NSView()
-    host.frame = around.bounds
     host.autoresizingMask = [.width, .height]
     around.addSubview(host)
     view = around
+    placeHost()
   }
+
+  private func placeHost() {
+    guard isViewLoaded else { return }
+    // The view around it has its 0 at the bottom.
+    var frame: NSRect = view.bounds
+    frame.size.height = max(frame.height - reach, 0)
+    host.frame = frame
+  }
+
+  /// Where the page is in the window
+  var place: CGRect? { isViewLoaded ? view.stageAround?.place(of: host) : nil }
 
   override func viewDidLayout() {
     super.viewDidLayout()
@@ -104,7 +124,7 @@ private struct SplitPanes: NSViewControllerRepresentable {
 
 @MainActor final class SplitController: NSSplitViewController, Keeper {
   private let item: Item
-  private let isRight: Bool
+  let isRight: Bool
   private let side = PageController()
   private let content = PageController()
   private let sideItem: NSSplitViewItem
@@ -115,6 +135,13 @@ private struct SplitPanes: NSViewControllerRepresentable {
   private var width: CGFloat = 0
   private var isNewWidth = false
   private var isDragged = false
+  var reach: CGFloat = 0 {
+    didSet {
+      guard reach != oldValue else { return }
+      for pane in [side, content] { pane.reach = reach }
+      tell()
+    }
+  }
 
   init(item: Item, isRight: Bool) {
     self.item = item
@@ -215,8 +242,8 @@ private struct SplitPanes: NSViewControllerRepresentable {
 
   func tell() {
     for pane in [side, content] {
-      guard let page = pane.page, pane.isViewLoaded, let place = pane.view.stageAround?.place(of: pane.view),
-        place.width > 0, item.shownPage == "both"
+      guard let page = pane.page, let place = pane.place, place.width > 0,
+        item.shownPage == "both"
       else { continue }
       if pane === side && sideItem.isCollapsed { continue }
       page.put(place)

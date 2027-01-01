@@ -98,10 +98,22 @@ struct RadioWidget: View {
     let act: Act
 
     var body: some View {
+      #if compiler(>=6.2)
+        if #available(iOS 26, *), widget.text("variant") == "bubble" {
+          menu.buttonStyle(.glass)
+        } else {
+          menu.buttonStyle(.bordered)
+        }
+      #else
+        menu.buttonStyle(.bordered)
+      #endif
+    }
+
+    private var menu: some View {
       let choices: [Choice] = widget.choices(withSeparators: true)
       let value: String? = chosen ?? widget.props["value"]
       let current: Choice? = choices.first { !$0.isSeparator && $0.value == value }
-      Menu {
+      return Menu {
         ForEach(choices) { (choice: Choice) in entry(choice, isChosen: choice.id == current?.id) }
       } label: {
         HStack {
@@ -111,7 +123,6 @@ struct RadioWidget: View {
           Image(systemName: "chevron.up.chevron.down").imageScale(.small)
         }
       }
-      .buttonStyle(.bordered)
       .frame(width: act.item == nil ? widget.number("width").map { CGFloat($0) } : nil)
       .accessibilityLabel(Text(verbatim: widget.spoken))
       .accessibilityValue(Text(verbatim: current?.label ?? ""))
