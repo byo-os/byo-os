@@ -24,6 +24,8 @@ mod imp {
         /// Accents, and input methods for languages with more letters than keys
         pub input_method: gtk::IMMulticontext,
         pub is_typing: Cell<bool>,
+        /// A question is in front of it, whose field has the input method.
+        pub is_behind: Cell<bool>,
     }
 
     #[glib::object_subclass]
@@ -147,8 +149,11 @@ impl Content {
         let is_on = typing.is_on && bounds.is_some();
         let was_on = self.imp().is_typing.replace(is_on);
         let Some(bounds) = bounds.filter(|_| is_on) else {
-            method.reset();
-            method.focus_out();
+            // That would take it away from the field of a question.
+            if !self.imp().is_behind.get() {
+                method.reset();
+                method.focus_out();
+            }
             return;
         };
         let [x, y, width, height] = match typing.caret {
@@ -164,8 +169,22 @@ impl Content {
             Some("url") => gtk::InputPurpose::Url,
             _ => gtk::InputPurpose::FreeForm,
         });
-        if !was_on {
+        if !was_on && !self.imp().is_behind.get() {
             method.focus_in();
+        }
+    }
+
+    /// A question has come in front of it, or has gone.
+    pub fn set_behind(&self, is_behind: bool) {
+        let imp = self.imp();
+        if imp.is_behind.replace(is_behind) == is_behind || !imp.is_typing.get() {
+            return;
+        }
+        if is_behind {
+            imp.input_method.reset();
+            imp.input_method.focus_out();
+        } else {
+            imp.input_method.focus_in();
         }
     }
 

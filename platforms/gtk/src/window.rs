@@ -34,12 +34,24 @@ impl Window {
             inbox::push(Input::Close { window: id });
             glib::Propagation::Stop
         });
-        window.connect_is_active_notify(move |w| {
-            let is_focused = w.is_active();
+        // A question in it is like another window in front of it.
+        let tell_focus = move |w: &adw::Window| {
+            let is_focused = w.is_active() && w.visible_dialog().is_none();
             inbox::push(Input::Focus {
                 window: id,
                 is_focused,
             });
+        };
+        window.connect_is_active_notify(tell_focus);
+        window.connect_visible_dialog_notify({
+            let content = content.downgrade();
+            move |w| {
+                tell_focus(w);
+                if let Some(content) = content.upgrade() {
+                    content.set_behind(w.visible_dialog().is_some());
+                }
+                glib::idle_add_local_once(widgets::show_rings);
+            }
         });
         gtk::prelude::GtkWindowExt::connect_focus_visible_notify(&window, |_| {
             glib::idle_add_local_once(widgets::show_rings);
@@ -245,6 +257,15 @@ impl Window {
     /// Something else gets what the pointer does now.
     pub fn let_go(&self) {
         self.hands.let_go();
+    }
+
+    /// A question is about to come in front of it, and takes the pointer and the keyboard. libadwaita only puts it into the window if
+    /// that can have another size. Otherwise, it is a window of its own.
+    pub fn go_behind(&self) {
+        self.let_go();
+        if self.window.is_resizable() {
+            self.content.set_behind(true);
+        }
     }
 
     /// The window goes with the pointer that is down, or only an edge of it.

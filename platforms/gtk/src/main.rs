@@ -1,6 +1,7 @@
 //! The host for GTK 4 and Adwaita: the compositor of an app that runs on a desktop such as GNOME. See `README.md`.
 
 mod content;
+mod dialogs;
 mod draw;
 mod element;
 mod host;

@@ -7,9 +7,9 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::rc::Rc;
 
+use adw::prelude::*;
 use byo_compositor::engine::{Input, Phase};
 use byo_host_gtk::keys;
-use gtk::prelude::*;
 use gtk::{gdk, glib, graphene};
 
 use crate::content::Content;
@@ -338,10 +338,15 @@ fn typing(window: &adw::Window, content: &Content, held: Rc<Held>) {
         let (held, accents, content) = (held.clone(), accents.clone(), content.clone());
         let window = window.downgrade();
         move |controller, key, number, modifiers| {
-            // An open menu has its own keys.
-            let focus = window
-                .upgrade()
-                .and_then(|w| gtk::prelude::GtkWindowExt::focus(&w));
+            // An open menu has its own keys, and so has a question.
+            let window = window.upgrade();
+            if window
+                .as_ref()
+                .is_some_and(|w| w.visible_dialog().is_some())
+            {
+                return glib::Propagation::Proceed;
+            }
+            let focus = window.and_then(|w| gtk::prelude::GtkWindowExt::focus(&w));
             if focus.is_some_and(|f| f.ancestor(gtk::Popover::static_type()).is_some()) {
                 return glib::Propagation::Proceed;
             }
@@ -403,11 +408,13 @@ fn typing(window: &adw::Window, content: &Content, held: Rc<Held>) {
         }
     });
     window.add_controller(all);
-    window.connect_is_active_notify(move |window| {
-        if !window.is_active() {
+    let changed = move |window: &adw::Window| {
+        if !window.is_active() || window.visible_dialog().is_some() {
             // The engine lets go of them by itself.
             held.keys.borrow_mut().clear();
             accents.reset();
         }
-    });
+    };
+    window.connect_is_active_notify(changed.clone());
+    window.connect_visible_dialog_notify(changed);
 }

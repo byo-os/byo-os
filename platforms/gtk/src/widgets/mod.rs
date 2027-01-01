@@ -15,6 +15,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
+use adw::prelude::AdwWindowExt;
 use byo_compositor::engine::{Asking, Input, Measured, NodeId, Widget, Widgets};
 use byo_host_gtk::props::{self, Props};
 use gtk::prelude::*;
@@ -26,9 +27,11 @@ use crate::{inbox, menus};
 pub use bars::{note, settle};
 
 /// All that this host has, for `types`
-pub const TYPES: [&str; 16] = [
+pub const TYPES: [&str; 18] = [
     "window",
     "menu",
+    "alert",
+    "file-dialog",
     "menu-button",
     "button",
     "checkbox",
@@ -298,7 +301,9 @@ pub fn show_rings() {
     }
     // It gives the focus to the first button of a new window, and to whatever is pressed.
     for window in gtk::Window::list_toplevels() {
-        let window = window.downcast::<gtk::Window>().ok();
+        // Dialogs for files are windows, too, and a question is in one of ours. Both have a focus of their own.
+        let window = window.downcast::<adw::Window>().ok();
+        let window = window.filter(|w| w.visible_dialog().is_none());
         let focus = window.as_ref().and_then(gtk::prelude::GtkWindowExt::focus);
         let is_ours = |f: &gtk::Widget| {
             let has_ring = |n: &Rc<Native>| n.has_focus.get() && f.is_ancestor(&n.widget);

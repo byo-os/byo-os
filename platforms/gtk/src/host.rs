@@ -7,9 +7,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 use adw::prelude::*;
-use byo_compositor::engine::{Element, Engine, Frame, Look, NodeId, Options};
+use byo_compositor::engine::{Dialog, Element, Engine, Frame, Look, NodeId, Options};
 use gtk::glib;
 
+use crate::dialogs::Dialogs;
 use crate::element::ByoElement;
 use crate::menus::Menus;
 use crate::shot::Shot;
@@ -26,6 +27,7 @@ pub struct Host {
     order: Vec<NodeId>,
     elements: HashMap<NodeId, ByoElement>,
     menus: Menus,
+    dialogs: Dialogs,
     cursor: Option<String>,
     pub shot: Option<Shot>,
     end: glib::MainLoop,
@@ -80,6 +82,7 @@ pub fn run() {
         order: Vec::new(),
         elements: HashMap::new(),
         menus: Menus::default(),
+        dialogs: Dialogs::default(),
         cursor: None,
         shot: Shot::wanted(),
         end: end.clone(),
@@ -212,12 +215,19 @@ impl Host {
                 self.menus.show(menu, window);
             }
         }
+        self.dialogs.remove(&frame.dialogs_gone);
+        for dialog in &frame.dialogs {
+            let window = self.window_of(dialog);
+            let window = window.and_then(|id| self.windows.get(&id));
+            self.dialogs.show(dialog, window);
+        }
         widgets::show_rings();
         for id in frame.unused {
             resources::remove_image(id);
         }
         for id in &frame.closed {
             self.order.retain(|o| o != id);
+            self.dialogs.leave(*id);
             if let Some(window) = self.windows.remove(id) {
                 window.window.destroy();
             }
@@ -233,6 +243,18 @@ impl Host {
             }
             self.cursor = Some(cursor);
         }
+    }
+
+    /// The window that a dialog is in front of: its own one, or that which people work in if it only says that there is one
+    fn window_of(&self, dialog: &Dialog) -> Option<NodeId> {
+        let is_shown = |id: &NodeId| self.windows.get(id).is_some_and(Window::is_shown);
+        if let Some(own) = dialog.window.filter(is_shown) {
+            return Some(own);
+        }
+        dialog.props.get("parent")?;
+        let all = || self.order.iter().copied().filter(is_shown);
+        let active = all().find(|id| self.windows[id].window.is_active());
+        active.or_else(|| all().next())
     }
 
     fn change(&mut self, changed: Vec<Element>) {
