@@ -57,6 +57,9 @@ def build():
         if not (image / "bin" / name).exists():
             (image / "bin" / name).symlink_to("busybox")
     needed = set()
+    if seatd := shutil.which("seatd", path="/usr/sbin:/usr/bin:/sbin"):
+        shutil.copy(seatd, image / "bin/seatd")
+        needed.update(libraries(seatd))
     for name in ["byo-compositor", "byo-orchestrator"] + os.environ.get("BYO_MORE", "").split():
         target = image / "bin" / name
         subprocess.run(["strip", "-o", target, BIN / name], check=True)
@@ -71,6 +74,11 @@ def build():
     for path in image.glob("lib/ld-linux*"):
         (image / "lib64" / path.name).symlink_to(f"/lib/{path.name}")
     shutil.copytree("/usr/share/X11/xkb", image / "usr/share/X11/xkb", symlinks=True)
+    (image / "usr/share/X11/locale").mkdir()
+    for name in ["C", "en_US.UTF-8", "compose.dir", "locale.alias"]:
+        path = pathlib.Path("/usr/share/X11/locale") / name
+        if path.exists():
+            (shutil.copytree if path.is_dir() else shutil.copy)(path, image / "usr/share/X11/locale" / name)
     shutil.copytree(ROOT / "assets/fonts", image / "assets/fonts")
     _, modules = kernel()
     order = []
@@ -199,7 +207,7 @@ class Machine:
             if "return" in reply:
                 return reply["return"]
 
-    def wait_for(self, pattern, seconds=90, since=0):
+    def wait_for(self, pattern, seconds=40, since=0):
         end = time.time() + seconds
         while time.time() < end:
             text = self.log.read_text(errors="replace")[since:] if self.log.exists() else ""
@@ -279,7 +287,7 @@ def shows_app(picture, by=12):
 def basics(machine, by=12):
     """It comes up, and hears keys and the mouse. The console is there when someone asks for it, and after a crash."""
     machine.wait_for("byo-test:")
-    machine.until("app", lambda p: shows_app(p, by), 120)
+    machine.until("app", lambda p: shows_app(p, by), 40)
     at = machine.length()
     for key in "hello":
         machine.keys(key)
@@ -313,10 +321,17 @@ def consoles(machine, by=12):
 
 
 def crash(machine):
-    machine.run("killall -9 byo-orchestrator byo-compositor")
+    """Nothing of it stays, and one can use the console again, which also hears keys."""
+    # killall of busybox would also find the process that puts the console back.
+    machine.run("for p in /proc/[0-9]*; do case $(cat $p/comm) in byo-orch* | byo-comp*) kill -9 ${p#/proc/} ;; esac; done")
+    machine.wait_for("it has ended")
     machine.until("after-crash", lambda p: close(p.mean(0.5, 0.9), (0, 0, 0)))
-    machine.keys("alt", "f2")
-    machine.keys("alt", "f1")
+    machine.keys("alt", "f3")
+    lit = lambda p: sum(v > 100 for v in p.pixels)  # noqa: E731
+    before = lit(machine.until("shell", lambda p: lit(p) > 500))
+    for key in "echo":
+        machine.keys(key)
+    machine.until("typed", lambda p: lit(p) > before + 200)
 
 
 USB = ["-device", "qemu-xhci", "-device", "usb-kbd", "-device", "usb-mouse"]
@@ -328,12 +343,19 @@ def everything(machine, by=12):
     crash(machine)
 
 
+def seatd(machine):
+    machine.wait_for("seatd started")
+    everything(machine)
+    assert "no libseat" not in machine.log.read_text()
+
+
 TESTS = {
     # name: device, arguments, modules, how
     "bochs": (["-device", "VGA"], ["--kms"], "bochs psmouse", everything),
     "cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrus psmouse", everything),
     "virtio": (["-device", "virtio-vga", *USB], ["--kms"], "virtio-gpu hid-generic usbhid xhci-pci", everything),
     "fbdev-vesa": (["-device", "VGA"], ["--kms=/dev/fb0"], "bochs psmouse", everything),
+    "seatd": (["-device", "VGA"], ["--kms"], "bochs psmouse", seatd, "byo.seatd=1"),
 }
 
 
@@ -367,7 +389,7 @@ def main():
         return
     _, modules = build()
     names = names or list(TESTS)
-    with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "2"))) as pool:
+    with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "3"))) as pool:
         results = []
         for result in pool.map(lambda name: run(name, modules), names):
             print(result, flush=True)

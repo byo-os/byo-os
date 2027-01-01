@@ -219,19 +219,19 @@ impl Console {
 }
 
 /// As it was: with text, and with keys for whoever reads from it
-fn put_back(tty: RawFd, keys: libc::c_int) {
+fn put_back(tty: RawFd, keys: libc::c_int) -> io::Result<()> {
     let mut mode = VtMode {
         mode: VT_AUTO,
         ..VtMode::default()
     };
-    let _ = set(tty, KDSKBMODE, keys);
-    let _ = call(tty, VT_SETMODE, &mut mode);
+    set(tty, KDSKBMODE, keys)?;
+    call(tty, VT_SETMODE, &mut mode)?;
     let mut old = 0;
     // With text already, it would not be drawn again.
     if call(tty, KDGETMODE, &mut old).is_ok() && old == KD_TEXT {
-        let _ = set(tty, KDSETMODE, KD_GRAPHICS);
+        set(tty, KDSETMODE, KD_GRAPHICS)?;
     }
-    let _ = set(tty, KDSETMODE, KD_TEXT);
+    set(tty, KDSETMODE, KD_TEXT)
 }
 
 /// A process that waits until this one is gone, and then puts the console back. So that also happens after a crash, or if
@@ -249,7 +249,7 @@ impl Guard {
         match unsafe { libc::fork() } {
             -1 => Err(io::Error::last_os_error()),
             0 => {
-                let tty = console.map(|c| (c.tty.as_raw_fd(), c.keys));
+                let tty = console.map(|c| (c.number, c.keys));
                 watch(waits.as_raw_fd(), tty, screen);
                 // SAFETY: Nothing of the parent may run here, such as what it does at its end.
                 unsafe { libc::_exit(0) }
@@ -259,7 +259,7 @@ impl Guard {
     }
 }
 
-fn watch(waits: RawFd, tty: Option<(RawFd, libc::c_int)>, screen: Option<Kept>) {
+fn watch(waits: RawFd, tty: Option<(u16, libc::c_int)>, screen: Option<Kept>) {
     // SAFETY: These only change this process, and close files that it doesn't use.
     unsafe {
         // What ends all others, such as Ctrl+C, must not end this one.
@@ -268,7 +268,7 @@ fn watch(waits: RawFd, tty: Option<(RawFd, libc::c_int)>, screen: Option<Kept>) 
             libc::signal(signal, libc::SIG_IGN);
         }
         libc::prctl(libc::PR_SET_NAME, c"byo-console".as_ptr());
-        let used = [Some(waits), tty.map(|t| t.0), screen.as_ref().map(Kept::fd)];
+        let used = [Some(waits), screen.as_ref().map(Kept::fd)];
         // Also our stdin and stdout, as whoever is at the other end should hear that we are gone.
         for fd in (0..1024).filter(|fd| !used.contains(&Some(*fd))) {
             libc::close(fd);
@@ -285,8 +285,17 @@ fn watch(waits: RawFd, tty: Option<(RawFd, libc::c_int)>, screen: Option<Kept>) 
     if let Some(screen) = screen {
         screen.put_back();
     }
-    if let Some((tty, keys)) = tty {
-        put_back(tty, keys);
+    let Some((number, keys)) = tty else {
+        return;
+    };
+    // If the whole session has ended with us, the kernel has taken the console from all who had it open. So it is only opened
+    // now, and again if that has happened in between.
+    for _ in 0..10 {
+        let tty = open(&format!("/dev/tty{number}"));
+        if tty.is_ok_and(|tty| put_back(tty.as_raw_fd(), keys).is_ok()) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
     }
 }
 

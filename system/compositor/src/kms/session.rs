@@ -218,6 +218,27 @@ struct Seat {
 
 impl Seat {
     fn start() -> Result<Self, String> {
+        const BACKEND: &str = "LIBSEAT_BACKEND";
+        if std::env::var_os(BACKEND).is_some() {
+            return Self::start_with_any();
+        }
+        // It would also try to do all of it in a process of its own, but then there are two that can put the console back.
+        let mut wrong = String::new();
+        for backend in ["seatd", "logind"] {
+            // SAFETY: There are no other threads yet.
+            unsafe { std::env::set_var(BACKEND, backend) };
+            let seat = Self::start_with_any();
+            // SAFETY: as above
+            unsafe { std::env::remove_var(BACKEND) };
+            match seat {
+                Ok(seat) => return Ok(seat),
+                Err(e) => wrong = e,
+            }
+        }
+        Err(wrong)
+    }
+
+    fn start_with_any() -> Result<Self, String> {
         let functions = Functions::load()?;
         let told = Box::<Told>::default();
         let data = std::ptr::from_ref(&*told).cast_mut().cast();
