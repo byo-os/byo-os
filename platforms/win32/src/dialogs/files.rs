@@ -25,7 +25,7 @@ enum Mode {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Files {
+pub struct Files {
     mode: Mode,
     title: String,
     /// What the button says

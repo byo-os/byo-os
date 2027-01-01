@@ -218,8 +218,21 @@ impl Host {
         }
     }
 
+    /// Windows, a menu or a dialog has all pointers from now on, and doesn't say when they are released.
+    pub fn leave_pointers(&self, window: NodeId) {
+        let root = self.windows.try_borrow().ok().and_then(|windows| {
+            let window = windows.get(&window)?;
+            Some(window.view.root.clone())
+        });
+        if let Some(root) = root {
+            let released = root.ui().and_then(|ui| ui.ReleasePointerCaptures());
+            released.or_say("leave the pointer to something else");
+        }
+        self.let_go(window);
+    }
+
     /// Something else has the pointer now, such as the frame of the window.
-    pub fn let_go(&self, window: NodeId) {
+    fn let_go(&self, window: NodeId) {
         let down = {
             let mut pointers = self.pointers.borrow_mut();
             let ours = pointers.down.extract_if(.., |(_, is_ours)| *is_ours);

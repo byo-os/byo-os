@@ -19,7 +19,7 @@ use crate::widgets::Props;
 const FIRST: i32 = 100;
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Alert {
+pub struct Alert {
     pub title: String,
     pub text: String,
     sign: Option<Sign>,
@@ -31,7 +31,7 @@ pub(super) struct Alert {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Field {
+pub struct Field {
     pub text: String,
     pub placeholder: String,
     pub is_password: bool,
@@ -39,11 +39,11 @@ pub(super) struct Field {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Button {
+pub struct Button {
     item: NodeId,
     pub label: String,
     pub is_default: bool,
-    is_cancel: bool,
+    pub is_cancel: bool,
     /// What Windows calls it
     pub number: i32,
 }

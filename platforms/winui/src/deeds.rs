@@ -113,18 +113,24 @@ impl Host {
         if self.active.get() == Some(id) {
             self.active.set(None);
         }
+        self.close_menus_of(id);
+        let window = self.dialogs.window_closes(id, window);
         // First, so that Windows goes back to the owner, not to another program.
         self.enable();
-        window.close();
+        if let Some(window) = window {
+            window.close();
+        }
     }
 
-    /// Windows that wait for a dialog take no input.
-    fn enable(&self) {
+    /// Windows that wait for a dialog take no input. For a dialog of Windows, that does this by itself.
+    pub fn enable(&self) {
+        let owners = self.dialogs.owners();
         let all: Vec<(HWND, bool)> = {
             let windows = self.windows.borrow();
             let blocked = win32::blocked(windows.values().map(|w| &w.state));
             windows
                 .iter()
+                .filter(|(id, _)| !owners.contains(id))
                 .map(|(id, w)| (w.handle, !blocked.contains(id)))
                 .collect()
         };
@@ -141,15 +147,7 @@ impl Host {
         match ask {
             WindowAsk::Move | WindowAsk::Resize(_) => {
                 // Windows has the pointer from now on, and doesn't say when it is released.
-                let released = self
-                    .windows
-                    .borrow()
-                    .get(&id)
-                    .map(|window| window.view.root.ui()?.ReleasePointerCaptures());
-                if let Some(released) = released {
-                    released.or_say("leave the pointer to Windows");
-                }
-                self.let_go(id);
+                self.leave_pointers(id);
                 win32::ask(handle, ask);
             }
             WindowAsk::Fullscreen | WindowAsk::Restore => {
@@ -208,13 +206,18 @@ impl Host {
 
     /// XAML sends keys to what has the focus there, and draws the line around it.
     fn focus(&self, scene: &Scene, windows: &HashMap<NodeId, Window>) {
-        // That of a menu that is open must stay there.
-        let Some(active) = self.active.get().filter(|_| !self.has_menu()) else {
+        // That of a menu or dialog that is open must stay there.
+        let is_ours = |id: &NodeId| !self.has_menu() && !self.dialogs.covers(*id);
+        let Some(active) = self.active.get().filter(is_ours) else {
             return;
         };
         let Some(window) = windows.get(&active) else {
             return;
         };
+        // It can’t ask XAML before that is ready with the window.
+        if window.holder.has_open_menu().unwrap_or(false) {
+            return;
+        }
         let wanted = scene
             .focused()
             .filter(|id| scene.window_of(*id) == Some(active));

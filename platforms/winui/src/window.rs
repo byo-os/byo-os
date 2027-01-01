@@ -8,12 +8,14 @@ use byo_compositor::engine::{Input, NodeId, WindowState};
 use byo_host_win32::window::{self as win32, Frame, Shape, Told, free_area};
 use byo_winui_bindings::*;
 use windows::Win32::Foundation::{HWND, POINT, RECT};
+use windows::Win32::Graphics::Gdi::ScreenToClient;
 use windows::Win32::UI::WindowsAndMessaging::{
-    GWLP_HWNDPARENT, GetClientRect, GetWindowRect, IsIconic, IsZoomed, SWP_NOACTIVATE, SWP_NOMOVE,
-    SWP_NOZORDER, SetWindowLongPtrW, SetWindowPos,
+    GWLP_HWNDPARENT, GetClientRect, GetCursorPos, GetWindowRect, IsIconic, IsZoomed, SW_HIDE,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOZORDER, SetWindowLongPtrW, SetWindowPos, ShowWindow,
 };
 use windows_core::{EventRevoker, IUnknown, Interface, Result, interface_decl};
 
+use crate::holder::{BAR, Holder};
 use crate::host::{Happened, host};
 use crate::plan::{self, Plan};
 use crate::view::View;
@@ -34,6 +36,7 @@ pub struct Window {
     app_window: IAppWindow,
     presenter: OverlappedPresenter,
     pub view: View,
+    pub holder: Holder,
     pub state: WindowState,
     pub plan: Plan,
     /// The size of the content, in pixels
@@ -51,10 +54,11 @@ pub struct Window {
     _events: Vec<EventRevoker>,
 }
 
-fn frame_of(state: &WindowState) -> Frame {
+/// A menu bar is below a title bar of Windows, so a window with one doesn't have its content there.
+fn frame_of(state: &WindowState, has_bar: bool) -> Frame {
     match state.decorations.as_deref() {
         Some("none") => Frame::None,
-        Some("overlay") => Frame::Overlay,
+        Some("overlay") if !has_bar => Frame::Overlay,
         _ => Frame::System,
     }
 }
@@ -106,7 +110,8 @@ impl Window {
         let app_window: IAppWindow = more.AppWindow()?.cast()?;
         let presenter: OverlappedPresenter = app_window.Presenter()?.cast()?;
         let view = View::new()?;
-        window.SetContent(&view.root.element()?)?;
+        let holder = Holder::new(&view.root)?;
+        window.SetContent(&holder.grid.element()?)?;
         let mut events = vec![
             window.Activated(move |_, args| {
                 let Some(args) = args.as_ref() else {
@@ -125,7 +130,8 @@ impl Window {
                     let kept = args.and_then(|args| args.SetCancel(true));
                     kept.or_say("keep a window open");
                 }
-                if let Some(host) = host() {
+                // Whoever has to answer something first can't close what that is about.
+                if let Some(host) = host().filter(|host| !host.dialogs.covers(id)) {
                     host.input(Input::Close { window: id });
                 }
             })?,
@@ -148,6 +154,7 @@ impl Window {
             app_window,
             presenter,
             view,
+            holder,
             plan: Plan::default(),
             size: [0; 2],
             scale: win32::scale_of(handle),
@@ -174,6 +181,73 @@ impl Window {
             .or_say("give a window its title");
     }
 
+    fn frame(&self) -> Frame {
+        frame_of(&self.state, self.holder.has_bar())
+    }
+
+    /// The height of what is above the content, in pixels
+    fn above(&self) -> i32 {
+        let is_there = self.holder.has_bar()
+            && self.state.decorations.as_deref() != Some("none")
+            && !self.told.is_fullscreen;
+        if is_there {
+            (BAR * win32::scale_of(self.handle)).round() as i32
+        } else {
+            0
+        }
+    }
+
+    /// Give it a menu bar, or take that away. The window makes space for it, not the content.
+    pub fn set_bar(&mut self, bar: Option<&MenuBar>) {
+        let before = (self.frame(), self.holder.has_bar());
+        self.holder.set_bar(bar).or_say("give a window its menus");
+        self.show_bar();
+        if before == (self.frame(), self.holder.has_bar()) {
+            return;
+        }
+        if before.0 != self.frame() {
+            self.set_frame();
+            self.look = None;
+        }
+        if !self.is_shown {
+            self.set_size(None);
+        } else if !self.told.is_fullscreen && !self.told.is_maximized && !self.told.is_minimized {
+            self.set_pixels(self.size, None);
+        }
+        self.set_limits();
+    }
+
+    fn show_bar(&self) {
+        let shown = self.holder.show_bar(self.above() > 0);
+        shown.or_say("show the menus of a window");
+    }
+
+    /// Where the pointer is in the content, also if that is outside
+    pub fn pointer(&self) -> Option<[f32; 2]> {
+        let mut at = POINT::default();
+        // SAFETY: the structure is ours.
+        let is_known = unsafe {
+            GetCursorPos(&mut at).is_ok() && ScreenToClient(self.handle, &mut at).as_bool()
+        };
+        is_known.then(|| [at.x, at.y - self.above()].map(|v| v as f32 / self.scale))
+    }
+
+    pub fn contains(&self, at: [f32; 2]) -> bool {
+        let size = self.logical();
+        (0..2).all(|i| (0.0..size[i]).contains(&at[i]))
+    }
+
+    /// Dialogs need it. It isn't there before XAML is ready with the window.
+    pub fn xaml_root(&self) -> Result<XamlRoot> {
+        self.view.root.ui()?.XamlRoot()
+    }
+
+    /// Nobody sees it any more, but something of Windows still needs it.
+    pub fn hide(&self) {
+        // SAFETY: only a call
+        let _ = unsafe { ShowWindow(self.handle, SW_HIDE) };
+    }
+
     /// Nobody can minimize dialogs, as they go away with their owner.
     fn presenter(&self) -> Result<IOverlappedPresenter> {
         let presenter: IOverlappedPresenter = self.presenter.cast()?;
@@ -186,7 +260,7 @@ impl Window {
 
     /// Change what is around the content.
     pub fn set_frame(&self) {
-        let frame = frame_of(&self.state);
+        let frame = self.frame();
         let set = || {
             let has_title = frame != Frame::None;
             self.presenter()?.SetBorderAndTitleBar(true, has_title)?;
@@ -215,6 +289,11 @@ impl Window {
     pub fn set_size(&self, center_on: Option<HWND>) {
         let scale = win32::scale_of(self.handle);
         let wanted = self.state.size.map(|v| (v * scale).round().max(1.0) as i32);
+        self.set_pixels(wanted, center_on);
+    }
+
+    fn set_pixels(&self, [width, height]: [i32; 2], center_on: Option<HWND>) {
+        let wanted = [width, height + self.above()];
         // What is around the content can be different after the first time, as Windows asks for it then.
         for _ in 0..2 {
             let Some([outer, inner]) = sizes(self.handle) else {
@@ -244,7 +323,10 @@ impl Window {
             return;
         };
         let scale = win32::scale_of(self.handle);
-        let px = |i: usize, v: f32| (v * scale).round() as i32 + (outer[i] - inner[i]).max(0);
+        let px = |i: usize, v: f32| {
+            let above = if i == 1 { self.above() } else { 0 };
+            (v * scale).round() as i32 + above + (outer[i] - inner[i]).max(0)
+        };
         let most = |i: usize| self.state.max[i].map(|v| px(i, v));
         let set = || {
             let sizes: IOverlappedPresenter3 = self.presenter.cast()?;
@@ -266,6 +348,7 @@ impl Window {
         let has_other_frame = before.decorations != now.decorations;
         if has_other_frame {
             self.set_frame();
+            self.show_bar();
             self.look = None;
         } else if before.is_resizable != now.is_resizable
             || before.can_minimize != now.can_minimize
@@ -326,6 +409,7 @@ impl Window {
         let told = self.now();
         if told != self.told {
             self.told = told;
+            self.show_bar();
             inputs.push(Input::State {
                 window: id,
                 fullscreen: told.is_fullscreen,
@@ -337,11 +421,11 @@ impl Window {
         let Some([_, size]) = sizes(self.handle).filter(|_| !told.is_minimized) else {
             return inputs;
         };
-        let size = size.map(|v| v.max(1));
-        if size != self.size || scale != self.scale {
-            let is_other_scale = scale != self.scale;
+        let is_other_scale = scale != self.scale;
+        self.scale = scale;
+        let size = [size[0].max(1), (size[1] - self.above()).max(1)];
+        if size != self.size || is_other_scale {
             self.size = size;
-            self.scale = scale;
             if is_other_scale {
                 self.set_limits();
             }
@@ -375,7 +459,7 @@ impl Window {
             false => (ElementTheme::Light, TitleBarTheme::Light),
         };
         let set = || {
-            self.view.root.framework()?.SetRequestedTheme(theme)?;
+            self.holder.grid.framework()?.SetRequestedTheme(theme)?;
             self.app_window
                 .TitleBar()?
                 .cast::<IAppWindowTitleBar3>()?
@@ -395,7 +479,7 @@ impl Window {
 
     /// Height and width of the buttons on top of the content
     fn buttons(&self) -> Option<[f32; 2]> {
-        if frame_of(&self.state) != Frame::Overlay || self.told.is_fullscreen {
+        if self.frame() != Frame::Overlay || self.told.is_fullscreen {
             return None;
         }
         let read = || {

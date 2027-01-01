@@ -18,9 +18,11 @@ use windows_core::{EventRevoker, Interface, Result};
 use windows_time::TimeSpan;
 
 use crate::deeds::{Deed, PATIENCE};
+use crate::dialogs::{self, Dialogs};
 use crate::ink::{Ink, Subject};
 use crate::input::Pointers;
 use crate::look::Changed;
+use crate::menus::{self, Menus};
 use crate::plan::Node;
 use crate::surroundings;
 use crate::typing::Typist;
@@ -50,6 +52,10 @@ pub enum Happened {
     Recolored,
     /// The pointer is in another row.
     OverRow,
+    /// A menu that the engine wanted has closed.
+    MenuClosed(NodeId),
+    /// The dialog with this number has closed.
+    DialogDone(usize),
     /// The graphics card has forgotten all pictures.
     Lost,
 }
@@ -77,12 +83,21 @@ impl Waker {
             self.is_woken.store(false, Ordering::Release);
         }
     }
+
+    /// Do something from the loop, once it is done with what it does now.
+    pub fn call(&self, what: impl Fn() + Send + Sync + 'static) {
+        enqueue(&self.queue, &DispatcherQueueHandler::new(what));
+    }
 }
 
 /// Call something from the loop. Says whether there still is one.
 fn enqueue(queue: &DispatcherQueue, handler: &DispatcherQueueHandler) -> bool {
     let queue = queue.cast::<IDispatcherQueue>();
     queue.and_then(|queue| queue.TryEnqueue(handler)) == Ok(true)
+}
+
+fn take_both<A, B>(new: &mut Vec<A>, gone: &mut Vec<B>) -> (Vec<A>, Vec<B>) {
+    (std::mem::take(new), std::mem::take(gone))
 }
 
 /// What is different from what windows show
@@ -115,8 +130,10 @@ pub struct Host {
     /// Someone goes through the window with the keyboard, so one sees what has the focus.
     pub uses_keys: Cell<bool>,
     pub takes_text: Cell<bool>,
-    /// The `select` whose menu is open
+    /// Whose menu is open: a `select`, a menu, or one in a bar
     pub menu: Cell<Option<NodeId>>,
+    pub menus: Menus,
+    pub dialogs: Dialogs,
     /// The row of a sidebar that the pointer is in, and the one that shows that
     pub row: Cell<Option<NodeId>>,
     shown_row: Cell<Option<NodeId>>,
@@ -156,6 +173,12 @@ impl Host {
             wake: Box::new(move || wake.wake()),
             types: std::iter::once("window".to_owned())
                 .chain(widgets::types())
+                .chain(
+                    menus::TYPES
+                        .into_iter()
+                        .chain(dialogs::TYPES)
+                        .map(str::to_owned),
+                )
                 .collect(),
             widgets: Box::new(Sizes {
                 bench: bench.clone(),
@@ -214,6 +237,8 @@ impl Host {
             uses_keys: Cell::new(false),
             takes_text: Cell::new(false),
             menu: Cell::new(None),
+            menus: Menus::default(),
+            dialogs: Dialogs::default(),
             row: Cell::new(None),
             shown_row: Cell::new(None),
             cursor: RefCell::new("default".to_owned()),
@@ -289,11 +314,17 @@ impl Host {
             }
             self.is_moving.set(news.is_moving);
             let keys: Vec<KeyLeft> = std::mem::take(&mut news.keys);
+            let (new_menus, menus_gone) = take_both(&mut news.menus, &mut news.menus_gone);
+            let (new_dialogs, dialogs_gone) = take_both(&mut news.dialogs, &mut news.dialogs_gone);
             for deed in self.take(news) {
                 self.perform(deed);
             }
+            self.take_menus(new_menus, menus_gone);
+            self.take_dialogs(new_dialogs, dialogs_gone);
             self.show();
             self.finish();
+            self.open_menu();
+            self.open_dialogs();
             for key in &keys {
                 self.key_left(key);
             }
@@ -338,6 +369,8 @@ impl Host {
                     self.recolor(is_dark);
                 }
                 Happened::OverRow => self.show_row(),
+                Happened::MenuClosed(id) => self.menu_has_closed(id),
+                Happened::DialogDone(number) => self.dialog_done(number),
                 Happened::Lost => {
                     eprintln!("the graphics card has lost all pictures");
                     self.lose();
@@ -461,7 +494,7 @@ impl Host {
 
     /// Do something once XAML is done with what it does now.
     pub fn later(&self, what: impl Fn() + Send + Sync + 'static) {
-        enqueue(&self.waker.queue, &DispatcherQueueHandler::new(what));
+        self.waker.call(what);
     }
 
     /// Bring all windows up to date that have something new.
