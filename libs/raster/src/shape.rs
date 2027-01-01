@@ -97,6 +97,22 @@ impl RoundBox {
         self.max - self.min
     }
 
+    /// How far it is to the edge of a cross in this box, whose arms are as wide as a part of it, by how far it is to a box
+    /// with its middle at 0. `at` is from the middle, too.
+    pub(crate) fn distance_to_cross(
+        half: Vec2,
+        at: Vec2,
+        part: f32,
+        to_box: impl Fn(Vec2, Vec2) -> f32,
+    ) -> f32 {
+        let arm = half * part;
+        let inner = arm - at.abs();
+        if inner.min_element() > 0.0 {
+            return -inner.length();
+        }
+        to_box(at, vec2(half.x, arm.y)).min(to_box(at, vec2(arm.x, half.y)))
+    }
+
     /// What is inside of a border: left, top, right, bottom
     pub fn inset(&self, border: Vec4) -> Self {
         let (min, max) = (

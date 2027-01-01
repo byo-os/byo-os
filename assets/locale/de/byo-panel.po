@@ -76,6 +76,10 @@ msgid "Always Show Keyboard"
 msgstr "Tastatur immer anzeigen"
 
 #: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "Bildschirmcontroller"
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "Stromsparen"
 
@@ -127,6 +131,11 @@ msgstr "Dunkelmodus"
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "Nicht stören"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "Controller"
 
 #. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs

@@ -56,9 +56,16 @@ impl StdinHandler {
         Emitter::new(&mut self.stdout).frame(|em| emit_visual_patch(em, state))
     }
 
-    pub fn on_focus(&mut self, kind: &str, seq: u64, id: &str) -> io::Result<()> {
+    pub fn on_focus(
+        &mut self,
+        kind: &str,
+        seq: u64,
+        id: &str,
+        is_directed: bool,
+    ) -> io::Result<()> {
         if let Some(state) = self.daemon.get_mut(id) {
             state.has_focus = kind == "focus";
+            state.is_directed = is_directed;
             state.let_go();
         }
         self.answer_key(kind, seq, true)?;

@@ -1227,8 +1227,8 @@ msgstr "کنترل اشاره‌گر و صفحه‌کلید دستگاه‌ها�
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "صفحهٔ لمسی;تاچ‌پد;ترک‌پد;ماوس;موشی;اشاره‌گر;صفحه‌کلید;کیبورد;راه دور;کنترل;ارائه;بلندی صدا"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "صفحهٔ لمسی;تاچ‌پد;ترک‌پد;ماوس;موشی;اشاره‌گر;صفحه‌کلید;کیبورد;راه دور;کنترل;ارائه;بلندی صدا;دستهٔ بازی;دسته;گیم‌پد;gamepad;controller"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "برنامهٔ وب"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "وبگاه‌هایی را که به صورت برنامه نصب شده‌اند اجرا می‌کند"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "صفحهٔ لمسی;تاچ‌پد;ترک‌پد;ماوس;موشی;اشاره‌گر;صفحه‌کلید;کیبورد;راه دور;کنترل;ارائه;بلندی صدا"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "ترجیحات;تنظیم;حساب;خانواده;افراد;گروه‌ها;همگام‌سازی;زمینه;تم;تیره;روشن;رنگ تأکیدی;کنتراست;حرکت;صفحه‌کلید;کیبورد;میان‌بر;کاغذدیواری;پس‌زمینه;داک;اشاره‌گر;ماوس;شبکه;وای‌فای;بلوتوث;صدا;باتری;نماگرفت;settings"

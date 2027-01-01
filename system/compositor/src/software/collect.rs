@@ -502,6 +502,7 @@ impl Plane<'_> {
         };
         let half = size / 2.0;
         let group = DrawnGroup {
+            cross: 0.0,
             size,
             content: Some((pictures.id(self.layer.image.id()), Vec2::ZERO, self.size)),
             opaque: Opaque::default(),

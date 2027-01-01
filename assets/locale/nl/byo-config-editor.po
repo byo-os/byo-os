@@ -249,6 +249,10 @@ msgid "Containers"
 msgstr "Containers"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "Gamecontrollers"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "Achtergrond en bestanden op het bureaublad"
 
@@ -1030,6 +1034,54 @@ msgstr "De grootte van het gemeten gebied, in pixels. De kleur is het gemiddelde
 #: apps/config-editor/src/known.rs
 msgid "The format of color values."
 msgstr "De notatie van kleurwaarden."
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "Wanneer de schermcontroller verschijnt. ‘auto’ is in games die er een nodig hebben, als er geen is verbonden."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "Waar de schermcontroller staat. ‘auto’ is wat de game wil."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "Hoe groot de schermcontroller is, van 0.6 tot 1.6."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "Hoe dekkend de schermcontroller is, van 0.2 tot 1."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "Wat er op de knoppen staat. ‘auto’ is wat er op je controller staat."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "Hoe ver je een stick moet bewegen voordat die reageert, van 0 tot 0.5."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "Wissel de knoppen voor bevestigen en teruggaan om."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "Gebruik controllers buiten games."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "Hoe sterk controllers trillen, van 0 tot 1."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "Hoe snel de rechterstick scrolt."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "Wat een controller is voor apps die niet voor BYO/OS zijn gemaakt. ‘keys’ is een toetsenbord en muis."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "Wat knoppen in plaats daarvan doen, met een regel voor elke controller, zoals ‘045e-028e app=org.example.Game south=east’."
 
 #: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
@@ -2134,6 +2186,10 @@ msgstr "De snelheid van de aanwijzer."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "Toon toetsen onder het trackpad."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "Of dit apparaat een trackpad of een gamecontroller is."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

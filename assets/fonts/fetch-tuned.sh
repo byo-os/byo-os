@@ -8,9 +8,9 @@ set -eu
 
 dir=$(cd "$(dirname "$0")" && pwd)/tuned
 # If this changes, `tuned` in distro/nix/package.nix needs another hash, too.
-commit=5d52fd4725edbbb9a8c8d3db2c1d3d0a37131212
+commit=801006591c5bc862f77ff834ef9aacb1a029d24d
 # Of all files in there. The checkout that one works on has another one.
-known=4413355c0840047fa3ac839e7f83a2ac963b709623ad6cf49543d83c799f3405
+known=9ab28cf4a261830a6e9f56d2df726c5f952a1c613a463d215af6b580ad04455a
 
 if command -v sha256sum >/dev/null; then sum=sha256sum; else sum="shasum -a 256"; fi
 # The same for the same files, as archives of GitHub can be packed in another way one day

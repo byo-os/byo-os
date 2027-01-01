@@ -20,6 +20,10 @@ msgid "“{device}” is controlling this device"
 msgstr "“{device}” đang điều khiển thiết bị này"
 
 #: services/reach/src/service.rs
+msgid "“{device}” is a game controller"
+msgstr "“{device}” là tay cầm chơi game"
+
+#: services/reach/src/service.rs
 msgid "Unknown Device"
 msgstr "Thiết bị không xác định"
 

@@ -24,6 +24,8 @@ struct Select {
     /// The values in the menu that is open, as the options can be others by the time that one is chosen
     offered: Vec<String>,
     has_focus: bool,
+    /// It was reached with a controller, and the compositor shows that around it.
+    is_directed: bool,
     /// It is a widget of the platform, which has a menu itself.
     is_native: bool,
 }
@@ -90,7 +92,7 @@ impl Select {
     fn root_props(&self) -> Vec<Prop> {
         let get = |name| self.props.get(name).map_or("", String::as_str);
         let is_active = self.is_open || self.hover;
-        let focus = match self.has_focus && !self.is_disabled() {
+        let focus = match self.has_focus && !self.is_directed && !self.is_disabled() {
             true => "skin-select-focus",
             false => "",
         };
@@ -287,6 +289,7 @@ impl Selects {
                 is_open: false,
                 offered: Vec::new(),
                 has_focus: false,
+                is_directed: false,
                 is_native: false,
             }
         });
@@ -369,7 +372,10 @@ impl Selects {
             return Ok(true);
         }
         match (kind, part.as_str()) {
-            ("focus" | "blur", "root") => select.has_focus = kind == "focus",
+            ("focus" | "blur", "root") => {
+                select.has_focus = kind == "focus";
+                select.is_directed = byo_kit::props::has(props, "directional");
+            }
             ("pointerenter", _) => select.hover = true,
             ("pointerleave", _) => select.hover = false,
             ("pointerdown", "root") if get("button").unwrap_or("0") != "0" => return Ok(false),

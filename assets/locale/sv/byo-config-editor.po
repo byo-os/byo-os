@@ -249,6 +249,10 @@ msgid "Containers"
 msgstr "Containrar"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "Spelkontroller"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "Bakgrundsbild och filer på skrivbordet"
 
@@ -1030,6 +1034,54 @@ msgstr "Mätområdets storlek, i pixlar. Färgen är områdets genomsnitt."
 #: apps/config-editor/src/known.rs
 msgid "The format of color values."
 msgstr "Färgvärdenas format."
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "När spelkontrollen på skärmen visas. ”auto” är i spel som behöver en, om ingen är ansluten."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "Var spelkontrollen på skärmen är. ”auto” är det som spelet vill ha."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "Hur stor spelkontrollen på skärmen är, från 0.6 till 1.6."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "Hur ogenomskinlig spelkontrollen på skärmen är, från 0.2 till 1."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "Vad som står på knapparna. ”auto” är det som står på din spelkontroll."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "Hur långt du måste föra en spak innan den reagerar, från 0 till 0.5."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "Byt plats på knapparna för att bekräfta och gå tillbaka."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "Använd spelkontroller utanför spel."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "Hur mycket spelkontroller vibrerar, från 0 till 1."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "Hur snabbt höger spak rullar."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "Vad en spelkontroll är för appar som inte är gjorda för BYO/OS. ”keys” är tangentbord och mus."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "Vad knappar gör i stället, med en rad för varje spelkontroll, till exempel ”045e-028e app=org.example.Game south=east”."
 
 #: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
@@ -2134,6 +2186,10 @@ msgstr "Pekarens hastighet."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "Visa tangenter nedanför styrplattan."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "Om den här enheten är en styrplatta eller en spelkontroll."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

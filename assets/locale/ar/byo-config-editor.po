@@ -265,6 +265,10 @@ msgid "Containers"
 msgstr "الحاويات"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "وحدات التحكم بالألعاب"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "الخلفية والملفات على سطح المكتب"
 
@@ -1046,6 +1050,54 @@ msgstr "حجم المنطقة المقاسة، بالبكسل. اللون هو �
 #: apps/config-editor/src/known.rs
 msgid "The format of color values."
 msgstr "تنسيق قيم الألوان."
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "متى تظهر وحدة التحكم على الشاشة. مع \"auto\" تظهر في الألعاب التي تحتاج إليها، إذا لم تكن هناك وحدة متصلة."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "موضع وحدة التحكم على الشاشة. يتبع \"auto\" ما تريده اللعبة."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "حجم وحدة التحكم على الشاشة، من 0.6 إلى 1.6."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "عتامة وحدة التحكم على الشاشة، من 0.2 إلى 1."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "ما يُكتب على الأزرار. يتبع \"auto\" ما هو مكتوب على وحدة التحكم لديك."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "مقدار تحريك العصا اللازم قبل أن تستجيب، من 0 إلى 0.5."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "تبديل زري التأكيد والرجوع."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "استخدام وحدات التحكم خارج الألعاب."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "مقدار اهتزاز وحدات التحكم، من 0 إلى 1."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "سرعة التمرير بالعصا اليمنى."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "ما تمثله وحدة التحكم للتطبيقات غير المصممة لنظام BYO/OS. القيمة \"keys\" تعني لوحة مفاتيح وماوس."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "ما تفعله الأزرار بدلاً من وظيفتها المعتادة، سطر لكل وحدة تحكم، مثل \"045e-028e app=org.example.Game south=east\"."
 
 #: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
@@ -2150,6 +2202,10 @@ msgstr "سرعة المؤشر."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "إظهار مفاتيح أسفل لوحة التعقب."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "ما إذا كان هذا الجهاز لوحة تعقب أو وحدة تحكم بالألعاب."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

@@ -1228,6 +1228,14 @@ words for what was typed. Its dictionaries are a download of their own. See
 focus, and is a safe area, so what someone types into moves out of its way. On a desktop, it can be a panel with all keys of a computer keyboard.
 It suggests and corrects words with `libs/words`. An app that knows what someone may write, such as answers or names, says so with `+typing-hints h for=<field> words=… phrases=…`. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
 
+### Controllers of games
+
+`byo-controllers` is for gamepads and joysticks: real ones, one on the screen (docked, split or on top of the game), and phones with the app Trackpad. A game says what suits it
+with `+game-controls pad for=<view> window=w kind=six-buttons { +game-control jump on=south label=Jump }`, can change labels and icons at any time, and gets `!game-input` with its own names, and
+`!game-layout` with what is written on the buttons, the safe area and shapes. Buttons are called `south`, `east` and so on, as in Bevy, whatever is written on them. In Rust, use `byo_kit::controllers`. What can also be played with
+fingers says `optional`. Without a game, a controller goes through everything like a console does, with a `keyboard` that is `directional`, so whatever can be clicked should be a
+button or have `events=click`. Wayland and X11 apps see an ordinary controller. How it is laid out and drawn is in `libs/pads`. See [`services/controllers/CONTROLLERS.md`](services/controllers/CONTROLLERS.md).
+
 ### Dictionaries
 
 `byo-dictionary` looks words up in dictionaries on this computer (WordNet, thesauri, FreeDict): `?define 0 dictionary:all text=dog`. “Look Up” in the
@@ -1310,7 +1318,7 @@ someone pastes. New settings need a class in `classes.rs`. See [`services/togeth
 
 ### Other devices as a keyboard, a trackpad and loudspeakers
 
-`byo-reach` is about devices that are used together: a `remote-control` object is the pointer and keyboard of another one (the app is `byo-trackpad`), a
+`byo-reach` is about devices that are used together: a `remote-control` object is the pointer and keyboard of another one, or the controller of a game there (the app is `byo-trackpad`), a
 `screen-neighbor` is a device next to a screen, which the pointer gets to over the edge, and a `sound-link` is sound that plays there. Input goes as
 datagrams that say how things are, not what has happened, so nothing stays pressed if some are lost. See [`services/reach/REACH.md`](services/reach/REACH.md).
 

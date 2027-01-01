@@ -123,6 +123,7 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
         mirror,
         bubble,
         film,
+        cross,
         ripple,
         glass,
         glass_tint,
@@ -174,6 +175,10 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
     }
     if props.hidden {
         r.hidden = true;
+    }
+    if r.cross.is_some_and(|part| part > 0.0) {
+        // Bevy would draw a box.
+        r.cross_color = r.background_color.take().map(|c| c.0);
     }
     if r.is_below_bar {
         begin_below_bar(&mut r);
@@ -641,6 +646,8 @@ fn style_node(
     style.effects.clip_corners = r.clip_corners == Some(true);
     style.effects.backdrop_invert = r.backdrop_invert == Some(true);
     style.effects.emerge_flat = r.emerge_flat == Some(true);
+    style.effects.cross = r.cross.unwrap_or_default().clamp(0.0, 1.0);
+    style.effects.cross_color = r.cross_color.unwrap_or(Color::NONE);
     style.effects.glass = pane(r);
     let outlines = r.outline.as_deref().map(shadow::parse_outline);
     style.effects.outlines = outlines.unwrap_or_default();

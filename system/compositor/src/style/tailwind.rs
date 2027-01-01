@@ -1169,6 +1169,11 @@ fn apply_class(props: &mut ViewFields, class: &str) {
         props.bubble = percent.map(|p| p / 100.0).or(props.bubble);
         return;
     }
+    if let Some(rest) = class.strip_prefix("cross-") {
+        let percent = rest.parse::<f32>().ok().filter(|p| p.is_finite());
+        props.cross = percent.map(|p| p / 100.0).or(props.cross);
+        return;
+    }
     if let Some(rest) = class.strip_prefix("film-") {
         let percent = rest.parse::<f32>().ok().filter(|p| p.is_finite());
         props.film = percent.map(|p| p / 100.0).or(props.film);
@@ -3528,6 +3533,7 @@ mod tests {
         assert_eq!(props_from("bubble-40").bubble, Some(0.4));
         assert_eq!(props_from("bubbles").bubble, None);
         assert_eq!(props_from("film-60").film, Some(0.6));
+        assert_eq!(props_from("cross-35").cross, Some(0.35));
         assert_eq!(props_from("ripple").ripple, Some(1.0));
         assert_eq!(props_from("ripple-50").ripple, Some(0.5));
         assert_eq!(props_from("emerge-0").emerge, Some(0.0));

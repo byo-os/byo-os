@@ -5,10 +5,12 @@ use byo_kit::empty::Empty;
 use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{self, Page, Part, flag_if};
+use byo_kit::props::get;
 use byo_kit::{tr, tr_later, trc_later};
 
 use super::{APP, App};
 use crate::keys::{ARROWS, Held, Key, MEDIA, MODS, TYPING, VOLUME, sign};
+use crate::pad;
 
 pub const MENUS: [(&str, Items); 2] = [
     (
@@ -18,6 +20,9 @@ pub const MENUS: [(&str, Items); 2] = [
     (
         trc_later!("menu", "View"),
         &[
+            ("trackpad", tr_later!("Trackpad"), ""),
+            ("controller", tr_later!("Game Controller"), ""),
+            ("-", "", ""),
             ("keyboard", tr_later!("Text Field"), "Ctrl+K"),
             // Translators: Keys of a keyboard
             ("keys", tr_later!("Keys"), "Ctrl+Shift+K"),
@@ -63,9 +68,14 @@ pub fn menus(app: &App) -> Vec<Part> {
     menus::draw(byo_kit::here!(), &MENUS, |item| match item.name {
         "keyboard" => {
             item.check(app.has_field);
-            item.disable(!app.is_on());
+            item.disable(!app.is_on() || app.is_pad);
         }
-        "keys" => item.check(app.has_keys),
+        "trackpad" => item.choose(!app.is_pad),
+        "controller" => item.choose(app.is_pad),
+        "keys" => {
+            item.check(app.has_keys);
+            item.disable(app.is_pad);
+        }
         name => {
             if let Some(pace) = name.strip_prefix("pace-") {
                 item.choose(app.pace == pace);
@@ -99,7 +109,26 @@ pub fn bar(app: &App) -> Vec<Part> {
     parts.push(Part::new("toolbar-space", "space", |id, page| {
         page.put("toolbar-space", id, &[flag("flexible")]);
     }));
-    if app.is_on() {
+    if !app.devices.is_empty() {
+        let name = if app.is_pad { "trackpad" } else { "controller" };
+        let (icon, label) = match app.is_pad {
+            true => (
+                "sf:rectangle.and.hand.point.up.left fd:input-touchpad",
+                tr!("Trackpad"),
+            ),
+            false => ("sf:gamecontroller fd:input-gaming", tr!("Game Controller")),
+        };
+        parts.push(Part::new("button", format!("do-{name}"), |id, page| {
+            let props = [
+                val("name", "mode"),
+                val("icon", icon),
+                val("label", label),
+                flag("always"),
+            ];
+            page.put("button", id, &props);
+        }));
+    }
+    if app.is_on() && !app.is_pad {
         parts.push(Part::new("button", "do-keyboard", |id, page| {
             let mut props = vec![
                 val("name", "keyboard"),
@@ -124,6 +153,9 @@ pub fn body(app: &App) -> Vec<Part> {
     if !app.is_on() {
         return vec![waiting(app).part("wait")];
     }
+    if app.is_pad {
+        return vec![controller()];
+    }
     let mut parts = vec![surface(app)];
     if app.has_field {
         parts.push(field(app));
@@ -132,6 +164,26 @@ pub fn body(app: &App) -> Vec<Part> {
         parts.push(keys(app));
     }
     parts
+}
+
+/// `pad.rs` draws what is on it.
+fn controller() -> Part {
+    Part::new("view", pad::VIEW, |id, page| {
+        let [class, events, action] =
+            byo_pads::draw::touch_props("dir-ltr relative w-full flex-1 min-h-0");
+        let events = match get(&[events], "events") {
+            Some(events) => val("events", format!("{events}, resize")),
+            None => val("events", "resize"),
+        };
+        let props = [
+            class,
+            events,
+            action,
+            val("label", tr!("Game Controller")),
+            flag("keep-awake"),
+        ];
+        page.put("view", id, &props);
+    })
 }
 
 /// All of it is for fingers. There is only something to read on it if that isn't as good as it should be.

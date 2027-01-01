@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "صفحهٔ لمسی"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "دستهٔ بازی"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "کادر متن"
 
@@ -26,11 +35,6 @@ msgstr "اشاره‌گر معمولی"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "اشاره‌گر سریع"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "صفحهٔ لمسی"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

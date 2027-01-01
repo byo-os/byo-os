@@ -76,6 +76,8 @@ struct Form {
     /// The part of a stepper that is held, and for whom
     held: Option<(String, Option<Prop>)>,
     has_focus: bool,
+    /// It was reached with a controller, and the compositor shows that around it.
+    is_directed: bool,
     /// Where the light of a bar without a value is
     is_at_end: bool,
     /// It is made in the other way that a theme can want: tabs that stick out of the page, and a stepper with its
@@ -243,7 +245,7 @@ impl Form {
 
     /// What shows that it has the focus
     fn ring(&self) -> &'static str {
-        match self.has_focus && !self.is("disabled") {
+        match self.has_focus && !self.is_directed && !self.is("disabled") {
             true => "skin-focus-ring",
             false => "",
         }
@@ -366,6 +368,7 @@ impl Form {
             value: self.is_on().to_string(),
             hover: self.hover.clone(),
             has_focus: self.has_focus,
+            is_directed: self.is_directed,
             ..Form::default()
         };
         pair.draw(em)
@@ -1048,6 +1051,7 @@ impl Forms {
                 hover: None,
                 held: None,
                 has_focus: false,
+                is_directed: false,
                 is_at_end: false,
                 is_themed: false,
                 is_wide: false,
@@ -1257,7 +1261,10 @@ impl Forms {
                 }
                 form.is_pressed = false;
             }
-            ("focus" | "blur", _) => form.has_focus = kind == "focus",
+            ("focus" | "blur", _) => {
+                form.has_focus = kind == "focus";
+                form.is_directed = byo_kit::props::has(props, "directional");
+            }
             ("press" | "change", "root" | "bar") if form.native.is_some() => {
                 value = form.wanted(props)
             }

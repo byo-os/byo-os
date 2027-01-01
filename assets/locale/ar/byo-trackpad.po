@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "لوحة التعقب"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "وحدة تحكم بالألعاب"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "حقل النص"
 
@@ -26,11 +35,6 @@ msgstr "مؤشر عادي"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "مؤشر سريع"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "لوحة التعقب"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

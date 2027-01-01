@@ -1,7 +1,7 @@
-<!-- org.byo.Trackpad | org.byo.Trackpad | touchpad, mouse, pointer, keyboard, remote, control, presentation, volume -->
+<!-- org.byo.Trackpad | org.byo.Trackpad | game controller, gamepad, touchpad, mouse, pointer, keyboard, remote, control, presentation, volume -->
 # Trackpad
 
-Use this device as the trackpad and keyboard of another one, such as your phone for a computer that is connected to a TV.
+Use this device as the trackpad, keyboard or game controller of another one, such as your phone for a computer that is connected to a TV.
 
 ## Connect to a device
 
@@ -38,6 +38,13 @@ To change how fast the pointer is, choose *View › Slow Pointer*, *Normal Point
 The keys below the trackpad include the arrow keys, playback and volume. To hide them, choose *View › Keys*.
 
 ⌃, ⌥, ⇧ and ⌘ stay on for the next key or press. For example, press ⌘, then type C in the text field to copy. Press one twice to keep it on, and once more to turn it off.
+
+## Play games
+
+Press the game controller button at the top, or choose *View › Game Controller*. Hold your phone on its side for more space. The buttons are those that the game needs. Without a game, use them
+to move around on the other device.
+
+Several phones can be controllers at the same time, one for each player. To go back, press the trackpad button at the top.
 
 ## If it doesn’t work
 

@@ -1227,8 +1227,8 @@ msgstr "Kendalikan penunjuk dan papan ketik perangkat Anda yang lain"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "touchpad;mouse;penunjuk;papan ketik;keyboard;jarak jauh;remote;kendali;presentasi;volume"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "touchpad;trackpad;mouse;penunjuk;papan ketik;keyboard;jarak jauh;remote;kendali;presentasi;volume;pengontrol game;controller;gamepad;stik"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "Aplikasi Web"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Menjalankan situs web yang diinstal sebagai aplikasi"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "touchpad;mouse;penunjuk;papan ketik;keyboard;jarak jauh;remote;kendali;presentasi;volume"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "preferensi;setelan;akun;keluarga;orang;grup;selaraskan;sinkronisasi;tema;gelap;terang;aksen;kontras;gerakan;papan ketik;keyboard;pintasan;gambar desktop;wallpaper;dock;penunjuk;jaringan;bluetooth;suara;baterai;tangkapan layar"
