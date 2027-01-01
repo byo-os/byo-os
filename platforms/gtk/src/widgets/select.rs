@@ -16,10 +16,9 @@ struct Shown {
 }
 
 pub struct Select {
-    all: gtk::Overlay,
     menu: gtk::DropDown,
-    /// It is there as long as nothing is chosen.
-    placeholder: gtk::Label,
+    /// What GTK shows as long as nothing is chosen. It says “(None)” by itself.
+    placeholder: Option<gtk::Label>,
     shown: Rc<RefCell<Shown>>,
     width: Cell<i32>,
 }
@@ -27,20 +26,15 @@ pub struct Select {
 impl Select {
     pub fn new(teller: &Rc<Teller>) -> Self {
         let menu = gtk::DropDown::from_strings(&[]);
-        let placeholder = gtk::Label::new(None);
-        placeholder.set_halign(gtk::Align::Start);
-        // As far from the edges as what is chosen, and the arrow
-        placeholder.set_margin_start(12);
-        placeholder.set_margin_end(36);
-        placeholder.set_can_target(false);
-        placeholder.add_css_class("dim-label");
-        let all = gtk::Overlay::new();
-        all.set_child(Some(&menu));
-        all.add_overlay(&placeholder);
-        all.set_measure_overlay(&placeholder, true);
+        let placeholder = empty(menu.upcast_ref());
+        if let Some(label) = &placeholder {
+            label.add_css_class("dim-label");
+            label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            label.set_xalign(0.0);
+        }
         let shown: Rc<RefCell<Shown>> = Rc::default();
         menu.connect_selected_notify({
-            let (teller, shown, placeholder) = (teller.clone(), shown.clone(), placeholder.clone());
+            let (teller, shown) = (teller.clone(), shown.clone());
             move |menu| {
                 if teller.is_quiet.get() {
                     return;
@@ -48,13 +42,11 @@ impl Select {
                 let shown = shown.borrow();
                 let line = shown.lines.get(menu.selected() as usize);
                 if let Some(value) = line.and_then(Line::value) {
-                    placeholder.set_visible(false);
                     teller.change(value);
                 }
             }
         });
         Self {
-            all,
             menu,
             placeholder,
             shown,
@@ -73,6 +65,21 @@ impl Select {
         let labels: Vec<&str> = labels.iter().map(String::as_str).collect();
         self.menu.set_model(Some(&gtk::StringList::new(&labels)));
     }
+}
+
+/// The label for nothing, which is in a stack somewhere inside the button
+fn empty(around: &gtk::Widget) -> Option<gtk::Label> {
+    if let Some(stack) = around.downcast_ref::<gtk::Stack>() {
+        return stack.child_by_name("empty")?.downcast().ok();
+    }
+    let mut next = around.first_child();
+    while let Some(child) = next {
+        if let Some(found) = empty(&child) {
+            return Some(found);
+        }
+        next = child.next_sibling();
+    }
+    None
 }
 
 fn label(line: &Line) -> String {
@@ -155,7 +162,7 @@ impl Kind for Select {
     }
 
     fn widget(&self) -> gtk::Widget {
-        self.all.clone().upcast()
+        self.menu.clone().upcast()
     }
 
     fn set(&self, props: Props) {
@@ -177,10 +184,9 @@ impl Kind for Select {
         drop(shown);
         self.menu
             .set_selected(chosen.map_or(gtk::INVALID_LIST_POSITION, |i| i as u32));
-        let placeholder = props.text("placeholder");
-        self.placeholder.set_label(placeholder);
-        self.placeholder
-            .set_visible(chosen.is_none() && !placeholder.is_empty());
+        if let Some(label) = &self.placeholder {
+            label.set_label(props.text("placeholder"));
+        }
     }
 
     fn focused(&self) -> gtk::Widget {
