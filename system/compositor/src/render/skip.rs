@@ -14,27 +14,28 @@ use bevy::camera::primitives::{CascadesFrusta, Frustum};
 use bevy::camera::visibility::{
     CascadesVisibleEntities, CubemapVisibleEntities, VisibleEntities, VisibleMeshEntities,
 };
-use bevy::core_pipeline::prepass::PreviousViewData;
 use bevy::ecs::archetype::Archetype;
 use bevy::ecs::change_detection::Tick;
 use bevy::ecs::component::ComponentId;
 use bevy::ecs::observer::{ObservedBy, Observer};
 use bevy::ecs::resource::IsResource;
-use bevy::light::Cascades;
-use bevy::light::cluster::Clusters;
 use bevy::picking::hover::PickingInteraction;
 use bevy::picking::pointer::{PointerInteraction, PointerLocation};
 use bevy::platform::collections::HashSet;
 use bevy::prelude::*;
-use bevy::render::pipelined_rendering::RenderExtractApp;
-use bevy::render::view::screenshot::{Captured, Capturing, Screenshot};
 use bevy::time::TimeReceiver;
 use bevy::transform::components::TransformTreeChanged;
 use bevy::ui::{ComputedUiRenderTargetInfo, ComputedUiTargetCamera};
 use bevy::window::{CursorIcon, RequestRedraw, WindowOccluded};
+#[cfg(feature = "gpu")]
+use bevy::{
+    core_pipeline::prepass::PreviousViewData, light::Cascades, light::cluster::Clusters,
+    render::pipelined_rendering::RenderExtractApp,
+};
 
 use crate::buffer::Conversions;
 use crate::frame::FrameRequests;
+use crate::gpu::{Captured, Capturing, Screenshot, StandardMaterial};
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::GroupMaterial;
 use crate::render::keep::{Changes, Keeper};
@@ -42,6 +43,8 @@ use crate::render::relief::ReliefMaterial;
 use crate::render::splash::SplashMaterial;
 use crate::screens;
 use crate::screenshot::{Parts, ScreenshotRequests};
+#[cfg(feature = "gpu")]
+use crate::software::{Software, gpu};
 use crate::wake::Waker;
 
 /// For how long something may be missing from the screen at most.
@@ -77,18 +80,21 @@ impl Plugin for SkipPlugin {
     fn finish(&self, app: &mut App) {
         // The time would come from the renderer, which doesn't always run.
         app.world_mut().remove_resource::<TimeReceiver>();
-        let Some(render_app) = app.get_sub_app_mut(RenderExtractApp) else {
-            return;
-        };
-        let Some(mut extract) = render_app.take_extract() else {
-            return;
-        };
-        let mut last = Last::default();
-        render_app.set_extract(move |world, render_world| {
-            if last.needs_frame(world) {
-                extract(world, render_world);
-            }
-        });
+        #[cfg(feature = "gpu")]
+        if let Some(render_app) = app.get_sub_app_mut(RenderExtractApp)
+            && let Some(mut extract) = render_app.take_extract()
+        {
+            let mut last = Last::default();
+            render_app.set_extract(move |world, render_world| {
+                if world.contains_resource::<Software>() {
+                    // Everything has to be drawn once the GPU does it again.
+                    last = Last::default();
+                    gpu::extract(world, |world| extract(world, render_world));
+                } else if last.needs_frame(world) {
+                    extract(world, render_world);
+                }
+            });
+        }
     }
 }
 
@@ -101,7 +107,7 @@ fn forget_redraws(mut redraws: ResMut<Messages<RequestRedraw>>) {
 
 /// The last frame that was drawn.
 #[derive(Default)]
-struct Last {
+pub struct Last {
     tick: Option<Tick>,
     /// What the windows were like. The rest of their component changes with the mouse.
     windows: Vec<(Entity, UVec2, f32)>,
@@ -115,7 +121,7 @@ struct Last {
 }
 
 impl Last {
-    fn needs_frame(&mut self, world: &mut World) -> bool {
+    pub fn needs_frame(&mut self, world: &mut World) -> bool {
         let now = Instant::now();
         let is_late = (self.skipped).is_some_and(|since| now - since >= CORRECTED_AFTER);
         // Both have to be asked, as they remember what they have said.
@@ -158,6 +164,11 @@ impl Last {
         false
     }
 
+    /// The last frame is only there in case that something was missed.
+    pub fn is_corrected(&self) -> bool {
+        self.is_corrected
+    }
+
     fn has_other_window(&mut self, world: &mut World) -> bool {
         let mut windows = world.query::<(Entity, &Window)>();
         let windows = windows.iter(world);
@@ -179,15 +190,18 @@ impl Last {
         };
         let this = world.change_tick();
         // Bevy writes these every time.
-        self.ignore::<PreviousViewData>(world);
+        #[cfg(feature = "gpu")]
+        {
+            self.ignore::<PreviousViewData>(world);
+            self.ignore::<Cascades>(world);
+            self.ignore::<Clusters>(world);
+        }
         self.ignore::<Inherited<ComputedUiRenderTargetInfo>>(world);
         self.ignore::<Inherited<ComputedUiTargetCamera>>(world);
         self.ignore::<Propagate<ComputedUiRenderTargetInfo>>(world);
         self.ignore::<Propagate<ComputedUiTargetCamera>>(world);
-        self.ignore::<Cascades>(world);
         self.ignore::<CascadesFrusta>(world);
         self.ignore::<CascadesVisibleEntities>(world);
-        self.ignore::<Clusters>(world);
         self.ignore::<CubemapVisibleEntities>(world);
         self.ignore::<Frustum>(world);
         self.ignore::<VisibleEntities>(world);
@@ -224,9 +238,25 @@ impl Last {
             archetype.is_empty() || skipped.any(|id| archetype.contains(*id))
         };
         let tables = &world.storages().tables;
+        let is_new = |tick: &UnsafeCell<Tick>| {
+            // SAFETY: Nothing else uses the world.
+            unsafe { *tick.get() }.is_newer_than(last, this)
+        };
         // Several archetypes can share one.
         let mut seen = HashSet::new();
         for archetype in world.archetypes().iter().filter(|a| !is_skipped(a)) {
+            // Rare components aren't in tables.
+            for id in archetype.sparse_set_components() {
+                let Some(set) = world.storages().sparse_sets.get(id) else {
+                    continue;
+                };
+                if self.ignored.contains(&id) {
+                    continue;
+                }
+                let entities = archetype.entities().iter().map(|e| e.id());
+                let new = entities.filter(|e| set.get_changed_tick(*e).is_some_and(is_new));
+                changes.entities.extend(new);
+            }
             let Some(table) = tables.get(archetype.table_id()) else {
                 continue;
             };
@@ -237,10 +267,6 @@ impl Last {
                 if self.ignored.contains(&id) {
                     continue;
                 }
-                let is_new = |tick: &UnsafeCell<Tick>| {
-                    // SAFETY: Nothing else uses the world.
-                    unsafe { *tick.get() }.is_newer_than(last, this)
-                };
                 let ticks = table.get_changed_ticks_slice_for(id).unwrap_or_default();
                 let new = ticks.iter().enumerate().filter(|(_, tick)| is_new(tick));
                 changes
@@ -268,7 +294,17 @@ fn take_wish(world: &World) -> bool {
     let needs_frame = &world.resource::<NeedsFrame>().0;
     needs_frame.swap(false, Ordering::Relaxed)
         || has_messages::<WindowOccluded>(world)
-        || has_messages::<AssetEvent<Shader>>(world)
+        || has_new_shader(world)
+}
+
+#[cfg(feature = "gpu")]
+fn has_new_shader(world: &World) -> bool {
+    has_messages::<AssetEvent<Shader>>(world)
+}
+
+#[cfg(not(feature = "gpu"))]
+fn has_new_shader(_: &World) -> bool {
+    false
 }
 
 fn has_screenshots(world: &World) -> bool {

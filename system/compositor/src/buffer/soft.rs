@@ -2,8 +2,8 @@
 
 use bevy::ecs::entity::EntityHashMap;
 use bevy::prelude::*;
-use bevy::render::render_resource::TextureFormat;
 use half::f16;
+use wgpu_types::TextureFormat;
 
 use super::format::{Format, Model, Plane};
 use super::{BufferProps, Conversion, Conversions, Upload};

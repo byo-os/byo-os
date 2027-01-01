@@ -6,6 +6,7 @@ use std::io;
 
 use byo::protocol::Prop;
 
+use crate::outlines::{Outline, To};
 use crate::window::{Area, Edges, Mode, Point, Size, Window};
 use crate::{Daemon, flag};
 
@@ -169,7 +170,7 @@ fn scale(edges: Edges, old: Size, size: Size) -> f64 {
 
 impl Window {
     /// All that one sees of it, with the frame that some themes have
-    fn outer(&self) -> Area {
+    pub fn outer(&self) -> Area {
         let Area { at, size } = self.frame();
         if !self.has_frame() || self.mode != Mode::Floating {
             return Area { at, size };
@@ -317,6 +318,19 @@ impl Daemon {
         };
         if let Some(pull) = &mut window.dragged {
             pull.is_centered = held.alt;
+        }
+        if self.has_outline(seat) {
+            let window = &self.windows[&id];
+            // Only to see where that would be
+            let by = window.dragged.map(|mut pull| pull.moves(size));
+            let by = by.unwrap_or_default();
+            let mut area = window.outer();
+            area.at.x += by.x;
+            area.at.y += by.y;
+            area.size.w += size.w - window.size.w;
+            area.size.h += size.h - window.size.h;
+            let to = To::Size(size);
+            return self.show_outline(seat, Outline { to, area });
         }
         self.configure(&id, Some(size))
     }

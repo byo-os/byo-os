@@ -12,6 +12,7 @@ use crate::tree::ByoNode;
 
 /// All props of a `native` or `native-window` as they were given, except for those of the layout
 #[derive(Component, Clone, Debug, Default, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct NativeProps(pub BTreeMap<String, String>);
 
 impl FromProps for NativeProps {
@@ -56,10 +57,12 @@ impl NativeProps {
 
 /// The `role` and all `aria-…` props of an object, which only screen readers need
 #[derive(Component, Clone, Debug, Default, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Aria(pub BTreeMap<String, String>);
 
 /// The `slot` of an object, which says what it is in a widget
 #[derive(Component, Clone, Debug, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Slot(pub String);
 
 /// Keep what is new of these.
@@ -141,6 +144,7 @@ impl Measure for Fixed {
 
 /// The platform has said where something is, instead of our layout, in logical pixels. See [`Input::Place`](crate::engine::Input).
 #[derive(Component, Clone, Copy, Debug, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Placed {
     pub at: [f32; 2],
     pub size: [Option<f32>; 2],
@@ -171,6 +175,7 @@ pub fn place(mut nodes: Query<(&Placed, &mut Node), Or<(Changed<Placed>, Changed
 
 /// What was said about a widget the last time
 #[derive(Component, Clone, Copy, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Known {
     measured: Measured,
     scale: f32,

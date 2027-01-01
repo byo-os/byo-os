@@ -221,6 +221,27 @@ fn installing_disabling_and_removing() {
 }
 
 /// The daemon, doing its work when it is told to
+#[test]
+fn pictures_of_letters_are_only_for_the_compositor() {
+    let folder = Folder::new("pictures");
+    let (ours, system) = (folder.0.join("ours"), folder.0.join("system"));
+    fs::create_dir_all(&ours).unwrap();
+    fs::create_dir_all(&system).unwrap();
+    let folders = Folders {
+        user: folder.0.join("user"),
+        disabled: folder.0.join("disabled"),
+        trash: folder.0.join("trash"),
+        others: vec![(ours.clone(), Owner::Byo), (system.clone(), Owner::System)],
+    };
+    let mut scanner = Scanner::default();
+    let before = scanner.scan(&folders).version;
+    fs::write(system.join("old.pcf"), "a").unwrap();
+    assert_eq!(scanner.scan(&folders).version, before);
+    fs::write(ours.join("song.pcf"), "a").unwrap();
+    let after = scanner.scan(&folders);
+    assert!(after.version != before && after.families.is_empty());
+}
+
 struct Daemon<T> {
     fonts: Fonts,
     take: T,
@@ -663,4 +684,17 @@ fn a_view_with_fonts() {
         ".focus f1-search-1 seat=c:s",
     );
     has(&t.send("!ping 0 _"), "!ack ping 0 handled=true");
+}
+
+#[test]
+fn a_single_file_instead_of_a_folder() {
+    let folder = Folder::new("single");
+    let others = ["Felipa-Regular.ttf", "not there.ttf", "fonts.toml"];
+    let folders = Folders {
+        others: others.map(|f| (assets().join(f), Owner::Byo)).to_vec(),
+        ..folder.folders()
+    };
+    let found = Scanner::default().scan(&folders);
+    let names: Vec<_> = found.families.iter().map(|f| &f.name).collect();
+    assert_eq!(names, ["Felipa"]);
 }

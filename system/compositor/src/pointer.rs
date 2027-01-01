@@ -3,6 +3,7 @@
 
 use bevy::prelude::*;
 use bevy::window::{CursorIcon, CustomCursor, SystemCursorIcon};
+use byo_raster::IRect;
 
 /// What the pointer looks like.
 pub struct Pointer {
@@ -61,6 +62,36 @@ impl Pointer {
             for (below, new_color) in below.iter_mut().zip([new[2], new[1], new[0]]) {
                 *below = new_color.saturating_add(part(*below, 255 - new[3]));
             }
+        }
+    }
+}
+
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+impl Pointer {
+    /// What it covers if it points at `at`
+    pub fn rect(&self, at: IVec2) -> IRect {
+        let min = at - self.hotspot.as_ivec2();
+        let max = min + self.size.as_ivec2();
+        IRect::new(min.x, min.y, max.x, max.y)
+    }
+
+    /// Draw the part of it that is in a row of pixels, whose first one is at `start`.
+    pub fn draw_row(&self, row: &mut [u32], start: IVec2, at: IVec2) {
+        let rect = self.rect(at);
+        let end = start.x + row.len() as i32;
+        if !(rect.y0..rect.y1).contains(&start.y) {
+            return;
+        }
+        let first = (start.y - rect.y0) as usize * self.size.x as usize;
+        let own = self.pixels.as_chunks::<4>().0;
+        for x in rect.x0.max(start.x)..rect.x1.min(end) {
+            let [r, g, b, a] = own[first + (x - rect.x0) as usize];
+            let below = &mut row[(x - start.x) as usize];
+            let mix = |new: u8, shift: u32| {
+                let old = part((*below >> shift) as u8, 255 - a);
+                u32::from(new.saturating_add(old)) << shift
+            };
+            *below = *below & 0xff00_0000 | mix(r, 16) | mix(g, 8) | mix(b, 0);
         }
     }
 }

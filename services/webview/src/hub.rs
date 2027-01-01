@@ -39,11 +39,12 @@ pub fn find() -> Option<PathBuf> {
     let given = std::env::var_os("BYO_LADYBIRD").map(PathBuf::from);
     let places = given
         .into_iter()
-        .chain([
-            byo_kit::folders::data().join("byo").join(&name),
-            PathBuf::from("/usr/lib/byo").join(&name),
-            PathBuf::from("/usr/local/lib/byo").join(&name),
-        ])
+        // That of the user may be of another version, so it comes first.
+        .chain(
+            byo_kit::component::list::all_folders()
+                .into_iter()
+                .map(|f| f.join(&name)),
+        )
         .chain([PathBuf::from(platform::INSTALLED)]);
     places
         .map(|place| place.join(platform::HUB))

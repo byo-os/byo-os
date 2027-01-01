@@ -4,11 +4,45 @@ version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 
+[features]
+default = ["gpu", "kms", "windows"]
+# Draws with a GPU, if there is one. Without this, there is only the renderer in `src/software`, which needs much less memory.
+# See MEMORY.md.
+gpu = [
+    "dep:ash",
+    "dep:wgpu",
+    "bevy/bevy_core_pipeline",
+    "bevy/bevy_pbr",
+    "bevy/bevy_post_process",
+    "bevy/bevy_render",
+    "bevy/bevy_ui_render",
+]
+
+# Is a window of another desktop, or of cage and so on. Without this, there are only `--kms` and `--headless`.
+windows = [
+    "dep:softbuffer",
+    "dep:wayland-backend",
+    "dep:wayland-client",
+    "dep:wayland-protocols",
+    "dep:x11rb",
+    "bevy/bevy_winit",
+    "bevy/custom_cursor",
+    "bevy/wayland",
+    "bevy/x11",
+]
+# Has the whole screen of a Linux console by itself. See KMS.md.
+kms = ["dep:drm", "dep:drm-ffi", "dep:xkbcommon-dl"]
+
 [dependencies]
 byo.workspace = true
 byo-pointers.workspace = true
+byo-raster.workspace = true
 raw-window-handle = "0.6"
+# Shows what was drawn without a GPU
+softbuffer = { version = "0.4", default-features = false, features = ["x11", "x11-dlopen", "wayland", "wayland-dlopen"], optional = true }
 bevy.workspace = true
+# Pointers that are pictures, also without the feature `windows`
+bevy_window = { version = "0.20", default-features = false, features = ["custom_cursor"] }
 bytes.workspace = true
 alacritty_terminal = { version = "0.25", default-features = false }
 serde = { workspace = true, features = ["rc"] }
@@ -19,7 +53,9 @@ parley = { version = "0.11", default-features = false }
 ttf-parser = "0.25"
 libc = "0.2"
 # The version that Bevy uses
-wgpu = { version = "30", default-features = false }
+wgpu = { version = "30", default-features = false, optional = true }
+# Only the names of formats and so on, which pictures have without a GPU, too
+wgpu-types = { version = "30", default-features = false }
 image = { version = "0.25", default-features = false, features = ["png"] }
 # Pixels of HDR, as in the version that Bevy uses
 half = { version = "2", default-features = false }
@@ -30,14 +66,18 @@ futures-util = { version = "0.3", default-features = false, features = ["std"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # The version that wgpu uses
-wgpu = { version = "30", default-features = false, features = ["vulkan"] }
-ash = { version = "0.38", default-features = false }
+wgpu = { version = "30", default-features = false, features = ["vulkan"], optional = true }
+ash = { version = "0.38", default-features = false, optional = true }
 # The versions that winit uses
 xcursor = "0.3"
-wayland-backend = { version = "0.3", default-features = false, features = ["client_system"] }
-wayland-client = "0.31"
-wayland-protocols = { version = "0.32", features = ["client", "unstable"] }
-x11rb = { version = "0.13.2", features = ["xfixes"] }
+wayland-backend = { version = "0.3", default-features = false, features = ["client_system"], optional = true }
+wayland-client = { version = "0.31", optional = true }
+wayland-protocols = { version = "0.32", features = ["client", "unstable"], optional = true }
+x11rb = { version = "0.13.2", features = ["xfixes"], optional = true }
+# Screens and what keys mean, without another desktop
+drm = { version = "0.14", optional = true }
+drm-ffi = { version = "0.9", optional = true }
+xkbcommon-dl = { version = "0.4", optional = true }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6"

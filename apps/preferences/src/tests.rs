@@ -864,6 +864,16 @@ fn several_displays() {
     has(&t.send("!press 0 screens-add"), ".add c:b");
     let out = t.send("!change 0 screens-main value=b");
     has(&out, ".set set-display-screens");
+    // Another resolution only stays if someone sees it.
+    t.send("@screen c:b mode=500x400@60 modes='500x400@60 320x200@60'");
+    let out = t.send("!change 0 screen-mode-b value=320x200@60");
+    has(&out, "mode=320x200@60");
+    has(&out, "+alert mode-keep");
+    has(&out, "+timer mode-time delay=15000");
+    let out = t.send("!fire 0 mode-time");
+    has(&out, ".set set-display-screens");
+    has(&out, "-alert mode-keep");
+    has_not(&out, "mode=320x200");
 }
 
 #[test]
@@ -892,7 +902,7 @@ fn all_pages() {
     ));
     t.send("@appearance s:look theme=old");
     t.send(ENTRIES);
-    t.send("+screen c:a name=Display width=1000 height=800 main hdr-capable");
+    t.send("+screen c:a name=Display width=1000 height=800 main hdr-capable mode=1000x800@60 modes=\"1000x800@60 800x600@60\" depth=32 depths=\"32 16\" renderers=\"gpu software plain\"");
     t.send("!activate 0 to-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
     t.send("+writing-tools a:writing !change 0 write-provider value=engine:ollama");

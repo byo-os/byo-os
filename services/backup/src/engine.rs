@@ -165,7 +165,7 @@ pub struct Restored {
 
 /// Find restic: the one that we have downloaded, or that of the system. The newer one counts.
 pub fn find() -> Option<PathBuf> {
-    let own = list::find("restic").map(|e| list::own_folder().join(e.there));
+    let own = list::find("restic").map(|e| list::place(e.there));
     let own = own.filter(|p| component::is_program(p));
     own.or_else(|| component::program("restic"))
 }

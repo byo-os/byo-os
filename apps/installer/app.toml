@@ -1,0 +1,13 @@
+id = "org.byo.Installer"
+program = "byo-installer"
+name = "Install System"
+generic-name = "System Installer"
+comment = "Install this system on a disk"
+keywords = ["install", "setup", "disk", "live", "linux"]
+categories = ["System"]
+icon = "system-software-install"
+hidden = true
+part-of = "desktop"
+
+services = []
+needs = ["disks"]

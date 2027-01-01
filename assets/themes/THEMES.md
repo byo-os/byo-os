@@ -129,7 +129,7 @@ That needs Xvfb, xdotool, ImageMagick and Vulkan (Mesa has a driver without a gr
 
 How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
 
-`window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `toolbar-look`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`,
+`window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`, `titlebars`, `toolbar-look`, `window-animation`, `window-drag`, `window-zoom`, `sheet-look`, `menu-bar`,
 `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look`, `icon-theme`, `symbol-theme`, `app-icon-shape`, `app-icon-shading` and `app-accents` are only what the theme recommends. If people choose it in Settings,
 these stay as they were, except for `sheet-look`, `titlebars`, `toolbar-look`, `scroll-bars`, `window-animation`, and those for icons and accent colors, and they are asked once whether to match the theme, see [there](../../services/settings/SETTINGS.md#another-theme).
 So a theme has to look right without them, too, such as with a dock instead of a taskbar. All others belong to the look, and always count.
@@ -177,6 +177,7 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `window-box-width` | 1 to 8 pixels, if the frame is wider or narrower around dialogs without a title bar (`sheet-look=box`) |
 | `window-frame-corners` | what shows where the frame can be resized to both sides: `plain`, `notches` (lines across it) or `arms` (two bars at each corner), with the skin `window-frame-mark` |
 | `window-animation` | how windows open, close, and are minimized: `zoom` (they fade, and get a little larger), `fade`, `glass` (they fade and tilt a bit, and go down to the taskbar), `outlines` (which fly between icons and windows), `minimize-outlines` (only to where they are minimized), `title` (only the title bar flies to the taskbar and back) or `none` (nothing moves). See [there](../../services/windows/WINDOWS.md#as-themes-want-it) |
+| `window-drag` | what follows the pointer while someone moves or resizes a window: the window (`live`), an `outline`, or a `frame` that is as wide as that of windows. See [there](../../services/windows/WINDOWS.md#moving-and-resizing) |
 | `window-zoom` | what the button for the size does: `full` (the full screen, as without a theme), `fill` the screen (maximize), or `fit` the window to its content. A theme in the manner of a system with another button should say so |
 | `scroll-bars` | `overlay`, or `always`, with their own space while there is something to scroll |
 | `scroll-bar-side` | `right` or `left`, for those that are always visible |

@@ -16,6 +16,8 @@ use bevy::render::{ExtractSchedule, MainWorld, Render, RenderApp, RenderStartup,
 
 use wgpu::SubmissionIndex;
 
+use crate::software::gpu::Converted;
+
 use super::gpu::{self, Import, Support};
 use super::{BufferProps, Conversion, Conversions, Release, format::Format};
 
@@ -308,7 +310,7 @@ fn convert(
     queue: Res<RenderQueue>,
     releases: Res<Releases>,
     adapter: Res<RenderAdapter>,
-    mut support: Local<Option<Support>>,
+    (mut support, mut converted): (Local<Option<Support>>, Option<ResMut<Converted>>),
 ) {
     if waiting.conversions.is_empty() && waiting.done.is_empty() {
         return;
@@ -332,6 +334,9 @@ fn convert(
     let mut last = EntityHashMap::default();
     for (i, conversion) in waiting.iter().enumerate() {
         last.insert(conversion.buffer, i);
+    }
+    if let Some(converted) = &mut converted {
+        converted.0.extend(waiting.iter().map(|c| c.image.id()));
     }
     let mut used: Vec<(Entity, usize)> = Vec::new();
     let mut encoder = device.create_command_encoder(&default());

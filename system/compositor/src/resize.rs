@@ -14,6 +14,7 @@ use crate::scale;
 
 /// Tracks the last-emitted dimensions for an entity, to detect changes.
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct PreviousSize {
     width: f64,
     height: f64,

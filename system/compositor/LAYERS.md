@@ -30,6 +30,7 @@ has one is drawn like a nested layer.
 | `backdrop-blur` | `backdrop-blur-md`, `backdrop-blur-[10px]` | blurs what is behind (standard deviation in px) |
 | `ripple` | `ripple`, `ripple-50` | bends what is behind like water does, see [`RELIEF.md`](RELIEF.md#ripples) |
 | `backdrop-saturate` | `backdrop-saturate-150` | 1 leaves colors as they are |
+| `backdrop-invert` | `backdrop-invert`, `backdrop-invert-0` | with `true`, what is behind has its [opposite colors](#opposite-colors) |
 | `refraction` | `refraction-[30]` | how far the edge bends what is behind, in px |
 | `bevel` | `bevel-[24]` | how wide that edge is, in px (16) |
 | `glass`, `glass-tint`, `glass-lines`, `glass-shadow` | `glass`, `glass-60`, `glass-tint-titlebar/45`, `glass-lines-50`, `glass-shadow-[18px]` | a pane of [glass](#glass) |
@@ -39,10 +40,26 @@ has one is drawn like a nested layer.
 | `drop-shadow` | | a shadow of what is drawn, whatever its shape: `0 10px 20px rgba(0,0,0,0.5)` |
 | `outline` | | with a `drop-shadow`, lines that follow the same shape |
 
-All but `emerge-flat` and the last three can have transitions, such as `backdrop-blur 300ms ease-out`, with which what is
+All but `backdrop-invert`, `emerge-flat` and the last three can have transitions, such as `backdrop-blur 300ms ease-out`, with which what is
 behind gets out of focus. That looks better than something blurred that fades in with `opacity`. "Behind" is what the same drawing has so far. In a view
 with `opacity`, that is only what is in the view, as in CSS. In the window, it
 includes planes.
+
+### Opposite colors
+
+With `backdrop-invert`, a view shows what is behind it in reverse video, such as for something that is selected, or that flashes when someone
+presses it:
+
+```
++view selected class="absolute left-4 top-2 w-32 h-6 backdrop-invert"
+```
+
+It has to be in front of what it inverts, so it comes later or has a higher `order`. Its own background and what is in it are on top, and aren't inverted.
+White becomes black, and teal a light red. A gray in the middle, whose opposite would be nearly the same, becomes one that is much darker or brighter.
+
+[Without a GPU](SOFTWARE.md), that is the cheapest effect there is: inverting twice is as if nothing had happened, so if such a view moves or goes
+away, it is only drawn once more where it was, and nothing behind it is drawn again. Only round corners and what lies on top of it need more. On
+a GPU, it needs a picture of what is behind, like glass. Lines can be inverted with [`edges`](THEMES.md#edges).
 
 ### Glass
 

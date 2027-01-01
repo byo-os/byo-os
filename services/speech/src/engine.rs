@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
 use byo_kit::component::items::Item;
-use byo_kit::component::list::{Entry, find, own_folder};
+use byo_kit::component::list::{Entry, all_folders, find, own_folder, place};
 use byo_kit::component::program;
 use byo_kit::programs;
 use byo_speech::language::{self, main_part};
@@ -150,7 +150,14 @@ pub fn installed() -> Vec<Voice> {
         all.extend(said.map(|said| of_say(&said)).unwrap_or_default());
     }
     if piper().is_some() {
-        all.extend(of_piper(&own_folder().join("voices")));
+        for folder in all_folders() {
+            for voice in of_piper(&folder.join("voices")) {
+                // That of the user counts first.
+                if !all.contains(&voice) {
+                    all.push(voice);
+                }
+            }
+        }
     }
     let said = program("espeak-ng").and_then(|e| written(Command::new(e).arg("--voices")));
     all.extend(said.map(|said| of_espeak(&said)).unwrap_or_default());
@@ -163,7 +170,7 @@ fn written(command: &mut Command) -> Option<String> {
 }
 
 fn piper() -> Option<PathBuf> {
-    let own = own_folder().join("piper/piper");
+    let own = place("piper/piper");
     (cfg!(target_os = "linux") && own.is_file()).then_some(own)
 }
 
@@ -335,10 +342,7 @@ fn command(engine: &Path, voice: &Voice, rate: f64, file: &Path) -> Command {
             command.args(["--file-format=WAVE", "--data-format=LEI16@22050", "-f", "-"]);
         }
         Engine::Piper => {
-            let model = own_folder()
-                .join("voices")
-                .join(&voice.own)
-                .join("voice.onnx");
+            let model = place(Path::new("voices").join(&voice.own).join("voice.onnx"));
             command.arg("--model").arg(model);
             // How long everything is
             command.args(["--length_scale", &format!("{:.3}", 1.0 / rate)]);
@@ -355,10 +359,7 @@ fn command(engine: &Path, voice: &Voice, rate: f64, file: &Path) -> Command {
 
 /// How many samples a second a voice of Piper has, from the file next to it
 fn piper_rate(voice: &Voice) -> Option<u32> {
-    let path = own_folder()
-        .join("voices")
-        .join(&voice.own)
-        .join("voice.onnx.json");
+    let path = place(Path::new("voices").join(&voice.own).join("voice.onnx.json"));
     rate_in(&std::fs::read_to_string(path).ok()?)
 }
 

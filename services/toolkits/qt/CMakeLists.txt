@@ -14,6 +14,8 @@ endif()
 
 find_package(Qt${QT} REQUIRED COMPONENTS Core Gui Widgets DBus)
 find_package(Qt${QT}Gui REQUIRED)
+# Newer ones have what is private in a package of its own.
+find_package(Qt${QT}GuiPrivate QUIET)
 
 add_library(byostyle MODULE style.cpp style.h look.cpp look.h style.json)
 target_link_libraries(byostyle PRIVATE Qt${QT}::Widgets)

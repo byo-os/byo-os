@@ -714,7 +714,7 @@ const WIDGETS: &[(&str, &str)] = &[
     // What fills it in most apps, on top of that
     ("sidebar-back", "bg-raised"),
     ("side-item", "rounded-lg"),
-    ("side-item-selected", "bg-control"),
+    ("side-item-selected", "bg-row-selected"),
     // The same if the platform draws the row itself: only what colors the things in it have
     ("side-item-selected-inside", ""),
     ("tab-page", ""),
@@ -879,18 +879,18 @@ pub fn usual(name: &str) -> &'static str {
 mod tests {
     use super::*;
     use crate::props::text::TextProps;
-    use crate::props::view::ViewProps;
+    use crate::props::view::ViewFields;
     use crate::style::tailwind::{apply_classes, apply_text_classes};
 
     const VARIANTS: [&str; 4] = ["light", "dark", "multicolor", "contrast-more"];
 
     /// Whether a view or a text looks different with a class
     fn does_something(class: &str) -> bool {
-        let mut view = ViewProps::default();
+        let mut view = ViewFields::default();
         apply_classes(&mut view, class);
         let mut text = TextProps::default();
         apply_text_classes(&mut text, class);
-        format!("{view:?}") != format!("{:?}", ViewProps::default())
+        format!("{view:?}") != format!("{:?}", ViewFields::default())
             || format!("{text:?}") != format!("{:?}", TextProps::default())
     }
 

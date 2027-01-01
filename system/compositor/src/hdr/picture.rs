@@ -5,11 +5,11 @@ use std::io::Cursor;
 use bevy::asset::RenderAssetUsages;
 use bevy::image::Image;
 use bevy::math::Vec3;
-use bevy::render::render_resource::{TextureDimension, TextureFormat};
 use half::f16;
 use image::ImageDecoder;
 use image::codecs::png::PngDecoder;
 use moxcms::{ColorProfile, DataColorSpace, Layout, TransformF32BitExecutor};
+use wgpu_types::{TextureDimension, TextureFormat};
 
 use super::color::from_display_p3;
 
@@ -80,7 +80,7 @@ mod tests {
         }
         let kind = image::ExtendedColorType::Rgba8;
         encoder.write_image(&pixels, 2, 1, kind).unwrap();
-        let size = bevy::render::render_resource::Extent3d {
+        let size = wgpu_types::Extent3d {
             width: 2,
             height: 1,
             depth_or_array_layers: 1,

@@ -1,6 +1,7 @@
 //! Layer render pipeline — render texture + Camera2d + 3D textured plane.
 
 use crate::components::LayerPlane;
+use crate::gpu::{AlphaMode, MeshMaterial3d, StandardMaterial, exact_colors};
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
 use crate::props::types::{ByoTextureFormat, ByoVal};
@@ -8,11 +9,10 @@ use crate::scale::Scale;
 use crate::style::tailwind::TransformStyle;
 use bevy::asset::RenderAssetUsages;
 use bevy::camera::{Hdr, ImageRenderTarget, RenderTarget};
-use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::ecs::lifecycle::HookContext;
 use bevy::ecs::world::DeferredWorld;
 use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureUsages};
+use wgpu_types::{Extent3d, TextureDimension, TextureUsages};
 
 /// Tracks the render pipeline entities for a layer. They go away with it, and
 /// with them the texture and everything in the layer.
@@ -143,9 +143,8 @@ pub fn spawn_layer_render(world: &mut World, props: &LayerProps) -> LayerRender 
     //    so layout happens in logical pixels while rendering at physical resolution.
     let mut camera = world.spawn((
         Camera2d,
-        // The main camera does it, if at all. Here it would limit HDR layers.
-        Tonemapping::None,
-        DebandDither::Disabled,
+        // Otherwise, it would limit HDR layers.
+        exact_colors(),
         Camera {
             order: -1,
             clear_color: ClearColorConfig::Custom(Color::NONE),

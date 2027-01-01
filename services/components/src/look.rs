@@ -18,6 +18,8 @@ pub enum By {
         is_old: bool,
     },
     Package(&'static Package),
+    /// It came with the system, in one of the folders for everyone.
+    System,
     /// Someone has built it, or we don't know their package manager.
     Other,
 }
@@ -61,10 +63,12 @@ fn version_in(path: &str) -> &str {
     }
 }
 
-/// `path` says where a program or library of it is, if there is one.
+/// `folder` is that of the user, and `shared` are those for everyone. `path` says where a program or library of it is, if there is
+/// one.
 pub fn look(
     entry: &'static Entry,
     folder: &Path,
+    shared: &[PathBuf],
     path: impl Fn(&Entry) -> Option<PathBuf>,
     on: &dyn Programs,
 ) -> There {
@@ -86,6 +90,11 @@ pub fn look(
         }
         there.bytes = files.iter().map(|f| managers::size_of(f)).sum();
         there.is_removable = !files.is_empty();
+    } else if let Some(shared) = shared.iter().find(|f| entry.is_downloaded(f)) {
+        there.by = By::System;
+        version_in(entry.there).clone_into(&mut there.version);
+        let files = files_of(entry, shared);
+        there.bytes = files.iter().map(|f| managers::size_of(f)).sum();
     } else if path(entry).is_some() {
         let mut packages = entry.component.packages.iter();
         let found = packages.find_map(|p| Some((p, managers::installed(p, on)?)));
@@ -105,9 +114,10 @@ pub fn look(
 /// All that make sense here
 pub fn look_at_all(on: &dyn Programs) -> Vec<There> {
     let folder = list::own_folder();
+    let shared = list::shared_folders();
     let all = list::all().iter();
     all.filter(|e| e.is_for(std::env::consts::OS))
-        .map(|e| look(e, &folder, Entry::path, on))
+        .map(|e| look(e, &folder, &shared, Entry::path, on))
         .collect()
 }
 
@@ -125,6 +135,7 @@ pub fn may_remove(there: &There, on: &dyn Programs) -> Result<Option<&'static Pa
     }
     let package = match there.by {
         By::Nobody => return Err("It isn’t installed.".to_owned()),
+        By::System => return Err("It’s part of your system.".to_owned()),
         By::Other => return Err("It wasn’t installed by a known package manager.".to_owned()),
         By::Download { .. } => return Ok(None),
         By::Package(package) => package,
@@ -189,7 +200,8 @@ mod tests {
         let folder = folder("downloads");
         let ladybird = list::find("ladybird").unwrap();
         let nobody = Invented::default();
-        let look = || look(ladybird, &folder, |_| None, &nobody);
+        let everyone = [folder.join("everyone")];
+        let look = || look(ladybird, &folder, &everyone, |_| None, &nobody);
         assert_eq!(look().by, By::Nobody);
         let old = folder.join("ladybird-2025.1.0");
         std::fs::create_dir_all(&old).unwrap();
@@ -204,6 +216,14 @@ mod tests {
         assert_eq!(there.bytes, 50);
         assert!(ladybird.there.ends_with(&there.version) && !there.version.is_empty());
         assert_eq!(may_remove(&there, &nobody), Ok(None));
+
+        // That of the system counts if there is none of the user, and isn't ours to remove.
+        remove_files(ladybird, &folder).unwrap();
+        std::fs::create_dir_all(everyone[0].join(ladybird.there)).unwrap();
+        let there = look();
+        assert!(there.by == By::System && !there.is_removable);
+        assert!(may_remove(&there, &nobody).is_err());
+        std::fs::remove_dir_all(&everyone[0]).unwrap();
 
         // What isn't ours stays, also if it is behind a link.
         let link = folder.join("ladybird-link");
@@ -249,7 +269,7 @@ mod tests {
         ];
         let on = Invented::new(&programs, &says);
         let somewhere = |_: &Entry| Some(PathBuf::from("/usr/bin/podman"));
-        let there = look(podman, nowhere, somewhere, &on);
+        let there = look(podman, nowhere, &[], somewhere, &on);
         assert!(matches!(there.by, By::Package(p) if p.name == "podman"));
         assert_eq!((there.version.as_str(), there.bytes), ("5.4.2", 1024000));
         assert!(there.is_removable);
@@ -274,10 +294,10 @@ mod tests {
         assert!(why.ends_with("sudo apt remove podman"), "{why}");
 
         let on = Invented::default();
-        let there = look(podman, nowhere, somewhere, &on);
+        let there = look(podman, nowhere, &[], somewhere, &on);
         assert!(there.by == By::Other && !there.is_removable);
         assert!(may_remove(&there, &on).is_err());
-        assert_eq!(look(podman, nowhere, |_| None, &on).by, By::Nobody);
+        assert_eq!(look(podman, nowhere, &[], |_| None, &on).by, By::Nobody);
     }
 
     #[test]

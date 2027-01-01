@@ -9,6 +9,7 @@ use bevy::app::{AppExit, PluginsState};
 use bevy::prelude::*;
 use bevy::tasks::tick_global_task_pools_on_main_thread;
 use bevy::window::RequestRedraw;
+#[cfg(feature = "windows")]
 use bevy::winit::{EventLoopProxyWrapper, WinitUserEvent};
 
 /// Wakes the event loop. An update that is under way is followed by another one.
@@ -26,6 +27,7 @@ impl Waker {
 }
 
 /// With windows, the event loop is theirs.
+#[cfg(feature = "windows")]
 pub fn use_event_loop(app: &mut App) {
     let Some(proxy) = app.world().get_resource::<EventLoopProxyWrapper>() else {
         return;

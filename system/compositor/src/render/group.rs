@@ -29,34 +29,36 @@ use std::collections::{HashMap, HashSet};
 use bevy::app::Propagate;
 use bevy::asset::RenderAssetUsages;
 use bevy::camera::{Hdr, ImageRenderTarget, RenderTarget, RenderTargetInfo};
-use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::ecs::lifecycle::HookContext;
 use bevy::ecs::world::DeferredWorld;
 use bevy::math::Affine2;
 use bevy::prelude::*;
 use bevy::reflect::structs::Struct;
-use bevy::render::render_resource::{
-    AsBindGroup, BlendFactor, BlendState, Extent3d, RenderPipelineDescriptor, ShaderType,
-    TextureDimension, TextureFormat, TextureUsages,
-};
-use bevy::render::renderer::RenderDevice;
-use bevy::render::settings::WgpuFeatures;
-use bevy::shader::ShaderRef;
 use bevy::ui::{
     CalculatedClip, ComputedStackIndex, ComputedUiRenderTargetInfo, ComputedUiTargetCamera,
     UiGlobalTransform, UiStack,
 };
-use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::render_resource::{
+        AsBindGroup, BlendFactor, BlendState, RenderPipelineDescriptor, ShaderType,
+    },
+    shader::ShaderRef,
+    ui_render::prelude::{UiMaterial, UiMaterialKey},
+};
+use wgpu_types::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
 
 use super::detail::{self, Drawing, Raster, TEXTURE_STEP};
 use super::layer::MAX_TEXTURE_SIZE;
 use super::mirror::Mirrored;
 use super::splash::Splash;
 use crate::capture::{self, Alone};
+use crate::gpu::{self, MaterialNode, RenderDevice, only_ui};
 use crate::props::layer::LayerProps;
 use crate::props::types::ByoTextureFormat;
 use crate::props::view::ViewProps;
 use crate::screens::Screens;
+use crate::software::Software;
 use crate::style::edges::Edges;
 use crate::style::tailwind::TransformStyle;
 use crate::tree::ByoNode;
@@ -97,6 +99,8 @@ pub struct Effects {
     /// Standard deviation of the blur of what is behind.
     pub backdrop_blur: f32,
     pub backdrop_saturate: f32,
+    /// It has the opposite colors of what is behind.
+    pub backdrop_invert: bool,
     /// How far the edge bends what is behind, as a lens would.
     pub refraction: f32,
     /// How wide that edge is.
@@ -189,6 +193,7 @@ impl Default for Effects {
             opacity: 1.0,
             backdrop_blur: 0.0,
             backdrop_saturate: 1.0,
+            backdrop_invert: false,
             refraction: 0.0,
             bevel: 16.0,
             mirror: 0.0,
@@ -210,6 +215,11 @@ impl Default for Effects {
 impl Effects {
     /// Whether what is behind has to be known.
     pub fn has_backdrop(&self) -> bool {
+        self.backdrop_invert || self.has_glass()
+    }
+
+    /// The same without that it is only inverted, which doesn't need a picture of it if there is no GPU
+    pub fn has_glass(&self) -> bool {
         self.backdrop_blur > 0.0
             || self.refraction != 0.0
             || self.backdrop_saturate != 1.0
@@ -223,12 +233,13 @@ impl Effects {
         !self.is_matte && self.mirror > 0.0 && (self.relief > 0.0 || self.bubble > 0.0)
     }
 
-    fn needs_group(&self) -> bool {
-        self.opacity < 1.0
-            || self.emerge < 1.0
-            || self.clip_corners
-            || self.has_backdrop()
-            || self.drop_shadow.is_some()
+    fn needs_group(&self, has_gpu: bool) -> bool {
+        self.has_glass() || self.backdrop_invert && has_gpu || self.is_one()
+    }
+
+    /// Whether it has to be drawn on its own even if what is behind doesn't matter.
+    fn is_one(&self) -> bool {
+        self.opacity < 1.0 || self.emerge < 1.0 || self.clip_corners || self.drop_shadow.is_some()
     }
 
     /// What has to be known of what is behind, at this scale
@@ -302,11 +313,12 @@ const EARLIER: isize = 10_000;
 
 /// A layer that takes part in the layout of what it is in. It always has a group.
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct NestedLayer;
 
 /// The entities and assets that draw a group. They go away with it.
 #[derive(Component)]
-#[component(on_remove = despawn_group)]
+#[component(storage = "SparseSet", on_remove = despawn_group)]
 pub struct Group {
     pub camera: Entity,
     /// What stands in for the group where its parent is drawn. It isn't in the
@@ -372,33 +384,102 @@ pub struct ShadowBlur {
 }
 
 /// Puts a group into the drawing of its parent.
-#[derive(Asset, TypePath, AsBindGroup, Clone)]
-#[bind_group_data(GroupKey)]
+#[cfg_attr(feature = "gpu", derive(AsBindGroup), bind_group_data(GroupKey))]
+#[derive(Asset, TypePath, Clone)]
 pub struct GroupMaterial {
     shadow_atop: bool,
-    #[uniform(0)]
+    #[cfg_attr(feature = "gpu", uniform(0))]
     params: GroupParams,
-    #[texture(1)]
-    #[sampler(2)]
+    #[cfg_attr(feature = "gpu", texture(1), sampler(2))]
     content: Handle<Image>,
-    #[texture(3)]
-    #[sampler(4)]
+    #[cfg_attr(feature = "gpu", texture(3), sampler(4))]
     backdrop: Option<Handle<Image>>,
-    #[texture(5)]
-    #[sampler(6)]
+    #[cfg_attr(feature = "gpu", texture(5), sampler(6))]
     shadow: Option<Handle<Image>>,
     /// What is mirrored, which is the backdrop or another one of the same size
-    #[texture(7)]
-    #[sampler(8)]
+    #[cfg_attr(feature = "gpu", texture(7), sampler(8))]
     reflection: Option<Handle<Image>>,
 }
 
+impl GroupMaterial {
+    /// The same for [`crate::software`], with its place in the window. `id` has a number for each picture.
+    pub fn drawn(&self, mut id: impl FnMut(&Handle<Image>) -> u64) -> (Vec2, byo_raster::Group) {
+        use byo_raster::{Corners, RoundBox};
+        let p = &self.params;
+        let corner = p.quad.xy();
+        let place = |r: Vec4| (r.xy() - corner, r.zw());
+        let matrix = Mat2::from_cols_array(&p.to_node.to_array());
+        let to_node = Affine2 {
+            matrix2: matrix,
+            translation: p.to_node_offset,
+        };
+        let radii = p.radius.to_array().map(Vec2::splat);
+        let backdrop = self.backdrop.as_ref().filter(|_| p.has_backdrop != 0);
+        let backdrop = backdrop.map(|image| byo_raster::Backdrop {
+            image: id(image),
+            at: place(p.backdrop),
+            saturate: p.saturate,
+            is_inverted: p.invert > 0.0,
+            refraction: p.refraction,
+            bevel: p.bevel,
+            ripple: p.ripple,
+            mirroring: (p.mirror > 0.0).then(|| byo_raster::Mirroring {
+                image: id(self.reflection.as_ref().unwrap_or(image)),
+                amount: p.mirror,
+                edge: p.edge,
+                reach: p.reach,
+                bubble: p.bubble,
+            }),
+            glass: (p.glass != Vec4::ZERO || p.glass_tint != Vec4::ZERO).then_some(
+                byo_raster::Glass {
+                    light: p.glass.x,
+                    lines: p.glass.y,
+                    shadow: p.glass.z,
+                    tint: p.glass_tint,
+                    origin: corner,
+                },
+            ),
+        });
+        let (min, size) = place(p.content);
+        let group = byo_raster::Group {
+            tilt: None,
+            size: p.quad.zw(),
+            content: (p.has_content > 0.0).then(|| (id(&self.content), min, size)),
+            opaque: byo_raster::Opaque::default(),
+            to_node: to_node * Affine2::from_translation(corner),
+            node: RoundBox {
+                min: -p.half_size,
+                max: p.half_size,
+                corners: Corners(radii),
+            },
+            opacity: p.opacity,
+            clips_corners: p.clip_corners > 0.0,
+            emerge: p.emerge,
+            is_emerge_flat: p.emerge_flat > 0.0,
+            backdrop,
+            shadow: self.shadow.as_ref().map(|image| byo_raster::DropShadow {
+                image: id(image),
+                at: place(p.shadow),
+                color: p.shadow_color,
+                is_atop: self.shadow_atop,
+            }),
+            outer: (p.outer, p.line_widths.x),
+            inner: (p.inner, p.line_widths.y),
+            is_light: p.is_light > 0.0,
+            unit: p.unit,
+        };
+        (corner, group)
+    }
+}
+
 /// What needs another pipeline
+#[cfg(feature = "gpu")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct GroupKey {
     shadow_atop: bool,
 }
 
+#[cfg(feature = "gpu")]
 impl From<&GroupMaterial> for GroupKey {
     fn from(material: &GroupMaterial) -> Self {
         Self {
@@ -408,7 +489,8 @@ impl From<&GroupMaterial> for GroupKey {
 }
 
 /// All in physical pixels of the window. The same as in `group.wesl`.
-#[derive(ShaderType, Clone, Copy, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "gpu", derive(ShaderType))]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct GroupParams {
     /// What the stand-in covers.
     quad: Vec4,
@@ -443,6 +525,7 @@ struct GroupParams {
     ripple: f32,
     /// How many pixels of the node a logical one is
     unit: f32,
+    invert: f32,
     is_light: f32,
     emerge: f32,
     clip_corners: f32,
@@ -455,6 +538,7 @@ struct GroupParams {
     glass_tint: Vec4,
 }
 
+#[cfg(feature = "gpu")]
 impl UiMaterial for GroupMaterial {
     fn fragment_shader() -> ShaderRef {
         "embedded://byo_compositor/render/group.wesl".into()
@@ -551,10 +635,19 @@ pub fn update_groups(
     >,
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<GroupMaterial>>,
+    software: Option<Res<Software>>,
 ) {
+    let has_gpu = software.is_none();
+    let (is_direct, is_plain) = software.map_or((false, false), |s| (s.is_direct, s.is_plain));
     for (entity, effects, transform, nested, (alone, mirrored), has_group) in &nodes {
         let is_apart = nested || alone || mirrored;
-        let needs_group = is_apart || effects.needs_group() || detail::is_small(transform.scale);
+        let needs_group = match is_direct {
+            // Everything is drawn right into the picture of the screen, and only others get pictures of their own.
+            true => alone || mirrored,
+            false if is_apart || detail::is_small(transform.scale) => true,
+            false if is_plain => effects.is_one(),
+            false => effects.needs_group(has_gpu),
+        };
         if needs_group == has_group {
             continue;
         }
@@ -566,11 +659,7 @@ pub fn update_groups(
         let camera = commands
             .spawn((
                 Camera2d,
-                // The camera that everything ends up in does it, if at all.
-                Tonemapping::None,
-                DebandDither::Disabled,
-                // The UI doesn't use it, but its textures would be there.
-                Msaa::Off,
+                only_ui(),
                 Camera {
                     clear_color: ClearColorConfig::Custom(Color::NONE),
                     is_active: false,
@@ -742,7 +831,7 @@ pub fn arrange_groups(
     >,
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<GroupMaterial>>,
-    device: Option<Res<RenderDevice>>,
+    (device, software): (Option<Res<RenderDevice>>, Option<Res<Software>>),
     mut commands: Commands,
     (mut had_groups, screens, picked): (Local<bool>, Option<Res<Screens>>, Res<Picked>),
 ) {
@@ -1201,7 +1290,7 @@ pub fn arrange_groups(
         // Without this, it falls on everything.
         let can_be_atop = device
             .as_ref()
-            .is_some_and(|d| d.features().contains(WgpuFeatures::DUAL_SOURCE_BLENDING));
+            .map_or(software.is_some(), |d| gpu::can_be_atop(d));
         let shadow_atop = can_be_atop && effects.drop_shadow.is_some_and(|s| s.atop);
         let line = |line: Option<Line>| match line.filter(|_| is_shaped) {
             Some(line) => (as_linear(line.color), line.width.physical(scale)),
@@ -1255,6 +1344,7 @@ pub fn arrange_groups(
             clip_corners: f32::from(u8::from(effects.clip_corners)),
             emerge_flat: f32::from(u8::from(effects.emerge_flat)),
             has_content: f32::from(u8::from(has_content)),
+            invert: f32::from(u8::from(effects.backdrop_invert)),
             glass: effects.glass.map_or(Vec4::ZERO, |g| {
                 Vec4::new(g.strength, g.lines, g.shadow * scale, 0.0)
             }),
@@ -1499,9 +1589,19 @@ mod tests {
     #[test]
     fn corners_are_cut_off_in_a_texture() {
         let mut effects = Effects::default();
-        assert!(!effects.needs_group());
+        assert!(!effects.needs_group(true));
         effects.clip_corners = true;
-        assert!(effects.needs_group() && !effects.has_backdrop());
+        assert!(effects.needs_group(true) && !effects.has_backdrop());
+    }
+
+    #[test]
+    fn only_a_gpu_needs_a_picture_to_invert_it() {
+        let effects = Effects {
+            backdrop_invert: true,
+            ..Effects::default()
+        };
+        assert!(effects.has_backdrop() && !effects.has_glass());
+        assert!(effects.needs_group(true) && !effects.needs_group(false));
     }
 
     #[test]
@@ -1516,7 +1616,7 @@ mod tests {
             glass: Some(pane),
             ..Effects::default()
         };
-        assert!(effects.has_backdrop() && effects.needs_group());
+        assert!(effects.has_backdrop() && effects.needs_group(true));
         assert!(effects.capture(1.0).is_coarse && !Effects::default().capture(1.0).is_coarse);
         let node = Rect::new(100.0, 100.0, 200.0, 200.0);
         let drawn = effects.drawn_rect(node, 2.0);

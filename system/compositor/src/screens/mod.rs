@@ -22,27 +22,39 @@ mod turn;
 use std::collections::HashMap;
 
 use bevy::camera::ImageRenderTarget;
+use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
-use bevy::render::renderer::RenderDevice;
 use bevy::window::{Monitor, PrimaryWindow};
 use byo::screens::{self, Place, settle_apart};
 use byo::{FromProps, Prop};
 
 pub use edge::EdgeProps;
+#[cfg(feature = "windows")]
+pub use monitors::has_focus;
 pub use monitors::{
-    FollowsMonitors, StartScreens, first_window, has_focus, wanted_windows, window_of_mouse,
+    FollowsMonitors, ForMonitor, StartScreens, first_will_fill, first_window, full_window,
+    wanted_windows, window_of_mouse,
 };
-pub use output::{CopyProps, answer_ack, is_due};
+pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
 pub use remote::{RemoteHand, RemoteInput, RemoteStep};
-#[cfg(test)]
+#[cfg(feature = "gpu")]
+pub use turn::Going;
+#[cfg(all(test, feature = "gpu"))]
 pub use turn::Old;
-pub use turn::{Going, OrientationProps, Turned, Turns, turned_size};
+#[cfg(all(target_os = "linux", feature = "kms"))]
+pub use turn::way_to_content;
+pub use turn::{OrientationProps, Turned, Turns, to_content, turned_size};
 
+use crate::gpu::{self, RenderDevice};
 use crate::hdr::{Light, Lights};
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
 use crate::scale::{DisplaySettingsProps, MOST_PIXELS, Scale, whole};
+use crate::software::{
+    Software,
+    live::{Started, colors_name},
+};
 use crate::style::theme::{AppearanceProps, Made};
 use crate::tree::ByoNode;
 
@@ -65,6 +77,32 @@ pub struct ScreenSettingsProps {
     pub orientation: Option<String>,
     /// Instead of that for all, see [`crate::hdr`]
     pub hdr: Option<String>,
+    /// How many pixels it shows, and how often, such as `1024x768@60`. Only on KMS, as are the colors: see `KMS.md`.
+    pub mode: Option<String>,
+    /// How many bits each of them has
+    pub depth: Option<String>,
+}
+
+/// What a screen of our own shows, and what else it could
+#[derive(Component, Clone, Debug, Default, PartialEq)]
+pub struct Abilities {
+    pub mode: String,
+    /// The best one first
+    pub modes: Vec<String>,
+    pub depth: u32,
+    pub depths: Vec<u32>,
+}
+
+impl Abilities {
+    fn to_props(&self) -> Vec<Prop> {
+        let depths: Vec<_> = self.depths.iter().map(u32::to_string).collect();
+        vec![
+            Prop::val("mode", self.mode.as_str()),
+            Prop::val("modes", self.modes.join(" ")),
+            Prop::val("depth", self.depth.to_string()),
+            Prop::val("depths", depths.join(" ")),
+        ]
+    }
 }
 
 /// A `virtual-screen`, which is only a picture for whoever has made it
@@ -112,6 +150,8 @@ pub struct Screen {
     pub turn: u8,
     /// Whether it can show more than white, and does
     pub light: Light,
+    /// How many pixels of the window are one of `pixels`, in each direction
+    pub zoom: f32,
 }
 
 /// A window has got a number, which never changes.
@@ -258,9 +298,62 @@ impl Screens {
         self.is_apart() && !self.all.iter().all(Screen::is_phone)
     }
 
+    /// Where a mouse can be that is closest to a place
+    #[cfg_attr(not(all(target_os = "linux", feature = "kms")), allow(dead_code))]
+    pub fn mouse_onto(&self, at: Vec2) -> Vec2 {
+        let is_apart = self.is_mouse_apart();
+        self.onto(at, |s| !(is_apart && s.is_phone()))
+    }
+
+    /// Something on the plane in physical pixels of the window that shows it, and how that is turned there
+    #[cfg_attr(not(all(target_os = "linux", feature = "kms")), allow(dead_code))]
+    pub fn to_window(&self, at: Vec2) -> Option<(Entity, Vec2, u8)> {
+        let is_shown = |s: &Screen| matches!(s.source, Source::Window(..));
+        let screen = self.at_among(at, is_shown)?;
+        let Source::Window(window, part) = screen.source else {
+            return None;
+        };
+        let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
+        let back = (4 - screen.turn % 4) % 4;
+        let content = turned_size(part.size().as_vec2(), screen.turn);
+        let at = to_content((at - min) * screen.in_window(), content, back);
+        Some((window, part.min.as_vec2() + at, screen.turn))
+    }
+
+    /// Only one, which is all of a window
+    #[cfg(test)]
+    pub fn of_window(window: Entity, pixels: UVec2, shown: f32) -> Self {
+        let part = URect::from_corners(UVec2::ZERO, pixels);
+        let only = Screen {
+            id: "a".into(),
+            name: "a".into(),
+            source: Source::Window(window, part),
+            pixels,
+            base: shown,
+            shown,
+            place: place(None, pixels, shown),
+            device: None,
+            cutout: None,
+            orientation: None,
+            turn: 0,
+            light: Light::default(),
+            zoom: 1.0,
+        };
+        Self {
+            all: vec![only],
+            ..default()
+        }
+    }
+
     /// How many pixels a logical one has at a point
     pub fn scale_at(&self, point: Vec2) -> f32 {
         self.at(point).map_or(1.0, |s| s.shown)
+    }
+
+    /// How many pixels of a window are one that is drawn
+    pub fn zoom_of(&self, window: Entity) -> f32 {
+        let is_it = |s: &&Screen| matches!(s.source, Source::Window(w, _) if w == window);
+        self.all.iter().find(is_it).map_or(1.0, |s| s.zoom)
     }
 
     pub fn finger(&self, id: u64) -> Vec2 {
@@ -298,7 +391,7 @@ impl Screens {
         let (screen, part) = parts.min_by(|a, b| far(a.1).total_cmp(&far(b.1)))?;
         let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
         let at = turn::to_content(at - part.min.as_vec2(), part.size().as_vec2(), screen.turn);
-        let mut new = min + at / screen.shown;
+        let mut new = min + at / screen.in_window();
         if let Some((left, right)) = self.region(screen) {
             // Not halfway between two, where it would be on both
             new.x = new.x.clamp(left + 1.0, right - 1.0);
@@ -308,6 +401,11 @@ impl Screens {
 }
 
 impl Screen {
+    /// How many pixels of its window there are for a logical one
+    pub fn in_window(&self) -> f32 {
+        self.shown * self.zoom
+    }
+
     /// What it shows in pixels that are drawn
     pub fn drawn(&self, density: f32) -> Rect {
         let [x, y, right, bottom] = [
@@ -361,7 +459,7 @@ pub fn build(app: &mut App) {
             pointer::pick_beyond.in_set(PickingSystems::Backend),
         )
         .add_systems(PreUpdate, edge::watch.after(bevy::input::InputSystems))
-        .add_systems(Update, monitors::open_and_close)
+        .add_systems(Update, (monitors::open_and_close, monitors::fill))
         .add_systems(
             PostUpdate,
             (tell_screens, turn::step, plane::fit_plane)
@@ -453,6 +551,23 @@ struct Found {
     has_place: bool,
 }
 
+/// Whether everything is drawn without a GPU
+#[derive(SystemParam)]
+pub struct Ours<'w>(
+    Option<Res<'w, Software>>,
+    #[cfg(feature = "gpu")] Option<Res<'w, crate::software::gpu::Pages>>,
+);
+
+impl Ours<'_> {
+    /// There is a GPU, which still has to show it.
+    fn is_uploaded(&self) -> bool {
+        #[cfg(feature = "gpu")]
+        return self.0.is_some() && self.1.is_some();
+        #[cfg(not(feature = "gpu"))]
+        false
+    }
+}
+
 /// PostUpdate system: find out which screens there are, where they are, and how large everything on
 /// them is, before anything is laid out.
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
@@ -474,7 +589,7 @@ pub fn arrange(
     copies: Query<&output::CopyProps>,
     orientations: Query<(&OrientationProps, &Made)>,
     mut turns: ResMut<Turns>,
-    (device, lights): (Option<Res<RenderDevice>>, Res<Lights>),
+    (device, lights, ours): (Option<Res<RenderDevice>>, Res<Lights>, Ours),
     mut scale: ResMut<Scale>,
     mut screens: ResMut<Screens>,
     mut commands: Commands,
@@ -544,7 +659,8 @@ pub fn arrange(
             };
             vec![(monitor.or_else(only).unwrap_or_default(), all)]
         });
-        let base = window.resolution.base_scale_factor();
+        let zoom = settings.zoom();
+        let base = (window.resolution.base_scale_factor() / zoom).max(1.0);
         let own_name = of.map(|of| of.screen.clone());
         let mut shown_first = None;
         for (i, (plug, part)) in parts.into_iter().enumerate() {
@@ -567,7 +683,8 @@ pub fn arrange(
                 rendering: settings.rendering.clone(),
                 ..default()
             };
-            let shown = Scale::new(base, part.size(), &own).shown;
+            let pixels = (part.size().as_vec2() / zoom).ceil().as_uvec2();
+            let shown = Scale::new(base, pixels, &own).shown;
             shown_first.get_or_insert(shown);
             let hdr = wish.and_then(|w| w.hdr.as_deref());
             let hdr = hdr.or(settings.hdr.as_deref());
@@ -575,15 +692,19 @@ pub fn arrange(
                 id,
                 name,
                 source: Source::Window(*entity, part),
-                pixels: part.size(),
+                pixels,
                 base,
                 shown,
-                place: place(wish, part.size(), shown),
+                place: place(wish, pixels, shown),
                 device: None,
                 cutout: None,
                 orientation: None,
                 turn: 0,
-                light: lights.of(*entity, hdr),
+                light: match ours.0 {
+                    Some(_) => Light::default(),
+                    None => lights.of(*entity, hdr),
+                },
+                zoom,
             };
             found.push(Found {
                 screen,
@@ -591,8 +712,8 @@ pub fn arrange(
             });
         }
         // Bevy divides the places of pointers and fingers by it.
-        let shown = shown_first.unwrap_or(base);
-        let instead = (shown != base).then_some(shown);
+        let shown = shown_first.unwrap_or(base) * zoom;
+        let instead = (shown != window.resolution.base_scale_factor()).then_some(shown);
         if window.resolution.scale_factor_override() != instead {
             window.resolution.set_scale_factor_override(instead);
         }
@@ -628,6 +749,7 @@ pub fn arrange(
                 orientation: None,
                 turn: 0,
                 light: Light::default(),
+                zoom: 1.0,
                 id,
             },
             has_place: wish.is_some_and(|w| w.x.is_some()),
@@ -699,22 +821,23 @@ pub fn arrange(
             window.resolution.set_physical_resolution(size.y, size.x);
         }
         (screen.turn, screen.orientation) = (next.turn, next.orientation);
-        let pixels = turned_size(part.size().as_vec2(), next.turn);
+        let pixels = turned_size((part.size().as_vec2() / screen.zoom).ceil(), next.turn);
         screen.pixels = pixels.as_uvec2();
         let size = pixels.as_dvec2() / f64::from(screen.shown);
         (screen.place.width, screen.place.height) = (size.x, size.y);
+        let in_window = screen.in_window();
         if next.held != 0
             && let Some(cutout) = &mut screen.cutout
             && let Some(place) = Place::parse(cutout, ' ')
         {
             // A window that is turned has its new shape already.
             let size = turned_size(part.size().as_vec2(), next.held + next.turn);
-            *cutout = turn::turned_place(place, size / screen.shown, next.held).to_prop();
+            *cutout = turn::turned_place(place, size / in_window, next.held).to_prop();
         }
     }
     let mut new = put(found);
 
-    let limit = device.map_or(MAX_TEXTURE_SIZE, |d| d.limits().max_texture_dimension_2d);
+    let limit = device.map_or(MAX_TEXTURE_SIZE, |d| gpu::max_texture_size(&d));
     let is_hdr = new.iter().any(|s| s.light.is_on);
     // One of a view has a picture anyway.
     let is_of_screen = |copy: &output::CopyProps| {
@@ -722,7 +845,11 @@ pub fn arrange(
         new.iter().any(|s| s.id == without_client(of))
     };
     let has_copies = copies.iter().any(is_of_screen);
-    let is_plane = new.len() > 1 || has_virtuals || has_copies || turns.needs_picture() || is_hdr;
+    let is_plane = new.len() > 1 || has_virtuals || has_copies || turns.needs_picture() || is_hdr
+        // The GPU only shows a picture then, and the main camera has to leave the window to it.
+        || ours.is_uploaded()
+        // Drawn with fewer pixels than there are, each of which then becomes several
+        || new.iter().any(|s| s.zoom > 1.0);
     let old = screens.plane.take().filter(|_| !has_new_picture);
     if is_plane && !new.is_empty() {
         let is_composited = settings.rendering.as_deref() == Some("composited");
@@ -832,8 +959,9 @@ fn number(value: f64) -> String {
 /// PostUpdate system: an object for each screen, for those who put something on them.
 fn tell_screens(
     screens: Res<Screens>,
-    windows: Query<Option<&crate::native::WindowOf>, With<Window>>,
+    windows: Query<(Option<&crate::native::WindowOf>, Option<&Abilities>), With<Window>>,
     follows: Option<Res<FollowsMonitors>>,
+    (software, started): (Option<Res<Software>>, Option<Res<Started>>),
     nodes: Query<&ByoNode>,
     emitter: Option<Res<StdoutEmitter>>,
     mut told: Local<Vec<(String, Vec<Prop>)>>,
@@ -841,6 +969,14 @@ fn tell_screens(
     let Some(emitter) = emitter else {
         return;
     };
+    let software = software.as_deref();
+    let is_paper = software.is_some_and(|s| s.is_eink);
+    let started = started.as_deref().cloned().unwrap_or_default();
+    let drawn = [
+        Prop::val("renderer", Software::name(software)),
+        Prop::val("renderers", Software::names(&started).join(" ")),
+        Prop::val("colors", colors_name(software.and_then(|s| s.paper))),
+    ];
     let now: Vec<(String, Vec<Prop>)> = screens
         .iter()
         .enumerate()
@@ -861,6 +997,11 @@ fn tell_screens(
             props.extend(screen.cutout.as_deref().map(|c| Prop::val("cutout", c)));
             props.extend(screen.orientation.map(|o| Prop::val("orientation", o)));
             props.extend(screen.light.to_props());
+            props.extend(
+                (screen.zoom > 1.0).then(|| Prop::val("pixel-size", screen.zoom.to_string())),
+            );
+            props.extend(is_paper.then(|| Prop::flag("paper")));
+            props.extend(drawn.clone());
             match screen.source {
                 Source::Virtual(entity) => {
                     let node = nodes.get(entity).ok();
@@ -869,10 +1010,13 @@ fn tell_screens(
                 }
                 Source::Window(window, _) if follows.is_none() && windows.contains(window) => {
                     props.push(Prop::flag("window"));
-                    let of = windows.get(window).ok().flatten();
+                    let of = windows.get(window).ok().and_then(|w| w.0);
                     props.extend(of.map(|of| Prop::val("of", of.id.as_str())));
                 }
-                Source::Window(..) => {}
+                Source::Window(window, _) => {
+                    let own = windows.get(window).ok().and_then(|w| w.1);
+                    props.extend(own.map(Abilities::to_props).into_iter().flatten());
+                }
             }
             (screen.id.clone(), props)
         })
@@ -915,6 +1059,7 @@ mod tests {
                 orientation: None,
                 turn: 0,
                 light: Light::default(),
+                zoom: 1.0,
             },
             has_place: at.is_some(),
         }
@@ -985,6 +1130,18 @@ mod tests {
         assert_eq!(at(880.0, 0.0), Some(Vec2::ZERO));
         assert_eq!(at(100.0, 0.0), Some(Vec2::new(0.0, 390.0)));
         assert_eq!(at(880.0, 1688.0), Some(Vec2::new(844.0, 0.0)));
+        // And the way back
+        for turn in 0..4 {
+            let mut screens = Screens {
+                all: screens.all.clone(),
+                ..default()
+            };
+            screens.all[0].turn = turn;
+            let place = Vec2::new(300.0, 500.0);
+            let on_plane = screens.from_window(window, place, |_| true).unwrap();
+            let (_, back, _) = screens.to_window(on_plane).unwrap();
+            assert!(back.distance(place) < 0.01, "{turn}: {back}");
+        }
     }
 
     #[test]

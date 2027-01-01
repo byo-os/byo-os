@@ -2,11 +2,16 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::sync::mpsc::{Receiver, TryRecvError, sync_channel};
 
 use bevy::asset::io::file::FileAssetReader;
 use bevy::prelude::*;
-use bevy::text::{FontAtlasSet, FontCx, FontVariationTag, FontVariations};
+use bevy::text::hard::HardCx;
+use bevy::text::tuned::Tuned;
+use bevy::text::{
+    FontAtlasSet, FontCx, FontSmoothing, FontVariationTag, FontVariations, LayoutCx, ScaleCx,
+};
 use byo::FromProps;
 use parley::GenericFamily;
 use parley::fontique::{Blob, Collection, FontInfoOverride};
@@ -718,19 +723,70 @@ pub fn system_fonts() -> FontCx {
 /// "BYO Symbols", see `make.py` next to it
 const SYMBOLS: &[u8] = include_bytes!("../../../assets/fonts/symbols/ByoSymbols.ttf");
 
-/// Where fonts are that people have installed for something of ours, such as a theme. See `services/COMPONENTS.md`.
-fn folder_of_components() -> Option<PathBuf> {
+/// Where letters drawn by hand are, for screens with few colors: ours, and then those of people. See `TUNED.md` there.
+pub fn folders_of_tuned() -> Vec<PathBuf> {
+    let own = folder_of_data().map(|d| d.join("byo/tuned"));
+    let ours = assets_dir().join("fonts/tuned");
+    std::iter::once(ours).chain(own).collect()
+}
+
+/// Where fonts are that aren't a part of BYO/OS, but made for something of ours: those of components, and those that a system comes with.
+/// See `services/COMPONENTS.md`.
+pub fn folders_of_installed() -> Vec<PathBuf> {
+    let of_system = std::env::var_os("XDG_DATA_DIRS").filter(|v| !v.is_empty());
+    let of_system = of_system.unwrap_or_else(|| "/usr/local/share:/usr/share".into());
+    let of_system = std::env::split_paths(&of_system).filter(|p| p.is_absolute());
+    let of_system = of_system.map(|d| d.join("byo/fonts"));
+    let mut all = folders_of_components();
+    for folder in of_system {
+        if !all.contains(&folder) {
+            all.push(folder);
+        }
+    }
+    all
+}
+
+/// All that is known about letters that aren't smooth
+fn read_tuned() -> Arc<Tuned> {
+    let tuned = Tuned::with_installed(folders_of_tuned(), &folders_of_installed());
+    Arc::new(tuned)
+}
+
+/// Have letters that aren't smooth look as these say.
+pub fn use_tuned(world: &mut World) {
+    let tuned = read_tuned();
+    world.get_resource_or_init::<ScaleCx>().1.tuned = tuned.clone();
+    world.get_resource_or_init::<LayoutCx>().0.whole_advances = Some(tuned);
+}
+
+fn folder_of_data() -> Option<PathBuf> {
     let of = |name| std::env::var_os(name).map(PathBuf::from);
     let data = of("XDG_DATA_HOME").filter(|d| d.is_absolute());
-    let data = data.or_else(|| Some(of("HOME")?.join(".local/share")));
-    data.map(|d| d.join("byo/fonts"))
+    data.or_else(|| Some(of("HOME")?.join(".local/share")))
+}
+
+/// Where fonts are that people have installed for something of ours, such as a theme. See `services/COMPONENTS.md`.
+fn folders_of_components() -> Vec<PathBuf> {
+    let data = folder_of_data().map(|d| d.join("byo"));
+    // Those that came with the system, see `shared_folders` in `byo_kit::component::list`
+    let assets = std::env::var_os("BYO_ASSETS").map(PathBuf::from);
+    let own = assets.and_then(|a| Some(a.ancestors().nth(3)?.join("lib/byo")));
+    let shared = ["/usr/local/lib/byo", "/usr/lib/byo"].map(PathBuf::from);
+    let mut all: Vec<PathBuf> = data.into_iter().chain(shared).chain(own).collect();
+    all.dedup();
+    all.into_iter()
+        .map(|d| d.join("fonts"))
+        .filter(|f| f.is_dir())
+        .collect()
 }
 
 /// The fonts to fall back to. Those of the registry are assets instead.
 fn add_ours(collection: &mut Collection) {
-    collection.load_fonts_from_paths(["fonts/noto", "nudge"].map(|f| assets_dir().join(f)));
-    let folder = folder_of_components().filter(|f| f.is_dir());
-    collection.load_fonts_from_paths(folder);
+    // All files in a folder are opened, and next to the font for emoji, there are thousands of icons.
+    let ours = ["fonts/noto", "nudge/NudgeEmoji.ttf"];
+    collection.load_fonts_from_paths(ours.map(|f| assets_dir().join(f)));
+    let folders = folders_of_installed().into_iter().filter(|f| f.is_dir());
+    collection.load_fonts_from_paths(folders);
     // What our own programs need doesn't depend on any file.
     collection.register_fonts(SYMBOLS.to_vec().into(), None);
 }
@@ -942,6 +998,7 @@ pub fn update_fonts(
     mut font_cx: ResMut<FontCx>,
     assets: Res<Assets<Font>>,
     mut atlases: ResMut<FontAtlasSet>,
+    (mut scale_cx, mut layout_cx): (ResMut<ScaleCx>, ResMut<LayoutCx>),
     mut texts: Query<&mut TextFont>,
 ) {
     // Those whose text has to be laid out again. `None` is all.
@@ -1014,6 +1071,12 @@ pub fn update_fonts(
                     add_font(&mut font_cx.collection, &one.name, data);
                 }
             }
+            // Some of what was installed can stand in for others in letters that aren't smooth.
+            let tuned = read_tuned();
+            scale_cx.1 = HardCx::default();
+            scale_cx.1.tuned = tuned.clone();
+            layout_cx.0.whole_advances = Some(tuned);
+            atlases.retain(|key, _| key.font_smoothing != FontSmoothing::None);
             changed = None;
             *new = None;
             store.is_updating = false;

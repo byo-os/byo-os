@@ -10,7 +10,6 @@
 use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::{self, Seek, SeekFrom, Write};
-use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
@@ -19,15 +18,6 @@ use bevy::ecs::system::{SystemParam, SystemParamItem, SystemState};
 use bevy::picking::hover::HoverMap;
 use bevy::picking::pointer::PointerId;
 use bevy::prelude::*;
-use bevy::render::render_asset::RenderAssets;
-use bevy::render::render_resource::{
-    Buffer, BufferDescriptor, BufferUsages, CommandEncoderDescriptor, Extent3d, MapMode, Origin3d,
-    PollType, TexelCopyBufferInfo, TexelCopyBufferLayout, TexelCopyTextureInfo, TextureAspect,
-    TextureFormat,
-};
-use bevy::render::renderer::{RenderDevice, RenderQueue};
-use bevy::render::texture::GpuImage;
-use bevy::render::{ExtractSchedule, MainWorld, Render, RenderApp, RenderSystems};
 use bevy::ui::UiGlobalTransform;
 use bevy::window::{CursorIcon, PrimaryWindow};
 use byo::{FromProps, Prop};
@@ -39,11 +29,12 @@ use crate::hdr::color::to_sdr;
 use crate::io::StdoutEmitter;
 use crate::locked::Locked;
 use crate::pointer::Pointer;
-use crate::render::backdrop::Painted;
-use crate::render::keep::Changed;
 use crate::render::mirror::Mirror;
 use crate::tree::ByoNode;
 use crate::wake::Waker;
+
+#[cfg(feature = "gpu")]
+mod read;
 
 /// A `screen-copy`: what is on a screen that there is anyway, or in a view
 #[derive(Component, Debug, Default, Clone, FromProps)]
@@ -78,6 +69,8 @@ pub struct Outputs {
     due: Vec<Copy>,
     shared: Arc<Mutex<Shared>>,
     worker: Option<Sender<Work>>,
+    /// Without a GPU, nobody else knows it.
+    seen: HashMap<Entity, Seen>,
     /// Counts the `!cursor` events
     cursors: u64,
     /// The sign for everyone is there.
@@ -131,12 +124,17 @@ enum Work {
     Forget(Entity),
 }
 
+/// Where the pixels are
+enum From {
+    #[cfg(feature = "gpu")]
+    Gpu(read::Reading),
+    /// Those of each area
+    Memory(Vec<Vec<u8>>),
+}
+
 /// What the renderer has copied, or soon has
 struct Picture {
-    device: RenderDevice,
-    buffer: Buffer,
-    /// 0 while it isn't there yet, 1 if it is, and 2 if it never will be
-    state: Arc<AtomicU8>,
+    from: From,
     size: UVec2,
     /// What of it there is, one after another in the memory
     areas: Vec<URect>,
@@ -148,13 +146,8 @@ struct Picture {
 pub fn build(app: &mut App) {
     app.init_resource::<Outputs>().init_resource::<Taker>();
     app.add_systems(PostUpdate, tell_all);
-    let Some(render_app) = app.get_sub_app_mut(RenderApp) else {
-        return;
-    };
-    render_app
-        .init_resource::<Copies>()
-        .add_systems(ExtractSchedule, extract)
-        .add_systems(Render, copy.in_set(RenderSystems::Cleanup));
+    #[cfg(feature = "gpu")]
+    read::build(app);
 }
 
 /// `!ack frame`: the program is done with the memory. Returns whether that was one of these.
@@ -475,14 +468,6 @@ fn take(params: SystemParamItem<TakeParams>) -> bool {
 
 // -- The renderer --------------------------------------------------------------------
 
-#[derive(Resource, Default)]
-struct Copies {
-    due: Vec<Copy>,
-    seen: HashMap<Entity, Seen>,
-    worker: Option<Sender<Work>>,
-    shared: Arc<Mutex<Shared>>,
-}
-
 const MOST_SEEN: usize = 32;
 
 const MOST_PARTS: usize = 4;
@@ -521,162 +506,76 @@ impl Seen {
     }
 }
 
-fn extract(mut world: ResMut<MainWorld>, mut copies: ResMut<Copies>) {
+/// The same without a GPU: what `picture` has is drawn, and `drawn` of the screens was just now.
+pub fn copy_now<'a>(
+    world: &mut World,
+    drawn: &[URect],
+    picture: impl Fn(AssetId<Image>) -> Option<(&'a [u32], UVec2)>,
+) {
     let Some(mut outputs) = world.get_resource_mut::<Outputs>() else {
         return;
     };
     let outputs = outputs.bypass_change_detection();
-    if outputs.due.is_empty() {
-        return;
+    let seen = &mut outputs.seen;
+    if seen.len() > MOST_SEEN {
+        seen.clear();
     }
-    copies.due.append(&mut outputs.due);
-    copies.worker = outputs.worker.clone();
-    copies.shared = outputs.shared.clone();
-}
-
-/// Everything of this frame was sent to the GPU, so the copies are of what is on the screen now.
-fn copy(
-    mut copies: ResMut<Copies>,
-    (changed, painted): (Res<Changed>, Res<Painted>),
-    images: Res<RenderAssets<GpuImage>>,
-    device: Res<RenderDevice>,
-    queue: Res<RenderQueue>,
-) {
-    let copies = &mut *copies;
-    // Nobody says here which are gone. Without knowing, all of them only get a whole one once.
-    if copies.seen.len() > MOST_SEEN {
-        copies.seen.clear();
-    }
-    let parts = painted.parts(changed.frame);
-    for seen in copies.seen.values_mut() {
-        seen.add(parts.as_deref());
-    }
-    for due in std::mem::take(&mut copies.due) {
+    seen.values_mut().for_each(|seen| seen.add(Some(drawn)));
+    for due in std::mem::take(&mut outputs.due) {
         let entity = due.taken.entity;
-        let (image, can_be_part) = (due.image, due.can_be_part);
-        let new = Seen {
-            image,
-            part: due.part,
-            drawn: Some(Vec::new()),
-        };
-        let old = copies.seen.insert(entity, new);
-        let old = old.filter(|s| can_be_part && (s.image, s.part) == (image, due.part));
-        let areas = old.and_then(|s| s.drawn);
+        let areas = areas(seen, &due);
         if areas.as_ref().is_some_and(Vec::is_empty) {
-            // It was only drawn for something else.
-            lock(&copies.shared).done.push((entity, false));
+            lock(&outputs.shared).done.push((entity, false));
             if let Some(waker) = &due.taken.waker {
                 waker.wake();
             }
             continue;
         }
-        let picture = images.get(image).and_then(|image| {
-            let all = URect::new(0, 0, image.texture.width(), image.texture.height());
-            let part = due.part.intersect(all);
+        let picture = picture(due.image).and_then(|(pixels, size)| {
+            let part = due.part.intersect(URect::from_corners(UVec2::ZERO, size));
             let whole = URect::from_corners(UVec2::ZERO, part.size());
             let areas = areas.filter(|_| part == due.part);
             let areas = areas.unwrap_or_else(|| vec![whole]);
-            (!part.is_empty()).then(|| read(&device, &queue, image, part, areas, due.taken))
+            let data = areas.iter().map(|area| {
+                let (from, to) = (area.min + part.min, area.max + part.min);
+                let row =
+                    |y: u32| &pixels[(y * size.x + from.x) as usize..(y * size.x + to.x) as usize];
+                (from.y..to.y)
+                    .flat_map(|y| crate::software::pictures::bytes(row(y)))
+                    .collect()
+            });
+            (!part.is_empty()).then(|| Picture {
+                from: From::Memory(data.collect()),
+                size: part.size(),
+                areas: areas.clone(),
+                is_hdr: false,
+                taken: due.taken,
+            })
         });
-        let is_sent = match (picture, &copies.worker) {
+        let is_sent = match (picture, &outputs.worker) {
             (Some(picture), Some(worker)) => worker.send(Work::Picture(Box::new(picture))).is_ok(),
             _ => false,
         };
         if !is_sent {
-            copies.seen.remove(&entity);
-            lock(&copies.shared).done.push((entity, true));
+            seen.remove(&entity);
+            lock(&outputs.shared).done.push((entity, true));
         }
     }
 }
 
-/// Rows in memory have to be a multiple of this.
-const ROW: usize = 256;
-
-fn read(
-    device: &RenderDevice,
-    queue: &RenderQueue,
-    image: &GpuImage,
-    part: URect,
-    areas: Vec<URect>,
-    taken: Taken,
-) -> Picture {
-    let size = part.size();
-    let is_hdr = image.texture.format() == TextureFormat::Rgba16Float;
-    let length: usize = areas.iter().map(|a| length_of(a, is_hdr)).sum();
-    let buffer = device.create_buffer(&BufferDescriptor {
-        label: Some("byo_screen"),
-        size: length as u64,
-        usage: BufferUsages::MAP_READ | BufferUsages::COPY_DST,
-        mapped_at_creation: false,
-    });
-    let mut encoder = device.create_command_encoder(&CommandEncoderDescriptor {
-        label: Some("byo_screen"),
-    });
-    let mut offset = 0;
-    for area in &areas {
-        encoder.copy_texture_to_buffer(
-            TexelCopyTextureInfo {
-                texture: &image.texture,
-                mip_level: 0,
-                origin: Origin3d {
-                    x: part.min.x + area.min.x,
-                    y: part.min.y + area.min.y,
-                    z: 0,
-                },
-                aspect: TextureAspect::All,
-            },
-            TexelCopyBufferInfo {
-                buffer: &buffer,
-                layout: TexelCopyBufferLayout {
-                    offset: offset as u64,
-                    bytes_per_row: Some(row(area, is_hdr) as u32),
-                    rows_per_image: None,
-                },
-            },
-            Extent3d {
-                width: area.width(),
-                height: area.height(),
-                depth_or_array_layers: 1,
-            },
-        );
-        offset += length_of(area, is_hdr);
-    }
-    queue.submit([encoder.finish()]);
-    let state = Arc::new(AtomicU8::new(0));
-    let new = state.clone();
-    buffer.slice(..).map_async(MapMode::Read, move |result| {
-        new.store(if result.is_ok() { 1 } else { 2 }, Ordering::Release);
-    });
-    Picture {
-        device: device.clone(),
-        buffer,
-        state,
-        size,
-        areas,
-        is_hdr,
-        taken,
-    }
-}
-
-/// For a pixel
-fn bytes(is_hdr: bool) -> usize {
-    if is_hdr { 8 } else { 4 }
-}
-
-/// From one row of an area to the next, in bytes
-fn row(area: &URect, is_hdr: bool) -> usize {
-    (area.width() as usize * bytes(is_hdr)).next_multiple_of(ROW)
-}
-
-fn length_of(area: &URect, is_hdr: bool) -> usize {
-    row(area, is_hdr) * area.height() as usize
+/// Which parts of something to copy, if that is known
+fn areas(seen: &mut HashMap<Entity, Seen>, due: &Copy) -> Option<Vec<URect>> {
+    let new = Seen {
+        image: due.image,
+        part: due.part,
+        drawn: Some(Vec::new()),
+    };
+    let old = seen.insert(due.taken.entity, new);
+    let old = old.filter(|s| due.can_be_part && (s.image, s.part) == (due.image, due.part));
+    old.and_then(|s| s.drawn)
 }
 
 // -- The thread ----------------------------------------------------------------------
-
-/// How often to look whether the GPU is done, and for how long at most
-const WAIT: Duration = Duration::from_millis(1);
-const PATIENCE: Duration = Duration::from_secs(5);
 
 fn start(shared: Arc<Mutex<Shared>>) -> Option<Sender<Work>> {
     let (sender, work) = channel::<Work>();
@@ -684,7 +583,7 @@ fn start(shared: Arc<Mutex<Shared>>) -> Option<Sender<Work>> {
         let mut memory: HashMap<Entity, Memory> = HashMap::new();
         let mut gone: HashSet<Entity> = HashSet::new();
         for work in work {
-            let picture = match work {
+            let mut picture = match work {
                 // The renderer still had it.
                 Work::Picture(picture) if gone.contains(&picture.taken.entity) => continue,
                 Work::Picture(picture) => picture,
@@ -698,7 +597,7 @@ fn start(shared: Arc<Mutex<Shared>>) -> Option<Sender<Work>> {
             let entity = picture.taken.entity;
             let began = Instant::now();
             let mut copied = Duration::ZERO;
-            let result = pixels(&picture).and_then(|parts| {
+            let result = pixels(&mut picture).and_then(|parts| {
                 copied = began.elapsed();
                 let memory = memory.entry(entity).or_default();
                 memory.update(parts, picture.taken.size)
@@ -775,36 +674,16 @@ fn tell(shared: &Mutex<Shared>, taken: &Taken, memory: &Memory, damage: &[URect]
     (taken.emitter).frame(|em| em.event("frame", seq, &taken.id, &props));
 }
 
-/// What the GPU has copied, with all that belongs to it: where each part is on the screen, and its pixels
-fn pixels(picture: &Picture) -> io::Result<Vec<(URect, Vec<u8>)>> {
-    let since = Instant::now();
-    while picture.state.load(Ordering::Acquire) == 0 {
-        if since.elapsed() > PATIENCE {
-            return Err(io::Error::other("the GPU doesn't answer"));
+/// What was copied, with all that belongs to it: where each part is on the screen, and its pixels
+fn pixels(picture: &mut Picture) -> io::Result<Vec<(URect, Vec<u8>)>> {
+    let mut all: Vec<(URect, Vec<u8>)> = match &mut picture.from {
+        From::Memory(data) => {
+            let data = std::mem::take(data);
+            picture.areas.iter().copied().zip(data).collect()
         }
-        // Waiting for the GPU with a timeout can fail an assertion in wgpu.
-        let _ = picture.device.poll(PollType::Poll);
-        std::thread::sleep(WAIT);
-    }
-    if picture.state.load(Ordering::Acquire) != 1 {
-        return Err(io::Error::other("the GPU has no memory for it"));
-    }
-    let mapped = picture.buffer.slice(..).get_mapped_range();
-    let mapped = mapped.map_err(|e| io::Error::other(format!("{e:?}")))?;
-    let mut all = Vec::with_capacity(picture.areas.len());
-    let mut offset = 0;
-    for area in &picture.areas {
-        let width = area.width() as usize * bytes(picture.is_hdr);
-        let length = length_of(area, picture.is_hdr);
-        let mut data = Vec::with_capacity(width * area.height() as usize);
-        for row in mapped[offset..offset + length].chunks_exact(row(area, picture.is_hdr)) {
-            data.extend_from_slice(&row[..width]);
-        }
-        offset += length;
-        all.push((*area, data));
-    }
-    drop(mapped);
-    picture.buffer.unmap();
+        #[cfg(feature = "gpu")]
+        From::Gpu(reading) => reading.wait(&picture.areas, picture.is_hdr)?,
+    };
     let taken = &picture.taken;
     for (area, data) in &mut all {
         if picture.is_hdr {

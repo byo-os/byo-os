@@ -1,0 +1,10 @@
+enable greetd.service
+enable NetworkManager.service
+enable bluetooth.service
+enable firewalld.service
+# For sharing with others, which someone turns on
+disable byo-os.service
+disable ssh.service
+disable ssh.socket
+disable sshd.service
+disable transmission-daemon.service

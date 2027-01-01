@@ -229,12 +229,12 @@ fn key_of(name: &str) -> Key {
 }
 
 /// Each of these is a message of its own, and one among all that happen in windows.
-fn send<T: Message + Clone + Into<WindowEvent>>(world: &mut World, event: T) {
+pub(crate) fn send<T: Message + Clone + Into<WindowEvent>>(world: &mut World, event: T) {
     world.write_message::<WindowEvent>(event.clone().into());
     world.write_message(event);
 }
 
-pub fn write(world: &mut World, window: Entity, input: Input) {
+pub(crate) fn write(world: &mut World, window: Entity, input: Input) {
     match input {
         Input::Pointer { x, y, .. } => {
             let position = Vec2::new(x, y);
