@@ -49,6 +49,10 @@ const AWAY: Duration = Duration::from_millis(250);
 /// After a screen was plugged in, its driver says so several times.
 const SETTLES: Duration = Duration::from_millis(150);
 
+/// How often to try to open a new card, and how long to wait in between
+const TRIES: u32 = 5;
+const AGAIN: Duration = Duration::from_secs(1);
+
 /// What someone wants a screen to show
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Wish {
@@ -192,7 +196,7 @@ struct Seen {
     window: Entity,
     monitor: Entity,
     /// The card, and what is plugged into it. `None` without KMS
-    plug: Option<(usize, card::Plug, drm::control::crtc::Handle)>,
+    plug: Option<(Rc<Card>, card::Plug, drm::control::crtc::Handle)>,
     /// What was asked for last, so that it is only tried once
     asked: Option<Wish>,
 }
@@ -213,6 +217,8 @@ struct Kms {
     options: Options,
     /// When to look again what is plugged in
     looks: Option<Instant>,
+    /// How often a new card couldn't be opened, as nobody has given us the right to do that yet
+    tries: u32,
     /// These have to be the last ones that end.
     session: Session,
     _guard: Option<Guard>,
@@ -271,9 +277,39 @@ impl Kms {
             bell,
             options,
             looks: None,
+            tries: 0,
             session,
             _guard: guard,
         })
+    }
+
+    /// Drivers can be loaded later, and take the card away from the one that only shows the picture of the firmware.
+    fn find_cards(&mut self) {
+        if self.cards.is_empty() && self.screens.iter().any(|s| s.plug.is_none()) {
+            // Without KMS
+            return;
+        }
+        self.cards.retain(|card| card.is_there());
+        if self.options.path.is_some() || !self.session.is_active() {
+            return;
+        }
+        let mut has_failed = false;
+        for path in card::cards() {
+            if self.cards.iter().any(|card| card.path == path) {
+                continue;
+            }
+            match Card::open(&path, self.session.clone()) {
+                Ok(card) => self.cards.push(Rc::new(card)),
+                Err(e) => {
+                    info!("{e}");
+                    has_failed = true;
+                }
+            }
+        }
+        self.tries = if has_failed { self.tries + 1 } else { 0 };
+        if has_failed && self.tries < TRIES {
+            self.looks = Some(Instant::now() + AGAIN);
+        }
     }
 
     /// Have a window for each screen that is there now.
@@ -281,13 +317,12 @@ impl Kms {
         let is_first = self.screens.iter().all(|s| s.window == Entity::PLACEHOLDER);
         let mut left = std::mem::take(&mut self.screens);
         let mut all = Vec::new();
-        for (number, card) in self.cards.iter().enumerate() {
+        for card in &self.cards {
             let plugs = card.plugs(!is_first).unwrap_or_default();
             let (new, mut kept) = (plugs.into_iter(), Vec::new());
             let mut wanted = Vec::new();
             for plug in new {
-                let is_it =
-                    |s: &Seen| matches!(&s.plug, Some((n, p, _)) if *n == number && *p == plug);
+                let is_it = |s: &Seen| matches!(&s.plug, Some((c, p, _)) if Rc::ptr_eq(c, card) && *p == plug);
                 match left.iter().position(is_it) {
                     Some(at) => kept.push(left.remove(at)),
                     None => wanted.push(plug),
@@ -303,7 +338,7 @@ impl Kms {
             // Those that are other ones at the same plug keep their window.
             let mut windows = Vec::new();
             left.retain(|old| {
-                let same = old.plug.as_ref().filter(|(n, ..)| *n == number);
+                let same = old.plug.as_ref().filter(|(c, ..)| Rc::ptr_eq(c, card));
                 let same = same.and_then(|(_, old, _)| wanted.iter().find(|w| w.name == old.name));
                 if let Some(plug) = same {
                     windows.push((plug.name.clone(), old.window, old.monitor));
@@ -320,7 +355,7 @@ impl Kms {
                     head.leave();
                 }
                 all.push(Seen {
-                    plug: Some((number, head.plug.clone(), head.crtc)),
+                    plug: Some((card.clone(), head.plug.clone(), head.crtc)),
                     head: Shared(Rc::new(RefCell::<KmsHead>::new(head))),
                     window,
                     monitor,
@@ -514,6 +549,7 @@ impl Kms {
             is_due |= self.listen(world, time.max(Duration::from_micros(100)));
             if self.looks.is_some_and(|at| at <= Instant::now()) {
                 self.looks = None;
+                self.find_cards();
                 self.find_screens(world);
                 is_due = true;
             }
@@ -561,7 +597,7 @@ impl Kms {
             if has(first_card + i) {
                 let flipped = card.flipped();
                 for seen in &self.screens {
-                    let of = seen.plug.as_ref().filter(|(n, ..)| *n == i);
+                    let of = seen.plug.as_ref().filter(|(c, ..)| Rc::ptr_eq(c, card));
                     if of.is_some_and(|(.., crtc)| flipped.contains(crtc)) {
                         seen.head.0.borrow_mut().flipped();
                     }

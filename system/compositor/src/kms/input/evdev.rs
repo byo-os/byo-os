@@ -216,6 +216,7 @@ impl Reader {
                     // Nothing that was held may stay so forever.
                     self.fingers.iter_mut().for_each(|f| f.is_down = false);
                 }
+                #[allow(clippy::unnecessary_cast)] // They are shorter on old computers.
                 let time = event.time[0] as i64 * 1_000_000 + event.time[1] as i64;
                 self.report(time, out);
             }

@@ -15,5 +15,5 @@ set -- \
     -A clippy::tabs_in_doc_comments \
     "$@"
 cargo clippy --workspace --keep-going -- "$@" &&
-    # The same crate without what draws with a GPU, see system/compositor/MEMORY.md
-    cargo clippy -p byo-compositor --no-default-features -- "$@"
+    # The same crate without what draws with a GPU, and without windows, see system/compositor/MEMORY.md
+    cargo clippy -p byo-compositor --no-default-features --features kms -- "$@"

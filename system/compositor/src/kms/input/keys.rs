@@ -101,7 +101,7 @@ pub fn key(symbol: u32, text: Option<&str>) -> String {
         0xffe1 | 0xffe2 => "Shift",
         0xffe3 | 0xffe4 => "Control",
         // The second ones are the same keys while Shift is down.
-        0xffe9 | 0xffea | 0xffe7 | 0xffe8 => "Alt",
+        0xffe7..=0xffea => "Alt",
         0xffeb | 0xffec => "Meta",
         0xffed | 0xffee => "Hyper",
         0xfe03 | 0xff7e => "AltGraph",

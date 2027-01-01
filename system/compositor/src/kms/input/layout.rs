@@ -1,7 +1,6 @@
 //! What keys mean in the layout that someone has chosen, with libxkbcommon, as in other desktops on Linux
 
 use std::ffi::{CStr, CString, c_char};
-use std::ptr::null_mut;
 
 use xkbcommon_dl::{self as xkb, xkb_compose_status, xkb_key_direction, xkb_state_component};
 
@@ -328,7 +327,7 @@ impl Layout {
                 xkb_state_component::XKB_STATE_LAYOUT_LOCKED,
             );
             let new = (self.xkb.xkb_state_new)(self.keymap);
-            if new != null_mut() {
+            if !new.is_null() {
                 (self.xkb.xkb_state_unref)(self.state);
                 self.state = new;
             }

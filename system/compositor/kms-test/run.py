@@ -444,6 +444,19 @@ def unplugged(machine):
     machine.until("amber", lambda p: close(p.mean(0.5, 0.9), (253, 230, 138)))
 
 
+def another_driver(machine):
+    """It starts with the picture of the firmware, and the real driver comes later."""
+    machine.wait_for("byo-test:")
+    machine.until("firmware", lambda p: shows_app(p, 40))
+    at = machine.length()
+    machine.run("for m in ttm drm_ttm_helper drm_vram_helper bochs; do insmod /lib/modules/$m.ko; done")
+    machine.wait_for(r"screen compositor:virtual-1 ", 30, at)
+    machine.until("driver", lambda p: p.width == 1280 and shows_app(p))
+    machine.keys("a")
+    machine.wait_for("key a", 20, at)
+    consoles(machine)
+
+
 def tablet(machine):
     """A tablet that knows where it is"""
     machine.wait_for("byo-test:")
@@ -531,6 +544,7 @@ TESTS = {
     "unplugged": (["-device", "virtio-vga"], ["--kms"], "virtio-gpu psmouse", unplugged),
     "tablet": (["-device", "VGA", "-device", "virtio-tablet-pci"], ["--kms"], "bochs virtio_input", tablet),
     "touch": (["-device", "VGA", "-device", "virtio-multitouch-pci"], ["--kms"], "bochs virtio_input", touch),
+    "another-driver": (["-device", "VGA"], ["--kms"], "psmouse", another_driver, "vga=0x317"),
     "flips": (["-device", "VGA"], ["--kms"], "bochs psmouse", everything, "byo.env=BYO_KMS_COPIES=0"),
     "libinput": (
         ["-device", "VGA", "-device", "qemu-xhci"], ["--kms"], "bochs psmouse hid-generic usbhid xhci-pci", libinput, "byo.udev=1",

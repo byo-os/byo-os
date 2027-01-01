@@ -57,6 +57,7 @@ const COPIES: &[&str] = &[
 const MOST_CLIPS: usize = 64;
 
 pub struct Card {
+    pub path: PathBuf,
     /// `None` only while it is closed
     fd: Option<OwnedFd>,
     session: Session,
@@ -192,6 +193,7 @@ impl Card {
         let wrong = |e: io::Error| format!("{}: {e}", path.display());
         let fd = session.open(path).map_err(wrong)?;
         let mut card = Self {
+            path: path.to_owned(),
             fd: Some(fd),
             session,
             driver: String::new(),
@@ -244,6 +246,12 @@ impl Card {
             }
         );
         Ok(card)
+    }
+
+    /// Whether its driver still has it. Another one can have got the same path.
+    pub fn is_there(&self) -> bool {
+        let gone = |e: io::Error| e.raw_os_error() == Some(libc::ENODEV);
+        self.path.exists() && !self.resource_handles().is_err_and(gone)
     }
 
     /// What is plugged in. With `is_probe`, the driver looks for it again, which can take long.
