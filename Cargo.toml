@@ -88,6 +88,7 @@ members = [
     "services/devices/pages",
     "services/devices/server",
     "libs/pointers",
+    "libs/raster",
     "libs/rfb",
     "libs/remote-frames",
     "libs/remote-objects",
@@ -157,6 +158,7 @@ byo-buffer-feeds = { path = "services/feeds" }
 byo-link = { path = "libs/link" }
 byo-peers = { path = "libs/peers" }
 byo-pointers = { path = "libs/pointers" }
+byo-raster = { path = "libs/raster" }
 byo-rfb = { path = "libs/rfb" }
 byo-remote-frames = { path = "libs/remote-frames" }
 byo-remote-objects = { path = "libs/remote-objects" }
@@ -205,3 +207,7 @@ overflow-checks = false
 [patch.crates-io]
 bevy_text = { path = "third_party/bevy_text" }
 bevy_ui = { path = "third_party/bevy_ui" }
+
+# Each pixel goes through this if there is no GPU.
+[profile.dev.package.byo-raster]
+opt-level = 3

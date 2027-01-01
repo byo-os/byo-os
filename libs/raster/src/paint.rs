@@ -1,0 +1,668 @@
+//! Draws what there is, in the pixels that need it.
+
+use std::collections::HashMap;
+use std::ops::Range;
+
+use glam::{Affine2, Mat2, Vec2, Vec4, vec2};
+
+use crate::color::Light;
+use crate::item::{Capture, Clip, Item, Look};
+use crate::pixmap::Pixmap;
+use crate::region::{IRect, Region};
+use crate::shape::{Glyphs, Mask, Picture, Shade, nearest};
+use crate::soften::blur;
+
+/// Pictures that groups and glass use, by their number
+pub type Surfaces = HashMap<u64, Pixmap>;
+
+#[derive(Clone, Copy, Debug)]
+pub struct Options {
+    /// What is behind everything
+    pub clear: u32,
+    /// Edges and letters are smooth. Without it, each pixel is either in something or not, for screens that only have black
+    /// and white.
+    pub is_smooth: bool,
+    /// As many threads may draw at once.
+    pub threads: usize,
+}
+
+impl Default for Options {
+    fn default() -> Self {
+        Self {
+            clear: 0,
+            is_smooth: true,
+            threads: 1,
+        }
+    }
+}
+
+/// Another thread only makes sense for this many pixels, counting each as often as it is drawn.
+const LEAST_FOR_THREAD: i64 = 60_000;
+
+/// With more parts, something is drawn although it is covered.
+const MOST_PARTS: usize = 48;
+
+/// Draw the pixels in `damage`. Returns which ones were drawn: these are more if there is glass, as that is only right as a
+/// whole.
+pub fn paint(
+    items: &[Item],
+    damage: &Region,
+    target: &mut Pixmap,
+    surfaces: &mut Surfaces,
+    options: &Options,
+) -> Region {
+    let all = target.rect();
+    let mut damage = damage.cut(&all);
+    grow(items, &mut damage, &all);
+    if damage.is_empty() {
+        return damage;
+    }
+    let (seen, clear) = exposed(items, &damage);
+    for part in clear.rects() {
+        for y in part.y0..part.y1 {
+            target.row_mut(y as u32)[part.x0 as usize..part.x1 as usize].fill(options.clear);
+        }
+    }
+    let mut start = 0;
+    while start < items.len() {
+        let captures = |item: &Item| matches!(item.look, Look::Capture(_));
+        let end = items[start..].iter().position(captures);
+        let end = end.map_or(items.len(), |count| start + count);
+        draw(
+            &items[start..end],
+            &seen[start..end],
+            target,
+            surfaces,
+            options,
+        );
+        if let Some(item) = items.get(end)
+            && let Look::Capture(capture) = &item.look
+            && !seen[end].is_empty()
+        {
+            take(capture, item.bounds(), target, surfaces);
+        }
+        start = end + 1;
+    }
+    damage
+}
+
+/// What is behind glass is taken as a whole, so all of that has to be drawn if any is.
+fn grow(items: &[Item], damage: &mut Region, all: &IRect) {
+    let captures = items.iter().filter(|i| matches!(i.look, Look::Capture(_)));
+    let parts: Vec<IRect> = captures.map(|i| i.bounds().intersect(all)).collect();
+    let mut is_done = false;
+    while !is_done {
+        is_done = true;
+        for part in &parts {
+            if damage.touches(part) && !damage.contains(part) {
+                damage.add(*part);
+                is_done = false;
+            }
+        }
+    }
+}
+
+/// Which pixels of each item one can see, and those in which there is nothing
+fn exposed(items: &[Item], damage: &Region) -> (Vec<Region>, Region) {
+    let mut open = damage.clone();
+    let mut seen = vec![Region::default(); items.len()];
+    for (item, seen) in items.iter().zip(&mut seen).rev() {
+        let bounds = item.bounds();
+        if matches!(item.look, Look::Capture(_)) {
+            let all = damage.cut(&bounds);
+            if !all.is_empty() {
+                // What is in front of it here is drawn later, over what this needs.
+                open.add_all(&all);
+                *seen = all;
+            }
+            continue;
+        }
+        *seen = open.cut(&bounds);
+        if seen.is_empty() {
+            continue;
+        }
+        for cover in item.covers() {
+            // Something tiny would only make everything more complicated.
+            if cover.area() >= 64 && open.rects().len() < MOST_PARTS {
+                open.remove(&cover);
+            }
+        }
+    }
+    (seen, open)
+}
+
+fn take(capture: &Capture, part: IRect, target: &Pixmap, surfaces: &mut Surfaces) {
+    for (id, sigma) in &capture.to {
+        surfaces.insert(*id, blur(target, part, *sigma, true));
+    }
+}
+
+/// Some rows of a picture
+struct Canvas<'a> {
+    pixels: &'a mut [u32],
+    width: usize,
+    rows: Range<i32>,
+}
+
+impl Canvas<'_> {
+    #[inline(always)]
+    fn row(&mut self, y: i32, x: Range<i32>) -> &mut [u32] {
+        let start = (y - self.rows.start) as usize * self.width;
+        &mut self.pixels[start + x.start as usize..start + x.end as usize]
+    }
+}
+
+fn draw(
+    items: &[Item],
+    seen: &[Region],
+    target: &mut Pixmap,
+    surfaces: &Surfaces,
+    options: &Options,
+) {
+    let drawn = items.iter().zip(seen).filter(|(_, seen)| !seen.is_empty());
+    let pixels: i64 = drawn.clone().map(|(_, seen)| seen.area()).sum();
+    let bounds = drawn.fold(IRect::EMPTY, |all, (_, seen)| all.union(&seen.bounds()));
+    if bounds.is_empty() {
+        return;
+    }
+    let width = target.size().x as usize;
+    let threads = (pixels / LEAST_FOR_THREAD).clamp(1, options.threads.max(1) as i64) as i32;
+    let threads = threads.min(bounds.height());
+    let start = bounds.y0 as usize * width;
+    let mut left = &mut target.pixels[start..bounds.y1 as usize * width];
+    let band = |mut canvas: Canvas| {
+        let rows = IRect::new(0, canvas.rows.start, width as i32, canvas.rows.end);
+        for (item, seen) in items.iter().zip(seen) {
+            for part in seen.rects() {
+                let part = part.intersect(&rows);
+                if !part.is_empty() {
+                    draw_item(item, part, &mut canvas, surfaces, options.is_smooth);
+                }
+            }
+        }
+    };
+    if threads == 1 {
+        let rows = bounds.y0..bounds.y1;
+        return band(Canvas {
+            pixels: left,
+            width,
+            rows,
+        });
+    }
+    // As something is often much more work at one place than at another, there are more parts than threads.
+    let count = (threads * 3).min(bounds.height());
+    let mut bands = Vec::new();
+    for i in 0..count {
+        let row = |i: i32| bounds.y0 + bounds.height() * i / count;
+        let rows = row(i)..row(i + 1);
+        let (pixels, rest) = left.split_at_mut((rows.end - rows.start) as usize * width);
+        left = rest;
+        bands.push(Canvas {
+            pixels,
+            width,
+            rows,
+        });
+    }
+    let bands = std::sync::Mutex::new(bands);
+    let work = || {
+        loop {
+            let next = bands.lock().ok().and_then(|mut bands| bands.pop());
+            match next {
+                Some(canvas) => band(canvas),
+                None => break,
+            }
+        }
+    };
+    std::thread::scope(|scope| {
+        for _ in 1..threads {
+            // If there can't be any more of them, this one does everything.
+            let builder = std::thread::Builder::new();
+            if builder.spawn_scoped(scope, work).is_err() {
+                break;
+            }
+        }
+        work();
+    });
+}
+
+fn draw_item(item: &Item, part: IRect, canvas: &mut Canvas, surfaces: &Surfaces, is_smooth: bool) {
+    let mut to = To {
+        item,
+        part,
+        canvas,
+        is_smooth,
+        light: Light::get(),
+    };
+    match &item.look {
+        Look::Fill(l) => to.shade(l),
+        Look::Border(l) => to.shade(l),
+        Look::Shadow(l) => to.shade(l),
+        Look::Gradient(l) => to.shade(l),
+        Look::Edges(l) => to.shade(l),
+        Look::Relief(l) => to.shade(&**l),
+        Look::Splash(l) => to.shade(l),
+        Look::Picture(l) => to.picture(l),
+        Look::Glyphs(l) => to.glyphs(l),
+        Look::Group(l) => {
+            let group = l.with(surfaces);
+            if l.is_simple() {
+                to.each(|p| group.simple(p), false);
+                return;
+            }
+            if l.shadow.as_ref().is_some_and(|s| s.is_atop) {
+                to.darken(|p| group.atop(p));
+            }
+            to.each(|p| group.at(p), false);
+        }
+        Look::Capture(_) => {}
+    }
+}
+
+/// How much of each pixel of a row isn't cut off: all between two places, and something else around that
+struct Cut<'a> {
+    clip: &'a Clip,
+    y: f32,
+    whole: Range<i32>,
+}
+
+impl<'a> Cut<'a> {
+    fn new(clip: &'a Clip, part: &IRect, y: i32) -> Self {
+        let mut whole = part.x0..part.x1;
+        let middle = y as f32 + 0.5;
+        for shape in &clip.shapes {
+            let at = &shape.to_local;
+            if !at.matrix2.abs_diff_eq(Mat2::IDENTITY, 1e-4) {
+                whole = part.x0..part.x0;
+                break;
+            }
+            let y = middle + at.translation.y;
+            let b = &shape.shape;
+            let c = &b.corners.0;
+            if y < b.min.y + 0.5 || y > b.max.y - 0.5 {
+                whole = part.x0..part.x0;
+                break;
+            }
+            let side = |top: Vec2, bottom: Vec2| {
+                let top = if y < b.min.y + top.y { top.x } else { 0.0 };
+                let bottom = if y > b.max.y - bottom.y {
+                    bottom.x
+                } else {
+                    0.0
+                };
+                top.max(bottom)
+            };
+            let left = b.min.x + side(c[0], c[3]) - at.translation.x;
+            let right = b.max.x - side(c[1], c[2]) - at.translation.x;
+            whole.start = whole.start.max(left.ceil() as i32);
+            whole.end = whole.end.min(right.floor() as i32);
+        }
+        if whole.start >= whole.end {
+            whole = part.x0..part.x0;
+        }
+        Self {
+            clip,
+            y: middle,
+            whole,
+        }
+    }
+
+    #[inline(always)]
+    fn at(&self, x: i32) -> f32 {
+        if self.whole.contains(&x) {
+            return 1.0;
+        }
+        let p = vec2(x as f32 + 0.5, self.y);
+        let shapes = self.clip.shapes.iter();
+        shapes.fold(1.0, |share, shape| {
+            let scale = shape.to_local.matrix2.x_axis.length().max(1e-4);
+            let distance = shape.shape.distance(shape.to_local.transform_point2(p)) / scale;
+            share * (0.5 - distance).clamp(0.0, 1.0)
+        })
+    }
+}
+
+struct To<'a, 'b> {
+    item: &'a Item,
+    part: IRect,
+    canvas: &'a mut Canvas<'b>,
+    is_smooth: bool,
+    light: Light,
+}
+
+/// Nothing or all of it. What is translucent as a whole stays so.
+fn hard(color: Vec4, full: f32) -> Vec4 {
+    match color.w >= full * 0.5 && color.w > 0.0 {
+        true => color * (full / color.w),
+        false => Vec4::ZERO,
+    }
+}
+
+impl To<'_, '_> {
+    /// Without smooth edges, colors are as strong as this.
+    fn full(&self) -> Option<f32> {
+        if self.is_smooth {
+            return None;
+        }
+        match &self.item.look {
+            Look::Fill(l) => Some(l.color.w),
+            _ => None,
+        }
+    }
+
+    fn shade<S: Shade>(&mut self, shade: &S) {
+        if !self.item.is_plain() {
+            self.each(|p| shade.at(p), true);
+            return;
+        }
+        let full = self.full();
+        let color = |p: Vec2| match full {
+            Some(full) => hard(shade.at(p), full),
+            None => shade.at(p),
+        };
+        let at = self.item.place.translation;
+        let IRect { x0, x1, y0, y1 } = self.part;
+        let down = shade.same_down();
+        // The colors at both ends of a row that are kept for the next one, and what is between them
+        let mut ends: Vec<Vec4> = Vec::new();
+        let mut kept: Option<(Range<i32>, Vec4)> = None;
+        for y in y0..y1 {
+            let middle = y as f32 + 0.5 - at.y;
+            let is_same = down.start < middle && middle < down.end;
+            if is_same && let Some((same, between)) = &kept {
+                self.put(y, &ends, same.clone(), *between);
+                continue;
+            }
+            // What is nearly the same is always taken from the same place, or there would be faint traces where only a part
+            // is drawn again.
+            let middle = match is_same {
+                true => (down.start + down.end) / 2.0,
+                false => middle,
+            };
+            let same = shade.same_along(middle);
+            let first = ((same.start + at.x - 0.5).max(-1e8).ceil() as i32).clamp(x0, x1);
+            let last = ((same.end + at.x - 0.5).min(1e8).floor() as i32 + 1).clamp(first, x1);
+            let place = |x: i32| vec2(x as f32 + 0.5 - at.x, middle);
+            ends.clear();
+            ends.extend((x0..first).map(|x| color(place(x))));
+            ends.extend((last..x1).map(|x| color(place(x))));
+            let between = match first < last {
+                true => color(vec2((same.start + same.end) / 2.0, middle)),
+                false => Vec4::ZERO,
+            };
+            kept = is_same.then(|| (first..last, between));
+            self.put(y, &ends, first..last, between);
+        }
+    }
+
+    /// Draw a row with these colors, of which there is only one in the middle.
+    fn put(&mut self, y: i32, ends: &[Vec4], same: Range<i32>, between: Vec4) {
+        let (x0, x1) = (self.part.x0, self.part.x1);
+        let light = self.light;
+        let (left, right) = ends.split_at((same.start - x0) as usize);
+        if self.item.clip.shapes.is_empty() {
+            let row = self.canvas.row(y, x0..x1);
+            let (start, rest) = row.split_at_mut(left.len());
+            let (middle, end) = rest.split_at_mut(same.len());
+            for (pixels, colors) in [(start, left), (end, right)] {
+                for (pixel, color) in pixels.iter_mut().zip(colors) {
+                    if *color != Vec4::ZERO {
+                        *pixel = light.over(*pixel, *color);
+                    }
+                }
+            }
+            light.fill(middle, between);
+            return;
+        }
+        let cut = Cut::new(&self.item.clip, &self.part, y);
+        let whole = cut.whole.start.max(same.start)..cut.whole.end.min(same.end);
+        let row = self.canvas.row(y, x0..x1);
+        let mut x = x0;
+        while x < x1 {
+            if x == whole.start && !whole.is_empty() {
+                let end = whole.end;
+                light.fill(&mut row[(x - x0) as usize..(end - x0) as usize], between);
+                x = end;
+                continue;
+            }
+            let color = match x {
+                x if x < same.start => left[(x - x0) as usize],
+                x if x >= same.end => right[(x - same.end) as usize],
+                _ => between,
+            };
+            let share = cut.at(x);
+            if share > 0.0 && color != Vec4::ZERO {
+                let pixel = &mut row[(x - x0) as usize];
+                *pixel = light.over(*pixel, color * share);
+            }
+            x += 1;
+        }
+    }
+
+    /// Ask for each pixel. Those outside of the area of the item are left out if it says where that is.
+    fn each(&mut self, color: impl Fn(Vec2) -> Vec4, has_area: bool) {
+        let back = self.item.place.inverse();
+        let (min, max) = self.item.area();
+        let is_sure = !has_area || self.item.is_plain();
+        let (light, full) = (self.light, self.full());
+        let IRect { x0, x1, y0, y1 } = self.part;
+        for y in y0..y1 {
+            let cut = Cut::new(&self.item.clip, &self.part, y);
+            let row = self.canvas.row(y, x0..x1);
+            for (pixel, x) in row.iter_mut().zip(x0..) {
+                let p = back.transform_point2(vec2(x as f32 + 0.5, y as f32 + 0.5));
+                if !is_sure && (p.cmplt(min).any() || p.cmpgt(max).any()) {
+                    continue;
+                }
+                let mut color = color(p);
+                if let Some(full) = full {
+                    color = hard(color, full);
+                }
+                if color == Vec4::ZERO {
+                    continue;
+                }
+                let share = cut.at(x);
+                if share > 0.0 {
+                    *pixel = light.over(*pixel, color * share);
+                }
+            }
+        }
+    }
+
+    /// Multiply what is there with a color, which is as strong as its alpha.
+    fn darken(&mut self, color: impl Fn(Vec2) -> Option<Vec4>) {
+        let back = self.item.place.inverse();
+        let IRect { x0, x1, y0, y1 } = self.part;
+        let light = self.light;
+        for y in y0..y1 {
+            let row = self.canvas.row(y, x0..x1);
+            for (pixel, x) in row.iter_mut().zip(x0..) {
+                let p = back.transform_point2(vec2(x as f32 + 0.5, y as f32 + 0.5));
+                let Some(color) = color(p).filter(|c| c.w > 0.0) else {
+                    continue;
+                };
+                let old = light.decode(*pixel);
+                let left = 1.0 - color.w * (1.0 - color.truncate());
+                *pixel = light.encode((old.truncate() * left).extend(old.w));
+            }
+        }
+    }
+
+    fn picture(&mut self, look: &Picture) {
+        let at = self.item.place.translation;
+        let first = look.source(vec2(0.5, 0.5) - at);
+        // Each of its pixels is one here, so they only have to be copied.
+        let is_exact = self.item.is_plain()
+            && look.pace().abs_diff_eq(Vec2::ONE, 1e-4)
+            && (first - first.floor() - 0.5).abs().max_element() < 0.01;
+        let is_as_it_is = look.tint == Vec4::ONE
+            && look.shape.corners.is_zero()
+            && self.item.clip.shapes.is_empty();
+        if !is_exact || !is_as_it_is {
+            self.each(|p| look.at(p), true);
+            return;
+        }
+        let light = self.light;
+        let IRect { x0, x1, y0, y1 } = self.part;
+        let size = look.image.size();
+        for y in y0..y1 {
+            let from = first + vec2(x0 as f32, y as f32);
+            let row = self.canvas.row(y, x0..x1);
+            let (x, y) = (from.x.floor() as i64, from.y.floor() as i64);
+            let is_inside = x >= 0
+                && y >= 0
+                && x + row.len() as i64 <= i64::from(size.x)
+                && y < i64::from(size.y);
+            if !is_inside {
+                for (i, pixel) in row.iter_mut().enumerate() {
+                    let color = light.decode(nearest(&look.image, from + vec2(i as f32, 0.0)));
+                    *pixel = light.over(*pixel, crate::shape::multiplied(color));
+                }
+                continue;
+            }
+            let source = &look.image.row(y as u32)[x as usize..x as usize + row.len()];
+            if look.is_opaque {
+                row.copy_from_slice(source);
+                continue;
+            }
+            for (pixel, new) in row.iter_mut().zip(source) {
+                match new >> 24 {
+                    0 => {}
+                    0xff => *pixel = *new,
+                    _ => {
+                        let color = crate::shape::multiplied(light.decode(*new));
+                        *pixel = light.over(*pixel, color);
+                    }
+                }
+            }
+        }
+    }
+
+    fn glyphs(&mut self, glyphs: &Glyphs) {
+        let place = self.item.place;
+        if !self.item.is_plain() {
+            self.turned_glyphs(glyphs, place);
+            return;
+        }
+        let light = self.light;
+        for glyph in &glyphs.0 {
+            let size = glyph.mask.size().as_ivec2();
+            let at = (place.translation + glyph.at + 0.001).round().as_ivec2();
+            let all = IRect::new(at.x, at.y, at.x + size.x, at.y + size.y);
+            let part = all.intersect(&self.part);
+            if part.is_empty() {
+                continue;
+            }
+            let color = crate::shape::multiplied(glyph.color);
+            let solid = light.encode(color);
+            let is_solid = color.w >= 0.999;
+            for y in part.y0..part.y1 {
+                let cut = Cut::new(&self.item.clip, &part, y);
+                let is_whole = cut.whole == (part.x0..part.x1);
+                let row = self.canvas.row(y, part.x0..part.x1);
+                let start = ((y - at.y) * size.x + part.x0 - at.x) as usize;
+                match &*glyph.mask {
+                    Mask::Alpha { alpha, .. } => {
+                        let Some(alpha) = alpha.get(start..start + row.len()) else {
+                            continue;
+                        };
+                        for (i, (pixel, alpha)) in row.iter_mut().zip(alpha).enumerate() {
+                            let alpha = match self.is_smooth {
+                                true => *alpha,
+                                false if *alpha >= 110 => 255,
+                                false => 0,
+                            };
+                            if alpha == 0 {
+                                continue;
+                            }
+                            if alpha == 255 && is_solid && is_whole {
+                                *pixel = solid;
+                                continue;
+                            }
+                            let share = f32::from(alpha) * (1.0 / 255.0);
+                            let share = match is_whole {
+                                true => share,
+                                false => share * cut.at(part.x0 + i as i32),
+                            };
+                            *pixel = light.over(*pixel, color * share);
+                        }
+                    }
+                    Mask::Color(image) => {
+                        let Some(colors) = image.pixels.get(start..start + row.len()) else {
+                            continue;
+                        };
+                        for (i, (pixel, color)) in row.iter_mut().zip(colors).enumerate() {
+                            if color >> 24 != 0 {
+                                let share = glyph.color.w * cut.at(part.x0 + i as i32);
+                                *pixel = light.over(*pixel, light.decode(*color) * share);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Letters that are turned, or another size than they were made for
+    fn turned_glyphs(&mut self, glyphs: &Glyphs, place: Affine2) {
+        let whole = self.part;
+        for glyph in &glyphs.0 {
+            let (min, size) = (glyph.at, glyph.mask.size());
+            let corners = [
+                min,
+                min + vec2(size.x, 0.0),
+                min + size,
+                min + vec2(0.0, size.y),
+            ];
+            let corners = corners.map(|p| place.transform_point2(p));
+            let least = corners.into_iter().reduce(Vec2::min).unwrap_or_default();
+            let most = corners.into_iter().reduce(Vec2::max).unwrap_or_default();
+            self.part = IRect::around(least, most).intersect(&whole);
+            if self.part.is_empty() {
+                continue;
+            }
+            let color = crate::shape::multiplied(glyph.color);
+            let light = self.light;
+            let shrinks = 1.0 / place.matrix2.determinant().abs().sqrt().max(1e-3);
+            let mask = &*glyph.mask;
+            let at = |p: Vec2| -> Vec4 {
+                let (x, y) = (p.x.floor() as i32, p.y.floor() as i32);
+                if x < 0 || y < 0 || x >= size.x as i32 || y >= size.y as i32 {
+                    return Vec4::ZERO;
+                }
+                match mask {
+                    Mask::Alpha { width, alpha } => {
+                        let index = y as usize * *width as usize + x as usize;
+                        color * (f32::from(alpha.get(index).copied().unwrap_or(0)) / 255.0)
+                    }
+                    Mask::Color(image) => image
+                        .get(x, y)
+                        .map_or(Vec4::ZERO, |p| light.decode(p) * glyph.color.w),
+                }
+            };
+            let smooth = |p: Vec2| {
+                let p = p - 0.5;
+                let part = p - p.floor();
+                let p = p.floor() + 0.5;
+                let top = at(p).lerp(at(p + Vec2::X), part.x);
+                let bottom = at(p + Vec2::Y).lerp(at(p + Vec2::ONE), part.x);
+                top.lerp(bottom, part.y)
+            };
+            // If several pixels of a letter become one, all of them count.
+            let count = (shrinks.ceil() as i32).clamp(1, 6);
+            let sample = |p: Vec2| {
+                let p = p - min;
+                if count == 1 {
+                    return smooth(p);
+                }
+                let mut sum = Vec4::ZERO;
+                for i in 0..count * count {
+                    let offset = vec2((i % count) as f32, (i / count) as f32) + 0.5;
+                    sum += smooth(p + (offset / count as f32 - 0.5) * shrinks);
+                }
+                sum / (count * count) as f32
+            };
+            self.each(sample, false);
+        }
+        self.part = whole;
+    }
+}
