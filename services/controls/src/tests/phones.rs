@@ -525,6 +525,20 @@ fn the_button_of_the_sidebar_is_before_the_title() {
     );
 }
 
+/// One goes back to the sidebar then, so there is nothing to open.
+#[test]
+fn no_button_for_a_sidebar_that_is_a_page() {
+    let mut t = with_toolbar("showing=content");
+    let out = t.send(
+        "?expand 8 app:side kind=button in=app:bar name=sidebar toggles=n icon=sf:sidebar.left",
+    );
+    has(&out, "shrink-0 hidden\"");
+    t.send("!resize 0 app_-n-root width=390 height=700");
+    let out = t.send("!resize 1 app_-n-root width=900 height=700");
+    has(&out, "app_-side-root");
+    has_not(&out, "hidden\"");
+}
+
 #[test]
 fn the_innermost_page_is_in_the_toolbar() {
     let mut t = with_toolbar("showing=content");

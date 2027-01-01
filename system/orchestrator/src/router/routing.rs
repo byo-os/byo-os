@@ -133,7 +133,10 @@ impl Router {
                 return Some((pid, id.clone()));
             }
             queue.extend(obj.expansion.iter().flat_map(|e| &e.roots));
-            queue.extend(&obj.children);
+            // What someone has put into the object themselves is something else.
+            if id != qid {
+                queue.extend(&obj.children);
+            }
         }
         None
     }

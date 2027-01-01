@@ -64,6 +64,11 @@ impl List {
                     list.add(theme, folders.iter().map(|(f, _)| (f.as_path(), None)));
                 }
             }
+            "md" | "fluent" => {
+                for theme in icons::themes_of_symbols() {
+                    list.add_library(set, theme);
+                }
+            }
             "fd" => {
                 for theme in icons::themes() {
                     list.add_theme(theme, |_| true);
@@ -84,6 +89,32 @@ impl List {
             (!OTHERS.contains(&&*context)).then_some((folder, Some(context)))
         });
         self.add(theme, folders);
+    }
+
+    /// The names of another library that a theme has something for: what means the same, or what only that has
+    fn add_library(&mut self, set: &str, theme: String) {
+        let folders = icons::symbols(&theme);
+        let ours: HashSet<String> = folders.iter().flat_map(|(f, _)| names_in(f)).collect();
+        let is_there = |name: &String| {
+            let name = name.strip_prefix("sf:");
+            name.is_some_and(|n| ours.contains(n))
+        };
+        let same = byo_symbols::names(set).filter(|(_, others)| others.iter().any(is_there));
+        let mut names: HashSet<String> = same.map(|(name, _)| name.to_owned()).collect();
+        // Any name says where the others are.
+        let own = byo_symbols::file(&format!("{set}:x"));
+        let own = own.as_deref().and_then(|f| Path::new(f).parent());
+        for (folder, _) in &folders {
+            names.extend(own.into_iter().flat_map(|own| names_in(&folder.join(own))));
+        }
+        if names.is_empty() {
+            return;
+        }
+        let at = self.themes.len();
+        for name in names {
+            self.entries.entry(name).or_default().themes.push(at);
+        }
+        self.themes.push(theme);
     }
 
     /// What is in the folders of a theme, each with what it is for
@@ -194,11 +225,18 @@ pub fn about(name: &str) -> Vec<Prop> {
         return answer;
     };
     answer.push(val("found", found));
-    let is_symbol = name.starts_with("sf:");
+    let is_symbol = byo_symbols::is_symbol(name);
     let themes = match is_symbol {
         true => icons::themes_of_symbols(),
         false => icons::themes(),
     };
+    // Symbols that only one library has are in a folder of their own.
+    let own = byo_symbols::file(name);
+    let library = own
+        .as_deref()
+        .and_then(|f| f.rsplit_once('/'))
+        .map(|(l, _)| l);
+    let library = library.filter(|l| file.parent().is_some_and(|f| f.ends_with(l)));
     let mut seen = HashSet::new();
     let mut files = Vec::new();
     for theme in &themes {
@@ -210,6 +248,7 @@ pub fn about(name: &str) -> Vec<Prop> {
             answer.push(val("theme", theme.as_str()));
         }
         for (folder, size) in folders {
+            let folder = library.map_or(folder.clone(), |l| folder.join(l));
             let paths = ["png", "svg"].map(|end| folder.join(format!("{found}.{end}")));
             for path in paths.iter().filter_map(|p| links::file(p)) {
                 if seen.insert(path.clone()) {

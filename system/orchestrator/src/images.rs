@@ -217,7 +217,7 @@ fn share(parts: &[Vec<u8>]) -> Option<Data> {
     })
 }
 
-#[cfg(any(target_os = "linux", target_os = "android"))]
+#[cfg(target_os = "linux")]
 fn memory(data: &[u8]) -> std::io::Result<std::fs::File> {
     use std::io::Write as _;
     use std::os::fd::{AsRawFd as _, FromRawFd as _};
@@ -252,8 +252,8 @@ fn memory(data: &[u8]) -> std::io::Result<std::fs::File> {
     Ok(file)
 }
 
-/// Images are kept as they were sent there.
-#[cfg(not(any(target_os = "linux", target_os = "android", target_os = "macos")))]
+/// Images are kept as they were sent there. Android lets nobody open such memory by a path.
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 fn memory(_: &[u8]) -> std::io::Result<std::fs::File> {
     Err(std::io::ErrorKind::Unsupported.into())
 }
