@@ -9,6 +9,7 @@ use byo::Prop;
 
 use crate::draw::{HEIGHT, Look, Part, quote};
 use crate::{Object, Panel, STEP, is, prop, text};
+use byo_kit::tr;
 
 /// The menu of the button, and the start of the IDs of what is in it
 const MENU: &str = "windows-menu";
@@ -331,12 +332,12 @@ impl<W: Write> Panel<W> {
         };
         let checked = |is_checked: bool| if is_checked { "checked" } else { "" };
         let is_shown = |what| checked(self.manager_says(what));
-        item("show-windows", "Show All Windows", "");
-        item("show-app-windows", "Show Windows of This App", "");
+        item("show-windows", tr!("Show All Windows"), "");
+        item("show-app-windows", tr!("Show Windows of This App"), "");
         let shown = is_shown("desktop-shown");
         item(
             "show-desktop",
-            "Show Desktop",
+            tr!("Show Desktop"),
             &format!("type=checkbox {shown}"),
         );
         item("line-1", "", "type=separator");
@@ -346,13 +347,13 @@ impl<W: Write> Panel<W> {
             let label = text(space, "name");
             item(&name, label, &format!("type=radio {is_current}"));
         }
-        item("new-space", "New Space", "");
+        item("new-space", tr!("New Space"), "");
         if let Some(window) = self.active_window() {
             let is_full = checked(text(window, "mode") == "fullscreen");
             item("line-2", "", "type=separator");
             item(
                 "fullscreen",
-                "Full Screen",
+                tr!("Full Screen"),
                 &format!("type=checkbox {is_full}"),
             );
         }

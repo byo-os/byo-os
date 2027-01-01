@@ -1,0 +1,129 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "초급"
+
+#. How difficult a game is, between Beginner and Expert
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "중급"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "고급"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "게임"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "새 게임"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "물음표"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "최고 기록…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "게임 방법"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "지뢰밭"
+
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Level"
+msgstr "난이도"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "최고 기록"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "사용자 지정 판"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count}초. 이름을 입력하세요."
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "새로운 최고 기록"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "익명"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "높이"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "너비"
+
+#. How many mines there are in the game
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "지뢰"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count}초"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "지뢰가 없는 모든 칸을 여세요. 숫자는 주변 여덟 칸에 있는 지뢰의 수를 나타냅니다. 첫 번째 칸은 항상 안전합니다."
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "칸을 누르면 열립니다. 지뢰가 있다고 생각하는 칸을 오른쪽 클릭하면 깃발이 표시되고, 다시 클릭하면 물음표로 바뀌거나 표시가 없어집니다. 트랙패드에서는 Ctrl 또는 ⌘ 키를 누른 상태로 클릭하세요."
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "숫자 주변에 그 수만큼 깃발이 있으면 숫자를 양쪽 마우스 버튼으로 함께 누르거나, 가운데 버튼으로 클릭하거나, Shift 키를 누른 상태로 클릭하거나, 이중 클릭하여 주변의 나머지 칸을 모두 열 수 있습니다. 깃발이 잘못되어 있으면 게임에서 집니다."
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "터치스크린에서는 칸을 누르면 열리고, 숫자를 누르면 주변 칸이 열리며, 칸을 길게 누르면 깃발이 표시됩니다."
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "왼쪽 숫자판은 아직 깃발을 표시하지 않은 지뢰의 수를, 오른쪽 숫자판은 지난 시간(초)을 표시합니다. 새 게임을 시작하려면 얼굴을 누르세요."
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "키보드: 화살표 키로 이동합니다. 스페이스 바나 Enter 키를 누르면 칸 또는 숫자 주변의 모든 칸이 열리고, F 키를 누르면 칸에 깃발이 표시되며, F2 키를 누르면 새 게임이 시작됩니다."
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "물음표"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "확실하지 않은 칸에 사용합니다"
+
+#~ msgid "Level"
+#~ msgstr "잔량"

@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. The simple mode of the calculator, next to Scientific
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "Básica"
+
+#. The calculator with functions such as sine and logarithm
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "Científica"
+
+#. A mode of the calculator, with binary and hexadecimal numbers
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "Programador"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "Expressão inválida"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "Não é possível dividir por zero"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "Não é um número real"
+
+#. The result of a calculation such as 0 ÷ 0
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "Indefinido"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "Grande demais"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "Somente números inteiros a partir de 0"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "Ângulo grande demais"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "Copiar Cálculo"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "Usar Resultado Selecionado"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "Copiar Resultado Selecionado"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "Limpar Histórico"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "Memória"
+
+#. Shows the number in the memory of the calculator
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "Recuperar"
+
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr "Somar"
+
+#. Subtracts what is shown from the number in the memory
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "Subtrair"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "Histórico"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "Números"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "Graus"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "Radianos"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "Hexadecimal"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "Decimal"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "Octal"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "Binário"
+
+#. Whole numbers that can be negative; nothing to do with signatures
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "Com Sinal"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "Calculadora"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "Modo"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "Não é possível colar isto aqui"
+
+#. Puts the old result into the calculation
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "Usar"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Deg"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

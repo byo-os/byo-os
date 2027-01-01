@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "新增對話…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "附加檔案…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "編輯上一則訊息"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "對話"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "顯示詳細資訊"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "下一個對話"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "上一個對話"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "捲動到結尾"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "聊天"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "新增對話"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} 位成員"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "沒有對話"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "沒有「{text}」的結果"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "草稿：{text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "你"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "訊息會傳送給此群組中的所有人。"
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "向 {person} 打聲招呼。"
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "沒有訊息"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "無法顯示訊息，因為訊息服務未執行。"
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "無法使用"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "未選取對話"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "傳訊息給你的聯絡對象和群組。"
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "加入人員…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "加入人員即可傳訊息給對方。"
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "新訊息"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "訊息已刪除"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "無法取得訊息"
+
+#. Shown at a message that was changed after it was sent
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "已編輯"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "傳送中…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "未儲存"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "不在此裝置上"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} 則新訊息"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "你已不在此群組中。"
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "你無法再傳訊息給 {person}。"
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "編輯訊息"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "回覆 {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "傳訊息給 {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "附加檔案"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "回應"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "傳送給"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "沒有人員"
+
+#: apps/chat/src/draw.rs
+msgctxt "conversation"
+msgid "Start"
+msgstr "開始"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "將它保持在列表頂端"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "關閉它的通知"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "成員"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "在「設定」中顯示群組"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "在「設定」中顯示"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "圖片與檔案"
+
+#: apps/chat/src/draw.rs
+msgctxt "files"
+msgid "None yet"
+msgstr "尚無"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "無法更改訊息"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "無法傳送訊息"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "請先將資料夾壓縮再傳送。"
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "一則訊息最多可包含 20 個檔案。"
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "部分項目無法附加"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "無法打開項目"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "無法打開「檔案」"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "無法打開「裝置」"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "無法儲存檔案"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "回覆"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "加入回應…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "再次傳送"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "也會要求此群組中所有人的裝置刪除它。可能已有人讀過此訊息。此動作無法復原。"
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "也會要求對方的裝置刪除它。對方可能已讀過此訊息。此動作無法復原。"
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "要刪除此訊息嗎？"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "無法加入回應"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "無法更改對話"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "無法刪除訊息"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "取消靜音"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "標示為已讀"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "此功能的服務沒有回應。"
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "無法貼上圖片"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "無法儲存：{error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "你：{text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}、{second}和其他 {count} 人"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} 正在輸入…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} 正在輸入…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "正在等待其他裝置"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "正在等待 {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "已傳送"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "未送達 {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "未送達"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgctxt "state"
+msgid "Read"
+msgstr "已讀"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "{people} 已讀"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "已送達"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "傳送讀取回條"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "關閉後，你也看不到其他人的讀取回條"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "讓其他人知道你正在輸入"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "關閉後，你也看不到其他人是否正在輸入"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "顯示通知"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "自動儲存圖片"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "每張最大 20 MB"
+
+#~ msgid "Start"
+#~ msgstr "開始"
+
+#~ msgid "None yet"
+#~ msgstr "尚無"
+
+#~ msgid "Read"
+#~ msgstr "已讀"

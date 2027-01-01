@@ -4,9 +4,10 @@ use byo::Prop;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, trc, trn};
 use byo_scenes::savers::{self, About, Group};
 
-use crate::gallery::{self, Gallery, Of};
+use crate::gallery::{self, Gallery, Of, SCENES};
 use crate::parts::{button, card, link, plain_row, row, select, with_own};
 use crate::settings::Settings;
 
@@ -17,10 +18,15 @@ const RANDOM: &str = "random";
 const SERVICE: &str = "screensaver:all";
 
 fn minutes(value: &str) -> String {
-    let options = "1=After 1 minute\n2=After 2 minutes\n5=After 5 minutes\n10=After 10 minutes\n\
-                   15=After 15 minutes\n20=After 20 minutes\n30=After 30 minutes\n60=After 1 hour\n\
-                   120=After 2 hours\n0=Never";
-    with_own(options, value, || format!("After {value} minutes"))
+    let after = |minutes: u32| match minutes {
+        60.. if minutes % 60 == 0 => {
+            trn!("After {count} hour", "After {count} hours", minutes / 60)
+        }
+        _ => trn!("After {count} minute", "After {count} minutes", minutes),
+    };
+    let options = [1, 2, 5, 10, 15, 20, 30, 60, 120].map(|m| format!("{m}={}\n", after(m)));
+    let options = format!("{}0={}", options.concat(), tr!("Never"));
+    with_own(&options, value, || after(value.parse().unwrap_or(0)))
 }
 
 fn time_row(id: &str, label: &str, note: &str, key: &str, settings: &Settings, page: &mut Page) {
@@ -32,20 +38,21 @@ fn time_row(id: &str, label: &str, note: &str, key: &str, settings: &Settings, p
 
 /// What is on the page “Power”. Only with a battery, there are two times.
 pub fn draw_sleep(settings: &Settings, has_battery: bool, page: &mut Page) {
-    let note = "When the computer isn’t in use. Videos and presentations keep it awake.";
-    byo_kit::form::card_with_note("sleep", "Display and Sleep", note, page, |page| {
+    let note = tr!("When the computer isn’t in use. Videos and presentations keep it awake.");
+    byo_kit::form::card_with_note("sleep", tr!("Display and Sleep"), note, page, |page| {
         let time = |id: &str, label: &str, key: &str, page: &mut Page| {
             time_row(id, label, "", key, settings, page);
         };
         let key = "screensaver-display-off";
-        time("display-off-r", "Turn the display off", key, page);
+        time("display-off-r", tr!("Turn the display off"), key, page);
         if has_battery {
             let key = "screensaver-sleep-battery";
-            time("sleep-battery-r", "Sleep on battery power", key, page);
+            time("sleep-battery-r", tr!("Sleep on battery power"), key, page);
         }
         let label = match has_battery {
-            true => "Sleep when plugged in",
-            false => "Sleep",
+            true => tr!("Sleep when plugged in"),
+            // Translators: A label for how long it takes until the computer sleeps
+            false => trc!("noun", "Sleep"),
         };
         time("sleep-power-r", label, "screensaver-sleep-power", page);
     });
@@ -69,20 +76,22 @@ pub fn draw(settings: &Settings, gallery: &Gallery, theme: Option<(&str, &str)>,
                 page.put("screensaver-view", "saver-live", &props);
                 let class = "flex-1 min-w-[140px] flex flex-col items-start gap-2";
                 page.view("saver-side", class, |page| {
-                    let label = chosen.map_or("Random", |a| a.label);
-                    let note = chosen.map_or("Another one each time.", |a| a.note);
+                    // Translators: A different screen saver each time
+                    let label = chosen.map_or(tr!("Random"), |a| SCENES.of(a.label));
+                    let note = chosen.map_or(tr!("Another one each time."), |a| SCENES.of(a.note));
                     page.text(
                         "saver-name",
                         label,
                         "text-base font-semibold skin-form-label",
                     );
                     page.text("saver-note", note, "text-sm skin-form-note");
-                    button("saver-start", "Start Now", "default", page);
+                    button("saver-start", tr!("Start Now"), "default", page);
                 });
             });
         });
         if id == "message" {
-            row("saver-text-r", "Message", "", page, |page| {
+            // Translators: The text that a screen saver shows. A noun
+            row("saver-text-r", tr!("Message"), "", page, |page| {
                 let props = [
                     val("value", settings.get("screensaver-text")),
                     val("placeholder", "BYO/OS"),
@@ -95,38 +104,44 @@ pub fn draw(settings: &Settings, gallery: &Gallery, theme: Option<(&str, &str)>,
         if id == "pictures" {
             let folder = settings.get("screensaver-folder");
             let note = match folder {
-                "" => "Pictures",
+                "" => tr!("Pictures"),
                 folder => folder
                     .trim_end_matches('/')
                     .rsplit('/')
                     .next()
                     .unwrap_or(folder),
             };
-            row("saver-folder-r", "Folder", note, page, |page| {
-                button("saver-folder", "Choose Folder…", "default", page);
+            row("saver-folder-r", tr!("Folder"), note, page, |page| {
+                button("saver-folder", tr!("Choose Folder…"), "default", page);
             });
         }
-        let note = "When the computer isn’t in use";
+        let note = tr!("When the computer isn’t in use");
         time_row(
             "saver-after-r",
-            "Start",
+            // Translators: A label for how long it takes until the screen saver starts
+            trc!("noun", "Start"),
             note,
             "screensaver-after",
             settings,
             page,
         );
         let icons = "sf:battery.100 fd:battery";
-        link("power", icons, "Display and Sleep", "", page);
+        link("power", icons, tr!("Display and Sleep"), "", page);
     });
     let look = (settings, gallery);
     if let Some((id, name)) = theme {
         let all: Vec<_> = savers::all().filter(|a| a.themes.contains(&id)).collect();
-        draw_group(("theme", &format!("Matches {name}")), &all, look, page);
+        draw_group(
+            ("theme", &tr!("Matches {theme}", theme = name)),
+            &all,
+            look,
+            page,
+        );
     }
     for group in Group::ALL {
         let all: Vec<_> = savers::all().filter(|a| a.group == group).collect();
         let name = format!("{group:?}").to_lowercase();
-        draw_group((&name, group.label()), &all, look, page);
+        draw_group((&name, SCENES.of(group.label())), &all, look, page);
     }
 }
 
@@ -159,13 +174,13 @@ fn draw_group(
                         ];
                         page.put("icon", &format!("{id}-icon"), &icon);
                     });
-                    gallery::name(id, "Random", chosen == RANDOM, page);
+                    gallery::name(id, tr!("Random"), chosen == RANDOM, page);
                 });
             }
             for about in all {
                 let id = format!("saver-pick-{name}-{}", about.id);
                 let of = Of::Saver(about.id);
-                gallery.tile(&id, &of, about.label, chosen == about.id, page);
+                gallery.tile(&id, &of, SCENES.of(about.label), chosen == about.id, page);
             }
         });
     });
@@ -186,7 +201,7 @@ pub fn event(
         ("press", "saver-folder") => {
             let props = [
                 val("mode", "folder"),
-                val("title", "Choose Folder"),
+                val("title", tr!("Choose Folder")),
                 val("parent", "settings"),
             ];
             out.batch(|em| em.upsert("file-dialog", "file-saver", &props));

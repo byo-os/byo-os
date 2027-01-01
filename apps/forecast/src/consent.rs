@@ -6,6 +6,7 @@
 
 use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
+use byo_kit::{tr, trc};
 
 use super::APP;
 
@@ -25,15 +26,6 @@ pub struct Consent {
     pub shows_more: bool,
 }
 
-/// Who runs those that are used if nobody has set something else
-fn who(host: &str) -> &'static str {
-    match host {
-        "nominatim.openstreetmap.org" => ", a server of the OpenStreetMap Foundation",
-        "api.met.no" => ", a server of the Norwegian Meteorological Institute",
-        _ => "",
-    }
-}
-
 impl Consent {
     /// What `byo-weather` calls it
     pub fn what(&self) -> &'static str {
@@ -45,47 +37,64 @@ impl Consent {
 
     fn title(&self) -> &'static str {
         match self.about {
-            About::Search(_) => "Search online?",
-            About::Forecast(_) => "Get forecasts online?",
+            About::Search(_) => tr!("Search online?"),
+            About::Forecast(_) => tr!("Get forecasts online?"),
         }
     }
 
     fn text(&self) -> String {
-        let what = match &self.about {
-            About::Search(text) => {
-                format!(
-                    "Your search text “{}” and your IP address are",
-                    cut(text, 60)
-                )
-            }
-            About::Forecast(place) => format!(
-                "The location of {}, rounded to about a kilometer, and your IP address are",
-                cut(place, 60)
+        let host = &self.host;
+        // Who runs those that are used if nobody has set something else
+        match (&self.about, &**host) {
+            (About::Search(text), "nominatim.openstreetmap.org") => tr!(
+                "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap \
+                 Foundation. Nothing is sent until you agree.",
+                text = cut(text, 60),
+                host
             ),
-        };
-        let (host, who) = (&self.host, who(&self.host));
-        format!("{what} sent to {host}{who}. Nothing is sent until you agree.")
+            (About::Search(text), _) => tr!(
+                "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree.",
+                text = cut(text, 60),
+                host
+            ),
+            (About::Forecast(place), "api.met.no") => tr!(
+                "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a \
+                 server of the Norwegian Meteorological Institute. Nothing is sent until you agree.",
+                place = cut(place, 60),
+                host
+            ),
+            (About::Forecast(place), _) => tr!(
+                "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. \
+                 Nothing is sent until you agree.",
+                place = cut(place, 60),
+                host
+            ),
+        }
     }
 
     fn more(&self) -> &'static str {
         match self.about {
             About::Search(_) => {
-                "If you agree, this server also receives your later searches. Each request includes \
+                tr!(
+                    "If you agree, this server also receives your later searches. Each request includes \
                  the languages you read and the name of this app. Nothing is sent while you type."
+                )
             }
             About::Forecast(_) => {
-                "If you agree, forecasts are requested from this server for each place while it’s \
+                tr!(
+                    "If you agree, forecasts are requested from this server for each place while it’s \
                  shown here or in the menu bar, at most every half hour. Requests include the name \
                  of this app. The names of your places aren’t sent, and your own location isn’t \
                  looked up."
+                )
             }
         }
     }
 
     fn yes(&self) -> &'static str {
         match self.about {
-            About::Search(_) => "Search",
-            About::Forecast(_) => "Get Forecast",
+            About::Search(_) => trc!("button", "Search"),
+            About::Forecast(_) => tr!("Get Forecast"),
         }
     }
 

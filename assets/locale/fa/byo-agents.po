@@ -1,0 +1,592 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "نشست جدید…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "نشست جدید در همین پوشه"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "نمایش نشست‌های پیشین"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "پیوست کردن پرونده…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "برداشتن از فهرست"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "رونوشت آخرین پاسخ"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "رونوشت گفتگو"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "چسباندن تصویر یا پرونده"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "یافتن نشست…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "نشست"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "رفتن به نشست منتظر"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "نشست بعدی"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "نشست قبلی"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "پیمایش به انتها"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "عامل"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "افزودن عامل…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "افزودن از مخزن…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "مدیریت عامل‌ها"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "نمایش افکار"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "عامل‌ها"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "نشست جدید"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} در {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "نشست‌های پیشین"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "در انتظار شما"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "در حال کار…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "در حال شروع…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "نیازمند ورود"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "پایان‌یافته"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr "انجام شد"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "نمایش موارد پیشین"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "شروع نشست"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "عامل‌هایی مانند Claude Code و Codex روی پرونده‌های یک پوشه کار می‌کنند."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "پس از پایان کار عامل فرستاده می‌شود: {first}"
+msgstr[1] "{count} پیام پس از پایان کار عامل فرستاده می‌شود. بعدی: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "پیام به {name}. برای افزودن پرونده، @ را تایپ کنید"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "پیوست کردن پرونده"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} از {total}"
+
+#. Sends the message as soon as the agent has finished what it is doing
+#: apps/agents/src/draw.rs
+msgctxt "button"
+msgid "Queue"
+msgstr "افزودن به صف"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "افزودن عامل"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "افزودن از مخزن"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "باز کردن پیوند"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} بارگیری خواهد شد."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "یا {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} نصب نیست."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "انتخاب عامل"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "عامل می‌تواند پرونده‌های این پوشه را بخواند و تغییر دهد، و برنامه اجرا کند."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "اطلاعات کمتر"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "شروع"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "عامل"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} منتظر است. اگر پنجره‌ای از مرورگر باز شد، آنجا ادامه دهید."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} خودش ورود را انجام می‌دهد و آنچه را لازم دارد ذخیره می‌کند. این برنامه هرگز گذرواژه یا کلید شما را نمی‌بیند."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "این عامل نمی‌گوید چگونه باید وارد شد. برای ورود، یک بار آن را در پایانه اجرا کنید."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "بدون آرگومان"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "در پایانه: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "در پایانه: {command}، با {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "هر برنامه‌ای را که از Agent Client Protocol روی stdin و stdout پشتیبانی می‌کند اضافه کنید. فرمان آن باید در وبگاهش آمده باشد."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "فرمان، مانند my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "متغیرهای محیطی، مانند NAME=value، هر کدام در یک خط"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "از مخزن…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "عامل‌های مخزن Agent Client Protocol. اشخاص ثالث آن‌ها را ساخته‌اند و کسی در BYO/OS آن‌ها را بررسی نکرده است. وقتی شروعشان کنید بارگیری می‌شوند."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "در حال بارگیری فهرست…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "نمی‌توان فهرست را بارگیری کرد: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "هنگام شروع بارگیری می‌شود"
+
+#. The state of an agent, which is a program
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "نصب‌شده"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "نصب‌نشده"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "این پیوند را عامل نوشته است. به این نشانی می‌رود:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "این پیوند را عامل نوشته است. وبگاه نیست، بنابراین فقط می‌توانید از آن رونوشت بگیرید:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "خدمت عامل‌ها در حال اجرا نیست"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "انتخاب پوشه"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "این پوشه وجود ندارد"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "این کار انجام نشد"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "خدمت عامل‌ها پاسخ نداد."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "انتخاب پوشه برای عامل"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "آخرین استفاده"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "نشست‌های جدید"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "عامل"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "نمایش افکار عامل"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "اعلان هنگام پایان کار یا انتظار عامل"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "فقط اگر نشست آن دیده نشود"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "{count} خط دیگر"
+msgstr[1] "{count} خط دیگر"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "نمی‌توان این تصویر را نمایش داد ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "جدید، {count} خط"
+msgstr[1] "جدید، {count} خط"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "خط {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "{count} خط دیگر در اینجا نمایش داده نمی‌شود"
+msgstr[1] "{count} خط دیگر در اینجا نمایش داده نمی‌شود"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "خروجی پایانه دیگر در دسترس نیست"
+
+#: apps/agents/src/stage.rs
+msgctxt "process"
+msgid "Finished"
+msgstr "پایان یافت"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "با وضعیت {code} پایان یافت"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "با سیگنال {signal} پایان یافت"
+
+#. The state of a step that hasn’t begun yet
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "در انتظار"
+
+#. The state of a command or tool of an agent
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "در حال اجرا"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "ناموفق"
+
+#. Someone has stopped this step
+#: apps/agents/src/stage.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "متوقف شد"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "چیزی"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "با {name}"
+
+#. What the agent has thought before it answered
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "افکار"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} ثانیه)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} دقیقه)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "این نشست بسته است"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "این نشست هنوز شروع نشده است"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "در حال شروع {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "اگر نصب نباشد، ابتدا بارگیری می‌شود که ممکن است کمی طول بکشد."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "در حال توقف {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} در انتظار پاسخ شماست"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} در حال کار است…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "برای ادامه، وارد {name} شوید"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "راه‌اندازی دوباره"
+
+#. The steps that an agent is going to take. A noun
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "برنامهٔ کار"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "برنامهٔ کار، {done} از {total} انجام شد"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "به {name} اجازهٔ اجرای فرمان داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "به {name} اجازهٔ خواندن داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "به {name} اجازهٔ ایجاد تغییر داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "به {name} اجازهٔ حذف داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "به {name} اجازهٔ انتقال داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "به {name} اجازهٔ جستجو داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "به {name} اجازهٔ اجرای کد داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "به {name} اجازهٔ دسترسی به شبکه داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "به {name} اجازهٔ رفتن به حالتی دیگر داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "به {name} اجازهٔ استفاده از ابزار داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "به {name} اجازهٔ خواندن پرونده‌ای بیرون از پوشه‌اش داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "به {name} اجازهٔ تغییر پرونده‌ای که کارهای مجاز برنامه‌ها را تعیین می‌کند داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "به {name} اجازهٔ تغییر پرونده‌ای بیرون از پوشه‌اش داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} پرسشی دارد"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "به {name} اجازهٔ باز کردن وبگاه داده شود؟"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "فرمان"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "توضیح عامل"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "پیوند"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}، از خط {line}"
+
+#. Which lines of a file an agent wants to read
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "خط‌ها"
+
+#. An environment variable of a program
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "متغیر"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (اختیاری)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "اجازه در «{folder}» برای این نشست"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "اجازهٔ پرونده برای این نشست"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "اجازهٔ فرمان برای این نشست"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "رد کردن"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "باز کردن در مرورگر"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "باز نشود"
+
+#. Questions of the agent that come after this one
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} مورد دیگر"
+msgstr[1] "{count} مورد دیگر"
+
+#~ msgid "Queue"
+#~ msgstr "افزودن به صف"
+
+#~ msgid "Finished"
+#~ msgstr "تمام شد"
+
+#~ msgid "Stopped"
+#~ msgstr "متوقف شد"

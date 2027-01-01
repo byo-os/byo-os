@@ -1,0 +1,350 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Jour entier"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Événement"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Aucun événement"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Ouvrir Calendrier"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} h"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "Chargée dans {time}"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "En charge"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Complètement chargée"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Branchée, pas en charge"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "Reste {time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "Sur batterie"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "Connexion à {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Ne pas déranger"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "Toujours afficher le clavier"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Économie d’énergie"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Équilibré"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "Performances"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "Une caméra est en cours d’utilisation"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "« {name} » est en cours d’utilisation"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Aucune notification"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Aucune lecture"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Application"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Menu"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "Menus de {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Mode sombre"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Silencieux"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Rotation"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Paysage"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Capture d’écran"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Enregistrer"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Suspendre l’activité"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Redémarrer…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Éteindre…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Fermer la session…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "À propos de cet ordinateur"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Forcer à quitter…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "Verrouiller l’écran"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "Redémarrer l’ordinateur ?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Toutes les apps vont se fermer. Les modifications non enregistrées seront perdues."
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Redémarrer"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "Éteindre l’ordinateur ?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Éteindre"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Fermer la session ?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Fermer la session"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "Installer {system}…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "Tous les fichiers et réglages de cette session seront perdus."
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Forcer à quitter"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Si une app ne répond pas, sélectionnez-la et choisissez Forcer à quitter."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (ne répond pas)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Terminé"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} sur {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} sur {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "en pause"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "en attente"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Aucune tâche"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Ouvrir le Gestionnaire des tâches"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Lecture en cours"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Tâches"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Espaces de travail"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Fenêtres"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Réglages rapides"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "Activités en direct"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Météo"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Méthode de saisie"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Ouvrir Météo"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Min. {low}, max. {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Mis à jour : {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Afficher toutes les fenêtres"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Afficher les fenêtres de cette app"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Afficher le bureau"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Nouvel espace"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Plein écran"
+
+#~ msgid "Restart"
+#~ msgstr "Redémarrer"
+
+#~ msgid "Balanced"
+#~ msgstr "Équilibré"
+
+#~ msgid "Performance"
+#~ msgstr "Performances"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Verrouiller l’écran"

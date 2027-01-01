@@ -1,0 +1,409 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "Ansehen"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "Hinzufügen"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "Ändern"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "Du kannst ihn öffnen und Dateien hinzufügen"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "Du kannst ihn öffnen und ändern"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "Du kannst ihn öffnen"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "deinen Geräten"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "Mit {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "Auf „{device}“"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} Konflikt"
+msgstr[1] "{count} Konflikte"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "Wird vorbereitet …"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "Warten auf eine Verbindung"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "Alle mit dem Link können Dateien senden"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "Alle mit dem Link können ihn laden"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "{count} Datei empfangen"
+msgstr[1] "{count} Dateien empfangen"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "Link kopieren"
+
+#. Ends a link that others can use to get or send files
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "Stoppen …"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "Der Dienst für geteilte Ordner läuft nicht"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "Auf diesem Gerät"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "Personen, Gruppen und deine anderen Geräte können ihn öffnen oder eine Kopie behalten, die immer aktuell ist."
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "Ordner teilen"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "Auf anderen Geräten"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "Du kannst ihren Inhalt nicht lesen."
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "Für andere gespeichert"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "Für Personen ohne verbundenes Gerät. Ein Link lässt sich in jedem Browser öffnen."
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "Links"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "Dateien von jemandem erhalten"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "Dateien anfordern …"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "In der Nähe"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "Telefone und Computer in diesem Netzwerk mit der App LocalSend können Dateien senden. Du wirst immer gefragt."
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "Von LocalSend empfangen"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "Alle, mit denen du verbunden bist, haben diesen Ordner bereits."
+
+#: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr "Teilen"
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "Noch nicht geteilt"
+
+#. A label for the people and devices that a folder is shared with
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "Mit"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "Alle geteilten Ordner"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "Geteilt mit"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "Die Dateien sind auch ohne Verbindung da und belegen Platz auf diesem Gerät."
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "Auf diesem Gerät behalten"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "Auf diesem Gerät behalten"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "Nicht mehr teilen …"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "Nicht mehr aktualisieren …"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "Aktualisierung pausieren"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "Zwei Geräte, die ein Repository gleichzeitig verwenden, können es beschädigen."
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "Git-Repositorys einbeziehen"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "Sie wurden auf zwei Geräten gleichzeitig geändert. Behalte die gewünschte Version und lösche die andere."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "{count} Datei mit zwei Versionen"
+msgstr[1] "{count} Dateien mit zwei Versionen"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "Repositorys, Datenbanken und virtuelle Maschinen zu kopieren, während sie verwendet werden, würde sie beschädigen."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} Objekt nicht aktualisiert"
+msgstr[1] "{count} Objekte nicht aktualisiert"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "Ordner mit sehr vielen Dateien zu aktualisieren, ist langsam."
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "Viele Dateien"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "Dateien mit zwei Versionen"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "Nicht aktualisiert"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "Keine Dateien"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "Jemand, den du kennst, kann eine Kopie speichern, die nur du lesen kannst. Speichere das Wiederherstellungsblatt, da ohne das Blatt niemand die Kopie öffnen kann, wenn du deine Geräte verlierst."
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "Verschlüsselte Kopien (Beta)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "Wiederherstellungsblatt …"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "Um Speicherung bitten"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "Der Ordner konnte nicht geteilt werden"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "Der Ordner kann nicht auf diesem Gerät behalten werden"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "Die Dateien können nicht angezeigt werden"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "Das Wiederherstellungsblatt kann nicht angezeigt werden"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "Der Dienst für geteilte Ordner läuft nicht."
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "Wiederherstellungsblatt für „{name}“"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "Der Ordner wird weiterhin geteilt"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "Der Ordner wird weiterhin auf diesem Gerät behalten"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "Die verschlüsselte Kopie konnte nicht entfernt werden"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "Wiederherstellungsblatt für {name}.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "Wiederherstellungsblatt speichern"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "Das Wiederherstellungsblatt konnte nicht gespeichert werden"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "Der Ordner konnte nicht pausiert werden"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "Das konnte nicht geändert werden"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "{name} nicht mehr mit einem Link teilen?"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "Der Link funktioniert nicht mehr, auch nicht für Personen, die ihn bereits haben."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "Nicht mehr teilen"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "Ordner teilen"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "Auswählen"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "Die verschlüsselte Kopie konnte nicht hinzugefügt werden"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "Verschlüsselte Kopie auf „{device}“ entfernen?"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "Dieser Ordner kann dann nicht mehr von dort wiederhergestellt werden. Seine Dateien auf deinen Geräten bleiben."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "„{name}“ nicht mehr teilen?"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "Der Ordner bleibt auf diesem Gerät. Kopien auf anderen Geräten bleiben dort, werden aber nicht mehr aktualisiert."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "„{name}“ auf diesem Gerät nicht mehr aktualisieren?"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "Die Dateien bleiben auf diesem Gerät, werden aber nicht mehr aktualisiert."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "Nicht mehr aktualisieren"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "Verschlüsselte Kopie für „{name}“ löschen?"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "Wenn die Person, der sie gehört, keine andere Kopie hat, sind die Dateien verloren. Das kann nicht rückgängig gemacht werden."
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "Der Ordner konnte nicht geöffnet werden"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "Ein entferntes Gerät"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "Deine Geräte"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "Nicht mehr verbunden"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (Kinder)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (Erwachsene)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (Organisatoren)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (Administratoren)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (Mitglieder)"

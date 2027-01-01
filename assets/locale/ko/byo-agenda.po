@@ -1,0 +1,314 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "새 이벤트"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "새 캘린더"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "이벤트 삭제"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "일"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "주"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "월"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "파란색"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "청록색"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "초록색"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "금색"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "주황색"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "빨간색"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "분홍색"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "보라색"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "캘린더"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "탐색"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "보기"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "캘린더"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "이벤트"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "이 이벤트만"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "이후 이벤트 포함"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "모두"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "위치"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "하루 종일"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "시작"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "종료"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "반복"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "종료일"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "날짜 또는 ‘{example}’"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "알림"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "이벤트 당일"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1일 전"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1주 전"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "이벤트 시간"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5분 전"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10분 전"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30분 전"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1시간 전"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "링크"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "메모"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "이벤트 없음"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count}개 더 보기"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "캘린더 서비스가 실행 중이 아니거나 캘린더 앱에 사용 권한이 없습니다."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "이 캘린더를 변경할 권한이 없습니다."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "월요일"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "토요일"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "일요일"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15분"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30분"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45분"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1시간"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1시간 30분"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2시간"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "기본 보기"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "주의 시작 요일"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "새 이벤트"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "길이"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "하루 종일 이벤트에는 적용되지 않습니다"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "매일"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "평일마다"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "매주"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "2주마다"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "매월"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "매년"
+
+#~ msgid "Notes"
+#~ msgstr "메모"
+
+#~ msgid "View"
+#~ msgstr "보기"
+
+#~ msgid "Repeat"
+#~ msgstr "반복"
+
+#~ msgid "Only this"
+#~ msgstr "이 이벤트만"
+
+#~ msgid "Future"
+#~ msgstr "이후 이벤트"

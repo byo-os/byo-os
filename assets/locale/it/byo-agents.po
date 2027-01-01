@@ -1,0 +1,592 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "Nuova sessione…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "Nuova sessione nella stessa cartella"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "Mostra sessioni precedenti"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "Allega file…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "Rimuovi dall’elenco"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "Copia ultima risposta"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "Copia conversazione"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "Incolla immagine o file"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "Trova sessione…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "Sessione"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "Vai alla sessione in attesa"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "Sessione successiva"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "Sessione precedente"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "Scorri alla fine"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "Agente"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "Aggiungi agente…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "Aggiungi dal registro…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "Gestisci agenti"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "Mostra ragionamento"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "Agenti"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "Nuova sessione"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} in {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "Sessioni precedenti"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "In attesa di una tua risposta"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "Al lavoro…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "Avvio in corso…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "Accesso richiesto"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "Terminata"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Completato"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "Mostra precedenti"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "Inizia una sessione"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Agenti come Claude Code e Codex lavorano sui file di una cartella."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "Verrà inviato quando l’agente avrà terminato: {first}"
+msgstr[1] "{count} messaggi verranno inviati quando l’agente avrà terminato. Prossimo: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "Scrivi a {name}. Digita @ per aggiungere file"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "Allega file"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} di {total}"
+
+#. Sends the message as soon as the agent has finished what it is doing
+#: apps/agents/src/draw.rs
+msgctxt "button"
+msgid "Queue"
+msgstr "Metti in coda"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "Aggiungi agente"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "Aggiungi dal registro"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "Apri link"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} verrà scaricato."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "oppure {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} non è installato."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "Scegli un agente"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "L’agente può leggere e modificare i file in questa cartella ed eseguire programmi."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "Meno informazioni"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "Avvia"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "L’agente"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} è in attesa. Se si è aperta una finestra del browser, continua lì."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} gestisce l’accesso in autonomia e conserva ciò che gli serve. Questa app non vede mai la tua password o chiave."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "Questo agente non indica come accedere. Eseguilo una volta in un terminale per accedere."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "nessun argomento"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "In un terminale: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "In un terminale: {command}, con {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Aggiungi qualsiasi programma che supporti l’Agent Client Protocol tramite stdin e stdout. Il comando dovrebbe essere indicato sul suo sito web."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "Comando, ad esempio mio-agente --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "Variabili d’ambiente, ad esempio NOME=valore, una per riga"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "Dal registro…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agenti dal registro dell’Agent Client Protocol. Sono creati da terze parti e nessuno in BYO/OS li ha esaminati. Vengono scaricati quando li avvii."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "Caricamento dell’elenco…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "Impossibile caricare l’elenco: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "Scaricato all’avvio"
+
+#. The state of an agent, which is a program
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "Installato"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "Non installato"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "Questo link è stato scritto dall’agente. Porta a:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "Questo link è stato scritto dall’agente. Non è un sito web, quindi puoi solo copiarlo:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "Il servizio per gli agenti non è in esecuzione"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "Scegli una cartella"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "Questa cartella non esiste"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "Impossibile eseguire l’operazione"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "Il servizio per gli agenti non ha risposto."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "Scegli una cartella per l’agente"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "Ultimo usato"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "Nuove sessioni"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "Agente"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "Mostra il ragionamento dell’agente"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "Avvisa quando un agente ha terminato o è in attesa"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "Solo se la sua sessione non è visibile"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "{count} altra riga"
+msgstr[1] "Altre {count} righe"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "Impossibile mostrare questa immagine ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "Nuovo, {count} riga"
+msgstr[1] "Nuovo, {count} righe"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "Riga {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "{count} altra riga non è mostrata qui"
+msgstr[1] "Altre {count} righe non sono mostrate qui"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "L’output del terminale non è più disponibile"
+
+#: apps/agents/src/stage.rs
+msgctxt "process"
+msgid "Finished"
+msgstr "Terminato"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "Terminato con stato {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "Terminato dal segnale {signal}"
+
+#. The state of a step that hasn’t begun yet
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "In attesa"
+
+#. The state of a command or tool of an agent
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "In esecuzione"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "Non riuscito"
+
+#. Someone has stopped this step
+#: apps/agents/src/stage.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "Interrotto"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "Qualcosa"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "Con {name}"
+
+#. What the agent has thought before it answered
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "Ragionamento"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} s)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} min)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "Questa sessione è chiusa"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "Questa sessione non è ancora iniziata"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "Avvio di {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "Se non è installato, viene prima scaricato. L’operazione può richiedere del tempo."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "Interruzione di {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} attende la tua risposta"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} è al lavoro…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "Accedi a {name} per continuare"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "Riavvia"
+
+#. The steps that an agent is going to take. A noun
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "Piano"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "Piano, {done} di {total} completati"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "Consentire a {name} di eseguire un comando?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "Consentire a {name} di leggere qualcosa?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "Consentire a {name} di apportare modifiche?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "Consentire a {name} di eliminare qualcosa?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "Consentire a {name} di spostare qualcosa?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "Consentire a {name} di cercare qualcosa?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "Consentire a {name} di eseguire codice?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "Consentire a {name} di accedere alla rete?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "Consentire a {name} di passare a un’altra modalità?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "Consentire a {name} di usare uno strumento?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "Consentire a {name} di leggere un file fuori dalla sua cartella?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "Consentire a {name} di modificare un file che controlla ciò che i programmi possono fare?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "Consentire a {name} di modificare un file fuori dalla sua cartella?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} ha una domanda"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "Consentire a {name} di aprire un sito web?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "Comando"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "Descrizione dell’agente"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "Link"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, dalla riga {line}"
+
+#. Which lines of a file an agent wants to read
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "Righe"
+
+#. An environment variable of a program
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "Variabile"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (facoltativo)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "Consenti in “{folder}” per questa sessione"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "Consenti file per questa sessione"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "Consenti comando per questa sessione"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "Rifiuta"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "Apri nel browser"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "Non aprire"
+
+#. Questions of the agent that come after this one
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} altro"
+msgstr[1] "Altri {count}"
+
+#~ msgid "Queue"
+#~ msgstr "Accoda"
+
+#~ msgid "Finished"
+#~ msgstr "Terminato"
+
+#~ msgid "Stopped"
+#~ msgstr "Interrotto"

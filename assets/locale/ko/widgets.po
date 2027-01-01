@@ -1,0 +1,372 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The name of a widget
+#: services/widgets/widgets/backup.toml
+msgid "Backup"
+msgstr "백업"
+
+#. What a widget shows
+#: services/widgets/widgets/backup.toml
+msgid "When files were backed up the last time."
+msgstr "파일을 마지막으로 백업한 시간."
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "How full the battery is, and how long it lasts."
+msgstr "배터리 잔량과 남은 사용 시간."
+
+#. The name of a widget
+#: services/widgets/widgets/battery.toml
+msgid "Batteries"
+msgstr "배터리"
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "The batteries of this computer, headphones, mice and keyboards."
+msgstr "이 컴퓨터, 헤드폰, 마우스 및 키보드의 배터리."
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Month"
+msgstr "월"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "The days of this month. The large one also shows when there are events."
+msgstr "이번 달의 날짜. 큰 위젯에는 이벤트가 있는 날도 표시됩니다."
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Up Next"
+msgstr "다음 일정"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "Today, and the next events in your calendars."
+msgstr "오늘 날짜와 캘린더의 다음 이벤트."
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Reminders"
+msgstr "미리 알림"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "What is due. Click a circle to complete a reminder."
+msgstr "마감일이 된 미리 알림. 원을 클릭하면 완료로 표시됩니다."
+
+#. The name of a widget
+#: services/widgets/widgets/capture.toml
+msgid "Screenshot"
+msgstr "스크린샷"
+
+#. What a widget shows
+#: services/widgets/widgets/capture.toml
+msgid "Take a picture or a video of the screen."
+msgstr "화면의 사진이나 동영상을 찍습니다."
+
+#. The name of a widget
+#: services/widgets/widgets/clipboard.toml
+msgid "Clipboard"
+msgstr "클립보드"
+
+#. What a widget shows
+#: services/widgets/widgets/clipboard.toml
+msgid "What was copied last. Click something to copy it again."
+msgstr "최근에 복사한 항목. 클릭하면 다시 복사됩니다."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Clock"
+msgstr "시계"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "A clock with hands, here or in another city."
+msgstr "이곳이나 다른 도시의 시간을 바늘로 보여 주는 시계."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Digital Clock"
+msgstr "디지털 시계"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in large digits, with the date."
+msgstr "큰 숫자로 표시된 시간과 날짜."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "World Clock"
+msgstr "세계 시계"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in several cities."
+msgstr "여러 도시의 시간."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Year Progress"
+msgstr "올해 진행률"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "How much of the year is over."
+msgstr "올해가 얼마나 지났는지 표시합니다."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Countdown"
+msgstr "카운트다운"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The days until something that you look forward to."
+msgstr "기다리는 날까지 남은 일수."
+
+#. The name of a widget
+#: services/widgets/widgets/controls.toml
+msgid "Quick Controls"
+msgstr "빠른 제어"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "Wi-Fi, Bluetooth, Do Not Disturb and more."
+msgstr "Wi-Fi, Bluetooth, 방해금지 모드 등."
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "The volume, and the brightness of the display."
+msgstr "음량 및 디스플레이 밝기."
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "What this computer is connected to."
+msgstr "이 컴퓨터가 연결된 대상."
+
+#. The name of a widget
+#: services/widgets/widgets/files.toml
+msgid "Recent Files"
+msgstr "최근 파일"
+
+#. What a widget shows
+#: services/widgets/widgets/files.toml
+msgid "The newest files in a folder."
+msgstr "폴더에 있는 최신 파일."
+
+#. The name of a widget
+#: services/widgets/widgets/mail.toml
+msgid "Inbox"
+msgstr "받은 편지함"
+
+#. What a widget shows
+#: services/widgets/widgets/mail.toml
+msgid "How many emails are unread, or the newest ones."
+msgstr "읽지 않은 이메일 수 또는 최신 이메일."
+
+#. The name of a widget
+#: services/widgets/widgets/media.toml
+msgid "Now Playing"
+msgstr "지금 재생 중"
+
+#. What a widget shows
+#: services/widgets/widgets/media.toml
+msgid "What is playing, with buttons to pause and skip."
+msgstr "재생 중인 항목과 일시 정지 및 건너뛰기 버튼."
+
+#. The name of a widget
+#: services/widgets/widgets/messages.toml
+msgid "Messages"
+msgstr "메시지"
+
+#. What a widget shows
+#: services/widgets/widgets/messages.toml
+msgid "How many messages are unread, or the newest conversations."
+msgstr "읽지 않은 메시지 수 또는 최신 대화."
+
+#. The name of a widget
+#: services/widgets/widgets/moon.toml
+msgid "Moon"
+msgstr "달"
+
+#. What a widget shows
+#: services/widgets/widgets/moon.toml
+msgid "What the moon looks like tonight."
+msgstr "오늘 밤 달의 모양."
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Recent Notes"
+msgstr "최근 메모"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "Pinned notes and the newest ones."
+msgstr "고정된 메모와 최신 메모."
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Note"
+msgstr "메모"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "One note, as on paper."
+msgstr "종이에 쓴 것 같은 메모 하나."
+
+#. The name of a widget
+#: services/widgets/widgets/people.toml
+msgid "Birthdays"
+msgstr "생일"
+
+#. What a widget shows
+#: services/widgets/widgets/people.toml
+msgid "Who in your contacts has a birthday soon."
+msgstr "곧 생일을 맞는 연락처."
+
+#. The name of a widget
+#: services/widgets/widgets/photo.toml
+msgid "Photo"
+msgstr "사진"
+
+#. What a widget shows
+#: services/widgets/widgets/photo.toml
+msgid "A photo from a folder, and another one every hour."
+msgstr "폴더에 있는 사진. 한 시간마다 바뀝니다."
+
+#. The name of a widget
+#: services/widgets/widgets/podcasts.toml
+msgid "Episodes"
+msgstr "에피소드"
+
+#. What a widget shows
+#: services/widgets/widgets/podcasts.toml
+msgid "New episodes, and those you have started."
+msgstr "새 에피소드와 듣던 에피소드."
+
+#. The name of a widget
+#: services/widgets/widgets/reader.toml
+msgid "Continue Reading"
+msgstr "이어서 읽기"
+
+#. What a widget shows
+#: services/widgets/widgets/reader.toml
+msgid "The book that you read last, and how far you are."
+msgstr "마지막으로 읽은 책과 읽은 위치."
+
+#. The name of a widget
+#: services/widgets/widgets/shortcuts.toml
+msgid "Apps"
+msgstr "앱"
+
+#. What a widget shows
+#: services/widgets/widgets/shortcuts.toml
+msgid "The apps that you choose."
+msgstr "직접 선택한 앱."
+
+#. The name of a widget
+#: services/widgets/widgets/stocks.toml
+msgid "Stocks"
+msgstr "주식"
+
+#. What a widget shows
+#: services/widgets/widgets/stocks.toml
+msgid "The first prices of your watchlist."
+msgstr "관심 목록에 있는 첫 종목들의 가격."
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "CPU"
+msgstr "CPU"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How busy the processor is."
+msgstr "프로세서 사용률."
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much memory is used."
+msgstr "메모리 사용량."
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "Network Speed"
+msgstr "네트워크 속도"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much is received and sent."
+msgstr "받고 보내는 데이터의 양."
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much space is left on your disks."
+msgstr "디스크에 남은 공간."
+
+#. The name of a widget
+#: services/widgets/widgets/tasks.toml
+msgid "Tasks"
+msgstr "작업"
+
+#. What a widget shows
+#: services/widgets/widgets/tasks.toml
+msgid "What takes a while, such as copying files, and how far it is."
+msgstr "파일 복사처럼 시간이 걸리는 작업과 진행률."
+
+#. The name of a widget
+#: services/widgets/widgets/timer.toml
+msgid "Timer"
+msgstr "타이머"
+
+#. What a widget shows
+#: services/widgets/widgets/timer.toml
+msgid "Start a timer. While it runs, it is also in the menu bar and among the tasks."
+msgstr "타이머를 시작합니다. 실행 중에는 메뉴 막대와 작업에도 표시됩니다."
+
+#. The name of a widget
+#: services/widgets/widgets/wallpaper.toml
+msgid "Wallpaper"
+msgstr "배경화면"
+
+#. What a widget shows
+#: services/widgets/widgets/wallpaper.toml
+msgid "The picture on the desktop, who made it, and a button for another one."
+msgstr "바탕 화면의 그림과 만든 사람, 그리고 다른 그림으로 바꾸는 버튼."
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Weather"
+msgstr "날씨"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "The weather now, and during the next hours and days."
+msgstr "현재 날씨와 앞으로 몇 시간 및 며칠간의 날씨."
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Sunrise and Sunset"
+msgstr "일출 및 일몰"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "When the sun rises and sets, and where it is now."
+msgstr "해가 뜨고 지는 시각과 현재 해의 위치."
+
+#. The name of a widget
+#: services/widgets/widgets/word.toml
+msgid "Word of the Day"
+msgstr "오늘의 단어"
+
+#. What a widget shows
+#: services/widgets/widgets/word.toml
+msgid "A word worth knowing, every day."
+msgstr "알아 두면 좋은 단어를 매일 하나씩."

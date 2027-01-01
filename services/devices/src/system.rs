@@ -1,5 +1,6 @@
 //! What this device says about itself when it is new. People can change the name later.
 
+use byo_kit::tr;
 use byo_link::account::Info;
 use byo_link::plain_name;
 
@@ -16,7 +17,7 @@ fn name() -> String {
         .into_owned();
     let name = name.split('.').next().unwrap_or_default().replace('-', " ");
     match plain_name(&name) {
-        name if name.is_empty() || name == "localhost" => "Computer".into(),
+        name if name.is_empty() || name == "localhost" => tr!("Computer").into(),
         name => name,
     }
 }

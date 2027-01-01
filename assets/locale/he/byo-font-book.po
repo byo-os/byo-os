@@ -1,0 +1,572 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts…"
+msgstr "התקנת גופנים…"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Opened Fonts"
+msgstr "התקנת הגופנים הפתוחים"
+
+#: apps/font-book/src/draw.rs
+msgid "Copy Character"
+msgstr "העתקת התו"
+
+#: apps/font-book/src/draw.rs
+msgid "Disable or Enable"
+msgstr "השבתה או הפעלה"
+
+#. A page that shows all letters of a font
+#: apps/font-book/src/draw.rs
+msgid "Specimen"
+msgstr "דוגמה"
+
+#: apps/font-book/src/draw.rs
+msgid "Pangrams"
+msgstr "פנגרמות"
+
+#: apps/font-book/src/draw.rs
+msgid "Characters"
+msgstr "תווים"
+
+#: apps/font-book/src/draw.rs
+msgid "Font Info"
+msgstr "פרטי הגופן"
+
+#: apps/font-book/src/draw.rs
+msgid "Next Pangram"
+msgstr "הפנגרמה הבאה"
+
+#: apps/font-book/src/draw.rs
+msgid "All Fonts"
+msgstr "כל הגופנים"
+
+#: apps/font-book/src/draw.rs
+msgid "My Fonts"
+msgstr "הגופנים שלי"
+
+#: apps/font-book/src/draw.rs
+msgid "Recently Added"
+msgstr "נוספו לאחרונה"
+
+#: apps/font-book/src/draw.rs
+msgid "Sans Serif"
+msgstr "ללא תגים"
+
+#: apps/font-book/src/draw.rs
+msgid "Serif"
+msgstr "עם תגים"
+
+#: apps/font-book/src/draw.rs
+msgid "Monospaced"
+msgstr "רוחב קבוע"
+
+#: apps/font-book/src/draw.rs
+msgid "Handwriting"
+msgstr "כתב יד"
+
+#: apps/font-book/src/draw.rs
+msgctxt "font"
+msgid "Display"
+msgstr "גופני כותרת"
+
+#: apps/font-book/src/draw.rs
+msgid "Symbols"
+msgstr "סמלים"
+
+#: apps/font-book/src/draw.rs
+msgid "Aa"
+msgstr "אב"
+
+#: apps/font-book/src/draw.rs
+msgid "Pangram"
+msgstr "פנגרמה"
+
+#: apps/font-book/src/draw.rs
+msgid "Alphabet"
+msgstr "אלפבית"
+
+#: apps/font-book/src/draw.rs
+msgid "Custom text"
+msgstr "טקסט מותאם אישית"
+
+#: apps/font-book/src/draw.rs
+msgid "Info"
+msgstr "מידע"
+
+#: apps/font-book/src/draw.rs
+#: apps/font-book/src/lib.rs
+msgid "Font Book"
+msgstr "ספר הגופנים"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts"
+msgstr "התקנת גופנים"
+
+#: apps/font-book/src/draw.rs
+msgid "Fonts"
+msgstr "גופנים"
+
+#: apps/font-book/src/draw.rs
+msgid "Move “{font}” to the Trash?"
+msgstr "להעביר את ״{font}״ לפח?"
+
+#: apps/font-book/src/draw.rs
+msgid "All of its styles will be moved to the Trash, and apps can’t use this font anymore."
+msgstr "כל הסגנונות שלו יועברו לפח, ויישומים לא יוכלו עוד להשתמש בגופן הזה."
+
+#: apps/font-book/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "תצוגה"
+
+#: apps/font-book/src/draw.rs
+msgid "Smaller"
+msgstr "קטן יותר"
+
+#: apps/font-book/src/draw.rs
+msgid "Larger"
+msgstr "גדול יותר"
+
+#: apps/font-book/src/draw.rs
+msgid "Enable"
+msgstr "הפעלה"
+
+#: apps/font-book/src/draw.rs
+msgid "Disable"
+msgstr "השבתה"
+
+#: apps/font-book/src/draw.rs
+msgid "Languages"
+msgstr "שפות"
+
+#. The text that shows what the fonts look like
+#: apps/font-book/src/draw.rs
+msgid "Sample"
+msgstr "דוגמה"
+
+#: apps/font-book/src/draw.rs
+msgid "Enter sample text"
+msgstr "הזינו טקסט לדוגמה"
+
+#. The state of a font
+#: apps/font-book/src/draw.rs
+msgid "Disabled"
+msgstr "מושבת"
+
+#: apps/font-book/src/draw.rs
+msgid "{count} style"
+msgid_plural "{count} styles"
+msgstr[0] "סגנון אחד"
+msgstr[1] "שני סגנונות"
+msgstr[2] "{count} סגנונות"
+
+#: apps/font-book/src/draw.rs
+msgid "Emoji"
+msgstr "אמוג׳י"
+
+#. A font whose weight and so on can be changed freely
+#: apps/font-book/src/draw.rs
+msgid "variable"
+msgstr "משתנה"
+
+#: apps/font-book/src/draw.rs
+msgid "disabled in all apps"
+msgstr "מושבת בכל היישומים"
+
+#: apps/font-book/src/draw.rs
+msgid "This font is installed"
+msgstr "הגופן הזה מותקן"
+
+#: apps/font-book/src/draw.rs
+msgid "This font isn’t installed"
+msgstr "הגופן הזה אינו מותקן"
+
+#: apps/font-book/src/draw.rs
+msgid "Installing…"
+msgstr "בהתקנה…"
+
+#: apps/font-book/src/draw.rs
+msgid "Install {count} File"
+msgid_plural "Install {count} Files"
+msgstr[0] "התקנת קובץ אחד"
+msgstr[1] "התקנת שני קבצים"
+msgstr[2] "התקנת {count} קבצים"
+
+#: apps/font-book/src/draw.rs
+msgid "No Fonts"
+msgstr "אין גופנים"
+
+#: apps/font-book/src/draw.rs
+msgid "Select a font to preview it"
+msgstr "בחרו גופן כדי לראות תצוגה מקדימה שלו"
+
+#: apps/font-book/src/draw.rs
+msgid "Digits and punctuation"
+msgstr "ספרות וסימני פיסוק"
+
+#: apps/font-book/src/draw.rs
+msgid "Sizes"
+msgstr "גדלים"
+
+#: apps/font-book/src/draw.rs
+msgid "Styles"
+msgstr "סגנונות"
+
+#: apps/font-book/src/draw.rs
+msgid "Default sample"
+msgstr "דוגמת ברירת המחדל"
+
+#: apps/font-book/src/draw.rs
+msgid "Search by name, code or character"
+msgstr "חיפוש לפי שם, קוד או תו"
+
+#: apps/font-book/src/draw.rs
+msgid "Loading characters…"
+msgstr "בטעינת התווים…"
+
+#: apps/font-book/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "תו אחד"
+msgstr[1] "שני תווים"
+msgstr[2] "{count} תווים"
+
+#: apps/font-book/src/draw.rs
+msgid "Unnamed character"
+msgstr "תו ללא שם"
+
+#: apps/font-book/src/draw.rs
+msgid "Glyphs"
+msgstr "גליפים"
+
+#: apps/font-book/src/draw.rs
+msgid "Undo Move to Trash"
+msgstr "ביטול ההעברה לפח"
+
+#: apps/font-book/src/draw.rs
+msgid "Redo Move to Trash"
+msgstr "ביצוע שוב של ההעברה לפח"
+
+#: apps/font-book/src/fonts.rs
+msgid "The fonts can’t be loaded"
+msgstr "לא ניתן לטעון את הגופנים"
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer"
+msgstr "עיצוב"
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer website"
+msgstr "אתר העיצוב"
+
+#: apps/font-book/src/fonts.rs
+msgid "Manufacturer"
+msgstr "יצרן"
+
+#: apps/font-book/src/fonts.rs
+msgid "Website"
+msgstr "אתר אינטרנט"
+
+#: apps/font-book/src/fonts.rs
+msgid "Copyright"
+msgstr "זכויות יוצרים"
+
+#: apps/font-book/src/fonts.rs
+msgid "License"
+msgstr "רישיון"
+
+#: apps/font-book/src/fonts.rs
+msgid "License website"
+msgstr "אתר הרישיון"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Latin"
+msgstr "לטינית"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Greek"
+msgstr "יוונית"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Cyrillic"
+msgstr "קירילית"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Armenian"
+msgstr "ארמנית"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Hebrew"
+msgstr "עברית"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Arabic"
+msgstr "ערבית"
+
+#: apps/font-book/src/fonts.rs
+msgid "Syriac"
+msgstr "סורית"
+
+#: apps/font-book/src/fonts.rs
+msgid "Thaana"
+msgstr "טאנה"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Devanagari"
+msgstr "דוואנגרי"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Bengali"
+msgstr "בנגלית"
+
+#: apps/font-book/src/fonts.rs
+msgid "Gurmukhi"
+msgstr "גורמוקי"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Gujarati"
+msgstr "גוג׳ראטי"
+
+#: apps/font-book/src/fonts.rs
+msgid "Odia"
+msgstr "אודיה"
+
+#: apps/font-book/src/fonts.rs
+msgid "Tamil"
+msgstr "טמילית"
+
+#: apps/font-book/src/fonts.rs
+msgid "Telugu"
+msgstr "טלוגו"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Kannada"
+msgstr "קנאדה"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Malayalam"
+msgstr "מלאיאלאם"
+
+#: apps/font-book/src/fonts.rs
+msgid "Sinhala"
+msgstr "סינהלה"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Thai"
+msgstr "תאית"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Lao"
+msgstr "לאו"
+
+#: apps/font-book/src/fonts.rs
+msgid "Tibetan"
+msgstr "טיבטית"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Burmese"
+msgstr "בורמזית"
+
+#: apps/font-book/src/fonts.rs
+msgid "Georgian"
+msgstr "גאורגית"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Ethiopic"
+msgstr "אתיופית"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Cherokee"
+msgstr "צ׳רוקי"
+
+#: apps/font-book/src/fonts.rs
+msgid "Khmer"
+msgstr "חמרית"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Mongolian"
+msgstr "מונגולית"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Japanese"
+msgstr "יפנית"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Korean"
+msgstr "קוריאנית"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, simplified"
+msgstr "סינית מפושטת"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, traditional"
+msgstr "סינית מסורתית"
+
+#: apps/font-book/src/fonts.rs
+msgid "Yi"
+msgstr "יי"
+
+#: apps/font-book/src/texts.rs
+msgid "English: fox"
+msgstr "אנגלית: שועל"
+
+#: apps/font-book/src/texts.rs
+msgid "English: sphinx"
+msgstr "אנגלית: ספינקס"
+
+#: apps/font-book/src/texts.rs
+msgid "English: jugs"
+msgstr "אנגלית: כדים"
+
+#: apps/font-book/src/texts.rs
+msgid "German: boxers"
+msgstr "גרמנית: מתאגרפים"
+
+#: apps/font-book/src/texts.rs
+msgid "German: dwarf"
+msgstr "גרמנית: גמד"
+
+#: apps/font-book/src/texts.rs
+msgid "French: whisky"
+msgstr "צרפתית: ויסקי"
+
+#: apps/font-book/src/texts.rs
+msgid "French: kiwis"
+msgstr "צרפתית: קיווי"
+
+#: apps/font-book/src/texts.rs
+msgid "Spanish"
+msgstr "ספרדית"
+
+#: apps/font-book/src/texts.rs
+msgid "Portuguese"
+msgstr "פורטוגלית"
+
+#: apps/font-book/src/texts.rs
+msgid "Italian"
+msgstr "איטלקית"
+
+#: apps/font-book/src/texts.rs
+msgid "Dutch"
+msgstr "הולנדית"
+
+#: apps/font-book/src/texts.rs
+msgid "Danish"
+msgstr "דנית"
+
+#: apps/font-book/src/texts.rs
+msgid "Swedish"
+msgstr "שוודית"
+
+#: apps/font-book/src/texts.rs
+msgid "Finnish"
+msgstr "פינית"
+
+#: apps/font-book/src/texts.rs
+msgid "Icelandic"
+msgstr "איסלנדית"
+
+#. The language of Poland
+#: apps/font-book/src/texts.rs
+msgid "Polish"
+msgstr "פולנית"
+
+#: apps/font-book/src/texts.rs
+msgid "Czech"
+msgstr "צ׳כית"
+
+#: apps/font-book/src/texts.rs
+msgid "Slovak"
+msgstr "סלובקית"
+
+#: apps/font-book/src/texts.rs
+msgid "Hungarian"
+msgstr "הונגרית"
+
+#: apps/font-book/src/texts.rs
+msgid "Croatian"
+msgstr "קרואטית"
+
+#: apps/font-book/src/texts.rs
+msgid "Turkish"
+msgstr "טורקית"
+
+#: apps/font-book/src/texts.rs
+msgid "Lithuanian"
+msgstr "ליטאית"
+
+#: apps/font-book/src/texts.rs
+msgid "Esperanto"
+msgstr "אספרנטו"
+
+#: apps/font-book/src/texts.rs
+msgid "Russian"
+msgstr "רוסית"
+
+#: apps/font-book/src/texts.rs
+msgid "Ukrainian"
+msgstr "אוקראינית"
+
+#: apps/font-book/src/texts.rs
+msgid "Bulgarian"
+msgstr "בולגרית"
+
+#: apps/font-book/src/texts.rs
+msgid "Greek"
+msgstr "יוונית"
+
+#: apps/font-book/src/texts.rs
+msgid "Hebrew"
+msgstr "עברית"
+
+#: apps/font-book/src/texts.rs
+msgid "Arabic"
+msgstr "ערבית"
+
+#: apps/font-book/src/texts.rs
+msgid "Hindi"
+msgstr "הינדי"
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "תאית"
+
+#: apps/font-book/src/texts.rs
+msgid "Japanese"
+msgstr "יפנית"
+
+#: apps/font-book/src/texts.rs
+msgid "Korean"
+msgstr "קוריאנית"
+
+#~ msgid "View"
+#~ msgstr "תצוגה"

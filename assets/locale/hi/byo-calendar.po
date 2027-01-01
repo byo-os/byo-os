@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "शुरुआत और अंत दोनों तारीख़ें होनी चाहिए, या दोनों समय।"
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "अंत शुरुआत के बाद होना चाहिए।"
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "नियत तारीख़ मान्य नहीं है।"
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "प्राथमिकता high, medium, low या none होनी चाहिए।"
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day}, {time} बजे"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "रिमाइंडर"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "रिमाइंडर मौजूद नहीं है।"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "इवेंट मौजूद नहीं है।"
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "इवेंट"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "5 मिनट बाद फिर याद दिलाएँ"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "रिमाइंडर"
+
+#. The verb, on a button: mark a reminder as completed
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "पूरा करें"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "1 घंटे बाद फिर याद दिलाएँ"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "इवेंट का कोई शुरू होने का समय नहीं है।"
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "ऐसा कोई कैलेंडर नहीं है जिसे बदला जा सके।"
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "फ़ाइल नहीं पढ़ी जा सकी।"
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "कैलेंडर मौजूद नहीं है।"
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "फ़ाइल मौजूद नहीं है।"
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "दोहराए जाने वाले रिमाइंडर के लिए नियत तारीख़ ज़रूरी है।"
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "रिमाइंडर ख़ुद का उप-कार्य नहीं हो सकता।"
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "इस सूची में इवेंट भी हैं, इसलिए इसे “रिमाइंडर” में डिलीट नहीं किया जा सकता।"

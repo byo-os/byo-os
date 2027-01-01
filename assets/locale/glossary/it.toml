@@ -1,0 +1,1318 @@
+# Glossary: Italiano
+#
+# Terms are chosen from knowledge of what macOS, Windows, GNOME and KDE show in this language.
+# Checked online against:
+# - https://support.apple.com/it-it/guide/mac-help/mchlp1130/mac (Apple menu)
+# - https://support.apple.com/it-it/guide/iphone/iph37306ae67/ios (passkey)
+# - https://mozilla-l10n.github.io/styleguides/it/
+
+language = "it"
+name = "Italiano"
+
+[style]
+address = "“tu” where needed (“Scegli una cartella”); error messages impersonal (“Impossibile aprire…”). Buttons and menu items in the second person imperative: “Salva”, “Annulla”"
+capitals = "Only the first word and names (“Seleziona tutto”), never Title Case"
+quotes = "“ ” around names of files and items"
+punctuation = "… as one character; no space before : ; ? !; apostrophe ’, and “è/È” not “e’”"
+numbers = "1.234,5; 50%; 12 MB"
+plurals_and_gender = "Borrowed English words don’t change in the plural (“i file”, not “files”). Avoid “(a)” and forms such as “Benvenuto”. App is feminine: “un’app”"
+other = "Loading and saving are nouns: “Salvataggio in corso…”. No “Sei sicuro di voler…?”: ask “Eliminare “x”?”. Leave out possessives (“il file”, not “il tuo file”). Don’t personify software where an impersonal form works"
+plural_forms = "nplurals=2; plural=(n != 1);"
+
+[[term]]
+en = "File"
+to = "File"
+
+[[term]]
+en = "Edit"
+to = "Modifica"
+avoid = ["Composizione"]
+note = "Apple’s menu is “Composizione”; everyone else “Modifica”"
+
+[[term]]
+en = "View"
+to = "Vista"
+
+[[term]]
+en = "Window"
+to = "Finestra"
+
+[[term]]
+en = "Help"
+to = "Aiuto"
+
+[[term]]
+en = "Go"
+to = "Vai"
+
+[[term]]
+en = "Folder"
+to = "Cartella"
+
+[[term]]
+en = "Document"
+to = "Documento"
+
+[[term]]
+en = "Desktop"
+to = "Scrivania"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+
+[[term]]
+en = "Taskbar"
+to = "Barra delle applicazioni"
+
+[[term]]
+en = "Menu"
+to = "Menu"
+
+[[term]]
+en = "Menu bar"
+to = "Barra dei menu"
+
+[[term]]
+en = "Toolbar"
+to = "Barra degli strumenti"
+
+[[term]]
+en = "Sidebar"
+to = "Barra laterale"
+
+[[term]]
+en = "Tab"
+to = "Scheda"
+avoid = ["Tabulazione"]
+
+[[term]]
+en = "Button"
+to = "Pulsante"
+
+[[term]]
+en = "Checkbox"
+to = "Casella di controllo"
+
+[[term]]
+en = "Slider"
+to = "Cursore"
+
+[[term]]
+en = "Field"
+to = "Campo"
+
+[[term]]
+en = "Dialog"
+to = "Finestra di dialogo"
+
+[[term]]
+en = "Notification"
+to = "Notifica"
+
+[[term]]
+en = "Alert"
+to = "Avviso"
+
+[[term]]
+en = "Shortcut"
+to = "Scorciatoia"
+
+[[term]]
+en = "Setting"
+to = "Impostazione"
+
+[[term]]
+en = "Settings"
+to = "Impostazioni"
+
+[[term]]
+en = "Defaults"
+to = "Impostazioni predefinite"
+
+[[term]]
+en = "Preferences"
+to = "Preferenze"
+
+[[term]]
+en = "Appearance"
+to = "Aspetto"
+
+[[term]]
+en = "Theme"
+to = "Tema"
+
+[[term]]
+en = "Accent color"
+to = "Colore principale"
+
+[[term]]
+en = "Wallpaper"
+to = "Sfondo"
+
+[[term]]
+en = "Icon"
+to = "Icona"
+
+[[term]]
+en = "Font"
+to = "Font"
+
+[[term]]
+en = "Typeface"
+to = "Carattere"
+
+[[term]]
+en = "Bold"
+to = "Grassetto"
+
+[[term]]
+en = "Italic"
+to = "Corsivo"
+
+[[term]]
+en = "Underline"
+to = "Sottolineato"
+
+[[term]]
+en = "Clipboard"
+to = "Appunti"
+
+[[term]]
+en = "Cut"
+to = "Taglia"
+
+[[term]]
+en = "Copy"
+to = "Copia"
+
+[[term]]
+en = "Paste"
+to = "Incolla"
+
+[[term]]
+en = "Undo"
+to = "Annulla"
+
+[[term]]
+en = "Redo"
+to = "Ripristina"
+note = "same word as Restore"
+
+[[term]]
+en = "Select"
+to = "Seleziona"
+
+[[term]]
+en = "Select All"
+to = "Seleziona tutto"
+
+[[term]]
+en = "Find"
+to = "Trova"
+
+[[term]]
+en = "Replace"
+to = "Sostituisci"
+
+[[term]]
+en = "Search"
+to = "Cerca"
+
+[[term]]
+en = "Filter"
+to = "Filtra"
+
+[[term]]
+en = "Sort"
+to = "Ordina"
+
+[[term]]
+en = "Delete"
+to = "Elimina"
+avoid = ["Cancella"]
+note = "also for the Delete key"
+
+[[term]]
+en = "Remove"
+to = "Rimuovi"
+
+[[term]]
+en = "Move to Trash"
+to = "Sposta nel Cestino"
+
+[[term]]
+en = "Trash"
+to = "Cestino"
+
+[[term]]
+en = "Empty Trash"
+to = "Svuota il Cestino"
+
+[[term]]
+en = "Restore"
+to = "Ripristina"
+
+[[term]]
+en = "Rename"
+to = "Rinomina"
+
+[[term]]
+en = "Duplicate"
+to = "Duplica"
+
+[[term]]
+en = "New"
+to = "Nuovo"
+
+[[term]]
+en = "Open"
+to = "Apri"
+
+[[term]]
+en = "Open With"
+to = "Apri con"
+
+[[term]]
+en = "Close"
+to = "Chiudi"
+
+[[term]]
+en = "Save"
+to = "Salva"
+avoid = ["Registra"]
+note = "Apple often says “Registra”"
+
+[[term]]
+en = "Save As…"
+to = "Salva col nome…"
+
+[[term]]
+en = "Don't Save"
+to = "Non salvare"
+
+[[term]]
+en = "Cancel"
+to = "Annulla"
+
+[[term]]
+en = "OK"
+to = "OK"
+
+[[term]]
+en = "Done"
+to = "Fine"
+
+[[term]]
+en = "Apply"
+to = "Applica"
+
+[[term]]
+en = "Add"
+to = "Aggiungi"
+
+[[term]]
+en = "Create"
+to = "Crea"
+
+[[term]]
+en = "Continue"
+to = "Continua"
+
+[[term]]
+en = "Skip"
+to = "Salta"
+
+[[term]]
+en = "Back"
+to = "Indietro"
+note = "in a wizard, “Indietro” and “Avanti”"
+
+[[term]]
+en = "Next"
+to = "Avanti"
+
+[[term]]
+en = "Previous"
+to = "Precedente"
+
+[[term]]
+en = "Quit"
+to = "Esci"
+
+[[term]]
+en = "Force Quit"
+to = "Uscita forzata"
+
+[[term]]
+en = "Restart"
+to = "Riavvia"
+
+[[term]]
+en = "Shut Down"
+to = "Spegni"
+
+[[term]]
+en = "Sleep"
+to = "Sospendi"
+avoid = ["Stop"]
+note = "Apple says “Stop”, which is confused with Stop"
+
+[[term]]
+en = "Lock Screen"
+to = "Blocca schermo"
+
+[[term]]
+en = "Log In"
+to = "Accedi"
+
+[[term]]
+en = "Log Out"
+to = "Esegui il logout"
+note = "Apple’s wording; “Esci” is Quit"
+
+[[term]]
+en = "User"
+to = "Utente"
+
+[[term]]
+en = "Account"
+to = "Account"
+
+[[term]]
+en = "Administrator"
+to = "Amministratore"
+
+[[term]]
+en = "Guest"
+to = "Ospite"
+
+[[term]]
+en = "Password"
+to = "Password"
+
+[[term]]
+en = "Passkey"
+to = "Passkey"
+
+[[term]]
+en = "Username"
+to = "Nome utente"
+
+[[term]]
+en = "Email"
+to = "Email"
+
+[[term]]
+en = "Email address"
+to = "Indirizzo email"
+
+[[term]]
+en = "Mailbox"
+to = "Casella di posta"
+
+[[term]]
+en = "Inbox"
+to = "In arrivo"
+
+[[term]]
+en = "Drafts"
+to = "Bozze"
+
+[[term]]
+en = "Sent"
+to = "Inviata"
+
+[[term]]
+en = "Junk"
+to = "Indesiderata"
+
+[[term]]
+en = "Attachment"
+to = "Allegato"
+
+[[term]]
+en = "Reply"
+to = "Rispondi"
+
+[[term]]
+en = "Forward"
+to = "Inoltra"
+
+[[term]]
+en = "Message"
+to = "Messaggio"
+
+[[term]]
+en = "Chat"
+to = "Chat"
+
+[[term]]
+en = "Contact"
+to = "Contatto"
+
+[[term]]
+en = "Group"
+to = "Gruppo"
+
+[[term]]
+en = "Invite"
+to = "Invita"
+
+[[term]]
+en = "Share"
+to = "Condividi"
+
+[[term]]
+en = "Shared"
+to = "Condiviso"
+
+[[term]]
+en = "Link"
+to = "Link"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "Collega"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Dispositivo"
+
+[[term]]
+en = "Computer"
+to = "Computer"
+
+[[term]]
+en = "Phone"
+to = "Telefono"
+
+[[term]]
+en = "Tablet"
+to = "Tablet"
+
+[[term]]
+en = "Display"
+to = "Monitor"
+
+[[term]]
+en = "Screen"
+to = "Schermo"
+
+[[term]]
+en = "Resolution"
+to = "Risoluzione"
+
+[[term]]
+en = "Brightness"
+to = "Luminosità"
+
+[[term]]
+en = "Battery"
+to = "Batteria"
+
+[[term]]
+en = "Charging"
+to = "In carica"
+
+[[term]]
+en = "Power"
+to = "Alimentazione"
+
+[[term]]
+en = "Network"
+to = "Rete"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Connetti"
+
+[[term]]
+en = "Disconnect"
+to = "Disconnetti"
+
+[[term]]
+en = "Connected"
+to = "Connesso"
+
+[[term]]
+en = "Offline"
+to = "Offline"
+
+[[term]]
+en = "Airplane mode"
+to = "Modalità aereo"
+
+[[term]]
+en = "Hotspot"
+to = "Hotspot"
+
+[[term]]
+en = "Router"
+to = "Router"
+
+[[term]]
+en = "Server"
+to = "Server"
+
+[[term]]
+en = "Address"
+to = "Indirizzo"
+
+[[term]]
+en = "Port"
+to = "Porta"
+
+[[term]]
+en = "Proxy"
+to = "Proxy"
+
+[[term]]
+en = "Firewall"
+to = "Firewall"
+
+[[term]]
+en = "Permission"
+to = "Permesso"
+
+[[term]]
+en = "Allow"
+to = "Consenti"
+
+[[term]]
+en = "Don't Allow"
+to = "Non consentire"
+
+[[term]]
+en = "Allow Once"
+to = "Consenti una volta"
+
+[[term]]
+en = "Block"
+to = "Blocca"
+
+[[term]]
+en = "Privacy"
+to = "Privacy"
+
+[[term]]
+en = "Security"
+to = "Sicurezza"
+
+[[term]]
+en = "Encryption"
+to = "Crittografia"
+
+[[term]]
+en = "Encrypted"
+to = "Crittografato"
+
+[[term]]
+en = "Certificate"
+to = "Certificato"
+
+[[term]]
+en = "Key"
+to = "Chiave"
+
+[[term]]
+en = "Fingerprint"
+to = "Impronta"
+
+[[term]]
+en = "Update"
+to = "Aggiornamento"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "Aggiorna"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Installa"
+
+[[term]]
+en = "Uninstall"
+to = "Disinstalla"
+
+[[term]]
+en = "Version"
+to = "Versione"
+
+[[term]]
+en = "Download"
+to = "Download"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "Scarica"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Carica"
+
+[[term]]
+en = "Downloads"
+to = "Download"
+
+[[term]]
+en = "Sync"
+to = "Sincronizza"
+
+[[term]]
+en = "Backup"
+to = "Backup"
+
+[[term]]
+en = "Back Up"
+to = "Esegui backup"
+
+[[term]]
+en = "Disk"
+to = "Disco"
+
+[[term]]
+en = "Drive"
+to = "Unità"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "Partizione"
+
+[[term]]
+en = "Format"
+to = "Formatta"
+
+[[term]]
+en = "Erase"
+to = "Inizializza"
+
+[[term]]
+en = "Mount"
+to = "Monta"
+
+[[term]]
+en = "Eject"
+to = "Espelli"
+
+[[term]]
+en = "Storage"
+to = "Archiviazione"
+
+[[term]]
+en = "Memory"
+to = "Memoria"
+
+[[term]]
+en = "Processor"
+to = "Processore"
+
+[[term]]
+en = "Graphics"
+to = "Grafica"
+
+[[term]]
+en = "Process"
+to = "Processo"
+
+[[term]]
+en = "Task"
+to = "Attività"
+
+[[term]]
+en = "App"
+to = "App"
+note = "feminine"
+
+[[term]]
+en = "Application"
+to = "Applicazione"
+
+[[term]]
+en = "Service"
+to = "Servizio"
+
+[[term]]
+en = "Component"
+to = "Componente"
+
+[[term]]
+en = "Extension"
+to = "Estensione"
+
+[[term]]
+en = "Browser"
+to = "Browser"
+
+[[term]]
+en = "Website"
+to = "Sito web"
+
+[[term]]
+en = "Web page"
+to = "Pagina web"
+
+[[term]]
+en = "Bookmark"
+to = "Segnalibro"
+
+[[term]]
+en = "History"
+to = "Cronologia"
+
+[[term]]
+en = "Private window"
+to = "Finestra privata"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+
+[[term]]
+en = "Reload"
+to = "Ricarica"
+
+[[term]]
+en = "Home page"
+to = "Pagina iniziale"
+
+[[term]]
+en = "Address bar"
+to = "Barra degli indirizzi"
+
+[[term]]
+en = "Terminal"
+to = "Terminale"
+
+[[term]]
+en = "Command"
+to = "Comando"
+
+[[term]]
+en = "Console"
+to = "Console"
+
+[[term]]
+en = "Log"
+to = "Registro"
+
+[[term]]
+en = "Error"
+to = "Errore"
+
+[[term]]
+en = "Warning"
+to = "Avvertenza"
+note = "“avviso” is an Alert"
+
+[[term]]
+en = "Crash"
+to = "Arresto anomalo"
+
+[[term]]
+en = "Report"
+to = "Rapporto"
+
+[[term]]
+en = "Feedback"
+to = "Feedback"
+
+[[term]]
+en = "License"
+to = "Licenza"
+
+[[term]]
+en = "Source code"
+to = "Codice sorgente"
+
+[[term]]
+en = "Repository"
+to = "Repository"
+
+[[term]]
+en = "Branch"
+to = "Branch"
+
+[[term]]
+en = "Commit"
+to = "Commit"
+
+[[term]]
+en = "Merge"
+to = "Unisci"
+
+[[term]]
+en = "Conflict"
+to = "Conflitto"
+
+[[term]]
+en = "Container"
+to = "Container"
+
+[[term]]
+en = "Virtual machine"
+to = "Macchina virtuale"
+
+[[term]]
+en = "Image"
+to = "Immagine"
+note = "of a container or disk"
+
+[[term]]
+en = "Snapshot"
+to = "Istantanea"
+
+[[term]]
+en = "Photo"
+to = "Foto"
+
+[[term]]
+en = "Picture"
+to = "Immagine"
+
+[[term]]
+en = "Image"
+to = "Immagine"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Video"
+
+[[term]]
+en = "Album"
+to = "Album"
+
+[[term]]
+en = "Camera"
+to = "Fotocamera"
+
+[[term]]
+en = "Microphone"
+to = "Microfono"
+
+[[term]]
+en = "Screenshot"
+to = "Schermata"
+avoid = ["Istantanea schermo"]
+
+[[term]]
+en = "Screen recording"
+to = "Registrazione schermo"
+
+[[term]]
+en = "Record"
+to = "Registra"
+
+[[term]]
+en = "Recording"
+to = "Registrazione"
+
+[[term]]
+en = "Crop"
+to = "Ritaglia"
+
+[[term]]
+en = "Rotate"
+to = "Ruota"
+
+[[term]]
+en = "Flip"
+to = "Capovolgi"
+
+[[term]]
+en = "Zoom In"
+to = "Zoom avanti"
+
+[[term]]
+en = "Zoom Out"
+to = "Zoom indietro"
+
+[[term]]
+en = "Full Screen"
+to = "Schermo intero"
+
+[[term]]
+en = "Play"
+to = "Riproduci"
+
+[[term]]
+en = "Pause"
+to = "Pausa"
+
+[[term]]
+en = "Stop"
+to = "Interrompi"
+
+[[term]]
+en = "Mute"
+to = "Disattiva audio"
+
+[[term]]
+en = "Playlist"
+to = "Playlist"
+
+[[term]]
+en = "Episode"
+to = "Episodio"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+
+[[term]]
+en = "Audiobook"
+to = "Audiolibro"
+
+[[term]]
+en = "Chapter"
+to = "Capitolo"
+
+[[term]]
+en = "Feed"
+to = "Feed"
+
+[[term]]
+en = "Article"
+to = "Articolo"
+
+[[term]]
+en = "Book"
+to = "Libro"
+
+[[term]]
+en = "Dictionary"
+to = "Dizionario"
+
+[[term]]
+en = "Translation"
+to = "Traduzione"
+
+[[term]]
+en = "Calendar"
+to = "Calendario"
+
+[[term]]
+en = "Event"
+to = "Evento"
+
+[[term]]
+en = "Reminder"
+to = "Promemoria"
+
+[[term]]
+en = "Due date"
+to = "Scadenza"
+
+[[term]]
+en = "List"
+to = "Elenco"
+
+[[term]]
+en = "Note"
+to = "Nota"
+
+[[term]]
+en = "Spreadsheet"
+to = "Foglio di calcolo"
+
+[[term]]
+en = "Table"
+to = "Tabella"
+
+[[term]]
+en = "Row"
+to = "Riga"
+
+[[term]]
+en = "Column"
+to = "Colonna"
+
+[[term]]
+en = "Cell"
+to = "Cella"
+
+[[term]]
+en = "Page"
+to = "Pagina"
+
+[[term]]
+en = "Print"
+to = "Stampa"
+
+[[term]]
+en = "Printer"
+to = "Stampante"
+
+[[term]]
+en = "Scanner"
+to = "Scanner"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "Posizione"
+
+[[term]]
+en = "Map"
+to = "Mappa"
+
+[[term]]
+en = "Directions"
+to = "Indicazioni"
+
+[[term]]
+en = "Weather"
+to = "Meteo"
+
+[[term]]
+en = "Forecast"
+to = "Previsioni"
+
+[[term]]
+en = "Temperature"
+to = "Temperatura"
+
+[[term]]
+en = "Language"
+to = "Lingua"
+
+[[term]]
+en = "Region"
+to = "Zona"
+
+[[term]]
+en = "Time zone"
+to = "Fuso orario"
+
+[[term]]
+en = "Keyboard"
+to = "Tastiera"
+
+[[term]]
+en = "Keyboard layout"
+to = "Layout di tastiera"
+
+[[term]]
+en = "Input method"
+to = "Metodo di input"
+
+[[term]]
+en = "Mouse"
+to = "Mouse"
+
+[[term]]
+en = "Trackpad"
+to = "Trackpad"
+
+[[term]]
+en = "Pointer"
+to = "Puntatore"
+
+[[term]]
+en = "Scroll"
+to = "Scorri"
+
+[[term]]
+en = "Scroll bar"
+to = "Barra di scorrimento"
+
+[[term]]
+en = "Click"
+to = "Clic"
+avoid = ["Click"]
+
+[[term]]
+en = "Double-click"
+to = "Doppio clic"
+
+[[term]]
+en = "Drag"
+to = "Trascina"
+
+[[term]]
+en = "Drop"
+to = "Rilascia"
+
+[[term]]
+en = "Accessibility"
+to = "Accessibilità"
+
+[[term]]
+en = "Contrast"
+to = "Contrasto"
+
+[[term]]
+en = "Dark"
+to = "Scuro"
+
+[[term]]
+en = "Light"
+to = "Chiaro"
+
+[[term]]
+en = "Automatic"
+to = "Automatico"
+
+[[term]]
+en = "On"
+to = "Attivo"
+
+[[term]]
+en = "Off"
+to = "Non attivo"
+
+[[term]]
+en = "Enabled"
+to = "Abilitato"
+
+[[term]]
+en = "Disabled"
+to = "Disabilitato"
+
+[[term]]
+en = "None"
+to = "Nessuno"
+
+[[term]]
+en = "All"
+to = "Tutto"
+
+[[term]]
+en = "Other"
+to = "Altro"
+
+[[term]]
+en = "Unknown"
+to = "Sconosciuto"
+
+[[term]]
+en = "Untitled"
+to = "Senza titolo"
+
+[[term]]
+en = "Loading…"
+to = "Caricamento in corso…"
+
+[[term]]
+en = "Waiting…"
+to = "In attesa…"
+
+[[term]]
+en = "Progress"
+to = "Avanzamento"
+
+[[term]]
+en = "Agent"
+to = "Agente"
+
+[[term]]
+en = "Assistant"
+to = "Assistente"
+
+[[term]]
+en = "Model"
+to = "Modello"
+
+[[term]]
+en = "Prompt"
+to = "Prompt"
+
+[[term]]
+en = "Provider"
+to = "Provider"
+
+[[term]]
+en = "API key"
+to = "Chiave API"
+
+[[term]]
+en = "Plug-in"
+to = "Plug-in"
+
+[[term]]
+en = "Pin"
+to = "Fissa"
+
+[[term]]
+en = "Archive"
+to = "Archivio"
+
+[[term]]
+en = "Extract"
+to = "Estrai"
+
+[[term]]
+en = "Compress"
+to = "Comprimi"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+
+[[term]]
+en = "Seed"
+to = "Distribuisci"
+
+[[term]]
+en = "Peer"
+to = "Peer"
+
+[[term]]
+en = "Shelf"
+to = "Mensola"
+
+[[term]]
+en = "Workspace"
+to = "Spazio di lavoro"
+
+[[term]]
+en = "Gallery"
+to = "Galleria"
+
+[[term]]
+en = "Draft"
+to = "Bozza"
+
+[[term]]
+en = "Template"
+to = "Modello"
+
+[[term]]
+en = "Glossary"
+to = "Glossario"
+
+[[term]]
+en = "String"
+to = "Stringa"
+
+[[term]]
+en = "Fuzzy"
+to = "Da rivedere"

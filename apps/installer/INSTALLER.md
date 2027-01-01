@@ -58,6 +58,8 @@ disk that should be closed at the end.
 Whoever shows our compositor only reads the layout when it starts. So another layout is used by starting the session again, before anyone types a
 password. The installer remembers the language in the meantime, and goes on from there.
 
+The language that someone chooses is also that of the session from then on, and so of the installer itself.
+
 ## Tests
 
 `cargo test -p byo-installer` runs the engine with an invented computer, and looks at what it would do. `distro/try.sh` starts a disc in a

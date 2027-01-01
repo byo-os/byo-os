@@ -1,0 +1,450 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "Tìm kiếm trực tuyến?"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "Nhận dự báo trực tuyến?"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "Văn bản tìm kiếm “{text}” và địa chỉ IP của bạn được gửi đến {host}, máy chủ của OpenStreetMap Foundation. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Văn bản tìm kiếm “{text}” và địa chỉ IP của bạn được gửi đến {host}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "Vị trí của {place}, làm tròn đến khoảng một kilômét, và địa chỉ IP của bạn được gửi đến {host}, máy chủ của Viện Khí tượng Na Uy. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Vị trí của {place}, làm tròn đến khoảng một kilômét, và địa chỉ IP của bạn được gửi đến {host}. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "Nếu bạn đồng ý, máy chủ này cũng nhận các tìm kiếm sau này của bạn. Mỗi yêu cầu bao gồm các ngôn ngữ bạn đọc và tên ứng dụng này. Không có gì được gửi trong khi bạn nhập."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "Nếu bạn đồng ý, dự báo được yêu cầu từ máy chủ này cho từng địa điểm khi địa điểm đó hiển thị tại đây hoặc trên thanh menu, tối đa nửa giờ một lần. Các yêu cầu bao gồm tên ứng dụng này. Tên địa điểm của bạn không được gửi và vị trí của bạn không được tra cứu."
+
+#: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "Nhận dự báo"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "Thêm địa điểm"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "Gỡ bỏ địa điểm"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "Địa điểm"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "Hiển thị trên thanh menu"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "Thời tiết"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "Dịch vụ thời tiết không chạy"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "Không có dự báo"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "Dự báo đến từ một máy chủ trực tuyến. Trước tiên bạn phải cho phép việc này."
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "Nhận dự báo…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "Đang tải dự báo…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "Cảm giác như {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "Thấp {low}, cao {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} Đây là dự báo từ {since}."
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "Cập nhật dự báo đã bị tắt."
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "Cho phép…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "Dự báo theo giờ"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "Bây giờ"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "Dự báo theo ngày"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "Gió"
+
+#: apps/forecast/src/draw.rs
+msgctxt "amount"
+msgid "Rain"
+msgstr "Mưa"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "Độ ẩm"
+
+#. The pressure of the air
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "Áp suất"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "Chỉ số UV khi trời quang"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "Điều kiện hiện tại"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "Tính đến {since}. Các giá trị được làm tròn và tổng hợp theo ngày."
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "Thêm một địa điểm để xem thời tiết"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "Thêm địa điểm"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "Nhập tên một thành phố rồi nhấn Enter. Không có gì được gửi trong khi bạn nhập."
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "Đà Nẵng"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "Địa điểm"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "Kết quả"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "Dịch vụ thời tiết không chạy hoặc Thời tiết không được phép sử dụng dịch vụ này."
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "Việc này không còn được cho phép trong Cài đặt."
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Không thể hoàn tất tác vụ"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "Cập nhật tiếp theo lúc {time}."
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "Được cho phép"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "Dự báo đã được cập nhật. {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "Không có kết quả cho “{text}”"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "Chưa cấu hình máy chủ nào cho việc này."
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "Không có gì được gửi."
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "Thời tiết tại {place}"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "Độ C"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "Độ F"
+
+#. The unit of speed, for wind
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "Hải lý/giờ"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "Hỏi trước"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "Đơn vị"
+
+#: apps/forecast/src/settings.rs
+msgctxt "weather"
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "Hiển thị thời tiết trên thanh menu"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "Sau khi bạn thêm một địa điểm"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "Nhà cung cấp dự báo"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "Nhận dự báo trực tuyến"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "Gửi vị trí gần đúng của các địa điểm của bạn đến máy chủ"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "Tìm kiếm địa điểm trực tuyến"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "Gửi văn bản tìm kiếm của bạn đến máy chủ"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "hôm qua lúc {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "Không thể liên lạc với máy chủ."
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "Máy chủ đang bận."
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "Máy chủ đã từ chối yêu cầu."
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "Máy chủ đã gửi phản hồi không hợp lệ."
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "Không có dự báo mới."
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "km/h"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "mph"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "m/s"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "kn"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "mm"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "in"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "hPa"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "B"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "ĐB"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "Đ"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "ĐN"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "N"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "TN"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "T"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "TB"
+
+#: apps/forecast/src/words.rs
+msgctxt "wind"
+msgid "Calm"
+msgstr "Lặng gió"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{wind} từ hướng {from}, gió giật {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{wind} từ hướng {from}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}, gió giật {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "Không có"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "Khả năng {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}, khả năng {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "Mặt trời mọc"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "Mặt trời lặn"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "Mặt trời"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "Mọc cả ngày"
+
+#. The sun in the sky, not short for Sunday
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "Lặn cả ngày"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "Thời gian theo múi giờ của máy tính này vì không xác định được múi giờ của {place}."
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "Thời gian theo giờ địa phương của {place}."
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "Hôm nay từ {low} đến {high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "Ngày mai từ {low} đến {high}, {text}"
+
+#~ msgid "Rain"
+#~ msgstr "Mưa"
+
+#~ msgid "Temperature"
+#~ msgstr "Nhiệt độ"
+
+#~ msgid "Calm"
+#~ msgstr "Lặng gió"

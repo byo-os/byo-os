@@ -1,0 +1,574 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "Нове нагадування"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "Нове підзавдання"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "Новий список"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "Нагадування"
+
+#: apps/reminders/src/draw.rs
+msgctxt "state"
+msgid "Completed"
+msgstr "Виконано"
+
+#: apps/reminders/src/draw.rs
+msgctxt "state"
+msgid "Flagged"
+msgstr "З прапорцем"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "Показати подробиці"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "Термін виконання"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "Пріоритет"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "Перемістити до"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "Збільшити відступ"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "Зменшити відступ"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Список"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "Іконка"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "Видалити список"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "Сортувати вручну"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "Сортувати за терміном виконання"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "Сортувати за пріоритетом"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "Сортувати за назвою"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "Показувати виконані"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#. The list of reminders with a date
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "Заплановані"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "З прапорцем"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "Виконано"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "Сьогодні ввечері"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "За тиждень"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "Без дати"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "Синій"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "Бірюзовий"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "Зелений"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "Золотий"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "Помаранчевий"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "Червоний"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "Рожевий"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "Фіолетовий"
+
+#. The icon of a house, for a list of what there is to do at home
+#: apps/reminders/src/draw.rs
+msgctxt "house"
+msgid "Home"
+msgstr "Дім"
+
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "Робота"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "Школа"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "Покупки"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "Їжа"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "Подарунки"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "Дні народження"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "Подорожі"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "Книги"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "Спорт"
+
+#: apps/reminders/src/draw.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "Здоров’я"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "Домашні тварини"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "Сад"
+
+#. An icon for a list of reminders
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "Ремонт"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "Гроші"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "Зірка"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "Нагадування"
+
+#. The verb: mark a reminder as completed
+#. The verb: mark a reminder with a flag
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "Додати прапорець"
+
+#. The verb: mark a reminder as completed
+#: apps/reminders/src/draw.rs
+msgctxt "complete"
+msgid "Done"
+msgstr "Виконано"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "Результати"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "Низький пріоритет"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "Середній пріоритет"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "Високий пріоритет"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "Залишено як текст"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "Використати дати"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "Залишити як текст"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "Служба календаря не працює"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "Немає нагадувань на сьогодні"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "Немає виконаних нагадувань"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "Немає нагадувань із прапорцем"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "Немає запланованих нагадувань"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "Немає нагадувань"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "Нагадування"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "Нотатки"
+
+#. Label: when something has to be done
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "Термін"
+
+#. A label for how often the reminder repeats
+#: apps/reminders/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "Повторення"
+
+#. A label for the date on which a reminder stops repeating
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "До"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Дата або «{example}»"
+
+#. A label for when to be reminded, such as “5 minutes before”
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "Нагадати"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "Теги"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "дім, сад"
+
+#. A web address. The noun
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "Посилання"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "Додати підзавдання"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "Служба календаря не працює, або Нагадуванням не дозволено нею користуватися."
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "У вас немає дозволу змінювати цей список."
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Не вдалося завершити дію"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "Списки"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "Термін: {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "Термін: {date}, {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "Календарі"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "Перший список"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "О 7:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "О 8:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "О 9:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "О 10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "О 12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "О 18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "Типовий вигляд"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "Показувати виконані нагадування"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "Нові нагадування"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "Типовий список"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "Якщо не вибрано жодного списку"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "Нагадувати мені"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "Для нагадувань із датою, але без часу"
+
+#. A heading above reminders that are late
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "Прострочено"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "Невідома дата"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "{count, plural, =1 {Щодня} other {Раз на # день}}"
+msgstr[1] "Раз на {count} дні"
+msgstr[2] "Раз на {count} днів"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "Щодня в будні"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "{count, plural, =1 {Щотижня} other {Раз на # тиждень}}"
+msgstr[1] "Раз на {count} тижні"
+msgstr[2] "Раз на {count} тижнів"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Кожні 2 тижні"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "{count, plural, =1 {Щомісяця} other {Раз на # місяць}}"
+msgstr[1] "Раз на {count} місяці"
+msgstr[2] "Раз на {count} місяців"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "{count, plural, =1 {Щороку} other {Раз на # рік}}"
+msgstr[1] "Раз на {count} роки"
+msgstr[2] "Раз на {count} років"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "Того ж дня о 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "Того ж дня о 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "За 1 день о 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "За 1 тиждень о 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "Коли настане термін"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "За 5 хвилин"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "За 15 хвилин"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "За 30 хвилин"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "За 1 годину"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "За 1 день"
+
+#. The priority of a reminder
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "Низький"
+
+#: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "Medium"
+msgstr "Середній"
+
+#: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "High"
+msgstr "Високий"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day}, {time}"
+
+#. It is repeated in some way that can’t be said in short
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "Повторюється"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "Щотижня: {days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every}: {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every}, в останній день"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every}, {day}-го числа"
+
+#~ msgid "Repeat"
+#~ msgstr "Повторення"
+
+#~ msgid "High"
+#~ msgstr "Висока"
+
+#~ msgid "Home"
+#~ msgstr "Домашня папка"
+
+#~ msgid "Health"
+#~ msgstr "Стан здоров’я"

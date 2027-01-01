@@ -1,0 +1,262 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/permissions/src/draw.rs
+msgid "Allow “{name}” to change your firewall rules?"
+msgstr "به «{name}» اجازهٔ تغییر قواعد دیوار آتش داده شود؟"
+
+#: services/permissions/src/draw.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "{count} درخواست دیگر"
+msgstr[1] "{count} درخواست دیگر"
+
+#: services/permissions/src/draw.rs
+msgid "Add {count} rule"
+msgid_plural "Add {count} rules"
+msgstr[0] "افزودن {count} قاعده"
+msgstr[1] "افزودن {count} قاعده"
+
+#: services/permissions/src/draw.rs
+msgid "Remove {count} rule"
+msgid_plural "Remove {count} rules"
+msgstr[0] "برداشتن {count} قاعده"
+msgstr[1] "برداشتن {count} قاعده"
+
+#: services/permissions/src/draw.rs
+msgid "Change the order of rules"
+msgstr "تغییر ترتیب قواعد"
+
+#: services/permissions/src/helper.rs
+msgid "polkit-agent-helper-1 isn’t installed, which belongs to polkit."
+msgstr "polkit-agent-helper-1 که بخشی از polkit است نصب نیست."
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: unexpected response from polkit"
+msgstr "احراز هویت ناموفق بود: پاسخ نامنتظر از polkit"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: polkit quit unexpectedly"
+msgstr "احراز هویت ناموفق بود: polkit به طور نامنتظر بسته شد"
+
+#: services/permissions/src/login.rs
+msgid "Incorrect password"
+msgstr "گذرواژهٔ نادرست"
+
+#: services/permissions/src/login.rs
+msgid "Authentication failed"
+msgstr "احراز هویت ناموفق بود"
+
+#: services/permissions/src/login.rs
+msgid "Authentication is required"
+msgstr "احراز هویت لازم است"
+
+#: services/permissions/src/login.rs
+msgid "Authenticating…"
+msgstr "در حال احراز هویت…"
+
+#: services/permissions/src/login.rs
+msgid "Enter the password for {name}."
+msgstr "گذرواژهٔ {name} را وارد کنید."
+
+#: services/permissions/src/login.rs
+msgid "Choose a user and enter their password."
+msgstr "کاربری را انتخاب و گذرواژه‌اش را وارد کنید."
+
+#: services/permissions/src/login.rs
+msgid "Authenticate"
+msgstr "احراز هویت"
+
+#: services/permissions/src/login.rs
+msgid "Requested by an unknown program"
+msgstr "به درخواست برنامه‌ای ناشناخته"
+
+#: services/permissions/src/login.rs
+msgid "Requested by {program}"
+msgstr "به درخواست {program}"
+
+#: services/permissions/src/login.rs
+msgid "Command: {command}"
+msgstr "فرمان: {command}"
+
+#: services/permissions/src/login.rs
+msgid "{action}, from {vendor}"
+msgstr "{action}، از {vendor}"
+
+#: services/permissions/src/polkit.rs
+msgid "process {number}, which belongs to someone else or has ended"
+msgstr "فرایند {number}، که به شخص دیگری تعلق دارد یا پایان یافته است"
+
+#: services/permissions/src/words.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "می‌تواند همهٔ صفحهٔ شما، از جمله برنامه‌های دیگر را ببیند."
+
+#: services/permissions/src/words.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "می‌تواند به جای شما در برنامه‌های دیگر تایپ و کلیک کند."
+
+#: services/permissions/src/words.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "می‌تواند دوربین را برای خواندن کدهای QR روشن کند. متن کدها را دریافت می‌کند، اما تصویری دریافت نمی‌کند."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everyone in your address books."
+msgstr "می‌تواند همهٔ افراد دفترهای نشانی شما را بخواند و تغییر دهد."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "می‌تواند همهٔ ایمیل‌های شما را بخواند و به نام شما ایمیل بفرستد."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "می‌تواند همهٔ پیام‌های شما را بخواند و به نام شما پیام بفرستد."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your reminders."
+msgstr "می‌تواند همهٔ یادآورهای شما را بخواند و تغییر دهد."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your events."
+msgstr "می‌تواند همهٔ رویدادهای شما را بخواند و تغییر دهد."
+
+#: services/permissions/src/words.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "می‌تواند بازنویسی، ترجمه و خلاصه کردن متن را به ارائه‌دهنده‌ای که در تنظیمات انتخاب کرده‌اید بسپارد."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "می‌تواند همهٔ گذرواژه‌های شما را تا وقتی قفلشان باز است بخواند."
+
+#: services/permissions/src/words.rs
+msgid "It can show notifications while you use other apps."
+msgstr "می‌تواند هنگام استفادهٔ شما از برنامه‌های دیگر اعلان نمایش دهد."
+
+#: services/permissions/src/words.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "می‌تواند هنگام استفادهٔ شما از برنامه‌های دیگر به کلیدهای معینی واکنش نشان دهد."
+
+#: services/permissions/src/words.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "می‌تواند آنچه را رونوشت گرفته‌اید بخواند، حتی اگر آن را نچسبانید."
+
+#: services/permissions/src/words.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "می‌تواند نام آن‌ها را ببیند، که ممکن است مکان شما را آشکار کند."
+
+#: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "ابزارک‌های آن به‌محض اینکه آن‌ها را ببینید به‌روز می‌شوند. برنامه متوجه می‌شود چه زمانی به آن‌ها نگاه می‌کنید."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "می‌تواند همه‌چیز را در پوشهٔ خانهٔ شما و روی دیسک‌های دیگر بخواند و تغییر دهد."
+
+#: services/permissions/src/words.rs
+msgid "It can send any data it has access to over the network."
+msgstr "می‌تواند هر داده‌ای را که به آن دسترسی دارد از طریق شبکه بفرستد."
+
+#: services/permissions/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "همه‌چیز را اجازه می‌دهد، از جمله تایپ در برنامه‌های دیگر و دیدن صفحهٔ شما."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "خواندن گذرواژه‌های شما را تا وقتی قفلشان باز است اجازه می‌دهد."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "خواندن یا شبیه‌سازی تایپ و کلیک شما را اجازه می‌دهد."
+
+#: services/permissions/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "دیدن آنچه را روی صفحهٔ شماست اجازه می‌دهد."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "خواندن آنچه را رونوشت گرفته‌اید اجازه می‌دهد."
+
+#: services/permissions/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "باز کردن، بستن یا تغییر برنامه‌های دیگر را اجازه می‌دهد."
+
+#: services/permissions/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "تغییر آنچه را دیگران می‌توانند در این رایانه به آن متصل شوند اجازه می‌دهد."
+
+#: services/permissions/src/words.rs
+msgid "Applies to more than one program."
+msgstr "برای بیش از یک برنامه اعمال می‌شود."
+
+#: services/permissions/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "ممکن است بخش‌هایی از میزکار از کار بیفتند."
+
+#. {question} is the rest of the sentence, such as “control other apps”
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to {question}?"
+msgstr "به «{name}» اجازهٔ {question} داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to see and record your screen?"
+msgstr "به «{name}» اجازهٔ دیدن و ضبط صفحهٔ شما داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to control other apps?"
+msgstr "به «{name}» اجازهٔ کنترل برنامه‌های دیگر داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use the camera to scan codes?"
+msgstr "به «{name}» اجازهٔ استفاده از دوربین برای پویش کدها داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your contacts?"
+msgstr "به «{name}» اجازهٔ استفاده از مخاطبان شما داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your mail?"
+msgstr "به «{name}» اجازهٔ استفاده از ایمیل شما داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your messages?"
+msgstr "به «{name}» اجازهٔ استفاده از پیام‌های شما داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your reminders?"
+msgstr "به «{name}» اجازهٔ استفاده از یادآورهای شما داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your calendars?"
+msgstr "به «{name}» اجازهٔ استفاده از تقویم‌های شما داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use Writing Tools?"
+msgstr "به «{name}» اجازهٔ استفاده از ابزارهای نگارش داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your passwords?"
+msgstr "به «{name}» اجازهٔ خواندن گذرواژه‌های شما داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to send you notifications?"
+msgstr "به «{name}» اجازهٔ فرستادن اعلان داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use global keyboard shortcuts?"
+msgstr "به «{name}» اجازهٔ استفاده از میان‌برهای سراسری صفحه‌کلید داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your clipboard?"
+msgstr "به «{name}» اجازهٔ خواندن بریده‌دان شما داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to find nearby networks and devices?"
+msgstr "به «{name}» اجازهٔ یافتن شبکه‌ها و دستگاه‌های نزدیک داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "به «{name}» اجازه داده شود بداند چه زمانی به ابزارک‌هایش نگاه می‌کنید؟"

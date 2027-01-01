@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "התחברות"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "ביטול הנעילה"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "קוד PIN"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "שימוש בקוד PIN"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "שימוש בתבנית"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "שימוש בסיסמה"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "שימוש בפנים"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "שם משתמש"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "בחרו משתמש"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "החלפת משתמש"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "משתמש אחר…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "הסתרת המקלדת"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "הצגת המקלדת"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "שינה"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "כיבוי"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "לא נמצאה מצלמה."
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "המודלים לזיהוי פנים לא מותקנים."
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "הביטו במצלמה."
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "רק אדם אחד צריך להיות מול המצלמה."
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "התקרבו למצלמה."
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "קשה לראות אתכם. נסו יותר אור מלפנים ופחות אור מאחור."
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "סובבו את הראש לאט."
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "לא ניתן היה להקליט את הפנים שלכם. נסו שוב עם יותר אור."
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "אצבע ימין"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "אגודל ימין"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "אמה ימין"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "קמיצה ימין"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "זרת ימין"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "אצבע שמאל"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "אגודל שמאל"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "אמה שמאל"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "קמיצה שמאל"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "זרת שמאל"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "לא נמצא קורא טביעות אצבע."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "קורא טביעות האצבע לא מכיר אף אצבע."
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "אין לכם הרשאה להשתמש בקורא טביעות האצבע."
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "תוכנית אחרת משתמשת בקורא טביעות האצבע."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "קורא טביעות האצבע לא פועל."
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "נסו שוב."
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "החליקו את האצבע קצת יותר זמן."
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "הניחו את האצבע באמצע הקורא."
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "הרימו את האצבע ונסו שוב."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "קורא טביעות האצבע כבר מכיר את האצבע הזו."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "בקורא טביעות האצבע אין מקום לאצבע נוספת."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "קורא טביעות האצבע נותק."
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "ההתחברות נכשלה"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "לא ניתן היה להפעיל את סביבת העבודה"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "לא ניתן לנעול את המסך"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "לא ניתן לבדוק סיסמאות במחשב הזה."
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "נעילת המסך"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "סיסמה שגויה"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "קוד PIN מכיל ספרות בלבד"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "תבנית שגויה"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "קוד PIN שגוי"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "יותר מדי ניסיונות. הזינו את הסיסמה."
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "מסך הנעילה"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "יותר מדי ניסיונות. הזינו את קוד ה-PIN."
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "יותר מדי ניסיונות. ציירו את התבנית."
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "הפנים לא זוהו"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "טביעת האצבע לא זוהתה"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "בחיפוש אחר הפנים שלכם…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "געו בקורא טביעות האצבע או במפתח האבטחה"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "געו בקורא טביעות האצבע"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "געו במפתח האבטחה"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "לא ניתן לבדוק סיסמאות במחשב הזה"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "לא ניתן לבדוק סיסמאות במחשב הזה ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "יותר מדי ניסיונות. נסו שוב מאוחר יותר."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "האימות נכשל ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "תבנית"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "החליקו למעלה כדי לבטל את הנעילה"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "הגדרת קוד PIN"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "הגדרת תבנית"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "הוספת טביעת אצבע"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "הוספת מפתח אבטחה"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "הגדרת זיהוי פנים"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "זה לא פועל במחשב הזה."
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "לא ניתן היה לשמור ({reason})."
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "לחשבון שלכם אין סיסמה. הגדירו אותה קודם."
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "קודי ה-PIN לא תואמים. נסו שוב."
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "חברו לפחות 4 נקודות."
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "התבניות לא תואמות. נסו שוב."
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "הוספת אצבע נוספת…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "הוספת מפתח נוסף…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "הוספת אצבע"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "שימוש באצבעות מוכרות"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "הפעלה"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "הזינו את הסיסמה כדי לשנות את אופן ביטול הנעילה של המסך."
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "המחשב הזה בבדיקה…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "בחרו קוד PIN של 4 עד 16 ספרות."
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "קוד PIN חדש"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "אחרי 5 ניסיונות שגויים, רק הסיסמה מבטלת את נעילת המסך."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "הזינו שוב את קוד ה-PIN."
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "ציירו תבנית שמחברת לפחות 4 נקודות."
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "ציירו שוב את התבנית."
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "לאחרים קל לראות תבנית בזמן שאתם מציירים אותה. קוד PIN בטוח יותר."
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: געו בקורא טביעות האצבע והרימו שוב את האצבע, עד לסיום."
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "הקורא כבר מכיר את אלה: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "אצבע"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "כל האצבעות שהקורא מכיר מבטלות את נעילת המסך."
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "חברו את מפתח האבטחה, וגעו בו כשהוא מהבהב."
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "כל מי שמחזיק במפתח הזה יכול לבטל באמצעותו את נעילת המסך."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "הזינו את קוד ה-PIN של מפתח האבטחה."
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "המצלמה מביטה בפנים שלכם והופכת אותן למספרים שנשארים במחשב הזה. לא נשמרות תמונות."
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "זה פחות בטוח מקוד PIN: מי שדומה לכם, או תמונה טובה שלכם, עשויים לבטל את נעילת המסך."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "עכשיו אפשר לבטל את נעילת המסך בטביעת אצבע."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "עכשיו אפשר לבטל את נעילת המסך במפתח האבטחה."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "עכשיו אפשר לבטל את נעילת המסך בזיהוי פנים."
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "מפתח אבטחה"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "חברו רק את מפתח האבטחה שברצונכם להוסיף."
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "מפתח האבטחה הזה כבר נוסף."
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "מפתח האבטחה הזה חסום, כי קוד ה-PIN שלו היה שגוי יותר מדי פעמים."
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "קוד ה-PIN היה שגוי יותר מדי פעמים. נתקו את מפתח האבטחה וחברו אותו שוב."
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "מפתח האבטחה לא פועל."
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "השתמשו בספרות בלבד."
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "השתמשו ב-4 ספרות לפחות."
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "השתמשו ב-16 ספרות לכל היותר."
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "קל מדי לנחש את קוד ה-PIN הזה."
+
+#~ msgid "Restart"
+#~ msgstr "הפעלה מחדש"
+
+#~ msgid "Lock"
+#~ msgstr "נעילה"

@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "Fjärrskärm"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "Skärm {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "En annan enhet"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "En annan dator"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "Allt på den här skärmen blir synligt för den andra datorn. Med kontroll kan den också använda alla dina appar och filer. Du kan när som helst sluta dela i menyraden."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "Vill du tillåta att ”{name}” styr den här skärmen?"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "Endast visning"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "Fjärrskrivbord"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "Administratörsåtkomst har startats"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "Skärmdelning har startats"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "”{name}” har administratörsåtkomst"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "”{name}” kan visa och styra den här skärmen"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "”{name}” kan visa den här skärmen"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "Koppla från ”{name}”"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "Visar skärm"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "Ansluter till ”{name}” …"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Väntar på godkännande på ”{name}” …"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "”{name}” visar en skärm från den här datorn"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "Väntar på ”{name}” …"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "Sluta visa på ”{name}”"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "Sluta dela"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "Skärmar delas med {count} enhet"
+msgstr[1] "Skärmar delas med {count} enheter"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "Skärmdelning"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "Skärmen kan inte visas"

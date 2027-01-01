@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "יישומים מרוחקים"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "״{name}״ מחובר במחשב הזה"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "ניתן להשתמש משם במסוף ובכל הקבצים שלכם. אפשר לשנות זאת בהגדרות."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "החיבור אבד."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "המחשב האחר לא מגיב."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "המחשב האחר לא מציין איזו מערכת מותקנת בו."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "לא ניתן לבנות כאן את תוכנית העזר עבור ״{system}״."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} לא ניתן לבנות אותה גם במחשב האחר, כי Rust אינו מותקן שם."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "תוכנית העזר נבנתה במחשב האחר, אבל היא לא פועלת שם."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "לא ניתן היה לקרוא את תוכנית העזר: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "תוכנית העזר עבור {system} לא פועלת במחשב האחר."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "לא ניתן היה להעתיק את תוכנית העזר. ודאו שיש מספיק מקום במחשב האחר."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "תוכנית העזר הועתקה אל ~/.local/bin, אבל היא לא פועלת שם."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "לא ניתן היה להעתיק את קוד המקור למחשב האחר."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "לא ניתן היה לבנות את תוכנית העזר במחשב האחר."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "המחשב האחר לא מאפשר קבצים ב-~/.local/bin."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "הוא שלח מפתח לא תקין"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "ניתן לבנות את תוכנית העזר עבור macOS רק במחשב Mac."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "Rust, הדרוש לבניית תוכנית העזר עבור {system}, אינו מותקן במחשב הזה."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "לא ניתן היה לכתוב את קוד המקור: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "Rust במחשב הזה לא יכול לבנות עבור {system}, כי היעד שלו {target} אינו מותקן."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "לא ניתן היה להוריד את היעד {target} של Rust."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "לא ניתן היה לבנות במחשב הזה את תוכנית העזר עבור {system}."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "לא ניתן היה לשמור את תוכנית העזר: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "החיבור מסתיים מיד"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "תוכנית העזר שם היא בגרסה אחרת."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "תוכנית העזר אינה מותקנת שם."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "הוא הסתיים יחד עם החיבור"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "אין התאמה בין שני המחשבים לגבי מה שנשלח"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "לא ניתן לפתוח את ״{name}״"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "היישום לא נוסף למחשב הזה בזמן."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "בהמתנה לתשובה שלכם…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "התחברו מחדש כדי להזין שוב את הפרטים."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "בהמתנה ש-״{name}״ יהיה מקוון"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "לא ניתן להתחבר אל ״{name}״"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "אין ב-״{computer}״ יישום שפועל עם BYO/OS ויכול לפתוח את הקובץ הזה."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "התקנת תוכנית העזר ב-״{name}״"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "ניתן לבנות במחשב הזה את תוכנית העזר עבור ״{name}״. לשם כך, rustup יוריד את היעד {target} מהפרויקט של Rust."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "להוריד את מה שדרוש ל-Rust לבנייה עבור {system}?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} Rust מותקן ב-״{name}״, ולכן ניתן לבנות אותה שם. קוד המקור שלה יועתק למחשב ההוא, ויוסר לאחר מכן."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "לבנות את תוכנית העזר ב-״{name}״?"
+
+#. The verb, on a button: build a program from its source code
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "בנייה"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "לא ניתן להתקין את תוכנית העזר ב-״{name}״"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "לא ניתן היה לשמור את רשימת המחשבים: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "תוכנית העזר כבר נמצאת בהתקנה."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "לא ניתן היה לשנות את ~/.ssh/config: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "הזינו כתובת כמו office.example.com או ana@office.example.com."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "הפתחה חייבת להיות מספר מ-1 עד 65535."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "המחשב שלו הוסר מ״יישומים מרוחקים״."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "לא ניתן לפתוח את ״{app}״ ב-״{computer}״"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "התקנת תוכנית העזר"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "עדכון תוכנית העזר"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"זה החיבור הראשון למחשב הזה. ודאו שטביעת האצבע של מפתח ה-{kind} שלו זהה לזו שב-״{name}״, אחרת ייתכן שמישהו מיירט את החיבור.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "לתת אמון ב-״{name}״?"
+
+#. A button that says that the other computer is the right one
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "מתן אמון"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "הזינו את הסיסמה עבור ״{name}״"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "המפתח הזה במחשב שלכם משמש להתחברות אל ״{name}״."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "הזינו את משפט הסיסמה עבור ״{file}״"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "״{name}״ דורש מידע נוסף"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "לאפשר זאת עבור ״{name}״?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "לפתוח קישור מ-״{app}״ ב-״{computer}״?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"הוא ייפתח ביישום במחשב שלכם:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "מה דווח"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "בהמתנה לאישור…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "המחשב האחר שלח תשובה לא צפויה"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "מחשב מרוחק"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "אין חיבור אל ״{name}״"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH אינו מותקן במחשב הזה"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "לא ניתן למצוא מחשב בשם ״{address}״"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "״{name}״ סירב לחיבור. ודאו ששרת SSH פועל שם."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "״{name}״ לא מגיב"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "לא ניתן להגיע אל ״{name}״ מהרשת הזו"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "המפתח המארח של ״{name}״ השתנה. ייתכן שמישהו מיירט את החיבור, או שהמחשב הוגדר מחדש. אם ציפיתם לכך, הסירו את המפתח הישן שלו מ-~/.ssh/known_hosts."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "הזהות של ״{name}״ לא אושרה"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "״{name}״ דחה את שם המשתמש, הסיסמה או המפתח"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "״{name}״ לא מקוון או בשינה"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "״{name}״ לא מאפשר זאת. ניתן לשנות זאת שם, בהגדרות, באמצעות ״מסוף, יישומים וקבצים״."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "אף אחד לא ענה ב-״{name}״"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "״{name}״ נעולה"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "״יישומים מרוחקים״ לא זמין ב-״{name}״"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "ל-״{name}״ אין שרת SSH. התקינו שם את OpenSSH Server, בהגדרות > רכיבים."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "לא ניתן להפעיל את שרת ה-SSH של ״{name}״"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "״מכשירים״ לא זמין כרגע במחשב הזה"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "Linux ב-x86-64"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "Linux ב-ARM של 64 סיביות"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "Linux ב-ARM של 32 סיביות"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "macOS ב-Intel"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "macOS ב-Apple silicon"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "בהכנה…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "בהעתקה…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "בהורדת היעד של Rust עבור {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "בבנייה עבור {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "בבנייה במחשב האחר…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "לא ניתן היה להפעיל את ״{name}״: {error}."

@@ -1,6 +1,7 @@
 //! Writing files so that whoever reads one finds either the old or the new one, even if the power fails, and finding names
 //! for new ones.
 
+use crate::tr;
 use std::ffi::{OsStr, OsString};
 use std::fs::{self, File, Metadata, OpenOptions};
 use std::io::{self, Seek as _, Write};
@@ -50,7 +51,7 @@ pub fn write(path: &Path, data: impl AsRef<[u8]>) -> io::Result<()> {
 pub fn write_unlinked(path: &Path, data: impl AsRef<[u8]>) -> io::Result<()> {
     let data = data.as_ref();
     let old = match fs::symlink_metadata(path) {
-        Ok(old) if !old.is_file() => return Err(io::Error::other("it isn’t a file")),
+        Ok(old) if !old.is_file() => return Err(io::Error::other(tr!("it isn’t a file"))),
         Ok(old) => old,
         Err(e) if e.kind() == io::ErrorKind::NotFound => {
             let (mut file, new) = new_next_to(path, 0o666)?;
@@ -223,11 +224,11 @@ fn reserved_on_windows(name: &str) -> Option<&'static str> {
     };
     let port = start.strip_prefix("COM").or(start.strip_prefix("LPT"));
     if name.contains(is_never_in_names) {
-        Some("Names can’t contain < > : \" / \\ | ? *")
+        Some(tr!("Names can’t contain < > : \" / \\ | ? *"))
     } else if name.ends_with(['.', ' ']) {
-        Some("Names can’t end with a period or a space")
+        Some(tr!("Names can’t end with a period or a space"))
     } else if matches!(&*start, "CON" | "PRN" | "AUX" | "NUL") || port.is_some_and(is_port) {
-        Some("This name is reserved by Windows")
+        Some(tr!("This name is reserved by Windows"))
     } else {
         None
     }
@@ -245,7 +246,7 @@ pub fn problem_with(name: &str) -> Option<&'static str> {
         reserved(name),
     ) {
         (_, Some(problem)) => Some(problem),
-        (true, None) => Some("Names can’t contain “/”"),
+        (true, None) => Some(tr!("Names can’t contain “/”")),
         (false, None) => None,
     }
 }

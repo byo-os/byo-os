@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "طرح سؤال…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "إظهار آخر إجراء"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "غير متوفر"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "تفاح"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "موز"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "كرز"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "معرض عناصر التحكم"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "فاكهة"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "تشغيل أو إيقاف"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "خانات الاختيار"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "حالة مختلطة"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "معطل"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "مفتاح تبديل"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "يكون مُشغَّلاً في البداية."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "مفتاح تبديل آخر"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "واحد من عدة خيارات"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "قائمة منبثقة"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "مقاطع"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "أزرار الاختيار"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "لم يُختر شيء بعد"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "اختر فاكهة"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "الأرقام"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "شريط تمرير القيمة"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "زيادة وإنقاص"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "التقدم"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "مدة غير معروفة"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "عادي"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "الأهم"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "بدون حدود"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "مع أيقونة"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "الأنواع"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "الأحجام"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "كبير جدًا"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "بحجم المكان المتاح"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "فقاعة"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "الحقول"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "نص"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "بعض النص"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "فارغ"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "اسمك"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "لا يمكن لأحد تغييره"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "عدة أسطر"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"سطر واحد\n"
+"وسطر آخر"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "مع لوحة"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "صفحة أخرى"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "العنصر {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "التنبيهات والصفائح"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "حدث خطأ ما"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "زر واحد"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "سؤال خطِر"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "حذف وإلغاء"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "الحفظ"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "ثلاثة أزرار"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "سؤال عن اسم"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "مع حقل"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "سؤال عن كلمة سر"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "مع حقل وخانة اختيار"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "صفيحة"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "لها حقولها وأزرارها الخاصة"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "إظهار…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "الغداء"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "طوال اليوم"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "عناصر التحكم"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "الأزرار"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "القوائم"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "مربعات الحوار"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "تعذر فتح الملف."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "ليس لديك إذن بقراءته."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "هل تريد حذف \"الخطة\"؟"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "لا يمكنك التراجع عن هذا الإجراء."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "هل تريد حفظ التغييرات في \"الخطة\"؟"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "وإلا فستُفقد."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "اسم المجلد الجديد"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "كلمة السر لـ «المكتب»"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "مطلوبة للاتصال بهذه الشبكة."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "تذكّر كلمة السر"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "حدث جديد"
+
+#~ msgid "Go"
+#~ msgstr "انتقال"
+
+#~ msgid "Empty"
+#~ msgstr "فارغ"

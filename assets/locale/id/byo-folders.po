@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Folder bersama"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "Daftar folder tidak dapat disimpan: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Folder ini tumpang-tindih dengan “{folder}”."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "Layanan lain sudah menyelaraskan folder ini."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Tidak ada orang yang dikenal dengan nama itu."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Ini salinan folder perangkat lain. Bagikan yang asli."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing belum diinstal."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "Folder dengan orang lain memerlukan Syncthing 2.2 atau yang lebih baru."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Syncthing tidak dapat dimulai."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Kata sandi salinan terenkripsi tidak dapat dibaca: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "Salinan terenkripsi tidak diinginkan di sana."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Ruang di sana tidak cukup untuk salinan terenkripsi."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "Salinan terenkripsi tidak diizinkan di sana."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing tidak berjalan"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "Folder tidak ada di tempatnya. Apakah disknya tersambung?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "Ruang untuk salinan terenkripsi ini sudah habis."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "Menunggu “{device}”"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}” tidak lagi membagikan folder ini. File di sini tetap ada."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "Perangkat itu tidak lagi membagikan folder ini. File di sini tetap ada."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "Menunggu perangkat"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Menunggu “{device}”, yang sedang luring"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "Menunggu perangkat, yang sedang luring"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Folder ini tidak ada."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Ini bukan folder."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "Folder rumah Anda berisi file pribadi aplikasi. Pilih folder di dalamnya."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "Folder ini berisi file pribadi aplikasi."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Folder ini milik sistem."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "Jalur folder ini berisi karakter yang tidak didukung."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "File Dipulihkan"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} file kembali ke “{folder}”."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "File tidak dapat dipulihkan"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "File masih ada di folder “.stversions” di “{folder}”: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Tidak ada folder seperti itu."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "Salinan terenkripsi untuk {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "Memperbarui “{name}”"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Hal ini tidak boleh dilakukan oleh orang."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Folder ini tidak ada di komputer ini."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "Folder ini tidak lagi dibagikan."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Perangkat ini tidak lagi tertaut."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "Perangkat Anda sendiri dapat menyimpan folder itu sendiri."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "Belum ada salinan terenkripsi di perangkat ini."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "Ini tidak dapat dilakukan dengan folder ini."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Folder ini hanya dapat dibuka dari jauh."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Folder ini sudah ada di perangkat ini."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "Folder tidak dapat dibuat: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "Sudah ada sesuatu di dalam folder ini. Pilih folder yang kosong."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} membagikan “{folder}” dengan Anda"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Anda dapat membuka dan mengubahnya."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Anda dapat membukanya dan menambahkan file."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Anda dapat membukanya."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Simpan di Perangkat Ini"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} membagikan {count} folder dengan Anda"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "{count} file dihapus dari “{folder}”"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Seseorang menghapusnya di perangkat lain. File dapat dipulihkan selama 30 hari."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Pulihkan"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Folder Bersama"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "Folder tidak dapat dijeda"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "Folder tidak dapat disimpan di sini"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"Lembar pemulihan untuk “{folder}”\n"
+"\n"
+"Salinan terenkripsi folder ini ada di “{device}”. Lembar ini adalah satu-satunya cara untuk membacanya jika semua perangkat Anda hilang. Simpan di tempat yang tidak dapat ditemukan orang lain, dan jangan di perangkat yang sama.\n"
+"\n"
+"ID folder:    {id}\n"
+"Kata sandi:   {password}\n"
+"\n"
+"Untuk mendapatkan kembali file Anda, salin folder terenkripsi ke komputer dengan Syncthing, lalu jalankan ini di terminal. Tidak ada hal lain yang diminta. Tulis kata sandi tanpa spasi:\n"
+"\n"
+"FOLDER_PASSWORD=<kata sandi> syncthing decrypt --folder-id={id} --to=<new folder> <folder terenkripsi>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "Simpan salinan terenkripsi untuk {name}?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Salinan ini memerlukan {size} sekarang, dan mendapat paling banyak {largest}. Anda tidak dapat membacanya, dan {name} tidak dapat melihat apa pun milik Anda."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "Folder ini bukan folder yang sebelumnya ada di sana. Apakah disknya tersambung?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "Ruang di disk ini tidak cukup."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Anda tidak memiliki izin untuk mengubah folder ini."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing tidak dapat melanjutkan: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "Dijeda saat menggunakan data seluler"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "Memulai…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "Mencari perubahan"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} item tidak dapat diperbarui"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Belum ada di perangkat lain"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} sedang luring"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Terakhir diperbarui {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "Mengunduh {count} item"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} file memiliki dua versi"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Terbaru"

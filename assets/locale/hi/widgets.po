@@ -1,0 +1,372 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. The name of a widget
+#: services/widgets/widgets/backup.toml
+msgid "Backup"
+msgstr "बैकअप"
+
+#. What a widget shows
+#: services/widgets/widgets/backup.toml
+msgid "When files were backed up the last time."
+msgstr "फ़ाइलों का बैकअप पिछली बार कब लिया गया।"
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "How full the battery is, and how long it lasts."
+msgstr "बैटरी कितनी चार्ज है, और कितनी देर चलेगी।"
+
+#. The name of a widget
+#: services/widgets/widgets/battery.toml
+msgid "Batteries"
+msgstr "बैटरियाँ"
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "The batteries of this computer, headphones, mice and keyboards."
+msgstr "इस कंप्यूटर, हेडफ़ोन, माउस और कीबोर्ड की बैटरियाँ।"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Month"
+msgstr "महीना"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "The days of this month. The large one also shows when there are events."
+msgstr "इस महीने के दिन। बड़े विजेट में यह भी दिखता है कि इवेंट कब हैं।"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Up Next"
+msgstr "आगे"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "Today, and the next events in your calendars."
+msgstr "आज का दिन, और आपके कैलेंडर के अगले इवेंट।"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Reminders"
+msgstr "रिमाइंडर"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "What is due. Click a circle to complete a reminder."
+msgstr "जो करना बाक़ी है। रिमाइंडर पूरा करने के लिए गोले पर क्लिक करें।"
+
+#. The name of a widget
+#: services/widgets/widgets/capture.toml
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+#. What a widget shows
+#: services/widgets/widgets/capture.toml
+msgid "Take a picture or a video of the screen."
+msgstr "स्क्रीन की तस्वीर या वीडियो लें।"
+
+#. The name of a widget
+#: services/widgets/widgets/clipboard.toml
+msgid "Clipboard"
+msgstr "क्लिपबोर्ड"
+
+#. What a widget shows
+#: services/widgets/widgets/clipboard.toml
+msgid "What was copied last. Click something to copy it again."
+msgstr "जो पिछली बार कॉपी किया गया। किसी चीज़ को फिर से कॉपी करने के लिए उस पर क्लिक करें।"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Clock"
+msgstr "घड़ी"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "A clock with hands, here or in another city."
+msgstr "सुइयों वाली घड़ी, यहाँ की या किसी दूसरे शहर की।"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Digital Clock"
+msgstr "डिजिटल घड़ी"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in large digits, with the date."
+msgstr "बड़े अंकों में समय, तारीख़ के साथ।"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "World Clock"
+msgstr "विश्व घड़ी"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in several cities."
+msgstr "कई शहरों का समय।"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Year Progress"
+msgstr "साल की प्रगति"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "How much of the year is over."
+msgstr "साल कितना बीत चुका है।"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Countdown"
+msgstr "काउंटडाउन"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The days until something that you look forward to."
+msgstr "उस चीज़ में बचे दिन, जिसका आपको इंतज़ार है।"
+
+#. The name of a widget
+#: services/widgets/widgets/controls.toml
+msgid "Quick Controls"
+msgstr "त्वरित नियंत्रण"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "Wi-Fi, Bluetooth, Do Not Disturb and more."
+msgstr "वाई-फ़ाई, ब्लूटूथ, परेशान न करें और बहुत कुछ।"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "The volume, and the brightness of the display."
+msgstr "वॉल्यूम, और डिस्प्ले की ब्राइटनेस।"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "What this computer is connected to."
+msgstr "यह कंप्यूटर किससे कनेक्टेड है।"
+
+#. The name of a widget
+#: services/widgets/widgets/files.toml
+msgid "Recent Files"
+msgstr "हाल की फ़ाइलें"
+
+#. What a widget shows
+#: services/widgets/widgets/files.toml
+msgid "The newest files in a folder."
+msgstr "किसी फ़ोल्डर की सबसे नई फ़ाइलें।"
+
+#. The name of a widget
+#: services/widgets/widgets/mail.toml
+msgid "Inbox"
+msgstr "इनबॉक्स"
+
+#. What a widget shows
+#: services/widgets/widgets/mail.toml
+msgid "How many emails are unread, or the newest ones."
+msgstr "कितने ईमेल बिना पढ़े हैं, या सबसे नए ईमेल।"
+
+#. The name of a widget
+#: services/widgets/widgets/media.toml
+msgid "Now Playing"
+msgstr "अभी चल रहा है"
+
+#. What a widget shows
+#: services/widgets/widgets/media.toml
+msgid "What is playing, with buttons to pause and skip."
+msgstr "क्या चल रहा है, पॉज़ करने और आगे बढ़ने के बटन के साथ।"
+
+#. The name of a widget
+#: services/widgets/widgets/messages.toml
+msgid "Messages"
+msgstr "संदेश"
+
+#. What a widget shows
+#: services/widgets/widgets/messages.toml
+msgid "How many messages are unread, or the newest conversations."
+msgstr "कितने संदेश बिना पढ़े हैं, या सबसे नई बातचीत।"
+
+#. The name of a widget
+#: services/widgets/widgets/moon.toml
+msgid "Moon"
+msgstr "चाँद"
+
+#. What a widget shows
+#: services/widgets/widgets/moon.toml
+msgid "What the moon looks like tonight."
+msgstr "आज रात चाँद कैसा दिखता है।"
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Recent Notes"
+msgstr "हाल के नोट"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "Pinned notes and the newest ones."
+msgstr "पिन किए गए और सबसे नए नोट।"
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Note"
+msgstr "नोट"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "One note, as on paper."
+msgstr "एक नोट, जैसे काग़ज़ पर हो।"
+
+#. The name of a widget
+#: services/widgets/widgets/people.toml
+msgid "Birthdays"
+msgstr "जन्मदिन"
+
+#. What a widget shows
+#: services/widgets/widgets/people.toml
+msgid "Who in your contacts has a birthday soon."
+msgstr "आपके संपर्कों में किसका जन्मदिन जल्द है।"
+
+#. The name of a widget
+#: services/widgets/widgets/photo.toml
+msgid "Photo"
+msgstr "तस्वीर"
+
+#. What a widget shows
+#: services/widgets/widgets/photo.toml
+msgid "A photo from a folder, and another one every hour."
+msgstr "किसी फ़ोल्डर की एक तस्वीर, और हर घंटे एक नई।"
+
+#. The name of a widget
+#: services/widgets/widgets/podcasts.toml
+msgid "Episodes"
+msgstr "एपिसोड"
+
+#. What a widget shows
+#: services/widgets/widgets/podcasts.toml
+msgid "New episodes, and those you have started."
+msgstr "नए एपिसोड, और वे जो आपने शुरू किए हैं।"
+
+#. The name of a widget
+#: services/widgets/widgets/reader.toml
+msgid "Continue Reading"
+msgstr "पढ़ना जारी रखें"
+
+#. What a widget shows
+#: services/widgets/widgets/reader.toml
+msgid "The book that you read last, and how far you are."
+msgstr "वह किताब जो आपने पिछली बार पढ़ी, और आप कहाँ तक पहुँचे हैं।"
+
+#. The name of a widget
+#: services/widgets/widgets/shortcuts.toml
+msgid "Apps"
+msgstr "ऐप"
+
+#. What a widget shows
+#: services/widgets/widgets/shortcuts.toml
+msgid "The apps that you choose."
+msgstr "आपके चुने हुए ऐप।"
+
+#. The name of a widget
+#: services/widgets/widgets/stocks.toml
+msgid "Stocks"
+msgstr "स्टॉक"
+
+#. What a widget shows
+#: services/widgets/widgets/stocks.toml
+msgid "The first prices of your watchlist."
+msgstr "आपकी वॉचलिस्ट की पहली क़ीमतें।"
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "CPU"
+msgstr "CPU"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How busy the processor is."
+msgstr "प्रोसेसर कितना व्यस्त है।"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much memory is used."
+msgstr "कितनी मेमोरी उपयोग में है।"
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "Network Speed"
+msgstr "नेटवर्क की गति"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much is received and sent."
+msgstr "कितना डेटा आता और जाता है।"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much space is left on your disks."
+msgstr "आपकी डिस्क पर कितनी जगह बची है।"
+
+#. The name of a widget
+#: services/widgets/widgets/tasks.toml
+msgid "Tasks"
+msgstr "कार्य"
+
+#. What a widget shows
+#: services/widgets/widgets/tasks.toml
+msgid "What takes a while, such as copying files, and how far it is."
+msgstr "जिसमें समय लगता है, जैसे फ़ाइलें कॉपी करना, और वह कहाँ तक पहुँचा है।"
+
+#. The name of a widget
+#: services/widgets/widgets/timer.toml
+msgid "Timer"
+msgstr "टाइमर"
+
+#. What a widget shows
+#: services/widgets/widgets/timer.toml
+msgid "Start a timer. While it runs, it is also in the menu bar and among the tasks."
+msgstr "टाइमर शुरू करें। चलते समय वह मेन्यू बार और कार्यों में भी दिखता है।"
+
+#. The name of a widget
+#: services/widgets/widgets/wallpaper.toml
+msgid "Wallpaper"
+msgstr "वॉलपेपर"
+
+#. What a widget shows
+#: services/widgets/widgets/wallpaper.toml
+msgid "The picture on the desktop, who made it, and a button for another one."
+msgstr "डेस्कटॉप की तस्वीर, उसे किसने बनाया, और दूसरी तस्वीर के लिए एक बटन।"
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Weather"
+msgstr "मौसम"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "The weather now, and during the next hours and days."
+msgstr "अभी का मौसम, और अगले घंटों और दिनों का।"
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Sunrise and Sunset"
+msgstr "सूर्योदय और सूर्यास्त"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "When the sun rises and sets, and where it is now."
+msgstr "सूरज कब उगता और डूबता है, और अभी कहाँ है।"
+
+#. The name of a widget
+#: services/widgets/widgets/word.toml
+msgid "Word of the Day"
+msgstr "आज का शब्द"
+
+#. What a widget shows
+#: services/widgets/widgets/word.toml
+msgid "A word worth knowing, every day."
+msgstr "हर दिन, जानने लायक़ एक शब्द।"

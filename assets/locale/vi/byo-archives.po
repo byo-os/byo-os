@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "Không thể tạo tệp nén loại này"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "Một chương trình khác đã thay đổi tệp nén cùng lúc"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Không thể đặt một thư mục vào bên trong chính nó"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "Mục này chỉ là liên kết đến một mục khác"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "Không đủ dung lượng đĩa. Nội dung cần {size}."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "“{name}” chỉ có {small} nhưng nội dung cần {size} trở lên. Tệp này có thể được tạo ra để làm đầy đĩa."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "Tệp nén ZIP"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "Tệp nén 7z"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "Tệp nén tar"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "Tệp nén tar, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "Được nén bằng {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "Tệp nén {format}"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "Tệp này trống"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "Loại tệp nén này không được hỗ trợ"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "Tệp nén này chứa quá nhiều tệp"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "Loại tệp nén này cần có libarchive, hiện chưa được cài đặt"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "Tệp nén RAR được bảo vệ bằng mật khẩu không được hỗ trợ"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "Không thể sửa đổi “{name}”"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "Không thể dùng tên này trong tệp nén"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "Tệp nén đã thay đổi. Hãy thử lại."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "Đây không phải là tệp nén"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "Tệp nén này bị hỏng hoặc không đầy đủ"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "Tệp nén này yêu cầu mật khẩu"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "Mật khẩu không đúng"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "Không thể hoàn tất thao tác: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "Tệp nén này dùng các tính năng không được hỗ trợ"

@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "Både start och slut måste vara datum eller klockslag."
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "Slutet måste vara efter starten."
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "Förfallodatumet är inte giltigt."
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "Prioriteten måste vara hög, medel, låg eller ingen."
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "Kalender"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "Påminnelser"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "Påminnelsen finns inte."
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "Händelsen finns inte."
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "Händelse"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "Påminn om 5 minuter"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "Påminnelse"
+
+#. The verb, on a button: mark a reminder as completed
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "Slutför"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "Påminn om 1 timme"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "Händelsen har ingen starttid."
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "Det finns ingen kalender som kan ändras."
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "Det gick inte att läsa filen."
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "Kalendern finns inte."
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Filen finns inte."
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "Upprepade påminnelser behöver ett förfallodatum."
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "En påminnelse kan inte vara en deluppgift till sig själv."
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "Listan innehåller också händelser, så den kan inte raderas i Påminnelser."

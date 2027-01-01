@@ -4,6 +4,7 @@ use std::io;
 use std::path::PathBuf;
 
 use byo_kit::files;
+use byo_kit::{tr, tr_later, tr_now};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -20,8 +21,8 @@ pub enum Kind {
 
 impl Kind {
     pub const ALL: [(Self, &'static str, &'static str); 3] = [
-        (Self::Session, "session", "Separate session"),
-        (Self::Share, "share", "Shared screen"),
+        (Self::Session, "session", tr_later!("Separate session")),
+        (Self::Share, "share", tr_later!("Shared screen")),
         (Self::Vnc, "vnc", "VNC"),
     ];
 
@@ -30,7 +31,10 @@ impl Kind {
     }
 
     pub fn label(self) -> &'static str {
-        Self::ALL.iter().find(|k| k.0 == self).map_or("", |k| k.2)
+        Self::ALL
+            .iter()
+            .find(|k| k.0 == self)
+            .map_or("", |k| tr_now!(k.2))
     }
 
     pub fn from_name(name: &str) -> Self {
@@ -106,7 +110,7 @@ pub fn port(text: &str) -> Result<Option<u16>, &'static str> {
         "" => Ok(None),
         text => match text.parse() {
             Ok(port) if port > 0 => Ok(Some(port)),
-            _ => Err("The port must be a number from 1 to 65535"),
+            _ => Err(tr!("The port must be a number from 1 to 65535")),
         },
     }
 }

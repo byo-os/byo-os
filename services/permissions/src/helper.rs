@@ -4,6 +4,7 @@
 //! What it says is one line for each thing, such as `PAM_PROMPT_ECHO_OFF Password: `. It gets the cookie, which says what this
 //! is about, and then each answer on a line of its own, never as arguments, which others could see.
 
+use byo_kit::tr;
 use std::io::{self, BufRead as _, BufReader, Read, Write};
 use std::net::Shutdown;
 use std::os::unix::fs::MetadataExt as _;
@@ -91,7 +92,7 @@ impl Talk {
         let program = program.ok_or_else(|| {
             io::Error::new(
                 io::ErrorKind::NotFound,
-                "polkit-agent-helper-1 isn’t installed, which belongs to polkit.",
+                tr!("polkit-agent-helper-1 isn’t installed, which belongs to polkit."),
             )
         })?;
         let mut command = Command::new(program);
@@ -241,12 +242,12 @@ fn converse(
             "FAILURE" => return End::Wrong,
             _ => {
                 return End::Broken(
-                    "Authentication failed: unexpected response from polkit".to_owned(),
+                    tr!("Authentication failed: unexpected response from polkit").to_owned(),
                 );
             }
         }
     }
-    End::Broken("Authentication failed: polkit quit unexpectedly".to_owned())
+    End::Broken(tr!("Authentication failed: polkit quit unexpectedly").to_owned())
 }
 
 /// What a line means, in which some characters are written as `\n`, `\"` or `\303`

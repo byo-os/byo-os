@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "檔案"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "編輯"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "檢視"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "插入"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "格式"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "前往"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "視窗"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "說明"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "工具"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Save As…"
+msgstr "儲存為…"
+
+msgid "Save…"
+msgstr "儲存…"
+
+msgid "Don’t Save"
+msgstr "不儲存"
+
+msgid "Don't Save"
+msgstr "不儲存"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Delete…"
+msgstr "刪除…"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Remove…"
+msgstr "移除…"
+
+msgid "Add"
+msgstr "加入"
+
+msgid "Add…"
+msgstr "加入…"
+
+msgid "Create"
+msgstr "建立"
+
+msgid "Continue"
+msgstr "繼續"
+
+msgid "Skip"
+msgstr "略過"
+
+msgid "Try Again"
+msgstr "再試一次"
+
+msgid "Allow"
+msgstr "允許"
+
+msgid "Don’t Allow"
+msgstr "不允許"
+
+msgid "Don't Allow"
+msgstr "不允許"
+
+msgid "Allow Once"
+msgstr "允許一次"
+
+msgid "More Info"
+msgstr "更多資訊"
+
+msgid "Restore Defaults"
+msgstr "回復預設值"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Print"
+msgstr "列印"
+
+msgid "Print…"
+msgstr "列印…"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "Share…"
+msgstr "分享…"
+
+msgid "Undo"
+msgstr "復原"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Cut"
+msgstr "剪下"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "Paste"
+msgstr "貼上"
+
+msgid "Select All"
+msgstr "全選"
+
+msgid "Quit"
+msgstr "結束"
+
+msgid "Find"
+msgstr "尋找"
+
+msgid "Find…"
+msgstr "尋找…"
+
+msgid "Find Next"
+msgstr "找下一個"
+
+msgid "Find Previous"
+msgstr "找上一個"
+
+msgid "Replace"
+msgstr "取代"
+
+msgid "Replace…"
+msgstr "取代…"
+
+msgid "Replace All"
+msgstr "全部取代"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "關閉"
+
+msgid "Close Window"
+msgstr "關閉視窗"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "打開"
+
+msgid "Open…"
+msgstr "打開…"
+
+msgid "Open With"
+msgstr "打開檔案的應用程式"
+
+msgid "Open With…"
+msgstr "打開檔案的應用程式…"
+
+#. To the page before
+msgid "Back"
+msgstr "返回"
+
+msgid "Forward"
+msgstr "往前"
+
+msgid "Next"
+msgstr "下一個"
+
+msgid "Previous"
+msgstr "上一個"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "編輯"
+
+msgid "Edit…"
+msgstr "編輯…"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Rename…"
+msgstr "重新命名…"
+
+msgid "Duplicate"
+msgstr "製作副本"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "新增"
+
+msgid "New Window"
+msgstr "新增視窗"
+
+msgid "New Tab"
+msgstr "新增分頁"
+
+msgid "New Folder"
+msgstr "新增資料夾"
+
+msgid "Close Tab"
+msgstr "關閉分頁"
+
+msgid "Choose…"
+msgstr "選擇…"
+
+msgid "Change…"
+msgstr "更改…"
+
+msgid "Apply"
+msgstr "套用"
+
+msgid "Reset"
+msgstr "重置"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "清除"
+
+msgid "Refresh"
+msgstr "重新整理"
+
+msgid "Reload"
+msgstr "重新載入"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Install"
+msgstr "安裝"
+
+msgid "Install…"
+msgstr "安裝…"
+
+msgid "Uninstall"
+msgstr "解除安裝"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Export…"
+msgstr "匯出…"
+
+msgid "Import…"
+msgstr "匯入…"
+
+#. The verb
+msgid "Show"
+msgstr "顯示"
+
+msgid "Hide"
+msgstr "隱藏"
+
+msgid "Show in Files"
+msgstr "在「檔案」中顯示"
+
+msgid "Show Info"
+msgstr "顯示資訊"
+
+msgid "Move to Trash"
+msgstr "丟到垃圾桶"
+
+msgid "Zoom In"
+msgstr "放大"
+
+msgid "Zoom Out"
+msgstr "縮小"
+
+msgid "Actual Size"
+msgstr "實際大小"
+
+msgid "Zoom to Fit"
+msgstr "縮放至適當大小"
+
+msgid "Enter Full Screen"
+msgstr "進入全螢幕"
+
+msgid "Exit Full Screen"
+msgstr "離開全螢幕"
+
+msgid "Customize Toolbar…"
+msgstr "自訂工具列…"
+
+msgid "Hide Sidebar"
+msgstr "隱藏側邊欄"
+
+msgid "Show Sidebar"
+msgstr "顯示側邊欄"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Resume"
+msgstr "繼續"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Mute"
+msgstr "靜音"
+
+msgid "Connect"
+msgstr "連接"
+
+msgid "Connect…"
+msgstr "連接…"
+
+msgid "Disconnect"
+msgstr "中斷連接"
+
+msgid "Connecting…"
+msgstr "連接中…"
+
+msgid "Connected"
+msgstr "已連接"
+
+msgid "Not connected"
+msgstr "未連接"
+
+msgid "Loading…"
+msgstr "載入中…"
+
+msgid "Waiting…"
+msgstr "等待中…"
+
+msgid "Searching…"
+msgstr "搜尋中…"
+
+msgid "Paused"
+msgstr "已暫停"
+
+msgid "No Results"
+msgstr "沒有結果"
+
+msgid "No results"
+msgstr "沒有結果"
+
+msgid "Untitled"
+msgstr "未命名"
+
+#. No item is chosen
+msgid "None"
+msgstr "無"
+
+#. Everything of a list
+msgid "All"
+msgstr "全部"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "其他"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Default"
+msgstr "預設"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "自訂"
+
+msgid "Custom…"
+msgstr "自訂…"
+
+#. A state
+msgid "On"
+msgstr "開啟"
+
+#. A state
+msgid "Off"
+msgstr "關閉"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Never"
+msgstr "永不"
+
+msgid "Always"
+msgstr "永遠"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+msgid "Tomorrow"
+msgstr "明天"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Title"
+msgstr "標題"
+
+msgid "Size"
+msgstr "大小"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "種類"
+
+msgid "Type"
+msgstr "類型"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Details"
+msgstr "詳細資訊"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Username"
+msgstr "使用者名稱"
+
+msgid "Email"
+msgstr "電子郵件"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "位址"
+
+msgid "Folder"
+msgstr "資料夾"
+
+#. A file, not the menu
+msgid "File"
+msgstr "檔案"
+
+msgid "Files"
+msgstr "檔案"
+
+msgid "Device"
+msgstr "裝置"
+
+msgid "Devices"
+msgstr "裝置"
+
+msgid "Computer"
+msgstr "電腦"
+
+msgid "Phone"
+msgstr "手機"
+
+msgid "Color"
+msgstr "顏色"
+
+msgid "Font"
+msgstr "字型"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Region"
+msgstr "地區"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Appearance"
+msgstr "外觀"
+
+msgid "Advanced"
+msgstr "進階"
+
+msgid "Privacy"
+msgstr "隱私權"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Keyboard"
+msgstr "鍵盤"
+
+#. The hardware
+msgid "Display"
+msgstr "顯示器"
+
+msgid "Sound"
+msgstr "聲音"
+
+msgid "Network"
+msgstr "網路"
+
+msgid "Battery"
+msgstr "電池"
+
+msgid "Storage"
+msgstr "儲存空間"
+
+#. RAM
+msgid "Memory"
+msgstr "記憶體"
+
+msgid "Help"
+msgstr "說明"
+
+msgid "Learn More"
+msgstr "更多內容"
+
+msgid "Get Started"
+msgstr "開始使用"
+
+msgid "Sign In"
+msgstr "登入"
+
+msgid "Sign In…"
+msgstr "登入…"
+
+msgid "Sign Out"
+msgstr "登出"
+
+msgid "Turn On"
+msgstr "開啟"
+
+msgid "Turn Off"
+msgstr "關閉"
+
+#. The side
+msgid "Left"
+msgstr "左側"
+
+#. The side
+msgid "Right"
+msgstr "右側"
+
+msgid "Center"
+msgstr "置中"
+
+#. The edge
+msgid "Top"
+msgstr "頂端"
+
+msgid "Bottom"
+msgstr "底部"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Large"
+msgstr "大"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "淺色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Downloads"
+msgstr "下載項目"
+
+msgid "Documents"
+msgstr "文件"
+
+msgid "Pictures"
+msgstr "圖片"
+
+msgid "Music"
+msgstr "音樂"
+
+msgid "Videos"
+msgstr "影片"
+
+#. The place
+msgid "Trash"
+msgstr "垃圾桶"
+
+msgid "Quick Look"
+msgstr "快速查看"
+
+#. The verb
+msgid "Send"
+msgstr "傳送"
+
+msgid "Send…"
+msgstr "傳送…"
+
+msgid "Receive"
+msgstr "接收"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "最近使用"
+
+msgid "Favorites"
+msgstr "喜好項目"
+
+msgid "Sort By"
+msgstr "排序方式"
+
+msgid "View As"
+msgstr "檢視方式"
+
+#. A way to show items
+msgid "List"
+msgstr "列表"
+
+msgid "Grid"
+msgstr "格狀"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Warning"
+msgstr "警告"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "已複製"
+
+msgid "Move Up"
+msgstr "上移"
+
+msgid "Move Down"
+msgstr "下移"
+
+msgid "Rotate Left"
+msgstr "向左旋轉"
+
+msgid "Rotate Right"
+msgstr "向右旋轉"
+
+msgid "Previous Tab"
+msgstr "上一個分頁"
+
+msgid "Next Tab"
+msgstr "下一個分頁"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "釘選"
+
+msgid "Unpin"
+msgstr "取消釘選"
+
+msgid "Preview"
+msgstr "預覽"
+
+msgid "Options"
+msgstr "選項"
+
+msgid "Not Now"
+msgstr "現在不要"

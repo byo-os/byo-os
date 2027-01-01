@@ -1,0 +1,314 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "Sự kiện mới"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "Lịch mới"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "Xóa sự kiện"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "Ngày"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "Tuần"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "Tháng"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "Xanh dương"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "Ngọc lam"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "Xanh lá"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "Vàng kim"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "Cam"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "Đỏ"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "Hồng"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "Tía"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "Lịch"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "Điều hướng"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Chế độ xem"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "Lịch"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "Sự kiện"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "Chỉ lần này"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "Từ lần này trở đi"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Tất cả"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "Vị trí"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "Cả ngày"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "Bắt đầu"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "Kết thúc"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "Lặp lại"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "Cho đến"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Ngày hoặc “{example}”"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "Cảnh báo"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "Vào ngày diễn ra sự kiện"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 ngày trước"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 tuần trước"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "Lúc diễn ra sự kiện"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 phút trước"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 phút trước"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 phút trước"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 giờ trước"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "Liên kết"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "Không có sự kiện"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} mục khác"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "Dịch vụ lịch không chạy hoặc Lịch không được phép sử dụng dịch vụ này."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "Bạn không có quyền thay đổi lịch này."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Không thể hoàn tất tác vụ"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "Thứ Hai"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "Thứ Bảy"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "Chủ Nhật"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 phút"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 phút"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 phút"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 giờ"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ giờ"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 giờ"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "Chế độ xem mặc định"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "Ngày đầu tuần"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "Sự kiện mới"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "Thời lượng"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "Không áp dụng cho sự kiện cả ngày"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "Hằng ngày"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "Các ngày trong tuần"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "Hằng tuần"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Mỗi 2 tuần"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "Hằng tháng"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "Hằng năm"
+
+#~ msgid "Notes"
+#~ msgstr "Ghi chú"
+
+#~ msgid "View"
+#~ msgstr "Xem"
+
+#~ msgid "Repeat"
+#~ msgstr "Lặp lại"
+
+#~ msgid "Only this"
+#~ msgstr "Chỉ sự kiện này"
+
+#~ msgid "Future"
+#~ msgstr "Tương lai"

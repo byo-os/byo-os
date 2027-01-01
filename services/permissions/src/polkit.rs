@@ -15,6 +15,8 @@ use zbus::message::{Header, Type};
 use zbus::{Connection, MatchRule, MessageStream, OwnedObjectPath, OwnedVariant, Variant};
 use zeroize::Zeroizing;
 
+use byo_kit::tr;
+
 use crate::helper::Secret;
 
 const POLKIT: &str = "org.freedesktop.PolicyKit1";
@@ -334,7 +336,10 @@ fn asking(details: &HashMap<String, String>, processes: &Path) -> String {
         return path.display().to_string();
     }
     match ids.first() {
-        Some(id) => format!("process {id}, which belongs to someone else or has ended"),
+        Some(id) => tr!(
+            "process {number}, which belongs to someone else or has ended",
+            number = id.to_string()
+        ),
         None => String::new(),
     }
 }

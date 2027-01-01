@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "Сервер змінився. Спробуйте ще раз."
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "Сервер недосяжний."
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "Сервер надіслав неприпустиму відповідь."
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "Сервер відхилив запит."
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "Сервер зайнятий. Спробуйте ще раз пізніше."
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "Сервер повідомив про помилку."
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "Немає місць."
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "Такого місця немає."
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "Немає чого відміняти."
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Координати неприпустимі."
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "Не вказано назви."
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "Не вказано тексту для пошуку."
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "Дані про погоду від MET Norway"
+
+#: services/weather/src/symbols.rs
+msgctxt "sky"
+msgid "Clear"
+msgstr "Ясно"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "Переважно ясно"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "Мінлива хмарність"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "Хмарно"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "Туман"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "Дощ"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "Дощ із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "Зливи"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "Зливи з грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "Невеликий дощ"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "Невеликий дощ із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "Невеликі зливи"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "Невеликі зливи з грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "Сильний дощ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "Сильний дощ із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "Сильні зливи"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "Сильні зливи з грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "Мокрий сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "Мокрий сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "Короткочасний мокрий сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "Короткочасний мокрий сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "Невеликий мокрий сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "Невеликий мокрий сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "Невеликий короткочасний мокрий сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "Невеликий короткочасний мокрий сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "Сильний мокрий сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "Сильний мокрий сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "Сильний короткочасний мокрий сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "Сильний короткочасний мокрий сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "Сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "Сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "Короткочасний сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "Короткочасний сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "Невеликий сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "Невеликий сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "Невеликий короткочасний сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "Невеликий короткочасний сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "Сильний сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "Сильний сніг із грозою"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "Сильний короткочасний сніг"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "Сильний короткочасний сніг із грозою"

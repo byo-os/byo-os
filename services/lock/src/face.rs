@@ -3,6 +3,7 @@
 //! It is the weakest of the ways: an ordinary camera sees no depth, so a good picture of someone may do. That is why it only looks once
 //! someone is there, and for a short time.
 
+use byo_kit::tr;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -51,7 +52,7 @@ fn cameras() -> Result<Vec<Camera>, String> {
     cameras.sort_by_key(|c| c.facing != Facing::Front);
     match (cameras.is_empty(), trouble) {
         (true, Some(why)) => Err(why),
-        (true, None) => Err("No camera was found.".to_owned()),
+        (true, None) => Err(tr!("No camera was found.").to_owned()),
         _ => Ok(cameras),
     }
 }
@@ -68,7 +69,7 @@ fn watch<T>(
     tell: &Tell,
     mut see: impl FnMut(&Models, &Picture, &Camera) -> Result<Option<T>, String>,
 ) -> Result<Option<T>, String> {
-    let models = models().ok_or("The face models aren’t installed.")?;
+    let models = models().ok_or(tr!("The face models aren’t installed."))?;
     let models = Models::load(&models)?;
     let cameras = cameras()?;
     let chosen = camera.and_then(|id| cameras.iter().find(|c| c.id == id));
@@ -197,34 +198,34 @@ pub fn learn(tell: Tell) -> Reader {
             };
             let faces = models.find(picture)?;
             let face = match &faces[..] {
-                [] => return hint("Look at the camera."),
+                [] => return hint(tr!("Look at the camera.")),
                 [_] => closest(&faces, picture),
-                _ => return hint("Only one person should be in front of the camera."),
+                _ => return hint(tr!("Only one person should be in front of the camera.")),
             };
             let Some(face) = face else {
-                return hint("Move closer to the camera.");
+                return hint(tr!("Move closer to the camera."));
             };
             if last.elapsed() < BETWEEN {
                 return Ok(None);
             }
             // What doesn't count as a person here won't do so later.
             if models.realness(picture, &face)? < REAL {
-                return hint(
-                    "It’s hard to see you. Try more light in front of you, and less behind you.",
-                );
+                return hint(tr!(
+                    "It’s hard to see you. Try more light in front of you, and less behind you."
+                ));
             }
             let print = models.print(picture, &face)?;
             if last.elapsed() < STILL && prints.iter().any(|p| p.likeness(&print) > NEW) {
-                return hint("Turn your head slowly.");
+                return hint(tr!("Turn your head slowly."));
             }
             if prints.first().is_some_and(|p| p.likeness(&print) < SAME) {
                 // Someone else, or very much turned to the side
-                return hint("Look at the camera.");
+                return hint(tr!("Look at the camera."));
             }
             prints.push(print);
             last = Instant::now();
             tell(Read::Step((prints.len() * 100 / PRINTS) as u8));
-            hint("Turn your head slowly.")?;
+            hint(tr!("Turn your head slowly."))?;
             Ok((prints.len() == PRINTS).then(|| Looks {
                 camera: camera.id.clone(),
                 prints: prints.iter().map(|p| p.numbers().to_vec()).collect(),
@@ -232,9 +233,9 @@ pub fn learn(tell: Tell) -> Reader {
         });
         match result {
             Ok(Some(looks)) => Read::Face(looks),
-            Ok(None) => {
-                Read::Ended("Your face couldn’t be recorded. Try again with more light.".into())
-            }
+            Ok(None) => Read::Ended(
+                tr!("Your face couldn’t be recorded. Try again with more light.").into(),
+            ),
             Err(why) => Read::Ended(why),
         }
     };

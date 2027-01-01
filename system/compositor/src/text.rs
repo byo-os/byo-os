@@ -364,6 +364,11 @@ pub struct DrawnMarks(pub Vec<Drawn>);
 #[require(Dots)]
 pub struct Cut;
 
+/// Text on a single line where lines begin at the right. Bevy has it begin at the left, whatever is said about that.
+#[derive(Component)]
+#[require(Dots)]
+pub struct Alone;
+
 /// The ellipsis, which isn't there if it fits
 #[derive(Component, Default, Debug)]
 #[component(storage = "SparseSet")]
@@ -383,14 +388,20 @@ fn shorten(
             &mut TextLayoutInfo,
             &mut Dots,
             &mut TextColor,
+            Has<Cut>,
         ),
         (
-            With<Cut>,
-            Or<(Changed<TextLayoutInfo>, Changed<TextColor>, Added<Cut>)>,
+            Or<(With<Cut>, With<Alone>)>,
+            Or<(
+                Changed<TextLayoutInfo>,
+                Changed<TextColor>,
+                Added<Cut>,
+                Added<Alone>,
+            )>,
         ),
     >,
 ) {
-    for (layout, block, node, mut info, mut dots, mut color) in &mut texts {
+    for (layout, block, node, mut info, mut dots, mut color, is_cut) in &mut texts {
         let width = node.content_box().width();
         // On a single line, Bevy doesn't look at how much space there is, so it is always at the left.
         let is_new = info.is_changed();
@@ -416,15 +427,32 @@ fn shorten(
             }
             let size = metrics.ascent;
             let (dot, step) = ((size * 0.13).max(1.0), (size * 0.29).max(2.0));
+            let is_rtl = block.buffer().is_rtl();
+            if is_rtl && is_new {
+                // Its start is at the right.
+                letters.for_each(|g| g.position.x += (width - long).round());
+            }
+            if !is_cut {
+                continue;
+            }
+            // How far the end of a letter is from where the line begins
+            let end_of = |g: &PositionedGlyph| {
+                let half = g.atlas_info.rect.width() / 2.0;
+                half + if is_rtl {
+                    width - g.position.x
+                } else {
+                    g.position.x
+                }
+            };
             let most = width - 3.0 * step;
-            let end_of = |g: &PositionedGlyph| g.position.x + g.atlas_info.rect.width() / 2.0;
             info.glyphs
                 .retain(|g| g.line_index as usize != i || end_of(g) <= most);
             let left = info.glyphs.iter().filter(|g| g.line_index as usize == i);
             let end = left.map(end_of).fold(0.0, f32::max);
             for n in 0..3 {
+                let at = end + step * n as f32 + (step - dot) / 2.0 + 1.0;
                 let min = Vec2::new(
-                    end + step * n as f32 + (step - dot) / 2.0 + 1.0,
+                    if is_rtl { width - at - dot } else { at },
                     block.line_box(i).map_or(metrics.baseline, |b| b.baseline) - dot,
                 );
                 new.push(Drawn {

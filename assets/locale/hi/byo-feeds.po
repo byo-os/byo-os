@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "सर्वर से संपर्क नहीं हो सका।"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "सर्वर ने जवाब देने में बहुत ज़्यादा समय लिया।"
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "फ़ीड बहुत बड़ा है।"
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "कनेक्शन एन्क्रिप्ट नहीं होता।"
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "इसे रद्द किया गया।"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "सर्वर का जवाब नहीं पढ़ा जा सका।"
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "यह फ़ीड अब मौजूद नहीं है।"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "सर्वर व्यस्त है। बाद में फिर से कोशिश करें।"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "सर्वर इसका ऐक्सेस नहीं देता।"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "इस पते पर कुछ नहीं है।"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "सर्वर में समस्या आई।"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "इस पते पर कोई फ़ीड नहीं है।"
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "यह किसी वेबसाइट का पता नहीं है।"

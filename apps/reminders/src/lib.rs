@@ -24,6 +24,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use jiff::Zoned;
 use jiff::civil::{Date, DateTime, Time};
 
@@ -109,8 +110,10 @@ struct Kept {
 fn in_words(error: &str) -> &str {
     match error {
         // Nobody has answered.
-        "unhandled" => "The calendar service isn’t running, or Reminders isn’t allowed to use it.",
-        "permission denied" => "You don’t have permission to change this list.",
+        "unhandled" => {
+            tr!("The calendar service isn’t running, or Reminders isn’t allowed to use it.")
+        }
+        "permission denied" => tr!("You don’t have permission to change this list."),
         error => error,
     }
 }
@@ -185,9 +188,9 @@ fn index_of(id: &str, start: &str) -> Option<usize> {
 
 impl Reminders {
     fn new(out: SharedOut, client: String, now: DateTime) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["calendars", "reminder-list"])?;
-            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])?;
             let sort = [
                 val("domain", settings::DOMAIN),
@@ -196,7 +199,13 @@ impl Reminders {
             ];
             em.upsert("setting", "sort", &sort)
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Reminders", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Reminders"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         Self {
             out,
@@ -297,9 +306,9 @@ impl Reminders {
 
     fn tell(&self, body: &str) {
         let note = [
-            val("app", "Reminders"),
+            val("app", tr!("Reminders")),
             val("app-id", APP),
-            val("summary", "The action couldn’t be completed"),
+            val("summary", tr!("The action couldn’t be completed")),
             val("body", in_words(body)),
             flag("transient"),
         ];
@@ -347,13 +356,13 @@ impl Reminders {
         ];
         let mut all: Vec<_> = smart.into_iter().map(Side::Place).collect();
         if !self.lists.is_empty() {
-            all.push(Side::Heading("Lists"));
+            all.push(Side::Heading(tr!("Lists")));
         }
         let lists = self.lists.iter().map(|l| Place::List(l.id.clone()));
         all.extend(lists.map(Side::Place));
         let tags = shown::tags(&self.todos);
         if !tags.is_empty() {
-            all.push(Side::Heading("Tags"));
+            all.push(Side::Heading(tr!("Tags")));
         }
         all.extend(tags.into_iter().map(Place::Tag).map(Side::Place));
         all
@@ -788,11 +797,11 @@ impl Reminders {
         let details = self.details.as_ref();
         let notes = details.map_or(&todo.notes, |d| &d.notes);
         let due = todo.due.map(|(due, is_all_day)| match is_all_day {
-            true => format!("Due {}", words::long_day(due.date())),
-            false => format!(
-                "Due {}, {}",
-                words::long_day(due.date()),
-                due.strftime(&byo_kit::formats::shown("%H:%M"))
+            true => tr!("Due {date}", date = words::long_day(due.date())),
+            false => tr!(
+                "Due {date}, {time}",
+                date = words::long_day(due.date()),
+                time = byo_kit::formats::time(due, "%H:%M")
             ),
         });
         let lines = [
@@ -834,7 +843,7 @@ impl Reminders {
         let Some(id) = self.chosen.clone() else {
             return false;
         };
-        let props = [val("title", "New Reminder"), val("parent", id)];
+        let props = [val("title", tr!("New Reminder")), val("parent", id)];
         self.ask("put-reminder", &props, Asked::New);
         true
     }
@@ -1299,14 +1308,17 @@ impl Reminders {
             }
             "part" => return self.add_part(),
             "newlist" => {
-                let label = [val("label", "New List")];
+                let label = [val("label", tr!("New List"))];
                 self.ask("create-list", &label, Asked::List);
             }
             "import" => {
                 let props = [
                     val("mode", "open"),
                     val("parent", "w"),
-                    val("filters", "Calendars:*.ics;All:*"),
+                    val(
+                        "filters",
+                        format!("{}:*.ics;{}:*", tr!("Calendars"), tr!("All")),
+                    ),
                 ];
                 self.page(|page| page.put("file-dialog", "ask", &props));
             }
@@ -1440,7 +1452,7 @@ impl Reminders {
                     self.set_due(id, None);
                 }
             }
-            "day" => match quick::read_day(value, self.now) {
+            "day" => match words::read_day(value, self.now) {
                 Some(day) => self.set_day(id, day),
                 None => self.forget_text(),
             },
@@ -1832,7 +1844,8 @@ impl Reminders {
 
     /// Returns whether to go on.
     fn commands(&mut self, commands: Vec<Command>) -> bool {
-        if byo_kit::formats::is_new(&commands) {
+        if byo_kit::formats::is_new(&commands) && self.is_open {
+            self.page(draw::translate);
             self.draw();
         }
         let is_ours = |c: &Command| match c {

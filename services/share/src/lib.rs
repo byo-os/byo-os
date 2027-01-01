@@ -19,11 +19,13 @@ use byo::tree::{ObjectState, ObjectTree};
 use byo::{Command, Prop};
 use byo_kit::device;
 use byo_kit::find::simplify;
+use byo_kit::formats;
 use byo_kit::linked;
 use byo_kit::objects::{Object, is, local, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_kit::types::FOLDER;
 use byo_kit::watch::Watch;
 
@@ -322,8 +324,8 @@ impl Share {
         let target = |(device, more): (&ObjectState, &str)| {
             let name = byo_kit::out::clean(text(device, "name"), 60);
             let more = match more {
-                "" => "Nearby",
-                _ if is(device, "unencrypted") => "LocalSend, Not Encrypted",
+                "" => tr!("Nearby"),
+                _ if is(device, "unencrypted") => tr!("LocalSend, Not Encrypted"),
                 more => more,
             };
             Target {
@@ -1007,7 +1009,7 @@ impl Share {
                             | "localsend-device"
                     )
                 };
-                let has_changed = commands.iter().any(is_ours);
+                let has_changed = commands.iter().any(is_ours) || formats::is_new(&commands);
                 self.tree.apply(&commands, str::to_owned, |_, _| ());
                 for command in &commands {
                     self.screens.apply(command);
@@ -1122,6 +1124,7 @@ pub fn run(io: Io, arguments: Vec<String>) -> i32 {
         data_folder(),
     );
     share.start();
+    formats::observe(&share.out);
     let cache = share.cache.clone();
     std::thread::spawn(move || content::tidy(&cache));
     let names = sender.clone();

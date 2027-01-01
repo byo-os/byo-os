@@ -4,6 +4,7 @@ use std::ffi::OsStr;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::Sender;
 
+use byo_kit::tr;
 use byo_kit::trash;
 
 use crate::tree::{Id, Tree};
@@ -80,10 +81,10 @@ impl History {
 
     pub fn label(&self, name: &str) -> &'static str {
         match (name, self.can(name)) {
-            ("undo", true) => "Undo Move to Trash",
-            ("undo", false) => "Undo",
-            (_, true) => "Redo Move to Trash",
-            (_, false) => "Redo",
+            ("undo", true) => tr!("Undo Move to Trash"),
+            ("undo", false) => tr!("Undo"),
+            (_, true) => tr!("Redo Move to Trash"),
+            (_, false) => tr!("Redo"),
         }
     }
 
@@ -153,8 +154,8 @@ impl History {
             Err(why) => {
                 let name = draw::plain(&name);
                 let title = match what {
-                    What::Undo => format!("Couldn’t restore “{name}”"),
-                    _ => format!("Couldn’t move “{name}” to the Trash"),
+                    What::Undo => tr!("Couldn’t restore “{name}”", name),
+                    _ => tr!("Couldn’t move “{name}” to the Trash", name),
                 };
                 return Err((title, why));
             }

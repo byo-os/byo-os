@@ -7,6 +7,8 @@ use std::io::Write;
 
 use byo::Prop;
 use byo_kit::bar::{self, Title};
+use byo_kit::localized::is_mirrored;
+use byo_kit::tr;
 
 use crate::draw::{HEIGHT, Look, Part, quote};
 use crate::{Panel, is, prop, text};
@@ -208,7 +210,7 @@ impl<W: Write> Panel<W> {
         for (n, title) in self.bar_titles().iter().enumerate() {
             // The menu itself already has the name of the app.
             let label = if title.is_app {
-                "Application"
+                tr!("Application")
             } else {
                 title.label
             };
@@ -253,7 +255,7 @@ impl<W: Write> Panel<W> {
         let window = self.bar_window().map(|w| text(w, "window"));
         let window = window.map_or(String::new(), |w| format!("window={w}"));
         let app = titles.iter().find(|t| t.is_app);
-        let name = app.map_or("Menu", |t| t.label);
+        let name = app.map_or(tr!("Menu"), |t| t.label);
         let mut all = vec![Float {
             key: MAIN.to_owned(),
             props: format!("title={} min-width={WIDTH} stays {window}", quote(name)),
@@ -335,15 +337,17 @@ impl<W: Write> Panel<W> {
         }
     }
 
-    /// How much space a dock at the right takes, which notifications and so on are next to
-    fn dock_at_right(&self) -> f64 {
+    /// How much space a dock at the right takes, which notifications and so on are next to. In Arabic and Hebrew, that is one at
+    /// the left.
+    fn dock_at_end(&self) -> f64 {
         let all = self.tree.objects_of_type("reserve").into_iter();
         let is_here = |screen: &str| match self.role.is_apart {
             true => self.is_active_screen(screen),
             false => screen.is_empty(),
         };
         let docks = all.filter(|r| is(r, "dock") && is_here(text(r, "screen")));
-        let sizes = docks.filter_map(|r| text(r, "right").parse::<f64>().ok());
+        let side = if is_mirrored() { "left" } else { "right" };
+        let sizes = docks.filter_map(|r| text(r, side).parse::<f64>().ok());
         sizes.filter(|n| n.is_finite()).fold(0.0, f64::max)
     }
 
@@ -353,9 +357,9 @@ impl<W: Write> Panel<W> {
             None if self.is_in_corner() => CORNER.to_owned(),
             None => USUAL.to_owned(),
         };
-        let dock = self.dock_at_right();
+        let dock = self.dock_at_end();
         if dock > 0.0 && self.tray.area.is_none() {
-            out = out.replace(" right-[8px]", &format!(" right-[{}px]", dock + 8.0));
+            out = out.replace(" end-[8px]", &format!(" end-[{}px]", dock + 8.0));
         }
         // Windows that fill the screen don't go below it, as long as nobody has moved it.
         if self.menus() == Menus::Vertical && self.floating.at.is_none() {
@@ -413,21 +417,21 @@ impl<W: Write> Panel<W> {
 /// The classes of the places in the bar: over the whole width, or only at the right end of it. One can use what is
 /// next to it then.
 const USUAL: &str =
-    "@view bar class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center px-2\"
+    "@view bar class=\"absolute left-0 top-0 w-full h-[32px] dir-auto flex flex-row items-center px-2\"
 @view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 @view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\"
 @view menus class=\"flex flex-row items-center flex-none\"
 @view right class=\"flex flex-row items-center justify-end flex-none gap-1\"
 @view clock-place class=hidden
-@view notes class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
+@view notes class=\"absolute top-[40px] end-[8px] w-[360px] dir-auto flex flex-col gap-2 pointer-events-none\"
 ";
-const CORNER: &str = "@view bar class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center pointer-events-none\"
+const CORNER: &str = "@view bar class=\"absolute left-0 top-0 w-full h-[32px] dir-auto flex flex-row items-center pointer-events-none\"
 @view back-place class=hidden
 @view left class=\"flex flex-row items-center justify-end flex-1 basis-0 min-w-0 h-full overflow-hidden\"
 @view menus class=\"flex flex-row items-center flex-none h-full px-1 pointer-events-auto skin-menu-bar skin-panel-corner\"
 @view right class=\"flex flex-row items-center justify-end flex-none gap-1 h-full px-1 pointer-events-auto skin-menu-bar skin-panel-corner\"
 @view clock-place class=hidden
-@view notes class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
+@view notes class=\"absolute top-[40px] end-[8px] w-[360px] dir-auto flex flex-col gap-2 pointer-events-none\"
 ";
 
 /// The button with all menus

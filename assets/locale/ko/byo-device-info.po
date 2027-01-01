@@ -1,0 +1,1113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "보고서 저장…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "이름, 주소 및 일련번호가 포함된 보고서 저장…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "섹션 복사"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "이전 섹션"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "다음 섹션"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "기기 정보"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "검색 결과"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "결과 {count}개"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "섹션"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "정보 수집 중…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "사용 가능한 정보 없음"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "이 컴퓨터"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "지원 소프트웨어"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "가상 머신"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "노트북"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "태블릿"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "일체형"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "서버"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "데스크톱 컴퓨터"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "싱글 보드"
+
+#. The model of a computer or a part, such as a product name
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "모델"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "프로세서"
+
+#. The graphics card of the computer
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "그래픽"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "메인보드"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "펌웨어"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "일련번호"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "시스템"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "운영 체제"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "커널"
+
+#. How long the computer has been running since it was started
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "가동 시간"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "제품군 {family}, 모델 {model}, 스테핑 {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "제조업체"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "아키텍처"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "마이크로코드"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "프로세서"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "코어"
+
+#. How many things a processor can do at once
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "스레드"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "최대 주파수"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "최소 주파수"
+
+#. What decides how fast the processor runs (Linux cpufreq)
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "거버너"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "기능"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "지원됨"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} 데이터"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} 명령어"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "캐시"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "캐시된 파일"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "쓰기 대기 중"
+
+#. Memory that several programs use together
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "공유됨"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "memory"
+msgid "Installed"
+msgstr "설치된 용량"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "모듈 {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "속도"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "부품 번호"
+
+#. Software for hardware, not a person
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "드라이버"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "드라이버 버전"
+
+#. The share that is used, in percent
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgctxt "usage"
+msgid "In use"
+msgstr "사용률"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "사용 중인 메모리"
+
+#. What connects the hardware in a computer
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "버스"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "내장 디스플레이"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size}인치({width} × {height} cm)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "기본 해상도"
+
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "제조일"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "연결된 위치"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "시스템"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "홈 폴더"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "부팅"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD(NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "메모리 카드"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "광학 드라이브"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "가상 디스크"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "이동식 디스크"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "하드 디스크"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "파티션 {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "이더넷"
+
+#. A kind of network connection
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "브리지"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN 또는 가상 머신"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "가상"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "주소"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "라우터"
+
+#. How strong the Wi-Fi signal is
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "신호"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "수신"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "송신"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "MAC 주소"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "DNS 서버"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "어댑터 {name}"
+
+#. A network interface, such as eth0
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "인터페이스"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "칩"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "알 수 없는 기기"
+
+#. Electrical power, such as in watts
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "전력"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "USB 버전"
+
+#. Where a USB device is plugged in
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "포트"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "카드 제조업체"
+
+#: apps/device-info/src/linux.rs
+msgctxt "connection"
+msgid "Link"
+msgstr "링크"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "트랙패드"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "터치스크린"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "게임 컨트롤러"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "마우스"
+
+#. An input device with a few buttons, such as the power button
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "버튼"
+
+#. How a device is connected
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "내장"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "내장(I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "내장(SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "연결"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "전원 공급 장치({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "전원 연결됨, 충전하지 않음"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "충전 중"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "방전 중"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "완전히 충전됨"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "배터리({name})"
+
+#. How full a battery is
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "잔량"
+
+#. Whether a disk works as it should
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "성능 상태"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "완전 충전 용량"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "사이클 수"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "전압"
+
+#. The chemistry of a battery, such as lithium-ion
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "기술"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "온도 {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} rpm"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "팬 {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "전력 {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "전압 {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "전류 {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "온도"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "커널 빌드"
+
+#. How many software packages are installed
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "패키지"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "프로세서({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "그래픽({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "디스크({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "메인보드({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count}바이트"
+
+#. How busy the processor is
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "활동"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "평균 부하(1, 5, 15분)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "코어 사용량"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "코어 {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "사용량"
+
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "사용 중"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "사용 가능"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "사용 중인 스왑"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "이동식, 읽기 전용"
+
+#. About a disk, such as a USB stick
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "이동식"
+
+#. About a disk
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "읽기 전용"
+
+#: apps/device-info/src/live.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "포맷"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "마운트 지점"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "모델 식별자"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "모델 번호"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "하드웨어 UUID"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "성능"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "효율"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "레벨 {number}"
+
+#. How fast the processor runs
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "주파수"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "{name} 코어"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 명령어"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 데이터"
+
+#. A memory module
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "모듈"
+
+#. Apple’s software for graphics. Don’t translate it
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "켬, 주 디스플레이"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "해상도"
+
+#. A label before the size that everything looks like, such as 1440 × 900
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "조정된 크기"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "디스크"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "내장"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "외장"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "위치"
+
+#. The channel of a Wi-Fi network
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "채널"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "신호 및 잡음"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "보안"
+
+#. The Bluetooth hardware of the computer
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "어댑터"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "칩"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "왼쪽 {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "오른쪽 {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "케이스 {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "출력 및 입력"
+
+#. For sound, such as loudspeakers
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "출력"
+
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "입력"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "기본 용도"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "출력 채널"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "입력 채널"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "샘플률"
+
+#. Where a card is plugged in
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "슬롯"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "링크 속도"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "링크 너비"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "마우스 또는 트랙패드"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "터치 또는 펜"
+
+#. How worn the battery is
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "상태"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "전원 공급 장치"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "시동 디스크"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "시스템 무결성 보호"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "사용자"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} 남음"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "이 컴퓨터의 정보 수집 중"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "보고서 저장"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "보고서를 저장할 수 없습니다"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "개요"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "디스플레이"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "입력 기기"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "센서"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "소프트웨어"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{total} 중 {used}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count}일"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count}시간"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count}분"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "1분 미만"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "기기 정보, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "버전 {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent}(권장)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "배율"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "음소거됨"
+
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "사용 중"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "음량"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Wi-Fi 연결"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "이더넷 연결"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "VPN 연결"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "{name} 연결"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "신호 강도"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "암호화됨"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "현재 상태"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "완전 충전까지 남은 시간"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "남은 시간"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "저전력"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "균형"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "고성능"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "전원 프로필"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "데스크톱 구성요소"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "응답 없음"
+
+#. The state of a program
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "실행 중"
+
+#~ msgid "Installed"
+#~ msgstr "설치됨"
+
+#~ msgid "Link"
+#~ msgstr "링크"
+
+#~ msgid "Received"
+#~ msgstr "받음"
+
+#~ msgid "Sent"
+#~ msgstr "보냄"
+
+#~ msgid "Format"
+#~ msgstr "형식"

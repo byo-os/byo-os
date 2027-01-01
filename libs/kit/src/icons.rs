@@ -992,7 +992,7 @@ fn draw_tree(
 pub type Folders = Vec<(PathBuf, u32)>;
 
 /// The names of our apps, which few themes have, and what is nearly the same in all others
-const APPS: [(&str, &str); 40] = [
+const APPS: [(&str, &str); 41] = [
     ("org.byo.Agents", "applications-development"),
     ("org.byo.AudioRecorder", "audio-input-microphone"),
     ("org.byo.Camera", "camera-photo"),
@@ -1034,6 +1034,7 @@ const APPS: [(&str, &str); 40] = [
     ("org.byo.Stocks", "x-office-spreadsheet"),
     ("org.byo.Torrents", "folder-download"),
     ("org.byo.Translate", "preferences-desktop-locale"),
+    ("org.byo.Translations", "preferences-desktop-locale"),
     ("org.byo.VideoEditor", "video-x-generic"),
     ("org.byo.Viewer", "image-x-generic"),
     ("org.byo.Weather", "weather-few-clouds"),

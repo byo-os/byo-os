@@ -762,6 +762,9 @@ pub struct TextFont {
     pub font_features: FontFeatures,
     /// OpenType variations for variable fonts that support them.
     pub font_variations: FontVariations,
+    /// BYO/OS: The language that it is in, such as `ja` or `pt-BR`. Some fonts have other forms of characters for it, and
+    /// the fonts of the system are chosen by it.
+    pub language: Option<String>,
 }
 
 impl TextFont {
@@ -822,6 +825,7 @@ impl Default for TextFont {
             font_size: FontSize::Rem(1.),
             style: FontStyle::Normal,
             weight: FontWeight::NORMAL,
+            language: None,
             width: FontWidth::NORMAL,
             font_features: FontFeatures::default(),
             font_variations: FontVariations::default(),

@@ -3,6 +3,7 @@
 
 use std::path::Path;
 
+use byo_kit::tr;
 use byo_kit::uri;
 
 use crate::bencode::{self, Value};
@@ -34,18 +35,43 @@ pub fn read(path: &Path) -> Result<New, String> {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let is_small = std::fs::metadata(path).map(|m| m.is_file() && m.len() <= LARGEST);
     match is_small {
-        Err(e) => return Err(format!("Couldn’t open “{name}”: {e}")),
-        Ok(false) => return Err(format!("“{name}” isn’t a torrent.")),
+        Err(e) => return Err(tr!("Couldn’t open “{name}”: {error}", name, error = e)),
+        Ok(false) => return Err(tr!("“{name}” isn’t a torrent.", name)),
         Ok(true) => {}
     }
-    let data = std::fs::read(path).map_err(|e| format!("Couldn’t open “{name}”: {e}"))?;
-    from_file(data).map_err(|why| format!("“{name}” {why}"))
+    let data =
+        std::fs::read(path).map_err(|e| tr!("Couldn’t open “{name}”: {error}", name, error = e))?;
+    from_file(data).map_err(|why| why.text(&name))
+}
+
+/// What is wrong with a file
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Wrong {
+    Damaged,
+    Unsafe,
+    OnlyV2,
+}
+
+impl Wrong {
+    fn text(self, name: &str) -> String {
+        match self {
+            Self::Damaged => tr!("“{name}” isn’t a torrent or is damaged.", name),
+            Self::Unsafe => tr!(
+                "“{name}” contains file names that point outside its folder, so it can’t be used.",
+                name
+            ),
+            Self::OnlyV2 => tr!(
+                "“{name}” uses only BitTorrent v2, which Transmission doesn’t support.",
+                name
+            ),
+        }
+    }
 }
 
 /// Says what is wrong with it otherwise.
-pub fn from_file(data: Vec<u8>) -> Result<New, &'static str> {
-    const WRONG: &str = "isn’t a torrent or is damaged.";
-    const UNSAFE: &str = "contains file names that point outside its folder, so it can’t be used.";
+pub fn from_file(data: Vec<u8>) -> Result<New, Wrong> {
+    const WRONG: Wrong = Wrong::Damaged;
+    const UNSAFE: Wrong = Wrong::Unsafe;
     let root = bencode::read(&data).ok_or(WRONG)?;
     let info = root.get("info").ok_or(WRONG)?;
     let text = |of: &Value, key: &str| {
@@ -70,7 +96,7 @@ pub fn from_file(data: Vec<u8>) -> Result<New, &'static str> {
             files.push((format!("{name}/{}", parts.join("/")), size));
         }
     } else if info.get("file tree").is_some() {
-        return Err("uses only BitTorrent v2, which Transmission doesn’t support.");
+        return Err(Wrong::OnlyV2);
     }
     if files.is_empty() {
         return Err(WRONG);
@@ -148,7 +174,7 @@ pub fn from_magnet(link: &str) -> Option<New> {
     }
     Some(New {
         source: Source::Magnet(clean),
-        name: name.unwrap_or_else(|| format!("Torrent {}", &hash[..8])),
+        name: name.unwrap_or_else(|| tr!("Torrent {number}", number = &hash[..8])),
         files: Vec::new(),
         trackers,
     })
@@ -203,17 +229,14 @@ pub mod tests {
             "d6:lengthi3e4:name4:/etce",
         ] {
             let data = format!("d4:info{info}e").into_bytes();
-            assert!(
-                from_file(data).unwrap_err().contains("point outside"),
-                "{info}"
-            );
+            assert!(from_file(data).unwrap_err() == Wrong::Unsafe, "{info}");
         }
         for info in ["de", "d4:name1:ae", "d6:lengthi-3e4:name1:ae", "i3e"] {
             let data = format!("d4:info{info}e").into_bytes();
-            assert!(from_file(data).unwrap_err().contains("damaged"), "{info}");
+            assert!(from_file(data).unwrap_err() == Wrong::Damaged, "{info}");
         }
         let data = b"d4:infod9:file treede4:name1:aee".to_vec();
-        assert!(from_file(data).unwrap_err().contains("v2"));
+        assert!(from_file(data).unwrap_err() == Wrong::OnlyV2);
     }
 
     #[test]

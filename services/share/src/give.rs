@@ -11,6 +11,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::types::TEXT;
 use byo_kit::uri;
+use byo_kit::{tr, trc, trn};
 
 use crate::choices::Person;
 use crate::content::{self, Content, Given, LINK};
@@ -32,6 +33,8 @@ pub enum Job {
     Choosing(Vec<(String, Source)>),
     Saving {
         name: String,
+        /// How many there are. If it isn't one, `name` is only the first.
+        count: usize,
         total: u64,
         since: Instant,
         has_task: bool,
@@ -106,8 +109,8 @@ impl Share {
             Ok(given) => given,
             Err(e) => {
                 return self.failed(
-                    "The file couldn’t be read",
-                    &format!("An error occurred: {e}"),
+                    tr!("The file couldn’t be read"),
+                    &tr!("An error occurred: {error}", error = e),
                 );
             }
         };
@@ -187,7 +190,7 @@ impl Share {
             let words = target::mail_with_files(given, to);
             return self.run(
                 target,
-                words.ok_or("No app is installed that can do this.".into()),
+                words.ok_or(tr!("No app is installed that can do this.").into()),
             );
         }
         let url = target::mailto(given, to);
@@ -201,7 +204,8 @@ impl Share {
     fn run(&mut self, target: &Target, words: Result<Vec<String>, String>) {
         let command = words.and_then(|words| {
             let words = words.iter().map(String::as_str);
-            shlex::try_join(words).map_err(|e| format!("The app couldn’t be opened: {e}"))
+            shlex::try_join(words)
+                .map_err(|e| tr!("The app couldn’t be opened: {error}", error = e))
         });
         match command {
             Ok(command) => {
@@ -218,7 +222,7 @@ impl Share {
 
     /// The words that start a program with a text as its stdin
     fn fed(&self, text: &str, words: Vec<String>) -> Result<Vec<String>, String> {
-        let failed = |e: io::Error| format!("An error occurred: {e}");
+        let failed = |e: io::Error| tr!("An error occurred: {error}", error = e);
         let own = std::env::current_exe().map_err(failed)?;
         let file = content::write(&self.cache, "text", text).map_err(failed)?;
         let path = |path: PathBuf| path.to_string_lossy().into_owned();
@@ -230,7 +234,7 @@ impl Share {
         let mut paths = given.paths.clone();
         if let Some(text) = given.text.as_ref().or(given.url.as_ref()) {
             let file = content::write(&self.cache, "Shared.txt", text);
-            paths.push(file.map_err(|e| format!("An error occurred: {e}"))?);
+            paths.push(file.map_err(|e| tr!("An error occurred: {error}", error = e))?);
         }
         let start = ["/usr/bin/shortcuts", "run", name].map(str::to_owned);
         let paths = paths.iter().map(|p| p.to_string_lossy().into_owned());
@@ -243,11 +247,15 @@ impl Share {
         tracing::warn!("{summary}: {error}");
         self.next += 1;
         let mut props = vec![
-            val("app", "Share"),
+            // Translators: The name of the service, above a message that something couldn’t be shared
+            val("app", trc!("noun", "Share")),
             val("icon", "sf:square.and.arrow.up fd:document-send"),
             val("summary", summary),
         ];
-        props.extend(error.contains(' ').then(|| val("body", error)));
+        let is_code = error
+            .chars()
+            .all(|c| matches!(c, 'a'..='z' | '0'..='9' | '-' | '.'));
+        props.extend((!is_code).then(|| val("body", error)));
         let id = format!("n{}", self.next);
         self.page(|page| page.put("notification", &id, &props));
     }
@@ -268,13 +276,16 @@ impl Share {
             [] => return,
             [(name, _)] => vec![
                 val("mode", "save"),
-                val("title", "Save"),
+                val("title", tr!("Save")),
                 val("name", name.as_str()),
             ],
             many => vec![
                 val("mode", "folder"),
-                val("title", format!("Save {} Files", many.len())),
-                val("accept", "Save Here"),
+                val(
+                    "title",
+                    trn!("Save {count} File", "Save {count} Files", many.len()),
+                ),
+                val("accept", tr!("Save Here")),
             ],
         };
         self.begin("file-dialog", props, parent, Job::Choosing(sources));
@@ -321,12 +332,9 @@ impl Share {
 
     fn save(&mut self, number: u64, sources: Vec<(String, Source)>, to: PathBuf) {
         let is_folder = sources.len() > 1;
-        let name = match &sources[..] {
-            [(name, _)] => name.clone(),
-            many => format!("{} files", many.len()),
-        };
         let job = Job::Saving {
-            name,
+            name: sources.first().map(|(n, _)| n.clone()).unwrap_or_default(),
+            count: sources.len(),
             total: sources.iter().map(|(_, s)| s.size()).sum(),
             since: Instant::now(),
             has_task: false,
@@ -337,7 +345,7 @@ impl Share {
             // Nobody listens any more if everything ends.
             let tell = |done| drop(sender.send(Input::Progress(number, done)));
             let result = jobs::save(&sources, &to, is_folder, &tell);
-            let result = result.map_err(|e| format!("An error occurred: {e}"));
+            let result = result.map_err(|e| tr!("An error occurred: {error}", error = e));
             drop(sender.send(Input::Saved(number, result)));
         });
     }
@@ -345,6 +353,7 @@ impl Share {
     pub fn progress(&mut self, number: u64, done: u64) {
         let Some(Job::Saving {
             name,
+            count,
             total,
             since,
             has_task,
@@ -359,7 +368,13 @@ impl Share {
         let done = val("done", done.to_string());
         let is_new = !std::mem::replace(has_task, true);
         let props = [
-            val("title", format!("Saving “{name}”")),
+            val(
+                "title",
+                match *count {
+                    1 => tr!("Saving “{name}”", name),
+                    count => trn!("Saving {count} file", "Saving {count} files", count),
+                },
+            ),
             val("total", total.to_string()),
             val("unit", "bytes"),
             val("icon", "sf:square.and.arrow.down fd:document-save"),
@@ -372,14 +387,28 @@ impl Share {
     }
 
     pub fn saved(&mut self, number: u64, result: Result<(), String>) {
-        let Some(Job::Saving { name, has_task, .. }) = self.jobs.remove(&number) else {
+        let Some(Job::Saving {
+            name,
+            count,
+            has_task,
+            ..
+        }) = self.jobs.remove(&number)
+        else {
             return;
         };
         if has_task {
             self.page(|page| page.remove("task", &format!("j{number}-task")));
         }
         if let Err(e) = result {
-            self.failed(&format!("“{name}” couldn’t be saved"), &e);
+            let summary = match count {
+                1 => tr!("“{name}” couldn’t be saved", name),
+                count => trn!(
+                    "{count} file couldn’t be saved",
+                    "{count} files couldn’t be saved",
+                    count
+                ),
+            };
+            self.failed(&summary, &e);
         }
     }
 
@@ -391,7 +420,7 @@ impl Share {
         let sender: Sender<Input> = self.sender.clone();
         std::thread::spawn(move || {
             let kept = jobs::keep_picture(&path, &folder);
-            let kept = kept.map_err(|e| format!("An error occurred: {e}"));
+            let kept = kept.map_err(|e| tr!("An error occurred: {error}", error = e));
             drop(sender.send(Input::Picture(kept)));
         });
     }
@@ -404,7 +433,7 @@ impl Share {
                 let props = [val("value", path.to_string_lossy()), val("type", "string")];
                 page.message("set", "set-wallpaper", &props);
             }),
-            Err(e) => self.failed("The wallpaper couldn’t be changed", &e),
+            Err(e) => self.failed(tr!("The wallpaper couldn’t be changed"), &e),
         }
     }
 
@@ -505,10 +534,11 @@ fn stash(text: &str) -> io::Result<std::fs::File> {
 /// What a notification says if that fails
 fn couldnt(target: &Target) -> String {
     match target.id.starts_with("do:") {
-        true => format!(
-            "“{}” couldn’t be completed",
-            target.name.trim_end_matches('…')
+        // Translators: {action} is “Copy Link” and so on
+        true => tr!(
+            "“{action}” couldn’t be completed",
+            action = target.name.trim_end_matches('…')
         ),
-        false => format!("Couldn’t share with “{}”", target.name),
+        false => tr!("Couldn’t share with “{name}”", name = target.name),
     }
 }

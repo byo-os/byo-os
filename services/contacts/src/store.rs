@@ -10,6 +10,7 @@ use std::time::SystemTime;
 
 use byo_kit::files::write;
 use byo_kit::random;
+use byo_kit::tr;
 
 use crate::contact::{self, Change, Contact, categories, is_group, members, without_urn};
 use crate::vcard::{self, Card, Line, escape};
@@ -68,10 +69,7 @@ fn new_id() -> String {
 }
 
 fn not_found(what: &str) -> io::Error {
-    io::Error::new(
-        io::ErrorKind::NotFound,
-        format!("The {what} doesn’t exist."),
-    )
+    io::Error::new(io::ErrorKind::NotFound, what)
 }
 
 fn is_vcf(path: &Path) -> bool {
@@ -338,7 +336,7 @@ impl Store {
         let mut all = self.books.iter();
         let found = all.position(|b| !b.is_read_only && id.is_none_or(|id| b.id == id));
         found.ok_or_else(|| {
-            let why = "There’s no address book that can be changed.";
+            let why = tr!("There’s no address book that can be changed.");
             io::Error::new(io::ErrorKind::NotFound, why)
         })
     }
@@ -373,7 +371,9 @@ impl Store {
 
     /// The cards in the file that one is in
     fn cards(&self, id: &str) -> io::Result<(usize, PathBuf, Vec<(String, Card)>)> {
-        let (book, path, _) = self.entry(id).ok_or_else(|| not_found("contact"))?;
+        let (book, path, _) = self
+            .entry(id)
+            .ok_or_else(|| not_found(tr!("The contact doesn’t exist.")))?;
         let all = &self.books[book].files[path].entries;
         let cards = all.iter().map(|e| (e.id.clone(), e.card.clone()));
         Ok((book, path.clone(), cards.collect()))
@@ -476,7 +476,7 @@ impl Store {
             }
         };
         if self.entry(&id).is_none_or(|e| e.2.is_group) {
-            return Err(not_found("contact"));
+            return Err(not_found(tr!("The contact doesn’t exist.")));
         }
         self.put_groups(&id, change.clone())?;
         if let Some(book) = &change.book {
@@ -499,7 +499,7 @@ impl Store {
             return Ok(());
         }
         let card = cards.into_iter().find(|c| c.0 == id).map(|c| c.1);
-        let card = card.ok_or_else(|| not_found("contact"))?;
+        let card = card.ok_or_else(|| not_found(tr!("The contact doesn’t exist.")))?;
         // First there, so that it is never nowhere
         self.insert(to, id, card)?;
         self.delete_from(from, id)
@@ -507,7 +507,7 @@ impl Store {
 
     fn delete_from(&mut self, book: usize, id: &str) -> io::Result<()> {
         let path = self.books[book].find(id).cloned();
-        let path = path.ok_or_else(|| not_found("contact"))?;
+        let path = path.ok_or_else(|| not_found(tr!("The contact doesn’t exist.")))?;
         let all = self.books[book].files[&path].entries.iter();
         let mut is_gone = false;
         let mut cards = Vec::new();
@@ -528,7 +528,9 @@ impl Store {
     }
 
     pub fn remove(&mut self, id: &str) -> io::Result<()> {
-        let (book, ..) = self.entry(id).ok_or_else(|| not_found("contact"))?;
+        let (book, ..) = self
+            .entry(id)
+            .ok_or_else(|| not_found(tr!("The contact doesn’t exist.")))?;
         if self.books[book].is_read_only {
             return Err(io::ErrorKind::PermissionDenied.into());
         }
@@ -539,16 +541,20 @@ impl Store {
     /// Put all of these into the first one.
     pub fn merge(&mut self, ids: &[String]) -> io::Result<String> {
         let Some((first, rest)) = ids.split_first().filter(|(_, rest)| !rest.is_empty()) else {
-            return Err(io::Error::other("Select at least two contacts to merge."));
+            return Err(io::Error::other(tr!(
+                "Select at least two contacts to merge."
+            )));
         };
         let mut groups = self
             .get(first)
-            .ok_or_else(|| not_found("contact"))?
+            .ok_or_else(|| not_found(tr!("The contact doesn’t exist.")))?
             .1
             .groups;
         let mut others = Vec::new();
         for id in rest.iter().filter(|id| *id != first) {
-            let (book, _, entry) = self.entry(id).ok_or_else(|| not_found("contact"))?;
+            let (book, _, entry) = self
+                .entry(id)
+                .ok_or_else(|| not_found(tr!("The contact doesn’t exist.")))?;
             // Otherwise it would be there twice afterwards, without anyone having been told.
             if self.books[book].is_read_only {
                 return Err(io::ErrorKind::PermissionDenied.into());
@@ -645,12 +651,14 @@ impl Store {
             }
         }
         if cards.is_empty() {
-            return Err(not_found("group"));
+            return Err(not_found(tr!("The group doesn’t exist.")));
         }
         for (id, is_group) in cards {
             match (is_group, new) {
                 (true, None) => {
-                    let (book, ..) = self.entry(&id).ok_or_else(|| not_found("group"))?;
+                    let (book, ..) = self
+                        .entry(&id)
+                        .ok_or_else(|| not_found(tr!("The group doesn’t exist.")))?;
                     self.delete_from(book, &id)?;
                 }
                 (true, Some(new)) => self.edit(&id, |card| {
@@ -679,7 +687,7 @@ impl Store {
     /// Copy who is in a file into a book. Those with the same ID are replaced. Returns the IDs.
     pub fn import(&mut self, path: &Path, book: Option<&str>) -> io::Result<Vec<String>> {
         let place = self.writable(book)?;
-        let file = File::read(path).ok_or_else(|| not_found("file"))?;
+        let file = File::read(path).ok_or_else(|| not_found(tr!("The file doesn’t exist.")))?;
         let mut ids = Vec::new();
         let mut new = Vec::new();
         for entry in file.entries {
@@ -772,7 +780,7 @@ impl Store {
         let mut all = self.books.iter_mut();
         let book = all
             .find(|b| b.id == id)
-            .ok_or_else(|| not_found("address book"))?;
+            .ok_or_else(|| not_found(tr!("The address book doesn’t exist.")))?;
         std::fs::create_dir_all(&book.path)?;
         write(&book.path.join("displayname"), label.as_bytes())?;
         book.update();

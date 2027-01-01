@@ -9,6 +9,7 @@ use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::ranges;
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::{APP, Contacts, Form, LARGE, Place, SMALL, Side, Step, VCARD};
 use crate::card::{self, Card, KINDS, NAMES, PARTS, Person, Row};
@@ -36,82 +37,85 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Contact", "Ctrl+N"),
-            ("newgroup", "New Group", "Ctrl+Shift+N"),
+            ("new", tr_later!("New Contact"), "Ctrl+N"),
+            ("newgroup", tr_later!("New Group"), "Ctrl+Shift+N"),
             LINE,
-            ("import", "Import…", "Ctrl+O"),
-            ("export", "Export…", "Ctrl+Shift+E"),
-            ("exportall", "Export All…", ""),
-            ("share", "Share…", ""),
+            ("import", tr_later!("Import…"), "Ctrl+O"),
+            ("export", tr_later!("Export…"), "Ctrl+Shift+E"),
+            ("exportall", tr_later!("Export All…"), ""),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("copy", "Copy", "Ctrl+C"),
-            ("delete", "Delete", "Ctrl+Backspace"),
+            ("copy", tr_later!("Copy"), "Ctrl+C"),
+            ("delete", tr_later!("Delete"), "Ctrl+Backspace"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "Card",
+        trc_later!("menu", "Card"),
         &[
-            ("edit", "Edit", "Ctrl+E"),
-            ("done", "Save", "Ctrl+S"),
+            ("edit", tr_later!("Edit"), "Ctrl+E"),
+            ("done", tr_later!("Save"), "Ctrl+S"),
             LINE,
-            ("write", "Send Email", "Ctrl+Shift+M"),
-            ("groups-of", "Groups", ""),
+            ("write", tr_later!("Send Email"), "Ctrl+Shift+M"),
+            ("groups-of", tr_later!("Groups"), ""),
             LINE,
-            ("merge", "Merge Selected", "Ctrl+Shift+L"),
-            ("duplicates", "Show Duplicates", ""),
+            ("merge", tr_later!("Merge Selected"), "Ctrl+Shift+L"),
+            ("duplicates", tr_later!("Show Duplicates"), ""),
             LINE,
-            ("renamegroup", "Rename Group", ""),
-            ("deletegroup", "Delete Group", ""),
+            ("renamegroup", tr_later!("Rename Group"), ""),
+            ("deletegroup", tr_later!("Delete Group"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("sort-family", "Sort by Last Name", ""),
-            ("sort-given", "Sort by First Name", ""),
+            ("sort-family", tr_later!("Sort by Last Name"), ""),
+            ("sort-given", tr_later!("Sort by First Name"), ""),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
 
 /// What the right button shows for people
 pub const FOR_PERSON: [Item; 10] = [
-    ("edit", "Edit", ""),
-    ("write", "Send Email", ""),
-    ("groups-of", "Groups", ""),
+    ("edit", tr_later!("Edit"), ""),
+    ("write", tr_later!("Send Email"), ""),
+    ("groups-of", tr_later!("Groups"), ""),
     LINE,
-    ("merge", "Merge Selected", ""),
-    ("copy", "Copy", ""),
-    ("export", "Export…", ""),
-    ("share", "Share…", ""),
+    ("merge", tr_later!("Merge Selected"), ""),
+    ("copy", tr_later!("Copy"), ""),
+    ("export", tr_later!("Export…"), ""),
+    ("share", tr_later!("Share…"), ""),
     LINE,
-    ("delete", "Delete", ""),
+    ("delete", tr_later!("Delete"), ""),
 ];
 
 pub const FOR_GROUP: [Item; 3] = [
-    ("write", "Email All", ""),
-    ("renamegroup", "Rename", ""),
-    ("deletegroup", "Delete", ""),
+    ("write", tr_later!("Email All"), ""),
+    ("renamegroup", tr_later!("Rename"), ""),
+    ("deletegroup", tr_later!("Delete"), ""),
 ];
 
-pub const FOR_ENTRY: [Item; 2] = [("openvalue", "Open", ""), ("copyvalue", "Copy", "")];
+pub const FOR_ENTRY: [Item; 2] = [
+    ("openvalue", tr_later!("Open"), ""),
+    ("copyvalue", tr_later!("Copy"), ""),
+];
 
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
@@ -129,7 +133,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Contacts"),
+        val("title", tr!("Contacts")),
         val("app-id", APP),
         val("width", "980"),
         val("height", "660"),
@@ -160,6 +164,12 @@ pub fn window(page: &mut Page) {
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
+/// What is only drawn once, in another language
+pub fn translate(page: &mut Page) {
+    page.patch("app-window", "w", &[val("title", tr!("Contacts"))]);
+    page.patch("button", "do-newgroup", &[val("label", tr!("New Group"))]);
+}
+
 /// The two lists
 fn sidebar(page: &mut Page) {
     let places = |page: &mut Page| {
@@ -168,7 +178,7 @@ fn sidebar(page: &mut Page) {
         let class = "w-full px-sidebar pt-1 pb-safe-or-2 shrink-0 flex-row";
         page.view("places-end", class, |page| {
             let props = [
-                val("label", "New Group"),
+                val("label", tr!("New Group")),
                 val("icon", "sf:plus fd:list-add"),
                 val("variant", "ghost"),
                 val("size", "sm"),
@@ -221,7 +231,7 @@ fn lists(contacts: &Contacts) -> [Prop; 5] {
         val("toolbar", "bar-top"),
         val("inside", "sidebar"),
         val("title", title_of_place(contacts)),
-        val("sidebar-title", "Groups"),
+        val("sidebar-title", tr!("Groups")),
         val("can-go-back", contacts.is_stepping().to_string()),
     ]
 }
@@ -370,7 +380,7 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
     };
     let search = Part::new("toolbar-item", "search", |id, page| {
         let props = [
-            val("label", "Search"),
+            val("label", tr!("Search")),
             val("name", "search"),
             flag("field"),
             flag("always"),
@@ -382,11 +392,15 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
     let new = button(
         "new",
         "sf:person.badge.plus fd:list-add-user fd:contact-new",
-        "New Contact",
+        tr!("New Contact"),
     );
-    let edit = button("edit", "sf:square.and.pencil fd:document-edit", "Edit");
-    let write = button("write", "sf:envelope fd:mail-message-new", "Send Email");
-    let delete = button("delete", "sf:trash fd:edit-delete", "Delete");
+    let edit = button("edit", "sf:square.and.pencil fd:document-edit", tr!("Edit"));
+    let write = button(
+        "write",
+        "sf:envelope fd:mail-message-new",
+        tr!("Send Email"),
+    );
+    let delete = button("delete", "sf:trash fd:edit-delete", tr!("Delete"));
     let share = share::button("do-share", can(contacts, "share"));
     let space = Part::new("toolbar-space", "space", |id, page| {
         page.put("toolbar-space", id, &[flag("flexible")]);
@@ -407,7 +421,7 @@ fn search_field(contacts: &Contacts, class: &str) -> Part {
         format!("find-{}", contacts.finder),
         |id, page| {
             let props = [
-                val("placeholder", "Search"),
+                val("placeholder", tr!("Search")),
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
@@ -424,16 +438,19 @@ fn search_field(contacts: &Contacts, class: &str) -> Part {
 fn about<'a>(contacts: &'a Contacts, place: &'a Place) -> (&'a str, &'static str) {
     match place {
         Place::All => (
-            "All Contacts",
+            tr!("All Contacts"),
             "sf:person.crop.circle fd:x-office-address-book",
         ),
         Place::Group(group) => (group, "sf:person.2 fd:system-users"),
         Place::Book(id) => {
             let book = contacts.books.iter().find(|b| b.id == *id);
-            let label = book.map_or("Address book", |b| b.label.as_str());
+            let label = book.map_or(tr!("Address book"), |b| b.label.as_str());
             (label, "sf:book fd:x-office-address-book")
         }
-        Place::Duplicates => ("Duplicates", "sf:person.2.crop.square.stack fd:edit-copy"),
+        Place::Duplicates => (
+            tr!("Duplicates"),
+            "sf:person.2.crop.square.stack fd:edit-copy",
+        ),
     }
 }
 
@@ -503,7 +520,7 @@ fn side(contacts: &Contacts, i: usize, side: &Side) -> Part {
 fn title_of_place(contacts: &Contacts) -> &str {
     match contacts.text.is_empty() {
         true => about(contacts, &contacts.place).0,
-        false => "Results",
+        false => tr!("Results"),
     }
 }
 
@@ -514,7 +531,7 @@ fn can_merge(contacts: &Contacts) -> bool {
 
 fn head(contacts: &Contacts) -> Vec<Part> {
     let mut all = Vec::new();
-    let merge = || button("mergeall", "Merge All", "default");
+    let merge = || button("mergeall", tr!("Merge All"), "default");
     if contacts.is_stepping() {
         if contacts.is_narrow() {
             all.push(split::search_row_beside(search_field(contacts, "w-full")));
@@ -548,10 +565,11 @@ fn row(contacts: &Contacts, i: usize) -> Part {
             });
         }
         Row::Same(set, count) => {
-            let label = format!("{count} cards");
+            let label = trn!("{count} card", "{count} cards", *count);
             return Part::new("list-item", id, |id, page| {
                 heading(id, i, &label, page, |page| {
-                    let props = [val("label", "Merge"), val("size", "sm")];
+                    // Translators: Makes one contact out of several
+                    let props = [val("label", tr!("Merge")), val("size", "sm")];
                     page.put("button", &format!("do-same-{set}"), &props);
                 });
             });
@@ -607,10 +625,10 @@ fn paper(contacts: &Contacts) -> Part {
         (_, 2..) => several(contacts),
         (Some(card), 1) => shown(contacts, card),
         (None, 1) => Part::new("view", "waiting", |id, page| page.view(id, "", |_| ())),
-        _ if contacts.service.is_none() => nothing("The contacts service isn’t running"),
-        _ if !contacts.rows.is_empty() => nothing("No Contact Selected"),
-        _ if !contacts.text.is_empty() => nothing("No Results"),
-        _ => nothing("No Contacts"),
+        _ if contacts.service.is_none() => nothing(tr!("The contacts service isn’t running")),
+        _ if !contacts.rows.is_empty() => nothing(tr!("No Contact Selected")),
+        _ if !contacts.text.is_empty() => nothing(tr!("No Results")),
+        _ => nothing(tr!("No Contacts")),
     }
 }
 
@@ -620,7 +638,7 @@ fn nothing(text: &str) -> Part {
 }
 
 fn several(contacts: &Contacts) -> Part {
-    let text = format!("{} contacts", contacts.chosen.len());
+    let text = trn!("{count} contact", "{count} contacts", contacts.chosen.len());
     Part::new("view", "several", |id, page| {
         let class = "w-full h-full flex-col items-center justify-center gap-4 p-6";
         page.view(id, class, |page| {
@@ -632,9 +650,10 @@ fn several(contacts: &Contacts) -> Part {
                 "flex-row flex-wrap justify-center gap-2",
                 |page| {
                     for (name, label) in [
-                        ("write", "Email All"),
-                        ("merge", "Merge"),
-                        ("delete", "Delete"),
+                        ("write", tr!("Email All")),
+                        // Translators: Makes one contact out of several
+                        ("merge", tr!("Merge")),
+                        ("delete", tr!("Delete")),
                     ] {
                         let mut props = vec![val("label", label)];
                         flag_if(&mut props, "disabled", !can(contacts, name));
@@ -648,8 +667,29 @@ fn several(contacts: &Contacts) -> Part {
 
 /// The first letter is large, unless someone has written it like that themselves.
 fn label_of(label: &str) -> String {
-    if label == "iphone" {
-        return "iPhone".to_owned();
+    let known = match label {
+        "iphone" => "iPhone",
+        // Translators: The phone number of a mobile phone
+        "mobile" => tr!("Mobile"),
+        // Translators: A phone number or address at home
+        "home" => trc!("contact", "Home"),
+        // Translators: A phone number or address at work
+        "work" => trc!("contact", "Work"),
+        "work mobile" => tr!("Work mobile"),
+        // Translators: The main phone number
+        "main" => trc!("contact", "Main"),
+        "fax" => tr!("Fax"),
+        "home fax" => tr!("Home fax"),
+        "work fax" => tr!("Work fax"),
+        // Translators: A small device for messages, and its number
+        "pager" => tr!("Pager"),
+        // Translators: A phone number in a car
+        "car" => tr!("Car"),
+        "other" => tr!("Other"),
+        _ => "",
+    };
+    if !known.is_empty() {
+        return known.to_owned();
     }
     let mut letters = label.chars();
     match letters.next() {
@@ -667,9 +707,11 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
     let nickname = card.text("nickname");
     // What a button is about: the first number, address or place that there is
     let quick = [
-        ("Call", 0, "sf:phone fd:call-start"),
-        ("Mail", 1, "sf:envelope fd:mail-message-new"),
-        ("Map", 2, "sf:map fd:mark-location"),
+        // Translators: The verb, on a button: call this phone number
+        (tr!("Call"), 0, "sf:phone fd:call-start"),
+        (trc!("button", "Mail"), 1, "sf:envelope fd:mail-message-new"),
+        // Translators: Shows the address on a map
+        (trc!("button", "Map"), 2, "sf:map fd:mark-location"),
     ];
     Part::new("scroll-view", "card-scroll", |_, page| {
         let class = "flex-col items-center px-6 pt-6 pb-safe-or-6 gap-1";
@@ -698,7 +740,8 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
             page.view("card-quick", "shrink-0 flex-row gap-2 py-3", |page| {
                 if contacts.linked().is_some() {
                     let props = [
-                        val("label", "Message"),
+                        // Translators: Writes a message to this person
+                        val("label", trc!("button", "Message")),
                         val("icon", "sf:message fd:chat-message-new"),
                         val("variant", "bubble"),
                     ];
@@ -724,11 +767,15 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
                         }
                     }
                     if contacts.linked().is_some() {
-                        line("linked", "Devices", page, |page| {
+                        line("linked", tr!("Devices"), page, |page| {
                             page.view("linked-row", "w-full flex-row items-center", |page| {
-                                page.text("linked-text", "Connected", "text-sm text-fg flex-1");
+                                page.text(
+                                    "linked-text",
+                                    tr!("Connected"),
+                                    "text-sm text-fg flex-1",
+                                );
                                 let props = [
-                                    val("label", "Show"),
+                                    val("label", tr!("Show")),
                                     val("variant", "ghost"),
                                     val("size", "sm"),
                                     val("class", "shrink-0"),
@@ -740,20 +787,20 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
                     if !card.birthday.is_empty() {
                         let mut text = card::show_birthday(&card.birthday);
                         if let Some(age) = card::age(&card.birthday, contacts.today) {
-                            let unit = if age == 1 { "year" } else { "years" };
-                            text += &format!("  ·  {age} {unit} old");
+                            let age = trn!("{count} year old", "{count} years old", age);
+                            text += &format!("  ·  {age}");
                         }
-                        shown_text("birthday", "Birthday", &text, page);
+                        shown_text("birthday", tr!("Birthday"), &text, page);
                     }
                     if !card.groups.is_empty() {
-                        shown_text("groups", "Groups", &card.groups.join(", "), page);
+                        shown_text("groups", tr!("Groups"), &card.groups.join(", "), page);
                     }
                     if !card.notes.trim().is_empty() {
                         let props = [
                             val("content", card.notes.trim_end()),
                             val("class", "text-sm text-fg w-full"),
                         ];
-                        line("notes", "Notes", page, |page| {
+                        line("notes", trc!("remarks", "Notes"), page, |page| {
                             page.put("text", "shown-notes", &props)
                         });
                     }
@@ -767,7 +814,7 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
 fn line(name: &str, label: &str, page: &mut Page, inside: impl FnOnce(&mut Page)) {
     let class = "w-full flex-row items-start gap-3 py-2 border-b border-line-faint";
     page.view(&format!("line-{name}"), class, |page| {
-        let class = "text-xs text-fg-muted w-20 shrink-0 text-right pt-0.5 truncate";
+        let class = "text-xs text-fg-muted w-20 shrink-0 text-end pt-0.5 truncate";
         page.text(&format!("line-{name}-label"), label, class);
         page.view(
             &format!("line-{name}-in"),
@@ -796,7 +843,7 @@ fn shown_entry(kind: usize, i: usize, label: &str, value: &str, page: &mut Page)
     let props = [val("class", class), val("events", "pointerdown")];
     let id = format!("entry-{kind}-{i}");
     page.put_with("view", &id, &props, |page| {
-        let class = "text-xs text-fg-muted w-20 shrink-0 text-right truncate";
+        let class = "text-xs text-fg-muted w-20 shrink-0 text-end truncate";
         page.text(&format!("{id}-label"), &label_of(label), class);
         page.view(&format!("{id}-lines"), "flex-1 min-w-0 flex-col", |page| {
             for (n, line) in lines.iter().enumerate() {
@@ -808,7 +855,13 @@ fn shown_entry(kind: usize, i: usize, label: &str, value: &str, page: &mut Page)
             }
         });
         if card::url_of(name, value).is_some() {
-            let label = ["Call", "Email", "Map", "Open"][kind];
+            // Translators: The verb, on a button: call this phone number
+            let label = [
+                tr!("Call"),
+                trc!("button", "Email"),
+                trc!("button", "Map"),
+                tr!("Open"),
+            ][kind];
             let props = [
                 val("label", label),
                 val("variant", "ghost"),
@@ -842,14 +895,14 @@ fn fields(contacts: &Contacts, form: &Form) -> Part {
                 "w-full px-4 py-2 shrink-0 flex-row items-center gap-2 border-b border-line-faint";
             page.view("form-head", class, |page| {
                 let title = if is_new {
-                    "New contact"
+                    tr!("New contact")
                 } else {
-                    "Edit contact"
+                    tr!("Edit contact")
                 };
                 let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
                 page.text("form-title", title, class);
-                button("cancel", "Cancel", "default").draw(page);
-                button("done", "Save", "primary").draw(page);
+                button("cancel", tr!("Cancel"), "default").draw(page);
+                button("done", tr!("Save"), "primary").draw(page);
             });
             let class = "flex-col items-center px-4 pt-4 pb-safe-or-6";
             page.scroll("form-all", "w-full flex-1 min-h-0", class, |page| {
@@ -861,35 +914,41 @@ fn fields(contacts: &Contacts, form: &Form) -> Part {
                         for (name, label, is_usual) in NAMES {
                             if is_usual || form.has_more {
                                 let value = form.first.text(name);
+                                let label = tr_now!(label);
                                 field(page, name, value, label, TYPED, "w-full shrink-0");
                             }
                         }
                         if !form.has_more {
                             page.view("form-more", "w-full shrink-0 flex-row", |page| {
-                                button("more", "More Fields", "ghost").draw(page);
+                                button("more", tr!("More Fields"), "ghost").draw(page);
                             });
                         }
                         for (kind, (_, title)) in KINDS.iter().enumerate() {
                             let class = "text-xs font-semibold text-fg-muted pt-2 shrink-0";
-                            page.text(&format!("kind-{kind}"), title, class);
+                            page.text(&format!("kind-{kind}"), tr_now!(title), class);
                             for i in 0..form.card.entries[kind].len() {
                                 entry(form, kind, i, page);
                             }
                         }
                         let class = "text-xs font-semibold text-fg-muted pt-2 shrink-0";
-                        page.text("form-birthday", "Birthday", class);
+                        page.text("form-birthday", tr!("Birthday"), class);
                         let day = &form.first.birthday;
                         let day = if day.is_empty() {
                             String::new()
                         } else {
                             card::show_birthday(day)
                         };
-                        let hint = "12 April 1985 or 12 April";
-                        field(page, "birthday", &day, hint, "change", "w-full shrink-0");
-                        page.text("form-notes", "Notes", class);
+                        let (day_of_year, whole) = ("--04-12", "1985-04-12");
+                        let hint = tr!(
+                            "{date} or {short_date}",
+                            date = card::show_birthday(whole),
+                            short_date = card::show_birthday(day_of_year)
+                        );
+                        field(page, "birthday", &day, &hint, "change", "w-full shrink-0");
+                        page.text("form-notes", trc!("remarks", "Notes"), class);
                         let notes = [
                             val("value", &*form.first.notes),
-                            val("placeholder", "Notes"),
+                            val("placeholder", trc!("remarks", "Notes")),
                             val("events", TYPED),
                             val("class", "w-full shrink-0"),
                             flag("multiline"),
@@ -898,7 +957,7 @@ fn fields(contacts: &Contacts, form: &Form) -> Part {
                         ];
                         page.put("text-field", &format!("{start}-notes"), &notes);
                         if is_new && contacts.books.len() > 1 {
-                            page.text("form-book", "Address book", class);
+                            page.text("form-book", tr!("Address book"), class);
                             book(contacts, form, page);
                         }
                     },
@@ -942,9 +1001,9 @@ fn photo(contacts: &Contacts, form: &Form, page: &mut Page) {
                             "text-xs text-fg-muted truncate w-full",
                         );
                     }
-                    button("photo", "Choose Photo…", "default").draw(page);
+                    button("photo", tr!("Choose Photo…"), "default").draw(page);
                     if has_photo {
-                        button("remove-photo", "Remove Photo", "ghost").draw(page);
+                        button("remove-photo", tr!("Remove Photo"), "ghost").draw(page);
                     }
                 },
             );
@@ -979,6 +1038,7 @@ fn book(contacts: &Contacts, form: &Form, page: &mut Page) {
 /// A line of the form, for a number or an address
 fn entry(form: &Form, kind: usize, i: usize, page: &mut Page) {
     let (name, title) = KINDS[kind];
+    let title = tr_now!(title);
     let start = format!("in{}", form.number);
     let label = &*form.card.entries[kind][i].label;
     // Those that came later were empty at first.
@@ -989,7 +1049,8 @@ fn entry(form: &Form, kind: usize, i: usize, page: &mut Page) {
         if form.naming == Some((kind, i)) {
             let props = [
                 val("value", label),
-                val("placeholder", "Label"),
+                // Translators: What an address or number of a contact is called, such as “Home” or “Work”
+                val("placeholder", tr!("Label")),
                 val("events", "change"),
                 val("class", "w-[120px] shrink-0"),
                 flag("autofocus"),
@@ -1001,7 +1062,7 @@ fn entry(form: &Form, kind: usize, i: usize, page: &mut Page) {
             if !known.contains(&label) {
                 all.push((label, label_of(label)));
             }
-            all.push((OWN, "Custom…".to_owned()));
+            all.push((OWN, tr!("Custom…").to_owned()));
             let props = [
                 options(all),
                 val("value", label),
@@ -1030,7 +1091,7 @@ fn entry(form: &Form, kind: usize, i: usize, page: &mut Page) {
                 let parts = card::split_address(value);
                 for (hint, part) in PARTS {
                     let id = format!("{start}-part-{kind}-{i}-{part}");
-                    field(page, &id, &parts[part], hint);
+                    field(page, &id, &parts[part], tr_now!(hint));
                 }
             },
         );
@@ -1081,7 +1142,7 @@ pub fn can(contacts: &Contacts, name: &str) -> bool {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(contacts: &Contacts, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         if let Some(sort) = item.name.strip_prefix("sort-") {
             item.choose(contacts.sort == sort);
         }
@@ -1104,9 +1165,14 @@ fn items(contacts: &Contacts, start: &str, title: &str, items: &[Item], page: &m
 fn titles(contacts: &Contacts) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(contacts, "menu", title, all, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(contacts, "menu", title, all, page);
+                },
+            );
         })
     });
     menus.collect()

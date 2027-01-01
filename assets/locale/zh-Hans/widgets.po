@@ -1,0 +1,372 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The name of a widget
+#: services/widgets/widgets/backup.toml
+msgid "Backup"
+msgstr "备份"
+
+#. What a widget shows
+#: services/widgets/widgets/backup.toml
+msgid "When files were backed up the last time."
+msgstr "上次备份文件的时间。"
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "How full the battery is, and how long it lasts."
+msgstr "电池电量以及可使用的时长。"
+
+#. The name of a widget
+#: services/widgets/widgets/battery.toml
+msgid "Batteries"
+msgstr "电池"
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "The batteries of this computer, headphones, mice and keyboards."
+msgstr "这台电脑以及耳机、鼠标和键盘的电池。"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Month"
+msgstr "月"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "The days of this month. The large one also shows when there are events."
+msgstr "本月的日期。大号小组件还会显示哪些天有日程。"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Up Next"
+msgstr "接下来"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "Today, and the next events in your calendars."
+msgstr "今天，以及日历中接下来的日程。"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Reminders"
+msgstr "提醒事项"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "What is due. Click a circle to complete a reminder."
+msgstr "到期的事项。点击圆圈即可完成提醒事项。"
+
+#. The name of a widget
+#: services/widgets/widgets/capture.toml
+msgid "Screenshot"
+msgstr "截图"
+
+#. What a widget shows
+#: services/widgets/widgets/capture.toml
+msgid "Take a picture or a video of the screen."
+msgstr "拍摄屏幕的图片或视频。"
+
+#. The name of a widget
+#: services/widgets/widgets/clipboard.toml
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#. What a widget shows
+#: services/widgets/widgets/clipboard.toml
+msgid "What was copied last. Click something to copy it again."
+msgstr "最近复制的内容。点击某项可再次复制。"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Clock"
+msgstr "时钟"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "A clock with hands, here or in another city."
+msgstr "带指针的时钟，显示本地或其他城市的时间。"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Digital Clock"
+msgstr "数字时钟"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in large digits, with the date."
+msgstr "以大号数字显示时间，并附日期。"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "World Clock"
+msgstr "世界时钟"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in several cities."
+msgstr "多个城市的时间。"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Year Progress"
+msgstr "年度进度"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "How much of the year is over."
+msgstr "今年已经过去了多少。"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Countdown"
+msgstr "倒计时"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The days until something that you look forward to."
+msgstr "距离你所期待的日子还有几天。"
+
+#. The name of a widget
+#: services/widgets/widgets/controls.toml
+msgid "Quick Controls"
+msgstr "快捷控制"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "Wi-Fi, Bluetooth, Do Not Disturb and more."
+msgstr "Wi-Fi、蓝牙、勿扰模式等。"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "The volume, and the brightness of the display."
+msgstr "音量和显示器亮度。"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "What this computer is connected to."
+msgstr "这台电脑所连接的网络和设备。"
+
+#. The name of a widget
+#: services/widgets/widgets/files.toml
+msgid "Recent Files"
+msgstr "最近使用的文件"
+
+#. What a widget shows
+#: services/widgets/widgets/files.toml
+msgid "The newest files in a folder."
+msgstr "文件夹中最新的文件。"
+
+#. The name of a widget
+#: services/widgets/widgets/mail.toml
+msgid "Inbox"
+msgstr "收件箱"
+
+#. What a widget shows
+#: services/widgets/widgets/mail.toml
+msgid "How many emails are unread, or the newest ones."
+msgstr "未读电子邮件的数量，或最新的电子邮件。"
+
+#. The name of a widget
+#: services/widgets/widgets/media.toml
+msgid "Now Playing"
+msgstr "正在播放"
+
+#. What a widget shows
+#: services/widgets/widgets/media.toml
+msgid "What is playing, with buttons to pause and skip."
+msgstr "正在播放的内容，以及暂停和跳过按钮。"
+
+#. The name of a widget
+#: services/widgets/widgets/messages.toml
+msgid "Messages"
+msgstr "消息"
+
+#. What a widget shows
+#: services/widgets/widgets/messages.toml
+msgid "How many messages are unread, or the newest conversations."
+msgstr "未读消息的数量，或最新的对话。"
+
+#. The name of a widget
+#: services/widgets/widgets/moon.toml
+msgid "Moon"
+msgstr "月亮"
+
+#. What a widget shows
+#: services/widgets/widgets/moon.toml
+msgid "What the moon looks like tonight."
+msgstr "今晚月亮的样子。"
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Recent Notes"
+msgstr "最近的备忘录"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "Pinned notes and the newest ones."
+msgstr "已固定的备忘录和最新的备忘录。"
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Note"
+msgstr "附注"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "One note, as on paper."
+msgstr "一则备忘录，如同写在纸上。"
+
+#. The name of a widget
+#: services/widgets/widgets/people.toml
+msgid "Birthdays"
+msgstr "生日"
+
+#. What a widget shows
+#: services/widgets/widgets/people.toml
+msgid "Who in your contacts has a birthday soon."
+msgstr "联系人中近期过生日的人。"
+
+#. The name of a widget
+#: services/widgets/widgets/photo.toml
+msgid "Photo"
+msgstr "照片"
+
+#. What a widget shows
+#: services/widgets/widgets/photo.toml
+msgid "A photo from a folder, and another one every hour."
+msgstr "文件夹中的一张照片，每小时更换一张。"
+
+#. The name of a widget
+#: services/widgets/widgets/podcasts.toml
+msgid "Episodes"
+msgstr "单集"
+
+#. What a widget shows
+#: services/widgets/widgets/podcasts.toml
+msgid "New episodes, and those you have started."
+msgstr "新单集，以及你已开始收听的单集。"
+
+#. The name of a widget
+#: services/widgets/widgets/reader.toml
+msgid "Continue Reading"
+msgstr "继续阅读"
+
+#. What a widget shows
+#: services/widgets/widgets/reader.toml
+msgid "The book that you read last, and how far you are."
+msgstr "你上次阅读的图书及阅读进度。"
+
+#. The name of a widget
+#: services/widgets/widgets/shortcuts.toml
+msgid "Apps"
+msgstr "应用"
+
+#. What a widget shows
+#: services/widgets/widgets/shortcuts.toml
+msgid "The apps that you choose."
+msgstr "你选择的应用。"
+
+#. The name of a widget
+#: services/widgets/widgets/stocks.toml
+msgid "Stocks"
+msgstr "股票"
+
+#. What a widget shows
+#: services/widgets/widgets/stocks.toml
+msgid "The first prices of your watchlist."
+msgstr "自选列表中靠前的价格。"
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "CPU"
+msgstr "CPU"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How busy the processor is."
+msgstr "处理器的繁忙程度。"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much memory is used."
+msgstr "内存的使用量。"
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "Network Speed"
+msgstr "网络速度"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much is received and sent."
+msgstr "接收和发送的数据量。"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much space is left on your disks."
+msgstr "磁盘的剩余空间。"
+
+#. The name of a widget
+#: services/widgets/widgets/tasks.toml
+msgid "Tasks"
+msgstr "任务"
+
+#. What a widget shows
+#: services/widgets/widgets/tasks.toml
+msgid "What takes a while, such as copying files, and how far it is."
+msgstr "需要一些时间的任务，例如复制文件，及其进度。"
+
+#. The name of a widget
+#: services/widgets/widgets/timer.toml
+msgid "Timer"
+msgstr "定时器"
+
+#. What a widget shows
+#: services/widgets/widgets/timer.toml
+msgid "Start a timer. While it runs, it is also in the menu bar and among the tasks."
+msgstr "启动定时器。运行期间，它也会显示在菜单栏和任务中。"
+
+#. The name of a widget
+#: services/widgets/widgets/wallpaper.toml
+msgid "Wallpaper"
+msgstr "壁纸"
+
+#. What a widget shows
+#: services/widgets/widgets/wallpaper.toml
+msgid "The picture on the desktop, who made it, and a button for another one."
+msgstr "桌面上的图片、作者，以及用于更换图片的按钮。"
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Weather"
+msgstr "天气"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "The weather now, and during the next hours and days."
+msgstr "当前天气，以及未来几小时和几天的天气。"
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Sunrise and Sunset"
+msgstr "日出与日落"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "When the sun rises and sets, and where it is now."
+msgstr "太阳何时升起和落下，以及现在的位置。"
+
+#. The name of a widget
+#: services/widgets/widgets/word.toml
+msgid "Word of the Day"
+msgstr "每日一词"
+
+#. What a widget shows
+#: services/widgets/widgets/word.toml
+msgid "A word worth knowing, every day."
+msgstr "每天一个值得了解的词语。"

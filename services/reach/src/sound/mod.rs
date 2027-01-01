@@ -14,6 +14,7 @@ use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_peers::Backoff;
 
 use crate::messages::{Codec, Tune, encode};
@@ -257,8 +258,8 @@ impl Sounds {
             .iter()
             .filter(|t| !t.is_ours && t.state == State::On);
         let sign = |t: &Tunnel| match t.kind {
-            Kind::Play => format!("“{}” is playing sound here", t.who.name),
-            Kind::Microphone => format!("“{}” is using the microphone", t.who.name),
+            Kind::Play => tr!("“{device}” is playing sound here", device = t.who.name),
+            Kind::Microphone => tr!("“{device}” is using the microphone", device = t.who.name),
         };
         others.map(sign).collect()
     }
@@ -274,7 +275,7 @@ impl Sounds {
         with: &mut With,
     ) -> Result<String, (&'static str, String)> {
         let Some(found) = with.world.device(device) else {
-            return Err(("unknown", "This device isn’t known.".into()));
+            return Err(("unknown", tr!("This device isn’t known.").into()));
         };
         if let Some(problem) = with.outside.sound_problem() {
             return Err(("not-supported", problem.into()));
@@ -284,11 +285,14 @@ impl Sounds {
             return Ok(old.id());
         }
         if self.all.len() >= MOST {
-            return Err(("busy", "Too many devices are connected for sound.".into()));
+            return Err((
+                "busy",
+                tr!("Too many devices are connected for sound.").into(),
+            ));
         }
         let is_far = found.way != "local";
         if is_far && with.world.is_metered() && !has(props, "anyway") {
-            let text = "Sound may use a lot of data, and this network is metered.";
+            let text = tr!("Sound may use a lot of data, and this network is metered.");
             return Err(("metered", text.into()));
         }
         let wanted = match get(props, "profile") {
@@ -342,11 +346,11 @@ impl Sounds {
         if let Some(why) = why.filter(|_| tunnel.is_ours) {
             let name = &tunnel.who.name;
             let summary = match tunnel.kind {
-                Kind::Play => format!("Sound isn’t playing on “{name}”"),
-                Kind::Microphone => format!("The microphone of “{name}” isn’t available"),
+                Kind::Play => tr!("Sound isn’t playing on “{name}”", name),
+                Kind::Microphone => tr!("The microphone of “{name}” isn’t available", name),
             };
             let note = [
-                val("app", "Sound"),
+                val("app", tr!("Sound")),
                 val("app-id", APP),
                 val("summary", summary),
                 val("body", why),
@@ -451,14 +455,14 @@ impl Sounds {
                     tunnel.latency = latency.min(1000);
                 }
                 if tunnel.program.is_none() && !tunnel.run(with) {
-                    let why = "PipeWire couldn’t be started.".to_owned();
+                    let why = tr!("PipeWire couldn’t be started.").to_owned();
                     return self.remove(at, Some(why), with.page, with.now);
                 }
                 self.is_back(at, with);
             }
             Tune::Failed if tunnel.is_ours => self.failed(at, with),
             Tune::Stopped => {
-                let why = "It was stopped there.".to_owned();
+                let why = tr!("It was stopped there.").to_owned();
                 self.remove(at, Some(why), with.page, with.now);
             }
             _ => {}
@@ -484,7 +488,7 @@ impl Sounds {
     fn failed(&mut self, at: usize, with: &mut With) {
         let tunnel = &mut self.all[at];
         if tunnel.codec == Codec::Pcm {
-            let why = "PipeWire can’t send sound to other devices, here or there.".to_owned();
+            let why = tr!("PipeWire can’t send sound to other devices, here or there.").to_owned();
             return self.remove(at, Some(why), with.page, with.now);
         }
         tunnel.codec = Codec::Pcm;
@@ -519,7 +523,7 @@ impl Sounds {
                         return;
                     }
                 }
-                let why = "PipeWire has ended.".to_owned();
+                let why = tr!("PipeWire has ended.").to_owned();
                 self.remove(at, Some(why), with.page, with.now);
             }
         }
@@ -537,7 +541,7 @@ impl Sounds {
         if !tunnel.is_ours || !can_pass || !was_on {
             let why = match error {
                 Some(e) => e.text(&tunnel.who.name),
-                None => "The connection was lost.".to_owned(),
+                None => tr!("The connection was lost.").to_owned(),
             };
             return self.remove(at, Some(why), with.page, with.now);
         }
@@ -596,7 +600,7 @@ impl Sounds {
                 tunnel.lose(with);
             }
             if tunnel.lost.is_some_and(|since| since + GONE <= now) {
-                let why = "The connection was lost.".to_owned();
+                let why = tr!("The connection was lost.").to_owned();
                 self.remove(at, Some(why), with.page, now);
                 continue;
             }
@@ -635,10 +639,12 @@ impl Tunnel {
 /// Only people can answer this, and Enter means no.
 fn ask(id: &str, who: &Who, page: &mut Page) {
     let name = &who.name;
-    Alert::new(&format!("Allow “{name}” to use the microphone?"))
-        .text("It hears everything around this device until you stop it in the menu bar.")
-        .button("allow", "Allow")
-        .button("cancel", "Don’t Allow")
+    Alert::new(&tr!("Allow “{name}” to use the microphone?", name))
+        .text(tr!(
+            "It hears everything around this device until you stop it in the menu bar."
+        ))
+        .button("allow", tr!("Allow"))
+        .button("cancel", tr!("Don’t Allow"))
         .with("default", "cancel")
         .with("only-people", "true")
         .with("app-id", APP)

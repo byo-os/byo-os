@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colours will look paler."
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "Cropping, rotation, fades and speed or volume changes require encoding."

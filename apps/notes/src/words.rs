@@ -1,5 +1,6 @@
 //! Dates and numbers, as people say them.
 
+use byo_kit::{tr, trn};
 use std::time::SystemTime;
 
 use jiff::{Timestamp, Zoned};
@@ -17,31 +18,25 @@ pub fn short(time: SystemTime, now: &Zoned) -> String {
     };
     let days = byo_kit::dates::days_between(then.date(), now.date());
     match days {
-        0 => then.strftime(&byo_kit::formats::shown("%H:%M")).to_string(),
-        1 => "Yesterday".to_owned(),
-        2..=6 => then.strftime("%A").to_string(),
-        _ if then.year() == now.year() => then
-            .strftime(&byo_kit::formats::shown("%-d %b"))
-            .to_string(),
-        _ => then
-            .strftime(&byo_kit::formats::shown("%-d %b %Y"))
-            .to_string(),
+        0 => byo_kit::formats::time(&then, "%H:%M"),
+        1 => tr!("Yesterday").to_owned(),
+        2..=6 => byo_kit::formats::time(&then, "%A"),
+        _ if then.year() == now.year() => byo_kit::formats::time(&then, "%-d %b"),
+        _ => byo_kit::formats::time(&then, "%-d %b %Y"),
     }
 }
 
 pub fn long(time: SystemTime, now: &Zoned) -> String {
     let then = here(time, now);
     then.map_or(String::new(), |t| {
-        t.strftime(&byo_kit::formats::shown("%-d %B %Y at %H:%M"))
-            .to_string()
+        byo_kit::formats::time(&t, "%-d %B %Y at %H:%M")
     })
 }
 
 pub fn count(count: usize) -> String {
     match count {
-        0 => "No notes".to_owned(),
-        1 => "1 note".to_owned(),
-        n => format!("{n} notes"),
+        0 => tr!("No notes").to_owned(),
+        n => trn!("{count} note", "{count} notes", n),
     }
 }
 

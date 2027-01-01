@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "مسیر باید مطلق باشد"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "No font was specified"
+msgstr "قلمی مشخص نشده است"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "This font isn’t installed"
+msgstr "این قلم نصب نیست"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "بدون سریف"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "سریف‌دار"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "تک‌عرض"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "دست‌نویس"
+
+#: services/fonts/src/choice.rs
+msgctxt "font"
+msgid "Display"
+msgstr "نمایشی"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "نشانه‌ها"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "اموجی"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "قلم سامانه"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "قلم تک‌عرض سامانه"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "همهٔ قلم‌ها"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "اخیراً استفاده‌شده"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} مورب"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "معمولی"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "کج"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "پررنگ"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "پررنگ مورب"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "قلمی نیست"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "پرونده ناقص است"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "این پرونده قلم نیست"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "پرونده قلمی ندارد، یا قلم‌های بیش از حد زیادی دارد"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "نمی‌توان قلم‌های وب (WOFF) را نصب کرد. از نسخهٔ TTF یا OTF این قلم استفاده کنید"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "پرونده بیش از حد بزرگ است"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "قلم آسیب دیده است یا پشتیبانی نمی‌شود"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "قلم نویسه‌ای ندارد"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "قلم نویسه‌ای که بتوان تایپ کرد ندارد"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "قلم نام ندارد"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "یکی از قلم‌های این پرونده آسیب دیده است"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "پرونده این قلم را ندارد"
+
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "قلم‌ها هنوز در حال بارگذاری هستند"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "درخواست‌های هم‌زمان بیش از حد زیاد است. کمی بعد دوباره تلاش کنید"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "پرونده‌ای مشخص نشده است"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "مسیرها باید مطلق باشند"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "هم‌زمان فقط {count} پرونده را می‌توان نصب کرد"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "در حال نصب قلم‌ها"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "نام پرونده نویسه‌های پشتیبانی‌نشده‌ای دارد"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "«{name}» از قبل وجود دارد"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "«{name}» دیگر در زباله‌دان نیست"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "پرونده نام ندارد"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "پرونده‌هایی که نامشان با نقطه شروع می‌شود قابل نصب نیستند"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "«{font}» قلم سامانه است و نمی‌توان آن را تغییر داد"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "«{name}» به زباله‌دان منتقل نشد"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "«{file}» پیوند نمادین است و نمی‌توان آن را انتقال داد"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "قلم‌ها"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "انتخاب"

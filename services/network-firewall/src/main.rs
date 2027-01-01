@@ -22,6 +22,7 @@ use byo_kit::component::{Heard, Installer, News as Progress};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_network_firewall::{
     AppRule, Apps, Connection, FIREWALLD, ID, KIND, OPENSNITCH, State, Status, is_port,
 };
@@ -191,7 +192,7 @@ impl Daemon {
             "zone" => {
                 let incoming = self.state.incoming.as_ref();
                 if !incoming.is_some_and(|i| i.zone_names.iter().any(|z| z == value)) {
-                    return Some(Err("This zone doesn’t exist.".into()));
+                    return Some(Err(tr!("This zone doesn’t exist.").into()));
                 }
                 Change::Zone(value.to_owned())
             }
@@ -203,7 +204,7 @@ impl Daemon {
                 let zones = self.state.incoming.iter().flat_map(|i| &i.zones);
                 let mut rules = zones.filter(|z| z.name == zone).flat_map(|z| &z.rules);
                 if !rules.any(|r| r.what == value) {
-                    return Some(Err("This rule doesn’t exist anymore.".into()));
+                    return Some(Err(tr!("This rule doesn’t exist anymore.").into()));
                 }
                 let what = value.to_owned();
                 Change::Remove { zone, what }
@@ -236,7 +237,7 @@ impl Daemon {
         let known = known.find(|s| s.to_lowercase() == small);
         known
             .cloned()
-            .ok_or_else(|| format!("“{typed}” isn’t a known service or port."))
+            .ok_or_else(|| tr!("“{typed}” isn’t a known service or port.", typed))
     }
 
     fn install(&mut self, name: &str) -> Result<(), String> {
@@ -247,7 +248,7 @@ impl Daemon {
         };
         // The task of both has the same ID.
         if self.installers.iter().any(Installer::is_running) {
-            return Err("Another installation is in progress.".into());
+            return Err(tr!("Another installation is in progress.").into());
         }
         self.state.trouble.clear();
         self.installers[at].look_again();
@@ -364,7 +365,7 @@ impl Daemon {
                 self.rules.clear();
                 self.questions.clear();
                 for (_, wanted) in std::mem::take(&mut self.wanted) {
-                    self.answer(wanted.seq, Err("OpenSnitch isn’t running.".into()));
+                    self.answer(wanted.seq, Err(tr!("OpenSnitch isn’t running.").into()));
                 }
                 self.show_rules();
                 self.draw(now);
@@ -419,7 +420,7 @@ impl Daemon {
     /// Have OpenSnitch do something with one of its rules.
     fn wish_for(&mut self, seq: u64, name: &str, wish: Wish) -> Option<Result<(), String>> {
         let Some(rule) = self.rules.iter().find(|r| r.name == name) else {
-            return Some(Err("This rule doesn’t exist anymore.".into()));
+            return Some(Err(tr!("This rule doesn’t exist anymore.").into()));
         };
         let rule = rule.clone();
         self.wish(seq, wish, rule)
@@ -428,7 +429,7 @@ impl Daemon {
     fn wish(&mut self, seq: u64, wish: Wish, rule: Rule) -> Option<Result<(), String>> {
         self.last_wish += 1;
         if !self.service.wish(self.last_wish, wish, &rule) {
-            return Some(Err("OpenSnitch isn’t running.".into()));
+            return Some(Err(tr!("OpenSnitch isn’t running.").into()));
         }
         let wanted = Wanted { seq, wish, rule };
         self.wanted.insert(self.last_wish, wanted);
@@ -457,7 +458,7 @@ impl Daemon {
         let shown = shown.find(|c| Some(c.number) == number);
         let known = number.and_then(|n| self.connections.get(&n));
         let (Some(shown), Some(connection)) = (shown, known) else {
-            return Some(Err("This connection isn’t in the list anymore.".into()));
+            return Some(Err(tr!("This connection isn’t in the list anymore.").into()));
         };
         let rule = rule_for(connection, true, !shown.is_allowed, snitch::Lasts::Always);
         // Of two rules, the one that blocks something counts.
@@ -466,9 +467,9 @@ impl Daemon {
         if !shown.is_allowed
             && let Some(old) = old.filter(|o| o.name != rule.name)
         {
-            return Some(Err(format!(
-                "The rule “{}” blocks this. Turn it off first.",
-                old.name
+            return Some(Err(tr!(
+                "The rule “{name}” blocks this. Turn it off first.",
+                name = old.name
             )));
         }
         self.wish(seq, Wish::Change, rule)
@@ -610,7 +611,15 @@ impl Daemon {
 
     fn input(&mut self, input: Input, now: Instant) -> bool {
         match input {
-            Input::Commands(all) => all.into_iter().for_each(|c| self.command(c, now)),
+            Input::Commands(all) => {
+                // What is known of the rules has words in it.
+                if byo_kit::formats::is_new(&all) {
+                    self.show_rules();
+                    self.stale();
+                    self.touch();
+                }
+                all.into_iter().for_each(|c| self.command(c, now));
+            }
             Input::Found(found) => self.found(found),
             Input::Stale => self.stale(),
             Input::Said(said) => self.said(said, now),
@@ -628,11 +637,9 @@ fn main() {
     let shared = Shared::default();
     let place = Place::default();
     let do_job = move |job| drop(jobs.send(job));
-    let mut daemon = Daemon::new(
-        SharedOut::new(io::stdout()),
-        Box::new(do_job),
-        Box::new(shared.clone()),
-    );
+    let out = SharedOut::new(io::stdout());
+    byo_kit::formats::observe(&out);
+    let mut daemon = Daemon::new(out, Box::new(do_job), Box::new(shared.clone()));
     for (at, installer) in daemon.installers.iter_mut().enumerate() {
         let sender = sender.clone();
         installer.tell(move |news| drop(sender.send(Input::Progress(at, news))));

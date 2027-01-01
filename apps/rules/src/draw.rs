@@ -7,6 +7,8 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::trc;
+use byo_kit::{formats, tr, tr_later, tr_now, trc_later};
 use byo_orchestrator::journal::Entry;
 use byo_orchestrator::people;
 
@@ -24,34 +26,34 @@ const LINE: Item = ("-", "", "");
 
 pub const MENUS: [(&str, &[Item]); 2] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Rule…", "Ctrl+N"),
+            ("new", tr_later!("New Rule…"), "Ctrl+N"),
             LINE,
-            ("apply", "Apply Changes", "Ctrl+S"),
-            ("revert", "Revert Changes", ""),
+            ("apply", tr_later!("Apply Changes"), "Ctrl+S"),
+            ("revert", tr_later!("Revert Changes"), ""),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
 ];
 
 /// Of a rule that someone has added
 const RULE_MENU: [Item; 7] = [
-    ("edit", "Edit…", ""),
-    ("copy", "Duplicate", ""),
+    ("edit", tr_later!("Edit…"), ""),
+    ("copy", tr_later!("Duplicate"), ""),
     LINE,
-    ("up", "Move Up", ""),
-    ("down", "Move Down", ""),
+    ("up", tr_later!("Move Up"), ""),
+    ("down", tr_later!("Move Down"), ""),
     LINE,
     ("delete", "Delete", ""),
 ];
@@ -74,7 +76,7 @@ pub struct Places {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", NAME),
+        val("title", tr_now!(NAME)),
         val("app-id", APP),
         val("width", "980"),
         val("height", "680"),
@@ -87,7 +89,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", NAME);
+                split::phone_bar(page, "w", tr_now!(NAME));
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "places", &list);
@@ -119,7 +121,7 @@ pub fn all(app: &mut App, page: &mut Page) {
         let parts = split::with_toggle(bar(app), panes);
         app.parts.bar.update_in("toolbar", "bar-top", parts, page);
     }
-    let field = search("filter", "w-full", "Search programs", false);
+    let field = search("filter", "w-full", tr!("Search programs"), false);
     let parts = vec![split::search_row(field)];
     app.parts.side.update("side-top", parts, page);
     side(app, page);
@@ -132,12 +134,16 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.parts.titles.update_in("menu", "bar", parts, page);
     if let Some(form) = &app.form {
         let rows = rule_form(app, form);
-        let ok = if form.at.is_some() { "Save" } else { "Add" };
+        let ok = if form.at.is_some() {
+            tr!("Save")
+        } else {
+            tr!("Add")
+        };
         let parts = crate::fields::body(form.title(), rows, ok);
         app.parts.sheet.update("sheet-body", parts, page);
     } else if let Some(add) = &app.network.add {
         let rows = network_draw::form(app, add);
-        let parts = crate::fields::body(crate::network::ALLOW, rows, "Allow");
+        let parts = crate::fields::body(tr_now!(crate::network::ALLOW), rows, tr!("Allow"));
         app.parts.sheet.update("sheet-body", parts, page);
     }
 }
@@ -173,18 +179,32 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if app.is_narrow() {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(button(
+            "back",
+            "sf:chevron.left fd:go-previous",
+            tr!("Back"),
+        ));
     }
     let is_network = app.place.is_network();
     if !is_network || app.place == Place::Incoming {
-        all.push(button("new", "sf:plus fd:list-add", "New Rule"));
+        all.push(button("new", "sf:plus fd:list-add", tr!("New Rule")));
     }
     if !is_network {
         all.push(Part::new("button-group", "steps", |id, page| {
-            let props = [val("label", "Undo and Redo"), flag("separators")];
+            let props = [val("label", tr!("Undo and Redo")), flag("separators")];
             page.put_with("button-group", id, &props, |page| {
-                put(page, "undo", "sf:arrow.uturn.backward fd:edit-undo", "Undo");
-                put(page, "redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo");
+                put(
+                    page,
+                    "undo",
+                    "sf:arrow.uturn.backward fd:edit-undo",
+                    tr!("Undo"),
+                );
+                put(
+                    page,
+                    "redo",
+                    "sf:arrow.uturn.forward fd:edit-redo",
+                    tr!("Redo"),
+                );
             });
         }));
     }
@@ -193,15 +213,19 @@ fn bar(app: &App) -> Vec<Part> {
     }));
     let is_off = !app.can("find");
     all.push(Part::new("toolbar-item", "search", |id, page| {
-        let props = [val("label", "Search"), flag("field"), val("priority", "1")];
+        let props = [
+            val("label", tr!("Search")),
+            flag("field"),
+            val("priority", "1"),
+        ];
         page.put_with("toolbar-item", id, &props, |page| {
-            search("find", "w-40 shrink-0", "Search", is_off).draw(page);
+            search("find", "w-40 shrink-0", tr!("Search"), is_off).draw(page);
         });
     }));
     // What isn't applied yet shouldn't be forgotten.
     if !is_network || app.draft.is_changed() {
-        all.push(button("revert", "", "Revert"));
-        all.push(button("apply", "", "Apply"));
+        all.push(button("revert", "", tr!("Revert")));
+        all.push(button("apply", "", tr!("Apply")));
     }
     all
 }
@@ -231,7 +255,7 @@ fn side(app: &mut App, page: &mut Page) {
                     props.push(val("label", title(app, place)));
                     props.push(val("icon", icon(place)));
                     if app.is_stuck(place) {
-                        props.push(val("detail", "Not responding"));
+                        props.push(val("detail", tr!("Not responding")));
                     }
                 }
             }
@@ -247,11 +271,13 @@ fn side(app: &mut App, page: &mut Page) {
 /// What a place is called
 pub fn title(app: &App, place: &Place) -> String {
     match place {
-        Place::Activity => "Activity".to_owned(),
-        Place::Test => "Test".to_owned(),
-        Place::Incoming => "Incoming Connections".to_owned(),
-        Place::Connections => "App Connections".to_owned(),
-        Place::AppRules => "App Rules".to_owned(),
+        // Translators: What was allowed and blocked recently
+        Place::Activity => tr!("Activity").to_owned(),
+        // Translators: The name of a page where one can try out which rule applies
+        Place::Test => tr!("Test").to_owned(),
+        Place::Incoming => tr!("Incoming Connections").to_owned(),
+        Place::Connections => tr!("App Connections").to_owned(),
+        Place::AppRules => tr!("App Rules").to_owned(),
         Place::Profile(name) => name.clone(),
         Place::Program(key) => {
             let name = app.application(key).map(|a| text(a, "name"));
@@ -304,26 +330,41 @@ fn notice(app: &App) -> Vec<Part> {
     }
     let mut all = Vec::new();
     if let Some((title, text)) = &app.trouble {
-        all.push(note("trouble", title, text, Some(("dismiss", "Dismiss"))));
+        all.push(note(
+            "trouble",
+            title,
+            text,
+            // Translators: The verb: hide a message
+            Some(("dismiss", tr!("Dismiss"))),
+        ));
     }
     if app.is_waiting() {
-        let text = "Your changes apply once you allow them.";
-        all.push(note("waiting", "Waiting for confirmation…", text, None));
+        let text = tr!("Your changes apply once you allow them.");
+        all.push(note(
+            "waiting",
+            tr!("Waiting for confirmation…"),
+            text,
+            None,
+        ));
     }
     let Some(report) = &app.report else {
         return all;
     };
     if report.log_only {
-        let text = "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced.";
-        all.push(note("log-only", "Nothing is blocked", text, None));
+        let text = tr!(
+            "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+        );
+        all.push(note("log-only", tr!("Nothing is blocked"), text, None));
     }
     if report.is_safe {
-        let text = "The session was started with --safe. Your rules apply again after the next normal start.";
-        all.push(note("safe", "Your rules are turned off", text, None));
+        let text = tr!(
+            "The session was started with --safe. Your rules apply again after the next normal start."
+        );
+        all.push(note("safe", tr!("Your rules are turned off"), text, None));
     }
     if !report.trouble.is_empty() {
         let text = format!("{}: {}", report.file, report.trouble);
-        let title = "Some of your rules couldn’t be read and aren’t used";
+        let title = tr!("Some of your rules couldn’t be read and aren’t used");
         all.push(note("file", title, &text, None));
     }
     all
@@ -335,7 +376,7 @@ pub fn empty(title: &str, more: &str) -> Part {
 }
 
 pub fn loading() -> Part {
-    Empty::line("Loading…").part("empty")
+    Empty::line(tr!("Loading…")).part("empty")
 }
 
 fn middle(app: &mut App, page: &mut Page) {
@@ -344,10 +385,13 @@ fn middle(app: &mut App, page: &mut Page) {
     }
     let nothing = match (&app.report, &app.place) {
         (None, _) if app.trouble.is_none() => Some(loading()),
-        (None, _) => Some(empty("No Rules", "")),
+        (None, _) => Some(empty(tr!("No Rules"), "")),
         (_, Place::Activity) if app.shown.is_empty() => Some(match app.query.trim() {
-            "" => empty("No Activity", "Actions that rules block appear here."),
-            query => empty(&format!("No results for “{}”", cut(query, 60)), ""),
+            "" => empty(
+                tr!("No Activity"),
+                tr!("Actions that rules block appear here."),
+            ),
+            query => empty(&tr!("No results for “{query}”", query = cut(query, 60)), ""),
         }),
         _ => None,
     };
@@ -385,13 +429,16 @@ pub fn scrolling(app: &mut App, parts: Vec<Part>, page: &mut Page) {
 
 fn source(from: &Source) -> (String, String) {
     match from {
-        Source::Yours => ("Your rules".into(), String::new()),
+        Source::Yours => (tr!("Your rules").into(), String::new()),
         Source::YoursFor(name) => (
-            format!("Your rules for the profile “{name}”"),
-            "Apply to all programs with this profile".into(),
+            tr!("Your rules for the profile “{name}”", name),
+            tr!("Apply to all programs with this profile").into(),
         ),
-        Source::Program => ("Rules for this program".into(), "From system.toml".into()),
-        Source::Profile(name) => (format!("Profile “{name}”"), String::new()),
+        Source::Program => (
+            tr!("Rules for this program").into(),
+            tr!("From system.toml").into(),
+        ),
+        Source::Profile(name) => (tr!("Profile “{name}”", name), String::new()),
     }
 }
 
@@ -422,8 +469,8 @@ fn rules(app: &App) -> Vec<Part> {
     }
     if !has_any {
         let text = match app.query.trim() {
-            "" => "No Rules".to_owned(),
-            query => format!("No results for “{}”", cut(query, 60)),
+            "" => tr!("No Rules").to_owned(),
+            query => tr!("No results for “{query}”", query = cut(query, 60)),
         };
         all.push(Part::new("text", "no-rules", |id, page| {
             let class = "w-full text-sm text-fg-muted text-center p-6";
@@ -447,17 +494,18 @@ fn head(app: &App) -> Part {
             if let Some(program) = app.programs.iter().find(|p| p.key == *key) {
                 let runs = &program.runs;
                 let state = if runs.is_running {
-                    "Running"
+                    // Translators: The state of a program
+                    tr!("Running")
                 } else {
-                    "Not running"
+                    tr!("Not running")
                 };
-                let mut facts = vec![state.to_owned(), program.processes.join(", ")];
-                facts.extend(runs.is_configured.then(|| "In system.toml".to_owned()));
+                let mut facts = vec![state.to_owned(), formats::list(&program.processes)];
+                facts.extend(runs.is_configured.then(|| tr!("In system.toml").to_owned()));
                 lines.push(facts.join(" · "));
                 lines.push(runs.program.clone());
                 if !runs.matched.is_empty() {
-                    let names = runs.matched.join(", ");
-                    lines.push(format!("Profiles assigned by name: {names}"));
+                    let names = formats::list(&runs.matched);
+                    lines.push(tr!("Profiles assigned by name: {names}", names));
                 }
                 is_kept = runs.is_kept;
             }
@@ -465,9 +513,9 @@ fn head(app: &App) -> Part {
         Place::Profile(name) => {
             let report = app.report.iter().flat_map(|r| &r.profile);
             let profile = report.into_iter().find(|p| p.name == *name);
-            let include = profile.map_or(String::new(), |p| p.include.join(", "));
+            let include = profile.map_or(String::new(), |p| formats::list(&p.include));
             if !include.is_empty() {
-                lines.push(format!("Includes the profiles {include}"));
+                lines.push(tr!("Includes the profiles {include}", include));
             }
             let has = |p: &&crate::model::Program| p.runs.profiles.contains(name);
             let users: Vec<String> = app
@@ -477,15 +525,19 @@ fn head(app: &App) -> Part {
                 .map(|p| title(app, &Place::Program(p.key.clone())))
                 .collect();
             lines.push(match users.is_empty() {
-                true => "Not used by any program".to_owned(),
-                false => format!("Used by {}", cut(&users.join(", "), 200)),
+                true => tr!("Not used by any program").to_owned(),
+                false => tr!(
+                    "Used by {programs}",
+                    programs = cut(&formats::list(&users), 200)
+                ),
             });
         }
         _ => {}
     }
-    lines.push("Rules higher in the list take precedence.".to_owned());
+    lines.push(tr!("Rules higher in the list take precedence.").to_owned());
     if is_kept {
-        let text = "The desktop depends on this program, so your rules can’t deny it anything.";
+        let text =
+            tr!("The desktop depends on this program, so your rules can’t deny it anything.");
         lines.push(text.to_owned());
     }
     lines.retain(|l| !l.is_empty());
@@ -515,8 +567,8 @@ fn head(app: &App) -> Part {
 /// Whether a rule allows something, in a color
 pub fn verdict(id: &str, allows: bool, page: &mut Page) {
     let (label, color) = match allows {
-        true => ("Allow", "text-success"),
-        false => ("Deny", "text-danger"),
+        true => (tr!("Allow"), "text-success"),
+        false => (tr!("Deny"), "text-danger"),
     };
     let class = format!("w-12 shrink-0 text-sm font-medium {color}");
     page.text(id, label, &class);
@@ -544,10 +596,10 @@ fn rule(app: &App, id: &str, line: &Line, page: &mut Page) {
             let mut more = Vec::new();
             if let Some((_, own)) = own {
                 if own.process.contains('*') {
-                    more.push(format!("For all programs named {}", own.process));
+                    more.push(tr!("For all programs named {name}", name = own.process));
                 }
                 if !line.counts && !own.off {
-                    more.push("Has no effect on this program".to_owned());
+                    more.push(tr!("Has no effect on this program").to_owned());
                 }
             }
             for (i, text) in more.iter().enumerate() {
@@ -566,7 +618,7 @@ fn rule(app: &App, id: &str, line: &Line, page: &mut Page) {
     page.view(&format!("{id}-do"), class, |page| {
         form::switch(&format!("on-{i}"), !own.off, page);
         let props = [
-            val("label", "More"),
+            val("label", tr!("More")),
             val("icon", "sf:ellipsis fd:view-more"),
             val("variant", "bubble"),
             val("size", "sm"),
@@ -590,7 +642,7 @@ pub fn rule_menu(groups: &[Group], at: usize, seat: &str, page: &mut Page) {
                 "up" | "down" => neighbor(groups, at, *name == "up").is_some(),
                 _ => true,
             };
-            let mut props = vec![val("label", *label)];
+            let mut props = vec![val("label", tr_now!(label))];
             flag_if(&mut props, "disabled", !can);
             flag_if(&mut props, "danger", *name == "delete");
             page.put("menu-item", &format!("pop-{name}"), &props);
@@ -601,17 +653,25 @@ pub fn rule_menu(groups: &[Group], at: usize, seat: &str, page: &mut Page) {
 /// What is in the sheet for a rule
 fn rule_form(app: &App, form: &crate::fields::Form) -> Vec<Part> {
     let own = form.own();
-    let whom = match own.profile.as_str() {
-        "" if own.process.contains('*') => format!("all programs named {}", own.process),
-        "" => format!("“{}”", title(app, &Place::Program(own.process.clone()))),
-        name => format!("all programs with the profile “{name}”"),
+    let is_new = form.at.is_none();
+    let subject = match (own.profile.as_str(), is_new) {
+        ("", _) if own.process.contains('*') => {
+            let name = &own.process;
+            match is_new {
+                true => tr!("New rule for all programs named {name}", name),
+                false => tr!("Rule for all programs named {name}", name),
+            }
+        }
+        ("", _) => {
+            let name = title(app, &Place::Program(own.process.clone()));
+            match is_new {
+                true => tr!("New rule for “{name}”", name),
+                false => tr!("Rule for “{name}”", name),
+            }
+        }
+        (name, true) => tr!("New rule for all programs with the profile “{name}”", name),
+        (name, false) => tr!("Rule for all programs with the profile “{name}”", name),
     };
-    let what = if form.at.is_some() {
-        "Rule"
-    } else {
-        "New rule"
-    };
-    let subject = format!("{what} for {whom}");
     let mut all = vec![Part::new("text", "sheet-subject", |id, page| {
         page.text(id, &subject, "text-base font-semibold text-fg");
     })];
@@ -620,7 +680,7 @@ fn rule_form(app: &App, form: &crate::fields::Form) -> Vec<Part> {
     all.push(form.draw_text());
     let mut say = |id: &str, text: &str, color: &str| {
         all.push(Part::new("text", id, |id, page| {
-            let class = format!("w-full pl-[108px] text-xs break-words {color}");
+            let class = format!("w-full ps-[108px] text-xs break-words {color}");
             page.text(id, text, &class);
         }));
     };
@@ -631,15 +691,15 @@ fn rule_form(app: &App, form: &crate::fields::Form) -> Vec<Part> {
         .iter()
         .enumerate()
     {
-        say(&format!("risk-{i}"), people::in_words(risk), "text-warning");
+        say(&format!("risk-{i}"), words::risk(risk), "text-warning");
     }
     // These are only asked for once.
     if form.allows && matches!(&*form.fields.action, "claim" | "handle" | "observe" | "tap") {
-        let text = "Programs that are already running have to be reopened for this rule.";
+        let text = tr!("Programs that are already running have to be reopened for this rule.");
         say("sheet-reopen", text, "text-fg-muted");
     }
     if form.allows && !own.program.is_empty() {
-        let text = format!("Only applies to {}", own.program);
+        let text = tr!("Only applies to {program}", program = own.program);
         say("sheet-program", &text, "text-fg-muted");
     }
     all
@@ -651,17 +711,15 @@ pub fn when(at: i64) -> String {
     let time = jiff::Timestamp::from_second(at).ok();
     let zone = jiff::tz::TimeZone::system();
     time.map_or(String::new(), |t| {
-        t.to_zoned(zone)
-            .strftime(&byo_kit::formats::shown("%H:%M:%S"))
-            .to_string()
+        formats::time(&t.to_zoned(zone), "%H:%M:%S")
     })
 }
 
 fn result(entry: &Entry) -> (&'static str, &'static str) {
     match (entry.allowed, entry.log_only) {
-        (true, _) => ("Allowed", "text-success"),
-        (_, true) => ("Logged only", "text-warning"),
-        _ => ("Blocked", "text-danger"),
+        (true, _) => (tr!("Allowed"), "text-success"),
+        (_, true) => (tr!("Logged only"), "text-warning"),
+        _ => (tr!("Blocked"), "text-danger"),
     }
 }
 
@@ -690,11 +748,16 @@ pub fn row_height() -> &'static str {
 
 fn activity(app: &mut App, page: &mut Page) {
     let list = app.list_id();
+    // Translators: The title of a column that says whether something was allowed or blocked
+    let (program, action, outcome) = (tr!("Program"), tr!("Action"), tr!("Result"));
     let columns = match app.is_narrow() {
-        true => "program=Program 100\naction=Action\nresult=Result 80",
-        false => {
-            "program=Program 150\naction=Action\nresult=Result 90\ncount=Count 60 right\ntime=Time 80"
-        }
+        true => format!("program={program} 100\naction={action}\nresult={outcome} 80"),
+        false => format!(
+            "program={program} 150\naction={action}\nresult={outcome} 90\ncount={} 60 right\ntime={} 80",
+            // Translators: Column: how often something has happened
+            tr!("Count"),
+            tr!("Time")
+        ),
     };
     let table = Part::new("list-view", list.clone(), |id, page| {
         let props = [
@@ -753,9 +816,13 @@ fn bottom(app: &App) -> Vec<Part> {
         let own = app.rule_for(entry);
         let sentence = sentence(entry);
         let program = app.title_of(&entry.process);
-        let label = if entry.allowed { "Deny…" } else { "Allow…" };
+        let label = if entry.allowed {
+            tr!("Deny…")
+        } else {
+            tr!("Allow…")
+        };
         let facts = match &own {
-            Ok(own) => format!("Rule: {}", own.rule),
+            Ok(own) => tr!("Rule: {rule}", rule = own.rule),
             Err(why) => why.clone(),
         };
         all.push(Part::new("view", "details", |id, page| {
@@ -775,7 +842,7 @@ fn bottom(app: &App) -> Vec<Part> {
                         &format!("{SMALL} w-full break-words"),
                     );
                 });
-                do_button("show", "Show Rules", page);
+                do_button("show", tr!("Show Rules"), page);
                 if own.is_ok() {
                     do_button("answer", label, page);
                 }
@@ -784,14 +851,14 @@ fn bottom(app: &App) -> Vec<Part> {
     }
     all.push(Part::new("view", "status", |id, page| {
         let class = "w-full flex-row items-center justify-between gap-3 px-4 pt-1.5 pb-safe-or-2 \
-                     border-t border-line-faint bg-raised rounded-br-concentric";
+                     border-t border-line-faint bg-raised rounded-ee-concentric";
         page.view(id, class, |page| {
             let props = [
-                val("label", "Include allowed actions"),
+                val("label", tr!("Include allowed actions")),
                 val("checked", app.has_allowed.to_string()),
             ];
             page.put("checkbox", "with-allowed", &props);
-            do_button("clear", "Clear", page);
+            do_button("clear", tr!("Clear"), page);
         });
     }));
     all
@@ -802,12 +869,12 @@ fn bottom(app: &App) -> Vec<Part> {
 fn test(app: &App) -> Vec<Part> {
     let mut all = vec![Part::new("view", "test-head", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-0.5", |page| {
-            page.text("test-title", "Test", "text-xl font-semibold text-fg");
+            page.text("test-title", tr!("Test"), "text-xl font-semibold text-fg");
             let text = match app.draft.is_changed() {
                 true => {
-                    "Shows which rule decides about an action. Your unapplied changes are included."
+                    tr!("Shows which rule decides about an action. Your unapplied changes are included.")
                 }
-                false => "Shows which rule decides about an action.",
+                false => tr!("Shows which rule decides about an action."),
             };
             page.text("test-text", text, SMALL);
         });
@@ -819,7 +886,7 @@ fn test(app: &App) -> Vec<Part> {
     all.push(crate::fields::line(
         "try",
         "program",
-        "Program",
+        tr!("Program"),
         |id, page| {
             let options = options.join("\n");
             form::select_as_wide(id, &options, &app.trial.program, "flex-1 min-w-0", page);
@@ -828,17 +895,16 @@ fn test(app: &App) -> Vec<Part> {
     all.extend(app.trial.fields.draw("try", false, &app.names));
     all.push(Part::new("view", "test-foot", |id, page| {
         page.view(id, "w-full shrink-0 flex-row justify-end", |page| {
-            let mut props = vec![val("label", "Test"), val("variant", "primary")];
+            let mut props = vec![
+                val("label", trc!("button", "Test")),
+                val("variant", "primary"),
+            ];
             flag_if(&mut props, "disabled", !app.can("test"));
             page.put("button", "do-test", &props);
         });
     }));
     if let Some(outcome) = &app.trial.outcome {
-        let color = match outcome.title {
-            "Allowed" => "text-success",
-            "Asks for permission" => "text-warning",
-            _ => "text-danger",
-        };
+        let color = outcome.color;
         all.push(Part::new("view", "outcome", |id, page| {
             let class =
                 "w-full shrink-0 flex-col gap-1 p-4 rounded-card bg-raised border border-line";
@@ -853,7 +919,7 @@ fn test(app: &App) -> Vec<Part> {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.disable(!app.can(name));
     })

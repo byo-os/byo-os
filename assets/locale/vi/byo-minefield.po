@@ -1,0 +1,129 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "Mới chơi"
+
+#. How difficult a game is, between Beginner and Expert
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "Trung bình"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "Chuyên gia"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Trò chơi"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "Ván mới"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "Dấu hỏi"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "Thời gian tốt nhất…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "Cách chơi"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "Dò mìn"
+
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Level"
+msgstr "Độ khó"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "Thời gian tốt nhất"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "Bãi mìn tùy chỉnh"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count} giây. Nhập tên của bạn."
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "Kỷ lục thời gian mới"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "Ẩn danh"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "Chiều cao"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "Chiều rộng"
+
+#. How many mines there are in the game
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "Mìn"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} giây"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "Mở tất cả các ô không có mìn. Con số cho biết có bao nhiêu quả mìn trong tám ô xung quanh. Ô đầu tiên luôn an toàn."
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "Nhấn vào một ô để mở. Bấm chuột phải để cắm cờ vào ô mà bạn nghĩ có mìn, bấm lại để đặt dấu hỏi hoặc bỏ đánh dấu. Trên bàn di chuột, giữ Ctrl hoặc ⌘ rồi bấm."
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "Nếu xung quanh một số có đủ số cờ tương ứng, hãy nhấn cả hai nút chuột, bấm nút giữa, bấm khi giữ Shift hoặc bấm đúp vào số đó để mở tất cả các ô còn lại xung quanh. Nếu có cờ cắm sai, bạn thua."
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "Trên màn hình cảm ứng, nhấn vào một ô để mở, nhấn vào một số để mở các ô xung quanh và giữ một ô để cắm cờ."
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "Bộ đếm bên trái cho biết còn bao nhiêu quả mìn chưa được cắm cờ, bộ đếm bên phải cho biết số giây đã trôi qua. Nhấn vào khuôn mặt để bắt đầu ván mới."
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "Bàn phím: dùng các phím mũi tên để di chuyển. Nhấn phím cách hoặc Enter để mở một ô hoặc mọi ô xung quanh một số, F để cắm cờ và F2 để bắt đầu ván mới."
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "Dấu hỏi"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "Cho những ô bạn không chắc chắn"
+
+#~ msgid "Level"
+#~ msgstr "Mức pin"

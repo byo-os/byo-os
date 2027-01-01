@@ -1,0 +1,346 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "Ny anteckning"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Exportera som Markdown …"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "Exportera som text …"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "Ångra radering"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "Titel"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "Rubrik"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "Underrubrik"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "Brödtext"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "Citat"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "Kodblock"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "Punktlista"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "Numrerad lista"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "Fet"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "Kursiv"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "Understruken"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "Genomstruken"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Kod"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "Lägg till länk …"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "Anteckning"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "Fäst"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "Flytta till"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "Lägg tillbaka"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "Sortera efter redigeringsdatum"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "Sortera efter titel"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "Radera permanent"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "Anteckningar"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "Mappar"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Inga anteckningar"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "Stil"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "Textstil"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "Listor"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "Lägg till länk"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "Nyligen raderade"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "Resultat"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "Alla anteckningar"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "Radera alla"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "Kan inte visas"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "Ingen mer text"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "Ingen anteckning har markerats"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "Filen är inte text eller är för stor för att öppnas"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "Anteckningen raderas permanent 30 dagar efter att den flyttades hit."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "Börja skriva"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "Länkadress"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "Ta bort länk"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "Du kan inte ångra den här åtgärden."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "Det gick inte att öppna anteckningen"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "Det gick inte att spara anteckningen"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "Anteckningen har också ändrats någon annanstans"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "Båda versionerna behölls som separata anteckningar."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "Det gick inte att skapa anteckningen"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Åtgärden kunde inte slutföras"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "Vill du radera anteckningen permanent?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "Det gick inte att radera vissa anteckningar"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "Det gick inte att lägga tillbaka en anteckning"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "Det gick inte att skapa mappen"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "Det gick inte att byta namn på mappen"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "Det gick inte att radera mappen"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Det gick inte att öppna ”{name}”"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "Det här är inte en textfil."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "Exportera anteckning"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "Exportera"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "Det gick inte att exportera anteckningen"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "Importera anteckningar"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "Vill du radera alla anteckningar i ”Nyligen raderade” permanent?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "Redigeringsdatum"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "Sortera efter"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "Nya anteckningar"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "Förvald mapp"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "Om ingen mapp har markerats"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "Börja med"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "Det här är inte en anteckning."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "Endast raderade anteckningar kan raderas permanent."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "Mappen kan inte raderas."
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "Nyaste anteckningen"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Anteckning"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "Inga anteckningar"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} anteckning"
+msgstr[1] "{count} anteckningar"
+
+#~ msgid "Code"
+#~ msgstr "Kod"

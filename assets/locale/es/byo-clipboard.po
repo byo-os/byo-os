@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "Imagen, {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "Imagen"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} y {count} más"
+msgstr[1] "{name} y {count} más"
+
+#. Files that were copied
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} más"
+msgstr[1] "{count} más"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "App desconocida"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "Texto con formato"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "Historial del portapapeles"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "Buscar en el historial del portapapeles"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "Abrir en una ventana"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "Pegar como texto sin formato"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "Texto"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "Enlaces"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "Colores"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "Imágenes"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "Historial del portapapeles (en pausa)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "Portapapeles"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "Eliminar elementos no fijados"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "El historial del portapapeles está en pausa. Para continuar, elige “Reanudar” en el menú del portapapeles de la barra de menús."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "Aquí aparecen los elementos que copias"

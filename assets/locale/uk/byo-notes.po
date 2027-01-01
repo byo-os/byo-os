@@ -1,0 +1,347 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "Нова нотатка"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Експортувати як Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "Експортувати як текст…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "Відмінити видалення"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "Назва"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "Заголовок"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "Підзаголовок"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "Основний текст"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "Цитата"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "Блок коду"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "Маркований список"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "Нумерований список"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "Жирний"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "Курсив"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "Підкреслений"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "Закреслений"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Код"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "Додати посилання…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "Нотатка"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "Пришпилено"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "Перемістити до"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "Повернути на місце"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "Сортувати за датою редагування"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "Сортувати за назвою"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "Видалити остаточно"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "Нотатки"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "Папки"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Немає нотаток"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "Стиль"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "Стиль тексту"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "Списки"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "Додати посилання"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "Нещодавно видалені"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "Результати"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "Усі нотатки"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "Видалити все"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "Неможливо показати"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "Немає додаткового тексту"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "Нотатку не вибрано"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "Цей файл не є текстовим або завеликий, щоб його відкрити"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "Цю нотатку буде остаточно видалено через 30 днів після переміщення сюди."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "Почніть писати"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "Адреса посилання"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "Прибрати посилання"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "Цю дію не можна відмінити."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "Не вдалося відкрити нотатку"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "Не вдалося зберегти нотатку"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "Цю нотатку змінено також в іншому місці"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "Обидві версії збережено як окремі нотатки."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "Не вдалося створити нотатку"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Не вдалося завершити дію"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "Остаточно видалити цю нотатку?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "Деякі нотатки не вдалося видалити"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "Нотатку не вдалося повернути на місце"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "Не вдалося створити папку"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "Не вдалося перейменувати папку"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "Не вдалося видалити папку"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Не вдалося відкрити програму «{name}»"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "Це не текстовий файл."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "Експорт нотатки"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "Експортувати"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "Не вдалося експортувати нотатку"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "Імпорт нотаток"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "Остаточно видалити всі нотатки з папки «Нещодавно видалені»?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "Дата редагування"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "Сортувати за"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "Нові нотатки"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "Типова папка"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "Якщо не вибрано жодної папки"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "Починати з"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "Це не нотатка."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "Остаточно видалити можна лише видалені нотатки."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "Цю папку не можна видалити."
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "Найновіша нотатка"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Примітка"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "Немає нотаток"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} нотатка"
+msgstr[1] "{count} нотатки"
+msgstr[2] "{count} нотаток"
+
+#~ msgid "Code"
+#~ msgstr "Код"

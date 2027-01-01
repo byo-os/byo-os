@@ -1,0 +1,678 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "Adicionar Símbolo"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "Nova Lista…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Chave do Alpha Vantage…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "Remover Símbolo"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Lista"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "Renomear Lista…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "Apagar Lista"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "Mover Símbolo para Cima"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "Mover Símbolo para Baixo"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "Bolsa"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "Adicione uma chave do Alpha Vantage para ver preços de ações"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "Digitar Chave…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "Nenhum Preço"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "Os preços vêm de um servidor online. Você precisa permitir isto antes."
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "Obter Preços…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "Alterar Chave…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "As atualizações de preços estão desativadas."
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "Permitir…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "As atualizações de preços requerem uma chave do Alpha Vantage."
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}, últimas 24 horas"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}, última semana"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}, último mês"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}, últimos 3 meses"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}, último ano"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}, últimos 5 anos"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}, desde {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "Período"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "Nenhum Gráfico"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "Este gráfico é ajustado para desdobramentos e dividendos."
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "Apenas para informação, não para negociação."
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "Adicione um símbolo para ver o preço"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "Adicionar um símbolo"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "Digite uma moeda ou um par, como USD/EUR."
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "Digite um nome ou símbolo. Nada é enviado até você pressionar Enter."
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "Nome ou símbolo"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Buscar"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "Resultados"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "Adicionado"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "Ações e fundos"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "Moedas"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "Criptomoedas"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1D"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1S"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1M"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3M"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1A"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5A"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "Lista de Acompanhamento"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "Permitido"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Não foi possível concluir a ação"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "Não foi possível salvar suas alterações no disco."
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "Próxima tentativa às {time}."
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "Os preços estão atualizados."
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "Nenhum resultado para “{text}”"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "Digite as letras e os dígitos da chave que você recebeu."
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "Nada foi enviado."
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "Apagar “{name}”?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "Esta lista tem {count} símbolo."
+msgstr[1] "Esta lista tem {count} símbolos."
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "Nova lista"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "Renomear lista"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "Dólar americano"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "Euro"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "Libra esterlina"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "Iene japonês"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "Franco suíço"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "Dólar australiano"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "Real brasileiro"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "Dólar canadense"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "Yuan chinês"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "Coroa tcheca"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "Coroa dinamarquesa"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "Rúpia indiana"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "Won sul-coreano"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "Peso mexicano"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "Coroa norueguesa"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "Złoty polonês"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "Coroa sueca"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "Verde"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "Vermelho"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "Perguntar antes"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "Moedas"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "Para criptomoedas e taxas de câmbio"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "Cor das altas"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "Obter preços de ações online"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "Envia ao Alpha Vantage os símbolos que você segue"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "Obter taxas de câmbio online"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "Não envia quais moedas você segue"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "Obter preços de criptomoedas online"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "Envia ao CoinGecko as moedas que você segue"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Digite sua chave do Alpha Vantage"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "O Alpha Vantage requer uma chave gratuita para uso pessoal e não comercial. Ela permite 25 solicitações por dia."
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "A chave é armazenada em um arquivo neste computador que só você pode ler."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "Obter preços de ações online?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "Se você concordar, os preços são solicitados a este servidor enquanto o Bolsa está aberto, no máximo uma vez por dia para cada símbolo. As solicitações incluem o nome deste app. Quantas ações você tem nunca é perguntado nem enviado."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "Obter Preços"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "Obter taxas de câmbio online?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "Se você concordar, um arquivo com as taxas de todas as moedas é baixado deste servidor enquanto o Bolsa está aberto, geralmente uma vez por dia. As solicitações incluem o nome deste app."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "Obter Taxas"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "Obter preços de criptomoedas online?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "Se você concordar, os preços são solicitados a este servidor quando você abre ou usa o Bolsa, no máximo a cada poucos minutos. As solicitações incluem o nome deste app e a moeda que você escolheu."
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "Chave"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Chave do Alpha Vantage"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "Remover Chave"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "Obter Chave Gratuita"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "Os símbolos que você segue ou busca, sua chave e seu endereço IP são enviados a {host}, um servidor do Alpha Vantage. Nada é enviado até você concordar."
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "Dados do Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "Abertura"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Máxima"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "Mínima"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "Fechamento anterior"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "Volume"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "desde {day}"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "As moedas que você segue ou busca e seu endereço IP são enviados a {host}, um servidor do CoinGecko. Nada é enviado até você concordar."
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "Com dados do CoinGecko"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "Máxima de 24 horas"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "Mínima de 24 horas"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "Volume de 24 horas"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "Valor de mercado"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "Máxima histórica"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "Euro"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "Dólar de Hong Kong"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "Florim húngaro"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "Rúpia indonésia"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "Shekel israelense"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "Coroa islandesa"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "Ringgit malaio"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "Dólar neozelandês"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "Peso filipino"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "Leu romeno"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "Dólar de Singapura"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "Baht tailandês"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "Lira turca"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "Rand sul-africano"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} para {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "O Banco Central Europeu"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "Seu endereço IP, mas não quais moedas você segue, é enviado a {host}, um servidor do Banco Central Europeu. Nada é enviado até você concordar."
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "Fonte: Banco Central Europeu"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "Taxa inversa"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "Máxima de 90 dias"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "Mínima de 90 dias"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "Taxa anterior"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "Adicione símbolos no app Bolsa"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number} tri"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number} bi"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number} mi"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "Atualizado: {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "Preço de fechamento de {day}"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "Taxa de referência de {day}"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "Não é possível acessar {label}."
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} está limitando as solicitações no momento."
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "Você atingiu o limite de solicitações de {label} por hoje."
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} não aceitou sua chave."
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} recusou a solicitação."
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} não tem preços para este símbolo."
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label} enviou uma resposta que não pode ser lida."
+
+#~ msgid "Volume"
+#~ msgstr "Volume"
+
+#~ msgid "High"
+#~ msgstr "Alta"
+
+#~ msgid "Low"
+#~ msgstr "Baixa"

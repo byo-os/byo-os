@@ -18,11 +18,13 @@ use std::path::Path as FilePath;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::formats;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
+use byo_kit::{tr, tr_later, tr_now};
 use toml_edit::{Datetime, Value};
 
 use domain::{Domain, Edit, Path, is_name, mistake, read_path, show_path};
@@ -33,7 +35,7 @@ use tree::{Domains, Line, Node, Place, Tree};
 use value::{Kind, based, convert, is_same, written};
 
 /// What it is called wherever people see it, except for the `.desktop` file
-const NAME: &str = "Config Editor";
+const NAME: &str = tr_later!("Config Editor");
 const APP: &str = "org.byo.ConfigEditor";
 
 /// Whose window shows where a file is
@@ -276,7 +278,7 @@ impl App {
 
     fn note(&self, title: &str, body: &str) {
         let note = [
-            val("app", NAME),
+            val("app", tr_now!(NAME)),
             val("app-id", APP),
             val("summary", title),
             val("body", body),
@@ -382,10 +384,10 @@ impl App {
             (Asked::Read(_) | Asked::Single, Some(_)) => {}
             (Asked::Open, Some(error)) => {
                 let body = match error {
-                    "no-app" => "No app is installed that can open this type of file.",
+                    "no-app" => tr!("No app is installed that can open this type of file."),
                     other => other,
                 };
-                self.note("The file couldn’t be opened", body);
+                self.note(tr!("The file couldn’t be opened"), body);
             }
             (Asked::Edit(domain, _) | Asked::Step(Step { domain, .. }), Some(error)) => {
                 self.note(&format!("“{domain}” wasn’t changed"), error);
@@ -830,14 +832,14 @@ impl App {
             About::NewKey(table) => {
                 let path = [table.as_slice(), std::slice::from_ref(&name)].concat();
                 let taken = self.domains.get(&sheet.domain).and_then(|d| d.get(&path));
-                let taken = taken.map(|_| "A key with this name already exists");
+                let taken = taken.map(|_| tr!("A key with this name already exists"));
                 mistake(&name, !table.is_empty()).or(taken)
             }
             About::Rename(path) if path.last() == Some(&name) => None,
             About::Rename(path) => {
                 let new = [&path[..path.len() - 1], std::slice::from_ref(&name)].concat();
                 let taken = self.domains.get(&sheet.domain).and_then(|d| d.get(&new));
-                let taken = taken.map(|_| "A key with this name already exists");
+                let taken = taken.map(|_| tr!("A key with this name already exists"));
                 mistake(&name, path.len() > 1).or(taken)
             }
         };
@@ -936,7 +938,7 @@ impl App {
     /// Read a file, and ask which domain it is for.
     fn import(&mut self, path: &FilePath) {
         let text = match std::fs::metadata(path) {
-            Ok(about) if about.len() > LONGEST => Err("The file is too large.".to_owned()),
+            Ok(about) if about.len() > LONGEST => Err(tr!("The file is too large.").to_owned()),
             _ => std::fs::read_to_string(path).map_err(|e| e.to_string()),
         };
         let text = text.and_then(|t| {
@@ -944,7 +946,7 @@ impl App {
             document.map(|_| t).map_err(|e| value::reason(&e))
         });
         match text {
-            Err(e) => self.note("The file couldn’t be imported", &e),
+            Err(e) => self.note(tr!("The file couldn’t be imported"), &e),
             Ok(text) => {
                 let name = path.file_stem().unwrap_or_default().to_string_lossy();
                 let name = if is_name(&name) { &*name } else { "" };
@@ -984,8 +986,8 @@ impl App {
             }
             (false, _, Some(opener)) => self.request("open", &opener, &paths, Asked::Open),
             (_, _, None) => self.note(
-                "The file couldn’t be opened",
-                "Apps can’t be opened because byo-apps isn’t running.",
+                tr!("The file couldn’t be opened"),
+                tr!("Apps can’t be opened because byo-apps isn’t running."),
             ),
         }
     }
@@ -993,18 +995,21 @@ impl App {
     fn ask_file(&mut self, is_import: bool) {
         let mut props = vec![
             val("parent", "w"),
-            val("filters", "Settings:*.toml;All files:*"),
+            val(
+                "filters",
+                format!("{}:*.toml;{}:*", tr!("Settings"), tr!("All files")),
+            ),
             val("mode", if is_import { "open" } else { "save" }),
         ];
         if !is_import {
             let Some(domain) = self.current() else {
                 return;
             };
-            props.push(val("title", format!("Export “{}”", domain.name)));
+            props.push(val("title", tr!("Export “{domain}”", domain = domain.name)));
             props.push(val("name", format!("{}.toml", domain.name)));
             self.export = domain.own.clone().unwrap_or_default();
         } else {
-            props.push(val("title", "Import Settings"));
+            props.push(val("title", tr!("Import Settings")));
         }
         let id = if is_import { "import" } else { "export" };
         self.page(|page| page.put("file-dialog", id, &props));
@@ -1250,7 +1255,7 @@ impl App {
                     Some(path) if id == "import" => self.import(path),
                     Some(path) => {
                         if let Err(e) = byo_kit::files::write(path, &self.export) {
-                            self.note("The settings couldn’t be exported", &e.to_string());
+                            self.note(tr!("The settings couldn’t be exported"), &e.to_string());
                         }
                     }
                     None => {}
@@ -1466,6 +1471,10 @@ impl App {
             self.tree.apply(&objects, str::to_owned, |_, _| ());
             self.learn();
         }
+        if self.is_open && formats::is_new(&commands) {
+            self.page(|page| page.patch("app-window", "w", &[val("title", tr_now!(NAME))]));
+            self.refresh();
+        }
         commands.into_iter().all(|c| self.command(c))
     }
 }
@@ -1475,6 +1484,7 @@ fn main() {
     let (sender, inputs) = std::sync::mpsc::channel();
     let mut app = App::new(SharedOut::new(io::stdout()));
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
+    formats::observe(&app.out);
     app.open();
     if let Some(file) = std::env::args_os().nth(1) {
         app.import(FilePath::new(&file));

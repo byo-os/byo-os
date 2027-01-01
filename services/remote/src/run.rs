@@ -17,6 +17,7 @@ use byo::scanner::{Handler, Scanner};
 use byo::{Command, kitty_gfx};
 use byo_buffer_feeds::feeds::Feeds;
 use byo_kit::opening;
+use byo_kit::tr;
 use byo_remote_helper::link::{Frame, Frames, Link};
 use byo_remote_helper::{HELLO, HELLO_START, new_token};
 
@@ -173,7 +174,7 @@ impl Runner {
                 times = 1;
             }
             let end = match times > OFTEN {
-                true => End::Gone("the connection ends at once".into()),
+                true => End::Gone(tr!("the connection ends at once").into()),
                 false => self.connect(&address, &control),
             };
             match end {
@@ -191,8 +192,8 @@ impl Runner {
                 }
                 End::NoHelper(is_other) => {
                     let (why, what) = match is_other {
-                        true => ("The helper there is a different version.", "old"),
-                        false => ("The helper isn’t installed there.", "missing"),
+                        true => (tr!("The helper there is a different version."), "old"),
+                        false => (tr!("The helper isn’t installed there."), "missing"),
                     };
                     eprintln!("The app can’t be shown: {why}");
                     if !*lock(&self.has_started) {
@@ -378,7 +379,7 @@ impl Runner {
         let has_started = *lock(&self.has_started);
         let line = match &self.what {
             _ if has_started && matches!(self.way, Way::Plain(_)) => {
-                return End::Gone("it has ended with the connection".into());
+                return End::Gone(tr!("it has ended with the connection").into());
             }
             What::Command(line) => line.clone(),
             What::App(_) if has_started => ssh::helper(&["join", &self.token]),
@@ -493,7 +494,8 @@ impl Runner {
                     }
                     Ok(_) => {}
                     Err(_) => {
-                        end = End::Gone("the two computers don’t agree on what was sent".into());
+                        end =
+                            End::Gone(tr!("the two computers don’t agree on what was sent").into());
                         return false;
                     }
                 }

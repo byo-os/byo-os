@@ -2,6 +2,7 @@
 
 use byo_acp::agents::{self, Agent};
 use byo_kit::address::Address;
+use byo_kit::tr;
 
 use crate::agent::{self, Outcome, What};
 use crate::engines::{self, ENGINES, Engine};
@@ -34,7 +35,8 @@ pub fn ollama_cloud() -> Who {
     Who {
         id: OLLAMA_CLOUD.to_owned(),
         name: "Ollama".to_owned(),
-        how: "This model runs on servers of Ollama (ollama.com), not on this computer.".to_owned(),
+        how: tr!("This model runs on servers of Ollama (ollama.com), not on this computer.")
+            .to_owned(),
     }
 }
 
@@ -68,13 +70,14 @@ impl Provider {
                 let company = engines::company(&agent.id).filter(|_| !agent.is_own);
                 let name = company.unwrap_or(&agent.name).to_owned();
                 let how = match company {
-                    Some(company) => format!(
-                        "It is sent with {}, under your account with {company} or the provider that you have set up there.",
-                        agent.name
+                    Some(company) => tr!(
+                        "It is sent with {name}, under your account with {company} or the provider that you have set up there.",
+                        name = agent.name,
+                        company
                     ),
-                    None => format!(
-                        "It is sent to the provider that {} is set up for.",
-                        agent.name
+                    None => tr!(
+                        "It is sent to the provider that {name} is set up for.",
+                        name = agent.name
                     ),
                 };
                 let id = format!("agent:{}", agent.id);
@@ -83,17 +86,19 @@ impl Provider {
             Self::Engine(engine) if engine.passes_on => Some(Who {
                 id: format!("engine:{}", engine.id),
                 name: engine.name.to_owned(),
-                how: format!(
-                    "{0} runs on this computer, but can send text to other companies, depending on the model and its settings.",
-                    engine.name
+                how: tr!(
+                    "{name} runs on this computer, but can send text to other companies, depending on the model and its settings.",
+                    name = engine.name
                 ),
             }),
             Self::Engine(_) => None,
             Self::Server(address) if address.is_here() => None,
             Self::Server(address) => {
                 let how = match address.is_secure {
-                    true => "It is sent over an encrypted connection.",
-                    false => "It is sent without encryption, so others in the network can read it.",
+                    true => tr!("It is sent over an encrypted connection."),
+                    false => {
+                        tr!("It is sent without encryption, so others in the network can read it.")
+                    }
                 };
                 Some(Who {
                     id: format!("server:{}", address.origin()),
@@ -160,7 +165,7 @@ pub enum Progress {
 
 fn wrong(trouble: Trouble, name: &str) -> Progress {
     Progress::Failed(match trouble {
-        Trouble::Nobody => format!("{name} isn’t responding."),
+        Trouble::Nobody => tr!("{name} isn’t responding.", name),
         Trouble::Said(why) => why,
     })
 }
@@ -229,8 +234,9 @@ fn look(provider: &Provider, web: &dyn Web, stop: &Stop) -> Result<(Server, Vec<
     let name = provider.name();
     match provider {
         Provider::Engine(engine) => local::find(engine, web, stop).ok_or_else(|| {
-            Progress::Failed(format!(
-                "{name} isn’t running on this computer, or its server is turned off."
+            Progress::Failed(tr!(
+                "{name} isn’t running on this computer, or its server is turned off.",
+                name
             ))
         }),
         Provider::Server(address) => {
@@ -257,9 +263,14 @@ fn ready(
     let name = provider.name();
     let Some(model) = local::choose(&models, wanted) else {
         return Err(Progress::Failed(match wanted.is_empty() {
-            true => format!("{name} has no models on this computer. Download one in {name} first."),
-            false => format!(
-                "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+            true => tr!(
+                "{name} has no models on this computer. Download one in {name} first.",
+                name
+            ),
+            false => tr!(
+                "The model “{wanted}” isn’t available in {name}. Choose another one in Settings.",
+                wanted,
+                name
             ),
         }));
     };
@@ -292,9 +303,9 @@ fn providers(agents: &[Agent], web: &dyn Web, stop: &Stop) -> Vec<[String; 3]> {
     let running = local::find_all(web, stop);
     let engine = |(engine, models): &(&'static Engine, Vec<Model>)| {
         let note = match (engine.passes_on, models.iter().any(|m| !m.is_remote)) {
-            (true, _) => "It can send text to other companies, depending on its settings.",
-            (_, true) => "It runs on this computer.",
-            (_, false) => "It has no models on this computer yet.",
+            (true, _) => tr!("It can send text to other companies, depending on its settings."),
+            (_, true) => tr!("It runs on this computer."),
+            (_, false) => tr!("It has no models on this computer yet."),
         };
         [
             format!("engine:{}", engine.id),
@@ -306,8 +317,11 @@ fn providers(agents: &[Agent], web: &dyn Web, stop: &Stop) -> Vec<[String; 3]> {
         let provider = Provider::Agent(agent.clone());
         let name = provider.who().map(|w| w.name).unwrap_or_default();
         let note = match name == agent.name {
-            true => format!("Text is sent to the provider that {name} is set up for."),
-            false => format!("Text is sent to {name}."),
+            true => tr!(
+                "Text is sent to the provider that {name} is set up for.",
+                name
+            ),
+            false => tr!("Text is sent to {name}.", name),
         };
         [format!("agent:{}", agent.id), agent.name.clone(), note]
     };

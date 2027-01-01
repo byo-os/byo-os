@@ -1,0 +1,677 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "종목 추가"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "새 목록…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Alpha Vantage 키…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "종목 제거"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "목록"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "목록 이름 변경…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "목록 삭제"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "종목 위로 이동"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "종목 아래로 이동"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "주식"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "주가를 보려면 Alpha Vantage 키를 추가하세요"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "키 입력…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "가격 없음"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "가격은 온라인 서버에서 가져옵니다. 먼저 허용해야 합니다."
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "가격 가져오기…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "키 변경…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "가격 업데이트가 꺼져 있습니다."
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "허용…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "가격을 업데이트하려면 Alpha Vantage 키가 필요합니다."
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}, 지난 24시간"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}, 지난 1주"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}, 지난 1개월"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}, 지난 3개월"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}, 지난 1년"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}, 지난 5년"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}, {start} 이후"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "기간"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "차트 없음"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "이 차트는 주식 분할과 배당을 반영하여 조정되었습니다."
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "정보 제공용이며 거래용이 아닙니다."
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "가격을 보려면 종목을 추가하세요"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "종목 추가"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "통화 또는 통화 쌍(예: USD/EUR)을 입력하세요."
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "이름 또는 종목 기호를 입력하세요. Enter 키를 누를 때까지 아무것도 전송되지 않습니다."
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "이름 또는 종목 기호"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "검색"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "결과"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "추가됨"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "주식 및 펀드"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "통화"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "암호화폐"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1일"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1주"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1개월"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3개월"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1년"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5년"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "관심 목록"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "허용됨"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "변경 사항을 디스크에 저장할 수 없습니다."
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "다음 시도: {time}."
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "가격이 최신 상태입니다."
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "‘{text}’에 대한 결과 없음"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "받은 키의 문자와 숫자를 입력하세요."
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "아무것도 전송되지 않았습니다."
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "‘{name}’ 항목을 삭제하겠습니까?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "이 목록에는 종목이 {count}개 있습니다."
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "새 목록"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "목록 이름 변경"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "미국 달러"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "유로"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "영국 파운드"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "일본 엔"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "스위스 프랑"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "호주 달러"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "브라질 헤알"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "캐나다 달러"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "중국 위안"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "체코 코루나"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "덴마크 크로네"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "인도 루피"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "대한민국 원"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "멕시코 페소"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "노르웨이 크로네"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "폴란드 즈워티"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "스웨덴 크로나"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "초록색"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "빨간색"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "먼저 묻기"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "통화"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "암호화폐 및 환율용"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "상승 색상"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "온라인으로 주가 가져오기"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "관심 종목을 Alpha Vantage로 보냅니다"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "온라인으로 환율 가져오기"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "관심 통화는 전송되지 않습니다"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "온라인으로 암호화폐 가격 가져오기"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "관심 코인을 CoinGecko로 보냅니다"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Alpha Vantage 키를 입력하세요"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantage를 개인적, 비상업적 용도로 사용하려면 무료 키가 필요합니다. 하루에 25회까지 요청할 수 있습니다."
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "키는 이 컴퓨터에서 사용자만 읽을 수 있는 파일에 저장됩니다."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "온라인으로 주가를 가져오겠습니까?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "동의하면 주식 앱이 열려 있는 동안 종목별로 하루에 최대 한 번 이 서버에 가격을 요청합니다. 요청에는 이 앱의 이름이 포함됩니다. 보유한 주식 수는 묻거나 전송하지 않습니다."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "가격 가져오기"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "온라인으로 환율을 가져오겠습니까?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "동의하면 주식 앱이 열려 있는 동안 보통 하루에 한 번 이 서버에서 모든 통화의 환율이 있는 파일을 다운로드합니다. 요청에는 이 앱의 이름이 포함됩니다."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "환율 가져오기"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "온라인으로 암호화폐 가격을 가져오겠습니까?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "동의하면 주식 앱을 열거나 사용할 때 최대 몇 분에 한 번씩 이 서버에 가격을 요청합니다. 요청에는 이 앱의 이름과 선택한 통화가 포함됩니다."
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "키"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Alpha Vantage 키"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "키 제거"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "무료 키 받기"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "동의하면 관심 종목이나 검색한 종목, 키 및 IP 주소를 Alpha Vantage의 서버인 {host}에 보냅니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "데이터 제공: Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "시가"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "고가"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "저가"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "전일 종가"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "거래량"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "{day} 이후"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "동의하면 관심 코인이나 검색한 코인 및 IP 주소를 CoinGecko의 서버인 {host}에 보냅니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "제공: CoinGecko"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "24시간 최고가"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "24시간 최저가"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "24시간 거래량"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "시가총액"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "사상 최고가"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "유로"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "홍콩 달러"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "헝가리 포린트"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "인도네시아 루피아"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "이스라엘 셰켈"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "아이슬란드 크로나"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "말레이시아 링깃"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "뉴질랜드 달러"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "필리핀 페소"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "루마니아 레우"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "싱가포르 달러"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "태국 밧"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "튀르키예 리라"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "남아프리카 공화국 랜드"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} → {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "유럽중앙은행"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "동의하면 IP 주소를 유럽중앙은행의 서버인 {host}에 보냅니다. 관심 통화는 전송되지 않습니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "출처: 유럽중앙은행"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "역환율"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "90일 최고가"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "90일 최저가"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "이전 환율"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "주식 앱에서 종목을 추가하세요"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number}T"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number}B"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number}M"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "{time} 기준"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "{day} 종가"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "{day} 기준 환율"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "{label}에 연결할 수 없습니다."
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label}에서 현재 요청을 제한하고 있습니다."
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "{label}의 오늘 요청 한도에 도달했습니다."
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label}에서 키를 수락하지 않았습니다."
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label}에서 요청을 거부했습니다."
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label}에 이 종목의 가격이 없습니다."
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label}에서 읽을 수 없는 응답을 보냈습니다."
+
+#~ msgid "Volume"
+#~ msgstr "거래량"
+
+#~ msgid "High"
+#~ msgstr "높음"
+
+#~ msgid "Low"
+#~ msgstr "낮음"

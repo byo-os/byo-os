@@ -191,7 +191,7 @@ impl Hardware {
         let on = |is_on: bool| is_on.then(|| flag("on"));
         let wifi = &self.services[NETWORKS];
         if network::has_wifi(wifi) {
-            let mut props = vec![val("kind", "wifi"), val("name", "Wi-Fi")];
+            let mut props = vec![val("kind", "wifi"), val("name", byo_kit::tr!("Wi-Fi"))];
             props.extend(on(network::is_wifi_on(wifi)));
             all.push(("radio", "wifi".to_owned(), props));
         }
@@ -264,7 +264,13 @@ impl Hardware {
     fn input(&mut self, input: Input) -> bool {
         match input {
             Input::End => return false,
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                // Some names are ours, and have to be in the new language.
+                if byo_kit::formats::is_new(&commands) {
+                    self.watchers.values().cloned().map(Some).for_each(wake);
+                }
+                commands.into_iter().for_each(|c| self.command(c));
+            }
             Input::Sound(objects) => self.sound.change(objects),
             Input::Others(name, found) => drop(self.others.insert(name, found)),
             Input::Motor(connection) => self.feel.set_motor(connection),
@@ -756,6 +762,7 @@ async fn main() {
         let _ = sender.send(Input::Languages(clock::locales(&all)));
     });
     hardware.out.batch(|em| em.observe("screen"));
+    byo_kit::formats::observe(&hardware.out);
     hardware.show();
     let mut often = tokio::time::interval(Duration::from_secs(5));
     loop {

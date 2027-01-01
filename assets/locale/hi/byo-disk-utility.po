@@ -1,0 +1,1034 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "डिस्क इमेज खोलें…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "चुने गए से नई इमेज…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "डिस्क"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "माउंट करें"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "अनलॉक करें…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "इजेक्ट करें"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "फ़र्स्ट एड"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "पार्टीशन बनाएँ"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "मिटाएँ…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "इमेज से रीस्टोर करें…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "डिस्क यूटिलिटी"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "अनलॉक करें"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "अनमाउंट करें"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "मिटाएँ"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "रीस्टोर करें"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "यह डिस्क ख़राब हो रही है। अपनी फ़ाइलें किसी दूसरी डिस्क पर कॉपी करें, फिर इस डिस्क को बदलें।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "डिस्क पढ़ी नहीं जा सकीं"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "कोई डिस्क नहीं"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "{disk} पर"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "सिस्टम के उपयोग में। इसे मिटाया नहीं जा सकता।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "{by, select, swap {सिस्टम के स्वैप स्पेस} pool {ZFS पूल} group {वॉल्यूम समूह} raid {RAID} btrfs {कई डिस्क पर फैले Btrfs फ़ाइल सिस्टम} other {दूसरे डिवाइस}} के उपयोग में।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "एन्क्रिप्ट किया गया"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, एन्क्रिप्ट किया गया"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "इस डिस्क पर पार्टीशन के लिए जगह नहीं है।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "यह डिस्क ख़ाली है या इसका फ़ॉर्मैट अज्ञात है। इसका उपयोग करने के लिए डिस्क मिटाएँ।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "ख़ाली जगह"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "उपयोग में"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "उपलब्ध"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "सॉलिड-स्टेट ड्राइव"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "हार्ड डिस्क ड्राइव"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "उपलब्ध नहीं"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "ठीक है"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "ख़राब हो रही है"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "क्षमता"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "पार्टीशन मैप"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "पार्टीशन"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "कनेक्शन"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "SMART स्थिति"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "सीरियल नंबर"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "माउंट नहीं है"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "माउंट पॉइंट"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "फ़ॉर्मैट"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "डिस्क"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "बदलने के लिए कोई पार्टीशन या ख़ाली जगह चुनें।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "“लागू करें” चुनने तक कुछ नहीं बदलता।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "होने वाले बदलाव"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "पिछला बदलाव पूर्ववत करें"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "पार्टीशन जोड़ें…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "आकार बदलें…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "डिस्क मिटाएँ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "वॉल्यूम मिटाएँ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "पार्टीशन जोड़ें"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "“{name}” को मिटाएँ"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "बिना नाम"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "{size} तक"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "“{name}” को अनलॉक करें"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "इस वॉल्यूम का पासवर्ड डालें।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "“{name}” का नाम बदलें"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "{least} से {most} तक का आकार डालें।"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "“{name}” का आकार बदलें"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "आकार बदलें"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "इस बीच डिस्क डिस्कनेक्ट हो गई या बदल गई। कुछ भी नहीं बदला गया। डिस्क जाँचें, फिर दोबारा कोशिश करें।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "आपका कंप्यूटर इसी डिस्क से चल रहा है।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "सिस्टम को इस वॉल्यूम की ज़रूरत है।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "यह डिस्क सिर्फ़ पढ़ने के लिए है।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "पहले कोई वॉल्यूम चुनें।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "यह इस वॉल्यूम के लिए सपोर्ट नहीं किया जाता।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "यह डिस्क इजेक्ट नहीं की जा सकती।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "इस डिस्क में पार्टीशन मैप नहीं है। उसे बनाने के लिए डिस्क मिटाएँ।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "पहले इस वॉल्यूम को अनलॉक करें।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "इस वॉल्यूम में ऐसा कोई फ़ाइल सिस्टम नहीं है जिसे माउंट किया जा सके।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "यह वॉल्यूम पहले से माउंट है।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "यह वॉल्यूम माउंट नहीं है।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "यह वॉल्यूम लॉक नहीं है।"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "पहले कोई डिस्क या पार्टीशन चुनें।"
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "डिस्क इमेज ख़ुद “{disk}” पर नहीं हो सकती। किसी दूसरी डिस्क पर फ़ाइल चुनें।"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}” अब मौजूद नहीं है।"
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "आपको “{name}” खोलने की अनुमति नहीं है।"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "“{name}” को पढ़ा नहीं जा सका: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "“{name}” फ़ाइल नहीं है।"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "“{name}” ख़ाली है।"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "“{name}” कंप्रेस किया गया है। पहले इसे एक्स्ट्रैक्ट करें, फिर इमेज रीस्टोर करें।"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” {program} की वर्चुअल डिस्क है। सिर्फ़ रॉ इमेज रीस्टोर की जा सकती हैं, जैसे .iso और .img फ़ाइलें।"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” Apple डिस्क इमेज है। सिर्फ़ रॉ इमेज रीस्टोर की जा सकती हैं, जैसे .iso और .img फ़ाइलें।"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "{total} में से {done} के बाद पढ़ना रुक गया।"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "{done} के बाद पढ़ना विफल रहा: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "डिस्क इमेज के लिए पर्याप्त ख़ाली जगह नहीं है।"
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "लिखना विफल रहा: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFI सिस्टम पार्टीशन"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOS बूट पार्टीशन"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Microsoft आरक्षित पार्टीशन"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Windows रिकवरी पार्टीशन"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "बूट लोडर पार्टीशन"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "स्वैप"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD कार्ड"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "डिस्क इमेज"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "एन्क्रिप्ट किया गया वॉल्यूम"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVM वॉल्यूम"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAID वॉल्यूम"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "ख़राब सेक्टर"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "तापमान"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} घंटा"
+msgstr[1] "{count} घंटे"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "कुल चालू समय"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "डिस्क सेवा नहीं चल रही है।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "पासवर्ड नहीं डाला गया।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "आपको ऐसा करने की अनुमति नहीं है।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "यह उपयोग में है। जिन ऐप में इसकी फ़ाइलें खुली हैं उन्हें बंद करें, फिर दोबारा कोशिश करें।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "यह पहले से माउंट है।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "यह माउंट नहीं है।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "डिस्क जवाब नहीं दे रही है।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "डिस्क सेवा ने डिस्क नहीं खोली: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "डिस्क डिस्कनेक्ट हो गई।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "हो सकता है कि पासवर्ड ग़लत हो।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "इस डिस्क में पार्टीशन मैप नहीं है।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "फ़ाइल सिस्टम में ऐसी त्रुटियाँ हैं जो रिपेयर नहीं की जा सकीं। किसी का आकार नहीं बदला गया।"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "फ़ाइल नहीं पढ़ी जा सकी: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFS कंटेनर"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBoot सिस्टम कंटेनर"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "रिकवरी कंटेनर"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "बूट पार्टीशन"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "पार्टीशन मैप"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "“{name}” को शुरू नहीं किया जा सका: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "“{name}” अचानक बंद हो गया।"
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "“{name}” का जवाब नहीं पढ़ा जा सका।"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "“authopen” का कोई आउटपुट नहीं है।"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "“authopen” का कोई इनपुट नहीं है।"
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "इस इमेज में ऐसा कुछ नहीं है जिसे खोला जा सके।"
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS ने डिस्क पर सब कुछ नहीं लिखा।"
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "रद्द हो रहा है…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "पहले होने वाले बदलाव लागू या रद्द करें।"
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "होने वाले बदलाव छोड़ दिए गए, क्योंकि डिस्क बदल गई है।"
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "फ़र्स्ट एड को “{name}” पर त्रुटियाँ मिलीं।"
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "डिस्क इमेज नहीं खोली जा सकी। {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "इस डिस्क पर मौजूदा कार्रवाई पूरी होने तक इंतज़ार करें।"
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "“{name}” खुल रहा है"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "फ़ाइल सिस्टम बनाने के प्रोग्राम इंस्टॉल नहीं हैं।"
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "आकार डालें, जैसे 20 GB।"
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "यह आकार नहीं है।"
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "यह आकार संभव नहीं है।"
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "डिस्क इमेज"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "डिस्क इमेज खोलें"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "इमेज से रीस्टोर करें"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "डिस्क इमेज बनाएँ"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "नई इमेज…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID Partition Map"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "{format} पर नाम में {count} तक वर्ण हो सकता है।"
+msgstr[1] "{format} पर नाम में {count} तक वर्ण हो सकते हैं।"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "{format} पर नाम में “{character}” नहीं हो सकता।"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "नाम “-” या “%” से शुरू नहीं हो सकते।"
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "“{name}” {by, select, swap {सिस्टम के स्वैप स्पेस} pool {ZFS पूल} group {वॉल्यूम समूह} raid {RAID} btrfs {कई डिस्क पर फैले Btrfs फ़ाइल सिस्टम} other {दूसरे डिवाइस}} के उपयोग में है।"
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "आंतरिक"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "बाहरी"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "डिस्क इमेज"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "वर्चुअल"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "यह पार्टीशन अब मौजूद नहीं है।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "इस नए पार्टीशन को डिलीट करें, फिर दूसरे आकार का पार्टीशन जोड़ें।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "सिर्फ़ फ़ाइल सिस्टम वाले पार्टीशन का आकार बदला जा सकता है।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "इस कंप्यूटर पर {format} पार्टीशन का आकार बदलना सपोर्ट नहीं किया जाता।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "यह कितना छोटा हो सकता है, यह जानने के लिए पहले इस वॉल्यूम को माउंट करें।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "इस पार्टीशन का आकार बदलने के लिए ख़ाली जगह नहीं है।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "सिर्फ़ पार्टीशन डिलीट किए जा सकते हैं।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "आकार {least} और {most} के बीच होना चाहिए।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Master Boot Record वाली डिस्क में 4 तक पार्टीशन हो सकते हैं।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "इस पार्टीशन के लिए पर्याप्त ख़ाली जगह नहीं है।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "इस डिस्क में एक्सटेंडेड पार्टीशन है, जो अभी सपोर्ट नहीं किया जाता।"
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} के लिए GUID Partition Map ज़रूरी है।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} के लिए कम से कम {size} ज़रूरी है।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} का आकार {size} तक हो सकता है।"
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "सिस्टम को “{name}” की ज़रूरत है।"
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "सीरियल नंबर {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "एन्क्रिप्ट किया गया"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} उपयोग में"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "और {count} अन्य वॉल्यूम"
+msgstr[1] "और {count} अन्य वॉल्यूम"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "{disk} पर।"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "माउंट किए गए वॉल्यूम पहले अनमाउंट किए जाएँगे।"
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "इस पर मौजूद सब कुछ डिलीट हो जाएगा।"
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "यह और इसकी सभी फ़ाइलें डिलीट हो जाएँगी:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "“{title}” को मिटाएँ?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "“{title}” का सब कुछ “{image}” से बदलें?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "डिलीट किए गए पार्टीशन की सभी फ़ाइलें खो जाएँगी।"
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "पहले अपनी फ़ाइलों का बैकअप लें। यह पूरा होने तक डिस्क को डिस्कनेक्ट या कंप्यूटर को बंद न करें।"
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "“{title}” पर बदलाव लागू करें?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "फ़र्स्ट एड फ़ाइल सिस्टम में त्रुटियाँ जाँचता है। यह पूरा होने तक हो सकता है कि वॉल्यूम उपलब्ध न हो।"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "फ़र्स्ट एड फ़ाइल सिस्टम में त्रुटियाँ जाँचता है।"
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "“{title}” पर फ़र्स्ट एड चलाएँ?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "चलाएँ"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "फ़र्स्ट एड को फ़ाइल सिस्टम में त्रुटियाँ मिलीं। रिपेयर करने पर ख़राब फ़ाइलें डिलीट हो सकती हैं। अगर आपको इस वॉल्यूम की फ़ाइलें चाहिए, तो पहले उन्हें किसी दूसरी डिस्क पर कॉपी करें।"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "“{title}” को रिपेयर करें?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "रिपेयर करें"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "“{name}” ({size}) को डिलीट करें"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "पार्टीशन ({format}, {size}) जोड़ें"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "“{name}” ({format}, {size}) को जोड़ें"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "“{name}” का आकार {old} से {new} करें"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "“{name}” को डिलीट किया जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "पार्टीशन जोड़ा जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "“{name}” को जोड़ा जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "“{name}” का आकार बदला जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "“{title}” को माउंट किया जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "“{title}” को अनमाउंट किया जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "“{title}” को अनलॉक किया जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "“{title}” को इजेक्ट किया जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "“{title}” को जाँचा जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "“{title}” को रिपेयर किया जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "“{title}” का नाम बदला जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "“{title}” को मिटाया जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "“{title}” पर पार्टीशन बनाए जा रहे हैं"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "“{title}” की इमेज बनाई जा रही है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "“{title}” को रीस्टोर किया जा रहा है"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "“{title}” को रीस्टोर करना रद्द किया गया। उपयोग करने से पहले डिस्क को मिटाना होगा।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "“{title}” को रिपेयर किया गया।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "“{title}” ठीक लग रहा है।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "“{title}” को रिपेयर नहीं किया जा सका। अपनी फ़ाइलें किसी दूसरी डिस्क पर कॉपी करें, फिर वॉल्यूम मिटाएँ।"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "“{title}” की इमेज बनाई गई।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "“{title}” को रीस्टोर किया गया।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "“{title}” को माउंट नहीं किया जा सका।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "“{title}” को अनमाउंट नहीं किया जा सका।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "“{title}” को अनलॉक नहीं किया जा सका।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "“{title}” को इजेक्ट नहीं किया जा सका।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "“{title}” को जाँचा नहीं जा सका।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "“{title}” को रिपेयर नहीं किया जा सका।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "“{title}” का नाम नहीं बदला जा सका।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "“{title}” को मिटाया नहीं जा सका।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "“{title}” पर पार्टीशन नहीं बनाए जा सके।"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "“{title}” की इमेज नहीं बनाई जा सकी।"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "“{title}” को रीस्टोर नहीं किया जा सका।"
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "डिस्क प्रबंधित करने वाली सेवा इंस्टॉल नहीं है।"
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "“{name}” को अनमाउंट किया जा रहा है"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "“{name}” अब भी उपयोग में है। इसका उपयोग करने वाले ऐप बंद करें, फिर दोबारा कोशिश करें।"
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "फ़ाइल सिस्टम जाँचा जा रहा है"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "फ़ाइल सिस्टम रिपेयर किया जा रहा है"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "मिटाया जा रहा है"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "पढ़ा जा रहा है"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "इमेज {size} की है, जो “{name}” ({space}) से बड़ी है।"
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "लिखा जा रहा है"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "पूरा किया जा रहा है"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "{count} में से सिर्फ़ {done} बदलाव किया गया।"
+msgstr[1] "{count} में से सिर्फ़ {done} बदलाव किए गए।"
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "खुल रहा है"
+
+#~ msgid "Verified"
+#~ msgstr "सत्यापित"
+
+#~ msgid "External"
+#~ msgstr "बाहरी"
+
+#~ msgid "Reading"
+#~ msgstr "पढ़ा जा रहा है"
+
+#~ msgid "Writing"
+#~ msgstr "लिखा जा रहा है"
+
+#~ msgid "Format"
+#~ msgstr "फ़ॉर्मैट"

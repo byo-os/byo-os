@@ -1,0 +1,1309 @@
+# Glossary: 한국어
+# Sources used:
+# - https://support.apple.com/ko-kr/guide/mac-help/mchlp1093/mac (macOS UI names)
+# - https://mozilla-l10n.github.io/styleguides/ko/
+
+language = "ko"
+name = "한국어"
+
+[style]
+address = "합쇼체 or 해요체 is not mixed: sentences end in -습니다/-ㅂ니까, requests in -하세요. No 당신. Buttons, menu items and labels are nouns or -기 forms: “저장”, “열기”, “새로 만들기”"
+capitals = "No capitals. Keep the capitals of Latin names"
+quotes = "‘ ’ around names of items, files and settings, as on macOS; “ ” for quoted speech"
+punctuation = "Western . , ? with a space after; “…” as one character; no period after labels, buttons and titles, or after noun phrases"
+numbers = "1,234.5; 50%; 12MB or 12 MB (use 12 MB). Counters follow the number: 항목 3개, 파일 2개, 5분"
+spacing = "Follow standard Korean spacing (띄어쓰기); particles attach to the word before, also to Latin words and closing quotes: “Wi-Fi에”, “‘%s’ 파일을”"
+particles = "Never guess the particle after a name or variable (을/를, 이/가, 은/는, 와/과, 으로/로). Put a noun that says what it is after it and attach the particle to the noun: “‘%s’ 파일을 삭제하겠습니까?” (also 폴더, 앱, 기기, 사용자, 네트워크, 항목), or reword so that none is needed: “삭제할까요: ‘%s’”. 을(를) only as a last resort. The particle after a number follows its counter: “%d개를”"
+other = "No plural 들 for counts. Leave out 당신의 and 그것. Avoid translationese such as “~되어집니다” and “~에 의해”"
+plural_forms = "nplurals=1; plural=0;"
+
+[[term]]
+en = "File"
+to = "파일"
+
+[[term]]
+en = "Edit"
+to = "편집"
+
+[[term]]
+en = "View"
+to = "보기"
+
+[[term]]
+en = "Window"
+to = "창"
+avoid = ["윈도우"]
+note = "macOS says 윈도우, which others don't"
+
+[[term]]
+en = "Help"
+to = "도움말"
+
+[[term]]
+en = "Go"
+to = "이동"
+
+[[term]]
+en = "Folder"
+to = "폴더"
+
+[[term]]
+en = "Document"
+to = "문서"
+
+[[term]]
+en = "Desktop"
+to = "바탕 화면"
+avoid = ["데스크톱"]
+
+[[term]]
+en = "Dock"
+to = "Dock"
+
+[[term]]
+en = "Taskbar"
+to = "작업 표시줄"
+
+[[term]]
+en = "Menu"
+to = "메뉴"
+
+[[term]]
+en = "Menu bar"
+to = "메뉴 막대"
+
+[[term]]
+en = "Toolbar"
+to = "도구 막대"
+
+[[term]]
+en = "Sidebar"
+to = "사이드바"
+
+[[term]]
+en = "Tab"
+to = "탭"
+
+[[term]]
+en = "Button"
+to = "버튼"
+
+[[term]]
+en = "Checkbox"
+to = "체크상자"
+
+[[term]]
+en = "Slider"
+to = "슬라이더"
+
+[[term]]
+en = "Field"
+to = "입력란"
+
+[[term]]
+en = "Dialog"
+to = "대화상자"
+
+[[term]]
+en = "Notification"
+to = "알림"
+
+[[term]]
+en = "Alert"
+to = "경고"
+
+[[term]]
+en = "Shortcut"
+to = "단축키"
+
+[[term]]
+en = "Setting"
+to = "설정"
+
+[[term]]
+en = "Settings"
+to = "설정"
+
+[[term]]
+en = "Defaults"
+to = "기본값"
+
+[[term]]
+en = "Preferences"
+to = "환경설정"
+
+[[term]]
+en = "Appearance"
+to = "화면 모드"
+
+[[term]]
+en = "Theme"
+to = "테마"
+
+[[term]]
+en = "Accent color"
+to = "강조 색상"
+
+[[term]]
+en = "Wallpaper"
+to = "배경화면"
+
+[[term]]
+en = "Icon"
+to = "아이콘"
+
+[[term]]
+en = "Font"
+to = "글꼴"
+
+[[term]]
+en = "Typeface"
+to = "서체"
+
+[[term]]
+en = "Bold"
+to = "굵게"
+
+[[term]]
+en = "Italic"
+to = "기울임꼴"
+
+[[term]]
+en = "Underline"
+to = "밑줄"
+
+[[term]]
+en = "Clipboard"
+to = "클립보드"
+
+[[term]]
+en = "Cut"
+to = "오려두기"
+
+[[term]]
+en = "Copy"
+to = "복사"
+
+[[term]]
+en = "Paste"
+to = "붙여넣기"
+
+[[term]]
+en = "Undo"
+to = "실행 취소"
+
+[[term]]
+en = "Redo"
+to = "다시 실행"
+avoid = ["실행 복귀"]
+
+[[term]]
+en = "Select"
+to = "선택"
+
+[[term]]
+en = "Select All"
+to = "전체 선택"
+
+[[term]]
+en = "Find"
+to = "찾기"
+
+[[term]]
+en = "Replace"
+to = "바꾸기"
+
+[[term]]
+en = "Search"
+to = "검색"
+
+[[term]]
+en = "Filter"
+to = "필터"
+
+[[term]]
+en = "Sort"
+to = "정렬"
+
+[[term]]
+en = "Delete"
+to = "삭제"
+
+[[term]]
+en = "Remove"
+to = "제거"
+
+[[term]]
+en = "Move to Trash"
+to = "휴지통으로 이동"
+
+[[term]]
+en = "Trash"
+to = "휴지통"
+
+[[term]]
+en = "Empty Trash"
+to = "휴지통 비우기"
+
+[[term]]
+en = "Restore"
+to = "복원"
+
+[[term]]
+en = "Rename"
+to = "이름 변경"
+
+[[term]]
+en = "Duplicate"
+to = "복제"
+
+[[term]]
+en = "New"
+to = "새로 만들기"
+
+[[term]]
+en = "Open"
+to = "열기"
+
+[[term]]
+en = "Open With"
+to = "다음으로 열기"
+
+[[term]]
+en = "Close"
+to = "닫기"
+
+[[term]]
+en = "Save"
+to = "저장"
+
+[[term]]
+en = "Save As…"
+to = "다른 이름으로 저장…"
+
+[[term]]
+en = "Don't Save"
+to = "저장 안 함"
+
+[[term]]
+en = "Cancel"
+to = "취소"
+
+[[term]]
+en = "OK"
+to = "확인"
+
+[[term]]
+en = "Done"
+to = "완료"
+
+[[term]]
+en = "Apply"
+to = "적용"
+
+[[term]]
+en = "Add"
+to = "추가"
+
+[[term]]
+en = "Create"
+to = "생성"
+
+[[term]]
+en = "Continue"
+to = "계속"
+
+[[term]]
+en = "Skip"
+to = "건너뛰기"
+
+[[term]]
+en = "Back"
+to = "뒤로"
+
+[[term]]
+en = "Next"
+to = "다음"
+
+[[term]]
+en = "Previous"
+to = "이전"
+
+[[term]]
+en = "Quit"
+to = "종료"
+
+[[term]]
+en = "Force Quit"
+to = "강제 종료"
+
+[[term]]
+en = "Restart"
+to = "다시 시작"
+avoid = ["재시동"]
+
+[[term]]
+en = "Shut Down"
+to = "시스템 종료"
+
+[[term]]
+en = "Sleep"
+to = "잠자기"
+
+[[term]]
+en = "Lock Screen"
+to = "화면 잠금"
+
+[[term]]
+en = "Log In"
+to = "로그인"
+
+[[term]]
+en = "Log Out"
+to = "로그아웃"
+
+[[term]]
+en = "User"
+to = "사용자"
+
+[[term]]
+en = "Account"
+to = "계정"
+
+[[term]]
+en = "Administrator"
+to = "관리자"
+
+[[term]]
+en = "Guest"
+to = "게스트"
+
+[[term]]
+en = "Password"
+to = "암호"
+avoid = ["패스워드"]
+
+[[term]]
+en = "Passkey"
+to = "패스키"
+
+[[term]]
+en = "Username"
+to = "사용자 이름"
+
+[[term]]
+en = "Email"
+to = "이메일"
+
+[[term]]
+en = "Email address"
+to = "이메일 주소"
+
+[[term]]
+en = "Mailbox"
+to = "편지함"
+
+[[term]]
+en = "Inbox"
+to = "받은 편지함"
+
+[[term]]
+en = "Drafts"
+to = "임시 보관함"
+
+[[term]]
+en = "Sent"
+to = "보낸 편지함"
+
+[[term]]
+en = "Junk"
+to = "정크"
+
+[[term]]
+en = "Attachment"
+to = "첨부 파일"
+
+[[term]]
+en = "Reply"
+to = "답장"
+
+[[term]]
+en = "Forward"
+to = "전달"
+
+[[term]]
+en = "Message"
+to = "메시지"
+
+[[term]]
+en = "Chat"
+to = "채팅"
+
+[[term]]
+en = "Contact"
+to = "연락처"
+
+[[term]]
+en = "Group"
+to = "그룹"
+
+[[term]]
+en = "Invite"
+to = "초대"
+
+[[term]]
+en = "Share"
+to = "공유"
+
+[[term]]
+en = "Shared"
+to = "공유됨"
+
+[[term]]
+en = "Link"
+to = "링크"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "연동"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "기기"
+
+[[term]]
+en = "Computer"
+to = "컴퓨터"
+
+[[term]]
+en = "Phone"
+to = "휴대전화"
+
+[[term]]
+en = "Tablet"
+to = "태블릿"
+
+[[term]]
+en = "Display"
+to = "디스플레이"
+
+[[term]]
+en = "Screen"
+to = "화면"
+
+[[term]]
+en = "Resolution"
+to = "해상도"
+
+[[term]]
+en = "Brightness"
+to = "밝기"
+
+[[term]]
+en = "Battery"
+to = "배터리"
+
+[[term]]
+en = "Charging"
+to = "충전 중"
+
+[[term]]
+en = "Power"
+to = "전원"
+
+[[term]]
+en = "Network"
+to = "네트워크"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "연결"
+
+[[term]]
+en = "Disconnect"
+to = "연결 해제"
+
+[[term]]
+en = "Connected"
+to = "연결됨"
+
+[[term]]
+en = "Offline"
+to = "오프라인"
+
+[[term]]
+en = "Airplane mode"
+to = "비행기 모드"
+
+[[term]]
+en = "Hotspot"
+to = "핫스팟"
+
+[[term]]
+en = "Router"
+to = "라우터"
+
+[[term]]
+en = "Server"
+to = "서버"
+
+[[term]]
+en = "Address"
+to = "주소"
+
+[[term]]
+en = "Port"
+to = "포트"
+
+[[term]]
+en = "Proxy"
+to = "프록시"
+
+[[term]]
+en = "Firewall"
+to = "방화벽"
+
+[[term]]
+en = "Permission"
+to = "권한"
+
+[[term]]
+en = "Allow"
+to = "허용"
+
+[[term]]
+en = "Don't Allow"
+to = "허용 안 함"
+
+[[term]]
+en = "Allow Once"
+to = "한 번 허용"
+
+[[term]]
+en = "Block"
+to = "차단"
+
+[[term]]
+en = "Privacy"
+to = "개인정보 보호"
+
+[[term]]
+en = "Security"
+to = "보안"
+
+[[term]]
+en = "Encryption"
+to = "암호화"
+
+[[term]]
+en = "Encrypted"
+to = "암호화됨"
+
+[[term]]
+en = "Certificate"
+to = "인증서"
+
+[[term]]
+en = "Key"
+to = "키"
+
+[[term]]
+en = "Fingerprint"
+to = "지문"
+
+[[term]]
+en = "Update"
+to = "업데이트"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "업데이트"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "설치"
+
+[[term]]
+en = "Uninstall"
+to = "설치 제거"
+
+[[term]]
+en = "Version"
+to = "버전"
+
+[[term]]
+en = "Download"
+to = "다운로드"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "다운로드"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "업로드"
+
+[[term]]
+en = "Downloads"
+to = "다운로드"
+
+[[term]]
+en = "Sync"
+to = "동기화"
+
+[[term]]
+en = "Backup"
+to = "백업"
+
+[[term]]
+en = "Back Up"
+to = "백업"
+
+[[term]]
+en = "Disk"
+to = "디스크"
+
+[[term]]
+en = "Drive"
+to = "드라이브"
+
+[[term]]
+en = "Volume"
+to = "볼륨"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "음량"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "파티션"
+
+[[term]]
+en = "Format"
+to = "포맷"
+
+[[term]]
+en = "Erase"
+to = "지우기"
+
+[[term]]
+en = "Mount"
+to = "마운트"
+
+[[term]]
+en = "Eject"
+to = "추출"
+
+[[term]]
+en = "Storage"
+to = "저장 공간"
+
+[[term]]
+en = "Memory"
+to = "메모리"
+
+[[term]]
+en = "Processor"
+to = "프로세서"
+
+[[term]]
+en = "Graphics"
+to = "그래픽"
+
+[[term]]
+en = "Process"
+to = "프로세스"
+
+[[term]]
+en = "Task"
+to = "작업"
+
+[[term]]
+en = "App"
+to = "앱"
+
+[[term]]
+en = "Application"
+to = "응용 프로그램"
+
+[[term]]
+en = "Service"
+to = "서비스"
+
+[[term]]
+en = "Component"
+to = "구성요소"
+
+[[term]]
+en = "Extension"
+to = "확장 프로그램"
+
+[[term]]
+en = "Browser"
+to = "브라우저"
+
+[[term]]
+en = "Website"
+to = "웹 사이트"
+
+[[term]]
+en = "Web page"
+to = "웹 페이지"
+
+[[term]]
+en = "Bookmark"
+to = "책갈피"
+
+[[term]]
+en = "History"
+to = "방문 기록"
+
+[[term]]
+en = "Private window"
+to = "비공개 창"
+
+[[term]]
+en = "Cookie"
+to = "쿠키"
+
+[[term]]
+en = "Reload"
+to = "새로 고침"
+
+[[term]]
+en = "Home page"
+to = "홈페이지"
+
+[[term]]
+en = "Address bar"
+to = "주소창"
+
+[[term]]
+en = "Terminal"
+to = "터미널"
+
+[[term]]
+en = "Command"
+to = "명령"
+
+[[term]]
+en = "Console"
+to = "콘솔"
+
+[[term]]
+en = "Log"
+to = "로그"
+
+[[term]]
+en = "Error"
+to = "오류"
+
+[[term]]
+en = "Warning"
+to = "경고"
+
+[[term]]
+en = "Crash"
+to = "비정상 종료"
+
+[[term]]
+en = "Report"
+to = "보고서"
+
+[[term]]
+en = "Feedback"
+to = "피드백"
+
+[[term]]
+en = "License"
+to = "라이선스"
+
+[[term]]
+en = "Source code"
+to = "소스 코드"
+
+[[term]]
+en = "Repository"
+to = "저장소"
+
+[[term]]
+en = "Branch"
+to = "브랜치"
+
+[[term]]
+en = "Commit"
+to = "커밋"
+
+[[term]]
+en = "Merge"
+to = "병합"
+
+[[term]]
+en = "Conflict"
+to = "충돌"
+
+[[term]]
+en = "Container"
+to = "컨테이너"
+
+[[term]]
+en = "Virtual machine"
+to = "가상 머신"
+
+[[term]]
+en = "Image"
+to = "이미지"
+note = "of a container or disk"
+
+[[term]]
+en = "Snapshot"
+to = "스냅샷"
+
+[[term]]
+en = "Photo"
+to = "사진"
+
+[[term]]
+en = "Picture"
+to = "그림"
+
+[[term]]
+en = "Image"
+to = "이미지"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "동영상"
+
+[[term]]
+en = "Album"
+to = "앨범"
+
+[[term]]
+en = "Camera"
+to = "카메라"
+
+[[term]]
+en = "Microphone"
+to = "마이크"
+
+[[term]]
+en = "Screenshot"
+to = "스크린샷"
+
+[[term]]
+en = "Screen recording"
+to = "화면 기록"
+
+[[term]]
+en = "Record"
+to = "녹화"
+note = "of sound: 녹음"
+
+[[term]]
+en = "Recording"
+to = "녹화"
+note = "of sound: 녹음"
+
+[[term]]
+en = "Crop"
+to = "자르기"
+
+[[term]]
+en = "Rotate"
+to = "회전"
+
+[[term]]
+en = "Flip"
+to = "뒤집기"
+
+[[term]]
+en = "Zoom In"
+to = "확대"
+
+[[term]]
+en = "Zoom Out"
+to = "축소"
+
+[[term]]
+en = "Full Screen"
+to = "전체 화면"
+
+[[term]]
+en = "Play"
+to = "재생"
+
+[[term]]
+en = "Pause"
+to = "일시 정지"
+
+[[term]]
+en = "Stop"
+to = "정지"
+
+[[term]]
+en = "Mute"
+to = "음소거"
+
+[[term]]
+en = "Playlist"
+to = "재생목록"
+
+[[term]]
+en = "Episode"
+to = "에피소드"
+
+[[term]]
+en = "Podcast"
+to = "팟캐스트"
+
+[[term]]
+en = "Audiobook"
+to = "오디오북"
+
+[[term]]
+en = "Chapter"
+to = "챕터"
+
+[[term]]
+en = "Feed"
+to = "피드"
+
+[[term]]
+en = "Article"
+to = "기사"
+
+[[term]]
+en = "Book"
+to = "책"
+
+[[term]]
+en = "Dictionary"
+to = "사전"
+
+[[term]]
+en = "Translation"
+to = "번역"
+
+[[term]]
+en = "Calendar"
+to = "캘린더"
+
+[[term]]
+en = "Event"
+to = "이벤트"
+
+[[term]]
+en = "Reminder"
+to = "미리 알림"
+
+[[term]]
+en = "Due date"
+to = "마감일"
+
+[[term]]
+en = "List"
+to = "목록"
+
+[[term]]
+en = "Note"
+to = "메모"
+
+[[term]]
+en = "Spreadsheet"
+to = "스프레드시트"
+
+[[term]]
+en = "Table"
+to = "표"
+
+[[term]]
+en = "Row"
+to = "행"
+
+[[term]]
+en = "Column"
+to = "열"
+
+[[term]]
+en = "Cell"
+to = "셀"
+
+[[term]]
+en = "Page"
+to = "페이지"
+
+[[term]]
+en = "Print"
+to = "인쇄"
+
+[[term]]
+en = "Printer"
+to = "프린터"
+
+[[term]]
+en = "Scanner"
+to = "스캐너"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "위치"
+
+[[term]]
+en = "Map"
+to = "지도"
+
+[[term]]
+en = "Directions"
+to = "길찾기"
+
+[[term]]
+en = "Weather"
+to = "날씨"
+
+[[term]]
+en = "Forecast"
+to = "예보"
+
+[[term]]
+en = "Temperature"
+to = "온도"
+
+[[term]]
+en = "Language"
+to = "언어"
+
+[[term]]
+en = "Region"
+to = "지역"
+
+[[term]]
+en = "Time zone"
+to = "시간대"
+
+[[term]]
+en = "Keyboard"
+to = "키보드"
+
+[[term]]
+en = "Keyboard layout"
+to = "키보드 배열"
+
+[[term]]
+en = "Input method"
+to = "입력기"
+
+[[term]]
+en = "Mouse"
+to = "마우스"
+
+[[term]]
+en = "Trackpad"
+to = "트랙패드"
+
+[[term]]
+en = "Pointer"
+to = "포인터"
+
+[[term]]
+en = "Scroll"
+to = "스크롤"
+
+[[term]]
+en = "Scroll bar"
+to = "스크롤 막대"
+
+[[term]]
+en = "Click"
+to = "클릭"
+
+[[term]]
+en = "Double-click"
+to = "더블 클릭"
+
+[[term]]
+en = "Drag"
+to = "드래그"
+
+[[term]]
+en = "Drop"
+to = "놓기"
+
+[[term]]
+en = "Accessibility"
+to = "접근성"
+note = "macOS says 손쉬운 사용"
+
+[[term]]
+en = "Contrast"
+to = "대비"
+
+[[term]]
+en = "Dark"
+to = "다크"
+
+[[term]]
+en = "Light"
+to = "라이트"
+
+[[term]]
+en = "Automatic"
+to = "자동"
+
+[[term]]
+en = "On"
+to = "켬"
+
+[[term]]
+en = "Off"
+to = "끔"
+
+[[term]]
+en = "Enabled"
+to = "활성화됨"
+
+[[term]]
+en = "Disabled"
+to = "비활성화됨"
+
+[[term]]
+en = "None"
+to = "없음"
+
+[[term]]
+en = "All"
+to = "모두"
+
+[[term]]
+en = "Other"
+to = "기타"
+
+[[term]]
+en = "Unknown"
+to = "알 수 없음"
+
+[[term]]
+en = "Untitled"
+to = "제목 없음"
+
+[[term]]
+en = "Loading…"
+to = "로드 중…"
+
+[[term]]
+en = "Waiting…"
+to = "대기 중…"
+
+[[term]]
+en = "Progress"
+to = "진행률"
+
+[[term]]
+en = "Agent"
+to = "에이전트"
+
+[[term]]
+en = "Assistant"
+to = "어시스턴트"
+
+[[term]]
+en = "Model"
+to = "모델"
+
+[[term]]
+en = "Prompt"
+to = "프롬프트"
+
+[[term]]
+en = "Provider"
+to = "제공업체"
+
+[[term]]
+en = "API key"
+to = "API 키"
+
+[[term]]
+en = "Plug-in"
+to = "플러그인"
+
+[[term]]
+en = "Pin"
+to = "고정"
+
+[[term]]
+en = "Archive"
+to = "압축 파일"
+
+[[term]]
+en = "Extract"
+to = "압축 풀기"
+
+[[term]]
+en = "Compress"
+to = "압축"
+
+[[term]]
+en = "Torrent"
+to = "토렌트"
+
+[[term]]
+en = "Seed"
+to = "시드하기"
+
+[[term]]
+en = "Peer"
+to = "피어"
+
+[[term]]
+en = "Shelf"
+to = "선반"
+
+[[term]]
+en = "Workspace"
+to = "작업 공간"
+
+[[term]]
+en = "Gallery"
+to = "갤러리"
+
+[[term]]
+en = "Draft"
+to = "초안"
+
+[[term]]
+en = "Template"
+to = "템플릿"
+
+[[term]]
+en = "Glossary"
+to = "용어집"
+
+[[term]]
+en = "String"
+to = "문자열"
+
+[[term]]
+en = "Fuzzy"
+to = "검토 필요"

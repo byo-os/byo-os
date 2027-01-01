@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The simple mode of the calculator, next to Scientific
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "基本"
+
+#. The calculator with functions such as sine and logarithm
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "関数電卓"
+
+#. A mode of the calculator, with binary and hexadecimal numbers
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "プログラマー"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "式が正しくありません"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "0では割れません"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "実数ではありません"
+
+#. The result of a calculation such as 0 ÷ 0
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "未定義"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "大きすぎます"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "0以上の整数のみ"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "角度が大きすぎます"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "計算をコピー"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "選択した結果を使用"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "選択した結果をコピー"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "履歴を消去"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "メモリ"
+
+#. Shows the number in the memory of the calculator
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "呼び出す"
+
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr "足す"
+
+#. Subtracts what is shown from the number in the memory
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "引く"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "履歴"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "数値"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "度"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "ラジアン"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "16進数"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "10進数"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "8進数"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "2進数"
+
+#. Whole numbers that can be negative; nothing to do with signatures
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "符号付き"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "計算機"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "モード"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "ここにはペーストできません"
+
+#. Puts the old result into the calculation
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "使用"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Deg"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

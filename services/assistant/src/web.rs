@@ -1,5 +1,6 @@
 //! Talking to servers, with the program `curl`. What is sent goes over its stdin, as others can see arguments.
 
+use byo_kit::tr;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::process::{Command, Stdio};
 
@@ -92,9 +93,11 @@ fn reason(status: &str, body: &str) -> String {
     let said = error["message"].as_str().or(error.as_str());
     let said = said.or(value["message"].as_str()).unwrap_or_default();
     match (status, words::line(&words::reveal(said), 200)) {
-        ("401" | "403", _) => "The server requires a key, which isn’t supported yet.".to_owned(),
+        ("401" | "403", _) => {
+            tr!("The server requires a key, which isn’t supported yet.").to_owned()
+        }
         (_, said) if !said.is_empty() => said,
-        (status, _) => format!("The server answered with status {status}."),
+        (status, _) => tr!("The server answered with status {status}.", status),
     }
 }
 
@@ -106,7 +109,8 @@ impl Web for Curl {
         stop: &Stop,
         line: &mut dyn FnMut(&str) -> bool,
     ) -> Result<(), Trouble> {
-        let missing = || Trouble::Said("This requires curl, which isn’t installed.".to_owned());
+        let missing =
+            || Trouble::Said(tr!("This requires curl, which isn’t installed.").to_owned());
         let curl = agents::find("curl").ok_or_else(missing)?;
         let mut child = Command::new(curl)
             .args(arguments(url, !body.is_empty()))

@@ -1,0 +1,400 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "گفتگوی جدید…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "پیوست کردن پرونده…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "ویرایش آخرین پیام"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "گفتگو"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "نمایش جزئیات"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "گفتگوی بعدی"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "گفتگوی قبلی"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "پیمایش به انتها"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "گفتگو"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "گفتگوی جدید"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} عضو"
+msgstr[1] "{count} عضو"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "گفتگویی نیست"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "نتیجه‌ای برای «{text}» نیست"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "پیش‌نویس: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "شما"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "پیام‌ها به همهٔ اعضای این گروه می‌رسند."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "به {person} سلام کنید."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "پیامی نیست"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "نمی‌توان پیام‌ها را نمایش داد، چون خدمت آن‌ها در حال اجرا نیست."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "در دسترس نیست"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "گفتگویی انتخاب نشده است"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "به افراد و گروه‌هایتان بنویسید."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "افزودن شخص…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "برای نوشتن به کسی، او را اضافه کنید."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "جدید"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "پیام حذف شد"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "پیام در دسترس نیست"
+
+#. Shown at a message that was changed after it was sent
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "ویرایش‌شده"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "در حال ارسال…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "ذخیره نشد"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "روی این دستگاه نیست"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} پیام جدید"
+msgstr[1] "{count} پیام جدید"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "دیگر عضو این گروه نیستید."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "دیگر نمی‌توانید به {person} بنویسید."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "ویرایش پیام"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "پاسخ به {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "پیام به {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "پیوست کردن پرونده"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "واکنش‌ها"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "ارسال به"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "کسی نیست"
+
+#: apps/chat/src/draw.rs
+msgctxt "conversation"
+msgid "Start"
+msgstr "شروع"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "آن را بالای فهرست نگه می‌دارد"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "اعلان‌های آن را خاموش می‌کند"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "اعضا"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "نمایش گروه در تنظیمات"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "نمایش در تنظیمات"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "تصویرها و پرونده‌ها"
+
+#: apps/chat/src/draw.rs
+msgctxt "files"
+msgid "None yet"
+msgstr "هنوز پرونده‌ای نیست"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "پیام تغییر نکرد"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "پیام ارسال نشد"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "برای ارسال پوشه، آن را فشرده کنید."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "هر پیام می‌تواند حداکثر ۲۰ پرونده داشته باشد."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "همهٔ موارد پیوست نشدند"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "این مورد باز نشد"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "برنامهٔ پرونده‌ها باز نشد"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "برنامهٔ دستگاه‌ها باز نشد"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "پرونده ذخیره نشد"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "پاسخ"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "افزودن واکنش…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "ارسال دوباره"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "از دستگاه‌های همهٔ اعضای این گروه هم خواسته می‌شود آن را حذف کنند. شاید کسی قبلاً آن را خوانده باشد. این کار قابل واگرد نیست."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "از دستگاه‌های شخص دیگر هم خواسته می‌شود آن را حذف کنند. شاید قبلاً خوانده شده باشد. این کار قابل واگرد نیست."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "این پیام حذف شود؟"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "واکنش اضافه نشد"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "گفتگو تغییر نکرد"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "پیام حذف نشد"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "باصدا"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "علامت‌گذاری به عنوان خوانده‌شده"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "خدمت آن پاسخ نمی‌دهد."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "تصویر چسبانده نشد"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "ذخیره نشد: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "شما: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}، {second} و {count} نفر دیگر"
+msgstr[1] "{first}، {second} و {count} نفر دیگر"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} در حال نوشتن است…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} در حال نوشتن هستند…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "در انتظار دستگاه‌های دیگر"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "در انتظار {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "ارسال شد"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "به {people} تحویل داده نشد"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "تحویل داده نشد"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgctxt "state"
+msgid "Read"
+msgstr "خوانده‌شده"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "{people} خوانده‌اند"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "تحویل داده شد"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "فرستادن رسید خواندن"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "اگر خاموش باشد، رسید خواندن دیگران را نمی‌بینید"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "نمایش در حال نوشتن بودن شما به دیگران"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "اگر خاموش باشد، نمی‌بینید دیگران چه زمانی می‌نویسند"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "نمایش اعلان‌ها"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "ذخیرهٔ خودکار تصویرها"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "هر کدام تا ۲۰ MB"
+
+#~ msgid "Start"
+#~ msgstr "شروع"
+
+#~ msgid "None yet"
+#~ msgstr "هنوز هیچ"
+
+#~ msgid "Read"
+#~ msgstr "خوانده شد"

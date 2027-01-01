@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "알 수 없는 기기"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "기기에 {code} 코드가 표시되는지 확인하세요."
+
+#. The verb: connects a Bluetooth device for the first time
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "페어링"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "‘{name}’ 기기와 페어링하겠습니까?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "‘{name}’ 기기의 연결을 허용하겠습니까?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "기기에서 {code} 코드를 입력한 다음 Enter 키를 누르세요."
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "‘{name}’ 기기와 페어링"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "Wi-Fi 네트워크"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "시스템 설정"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "웹 콘텐츠"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "이더넷"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "시스템"

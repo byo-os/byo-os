@@ -14,6 +14,7 @@ use std::time::{Duration, Instant};
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo_kit::component::{self, Component, list};
+use byo_kit::tr;
 use byo_kit::{files, folders, random, trash};
 use serde_json::{Value, json};
 
@@ -223,7 +224,7 @@ impl Daemon {
                 let log = fs::read(&log_path).unwrap_or_default();
                 let log = String::from_utf8_lossy(&log);
                 let last = log.lines().rfind(|l| !l.trim().is_empty());
-                let last = last.unwrap_or("No reason was given.");
+                let last = last.unwrap_or(tr!("No reason was given."));
                 return Err(io::Error::other(last.to_owned()));
             }
         }
@@ -256,7 +257,7 @@ pub fn run(folder: &Path, mut options: Options, wishes: &Receiver<Wish>, say: im
         let result = match component::program(PROGRAM) {
             None => Err(Said::Missing),
             Some(program) => Daemon::start(&program, folder, &options)
-                .map_err(|e| Said::Failed(format!("Couldn’t start Transmission: {e}"))),
+                .map_err(|e| Said::Failed(tr!("Couldn’t start Transmission: {error}", error = e))),
         };
         let why = match result {
             Ok(daemon) => {
@@ -340,7 +341,10 @@ impl<'a, F: Fn(Said)> Worker<'a, F> {
                     OFTEN
                 }
                 Err(Error::Gone(_)) => {
-                    return Outcome::Gone("Transmission quit unexpectedly.".to_owned(), options);
+                    return Outcome::Gone(
+                        tr!("Transmission quit unexpectedly.").to_owned(),
+                        options,
+                    );
                 }
             };
             let wish = match wishes.recv_timeout(wait) {
@@ -418,9 +422,9 @@ impl<'a, F: Fn(Said)> Worker<'a, F> {
                 self.checked.insert(details.hash);
             } else if torrent.is_active() {
                 self.call("torrent-stop", json!({ "ids": [details.hash] }))?;
-                (self.say)(Said::Error(format!(
-                    "“{}” was stopped because it contains file names that point outside its folder.",
-                    names::shown(&torrent.name)
+                (self.say)(Said::Error(tr!(
+                    "“{name}” was stopped because it contains file names that point outside its folder.",
+                    name = names::shown(&torrent.name)
                 )));
             }
         }
@@ -538,7 +542,11 @@ impl<'a, F: Fn(Said)> Worker<'a, F> {
         for path in names::what_to_trash(&folder, &files) {
             if let Err(e) = trash::put(&path) {
                 let path = names::shown(&path.to_string_lossy());
-                let text = format!("Couldn’t move “{path}” to the trash: {e}");
+                let text = tr!(
+                    "Couldn’t move “{path}” to the trash: {error}",
+                    path,
+                    error = e
+                );
                 (self.say)(Said::Error(text));
             }
         }

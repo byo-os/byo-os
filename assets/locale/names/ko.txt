@@ -1,0 +1,868 @@
+# From Unicode CLDR 49.1 (Unicode License v3), made by cldr.py
+l aa 아파르어
+l ab 압카즈어
+l ace 아체어
+l ach 아콜리어
+l ada 아당메어
+l ady 아디게어
+l ae 아베스타어
+l aeb 튀니지 아랍어
+l af 아프리칸스어
+l afh 아프리힐리어
+l agq 아그햄어
+l ain 아이누어
+l ak 아칸어
+l akk 아카드어
+l ale 알류트어
+l alt 남부 알타이어
+l am 암하라어
+l an 아라곤어
+l ang 고대 영어
+l ann 오볼로어
+l anp 앙가어
+l ar 아랍어
+l arc 아람어
+l arn 마푸둥군어
+l arp 아라파호어
+l arq 알제리 아랍어
+l ars 아랍어(나즈디)
+l arw 아라와크어
+l ary 모로코 아랍어
+l arz 이집트 아랍어
+l as 아삼어
+l asa 아수어
+l ast 아스투리아어
+l atj 아티카메쿠어
+l av 아바릭어
+l awa 아와히어
+l ay 아이마라어
+l az 아제르바이잔어
+l ba 바슈키르어
+l bal 발루치어
+l ban 발리어
+l bas 바사어
+l bax 바문어
+l bbj 고말라어
+l be 벨라루스어
+l bej 베자어
+l bem 벰바어
+l bez 베나어
+l bfd 바푸트어
+l bg 불가리아어
+l bgc 하리안비어
+l bgn 서부 발로치어
+l bho 호즈푸리어
+l bi 비슬라마어
+l bik 비콜어
+l bin 비니어
+l bkm 콤어
+l bla 식시카어
+l blo 아니이어
+l bm 밤바라어
+l bn 벵골어
+l bo 티베트어
+l br 브르타뉴어
+l bra 브라지어
+l brh 브라후이어
+l brx 보도어
+l bs 보스니아어
+l bss 아쿠즈어
+l bua 부리아타
+l bug 부기어
+l bum 불루어
+l byn 브린어
+l byv 메둠바어
+l ca 카탈로니아어
+l cad 카도어
+l car 카리브어
+l cay 카유가어
+l cch 앗삼어
+l ccp 차크마어
+l ce 체첸어
+l ceb 세부아노어
+l cgg 치가어
+l ch 차모로어
+l chb 치브차어
+l chg 차가타이어
+l chk 추크어
+l chm 마리어
+l chn 치누크 자곤
+l cho 촉토어
+l chp 치페우얀
+l chr 체로키어
+l chy 샤이엔어
+l ckb 소라니 쿠르드어
+l clc 칠코틴어
+l co 코르시카어
+l cop 콥트어
+l cr 크리어
+l crg 미치프어
+l crh 크리민 터키어; 크리민 타타르어
+l crj 남동부 크리어
+l crk 평원 크리어
+l crl 북동부 크리어
+l crm 무스크리어
+l crr 캐롤라이나 알곤킨어
+l crs 세이셸 크리올 프랑스어
+l cs 체코어
+l csb 카슈비아어
+l csw 습지 크리어
+l cu 교회 슬라브어
+l cv 추바시어
+l cy 웨일스어
+l da 덴마크어
+l dak 다코타어
+l dar 다르그와어
+l dav 타이타어
+l de 독일어
+l del 델라웨어어
+l den 슬라브어
+l dgr 도그리브어
+l din 딩카어
+l dje 자르마어
+l doi 도그리어
+l dsb 저지 소르비아어
+l dua 두알라어
+l dum 중세 네덜란드어
+l dv 디베히어
+l dyo 졸라 포니어
+l dyu 드율라어
+l dz 종카어
+l dzg 다장가어
+l ebu 엠부어
+l ee 에웨어
+l efi 이픽어
+l egy 고대 이집트어
+l eka 이카죽어
+l el 그리스어
+l elx 엘람어
+l en 영어
+l enm 중세 영어
+l eo 에스페란토어
+l es 스페인어
+l es-ES 스페인어(유럽)
+l et 에스토니아어
+l eu 바스크어
+l ewo 이원도어
+l fa 페르시아어
+l fan 팡그어
+l fat 판티어
+l ff 풀라어
+l fi 핀란드어
+l fil 필리핀어
+l fj 피지어
+l fo 페로어
+l fon 폰어
+l fr 프랑스어
+l frc 케이준 프랑스어
+l frm 중세 프랑스어
+l fro 고대 프랑스어
+l frr 북부 프리지아어
+l frs 동부 프리슬란드어
+l fur 프리울리어
+l fy 서부 프리지아어
+l ga 아일랜드어
+l gaa 가어
+l gag 가가우스어
+l gan 간어
+l gay 가요어
+l gba 그바야어
+l gbz 조로아스터 다리어
+l gd 스코틀랜드 게일어
+l gez 게이즈어
+l gil 키리바시어
+l gl 갈리시아어
+l glk 길라키어
+l gmh 중세 고지 독일어
+l gn 과라니어
+l goh 고대 고지 독일어
+l gon 곤디어
+l gor 고론탈로어
+l got 고트어
+l grb 게르보어
+l grc 고대 그리스어
+l gsw 독일어(스위스)
+l gu 구자라트어
+l guz 구시어
+l gv 맹크스어
+l gwi 그위친어
+l ha 하우사어
+l hai 하이다어
+l hak 하카어
+l haw 하와이어
+l hax 남부 하이다어
+l he 히브리어
+l hi 힌디어
+l hif 피지 힌디어
+l hil 헤리가뇬어
+l hit 하타이트어
+l hmn 히몸어
+l ho 히리 모투어
+l hr 크로아티아어
+l hsb 고지 소르비아어
+l hsn 샹어
+l ht 아이티어
+l hu 헝가리어
+l hup 후파어
+l hur 할코멜렘어
+l hy 아르메니아어
+l hz 헤레로어
+l ia 인터링구아
+l iba 이반어
+l ibb 이비비오어
+l id 인도네시아어
+l ie 인테르링구에
+l ig 이그보어
+l ii 쓰촨 이어
+l ik 이누피아크어
+l ikt 캐나다 서부 이누크티투트어
+l ilo 이로코어
+l inh 인귀시어
+l io 이도어
+l is 아이슬란드어
+l it 이탈리아어
+l iu 이눅티투트어
+l ja 일본어
+l jbo 로반어
+l jgo 응곰바어
+l jmc 마차메어
+l jpr 유대-페르시아어
+l jrb 유대-아라비아어
+l jv 자바어
+l ka 조지아어
+l kaa 카라칼파크어
+l kab 커바일어
+l kac 카친어
+l kaj 까꼬토끄어
+l kam 캄바어
+l kaw 카위어
+l kbd 카바르디어
+l kbl 카넴부어
+l kcg 티얍어
+l kde 마콘데어
+l kea 크리올어
+l kfo 코로어
+l kg 콩고어
+l kgp 카잉강어
+l kha 카시어
+l kho 호탄어
+l khq 코이라 친니어
+l khw 코와르어
+l ki 키쿠유어
+l kj 쿠안야마어
+l kk 카자흐어
+l kkj 카코어
+l kl 그린란드어
+l kln 칼렌진어
+l km 크메르어
+l kmb 킴분두어
+l kn 칸나다어
+l ko 한국어
+l koi 코미페르먀크어
+l kok 코카니어
+l kos 코스라이엔어
+l kpe 크펠레어
+l kr 칸누리어
+l krc 카라챠이-발카르어
+l krl 카렐리야어
+l kru 쿠르크어
+l ks 카슈미르어
+l ksb 샴발라어
+l ksf 바피아어
+l ksh 콜로그니안어
+l ku 쿠르드어
+l kum 쿠믹어
+l kut 쿠테네어
+l kv 코미어
+l kw 콘월어
+l kwk 곽왈라어
+l kxv 쿠비어
+l ky 키르기스어
+l la 라틴어
+l lad 라디노어
+l lag 랑기어
+l lah 라한다어
+l lam 람바어
+l lb 룩셈부르크어
+l lez 레즈기안어
+l lfn 링구아 프랑카 노바
+l lg 간다어
+l li 림버거어
+l lij 리구리아어
+l lil 릴루엣어
+l lkt 라코타어
+l lmo 롬바르드어
+l ln 링갈라어
+l lo 라오어
+l lol 몽고어
+l lou 루이지애나 크리올어
+l loz 로지어
+l lrc 북부 루리어
+l lsm 사미아어
+l lt 리투아니아어
+l lu 루바-카탄가어
+l lua 루바-룰루아어
+l lui 루이세노어
+l lun 룬다어
+l luo 루오어
+l lus 루샤이어
+l luy 루야어
+l lv 라트비아어
+l mad 마두라어
+l maf 마파어
+l mag 마가히어
+l mai 마이틸리어
+l mak 마카사어
+l man 만딩고어
+l mas 마사이어
+l mde 마바어
+l mdf 모크샤어
+l mdr 만다르어
+l men 멘데어
+l mer 메루어
+l mfe 모리스얀어
+l mg 말라가시어
+l mga 중세 아일랜드어
+l mgh 마크후와-메토어
+l mgo 메타어
+l mh 마셜어
+l mi 마오리어
+l mic 미크맥어
+l min 미낭카바우어
+l mk 마케도니아어
+l ml 말라얄람어
+l mn 몽골어
+l mnc 만주어
+l mni 마니푸리어
+l moe 이누아문
+l moh 모호크어
+l mos 모시어
+l mr 마라티어
+l mrj 서부 마리어
+l ms 말레이어
+l mt 몰타어
+l mua 문당어
+l mus 크리크어
+l mwl 미란데어
+l mwr 마르와리어
+l my 버마어
+l mye 미예네어
+l myv 엘즈야어
+l mzn 마잔데라니어
+l na 나우루어
+l nan 민난어
+l nap 나폴리어
+l naq 나마어
+l nb 노르웨이어(보크말)
+l nd 북부 은데벨레어
+l nds 저지 독일어
+l ne 네팔어
+l new 네와르어
+l ng 느동가어
+l nia 니아스어
+l niu 니웨언어
+l nl 네덜란드어
+l nmg 크와시오어
+l nn 노르웨이어(니노르스크)
+l nnh 느기엠본어
+l no 노르웨이어
+l nog 노가이어
+l non 고대 노르웨이어
+l nqo 응코어
+l nr 남부 은데벨레어
+l nso 북부 소토어
+l nus 누에르어
+l nv 나바호어
+l nwc 고전 네와르어
+l ny 냔자어
+l nym 니암웨지어
+l nyn 니안콜어
+l nyo 뉴로어
+l nzi 느지마어
+l oc 오크어
+l oj 오지브와어
+l ojb 북서부 오지브와어
+l ojc 중앙 오지브와어
+l ojs 오지 크리어
+l ojw 서부 오지브와어
+l oka 오카나간어
+l om 오로모어
+l or 오리야어
+l os 오세트어
+l osa 오세이지어
+l ota 오스만 터키어
+l pa 펀자브어
+l pag 판가시난어
+l pal 팔레비어
+l pam 팜팡가어
+l pap 파피아먼토어
+l pau 팔라우어
+l pcm 나이지리아 피진어
+l peo 고대 페르시아어
+l phn 페니키아어
+l pi 팔리어
+l pis 피진어
+l pl 폴란드어
+l pms 피에몬테어
+l pnt 폰틱어
+l pon 폼페이어
+l pqm 말리시트 파사마쿼디어
+l prg 프러시아어
+l pro 고대 프로방스어
+l ps 파슈토어
+l pt 포르투갈어
+l pt-PT 포르투갈어(유럽)
+l qu 케추아어
+l quc 키체어
+l raj 라자스탄어
+l rap 라파뉴이
+l rar 라로통가어
+l rhg 로힝야어
+l rm 로만시어
+l rn 룬디어
+l ro 루마니아어
+l rof 롬보어
+l rom 집시어
+l ru 러시아어
+l rue 루신어
+l rup 아로마니아어
+l rw 르완다어
+l rwk 르와어
+l sa 산스크리트어
+l sad 산다웨어
+l sah 야쿠트어
+l sam 사마리아 아랍어
+l saq 삼부루어
+l sas 사사크어
+l sat 산탈리어
+l sba 느감바이어
+l sbp 상구어
+l sc 사르디니아어
+l scn 시칠리아어
+l sco 스코틀랜드어
+l sd 신디어
+l sdh 남부 쿠르드어
+l se 북부 사미어
+l see 세네카어
+l seh 세나어
+l sel 셀쿠프어
+l ses 코이야보로 세니어
+l sg 산고어
+l sga 고대 아일랜드어
+l sh 세르비아-크로아티아어
+l shi 타셸히트어
+l shn 샨어
+l shu 차디언 아라비아어
+l si 싱할라어
+l sid 시다모어
+l sk 슬로바키아어
+l sl 슬로베니아어
+l slh 남부 루슈트시드어
+l sm 사모아어
+l sma 남부 사미어
+l smj 룰레 사미어
+l smn 이나리 사미어
+l sms 스콜트 사미어
+l sn 쇼나어
+l snk 소닌케어
+l so 소말리아어
+l sog 소그디엔어
+l sq 알바니아어
+l sr 세르비아어
+l srn 스라난 통가어
+l srr 세레르어
+l ss 시스와티어
+l ssy 사호어
+l st 남부 소토어
+l str 해안 살리시어
+l su 순다어
+l suk 수쿠마어
+l sus 수수어
+l sux 수메르어
+l sv 스웨덴어
+l sw 스와힐리어
+l swb 코모로어
+l syc 고전 시리아어
+l syr 시리아어
+l szl 실레시아어
+l ta 타밀어
+l tce 남부 투톤어
+l te 텔루구어
+l tem 팀니어
+l teo 테조어
+l ter 테레노어
+l tet 테툼어
+l tg 타지크어
+l tgx 타기시어
+l th 태국어
+l tht 탈탄어
+l ti 티그리냐어
+l tig 티그레어
+l tiv 티브어
+l tk 투르크멘어
+l tkl 토켈라우제도어
+l tkr 차후르어
+l tl 타갈로그어
+l tlh 클링온어
+l tli 틀링깃족어
+l tly 탈리쉬어
+l tmh 타마섹어
+l tn 츠와나어
+l to 통가어
+l tog 니아사 통가어
+l tok 도기 보나
+l tpi 토크 피신어
+l tr 튀르키예어
+l trv 타로코어
+l ts 총가어
+l tsi 트심시안어
+l tt 타타르어
+l ttm 북부 투톤어
+l tum 툼부카어
+l tvl 투발루어
+l tw 트위어
+l twq 타사와크어
+l ty 타히티어
+l tyv 투비니안어
+l tzm 중앙 모로코 타마지트어
+l udm 우드말트어
+l ug 위구르어
+l uga 유가리틱어
+l uk 우크라이나어
+l umb 움분두어
+l ur 우르두어
+l uz 우즈베크어
+l vai 바이어
+l ve 벤다어
+l vec 베네치아어
+l vi 베트남어
+l vmw 마쿠와어
+l vo 볼라퓌크어
+l vot 보틱어
+l vun 분조어
+l wa 왈론어
+l wae 월저어
+l wal 월라이타어
+l war 와라이어
+l was 와쇼어
+l wbp 왈피리어
+l wo 월로프어
+l wuu 우어
+l xal 칼미크어
+l xh 코사어
+l xnr 캉리어
+l xog 소가어
+l yao 야오족어
+l yap 얍페세어
+l yav 양본어
+l ybb 옘바어
+l yi 이디시어
+l yo 요루바어
+l yrl 넨가투어
+l yue 광둥어
+l za 주앙어
+l zap 사포테크어
+l zbl 블리스 심볼
+l zen 제나가어
+l zgh 표준 모로코 타마지트어
+l zh 중국어
+l zu 줄루어
+l zun 주니어
+l zza 자자어
+c AC 어센션섬
+c AD 안도라
+c AE 아랍에미리트
+c AF 아프가니스탄
+c AG 앤티가 바부다
+c AI 앵귈라
+c AL 알바니아
+c AM 아르메니아
+c AO 앙골라
+c AQ 남극 대륙
+c AR 아르헨티나
+c AS 아메리칸 사모아
+c AT 오스트리아
+c AU 오스트레일리아
+c AW 아루바
+c AX 올란드 제도
+c AZ 아제르바이잔
+c BA 보스니아 헤르체고비나
+c BB 바베이도스
+c BD 방글라데시
+c BE 벨기에
+c BF 부르키나파소
+c BG 불가리아
+c BH 바레인
+c BI 부룬디
+c BJ 베냉
+c BL 생바르텔레미
+c BM 버뮤다
+c BN 브루나이
+c BO 볼리비아
+c BQ 네덜란드령 카리브
+c BR 브라질
+c BS 바하마
+c BT 부탄
+c BV 부베섬
+c BW 보츠와나
+c BY 벨라루스
+c BZ 벨리즈
+c CA 캐나다
+c CC 코코스 제도
+c CD 콩고-킨샤사
+c CF 중앙 아프리카 공화국
+c CG 콩고-브라자빌
+c CH 스위스
+c CI 코트디부아르
+c CK 쿡 제도
+c CL 칠레
+c CM 카메룬
+c CN 중국
+c CO 콜롬비아
+c CP 클리퍼턴섬
+c CQ 사크
+c CR 코스타리카
+c CU 쿠바
+c CV 카보베르데
+c CW 퀴라소
+c CX 크리스마스섬
+c CY 키프로스
+c CZ 체코
+c DE 독일
+c DG 디에고 가르시아
+c DJ 지부티
+c DK 덴마크
+c DM 도미니카
+c DO 도미니카 공화국
+c DZ 알제리
+c EA 세우타 및 멜리야
+c EC 에콰도르
+c EE 에스토니아
+c EG 이집트
+c EH 서사하라
+c ER 에리트리아
+c ES 스페인
+c ET 에티오피아
+c FI 핀란드
+c FJ 피지
+c FK 포클랜드 제도
+c FM 미크로네시아
+c FO 페로 제도
+c FR 프랑스
+c GA 가봉
+c GB 영국
+c GD 그레나다
+c GE 조지아
+c GF 프랑스령 기아나
+c GG 건지
+c GH 가나
+c GI 지브롤터
+c GL 그린란드
+c GM 감비아
+c GN 기니
+c GP 과들루프
+c GQ 적도 기니
+c GR 그리스
+c GS 사우스조지아 사우스샌드위치 제도
+c GT 과테말라
+c GU 괌
+c GW 기니비사우
+c GY 가이아나
+c HK 홍콩
+c HM 허드 맥도널드 제도
+c HN 온두라스
+c HR 크로아티아
+c HT 아이티
+c HU 헝가리
+c IC 카나리아 제도
+c ID 인도네시아
+c IE 아일랜드
+c IL 이스라엘
+c IM 맨섬
+c IN 인도
+c IO 영국령 인도양 지역
+c IQ 이라크
+c IR 이란
+c IS 아이슬란드
+c IT 이탈리아
+c JE 저지
+c JM 자메이카
+c JO 요르단
+c JP 일본
+c KE 케냐
+c KG 키르기스스탄
+c KH 캄보디아
+c KI 키리바시
+c KM 코모로
+c KN 세인트키츠 네비스
+c KP 북한
+c KR 대한민국
+c KW 쿠웨이트
+c KY 케이맨 제도
+c KZ 카자흐스탄
+c LA 라오스
+c LB 레바논
+c LC 세인트루시아
+c LI 리히텐슈타인
+c LK 스리랑카
+c LR 라이베리아
+c LS 레소토
+c LT 리투아니아
+c LU 룩셈부르크
+c LV 라트비아
+c LY 리비아
+c MA 모로코
+c MC 모나코
+c MD 몰도바
+c ME 몬테네그로
+c MF 생마르탱
+c MG 마다가스카르
+c MH 마셜 제도
+c MK 북마케도니아
+c ML 말리
+c MM 미얀마
+c MN 몽골
+c MO 마카오
+c MP 북마리아나제도
+c MQ 마르티니크
+c MR 모리타니
+c MS 몬트세라트
+c MT 몰타
+c MU 모리셔스
+c MV 몰디브
+c MW 말라위
+c MX 멕시코
+c MY 말레이시아
+c MZ 모잠비크
+c NA 나미비아
+c NC 뉴칼레도니아
+c NE 니제르
+c NF 노퍽섬
+c NG 나이지리아
+c NI 니카라과
+c NL 네덜란드
+c NO 노르웨이
+c NP 네팔
+c NR 나우루
+c NU 니우에
+c NZ 뉴질랜드
+c OM 오만
+c PA 파나마
+c PE 페루
+c PF 프랑스령 폴리네시아
+c PG 파푸아뉴기니
+c PH 필리핀
+c PK 파키스탄
+c PL 폴란드
+c PM 생피에르 미클롱
+c PN 핏케언 제도
+c PR 푸에르토리코
+c PS 팔레스타인
+c PT 포르투갈
+c PW 팔라우
+c PY 파라과이
+c QA 카타르
+c RE 레위니옹
+c RO 루마니아
+c RS 세르비아
+c RU 러시아
+c RW 르완다
+c SA 사우디아라비아
+c SB 솔로몬 제도
+c SC 세이셸
+c SD 수단
+c SE 스웨덴
+c SG 싱가포르
+c SH 세인트헬레나
+c SI 슬로베니아
+c SJ 스발바르제도-얀마웬섬
+c SK 슬로바키아
+c SL 시에라리온
+c SM 산마리노
+c SN 세네갈
+c SO 소말리아
+c SR 수리남
+c SS 남수단
+c ST 상투메 프린시페
+c SV 엘살바도르
+c SX 신트마르턴
+c SY 시리아
+c SZ 에스와티니
+c TA 트리스탄다쿠나
+c TC 터크스 케이커스 제도
+c TD 차드
+c TF 프랑스령 남방 지역
+c TG 토고
+c TH 태국
+c TJ 타지키스탄
+c TK 토켈라우
+c TL 동티모르
+c TM 투르크메니스탄
+c TN 튀니지
+c TO 통가
+c TR 튀르키예
+c TT 트리니다드 토바고
+c TV 투발루
+c TW 대만
+c TZ 탄자니아
+c UA 우크라이나
+c UG 우간다
+c UM 미국령 해외 제도
+c US 미국
+c UY 우루과이
+c UZ 우즈베키스탄
+c VA 바티칸 시국
+c VC 세인트빈센트그레나딘
+c VE 베네수엘라
+c VG 영국령 버진아일랜드
+c VI 미국령 버진아일랜드
+c VN 베트남
+c VU 바누아투
+c WF 왈리스-푸투나 제도
+c WS 사모아
+c XK 코소보
+c YE 예멘
+c YT 마요트
+c ZA 남아프리카
+c ZM 잠비아
+c ZW 짐바브웨
+m AED 아랍에미리트 디르함
+m ARS 아르헨티나 페소
+m AUD 호주 달러
+m BRL 브라질 레알
+m CAD 캐나다 달러
+m CHF 스위스 프랑
+m CLP 칠레 페소
+m CNY 중국 위안화
+m COP 콜롬비아 페소
+m CZK 체코 코루나
+m DKK 덴마크 크로네
+m EGP 이집트 파운드
+m EUR 유로
+m GBP 영국 파운드
+m HKD 홍콩 달러
+m HUF 헝가리 포린트
+m IDR 인도네시아 루피아
+m ILS 이스라엘 신권 세켈
+m INR 인도 루피
+m IRR 이란 리얄
+m JPY 일본 엔화
+m KRW 대한민국 원
+m MNT 몽골 투그릭
+m MXN 멕시코 페소
+m MYR 말레이시아 링깃
+m NOK 노르웨이 크로네
+m NZD 뉴질랜드 달러
+m PHP 필리핀 페소
+m PLN 폴란드 즈워티
+m RUB 러시아 루블
+m SAR 사우디아라비아 리얄
+m SEK 스웨덴 크로나
+m SGD 싱가포르 달러
+m THB 태국 바트
+m TRY 튀르키예 리라
+m TWD 신 타이완 달러
+m UAH 우크라이나 그리브나
+m USD 미국 달러
+m VND 베트남 동
+m ZAR 남아프리카 랜드

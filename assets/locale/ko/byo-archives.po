@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "이 유형의 압축 파일은 생성할 수 없습니다"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "다른 프로그램이 동시에 압축 파일을 변경했습니다"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "폴더를 그 폴더 자체에 넣을 수 없습니다"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "이 항목은 다른 항목에 대한 링크일 뿐입니다"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "디스크 공간이 부족합니다. 내용에 {size}의 공간이 필요합니다."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "‘{name}’ 파일은 {small}에 불과하지만 내용에는 {size} 이상이 필요합니다. 디스크를 가득 채우려고 만든 파일일 수 있습니다."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ZIP 압축 파일"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "7z 압축 파일"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "tar 압축 파일"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "tar 압축 파일, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "{format} 압축"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "{format} 압축 파일"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "이 파일은 비어 있습니다"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "지원되지 않는 압축 파일 유형입니다"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "이 압축 파일에는 파일이 너무 많습니다"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "이 유형의 압축 파일에는 libarchive가 필요하지만 설치되어 있지 않습니다"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "암호로 보호된 RAR 압축 파일은 지원되지 않습니다"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "‘{name}’ 항목을 수정할 수 없습니다"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "압축 파일에 사용할 수 없는 이름입니다"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "압축 파일이 변경되었습니다. 다시 시도하세요."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "압축 파일이 아닙니다"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "이 압축 파일은 손상되었거나 불완전합니다"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "이 압축 파일에는 암호가 필요합니다"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "암호가 올바르지 않음"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "작업을 완료할 수 없습니다: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "이 압축 파일은 지원되지 않는 기능을 사용합니다"

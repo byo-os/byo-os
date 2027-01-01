@@ -3,6 +3,7 @@
 use byo_kit::dialog::{self, Actions};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, flag_if};
+use byo_kit::{tr, tr_later, tr_now};
 use zeroize::Zeroizing;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -70,12 +71,15 @@ impl Dialog {
 
     pub fn fields(&self) -> &'static [(&'static str, &'static str)] {
         match self.kind {
-            Kind::Unlock => &[("old", "Password")],
-            Kind::Create => &[("new", "Password"), ("again", "Verify password")],
+            Kind::Unlock => &[("old", tr_later!("Password"))],
+            Kind::Create => &[
+                ("new", tr_later!("Password")),
+                ("again", tr_later!("Verify password")),
+            ],
             Kind::Change => &[
-                ("old", "Current password"),
-                ("new", "New password"),
-                ("again", "Verify password"),
+                ("old", tr_later!("Current password")),
+                ("new", tr_later!("New password")),
+                ("again", tr_later!("Verify password")),
             ],
         }
     }
@@ -87,9 +91,9 @@ impl Dialog {
         }
         let (new, again) = (self.typed("new"), self.typed("again"));
         match () {
-            () if new.is_empty() => Some("Enter a password."),
-            () if new.chars().count() < 8 => Some("Use at least 8 characters."),
-            () if new != again => Some("The passwords don’t match."),
+            () if new.is_empty() => Some(tr!("Enter a password.")),
+            () if new.chars().count() < 8 => Some(tr!("Use at least 8 characters.")),
+            () if new != again => Some(tr!("The passwords don’t match.")),
             () => None,
         }
     }
@@ -99,22 +103,22 @@ impl Dialog {
         let (title, note, accept) = match self.kind {
             Kind::Unlock => {
                 let note = match self.who.as_str() {
-                    "" => "Enter the password for this vault.".to_owned(),
-                    who => format!("“{who}” wants to access your passwords."),
+                    "" => tr!("Enter the password for this vault.").to_owned(),
+                    who => tr!("“{who}” wants to access your passwords.", who),
                 };
-                (format!("Unlock “{label}”"), note, "Unlock")
+                (tr!("Unlock “{label}”", label), note, tr!("Unlock"))
             }
             Kind::Create => (
-                format!("Create a password for “{label}”"),
-                "You need this password to unlock your other passwords. If you forget it, it can’t \
-                 be recovered."
+                tr!("Create a password for “{label}”", label),
+                tr!("You need this password to unlock your other passwords. If you forget it, it can’t \
+                 be recovered.")
                     .to_owned(),
-                "Create",
+                tr!("Create"),
             ),
             Kind::Change => (
-                format!("Change the password for “{label}”"),
-                "Existing copies of the file keep the old password.".to_owned(),
-                "Change",
+                tr!("Change the password for “{label}”", label),
+                tr!("Existing copies of the file keep the old password.").to_owned(),
+                tr!("Change"),
             ),
         };
         let mut window = vec![
@@ -131,7 +135,7 @@ impl Dialog {
         let body = [
             val(
                 "class",
-                "w-full h-full flex-row gap-3 p-4 skin-window-content skin-dialog rounded-concentric overflow-clip",
+                "w-full h-full flex-row gap-3 p-4 skin-window-content dir-auto skin-dialog rounded-concentric overflow-clip",
             ),
             val("events", "keydown"),
         ];
@@ -144,7 +148,7 @@ impl Dialog {
                 ];
                 page.put("icon", "ask-icon", &icon);
                 let actions = Actions::new()
-                    .cancel("ask-cancel", "Cancel")
+                    .cancel("ask-cancel", tr!("Cancel"))
                     .confirm("ask-accept", accept)
                     .disabled_if(self.is_busy);
                 // The title is next to the icon.
@@ -160,7 +164,7 @@ impl Dialog {
                         for (i, (field, name)) in self.fields().iter().enumerate() {
                             let mut props = vec![
                                 val("purpose", "password"),
-                                val("placeholder", *name),
+                                val("placeholder", tr_now!(*name)),
                                 val("class", "w-full"),
                                 val("events", "input,change"),
                             ];
@@ -170,7 +174,7 @@ impl Dialog {
                         }
                         page.view("ask-error-box", "w-full min-h-5", |page| {
                             let (text, class) = match self.is_busy {
-                                true => ("One moment…", "text-sm text-fg-muted"),
+                                true => (tr!("One moment…"), "text-sm text-fg-muted"),
                                 false => (&*self.error, "text-sm text-danger"),
                             };
                             page.text("ask-error", text, class);

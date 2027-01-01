@@ -10,6 +10,7 @@ use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, number};
 use byo_kit::titles;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::crop::{self, Handle, Rect, SHAPES};
 use crate::draw::{button, tool};
@@ -36,9 +37,10 @@ pub enum Tab {
 }
 
 const TABS: [(Tab, &str, &str); 3] = [
-    (Tab::Adjust, "adjust", "Adjust"),
-    (Tab::Filters, "filters", "Filters"),
-    (Tab::Crop, "crop", "Crop"),
+    // Translators: A tab with sliders for the light and colors of a photo
+    (Tab::Adjust, "adjust", tr_later!("Adjust")),
+    (Tab::Filters, "filters", tr_later!("Filters")),
+    (Tab::Crop, "crop", tr_later!("Crop")),
 ];
 
 /// The picture that is shown
@@ -371,9 +373,9 @@ pub fn tools(editor: &Editor) -> Vec<Part> {
     flag_if(&mut revert, "disabled", editor.recipe.is_nothing());
     vec![
         titles::item("w", Some(&editor.file), &name, ""),
-        tool("start-over", "", "Revert to Original", &revert),
-        tool("cancel", "", "Cancel", &[flag("always")]),
-        tool("done", "", "Done", &done),
+        tool("start-over", "", tr!("Revert to Original"), &revert),
+        tool("cancel", "", tr!("Cancel"), &[flag("always")]),
+        tool("done", "", tr!("Done"), &done),
     ]
 }
 
@@ -387,7 +389,7 @@ pub fn frame(editor: &Editor, is_tight: bool) -> Part {
         ),
         false => (
             "absolute inset-0 flex-row bg-surface rounded-b-concentric overflow-clip",
-            "w-72 h-full shrink-0 border-l border-line-faint bg-raised",
+            "w-72 h-full shrink-0 border-s border-line-faint bg-raised",
         ),
     };
     let stage = match is_tight {
@@ -420,7 +422,7 @@ pub fn frame(editor: &Editor, is_tight: bool) -> Part {
 pub fn stage(editor: &Editor) -> Vec<Part> {
     if editor.shown.is_none() || !editor.trouble.is_empty() {
         let text = match &*editor.trouble {
-            "" => "Loading…",
+            "" => tr!("Loading…"),
             trouble => trouble,
         };
         return vec![Part::new("view", "edit-wait", |id, page| {
@@ -533,12 +535,12 @@ pub fn panel(editor: &Editor) -> Vec<Part> {
         return Vec::new();
     }
     let tabs = Part::new("segmented", "edit-tabs", |id, page| {
-        let options = TABS.map(|(_, name, label)| format!("{name}={label}"));
+        let options = TABS.map(|(_, name, label)| format!("{name}={}", tr_now!(label)));
         let now = TABS.iter().find(|(tab, ..)| *tab == editor.tab);
         let props = [
             val("options", options.join("\n")),
             val("value", now.map_or("", |(_, name, _)| name)),
-            val("label", "Tools"),
+            val("label", tr!("Tools")),
             val("class", "w-full shrink-0"),
         ];
         page.put("segmented", id, &props);
@@ -576,7 +578,8 @@ fn adjusting(editor: &Editor) -> Vec<Part> {
         .is_some_and(|l| l.enhanced == *values);
     let enhance = Part::new("button", "do-enhance", |id, page| {
         let mut props = vec![
-            val("label", "Enhance"),
+            // Translators: The verb, on a button: improves a photo automatically
+            val("label", tr!("Enhance")),
             val("icon", "sf:wand.and.stars fd:tools-wizard"),
             val("class", "w-full shrink-0"),
         ];
@@ -588,13 +591,19 @@ fn adjusting(editor: &Editor) -> Vec<Part> {
             for ((name, label), value) in VALUES.iter().zip(values) {
                 let id = format!("edit-value-{name}");
                 form::plain_row(&format!("{id}-row"), page, |page| {
-                    slider(&id, label, (-100.0, 100.0, 1.0), f64::from(*value), page);
+                    slider(
+                        &id,
+                        tr_now!(label),
+                        (-100.0, 100.0, 1.0),
+                        f64::from(*value),
+                        page,
+                    );
                 });
             }
         });
     });
     let reset = Part::new("button", "do-reset-adjust", |id, page| {
-        button(id, "Reset Adjustments", "", page);
+        button(id, tr!("Reset Adjustments"), "", page);
     });
     vec![enhance, sliders, reset]
 }
@@ -615,7 +624,11 @@ fn filters(editor: &Editor) -> Part {
                     props.extend(example.map(|e| e.prop("background-image")));
                     page.put("view", &format!("edit-example-{i}"), &props);
                     let class = "text-xs text-fg pointer-events-none";
-                    page.text(&format!("edit-filter-name-{i}"), filter.label, class);
+                    page.text(
+                        &format!("edit-filter-name-{i}"),
+                        tr_now!(filter.label),
+                        class,
+                    );
                 });
             }
         });
@@ -628,10 +641,17 @@ fn turning(editor: &Editor) -> Part {
             form::card("edit-crop-card", "", page, |page| {
                 form::plain_row("edit-angle-row", page, |page| {
                     let range = (-STEEPEST, STEEPEST, 0.5);
-                    slider("edit-angle", "Straighten", range, editor.recipe.angle, page);
+                    slider(
+                        "edit-angle",
+                        tr!("Straighten"),
+                        range,
+                        editor.recipe.angle,
+                        page,
+                    );
                 });
-                form::row("edit-shape-r", "Aspect ratio", "", page, |page| {
-                    let options = SHAPES.map(|(name, label, _)| format!("{name}={label}"));
+                form::row("edit-shape-r", tr!("Aspect ratio"), "", page, |page| {
+                    let options =
+                        SHAPES.map(|(name, label, _)| format!("{name}={}", tr_now!(label)));
                     let props = [
                         val("options", options.join("\n")),
                         val("value", editor.shape),
@@ -641,12 +661,13 @@ fn turning(editor: &Editor) -> Part {
                 });
             });
             page.view("edit-turns", "w-full flex-row flex-wrap gap-2", |page| {
-                button("do-left", "Rotate Left", "", page);
-                button("do-right", "Rotate Right", "", page);
-                button("do-flip", "Flip", "", page);
+                button("do-left", tr!("Rotate Left"), "", page);
+                button("do-right", tr!("Rotate Right"), "", page);
+                // Translators: The verb: mirror a photo
+                button("do-flip", tr!("Flip"), "", page);
             });
             page.view("edit-crop-reset", "w-full flex-row", |page| {
-                button("do-reset-crop", "Reset Crop", "", page);
+                button("do-reset-crop", tr!("Reset Crop"), "", page);
             });
         });
     })

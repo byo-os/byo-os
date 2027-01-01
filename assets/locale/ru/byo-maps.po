@@ -1,0 +1,986 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "Разрешено"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "В настройках для этого не задан сервер"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "Построение маршрута…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Ничего не отправлено"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, сервер фонда OpenStreetMap Foundation"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, сервер FOSSGIS, немецкой ассоциации OpenStreetMap. Он записывает запросы в журнал"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "Искать в интернете?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "Строить маршруты через интернет?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "Текст «{text}» отправляется на {server}. Без вашего согласия ничего не отправляется."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "Текст «{text}» и примерная область карты, которую вы просматриваете, отправляются на {server}. Без вашего согласия ничего не отправляется."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Эта точная геопозиция отправляется на {server}. Без вашего согласия ничего не отправляется."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Точные точки отправления и назначения отправляются на {server}. Без вашего согласия ничего не отправляется."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "Точная геопозиция {count} места отправляется на {server}. Без вашего согласия ничего не отправляется."
+msgstr[1] "Точные геопозиции всех {count} мест отправляются на {server}. Без вашего согласия ничего не отправляется."
+msgstr[2] "Точные геопозиции всех {count} мест отправляются на {server}. Без вашего согласия ничего не отправляется."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Если вы согласитесь, на этот сервер будут отправляться и следующие запросы, а для «Что здесь?» — точная геопозиция. Каждый запрос содержит ваши языки, участок карты в целых градусах, название этого приложения и IP-адрес вашего компьютера. Пока вы вводите текст, ничего не отправляется."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Если вы согласитесь, на этот сервер будут отправляться и точки следующих маршрутов. Каждый запрос содержит способ передвижения, название этого приложения и IP-адрес вашего компьютера. Названия мест не отправляются."
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Искать"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Построить маршрут"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Добавить в избранное"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "Очистить недавние места"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "Скопировать ссылку"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "Скопировать координаты"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "Показать весь мир"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "Увеличить наклон"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "Уменьшить наклон"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "Сбросить поворот и наклон"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "Стиль карты"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "Достопримечательности и объекты"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "Темная карта"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "Здания"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "Подписи"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "Обратный маршрут"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "Добавить остановку"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "Начать навигацию"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "Следующий шаг"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "Предыдущий шаг"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "Текущее место"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "Стандартный"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "Спокойный"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "Классический"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "Мало"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "Авто"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "Карты"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "Боковая панель"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "В избранном"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "Маршрут"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "Найдите место или адрес"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "Здесь появятся избранные места"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "Здесь появятся места, которые вы искали"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "Недавние"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Убрать из избранного"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "Откуда"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "Куда"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "Остановка"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "Через {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "Маршруты предоставлены OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "Сообщить о проблеме на карте"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "Начать"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "Сейчас"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "Через {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "Через {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "Далее: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "Шаг {number} из {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "Далее"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "Перестроить отсюда"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "Завершить навигацию"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "Компас"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "Что здесь?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "Маршрут отсюда"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "Добавить здесь остановку"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "Маршрут сюда"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "Ваша геопозиция недоступна. Переходите между шагами кнопками «Далее» и «Назад»."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "Ваша геопозиция определена лишь приблизительно"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "Вы отклонились от маршрута"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "Сервер прислал недопустимый ответ"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "Не удалось сохранить ваши места"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} фт"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} м"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} мили"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} км"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ч"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ч {minutes} мин"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Сервер карт недоступен"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "Сервер карт перегружен"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Сервер карт отказал этому приложению в доступе"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "В этой системе приложению недоступна ваша геопозиция"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Не удалось определить вашу геопозицию"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Этому приложению не разрешено использовать вашу геопозицию"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Для определения геопозиции нужен GeoClue, который не установлен или не работает"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Стандартная карта недоступна, поэтому показана классическая"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "Затем {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "Определение геопозиции…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "Изменить размер панели"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "Не удалось отправить запрос"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "Километры"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "Мили"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "Перемещать карту"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "Масштабировать"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "Сначала спрашивать"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "Карта"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "Стиль карты"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap видит, какие места вы просматриваете. В классическом стиле их видит OpenStreetMap Foundation."
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "Темная карта"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "Достопримечательности и объекты"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "«Мало»: показываются станции, больницы и достопримечательности"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "Показываются при увеличении"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "Расстояния"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "Колесо прокрутки"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Прокрутка с клавишей Ctrl всегда меняет масштаб"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "Размер кэша"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "Просмотренные ранее места загружаются быстрее"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "Поиск в интернете"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "Поисковые запросы отправляются на сервер"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "Маршруты через интернет"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "Точные геопозиции отправляются на сервер"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "Аэропорт"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "Аэродром"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "Станция"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "Автовокзал"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "Паром"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "Больница"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "Музей"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "Замок"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "Памятник"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "Достопримечательность"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "Смотровая площадка"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "Стадион"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "Театр"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "Гора"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "Автобусная остановка"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "Трамвайная остановка"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Библиотека"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "Правительственное здание"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "Культовое сооружение"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "Школа"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "Полиция"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "Пожарная часть"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "Аптека"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "Врач"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "Кинотеатр"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "Художественная галерея"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "Гостиница"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "Ресторан"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "Кафе"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "Бар"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "Продукты"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "Магазин"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "Почтовое отделение"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "Банк"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "АЗС"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "Парковка"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "Спорт"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "Плавание"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "Детская площадка"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "На машине"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "На велосипеде"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "Пешком"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction}, направление: {places}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "Прибытие на остановку {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "Прибытие в пункт назначения"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "Прибытие в пункт назначения, он слева"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "Прибытие в пункт назначения, он справа"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "Воспользуйтесь паромом"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "Воспользуйтесь паромом «{road}»"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "Съезжайте с парома"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "Съезжайте с парома: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "Ведите велосипед рядом"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "Ведите велосипед рядом: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "Развернитесь"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "Развернитесь: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "Двигайтесь прямо"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "Двигайтесь прямо: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "Плавно поверните налево"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "Плавно поверните налево: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "Плавно поверните направо"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "Плавно поверните направо: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "Резко поверните налево"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "Резко поверните налево: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "Резко поверните направо"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "Резко поверните направо: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "Поверните налево"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "Поверните налево: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "Поверните направо"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "Поверните направо: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "Начните движение: {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "На круговом движении"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "На круговом движении {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "На круговом движении сверните на съезд {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "На круговом движении сверните на съезд {exit}: {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "На круговом движении {name} сверните на съезд {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "На круговом движении {name} сверните на съезд {exit}: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "Съезжайте с кругового движения"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "Съезжайте с кругового движения: {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "На круговом движении поверните налево"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "На круговом движении поверните налево: {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "На круговом движении поверните направо"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "На круговом движении поверните направо: {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "На круговом движении развернитесь"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "На круговом движении развернитесь: {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "На круговом движении двигайтесь прямо"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "На круговом движении двигайтесь прямо: {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "Перестройтесь"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "Перестройтесь: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "Выезжайте на трассу"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "Выезжайте на трассу: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "Сверните на съезд"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "Сверните на съезд: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "Сверните на съезд {number}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "Сверните на съезд {number}: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "Держитесь левее"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "Держитесь левее: {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "Держитесь правее"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "Держитесь правее: {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "Продолжайте движение"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "Продолжайте движение: {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "В конце дороги поверните налево"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "В конце дороги поверните налево: {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "В конце дороги поверните направо"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "В конце дороги поверните направо: {road}"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "Маршрут не найден"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "Маршрут слишком длинный для сервера"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "Адрес сервера не использует шифрование"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "Сервер недоступен"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "Сервера по этому адресу больше нет"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "Сервер отказал этому приложению в доступе"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "Сервер перегружен. Повторите попытку позже."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "Сервер сообщил об ошибке ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "Стандартные"
+
+#~ msgid "From"
+#~ msgstr "Откуда"
+
+#~ msgid "Zoom"
+#~ msgstr "Масштаб"
+
+#~ msgid "Library"
+#~ msgstr "Библиотека"
+
+#~ msgid "Quiet"
+#~ msgstr "Спокойный"
+
+#~ msgid "To"
+#~ msgstr "Кому"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap видит, какие места вы просматриваете. Для классического стиля их видит OpenStreetMap Foundation"
+
+#~ msgid "Merge"
+#~ msgstr "Объединить"

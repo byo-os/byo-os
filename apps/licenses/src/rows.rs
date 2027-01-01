@@ -2,6 +2,7 @@
 
 use crate::catalog::{Catalog, Counts, Filter, License, Place};
 use crate::spdx::{Kind, kind_of};
+use byo_kit::tr;
 
 /// How many names there are until someone wants more
 const FEW: usize = 15;
@@ -43,10 +44,20 @@ pub fn rows(all: &Catalog, counts: &Counts, filter: &Filter, has_all_holders: bo
         depth: 0,
         is_chosen: false,
     };
-    rows.push(place(Place::Everything, "Everything", counts.everything, 0));
+    rows.push(place(
+        Place::Everything,
+        tr!("Everything"),
+        counts.everything,
+        0,
+    ));
     for (is_shipped, parent, label, count) in [
         (true, Place::Shipped, "BYO/OS", counts.shipped),
-        (false, Place::Computer, "This Computer", counts.computer),
+        (
+            false,
+            Place::Computer,
+            tr!("This Computer"),
+            counts.computer,
+        ),
     ] {
         let sources = counts.sources.iter();
         let sources = sources.filter(|(s, _)| s.is_shipped() == is_shipped);
@@ -65,7 +76,7 @@ pub fn rows(all: &Catalog, counts: &Counts, filter: &Filter, has_all_holders: bo
         depth,
     };
     if !counts.kinds.is_empty() {
-        rows.push(heading("Licenses"));
+        rows.push(heading(tr!("Licenses")));
     }
     let open = match &filter.license {
         Some(License::Kind(kind)) => Some(*kind),
@@ -90,7 +101,7 @@ pub fn rows(all: &Catalog, counts: &Counts, filter: &Filter, has_all_holders: bo
         }
     }
     if !counts.holders.is_empty() || filter.holder.is_some() {
-        rows.push(heading("Copyright holders"));
+        rows.push(heading(tr!("Copyright holders")));
     }
     let holder = |key: &str, count: usize| Row {
         what: What::Holder(key.to_owned()),
@@ -112,7 +123,7 @@ pub fn rows(all: &Catalog, counts: &Counts, filter: &Filter, has_all_holders: bo
     if counts.holders.len() > shown.len() {
         rows.push(Row {
             what: What::AllHolders,
-            label: "More…".to_owned(),
+            label: tr!("More…").to_owned(),
             count: Some(counts.holders.len() - shown.len()),
             depth: 1,
             is_chosen: false,
@@ -127,7 +138,7 @@ pub fn rows(all: &Catalog, counts: &Counts, filter: &Filter, has_all_holders: bo
         .collect();
     programs.sort_by(|a, b| byo_kit::find::compare_names(a.0, b.0));
     if !programs.is_empty() {
-        rows.push(heading("Used in"));
+        rows.push(heading(tr!("Used in")));
     }
     rows.extend(
         programs

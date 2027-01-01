@@ -1,0 +1,689 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "Không có gì để gửi."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "Các tệp này không có trên máy tính này."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "Văn bản quá dài. Trước tiên, hãy lưu thành tệp."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "Trước tiên, hãy trả lời câu hỏi kia."
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "Bất kỳ ai có liên kết đều có thể gửi tệp cho bạn trong {count} ngày. Các tệp được lưu vào thư mục tệp đã nhận của bạn."
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "Tạo liên kết để gửi tệp cho bạn?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "Bạn cần gì?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "tối đa {count} lần"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "Bất kỳ ai có liên kết đều có thể lấy nội dung này trong {count} ngày, {times}."
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "Bạn đang dùng dữ liệu di động."
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "Chỉ trong mạng này"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "Tạo liên kết"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "Không thể tạo liên kết"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "Có quá nhiều liên kết. Trước tiên, hãy dừng chia sẻ một liên kết."
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "Tệp cho bạn"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "Đang tải lên cho một liên kết"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "Liên kết chưa sẵn sàng."
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "Hiện không thể dùng liên kết"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "Liên kết để gửi tệp cho bạn đã sẵn sàng"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "Bất kỳ ai có liên kết đều có thể gửi tệp cho bạn bằng trình duyệt."
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "Bất kỳ ai có liên kết đều có thể mở bằng trình duyệt."
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "Liên kết chỉ hoạt động trong mạng này, khi máy tính này đang bật."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "Sao chép liên kết"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "Dừng chia sẻ"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "Ai đó"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "Truyền tệp"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "Tệp từ liên kết của bạn"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "{name} đã gửi nội dung không thể đọc được."
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "Đang đợi máy chủ"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "Không đủ dung lượng cho nội dung này trên máy chủ của bạn."
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "Liên kết đã hết hạn."
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "Máy chủ của bạn đã từ chối việc này."
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "Các tệp đang được thay đổi. Hãy thử lại sau khi hoàn tất."
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "Các tệp không còn tồn tại."
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "Không thể đọc các tệp: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "Không có gì bên trong có thể gửi được."
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "Nội dung này quá lớn cho một liên kết."
+
+#: services/transfer/src/links.rs
+msgid "There are too many files for a link."
+msgstr "Có quá nhiều tệp cho một liên kết."
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "Các tệp đã bị thay đổi. Hãy tạo liên kết mới."
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "Liên kết bị hỏng."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "Không thể đọc các tệp nữa."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "Không thể lưu các tệp: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "Không đủ dung lượng cho các tệp được gửi cho bạn."
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "Người khác không thể kết nối với máy tính này: {error}."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "Thiết bị này không còn ở gần."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There are too many files. Put them in a folder first."
+msgstr "Có quá nhiều tệp. Trước tiên, hãy đặt chúng vào một thư mục."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "Gửi đến “{device}” mà không mã hóa?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "Tính năng mã hóa đã tắt trong LocalSend trên thiết bị đó. Người khác trong mạng này có thể đọc nội dung bạn gửi."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "Vẫn gửi"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "Không có gì được gửi"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "Đến “{device}”"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "Đến “{device}” bằng LocalSend"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "Đang đợi “{device}” chấp nhận"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "“{device}” yêu cầu mã PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "“{device}” đã từ chối."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "Nhập mã PIN của “{device}”"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "LocalSend trên thiết bị đó chỉ nhận tệp khi có mã PIN."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "Mã PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "Nội dung đến từ LocalSend trên một thiết bị trong mạng này, thiết bị đó có thể dùng bất kỳ tên nào. Chỉ chấp nhận nếu bạn đang chờ nội dung này."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "Chấp nhận"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "Từ chối"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "Từ “{device}” bằng LocalSend"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "Văn bản từ {name}"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "Tệp từ {name}"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "Thiết bị kia đã dừng gửi."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "Không đủ dung lượng trên máy tính này."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "Không thể lưu các tệp: {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "Không thể đọc các tệp."
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "Không có tệp nào bên trong."
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend không thể gửi nhiều tệp như vậy cùng lúc. Trước tiên, hãy nén chúng."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "Thiết bị kia đang bận với các tệp khác."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "Thiết bị kia hiện không nhận gì."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "Thiết bị kia đã gặp sự cố."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "Thiết bị kia đã phản hồi bất thường."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "“{file}” đã thay đổi trong khi được gửi."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "Không thể đọc “{file}”."
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "Một tệp nhận được không giống với tệp đã gửi."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "Thiết bị kia không thể lưu một tệp."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "Thiết bị kia không trả lời."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "Đã mất kết nối."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "Thiết bị kia không khả dụng trong một tuần."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "Không có gì có thể gửi được."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "“{file}” không còn tồn tại."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "Bạn không có quyền đọc “{file}”."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "Không thể lưu các tệp trên thiết bị kia."
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "Mở liên kết"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Thiết bị này không còn được liên kết."
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "Không rõ các tệp này dùng để làm gì."
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "Thiết bị không xác định"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "{name} đã từ chối."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Đang đợi “{device}”, hiện ngoại tuyến"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "Đang đợi {name} chấp nhận"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "Đã tạm dừng trên “{device}”"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "Không đủ dung lượng trên “{device}”"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "Đã tạm dừng khi dùng dữ liệu di động. Chọn “Tiếp tục” để vẫn dùng dữ liệu di động."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "Đang đợi “{device}”"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "Không đủ dung lượng trên máy tính này"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "Không thể lưu các tệp."
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "Đến {name}"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "Từ {name}"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "So sánh số với “{device}”"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "Nếu thiết bị kia hiển thị số khác, đừng chấp nhận ở đó."
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "Hủy gửi"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "Liên kết từ {name}"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "Không thể gửi {count} mục."
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "Khách"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "Khách ({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} mục, {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "Người này không có trong danh bạ của bạn. Chỉ chấp nhận nếu thiết bị kia hiển thị cùng một số."
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "Được gửi từ “{device}”."
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "Luôn chấp nhận từ {name}"
+
+#. What was sent, on its own in a list, next to “a link” and “files”
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "văn bản"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "một liên kết"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "tệp"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} mục"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "Đang gửi văn bản"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "Đang gửi một liên kết"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "Đang gửi tệp"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "Đang gửi “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "Đang gửi {count} mục"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "Đã gửi văn bản"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "Đã gửi một liên kết"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "Đã gửi tệp"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "Đã gửi “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "Đã gửi {count} mục"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "Không thể gửi văn bản"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "Không thể gửi một liên kết"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "Không thể gửi tệp"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "Không thể gửi “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "Không thể gửi {count} mục"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "Đang nhận văn bản"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "Đang nhận một liên kết"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "Nhận tệp"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "Đang nhận “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "Đang nhận {count} mục"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "Không thể nhận văn bản"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "Không thể nhận một liên kết"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "Không thể nhận tệp"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "Không thể nhận “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "Không thể nhận {count} mục"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "Chấp nhận văn bản từ {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "Chấp nhận một liên kết từ {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "Chấp nhận tệp từ {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "Chấp nhận “{name}” từ {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "Chấp nhận {count} mục từ {from}?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "“{name}” nằm trong “{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "{count} mục nằm trong “{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "Các tệp nằm trong “{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "{from} đã gửi “{name}” vào “{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "{from} đã gửi {count} mục vào “{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "{from} đã gửi tệp vào “{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "Tạo liên kết đến “{name}”?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "Tạo liên kết đến {count} mục?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "Tạo liên kết đến văn bản này?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "Liên kết đến “{name}” đã sẵn sàng"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "Liên kết đến {count} mục đã sẵn sàng"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "Liên kết đến văn bản của bạn đã sẵn sàng"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "Không thể đọc {count} mục nên các mục đó không được gửi."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "Quá nhiều tệp cho một liên kết."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "Có quá nhiều tệp. Trước tiên, hãy đặt chúng vào một thư mục."

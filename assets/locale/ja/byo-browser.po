@@ -1,0 +1,424 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "ブラウザ"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "{site}のパスワードは保存されていません"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "先にユーザー名かパスワードの入力欄を選択してください"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "ウェブサイトを開く"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "{engine}で検索"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "ブラウザエンジンが何度もクラッシュしました。"
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "ウェブページと画像"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "「{name}」をアプリとしてインストールしました"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "取り除くには、アプリを開いて次のメニューを選択してください：ファイル＞アプリを取り除く…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "アプリをインストールできません：{error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "パスワードサービスは利用できません"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "新規プライベートウィンドウ"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "場所を開く…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "ファイルを開く…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "閉じたタブをもう一度開く"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "アプリとしてインストール…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "ペーストしてスタイルを合わせる"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "パスワードを入力…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "ページを再読み込み"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "強制的に再読み込み"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "読み込みを停止"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "タブをサイドバーに表示"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "タブをミュート"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "ページのソースを表示"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "履歴"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "すべての履歴を表示"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "前回のタブをもう一度開く"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "履歴を消去"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "このページをブックマークに追加"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "前のタブを表示"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "次のタブを表示"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "すべてのタブを表示"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "タブを固定"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "戻る/進む"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "ブックマークを取り除く"
+
+#. The verb, on a button: bookmark this page
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "ブックマークに追加"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "プライベート：検索またはアドレスを入力"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "検索またはアドレスを入力"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "ページ内を検索"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "見つかりません"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} / {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "ページを表示できません"
+
+#. The title of an empty tab in a private window
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "プライベート"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "履歴とCookieは保存されません。ただし、ウェブサイト、勤務先、インターネットプロバイダーは閲覧内容を把握できます。"
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "ブックマークとよく見るウェブサイトがここに表示されます"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "よく見るサイト"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "前回の{count}個のタブをもう一度開く"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "履歴"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "履歴が見つかりません"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "アプリとしてインストール"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "{site}を確認中…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "このアプリはすでにインストールされています。名前、アイコンなどの情報がアップデートされます。"
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "アプリには専用のウィンドウとアイコンが付きます。"
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "このウェブサイトはアプリ向けに作られていませんが、専用のウィンドウとアイコンを付けることができます。"
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "アプリはブラウザとデータを共有しないため、もう一度サインインが必要になることがあります。"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "リンクを新規タブで開く"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "リンクを新規ウィンドウで開く"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "リンクをプライベートウィンドウで開く"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "リンクをコピー"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "リンク先を別名で保存…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "画像を新規タブで開く"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "画像を別名で保存…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "画像をコピー"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "ミュートを解除"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "繰り返しを停止"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "繰り返し"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "コントロールを非表示"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "コントロールを表示"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "新規タブで開く"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "「{words}」をウェブで検索"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "選択部分を調べる"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "読み上げを開始"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "読み上げを停止"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "音声入力を開始"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "新規タブ"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "前回のタブ"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "ホームページ"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "デスクトップに合わせる"
+
+#. The ordinary look of the browser, next to “Match the desktop”
+#: apps/browser/src/settings.rs
+msgctxt "look"
+msgid "Standard"
+msgstr "標準"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "ページを動かす"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "矢印を表示"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "起動時に開くもの"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "タブをサイドバーに表示"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "スワイプで戻る/進む"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "ダウンロードの保存先"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "ダウンロードフォルダー"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "検索"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "検索エンジン"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "検索候補を表示"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "入力した内容を検索エンジンに送信します"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "ウェブサイト"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "ポップアップウィンドウをブロック"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "JavaScriptを有効にする"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "オフにすると、多くのウェブサイトが動作しません"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "ボタンとテキスト入力欄"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "ウェブサイトがテーマを検出できるようにします（プライベートウィンドウを除く）"
+
+#~ msgid "Standard"
+#~ msgstr "標準"

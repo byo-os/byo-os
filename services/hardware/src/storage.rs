@@ -71,7 +71,8 @@ fn show(disks: Vec<Disk>) -> Vec<Shown> {
             val(
                 "name",
                 if is_system {
-                    "System".to_owned()
+                    // Translators: The disk with the system on it
+                    byo_kit::trc!("disk", "System").to_owned()
                 } else {
                     clean(name, 100)
                 },

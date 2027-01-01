@@ -1,0 +1,675 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Black"
+msgstr "שחור"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Nothing at all. It uses the least energy."
+msgstr "שום דבר. זה צורך הכי פחות אנרגיה."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Clock"
+msgstr "שעון"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The time and the day, which wander around slowly."
+msgstr "השעה והיום, משוטטים להם לאט."
+
+#. The text that a screen saver shows. A noun
+#: libs/scenes/src/savers/basics.rs
+msgid "Message"
+msgstr "הודעה"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Your own words, as letters that wave."
+msgstr "המילים שלכם, באותיות מתנופפות."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The pictures of a folder, or our wallpapers."
+msgstr "התמונות מתיקייה, או תמונות הרקע שלנו."
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Into the Corner"
+msgstr "היישר לפינה"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Our logo goes from edge to edge. Will it hit the corner?"
+msgstr "הלוגו שלנו נע מקצה לקצה. האם הוא יפגע בפינה?"
+
+#. The northern lights, a screen saver
+#: libs/scenes/src/savers/calm.rs
+msgid "Aurora"
+msgstr "זוהר קוטב"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Northern lights above quiet mountains."
+msgstr "זוהר הצפון מעל הרים שקטים."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drift"
+msgstr "סחף"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of soft strokes that turn with a wind nobody feels."
+msgstr "אלפי משיכות מכחול רכות שמסתובבות ברוח שאף אחד לא מרגיש."
+
+#. The name of a screen saver that writes this word
+#: libs/scenes/src/savers/calm.rs
+msgid "Hello"
+msgstr "שלום"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A friendly word in many languages, written by hand."
+msgstr "מילה ידידותית בשפות רבות, בכתב יד."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Aquarium"
+msgstr "אקווריום"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Fish that never need to be fed."
+msgstr "דגים שאף פעם לא צריך להאכיל."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lava Lamp"
+msgstr "מנורת לבה"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Warm wax that goes up and comes down again."
+msgstr "שעווה חמה שעולה ויורדת שוב."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City Night"
+msgstr "לילה בעיר"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights go on and off behind windows, and sometimes a star falls."
+msgstr "אורות נדלקים ונכבים מאחורי חלונות, ולפעמים נופל כוכב."
+
+#. Driving a car into the sunset
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/walls/fun.rs
+msgid "Sunset Drive"
+msgstr "נסיעה אל השקיעה"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A road that never ends, in a summer that never was."
+msgstr "כביש שלא נגמר, בקיץ שמעולם לא היה."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Rainy Window"
+msgstr "חלון גשום"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drops run down in front of your wallpaper."
+msgstr "טיפות זולגות מול תמונת הרקע שלכם."
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Slime Mold"
+msgstr "עובש רירי"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr "אלפי יצורים קטנטנים שמחפשים זה את זה וסוללים דרכים."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Starfield"
+msgstr "שדה כוכבים"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Through space, with more and more speed."
+msgstr "דרך החלל, מהר יותר ויותר."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Tangled Lines"
+msgstr "קווים סבוכים"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes of a few lines that leave echoes behind."
+msgstr "צורות של כמה קווים שמשאירות אחריהן הדים."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Curves"
+msgstr "עקומות"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The same with bends instead of corners."
+msgstr "אותו הדבר, עם עיקולים במקום פינות."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Flying Logos"
+msgstr "לוגואים מעופפים"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Our letters come out of the dark and fly past."
+msgstr "האותיות שלנו מגיחות מהחושך וחולפות על פניכם."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Soap Bubbles"
+msgstr "בועות סבון"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bubbles float in front of your wallpaper."
+msgstr "בועות מרחפות מול תמונת הרקע שלכם."
+
+#. The name of a screen saver
+#: libs/scenes/src/savers/classics.rs
+msgid "Flurry"
+msgstr "מערבולת"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams of light that turn around each other."
+msgstr "זרמי אור שמתפתלים זה סביב זה."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Glyph Rain"
+msgstr "גשם של תווים"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Green characters fall. You know the movie."
+msgstr "תווים ירוקים נופלים. אתם מכירים את הסרט."
+
+#. The name of a screen saver: Conway’s Game of Life
+#: libs/scenes/src/savers/classics.rs
+msgid "Life"
+msgstr "החיים"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Cells that are born and die, after three simple rules."
+msgstr "תאים שנולדים ומתים לפי שלושה כללים פשוטים."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Strange Attractor"
+msgstr "מושך מוזר"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Chaos with a shape, made of millions of points."
+msgstr "כאוס עם צורה, ממיליוני נקודות."
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Fireworks"
+msgstr "זיקוקים"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Above a lake, without the noise."
+msgstr "מעל אגם, בלי הרעש."
+
+#. A screen saver with jumping cards, as at the end of a card game
+#: libs/scenes/src/savers/classics.rs
+msgid "You Won"
+msgstr "ניצחתם"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The best part of a card game, without having to play it."
+msgstr "החלק הכי טוב במשחק קלפים, בלי שצריך לשחק."
+
+#. The name of a screen saver with pipes
+#: libs/scenes/src/savers/depth.rs
+msgid "Plumbing"
+msgstr "אינסטלציה"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Pipes that grow until there is no space left."
+msgstr "צינורות שגדלים עד שנגמר המקום."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick Maze"
+msgstr "מבוך לבנים"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Somebody looks for the way out. Don’t touch the gray stones."
+msgstr "מישהו מחפש את היציאה. לא לגעת באבנים האפורות."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Flower Box"
+msgstr "קופסת פרחים"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "A cube that would rather be a ball, or a flower."
+msgstr "קובייה שהייתה מעדיפה להיות כדור, או פרח."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Solid Logo"
+msgstr "לוגו יצוק"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Our letters in shiny metal."
+msgstr "האותיות שלנו במתכת מבריקה."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Checkered Ball"
+msgstr "כדור משובץ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "The ball that once showed what a home computer could do."
+msgstr "הכדור שהראה פעם מה מחשב ביתי מסוגל לעשות."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons"
+msgstr "סרטים"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons of colored silk that fly through the dark."
+msgstr "סרטי משי צבעוניים שעפים בחושך."
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Painted Wings"
+msgstr "כנפיים מצוירות"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turning sheets of color, as on the workstations of the nineties."
+msgstr "יריעות צבע מסתובבות, כמו בתחנות העבודה של שנות התשעים."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Winged Breakfast"
+msgstr "ארוחת בוקר מכונפת"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "It is the most important meal of the day, and it is leaving."
+msgstr "זו הארוחה החשובה ביותר ביום, והיא עפה לה."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Counting Sheep"
+msgstr "סופרים כבשים"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your computer tries to fall asleep."
+msgstr "המחשב שלכם מנסה להירדם."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Museum of Crashes"
+msgstr "מוזיאון הקריסות"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "How computers of all times said sorry. Nothing is broken, really."
+msgstr "איך מחשבים מכל הזמנים ביקשו סליחה. שום דבר לא התקלקל, באמת."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand Clock"
+msgstr "שעון חול"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand falls, and becomes the time."
+msgstr "חול נופל, והופך לשעה."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Black Hole"
+msgstr "חור שחור"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Bends light, and eats an office chair from time to time."
+msgstr "מכופף אור, ומדי פעם בולע כיסא משרדי."
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Melting Screen"
+msgstr "מסך נמס"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your wallpaper gets too warm."
+msgstr "לתמונת הרקע שלכם נעשה חם מדי."
+
+#: libs/scenes/src/savers.rs
+msgctxt "screen savers"
+msgid "Basic"
+msgstr "בסיסיים"
+
+#. A group of screen savers as they were in the past
+#: libs/scenes/src/savers.rs
+msgid "Classics"
+msgstr "קלאסיקות"
+
+#: libs/scenes/src/savers.rs
+msgctxt "mood"
+msgid "Calm"
+msgstr "רגועים"
+
+#: libs/scenes/src/savers.rs
+#: libs/scenes/src/walls.rs
+msgid "Playful"
+msgstr "שובבים"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Stacked Letters"
+msgstr "אותיות בערימה"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Neon Sign"
+msgstr "שלט ניאון"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Blueprint"
+msgstr "שרטוט"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Echo"
+msgstr "הד"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Glass Letters"
+msgstr "אותיות זכוכית"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Terminal Prompt"
+msgstr "שורת פקודה"
+
+#. The name of an abstract wallpaper
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom"
+msgstr "פריחה"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom, Rose"
+msgstr "פריחה, ורוד"
+
+#. A wallpaper with long, smooth waves like those of the sea
+#: libs/scenes/src/walls/art.rs
+msgid "Swell"
+msgstr "גלי ים"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Swell, Sea"
+msgstr "אדוות, ים"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin"
+msgstr "סאטן"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin, Graphite"
+msgstr "סאטן, גרפיט"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Soft Colors"
+msgstr "צבעים רכים"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets"
+msgstr "פאות"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets, Ice"
+msgstr "פאות, קרח"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Contour Lines"
+msgstr "קווי גובה"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Marbled Ink"
+msgstr "דיו משויש"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Halftone"
+msgstr "רשת נקודות"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper"
+msgstr "מגזרות נייר"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper, Sage"
+msgstr "מגזרות נייר, מרווה"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua"
+msgstr "אקווה"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua, Graphite"
+msgstr "אקווה, גרפיט"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Afterglow"
+msgstr "דמדומים"
+
+#. A wallpaper that looks like glazed ceramics
+#: libs/scenes/src/walls/art.rs
+msgid "Glazed"
+msgstr "זיגוג"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Orbits"
+msgstr "מסלולים"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Green Hill"
+msgstr "גבעה ירוקה"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Clouds"
+msgstr "עננים"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Mirror Spheres"
+msgstr "כדורי מראה"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Misty Ridges"
+msgstr "רכסים בערפל"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Dunes"
+msgstr "דיונות"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Northern Lights"
+msgstr "זוהר הצפון"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Ringed Planet"
+msgstr "כוכב לכת עם טבעות"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Good Grazing"
+msgstr "מרעה משובח"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sky Whale"
+msgstr "לווייתן בשמיים"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Night Shift"
+msgstr "משמרת לילה"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Arcade Carpet"
+msgstr "שטיח של אולם משחקים"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Cup"
+msgstr "כוס נייר"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Saturday Morning"
+msgstr "שבת בבוקר"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Bath Time"
+msgstr "זמן אמבטיה"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Cat Among the Stars"
+msgstr "חתול בין הכוכבים"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Somewhere Beyond Mars"
+msgstr "אי שם מעבר למאדים"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Everything Is Fine"
+msgstr "הכול בסדר"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Planes"
+msgstr "מטוסי נייר"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "No Connection"
+msgstr "אין חיבור"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Windows All the Way Down"
+msgstr "חלונות עד הסוף"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sleepy Moon"
+msgstr "ירח מנומנם"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Desktop Gray"
+msgstr "שולחן עבודה אפור"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Fish Scales"
+msgstr "קשקשי דג"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Small Bricks"
+msgstr "לבנים קטנות"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Clover"
+msgstr "תלתן"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Happy Machines"
+msgstr "מכונות שמחות"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Confetti"
+msgstr "קונפטי"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Poppies"
+msgstr "פרגים"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Flannel"
+msgstr "פלנל"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tartan"
+msgstr "טרטאן"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Castle Wall"
+msgstr "חומת טירה"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Zigzag"
+msgstr "זיגזג"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Argyle"
+msgstr "ארגייל"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Thatch"
+msgstr "סכך"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Houndstooth"
+msgstr "פפיטה"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Rivets"
+msgstr "מסמרות כחולות"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tumbling Blocks"
+msgstr "קוביות מתגלגלות"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Pool Water"
+msgstr "מי בריכה"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Carved Stone"
+msgstr "אבן מגולפת"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lattice"
+msgstr "סבכה"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Root Weave"
+msgstr "אריגת שורש"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Corduroy"
+msgstr "קורדרוי"
+
+#. A wallpaper that looks like wool
+#: libs/scenes/src/walls/tiles.rs
+msgid "Knitted"
+msgstr "סריגה"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Water Drops"
+msgstr "טיפות מים"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Rice Paper"
+msgstr "נייר אורז"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Granite"
+msgstr "גרניט"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Brushed Slate"
+msgstr "צפחה מוברשת"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Yellow Tabs"
+msgstr "כרטיסיות צהובות"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Terrazzo"
+msgstr "טרצו"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Waves"
+msgstr "גלים כחולים"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Ten Print"
+msgstr "10 PRINT"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Round Tracks"
+msgstr "מסלולים עגולים"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tiny Letters"
+msgstr "אותיות זעירות"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lost Pointers"
+msgstr "מצביעים אבודים"
+
+#. An adjective: abstract wallpapers
+#: libs/scenes/src/walls.rs
+msgid "Abstract"
+msgstr "מופשט"
+
+#: libs/scenes/src/walls.rs
+msgid "Scenes"
+msgstr "סצנות"
+
+#: libs/scenes/src/walls.rs
+msgid "Patterns"
+msgstr "דוגמאות"
+
+#~ msgid "Basic"
+#~ msgstr "בסיסי"
+
+#~ msgid "Calm"
+#~ msgstr "רגוע"

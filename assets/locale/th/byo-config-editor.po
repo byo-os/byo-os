@@ -1,0 +1,2478 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/config-editor/src/domain.rs
+msgid "Enter a name"
+msgstr "ป้อนชื่อ"
+
+#: apps/config-editor/src/domain.rs
+msgid "Names can’t contain line breaks"
+msgstr "ชื่อต้องไม่มีการขึ้นบรรทัดใหม่"
+
+#: apps/config-editor/src/domain.rs
+msgid "Names can only contain a–z, 0–9, -, _ and ."
+msgstr "ชื่อใช้ได้เฉพาะ a–z, 0–9, -, _ และ ."
+
+#. Adds a value that is text
+#: apps/config-editor/src/draw.rs
+msgid "Text…"
+msgstr "ข้อความ…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Number…"
+msgstr "ตัวเลข…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Boolean…"
+msgstr "บูลีน…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Date…"
+msgstr "วันที่…"
+
+#: apps/config-editor/src/draw.rs
+msgid "List…"
+msgstr "รายการ…"
+
+#. Adds a kind of value: names with values
+#: apps/config-editor/src/draw.rs
+msgid "Table…"
+msgstr "ตาราง…"
+
+#: apps/config-editor/src/draw.rs
+msgid "New Domain…"
+msgstr "โดเมนใหม่…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Open in Text Editor"
+msgstr "เปิดในตัวแก้ไขข้อความ"
+
+#: apps/config-editor/src/draw.rs
+msgid "Edit Value…"
+msgstr "แก้ไขค่า…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Remove or Reset"
+msgstr "เอาออกหรือรีเซ็ต"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy Value"
+msgstr "คัดลอกค่า"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy Path"
+msgstr "คัดลอกเส้นทาง"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy as Command"
+msgstr "คัดลอกเป็นคำสั่ง"
+
+#: apps/config-editor/src/draw.rs
+msgid "Restore Defaults for Domain"
+msgstr "คืนค่าเริ่มต้นของโดเมน"
+
+#. A button that goes to the folder above
+#: apps/config-editor/src/draw.rs
+msgid "Up"
+msgstr "ขึ้น"
+
+#: apps/config-editor/src/draw.rs
+msgid "Go to Address…"
+msgstr "ไปที่ที่อยู่…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Show Only Changed Settings"
+msgstr "แสดงเฉพาะการตั้งค่าที่เปลี่ยน"
+
+#: apps/config-editor/src/draw.rs
+msgid "Example: appearance.accent"
+msgstr "เช่น appearance.accent"
+
+#: apps/config-editor/src/draw.rs
+msgid "Undo and Redo"
+msgstr "เลิกทำและทำกลับมาใหม่"
+
+#. A key is the name of a setting in a file
+#: apps/config-editor/src/draw.rs
+#: apps/config-editor/src/sheet.rs
+msgid "New Key"
+msgstr "คีย์ใหม่"
+
+#: apps/config-editor/src/draw.rs
+msgid "Show {count} Result"
+msgid_plural "Show {count} Results"
+msgstr[0] "แสดงผลลัพธ์ {count} รายการ"
+
+#: apps/config-editor/src/draw.rs
+msgid "This file contains an error. The previous settings are used until it’s corrected."
+msgstr "ไฟล์นี้มีข้อผิดพลาด ระบบจะใช้การตั้งค่าก่อนหน้าจนกว่าจะแก้ไขให้ถูกต้อง"
+
+#: apps/config-editor/src/draw.rs
+msgid "Open File"
+msgstr "เปิดไฟล์"
+
+#: apps/config-editor/src/draw.rs
+msgid "Settings aren’t available because byo-settings isn’t running."
+msgstr "การตั้งค่าใช้งานไม่ได้เนื่องจาก byo-settings ไม่ได้ทำงานอยู่"
+
+#: apps/config-editor/src/draw.rs
+msgid "No changed settings"
+msgstr "ไม่มีการตั้งค่าที่เปลี่ยน"
+
+#: apps/config-editor/src/draw.rs
+msgid "No keys"
+msgstr "ไม่มีคีย์"
+
+#. Column with the values of settings
+#: apps/config-editor/src/draw.rs
+msgid "Data"
+msgstr "ข้อมูล"
+
+#: apps/config-editor/src/draw.rs
+msgid "Restore Default"
+msgstr "คืนค่าเริ่มต้น"
+
+#: apps/config-editor/src/draw.rs
+msgid "Settings of another app"
+msgstr "การตั้งค่าของแอปอื่น"
+
+#: apps/config-editor/src/draw.rs
+msgid "No changes"
+msgstr "ไม่มีการเปลี่ยนแปลง"
+
+#: apps/config-editor/src/draw.rs
+msgid "No default"
+msgstr "ไม่มีค่าเริ่มต้น"
+
+#. A default value, as in “Default: empty”
+#: apps/config-editor/src/draw.rs
+msgctxt "value"
+msgid "empty"
+msgstr "ว่าง"
+
+#. “global” is the name of a domain and stays as it is
+#: apps/config-editor/src/draw.rs
+msgid "Default: {value}, from “global”"
+msgstr "ค่าเริ่มต้น: {value} จาก “global”"
+
+#: apps/config-editor/src/draw.rs
+msgid "Default: {value}"
+msgstr "ค่าเริ่มต้น: {value}"
+
+#. “global” is the name of a domain and stays as it is
+#: apps/config-editor/src/draw.rs
+msgid "Default value, from “global”"
+msgstr "ค่าเริ่มต้นจาก “global”"
+
+#: apps/config-editor/src/draw.rs
+msgid "Default value"
+msgstr "ค่าเริ่มต้น"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "ผลลัพธ์ {count} รายการ"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} key, {changed, number} changed"
+msgid_plural "{count} keys, {changed, number} changed"
+msgstr[0] "{count} คีย์ เปลี่ยนแล้ว {changed, number}"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} folder, {changed, number} changed"
+msgid_plural "{count} folders, {changed, number} changed"
+msgstr[0] "{count} โฟลเดอร์ เปลี่ยนแล้ว {changed, number}"
+
+#: apps/config-editor/src/draw.rs
+msgid "Only changed settings are shown"
+msgstr "แสดงเฉพาะการตั้งค่าที่เปลี่ยน"
+
+#: apps/config-editor/src/known.rs
+msgid "Agents"
+msgstr "เอเจนต์"
+
+#: apps/config-editor/src/known.rs
+msgid "Colors, sizes and icons"
+msgstr "สี ขนาด และไอคอน"
+
+#: apps/config-editor/src/known.rs
+msgid "Audio Recorder"
+msgstr "เครื่องบันทึกเสียง"
+
+#: apps/config-editor/src/known.rs
+msgid "Backups"
+msgstr "ข้อมูลสำรอง"
+
+#: apps/config-editor/src/known.rs
+msgid "Browser"
+msgstr "เบราว์เซอร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Calendars"
+msgstr "ปฏิทิน"
+
+#: apps/config-editor/src/known.rs
+msgid "Camera"
+msgstr "กล้อง"
+
+#: apps/config-editor/src/known.rs
+msgid "Screenshots and screen recordings"
+msgstr "ภาพหน้าจอและการบันทึกหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Clipboard history"
+msgstr "ประวัติคลิปบอร์ด"
+
+#: apps/config-editor/src/known.rs
+msgid "Color Meter"
+msgstr "เครื่องวัดสี"
+
+#: apps/config-editor/src/known.rs
+msgid "Command palette"
+msgstr "แผงคำสั่ง"
+
+#: apps/config-editor/src/known.rs
+msgid "Contacts"
+msgstr "รายชื่อติดต่อ"
+
+#: apps/config-editor/src/known.rs
+msgid "Containers"
+msgstr "คอนเทนเนอร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Wallpaper and files on the desktop"
+msgstr "ภาพพื้นหลังและไฟล์บนเดสก์ท็อป"
+
+#: apps/config-editor/src/known.rs
+msgid "Keyboard and pointer of other devices"
+msgstr "แป้นพิมพ์และตัวชี้ของอุปกรณ์เครื่องอื่น"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictation"
+msgstr "การป้อนตามคำบอก"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictionary"
+msgstr "พจนานุกรม"
+
+#: apps/config-editor/src/known.rs
+msgid "Disk Usage"
+msgstr "การใช้ดิสก์"
+
+#: apps/config-editor/src/known.rs
+msgid "Display scale"
+msgstr "อัตราส่วนการแสดงผล"
+
+#: apps/config-editor/src/known.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/config-editor/src/known.rs
+msgid "Text files"
+msgstr "ไฟล์ข้อความ"
+
+#: apps/config-editor/src/known.rs
+msgid "Fonts"
+msgstr "ฟอนต์"
+
+#: apps/config-editor/src/known.rs
+msgid "Fallback for all domains"
+msgstr "ค่าสำรองสำหรับทุกโดเมน"
+
+#: apps/config-editor/src/known.rs
+msgid "Home screen of a phone"
+msgstr "หน้าจอโฮมของโทรศัพท์"
+
+#: apps/config-editor/src/known.rs
+msgid "Input methods"
+msgstr "วิธีป้อนข้อมูล"
+
+#: apps/config-editor/src/known.rs
+msgid "On-screen keyboard"
+msgstr "แป้นพิมพ์บนหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Keyboard shortcuts"
+msgstr "ปุ่มลัด"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu with all apps"
+msgstr "เมนูที่มีแอปทั้งหมด"
+
+#. What is shown while the screen is locked. A noun
+#: apps/config-editor/src/known.rs
+msgid "Lock screen"
+msgstr "หน้าจอล็อก"
+
+#: apps/config-editor/src/known.rs
+msgid "Virtual Machines"
+msgstr "เครื่องเสมือน"
+
+#: apps/config-editor/src/known.rs
+msgid "Mail"
+msgstr "เมล"
+
+#: apps/config-editor/src/known.rs
+msgid "Maps"
+msgstr "แผนที่"
+
+#: apps/config-editor/src/known.rs
+msgid "Minefield"
+msgstr "ทุ่งระเบิด"
+
+#: apps/config-editor/src/known.rs
+msgid "Audio Mixer"
+msgstr "มิกเซอร์เสียง"
+
+#: apps/config-editor/src/known.rs
+msgid "Notes"
+msgstr "โน้ต"
+
+#: apps/config-editor/src/known.rs
+msgid "This app"
+msgstr "แอปนี้"
+
+#: apps/config-editor/src/known.rs
+msgid "Paint"
+msgstr "วาดภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu bar"
+msgstr "แถบเมนู"
+
+#: apps/config-editor/src/known.rs
+msgid "Passwords"
+msgstr "รหัสผ่าน"
+
+#: apps/config-editor/src/known.rs
+msgid "Photos"
+msgstr "รูปภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "Videos and music"
+msgstr "วิดีโอและเพลง"
+
+#. The name of the app for feeds and books, not a person
+#: apps/config-editor/src/known.rs
+msgid "Reader"
+msgstr "ตัวอ่าน"
+
+#: apps/config-editor/src/known.rs
+msgid "Formats of dates, times and units"
+msgstr "รูปแบบของวันที่ เวลา และหน่วย"
+
+#: apps/config-editor/src/known.rs
+msgid "Reminders"
+msgstr "เตือนความจำ"
+
+#: apps/config-editor/src/known.rs
+msgid "Remote Desktop"
+msgstr "เดสก์ท็อประยะไกล"
+
+#: apps/config-editor/src/known.rs
+msgid "Screen saver and sleep"
+msgstr "ภาพพักหน้าจอและการพักเครื่อง"
+
+#: apps/config-editor/src/known.rs
+msgid "File search"
+msgstr "การค้นหาไฟล์"
+
+#. Settings of the menu Share, which sends files and links to apps and people
+#: apps/config-editor/src/known.rs
+msgid "Sharing"
+msgstr "การแชร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Shelf"
+msgstr "ชั้นพัก"
+
+#: apps/config-editor/src/known.rs
+msgid "Sidebars of apps"
+msgstr "แถบด้านข้างของแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "Solitaire"
+msgstr "โซลิแทร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Spoken text"
+msgstr "การอ่านข้อความออกเสียง"
+
+#: apps/config-editor/src/known.rs
+msgid "Stocks"
+msgstr "หุ้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Task Manager"
+msgstr "ตัวจัดการงาน"
+
+#: apps/config-editor/src/known.rs
+msgid "Terminal"
+msgstr "เทอร์มินัล"
+
+#: apps/config-editor/src/known.rs
+msgid "Text fields"
+msgstr "ช่องข้อความ"
+
+#: apps/config-editor/src/known.rs
+msgid "Shared between my devices"
+msgstr "แชร์ระหว่างอุปกรณ์ของฉัน"
+
+#: apps/config-editor/src/known.rs
+msgid "Customized toolbars"
+msgstr "แถบเครื่องมือที่กำหนดเอง"
+
+#: apps/config-editor/src/known.rs
+msgid "Torrents"
+msgstr "ทอร์เรนต์"
+
+#: apps/config-editor/src/known.rs
+msgid "Trackpad"
+msgstr "แทร็คแพด"
+
+#: apps/config-editor/src/known.rs
+msgid "Video Editor"
+msgstr "ตัวตัดต่อวิดีโอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Images and PDFs"
+msgstr "รูปภาพและ PDF"
+
+#: apps/config-editor/src/known.rs
+msgid "Online wallpapers"
+msgstr "ภาพพื้นหลังออนไลน์"
+
+#: apps/config-editor/src/known.rs
+msgid "Weather"
+msgstr "สภาพอากาศ"
+
+#: apps/config-editor/src/known.rs
+msgid "Window frames and buttons"
+msgstr "กรอบและปุ่มหน้าต่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "Windows programs"
+msgstr "โปรแกรม Windows"
+
+#: apps/config-editor/src/known.rs
+msgid "Writing Tools"
+msgstr "เครื่องมือการเขียน"
+
+#: apps/config-editor/src/known.rs
+msgid "The agent for new sessions. If empty, the one from the last session."
+msgstr "เอเจนต์สำหรับเซสชันใหม่ หากเว้นว่างไว้ จะใช้เอเจนต์จากเซสชันล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for new sessions. If empty, the one from the last session."
+msgstr "โฟลเดอร์สำหรับเซสชันใหม่ หากเว้นว่างไว้ จะใช้โฟลเดอร์จากเซสชันล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the agent’s thoughts."
+msgstr "แสดงความคิดของเอเจนต์"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a notification when an agent is done or needs a response and its session isn’t visible."
+msgstr "แสดงการแจ้งเตือนเมื่อเอเจนต์ทำเสร็จหรือต้องการคำตอบ และไม่ได้แสดงเซสชันนั้นอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "Dark or light appearance."
+msgstr "รูปลักษณ์แบบมืดหรือสว่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colors."
+msgstr "สีของส่วนที่เลือกและตัวควบคุมที่สำคัญในรูปแบบ #rrggbb หากใช้ “multicolor” จะเป็นสีน้ำเงิน และแอปกับไอคอนจะใช้สีของตัวเอง"
+
+#: apps/config-editor/src/known.rs
+msgid "Let apps have their own accent colors. With “multicolor”, they do until you choose an accent color, and with “auto”, the theme decides about that."
+msgstr "ให้แอปมีสีเน้นของตัวเอง หากใช้ “multicolor” แอปจะใช้สีของตัวเองจนกว่าคุณจะเลือกสีเน้น และหากใช้ “auto” ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether icons in toolbars have their own colors or the accent color. With “auto”, they have the accent color if you choose one."
+msgstr "ไอคอนในแถบเครื่องมือจะใช้สีของตัวเองหรือสีเน้น หากใช้ “auto” จะใช้สีเน้นเมื่อคุณเลือกสีเน้นไว้"
+
+#: apps/config-editor/src/known.rs
+msgid "With “high”, lines and text stand out more."
+msgstr "หากใช้ “high” เส้นและข้อความจะเด่นชัดขึ้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Reduce animations to a minimum."
+msgstr "ลดภาพเคลื่อนไหวให้เหลือน้อยที่สุด"
+
+#: apps/config-editor/src/known.rs
+msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
+msgstr "แสดงทุกอย่างแบบเดสก์ท็อปหรือแบบโทรศัพท์ หากใช้ “auto” จะขึ้นอยู่กับขนาดหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale of all text, such as 1.2."
+msgstr "อัตราส่วนของข้อความทั้งหมด เช่น 1.2"
+
+#: apps/config-editor/src/known.rs
+msgid "The icons of apps, files and folders: the name of a folder in “icons” in the data folders."
+msgstr "ไอคอนของแอป ไฟล์ และโฟลเดอร์: ชื่อของโฟลเดอร์ใน “icons” ในโฟลเดอร์ข้อมูล"
+
+#: apps/config-editor/src/known.rs
+msgid "The shape of the tiles behind icons of apps. With “none”, there are no tiles. If empty, the theme decides."
+msgstr "รูปทรงของแผ่นพื้นหลังไอคอนแอป หากใช้ “none” จะไม่มีแผ่นพื้นหลัง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of these tiles, as #rrggbb. With “auto”, it fits the icon."
+msgstr "สีของแผ่นพื้นหลังเหล่านี้ในรูปแบบ #rrggbb หากใช้ “auto” จะเข้ากับไอคอน"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether these tiles have light, shadows and edges. If empty, the theme decides."
+msgstr "แผ่นพื้นหลังเหล่านี้จะมีแสง เงา และขอบหรือไม่ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The icons in toolbars, buttons and sidebars. With “NudgeMonochrome”, they have the color of the text."
+msgstr "ไอคอนในแถบเครื่องมือ ปุ่ม และแถบด้านข้าง หากใช้ “NudgeMonochrome” จะมีสีเดียวกับข้อความ"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale of the pointer, up to 4."
+msgstr "อัตราส่วนของตัวชี้ สูงสุด 4"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of the pointer, as #rrggbb. If empty, it’s black."
+msgstr "สีของตัวชี้ในรูปแบบ #rrggbb หากเว้นว่างไว้ จะเป็นสีดำ"
+
+#: apps/config-editor/src/known.rs
+msgid "With “off”, shaking the pointer doesn’t make it larger."
+msgstr "หากใช้ “off” การเขย่าตัวชี้จะไม่ทำให้ตัวชี้ใหญ่ขึ้น"
+
+#: apps/config-editor/src/known.rs
+msgid "With “system”, the pointers of the system’s theme are used."
+msgstr "หากใช้ “system” จะใช้ตัวชี้จากธีมของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "หากใช้ “off” ตัวอักษรจะวาดด้วยพิกเซลเต็ม หากใช้ “subpixel” ตัวอักษรจะใช้แถบสีแดง เขียว และน้ำเงินของ LCD หากไม่มีสิ่งใดวาดด้วย GPU ส่วนตัวเลข เช่น “18” คือขนาดเป็นพิกเซลที่ตัวอักษรจะเริ่มเรียบเนียน"
+
+#: apps/config-editor/src/known.rs
+msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
+msgstr "ธีม: ชื่อของไฟล์ใน “byo-os/themes” ในโฟลเดอร์ข้อมูล หากเว้นว่างไว้ จะใช้รูปลักษณ์เริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The accent color of the theme, such as “lake”. If empty, its first one."
+msgstr "สีเน้นของธีม เช่น “lake” หากเว้นว่างไว้ จะใช้สีแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Classic, or its own colors, such as “face=#d5ccbb title=#008080”. If empty, its first one."
+msgstr "ชุดสีของธีม Redmond Classic หรือสีที่กำหนดเอง เช่น “face=#d5ccbb title=#008080” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "ชุดสีของธีม Cupertino Classic หรือสีที่กำหนดเอง เช่น “face=#e4dccc” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "ชุดสีของธีม Redmond Vintage หรือสีที่กำหนดเอง เช่น “face=#e4dccc” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "ชุดสีของธีม Cupertino Vintage หรือสีที่กำหนดเอง เช่น “face=#e4dccc” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "ชุดสีของธีม Mountain View Classic หรือสีที่กำหนดเอง เช่น “face=#e4dccc” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Studio, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "ชุดสีของธีม Mountain View Studio หรือสีที่กำหนดเอง เช่น “face=#e4dccc” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Workstation Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "ชุดสีของธีม Workstation Classic หรือสีที่กำหนดเอง เช่น “face=#e4dccc” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redwood Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "ชุดสีของธีม Redwood Classic หรือสีที่กำหนดเอง เช่น “face=#c8c8c8” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Menlo Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "ชุดสีของธีม Menlo Classic หรือสีที่กำหนดเอง เช่น “face=#c8c8c8” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Ceramic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "ชุดสีของธีม Ceramic หรือสีที่กำหนดเอง เช่น “face=#c8c8c8” หากเว้นว่างไว้ จะใช้ชุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, every window has a title bar above its toolbar. If empty, the theme decides."
+msgstr "หากใช้ “always” ทุกหน้าต่างจะมีแถบชื่อเรื่องเหนือแถบเครื่องมือ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "With “labels”, buttons in toolbars have their names below them. If empty, the theme decides."
+msgstr "หากใช้ “labels” ปุ่มในแถบเครื่องมือจะมีชื่ออยู่ด้านล่าง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the window buttons. If empty, the theme decides."
+msgstr "ตำแหน่งของปุ่มหน้าต่าง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The shape of title bars, if the window buttons aren’t dots. With “wide”, they cover the window frame, and with “tab”, they’re only as wide as the title. If empty, the theme decides."
+msgstr "รูปทรงของแถบชื่อเรื่อง หากปุ่มหน้าต่างไม่ใช่จุด หากใช้ “wide” แถบจะคลุมกรอบหน้าต่าง และหากใช้ “tab” แถบจะกว้างเท่าชื่อเรื่องเท่านั้น หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "How far titles stick out of title bars with “bubble”, up to 10 pixels. If empty, the theme decides."
+msgstr "ระยะที่ชื่อเรื่องยื่นออกจากแถบชื่อเรื่องเมื่อใช้ “bubble” สูงสุด 10 พิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of app menus: at the top of the screen, in each window, or in a floating panel. If empty, the theme decides."
+msgstr "ตำแหน่งของเมนูแอป: ที่ด้านบนของหน้าจอ ในแต่ละหน้าต่าง หรือในแผงลอย หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "With “button”, app menus are behind a button. If empty, the theme decides."
+msgstr "หากใช้ “button” เมนูแอปจะอยู่หลังปุ่ม หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of menu bars in windows, from 18 to 40 pixels. If empty, the theme decides."
+msgstr "ความสูงของแถบเมนูในหน้าต่าง ตั้งแต่ 18 ถึง 40 พิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the panel is as wide as the screen, only in its corners, or in the taskbar. If empty, the theme decides."
+msgstr "แผงจะกว้างเท่าหน้าจอ อยู่เฉพาะที่มุม หรืออยู่ในแถบงาน หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the menu with all apps, unless “style” in “launcher” says something else. If empty, the theme decides."
+msgstr "สไตล์ของเมนูที่มีแอปทั้งหมด เว้นแต่ “style” ใน “launcher” จะระบุไว้เป็นอย่างอื่น หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The side of vertical scroll bars that are always visible. If empty, the theme decides."
+msgstr "ด้านที่แสดงแถบเลื่อนแนวตั้งซึ่งมองเห็นอยู่เสมอ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of the window frame below the content, from 1 to 12 pixels. If empty, the theme decides."
+msgstr "ความสูงของกรอบหน้าต่างด้านล่างเนื้อหา ตั้งแต่ 1 ถึง 12 พิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the dock if it’s automatic. If empty, the theme decides."
+msgstr "ตำแหน่งของ Dock เมื่อตั้งเป็นอัตโนมัติ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the window title. If empty, the theme decides."
+msgstr "ตำแหน่งของชื่อหน้าต่าง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Where search fields have a magnifying glass. If empty, the theme decides."
+msgstr "ตำแหน่งของแว่นขยายในช่องค้นหา หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the logo in the panel is light or dark. If empty, the theme decides."
+msgstr "โลโก้ในแผงเป็นแบบสว่างหรือมืด หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the window buttons. If empty, the theme decides."
+msgstr "สไตล์ของปุ่มหน้าต่าง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The corners of window frames. If empty, the theme decides."
+msgstr "มุมของกรอบหน้าต่าง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "How dialogs of a window appear: as sheets below its toolbar, as separate windows in front of it, or as boxes in the middle of the screen. If empty, the theme decides."
+msgstr "ลักษณะที่กล่องโต้ตอบของหน้าต่างปรากฏ: เป็นชีตใต้แถบเครื่องมือ เป็นหน้าต่างแยกด้านหน้า หรือเป็นกล่องกลางหน้าจอ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "How windows open, close and are minimized. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."
+msgstr "ลักษณะที่หน้าต่างเปิด ปิด และย่อ หากใช้ “outlines” เส้นขอบจะเคลื่อนที่ระหว่างไอคอนกับหน้าต่าง และหากใช้ “title” แถบชื่อเรื่องจะเคลื่อนที่ระหว่างหน้าต่างกับแถบงาน หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
+msgstr "สิ่งที่ตามตัวชี้ขณะคุณย้ายหรือปรับขนาดหน้าต่าง ได้แก่ ตัวหน้าต่างเอง เส้นขอบ หรือเส้นขอบที่กว้างเท่ากับกรอบของหน้าต่าง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
+msgstr "สิ่งที่ปุ่มปรับขนาดหน้าต่างทำ: เต็มหน้าจอ ขยายใหญ่สุด หรือปรับหน้าต่างให้พอดีกับเนื้อหา หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of title bars, from 16 to 48 pixels. If empty, the theme decides."
+msgstr "ความสูงของแถบชื่อเรื่อง ตั้งแต่ 16 ถึง 48 พิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of window buttons that aren’t dots, from 11 to 48 pixels. If empty, the theme decides."
+msgstr "ความกว้างของปุ่มหน้าต่างที่ไม่ใช่จุด ตั้งแต่ 11 ถึง 48 พิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The space between the buttons of windows, in pixels. Usually the theme says that."
+msgstr "ระยะห่างระหว่างปุ่มหน้าต่างเป็นพิกเซล ปกติธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the button that closes windows, from 11 to 64 pixels, if it differs from the others. If empty, the theme decides."
+msgstr "ความกว้างของปุ่มปิดหน้าต่าง ตั้งแต่ 11 ถึง 64 พิกเซล หากต่างจากปุ่มอื่น หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of window buttons that aren’t dots, from 11 to 24 pixels. If empty, the theme decides."
+msgstr "ความสูงของปุ่มหน้าต่างที่ไม่ใช่จุด ตั้งแต่ 11 ถึง 24 พิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the window frame, from 1 to 8 pixels, if the window buttons aren’t dots. If empty, the theme decides."
+msgstr "ความกว้างของกรอบหน้าต่าง ตั้งแต่ 1 ถึง 8 พิกเซล หากปุ่มหน้าต่างไม่ใช่จุด หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of the window frame above the title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "ความสูงของกรอบหน้าต่างเหนือแถบชื่อเรื่อง ตั้งแต่ 1 ถึง 8 พิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the frame around dialogs without a title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "ความกว้างของกรอบรอบกล่องโต้ตอบที่ไม่มีแถบชื่อเรื่อง ตั้งแต่ 1 ถึง 8 พิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, scroll bars are always visible, next to the content. If empty, the theme decides."
+msgstr "หากใช้ “always” แถบเลื่อนจะมองเห็นอยู่เสมอข้างเนื้อหา หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you scroll past the end: content bounces (“on”), stretches, glows at the edge, or stops (“off”). If empty, the theme decides."
+msgstr "สิ่งที่เกิดขึ้นเมื่อคุณเลื่อนเลยจุดสิ้นสุด: เนื้อหาเด้ง (“on”) ยืด เรืองแสงที่ขอบ หรือหยุด (“off”) หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Arrows on scroll bars: one at each end, both at the same end, or both on the thumb. If empty, the theme decides."
+msgstr "ลูกศรบนแถบเลื่อน: ปลายละหนึ่งอัน อยู่ที่ปลายเดียวกันทั้งคู่ หรืออยู่บนตัวเลื่อนทั้งคู่ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, themes with pixel fonts also use them on high-resolution displays, with larger pixels. If empty, the theme decides."
+msgstr "หากใช้ “always” ธีมที่มีฟอนต์พิกเซลจะใช้ฟอนต์เหล่านั้นบนจอภาพความละเอียดสูงด้วย โดยมีพิกเซลใหญ่ขึ้น หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "With “plain”, menus are opaque. If empty, the theme decides."
+msgstr "หากใช้ “plain” เมนูจะทึบแสง หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, menus have space for check marks even if there are none. If empty, the theme decides."
+msgstr "หากใช้ “always” เมนูจะเว้นที่สำหรับเครื่องหมายถูกแม้ไม่มีเครื่องหมาย หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of groups of settings: rows on a card, or a more compact group with an outline. If empty, the theme decides."
+msgstr "สไตล์ของกลุ่มการตั้งค่า: เป็นแถวบนการ์ด หรือเป็นกลุ่มที่กระชับกว่าพร้อมเส้นขอบ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
+msgstr "สไตล์ของแท็บในหน้าต่างและกล่องโต้ตอบ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "What pop-up buttons open: a menu, or a list of the same width. If empty, the theme decides."
+msgstr "สิ่งที่ปุ่มป๊อปอัปเปิด: เมนู หรือรายการที่กว้างเท่ากัน หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of Back and Forward in toolbars: buttons like all others, or two round ones. If empty, the theme decides."
+msgstr "สไตล์ของปุ่มย้อนกลับและไปข้างหน้าในแถบเครื่องมือ: ปุ่มเหมือนปุ่มอื่นๆ หรือปุ่มกลมสองปุ่ม หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the buttons of steppers. If empty, the theme decides."
+msgstr "ตำแหน่งของปุ่มเพิ่มลดค่า หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
+msgstr "รูปลักษณ์ของสวิตช์ หากใช้ “radio” จะเป็นปุ่มตัวเลือกเปิดและปิด และหากใช้ “button” จะเป็นปุ่มที่มีไฟ หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the microphone. “default” is the input device of the system."
+msgstr "ID ของไมโครโฟน “default” คืออุปกรณ์อินพุตของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "The recording quality. “music” takes more space than “voice”."
+msgstr "คุณภาพการบันทึก “music” ใช้พื้นที่มากกว่า “voice”"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for recordings. If empty, they’re only available in the app."
+msgstr "โฟลเดอร์สำหรับการบันทึก หากเว้นว่างไว้ จะดูได้ในแอปเท่านั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up by itself, as often as each location says."
+msgstr "สำรองข้อมูลโดยอัตโนมัติตามความถี่ที่แต่ละตำแหน่งกำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up while the computer runs on battery."
+msgstr "สำรองข้อมูลขณะที่คอมพิวเตอร์ใช้แบตเตอรี่"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up over metered networks, such as those of a phone."
+msgstr "สำรองข้อมูลผ่านเครือข่ายที่คิดค่าบริการตามปริมาณข้อมูล เช่น เครือข่ายของโทรศัพท์"
+
+#: apps/config-editor/src/known.rs
+msgid "The fastest upload to other devices, in kilobytes per second. 0 means no limit."
+msgstr "ความเร็วสูงสุดในการอัปโหลดไปยังอุปกรณ์เครื่องอื่นเป็นกิโลไบต์ต่อวินาที 0 หมายถึงไม่จำกัด"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders that are backed up. If empty, the home folder."
+msgstr "โฟลเดอร์ที่จะสำรองข้อมูล หากเว้นว่างไว้ จะเป็นโฟลเดอร์บ้าน"
+
+#: apps/config-editor/src/known.rs
+msgid "Files and folders in those that aren’t backed up."
+msgstr "ไฟล์และโฟลเดอร์ภายในที่จะไม่สำรองข้อมูล"
+
+#: apps/config-editor/src/known.rs
+msgid "Other folders where backups can be kept."
+msgstr "โฟลเดอร์อื่นที่เก็บข้อมูลสำรองได้"
+
+#: apps/config-editor/src/known.rs
+msgid "What new windows open with: a new tab, the tabs from the last time, or the start page."
+msgstr "สิ่งที่หน้าต่างใหม่แสดงเมื่อเปิด: แท็บใหม่ แท็บจากครั้งล่าสุด หรือหน้าเริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The address of the start page."
+msgstr "ที่อยู่ของหน้าเริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The default folder for downloads."
+msgstr "โฟลเดอร์เริ่มต้นสำหรับรายการดาวน์โหลด"
+
+#: apps/config-editor/src/known.rs
+msgid "The search engine of the address field."
+msgstr "เครื่องมือค้นหาของช่องที่อยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "Show search suggestions. What you type is sent to the search engine."
+msgstr "แสดงคำแนะนำการค้นหา สิ่งที่คุณพิมพ์จะถูกส่งไปยังเครื่องมือค้นหา"
+
+#: apps/config-editor/src/known.rs
+msgid "Block pop-up windows."
+msgstr "ปิดกั้นหน้าต่างป๊อปอัป"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow JavaScript. Many websites don’t work without it."
+msgstr "อนุญาต JavaScript เว็บไซต์จำนวนมากจะไม่ทำงานหากไม่มี"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether controls in webpages look like those of the desktop. This lets websites detect your theme."
+msgstr "ตัวควบคุมในหน้าเว็บจะมีรูปลักษณ์เหมือนบนเดสก์ท็อปหรือไม่ ตัวเลือกนี้ทำให้เว็บไซต์ตรวจจับธีมของคุณได้"
+
+#: apps/config-editor/src/known.rs
+msgid "What going back or forward with two fingers looks like: the page moves, or an arrow comes from the edge."
+msgstr "ลักษณะเมื่อใช้สองนิ้วย้อนกลับหรือไปข้างหน้า: หน้าเลื่อนไป หรือมีลูกศรมาจากขอบ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show tabs at the side of the window instead of at the top."
+msgstr "แสดงแท็บที่ด้านข้างของหน้าต่างแทนด้านบน"
+
+#: apps/config-editor/src/known.rs
+msgid "The first day of the week. “auto” follows the system language."
+msgstr "วันแรกของสัปดาห์ “auto” จะเป็นไปตามภาษาของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "The calendar for new events: the last one that was chosen."
+msgstr "ปฏิทินสำหรับกิจกรรมใหม่: ปฏิทินที่เลือกล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The view when Calendar opens."
+msgstr "มุมมองเมื่อเปิดปฏิทิน"
+
+#: apps/config-editor/src/known.rs
+msgid "The default duration of new events, in minutes."
+msgstr "ระยะเวลาเริ่มต้นของกิจกรรมใหม่เป็นนาที"
+
+#: apps/config-editor/src/known.rs
+msgid "The default reminder for new events, in minutes before they start. “none” turns it off."
+msgstr "การเตือนเริ่มต้นสำหรับกิจกรรมใหม่ เป็นจำนวนนาทีก่อนเริ่ม “none” จะปิดการเตือน"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for photos and videos. If empty, it is “Camera” in Pictures."
+msgstr "โฟลเดอร์สำหรับรูปถ่ายและวิดีโอ หากเว้นว่างไว้ จะเป็น “Camera” ในโฟลเดอร์รูปภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "The largest resolution, in rows of pixels."
+msgstr "ความละเอียดสูงสุด เป็นจำนวนแถวของพิกเซล"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the microphone for videos. “default” is the input device of the system, and “none” records no sound."
+msgstr "ID ของไมโครโฟนสำหรับวิดีโอ “default” คืออุปกรณ์อินพุตของระบบ และ “none” จะไม่บันทึกเสียง"
+
+#: apps/config-editor/src/known.rs
+msgid "Mirror the preview, except for cameras on the back."
+msgstr "แสดงตัวอย่างแบบกระจกเงา ยกเว้นกล้องด้านหลัง"
+
+#: apps/config-editor/src/known.rs
+msgid "Save photos and videos mirrored if the preview is."
+msgstr "บันทึกรูปถ่ายและวิดีโอแบบกระจกเงาหากตัวอย่างเป็นแบบนั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Show lines that divide the picture into thirds."
+msgstr "แสดงเส้นที่แบ่งภาพเป็นสามส่วน"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the camera that was last used."
+msgstr "ID ของกล้องที่ใช้ล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The delay before a photo or video, in seconds."
+msgstr "การหน่วงเวลาก่อนถ่ายรูปหรือวิดีโอเป็นวินาที"
+
+#: apps/config-editor/src/known.rs
+msgid "The effect for photos and videos."
+msgstr "เอฟเฟกต์สำหรับรูปถ่ายและวิดีโอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn on the light next to the camera for photos and videos."
+msgstr "เปิดไฟข้างกล้องสำหรับรูปถ่ายและวิดีโอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Where screenshots are saved. Can also be the path of a folder."
+msgstr "ตำแหน่งที่บันทึกภาพหน้าจอ เป็นเส้นทางของโฟลเดอร์ได้ด้วย"
+
+#: apps/config-editor/src/known.rs
+msgid "The delay before a screenshot is taken, in seconds."
+msgstr "การหน่วงเวลาก่อนถ่ายภาพหน้าจอเป็นวินาที"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the pointer in screenshots and recordings."
+msgstr "แสดงตัวชี้ในภาพหน้าจอและการบันทึก"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a floating thumbnail after each screenshot."
+msgstr "แสดงภาพย่อแบบลอยหลังถ่ายภาพหน้าจอแต่ละครั้ง"
+
+#: apps/config-editor/src/known.rs
+msgid "Include the shadow in screenshots of windows."
+msgstr "รวมเงาในภาพหน้าจอของหน้าต่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "The microphone for screen recordings. Can also be the ID of one."
+msgstr "ไมโครโฟนสำหรับการบันทึกหน้าจอ เป็น ID ของไมโครโฟนได้ด้วย"
+
+#: apps/config-editor/src/known.rs
+msgid "Include computer audio in screen recordings."
+msgstr "รวมเสียงจากคอมพิวเตอร์ในการบันทึกหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum frame rate of screen recordings, up to 60."
+msgstr "อัตราเฟรมสูงสุดของการบันทึกหน้าจอ ไม่เกิน 60"
+
+#: apps/config-editor/src/known.rs
+msgid "The last mode that was chosen in the capture bar."
+msgstr "โหมดล่าสุดที่เลือกในแถบจับภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "The last portion of the screen that was selected."
+msgstr "ส่วนของหน้าจอที่เลือกล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "Keep a history of copied items. Turning this off deletes the history."
+msgstr "เก็บประวัติของรายการที่คัดลอก หากปิดตัวเลือกนี้ ประวัติจะถูกลบ"
+
+#: apps/config-editor/src/known.rs
+msgid "Pause the clipboard history. New items aren’t added."
+msgstr "พักประวัติคลิปบอร์ด ระบบจะไม่เพิ่มรายการใหม่"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of items. Pinned items aren’t counted."
+msgstr "จำนวนรายการสูงสุด ไม่นับรายการที่ปักหมุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of days after which items are deleted. With 0, they’re kept forever."
+msgstr "จำนวนวันก่อนที่รายการจะถูกลบ หากเป็น 0 จะเก็บไว้ตลอดไป"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of an item, in megabytes. Larger ones aren’t kept."
+msgstr "ขนาดสูงสุดของแต่ละรายการเป็นเมกะไบต์ รายการที่ใหญ่กว่าจะไม่เก็บไว้"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of the whole history, in megabytes."
+msgstr "ขนาดสูงสุดของประวัติทั้งหมดเป็นเมกะไบต์"
+
+#: apps/config-editor/src/known.rs
+msgid "Include images."
+msgstr "รวมรูปภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "Save the history to disk, in files that aren’t encrypted. Otherwise, it’s deleted when you log out."
+msgstr "บันทึกประวัติลงดิสก์ในไฟล์ที่ไม่ได้เข้ารหัส มิฉะนั้นประวัติจะถูกลบเมื่อคุณออกจากระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "Paste the chosen item immediately, instead of only copying it."
+msgstr "วางรายการที่เลือกทันทีแทนที่จะคัดลอกเท่านั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Share the clipboard with the system around it when BYO/OS runs in a window."
+msgstr "ใช้คลิปบอร์ดร่วมกับระบบภายนอกเมื่อ BYO/OS ทำงานในหน้าต่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcut that opens the history, such as Meta+Shift+V. If empty, the default one."
+msgstr "ปุ่มลัดที่เปิดประวัติ เช่น Meta+Shift+V หากเว้นว่างไว้ จะใช้ค่าเริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The app IDs of apps whose copied items aren’t kept, separated by spaces."
+msgstr "ID ของแอปที่จะไม่เก็บรายการที่คัดลอก คั่นด้วยช่องว่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcuts that open the command palette, separated by spaces."
+msgstr "ปุ่มลัดที่เปิดแผงคำสั่ง คั่นด้วยช่องว่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort contacts by last or first name."
+msgstr "จัดเรียงรายชื่อติดต่อตามนามสกุลหรือชื่อ"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the address book for new contacts if no other one is open. If empty, the first one."
+msgstr "ID ของสมุดที่อยู่สำหรับรายชื่อติดต่อใหม่เมื่อไม่ได้เปิดสมุดอื่นอยู่ หากเว้นว่างไว้ จะใช้สมุดแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the engine that Containers opens. If empty, the default engine."
+msgstr "ID ของเอนจินที่แอปคอนเทนเนอร์เปิด หากเว้นว่างไว้ จะใช้เอนจินเริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of existing lines that are loaded when the logs of a container are opened."
+msgstr "จำนวนบรรทัดที่มีอยู่แล้วที่จะโหลดเมื่อเปิดบันทึกการทำงานของคอนเทนเนอร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Show when each line of a log was written."
+msgstr "แสดงเวลาที่เขียนแต่ละบรรทัดของบันทึกการทำงาน"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of the sampled area, in pixels. The color is its average."
+msgstr "ขนาดของพื้นที่ที่วัดเป็นพิกเซล สีที่ได้คือค่าเฉลี่ยของพื้นที่"
+
+#: apps/config-editor/src/known.rs
+msgid "The format of color values."
+msgstr "รูปแบบของค่าสี"
+
+#: apps/config-editor/src/known.rs
+msgid "The path of the wallpaper image."
+msgstr "เส้นทางของไฟล์ภาพพื้นหลัง"
+
+#: apps/config-editor/src/known.rs
+msgid "The path of the wallpaper image in Dark Mode."
+msgstr "เส้นทางของไฟล์ภาพพื้นหลังในโหมดมืด"
+
+#: apps/config-editor/src/known.rs
+msgid "How the wallpaper is scaled if its shape differs from that of the screen."
+msgstr "วิธีปรับขนาดภาพพื้นหลังหากสัดส่วนต่างจากหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "The background color around the wallpaper, as #rrggbb."
+msgstr "สีรอบภาพพื้นหลังในรูปแบบ #rrggbb"
+
+#: apps/config-editor/src/known.rs
+msgid "Show files on the desktop."
+msgstr "แสดงไฟล์บนเดสก์ท็อป"
+
+#: apps/config-editor/src/known.rs
+msgid "Group files on the desktop into stacks."
+msgstr "จัดกลุ่มไฟล์บนเดสก์ท็อปเป็นกอง"
+
+#: apps/config-editor/src/known.rs
+msgid "What stacks on the desktop are grouped by."
+msgstr "เกณฑ์ที่ใช้จัดกองบนเดสก์ท็อป"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that the desktop shows. If empty, the default one."
+msgstr "โฟลเดอร์ที่เดสก์ท็อปแสดง หากเว้นว่างไว้ จะใช้โฟลเดอร์เริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of icons on the desktop, in pixels. If empty, it is up to the theme."
+msgstr "ขนาดของไอคอนบนเดสก์ท็อปเป็นพิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "What files on the desktop are sorted by."
+msgstr "เกณฑ์ที่ใช้จัดเรียงไฟล์บนเดสก์ท็อป"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort files on the desktop in reverse order."
+msgstr "จัดเรียงไฟล์บนเดสก์ท็อปย้อนลำดับ"
+
+#: apps/config-editor/src/known.rs
+msgid "The devices next to your displays, such as 'ID side=right of=display offset=0'."
+msgstr "อุปกรณ์ที่อยู่ข้างจอภาพของคุณ เช่น 'ID side=right of=display offset=0'"
+
+#: apps/config-editor/src/known.rs
+msgid "Use one keyboard and pointer for all devices next to your displays."
+msgstr "ใช้แป้นพิมพ์และตัวชี้ชุดเดียวกับอุปกรณ์ทั้งหมดที่อยู่ข้างจอภาพของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow dictation to use the microphone."
+msgstr "อนุญาตให้การป้อนตามคำบอกใช้ไมโครโฟน"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that start and stop dictation. “Control*2” is pressing Control twice, and “none” turns it off."
+msgstr "ปุ่มที่เริ่มและหยุดการป้อนตามคำบอก “Control*2” คือการกด Control สองครั้ง และ “none” จะปิดปุ่ม"
+
+#: apps/config-editor/src/known.rs
+msgid "The language that you speak, such as “de”. “auto” detects it for each sentence."
+msgstr "ภาษาที่คุณพูด เช่น “de” หากใช้ “auto” จะตรวจหาภาษาในแต่ละประโยค"
+
+#: apps/config-editor/src/known.rs
+msgid "What turns speech into text: Whisper, a model that writes while you speak, or an online service that hears what you say."
+msgstr "สิ่งที่แปลงเสียงพูดเป็นข้อความ: Whisper โมเดลที่เขียนขณะที่คุณพูด หรือบริการออนไลน์ที่ได้ยินสิ่งที่คุณพูด"
+
+#: apps/config-editor/src/known.rs
+msgid "The speech model for Whisper. More accurate ones need a faster computer."
+msgstr "โมเดลเสียงพูดสำหรับ Whisper โมเดลที่แม่นยำกว่าต้องใช้คอมพิวเตอร์ที่เร็วกว่า"
+
+#: apps/config-editor/src/known.rs
+msgid "The speech model for “live”. There are fast ones for English, German and Spanish."
+msgstr "โมเดลเสียงพูดสำหรับ “live” มีโมเดลที่รวดเร็วสำหรับภาษาอังกฤษ เยอรมัน และสเปน"
+
+#: apps/config-editor/src/known.rs
+msgid "The server for “online”. It has to support the OpenAI transcription API."
+msgstr "เซิร์ฟเวอร์สำหรับ “online” ซึ่งต้องรองรับ API การถอดเสียงของ OpenAI"
+
+#: apps/config-editor/src/known.rs
+msgid "The model that the server uses for “online”."
+msgstr "โมเดลที่เซิร์ฟเวอร์ใช้สำหรับ “online”"
+
+#: apps/config-editor/src/known.rs
+msgid "The servers you’ve allowed to hear what you say. You’re asked before others do."
+msgstr "เซิร์ฟเวอร์ที่คุณอนุญาตให้ได้ยินสิ่งที่คุณพูด ระบบจะถามคุณก่อนใช้เซิร์ฟเวอร์อื่น"
+
+#: apps/config-editor/src/known.rs
+msgid "The order of dictionaries, by the names of their folders. Others come last."
+msgstr "ลำดับของพจนานุกรมตามชื่อโฟลเดอร์ พจนานุกรมอื่นจะอยู่ท้ายสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictionaries that aren’t used, by the names of their folders."
+msgstr "พจนานุกรมที่ไม่ใช้ ระบุตามชื่อโฟลเดอร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Which sizes are shown: the space that files take on the disk, or their length."
+msgstr "ขนาดที่แสดง: พื้นที่ที่ไฟล์ใช้บนดิสก์ หรือขนาดของไฟล์เอง"
+
+#: apps/config-editor/src/known.rs
+msgid "Include other volumes that are in a scanned folder."
+msgstr "รวมดิสก์โวลุ่มอื่นที่อยู่ในโฟลเดอร์ที่สแกน"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the list, the map or both are shown."
+msgstr "แสดงรายการ แผนที่ หรือทั้งสองอย่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "How much larger everything is than at the recommended scale of the display, from 0.5 to 3."
+msgstr "ขนาดของทุกอย่างเทียบกับอัตราส่วนที่แนะนำของจอภาพ ตั้งแต่ 0.5 ถึง 3"
+
+#: apps/config-editor/src/known.rs
+msgid "How fractional scales are drawn. With “mixed”, only apps that draw themselves are scaled down from a whole scale. With “composited”, everything is."
+msgstr "วิธีวาดอัตราส่วนที่เป็นเศษส่วน หากใช้ “mixed” จะย่อจากอัตราส่วนเต็มเฉพาะแอปที่วาดเอง หากใช้ “composited” จะย่อทุกอย่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
+msgstr "สิ่งที่ใช้วาดทุกอย่าง ได้แก่ หน่วยประมวลผลกราฟิกหรือซอฟต์แวร์ โดย “plain” จะไม่มีความโปร่งใส “direct” จะไม่มีการประกอบภาพ และ “simple” จะไม่มีภาพเคลื่อนไหวและเงาด้วย หากใช้ “auto” จะใช้สิ่งที่พบเมื่อเริ่มระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
+msgstr "จำนวนสีที่ใช้แสดงทุกอย่าง ใช้รายการหมึกได้ด้วย เช่น “inks:black,white,orange” หากใช้ “auto” จะใช้สีทั้งหมดที่จอภาพมี"
+
+#: apps/config-editor/src/known.rs
+msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
+msgstr "จำนวนพิกเซลของจอภาพต่อหนึ่งพิกเซลที่วาดในแต่ละทิศทาง ตั้งแต่ 1 ถึง 4 หากใช้ 2 ทุกอย่างจะวาดด้วยจำนวนพิกเซลหนึ่งในสี่"
+
+#: apps/config-editor/src/known.rs
+msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
+msgstr "ช่วงไดนามิกสูง: แสดงวิดีโอและภาพที่รองรับให้สว่างกว่าสีขาว หากจอภาพทำได้ หากใช้ “auto” จอภาพจะสลับไปใช้เฉพาะขณะที่มีเนื้อหาแบบนั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The position and scale of each display, and which one is the main display, such as “dp-1 x=0 y=0 scale=1.5 main”."
+msgstr "ตำแหน่งและอัตราส่วนของแต่ละจอภาพ และจอภาพใดเป็นจอภาพหลัก เช่น “dp-1 x=0 y=0 scale=1.5 main”"
+
+#: apps/config-editor/src/known.rs
+msgid "A dock, a taskbar with a button for each window, or minimized windows as icons on the desktop. With “auto”, the theme decides."
+msgstr "Dock แถบงานที่มีปุ่มสำหรับแต่ละหน้าต่าง หรือหน้าต่างที่ย่อไว้เป็นไอคอนบนเดสก์ท็อป หากใช้ “auto” ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "The edge of the screen that the dock is on. Only a taskbar can be at the top. With “auto”, the theme decides."
+msgstr "ขอบหน้าจอที่ Dock อยู่ มีเฉพาะแถบงานที่อยู่ด้านบนได้ หากใช้ “auto” ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Hide the dock until the pointer moves to its edge of the screen."
+msgstr "ซ่อน Dock จนกว่าตัวชี้จะเลื่อนไปที่ขอบหน้าจอด้านนั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Minimize windows into the icon of their app."
+msgstr "ย่อหน้าต่างลงในไอคอนของแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a background behind the icons in the dock."
+msgstr "แสดงพื้นหลังด้านหลังไอคอนใน Dock"
+
+#: apps/config-editor/src/known.rs
+msgid "Show small pictures of an app’s windows while the pointer is over it."
+msgstr "แสดงภาพเล็กของหน้าต่างของแอปขณะที่ตัวชี้อยู่เหนือแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the apps that are kept in the dock in the taskbar, too."
+msgstr "แสดงแอปที่เก็บไว้ใน Dock ในแถบงานด้วย"
+
+#: apps/config-editor/src/known.rs
+msgid "When windows of an app share a button in the taskbar. With “auto”, if there isn’t enough space for all."
+msgstr "เมื่อใดที่หน้าต่างของแอปเดียวกันจะใช้ปุ่มเดียวกันในแถบงาน หากใช้ “auto” จะรวมเมื่อมีพื้นที่ไม่พอ"
+
+#: apps/config-editor/src/known.rs
+msgid "The apps that are kept in the dock, in order. If not set, a default selection."
+msgstr "แอปที่เก็บไว้ใน Dock ตามลำดับ หากไม่ได้ตั้งไว้ จะใช้ชุดเริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Wrap long lines."
+msgstr "ตัดบรรทัดที่ยาว"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of plain text. If empty, the default font of the system."
+msgstr "ฟอนต์ของข้อความธรรมดา หากเว้นว่างไว้ จะใช้ฟอนต์เริ่มต้นของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "The font size of plain text, from 8 to 48."
+msgstr "ขนาดฟอนต์ของข้อความธรรมดา ตั้งแต่ 8 ถึง 48"
+
+#: apps/config-editor/src/known.rs
+msgid "Open files in tabs instead of new windows."
+msgstr "เปิดไฟล์ในแท็บแทนหน้าต่างใหม่"
+
+#: apps/config-editor/src/known.rs
+msgid "Recently opened files."
+msgstr "ไฟล์ที่เปิดล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The view of new windows."
+msgstr "มุมมองของหน้าต่างใหม่"
+
+#: apps/config-editor/src/known.rs
+msgid "What files are sorted by."
+msgstr "เกณฑ์ที่ใช้จัดเรียงไฟล์"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort files in reverse order. Empty means no."
+msgstr "จัดเรียงไฟล์ย้อนลำดับ หากเว้นว่างไว้ หมายถึงไม่"
+
+#: apps/config-editor/src/known.rs
+msgid "The columns of lists in addition to the name, separated by spaces."
+msgstr "คอลัมน์ของรายการนอกเหนือจากชื่อ คั่นด้วยช่องว่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the list columns, in pixels."
+msgstr "ความกว้างของคอลัมน์ในรายการเป็นพิกเซล"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of icons in the grid view, in pixels. If empty, it is up to the theme."
+msgstr "ขนาดของไอคอนในมุมมองตารางเป็นพิกเซล หากเว้นว่างไว้ ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the info panel for the selected file. Empty means no."
+msgstr "แสดงแผงข้อมูลของไฟล์ที่เลือก หากเว้นว่างไว้ หมายถึงไม่"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that new windows show. If empty, the home folder."
+msgstr "โฟลเดอร์ที่หน้าต่างใหม่แสดง หากเว้นว่างไว้ จะเป็นโฟลเดอร์บ้าน"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you open an archive: it’s extracted, or its contents are shown."
+msgstr "สิ่งที่เกิดขึ้นเมื่อคุณเปิดไฟล์เก็บถาวร: แตกไฟล์ หรือแสดงเนื้อหาภายใน"
+
+#: apps/config-editor/src/known.rs
+msgid "What files are stacked by, such as “kind”. If empty, there are no stacks."
+msgstr "เกณฑ์ที่ใช้จัดกองไฟล์ เช่น “kind” หากเว้นว่างไว้ จะไม่มีกอง"
+
+#: apps/config-editor/src/known.rs
+msgid "How fonts are shown."
+msgstr "วิธีแสดงฟอนต์"
+
+#: apps/config-editor/src/known.rs
+msgid "The sample text in the list."
+msgstr "ข้อความตัวอย่างในรายการ"
+
+#: apps/config-editor/src/known.rs
+msgid "The sample text in the grid."
+msgstr "ข้อความตัวอย่างในตาราง"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of samples in the grid, in pixels."
+msgstr "ขนาดของตัวอย่างในตารางเป็นพิกเซล"
+
+#: apps/config-editor/src/known.rs
+msgid "The apps on the home screen, one line for each page. If not set, a default selection."
+msgstr "แอปบนหน้าจอโฮม หนึ่งบรรทัดต่อหนึ่งหน้า หากไม่ได้ตั้งไว้ จะใช้ชุดเริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "How many of the apps kept in the dock are in the one of a phone."
+msgstr "จำนวนแอปที่เก็บไว้ใน Dock ซึ่งจะอยู่ใน Dock ของโทรศัพท์"
+
+#: apps/config-editor/src/known.rs
+msgid "The input languages, such as “abc japanese”. The first one is the default."
+msgstr "ภาษาที่ป้อน เช่น “abc japanese” ภาษาแรกเป็นค่าเริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest Japanese words while typing."
+msgstr "แนะนำคำภาษาญี่ปุ่นขณะพิมพ์"
+
+#: apps/config-editor/src/known.rs
+msgid "The space bar types a full-width space in Japanese."
+msgstr "ปุ่ม Space พิมพ์ช่องว่างแบบเต็มความกว้างในภาษาญี่ปุ่น"
+
+#: apps/config-editor/src/known.rs
+msgid "Press Shift alone to switch between Chinese and English."
+msgstr "กด Shift ปุ่มเดียวเพื่อสลับระหว่างภาษาจีนกับภาษาอังกฤษ"
+
+#: apps/config-editor/src/known.rs
+msgid "Use full-width punctuation in Chinese."
+msgstr "ใช้เครื่องหมายวรรคตอนแบบเต็มความกว้างในภาษาจีน"
+
+#: apps/config-editor/src/known.rs
+msgid "Fuzzy Pinyin: treat similar sounds as the same, such as z and zh."
+msgstr "พินอินแบบคลุมเครือ: ถือว่าเสียงที่คล้ายกันเป็นเสียงเดียวกัน เช่น z กับ zh"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest words that you chose before first."
+msgstr "แนะนำคำที่คุณเคยเลือกก่อน"
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
+msgstr "เวลาที่แป้นพิมพ์บนหน้าจอจะปรากฏ “auto” คือบนโทรศัพท์ และบนเครื่องอื่นเมื่อคุณแตะช่องข้อความ ส่วน “pinned” คือตลอดเวลา"
+
+#: apps/config-editor/src/known.rs
+msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
+msgstr "รูปแบบแป้นพิมพ์ เช่น “en de” หากใช้ “auto” จะเป็นไปตามแป้นพิมพ์และภาษาของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "How high the keys are."
+msgstr "ความสูงของปุ่ม"
+
+#: apps/config-editor/src/known.rs
+msgid "Start sentences with a capital letter."
+msgstr "เริ่มประโยคด้วยตัวพิมพ์ใหญ่"
+
+#: apps/config-editor/src/known.rs
+msgid "Insert a full stop when you press the space bar twice."
+msgstr "แทรกจุดเมื่อคุณกดปุ่ม Space สองครั้ง"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the letter above your finger while you press a key."
+msgstr "แสดงตัวอักษรเหนือนิ้วขณะที่คุณกดปุ่ม"
+
+#: apps/config-editor/src/known.rs
+msgid "Show words above the keys while you type."
+msgstr "แสดงคำเหนือปุ่มขณะคุณพิมพ์"
+
+#: apps/config-editor/src/known.rs
+msgid "Correct words when you press the space bar."
+msgstr "แก้คำเมื่อคุณกดแป้นเว้นวรรค"
+
+#: apps/config-editor/src/known.rs
+msgid "Learn words that you type. They stay on this device."
+msgstr "เรียนรู้คำที่คุณพิมพ์ คำเหล่านี้จะอยู่บนอุปกรณ์เครื่องนี้เท่านั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Words that are never suggested, one in each line."
+msgstr "คำที่จะไม่แนะนำเลย บรรทัดละหนึ่งคำ"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest emoji for words."
+msgstr "แนะนำอีโมจิแทนคำ"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest words in all languages that there are layouts for."
+msgstr "แนะนำคำในทุกภาษาที่มีรูปแบบแป้นพิมพ์"
+
+#: apps/config-editor/src/known.rs
+msgid "Write words by sliding from letter to letter."
+msgstr "พิมพ์คำโดยลากนิ้วจากตัวอักษรหนึ่งไปอีกตัวหนึ่ง"
+
+#: apps/config-editor/src/known.rs
+msgid "Use typographic quotes and dashes."
+msgstr "ใช้เครื่องหมายคำพูดและขีดแบบงานพิมพ์"
+
+#: apps/config-editor/src/known.rs
+msgid "Show digits above the letters."
+msgstr "แสดงตัวเลขเหนือตัวอักษร"
+
+#: apps/config-editor/src/known.rs
+msgid "When there are keys such as Control. “auto” is in terminals and code editors."
+msgstr "เวลาที่จะมีปุ่มอย่าง Control “auto” คือในเทอร์มินัลและตัวแก้ไขโค้ด"
+
+#: apps/config-editor/src/known.rs
+msgid "Show arrow keys below the letters."
+msgstr "แสดงปุ่มลูกศรใต้ตัวอักษร"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
+msgstr "แป้นพิมพ์ตัวเลขจะมี 1 2 3 อยู่ด้านบนเหมือนบนโทรศัพท์ หรือ 7 8 9"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a key for dictation, if it’s turned on."
+msgstr "แสดงปุ่มป้อนตามคำบอก หากเปิดใช้การป้อนตามคำบอกอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a key for Writing Tools."
+msgstr "แสดงปุ่มเครื่องมือการเขียน"
+
+#: apps/config-editor/src/known.rs
+msgid "Have a page that moves the pointer, as a trackpad does."
+msgstr "มีหน้าที่ใช้ขยับตัวชี้ได้เหมือนแทร็คแพด"
+
+#: apps/config-editor/src/known.rs
+msgid "Show stickers next to emoji, if there are any."
+msgstr "แสดงสติกเกอร์ข้างอีโมจิ หากมีสติกเกอร์"
+
+#: apps/config-editor/src/known.rs
+msgid "The layouts that have 9 large keys, such as “en japanese”."
+msgstr "รูปแบบแป้นพิมพ์ที่มีปุ่มใหญ่ 9 ปุ่ม เช่น “en japanese”"
+
+#: apps/config-editor/src/known.rs
+msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
+msgstr "วิธีทำงานของปุ่ม 9 ปุ่ม ให้พจนานุกรมหาคำ หรือกดปุ่มซ้ำจนกว่าจะได้ตัวอักษรที่ต้องการ"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the keyboard is."
+msgstr "ตำแหน่งของแป้นพิมพ์"
+
+#: apps/config-editor/src/known.rs
+msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
+msgstr "ตำแหน่งขณะโทรศัพท์อยู่ในแนวนอน “left” และ “right” จะอยู่ข้างทุกสิ่งที่เหลือ"
+
+#: apps/config-editor/src/known.rs
+msgid "Vibrate when you press a key."
+msgstr "สั่นเมื่อคุณกดปุ่ม"
+
+#: apps/config-editor/src/known.rs
+msgid "Play a click when you press a key."
+msgstr "เล่นเสียงคลิกเมื่อคุณกดปุ่ม"
+
+#: apps/config-editor/src/known.rs
+msgid "Additional keys on large screens, as on a computer keyboard."
+msgstr "ปุ่มเพิ่มเติมบนหน้าจอขนาดใหญ่ เหมือนบนแป้นพิมพ์คอมพิวเตอร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a computer keyboard in a panel on a desktop."
+msgstr "แสดงแป้นพิมพ์คอมพิวเตอร์ในแผงบนเดสก์ท็อป"
+
+#: apps/config-editor/src/known.rs
+msgid "Where that panel is. “screen” fills all of one."
+msgstr "ตำแหน่งของแผงนั้น “screen” จะเต็มหน้าจอหนึ่งจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Additional keys of the panel."
+msgstr "ปุ่มเพิ่มเติมของแผง"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a trackpad below the keys of the panel."
+msgstr "แสดงแทร็คแพดใต้ปุ่มของแผง"
+
+#: apps/config-editor/src/known.rs
+msgid "Show F1 to F12 and Escape in the panel."
+msgstr "แสดง F1 ถึง F12 และ Escape ในแผง"
+
+#: apps/config-editor/src/known.rs
+msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
+msgstr "ใช้ Tab เพื่อเลื่อนไปมาระหว่างตัวควบคุมทั้งหมด ค่าเริ่มต้นคือเปิดสำหรับสไตล์ “pc” และปิดสำหรับ “mac”"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of keyboard shortcuts. With “mac”, Command does what Control does with “pc”."
+msgstr "สไตล์ของปุ่มลัด หากใช้ “mac” ปุ่ม Command จะทำหน้าที่เหมือน Control ของ “pc”"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of keyboard shortcuts in text fields."
+msgstr "สไตล์ของปุ่มลัดในช่องข้อความ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the pinned apps on the desktop instead of files."
+msgstr "แสดงแอปที่ปักหมุดบนเดสก์ท็อปแทนไฟล์"
+
+#: apps/config-editor/src/known.rs
+msgid "The pinned apps, with a line for each page. Folders look like “Games:a,b”. By default, a selection of the installed apps."
+msgstr "แอปที่ปักหมุด หนึ่งบรรทัดต่อหนึ่งหน้า โฟลเดอร์มีรูปแบบ “Games:a,b” ค่าเริ่มต้นคือแอปที่ติดตั้งบางส่วน"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the menu. With “auto”, the theme decides."
+msgstr "สไตล์ของเมนู หากใช้ “auto” ธีมจะเป็นผู้กำหนด"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether all apps are shown as icons or as a list."
+msgstr "แสดงแอปทั้งหมดเป็นไอคอนหรือเป็นรายการ"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock the screen after this many minutes of inactivity. With 0, it’s never locked automatically."
+msgstr "ล็อกหน้าจอหลังจากไม่มีการใช้งานเป็นจำนวนนาทีเท่านี้ หากเป็น 0 จะไม่ล็อกโดยอัตโนมัติ"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys on the lock screen of a phone. It’s the last ones that you used."
+msgstr "แป้นบนหน้าจอล็อกของโทรศัพท์ เป็นแบบที่คุณใช้ล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock the screen before the computer goes to sleep."
+msgstr "ล็อกหน้าจอก่อนที่คอมพิวเตอร์จะเข้าสู่โหมดพัก"
+
+#: apps/config-editor/src/known.rs
+msgid "The warning about changing settings here has been shown."
+msgstr "แสดงคำเตือนเกี่ยวกับการเปลี่ยนการตั้งค่าที่นี่แล้ว"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with the virtual machines. If empty, ~/.local/share/byo-os/machines."
+msgstr "โฟลเดอร์ที่มีเครื่องเสมือน หากเว้นว่างไว้ จะเป็น ~/.local/share/byo-os/machines"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens to running virtual machines when the window is closed."
+msgstr "สิ่งที่เกิดขึ้นกับเครื่องเสมือนที่ทำงานอยู่เมื่อปิดหน้าต่าง"
+
+#: apps/config-editor/src/known.rs
+msgid "Which key virtual machines get for ⌘."
+msgstr "ปุ่มที่เครื่องเสมือนจะได้รับแทน ⌘"
+
+#: apps/config-editor/src/known.rs
+msgid "How often to check for new mail, in minutes, if a server doesn’t announce it."
+msgstr "ความถี่ในการตรวจหาเมลใหม่เป็นนาที หากเซิร์ฟเวอร์ไม่แจ้งให้ทราบ"
+
+#: apps/config-editor/src/known.rs
+msgid "How long sending a message can be undone, in seconds."
+msgstr "ระยะเวลาที่เลิกส่งข้อความได้เป็นวินาที"
+
+#: apps/config-editor/src/known.rs
+msgid "Show notifications for new mail."
+msgstr "แสดงการแจ้งเตือนเมื่อมีเมลใหม่"
+
+#: apps/config-editor/src/known.rs
+msgid "Group messages by conversation."
+msgstr "จัดกลุ่มข้อความตามการสนทนา"
+
+#: apps/config-editor/src/known.rs
+msgid "Load remote images in messages. They let senders know that you’ve read a message."
+msgstr "โหลดรูปภาพระยะไกลในข้อความ รูปภาพเหล่านี้ทำให้ผู้ส่งรู้ว่าคุณอ่านข้อความแล้ว"
+
+#: apps/config-editor/src/known.rs
+msgid "Show distances in kilometers or miles."
+msgstr "แสดงระยะทางเป็นกิโลเมตรหรือไมล์"
+
+#: apps/config-editor/src/known.rs
+msgid "When the map is dark. “auto” follows the appearance of the system."
+msgstr "เมื่อใดที่แผนที่จะเป็นแบบมืด หากใช้ “auto” จะเป็นไปตามรูปลักษณ์ของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "What the scroll wheel does on the map."
+msgstr "สิ่งที่ล้อเลื่อนทำบนแผนที่"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of the map cache on disk, in megabytes."
+msgstr "ขนาดสูงสุดของแคชแผนที่บนดิสก์เป็นเมกะไบต์"
+
+#: apps/config-editor/src/known.rs
+msgid "The server for map tiles."
+msgstr "เซิร์ฟเวอร์สำหรับส่วนของแผนที่"
+
+#: apps/config-editor/src/known.rs
+msgid "The attribution that has to be shown on the map."
+msgstr "ข้อความระบุแหล่งที่มาที่ต้องแสดงบนแผนที่"
+
+#: apps/config-editor/src/known.rs
+msgid "The highest zoom level of the map tiles."
+msgstr "ระดับการซูมสูงสุดของส่วนของแผนที่"
+
+#: apps/config-editor/src/known.rs
+msgid "The Nominatim server for searching places."
+msgstr "เซิร์ฟเวอร์ Nominatim สำหรับค้นหาสถานที่"
+
+#: apps/config-editor/src/known.rs
+msgid "The OSRM server for directions."
+msgstr "เซิร์ฟเวอร์ OSRM สำหรับหาเส้นทาง"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow question marks after flags."
+msgstr "อนุญาตเครื่องหมายคำถามต่อจากธง"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the game in color."
+msgstr "แสดงเกมเป็นสี"
+
+#: apps/config-editor/src/known.rs
+msgid "The mode of Audio Mixer: a list of apps, or cables between them and devices."
+msgstr "โหมดของมิกเซอร์เสียง: รายการแอป หรือสายที่ต่อระหว่างแอปกับอุปกรณ์"
+
+#: apps/config-editor/src/known.rs
+msgid "Show each channel in the switchboard."
+msgstr "แสดงแต่ละช่องสัญญาณในแผงต่อสาย"
+
+#: apps/config-editor/src/known.rs
+msgid "Show how loud devices and apps are."
+msgstr "แสดงระดับความดังของอุปกรณ์และแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "Show how loud the input device is. This turns on the microphone while Audio Mixer is open."
+msgstr "แสดงระดับความดังของอุปกรณ์อินพุต ตัวเลือกนี้จะเปิดไมโครโฟนขณะที่มิกเซอร์เสียงเปิดอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "What notes are sorted by."
+msgstr "เกณฑ์ที่ใช้จัดเรียงโน้ต"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for new notes if no other one is open."
+msgstr "โฟลเดอร์สำหรับโน้ตใหม่เมื่อไม่ได้เปิดโฟลเดอร์อื่นอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "The style that new notes start with: body text, a title or a heading."
+msgstr "สไตล์ที่โน้ตใหม่เริ่มต้น: เนื้อความ ชื่อเรื่อง หรือหัวเรื่อง"
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth the edges of lines, shapes and text."
+msgstr "ทำให้ขอบของเส้น รูปทรง และข้อความเรียบเนียน"
+
+#: apps/config-editor/src/known.rs
+msgid "Show lines between pixels at 600% and above."
+msgstr "แสดงเส้นระหว่างพิกเซลที่ 600% ขึ้นไป"
+
+#: apps/config-editor/src/known.rs
+msgid "The quality of JPEG files, from 1 to 100."
+msgstr "คุณภาพของไฟล์ JPEG ตั้งแต่ 1 ถึง 100"
+
+#: apps/config-editor/src/known.rs
+msgid "Files that were open last."
+msgstr "ไฟล์ที่เปิดล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "With “color”, the logo in the menu bar is shown in color."
+msgstr "หากใช้ “color” โลโก้ในแถบเมนูจะแสดงเป็นสี"
+
+#: apps/config-editor/src/known.rs
+msgid "When the menu bar is hidden until the pointer moves to the top of the screen."
+msgstr "เมื่อใดที่แถบเมนูจะซ่อนไว้จนกว่าตัวชี้จะเลื่อนไปที่ด้านบนของหน้าจอ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the day of the week in the menu bar."
+msgstr "แสดงวันในสัปดาห์ในแถบเมนู"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the date in the menu bar."
+msgstr "แสดงวันที่ในแถบเมนู"
+
+#: apps/config-editor/src/known.rs
+msgid "Show seconds in the menu bar."
+msgstr "แสดงวินาทีในแถบเมนู"
+
+#: apps/config-editor/src/known.rs
+msgid "Don’t show notifications unless they’re urgent. All others go to the list."
+msgstr "แสดงการแจ้งเตือนเฉพาะที่เร่งด่วนเท่านั้น การแจ้งเตือนอื่นจะไปอยู่ในรายการ"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu bar icons that differ from the default: their names, followed by “=show”, “=needed” or “=hide”."
+msgstr "ไอคอนในแถบเมนูที่ต่างจากค่าเริ่มต้น: ชื่อไอคอนตามด้วย “=show”, “=needed” หรือ “=hide”"
+
+#: apps/config-editor/src/known.rs
+msgid "The names of the menu bar icons, from left to right. Icons that aren’t listed keep their default position."
+msgstr "ชื่อของไอคอนในแถบเมนูจากซ้ายไปขวา ไอคอนที่ไม่ได้ระบุจะอยู่ที่ตำแหน่งเริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock vaults after this many minutes without use. With 0, they’re never locked automatically."
+msgstr "ล็อกตู้นิรภัยหลังจากไม่ได้ใช้งานเป็นจำนวนนาทีเท่านี้ หากเป็น 0 จะไม่ล็อกโดยอัตโนมัติ"
+
+#: apps/config-editor/src/known.rs
+msgid "The length of new passwords."
+msgstr "ความยาวของรหัสผ่านใหม่"
+
+#: apps/config-editor/src/known.rs
+msgid "Use symbols such as # in new passwords."
+msgstr "ใช้สัญลักษณ์ เช่น # ในรหัสผ่านใหม่"
+
+#: apps/config-editor/src/known.rs
+msgid "Avoid characters that look alike in new passwords, such as 0 and O."
+msgstr "เลี่ยงอักขระที่ดูคล้ายกันในรหัสผ่านใหม่ เช่น 0 กับ O"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders that are shown, one per line. If empty, the folder “Pictures”. New photos are imported into the first one."
+msgstr "โฟลเดอร์ที่แสดง บรรทัดละหนึ่งโฟลเดอร์ หากเว้นว่างไว้ จะเป็นโฟลเดอร์ “Pictures” ระบบจะนำเข้ารูปถ่ายใหม่ไปยังโฟลเดอร์แรก"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the newest or the oldest photos come first."
+msgstr "แสดงรูปถ่ายใหม่สุดหรือเก่าสุดก่อน"
+
+#: apps/config-editor/src/known.rs
+msgid "How many seconds each photo of a slideshow is shown."
+msgstr "จำนวนวินาทีที่แสดงรูปถ่ายแต่ละรูปในสไลด์โชว์"
+
+#: apps/config-editor/src/known.rs
+msgid "The subfolders for imported photos."
+msgstr "โฟลเดอร์ย่อยสำหรับรูปถ่ายที่นำเข้า"
+
+#: apps/config-editor/src/known.rs
+msgid "Play the next file when one ends."
+msgstr "เล่นไฟล์ถัดไปเมื่อไฟล์หนึ่งจบ"
+
+#: apps/config-editor/src/known.rs
+msgid "Fit the window to the size of the video."
+msgstr "ปรับหน้าต่างให้พอดีกับขนาดของวิดีโอ"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of articles and books. If empty, it’s that of the system."
+msgstr "ฟอนต์ของบทความและหนังสือ หากเว้นว่างไว้ จะใช้ฟอนต์ของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of text, from 12 to 40."
+msgstr "ขนาดข้อความ ตั้งแต่ 12 ถึง 40"
+
+#: apps/config-editor/src/known.rs
+msgid "The space between lines."
+msgstr "ระยะห่างระหว่างบรรทัด"
+
+#: apps/config-editor/src/known.rs
+msgid "The colors of articles and books."
+msgstr "สีของบทความและหนังสือ"
+
+#: apps/config-editor/src/known.rs
+msgid "Make all lines equally wide."
+msgstr "ทำให้ทุกบรรทัดกว้างเท่ากัน"
+
+#: apps/config-editor/src/known.rs
+msgid "How often to check for new articles, in minutes. With 0, only when you ask."
+msgstr "ความถี่ในการตรวจหาบทความใหม่เป็นนาที หากเป็น 0 จะตรวจเมื่อคุณสั่งเท่านั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders at the side whose feeds are hidden, one per line."
+msgstr "โฟลเดอร์ที่ด้านข้างซึ่งซ่อนฟีดไว้ บรรทัดละหนึ่งโฟลเดอร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Mark articles as read when they are scrolled past."
+msgstr "ทำเครื่องหมายว่าอ่านบทความแล้วเมื่อเลื่อนผ่าน"
+
+#: apps/config-editor/src/known.rs
+msgid "Show images in articles."
+msgstr "แสดงรูปภาพในบทความ"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether books have pages or scroll."
+msgstr "หนังสือจะแบ่งเป็นหน้าหรือเลื่อนได้"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with your books. If empty, it’s Books in your Documents folder."
+msgstr "โฟลเดอร์ที่มีหนังสือของคุณ หากเว้นว่างไว้ จะเป็น Books ในโฟลเดอร์เอกสาร"
+
+#: apps/config-editor/src/known.rs
+msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
+msgstr "ภูมิภาคที่ใช้กับรูปแบบต่างๆ เช่น “und_PT” หรือ “de_DE” หากใช้ “auto” จะเป็นไปตามภาษาของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show 12 or 24 hours. “auto” follows the region."
+msgstr "แสดงเวลาแบบ 12 หรือ 24 ชั่วโมง หากใช้ “auto” จะเป็นไปตามภูมิภาค"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the day or the month comes first in dates. “auto” follows the region."
+msgstr "วันที่จะขึ้นต้นด้วยวันหรือเดือน หากใช้ “auto” จะเป็นไปตามภูมิภาค"
+
+#: apps/config-editor/src/known.rs
+msgid "What dates with only numbers look like. “auto” follows the language."
+msgstr "รูปแบบของวันที่ที่มีแต่ตัวเลข หากใช้ “auto” จะเป็นไปตามภาษา"
+
+#: apps/config-editor/src/known.rs
+msgid "The first day of the week. “auto” follows the region."
+msgstr "วันแรกของสัปดาห์ หากใช้ “auto” จะเป็นไปตามภูมิภาค"
+
+#: apps/config-editor/src/known.rs
+msgid "What large numbers and decimals look like. “auto” follows the language."
+msgstr "รูปแบบของจำนวนมากๆ และทศนิยม หากใช้ “auto” จะเป็นไปตามภาษา"
+
+#: apps/config-editor/src/known.rs
+msgid "Which digits are used if the language has its own, such as Arabic or Hindi. “auto” follows the region."
+msgstr "ตัวเลขที่ใช้หากภาษานั้นมีตัวเลขของตัวเอง เช่น อาหรับหรือฮินดี หากใช้ “auto” จะเป็นไปตามภูมิภาค"
+
+#: apps/config-editor/src/known.rs
+msgid "The currency that is suggested, such as “EUR”. “auto” follows the region."
+msgstr "สกุลเงินที่แนะนำ เช่น “EUR” หากใช้ “auto” จะเป็นไปตามภูมิภาค"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
+msgstr "ภาษาของแอป เรียงจากภาษาที่ต้องการที่สุด เช่น “pt-BR en” หากไม่ได้ตั้งไว้ จะใช้ภาษาของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
+msgstr "แสดงอุณหภูมิเป็นเซลเซียสหรือฟาเรนไฮต์ หากใช้ “auto” จะเป็นไปตามภูมิภาค"
+
+#: apps/config-editor/src/known.rs
+msgid "Units for distances, speeds and so on. “auto” follows the region."
+msgstr "หน่วยของระยะทาง ความเร็ว และอื่นๆ หากใช้ “auto” จะเป็นไปตามภูมิภาค"
+
+#: apps/config-editor/src/known.rs
+msgid "The list that the app opens with."
+msgstr "รายการที่แสดงเมื่อเปิดแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "What reminders are sorted by."
+msgstr "เกณฑ์ที่ใช้จัดเรียงเตือนความจำ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show completed reminders."
+msgstr "แสดงเตือนความจำที่เสร็จแล้ว"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the list for new reminders if no other one is open. If empty, the first one."
+msgstr "ID ของรายการสำหรับเตือนความจำใหม่เมื่อไม่ได้เปิดรายการอื่นอยู่ หากเว้นว่างไว้ จะใช้รายการแรก"
+
+#: apps/config-editor/src/known.rs
+msgid "When to notify you about reminders with a date but no time, in minutes before that day begins. -540 is 9:00. “none” turns it off."
+msgstr "เวลาที่จะแจ้งเตือนสำหรับเตือนความจำที่มีวันที่แต่ไม่มีเวลา เป็นจำนวนนาทีก่อนเริ่มวันนั้น -540 คือ 9:00 “none” จะปิดการแจ้งเตือน"
+
+#: apps/config-editor/src/known.rs
+msgid "Share the clipboard with the other computer while you use its screen."
+msgstr "ใช้คลิปบอร์ดร่วมกับคอมพิวเตอร์อีกเครื่องขณะที่คุณใช้หน้าจอของเครื่องนั้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the last screen of each computer in the list."
+msgstr "แสดงหน้าจอล่าสุดของคอมพิวเตอร์แต่ละเครื่องในรายการ"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when another computer requests this screen: people are asked, or the request is declined."
+msgstr "สิ่งที่เกิดขึ้นเมื่อคอมพิวเตอร์เครื่องอื่นขอดูหน้าจอนี้: ถามผู้ใช้ หรือปฏิเสธคำขอ"
+
+#: apps/config-editor/src/known.rs
+msgid "What the screen saver shows. “random” is another one each time."
+msgstr "สิ่งที่ภาพพักหน้าจอแสดง “random” จะเปลี่ยนไปทุกครั้ง"
+
+#: apps/config-editor/src/known.rs
+msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
+msgstr "เริ่มภาพพักหน้าจอเมื่อไม่มีการใช้งานครบจำนวนนาทีนี้ หากเป็น 0 จะไม่เริ่มเอง"
+
+#: apps/config-editor/src/known.rs
+msgid "What the screen saver “Message” shows."
+msgstr "สิ่งที่ภาพพักหน้าจอ “ข้อความ” แสดง"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
+msgstr "โฟลเดอร์ที่มีรูปภาพสำหรับภาพพักหน้าจอ “รูปภาพ” หากเว้นว่างไว้ จะใช้โฟลเดอร์รูปภาพของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
+msgstr "ปิดจอภาพเมื่อไม่มีการใช้งานครบจำนวนนาทีนี้ หากเป็น 0 จอภาพจะเปิดอยู่ตลอด"
+
+#: apps/config-editor/src/known.rs
+msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
+msgstr "พักเครื่องเมื่อไม่มีการใช้งานครบจำนวนนาทีนี้ขณะเสียบปลั๊กอยู่ หากเป็น 0 จะไม่พักเครื่องเอง"
+
+#: apps/config-editor/src/known.rs
+msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
+msgstr "พักเครื่องเมื่อไม่มีการใช้งานครบจำนวนนาทีนี้ขณะใช้แบตเตอรี่ หากเป็น 0 จะไม่พักเครื่องเอง"
+
+#: apps/config-editor/src/known.rs
+msgid "Search the contents of files, not only their names."
+msgstr "ค้นหาเนื้อหาของไฟล์ ไม่ใช่เฉพาะชื่อ"
+
+#: apps/config-editor/src/known.rs
+msgid "Also search files on your other devices while they’re online."
+msgstr "ค้นหาไฟล์บนอุปกรณ์เครื่องอื่นของคุณด้วยขณะที่ออนไลน์"
+
+#: apps/config-editor/src/known.rs
+msgid "Folders that aren’t searched, such as “~/Backups”."
+msgstr "โฟลเดอร์ที่จะไม่ค้นหา เช่น “~/Backups”"
+
+#: apps/config-editor/src/known.rs
+msgid "Pause indexing. Searching still works with what is already indexed."
+msgstr "พักการจัดทำดัชนี การค้นหายังใช้ได้กับสิ่งที่จัดทำดัชนีไว้แล้ว"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps that aren’t searched, such as “mail:findable”."
+msgstr "แอปที่จะไม่ค้นหา เช่น “mail:findable”"
+
+#: apps/config-editor/src/known.rs
+msgid "The order of the share targets."
+msgstr "ลำดับของปลายทางการแชร์"
+
+#: apps/config-editor/src/known.rs
+msgid "Share targets that are hidden."
+msgstr "ปลายทางการแชร์ที่ซ่อนไว้"
+
+#: apps/config-editor/src/known.rs
+msgid "Share targets that are only shown because they were turned on."
+msgstr "ปลายทางการแชร์ที่แสดงเฉพาะเมื่อเปิดใช้เอง"
+
+#: apps/config-editor/src/known.rs
+msgid "Show recently used share targets first."
+msgstr "แสดงปลายทางการแชร์ที่ใช้ล่าสุดก่อน"
+
+#: apps/config-editor/src/known.rs
+msgid "When the shelf appears: when you drag something to the edge or shake it, whenever you drag, or never."
+msgstr "เมื่อใดที่ชั้นพักจะปรากฏ: เมื่อคุณลากสิ่งของไปที่ขอบหรือเขย่า ทุกครั้งที่คุณลาก หรือไม่ปรากฏเลย"
+
+#: apps/config-editor/src/known.rs
+msgid "The side of the screen the shelf is on. With “auto”, it’s on the right unless the dock is there."
+msgstr "ด้านของหน้าจอที่ชั้นพักอยู่ หากใช้ “auto” จะอยู่ทางขวาเว้นแต่ Dock จะอยู่ที่นั่น"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcut that shows or hides the empty shelf. If empty, there is none."
+msgstr "ปุ่มลัดที่แสดงหรือซ่อนชั้นพักที่ว่างเปล่า หากเว้นว่างไว้ จะไม่มี"
+
+#: apps/config-editor/src/known.rs
+msgid "Where apps show their sidebar on a phone: “tabs” or “pages”, and “org.example.App=tabs” for single apps."
+msgstr "ตำแหน่งที่แอปแสดงแถบด้านข้างบนโทรศัพท์: “tabs” หรือ “pages” และ “org.example.App=tabs” สำหรับแต่ละแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "How many cards are dealt at once, 1 or 3."
+msgstr "จำนวนไพ่ที่แจกในแต่ละครั้ง 1 หรือ 3 ใบ"
+
+#: apps/config-editor/src/known.rs
+msgid "The scoring system."
+msgstr "ระบบการให้คะแนน"
+
+#: apps/config-editor/src/known.rs
+msgid "Time affects the score."
+msgstr "เวลามีผลต่อคะแนน"
+
+#: apps/config-editor/src/known.rs
+msgid "With “vegas” scoring, the score carries over to the next game."
+msgstr "หากใช้การให้คะแนนแบบ “vegas” คะแนนจะยกไปเกมถัดไป"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn over uncovered cards automatically."
+msgstr "หงายไพ่ที่ไม่มีไพ่อื่นทับโดยอัตโนมัติ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the score and time below the cards."
+msgstr "แสดงคะแนนและเวลาใต้ไพ่"
+
+#: apps/config-editor/src/known.rs
+msgid "Show only an outline while dragging cards."
+msgstr "แสดงเฉพาะเส้นขอบขณะลากไพ่"
+
+#: apps/config-editor/src/known.rs
+msgid "The design on the back of the cards."
+msgstr "ลายหลังไพ่"
+
+#: apps/config-editor/src/known.rs
+msgid "The voice that reads text aloud, such as “say:Anna” or “piper:en_US-kristin”."
+msgstr "เสียงพูดที่อ่านข้อความออกเสียง เช่น “say:Anna” หรือ “piper:en_US-kristin”"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast text is spoken, from 0.5 to 3."
+msgstr "ความเร็วในการอ่านออกเสียง ตั้งแต่ 0.5 ถึง 3"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the current words and controls while speaking."
+msgstr "แสดงคำที่กำลังอ่านและตัวควบคุมขณะอ่านออกเสียง"
+
+#: apps/config-editor/src/known.rs
+msgid "The currency for crypto prices, and the one that other currencies are compared with."
+msgstr "สกุลเงินสำหรับราคาคริปโต และสกุลเงินที่ใช้เทียบกับสกุลเงินอื่น"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of rising prices. Falling prices have the other color."
+msgstr "สีของราคาที่ขึ้น ราคาที่ลงจะเป็นอีกสี"
+
+#: apps/config-editor/src/known.rs
+msgid "The time range of charts that was chosen last."
+msgstr "ช่วงเวลาของกราฟที่เลือกล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for share prices. With “ask”, you’re asked for permission first."
+msgstr "เซิร์ฟเวอร์ที่ใช้ขอราคาหุ้นได้ หากใช้ “ask” ระบบจะขออนุญาตคุณก่อน"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for exchange rates. With “ask”, you’re asked for permission first."
+msgstr "เซิร์ฟเวอร์ที่ใช้ขออัตราแลกเปลี่ยนได้ หากใช้ “ask” ระบบจะขออนุญาตคุณก่อน"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for crypto prices. With “ask”, you’re asked for permission first."
+msgstr "เซิร์ฟเวอร์ที่ใช้ขอราคาคริปโตได้ หากใช้ “ask” ระบบจะขออนุญาตคุณก่อน"
+
+#: apps/config-editor/src/known.rs
+msgid "The tab that the app opens with."
+msgstr "แท็บที่แสดงเมื่อเปิดแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "The update interval, in seconds."
+msgstr "ช่วงเวลาการอัปเดตเป็นวินาที"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask before quitting an app or process."
+msgstr "ถามก่อนออกจากแอปหรือกระบวนการ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show processes below the process that started them."
+msgstr "แสดงกระบวนการไว้ใต้กระบวนการที่เริ่ม"
+
+#: apps/config-editor/src/known.rs
+msgid "What lists are sorted by."
+msgstr "เกณฑ์ที่ใช้จัดเรียงรายการ"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort lists from highest to lowest."
+msgstr "จัดเรียงรายการจากมากไปน้อย"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the columns, in pixels."
+msgstr "ความกว้างของคอลัมน์เป็นพิกเซล"
+
+#: apps/config-editor/src/known.rs
+msgid "What the energy list is sorted by."
+msgstr "เกณฑ์ที่ใช้จัดเรียงรายการพลังงาน"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort the energy list from highest to lowest."
+msgstr "จัดเรียงรายการพลังงานจากมากไปน้อย"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the columns in the energy list, in pixels."
+msgstr "ความกว้างของคอลัมน์ในรายการพลังงานเป็นพิกเซล"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of terminals. If empty, the default one."
+msgstr "ฟอนต์ของเทอร์มินัล หากเว้นว่างไว้ จะใช้ฟอนต์เริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The font size of terminals, from 6 to 48."
+msgstr "ขนาดฟอนต์ของเทอร์มินัล ตั้งแต่ 6 ถึง 48"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of lines to scroll back, up to 10,000."
+msgstr "จำนวนบรรทัดที่เลื่อนย้อนกลับได้ สูงสุด 10,000"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that new windows start in. If empty, the home folder."
+msgstr "โฟลเดอร์ที่หน้าต่างใหม่เริ่มต้น หากเว้นว่างไว้ จะเป็นโฟลเดอร์บ้าน"
+
+#: apps/config-editor/src/known.rs
+msgid "The shell of new tabs, with arguments if needed. If empty, the default shell."
+msgstr "เชลล์ของแท็บใหม่ พร้อมอาร์กิวเมนต์หากจำเป็น หากเว้นว่างไว้ จะใช้เชลล์เริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask before closing a tab or window with a running program."
+msgstr "ถามก่อนปิดแท็บหรือหน้าต่างที่มีโปรแกรมทำงานอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages for checking spelling, such as “en_US de_DE”. “auto” follows the system languages."
+msgstr "ภาษาสำหรับตรวจการสะกด เช่น “en_US de_DE” หากใช้ “auto” จะเป็นไปตามภาษาของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "Words that you’ve added to the dictionary."
+msgstr "คำที่คุณเพิ่มในพจนานุกรม"
+
+#: apps/config-editor/src/known.rs
+msgid "Paste what was copied on your other devices, and the other way around."
+msgstr "วางสิ่งที่คัดลอกบนอุปกรณ์เครื่องอื่นของคุณ และในทางกลับกัน"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the notifications of this device on your other devices."
+msgstr "แสดงการแจ้งเตือนของอุปกรณ์เครื่องนี้บนอุปกรณ์เครื่องอื่นของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps whose notifications stay on their own device, by name or ID, one per line."
+msgstr "แอปที่การแจ้งเตือนจะอยู่บนอุปกรณ์ของตัวเองเท่านั้น ระบุตามชื่อหรือ ID บรรทัดละหนึ่งแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "Control what plays on your other devices."
+msgstr "ควบคุมสิ่งที่เล่นบนอุปกรณ์เครื่องอื่นของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "Offer what you’re doing to your other devices, and show what you’re doing there."
+msgstr "เสนอสิ่งที่คุณกำลังทำให้อุปกรณ์เครื่องอื่นของคุณ และแสดงสิ่งที่คุณกำลังทำที่นั่น"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the same settings and themes on all of your devices."
+msgstr "ใช้การตั้งค่าและธีมเดียวกันบนอุปกรณ์ทั้งหมดของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "Print on printers of your other devices."
+msgstr "พิมพ์บนเครื่องพิมพ์ของอุปกรณ์เครื่องอื่นของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "The items of this toolbar, in order. Items with a - in front were removed. If not set, the default toolbar of the app."
+msgstr "รายการของแถบเครื่องมือนี้ตามลำดับ รายการที่มี - นำหน้าคือรายการที่เอาออก หากไม่ได้ตั้งไว้ จะใช้แถบเครื่องมือเริ่มต้นของแอป"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for downloads. If empty, the default one."
+msgstr "โฟลเดอร์สำหรับรายการดาวน์โหลด หากเว้นว่างไว้ จะใช้โฟลเดอร์เริ่มต้น"
+
+#: apps/config-editor/src/known.rs
+msgid "The download speed limit, in KB/s. With 0, there’s no limit."
+msgstr "ขีดจำกัดความเร็วดาวน์โหลดเป็น KB/วินาที หากเป็น 0 จะไม่จำกัด"
+
+#: apps/config-editor/src/known.rs
+msgid "The upload speed limit, in KB/s. With 0, there’s no limit."
+msgstr "ขีดจำกัดความเร็วอัปโหลดเป็น KB/วินาที หากเป็น 0 จะไม่จำกัด"
+
+#: apps/config-editor/src/known.rs
+msgid "The share ratio at which seeding stops. With 0, it never stops."
+msgstr "อัตราส่วนการแชร์ที่จะหยุดปล่อยไฟล์ต่อ หากเป็น 0 จะไม่หยุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of simultaneous downloads."
+msgstr "จำนวนการดาวน์โหลดพร้อมกันสูงสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of torrents that are seeded at once."
+msgstr "จำนวนทอร์เรนต์สูงสุดที่ปล่อยไฟล์ต่อพร้อมกัน"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask the router to open a port for incoming connections."
+msgstr "ขอให้เราเตอร์เปิดพอร์ตสำหรับการเชื่อมต่อขาเข้า"
+
+#: apps/config-editor/src/known.rs
+msgid "Find peers without a tracker, too."
+msgstr "ค้นหาเพียร์โดยไม่ใช้แทร็กเกอร์ด้วย"
+
+#: apps/config-editor/src/known.rs
+msgid "Require encrypted connections."
+msgstr "ต้องใช้การเชื่อมต่อแบบเข้ารหัส"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a notification when a download is complete."
+msgstr "แสดงการแจ้งเตือนเมื่อดาวน์โหลดเสร็จ"
+
+#: apps/config-editor/src/known.rs
+msgid "The preset that was chosen for the last export."
+msgstr "ค่าที่ตั้งไว้ล่วงหน้าที่เลือกสำหรับการส่งออกครั้งล่าสุด"
+
+#: apps/config-editor/src/known.rs
+msgid "Use hardware encoding, if the graphics card supports it."
+msgstr "ใช้การเข้ารหัสด้วยฮาร์ดแวร์ หากการ์ดกราฟิกรองรับ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the inspector for the selected clip."
+msgstr "แสดงตัวตรวจสอบสำหรับคลิปที่เลือก"
+
+#: apps/config-editor/src/known.rs
+msgid "Open files fitted to the window, or at their actual size."
+msgstr "เปิดไฟล์ให้พอดีกับหน้าต่างหรือตามขนาดจริง"
+
+#: apps/config-editor/src/known.rs
+msgid "Show page thumbnails in the sidebar."
+msgstr "แสดงภาพย่อของหน้าในแถบด้านข้าง"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a grid behind transparent images."
+msgstr "แสดงตารางด้านหลังรูปภาพโปร่งใส"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the device that is controlled."
+msgstr "ID ของอุปกรณ์ที่ควบคุมอยู่"
+
+#: apps/config-editor/src/known.rs
+msgid "The speed of the pointer."
+msgstr "ความเร็วของตัวชี้"
+
+#: apps/config-editor/src/known.rs
+msgid "Show keys below the trackpad."
+msgstr "แสดงปุ่มใต้แทร็คแพด"
+
+#: apps/config-editor/src/known.rs
+msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
+msgstr "แหล่งที่มาของภาพพื้นหลังออนไลน์ ได้แก่ ภาพที่เราคัดเลือกจาก Wikimedia Commons ภาพทั้งหมดจากที่นั่น สถาบันศิลปะแห่งชิคาโก หรือ The Met แหล่งที่มาจะเห็นที่อยู่ IP ของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
+msgstr "เนื้อหาของภาพพื้นหลังออนไลน์ เช่น “landscapes” หากเว้นว่างไว้ จะใช้หัวข้อแรกของแหล่งที่มา"
+
+#: apps/config-editor/src/known.rs
+msgid "How often the online wallpaper changes."
+msgstr "ความถี่ในการเปลี่ยนภาพพื้นหลังออนไลน์"
+
+#: apps/config-editor/src/known.rs
+msgid "Use dark images in Dark Mode."
+msgstr "ใช้ภาพโทนมืดในโหมดมืด"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a different image on each display."
+msgstr "แสดงภาพที่ต่างกันบนแต่ละจอภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows your region."
+msgstr "แสดงอุณหภูมิเป็นเซลเซียสหรือฟาเรนไฮต์ หากใช้ “auto” จะเป็นไปตามภูมิภาคของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "The unit of wind speed: km/h, mph, m/s or knots. “auto” follows your region."
+msgstr "หน่วยของความเร็วลม: กม./ชม. ไมล์/ชม. ม./วินาที หรือนอต หากใช้ “auto” จะเป็นไปตามภูมิภาคของคุณ"
+
+#: apps/config-editor/src/known.rs
+msgid "The source of forecasts."
+msgstr "แหล่งที่มาของพยากรณ์อากาศ"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for forecasts. With “ask”, you’re asked for permission first."
+msgstr "เซิร์ฟเวอร์ที่ใช้ขอพยากรณ์อากาศได้ หากใช้ “ask” ระบบจะขออนุญาตคุณก่อน"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for places. With “ask”, you’re asked for permission first."
+msgstr "เซิร์ฟเวอร์ที่ใช้ค้นหาสถานที่ได้ หากใช้ “ask” ระบบจะขออนุญาตคุณก่อน"
+
+#: apps/config-editor/src/known.rs
+msgid "The side that window buttons are on, unless “window-buttons” in “appearance” or the theme overrides it."
+msgstr "ด้านที่ปุ่มหน้าต่างอยู่ เว้นแต่ “window-buttons” ใน “appearance” หรือธีมจะกำหนดไว้เป็นอย่างอื่น"
+
+#: apps/config-editor/src/known.rs
+msgid "When windows in full screen have a gesture bar at the bottom: swipe up to show all windows, or sideways to switch workspaces. With “auto”, it appears once you use a touchscreen."
+msgstr "เมื่อใดที่หน้าต่างแบบเต็มหน้าจอจะมีแถบท่าทางที่ด้านล่าง: ปัดขึ้นเพื่อแสดงหน้าต่างทั้งหมด หรือปัดไปด้านข้างเพื่อสลับพื้นที่ทำงาน หากใช้ “auto” จะปรากฏเมื่อคุณใช้หน้าจอสัมผัส"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether each display has its own workspaces, or all of them switch workspaces together."
+msgstr "แต่ละจอภาพมีพื้นที่ทำงานของตัวเอง หรือทุกจอภาพสลับพื้นที่ทำงานพร้อมกัน"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps whose menus are next to each other or behind a button, if the theme leaves that open, such as byo-notes=bar byo-paint=button."
+msgstr "แอปที่เมนูเรียงต่อกันหรืออยู่หลังปุ่ม หากธีมไม่ได้กำหนดไว้ เช่น byo-notes=bar byo-paint=button"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "มุมหน้าจอซ้ายบน ใช้แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป เริ่มภาพพักหน้าจอ หรือปิดจอภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "มุมหน้าจอขวาบน ใช้แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป เริ่มภาพพักหน้าจอ หรือปิดจอภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "มุมหน้าจอซ้ายล่าง ใช้แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป เริ่มภาพพักหน้าจอ หรือปิดจอภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "มุมหน้าจอขวาล่าง ใช้แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป เริ่มภาพพักหน้าจอ หรือปิดจอภาพ"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders with Windows programs that should match the look of the desktop."
+msgstr "โฟลเดอร์ที่มีโปรแกรม Windows ซึ่งควรมีรูปลักษณ์เข้ากับเดสก์ท็อป"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the system’s icons for folders, drives and other items in Windows programs, if they’re installed."
+msgstr "ใช้ไอคอนของระบบสำหรับโฟลเดอร์ ไดรฟ์ และรายการอื่นในโปรแกรม Windows หากติดตั้งไว้"
+
+#: apps/config-editor/src/known.rs
+msgid "Used in every domain where neither you nor the files of the system set this key."
+msgstr "ใช้ในทุกโดเมนที่ทั้งคุณและไฟล์ของระบบไม่ได้ตั้งคีย์นี้ไว้"
+
+#: apps/config-editor/src/known.rs
+msgid "What rewrites and translates text: “off”, “server”, or an engine or agent such as “engine:ollama” or “agent:claude”."
+msgstr "สิ่งที่เขียนใหม่และแปลข้อความ: “off”, “server” หรือเอนจินหรือเอเจนต์ เช่น “engine:ollama” หรือ “agent:claude”"
+
+#: apps/config-editor/src/known.rs
+msgid "The model for Writing Tools. If empty, one that is on this computer, or the default one of the agent."
+msgstr "โมเดลสำหรับเครื่องมือการเขียน หากเว้นว่างไว้ จะใช้โมเดลที่อยู่บนคอมพิวเตอร์เครื่องนี้ หรือโมเดลเริ่มต้นของเอเจนต์"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the model thinks first, such as “low”. If empty, as little as possible."
+msgstr "ระดับการคิดก่อนตอบของโมเดล เช่น “low” หากเว้นว่างไว้ จะคิดให้น้อยที่สุด"
+
+#: apps/config-editor/src/known.rs
+msgid "The address for the provider “server”, such as http://localhost:8080."
+msgstr "ที่อยู่สำหรับผู้ให้บริการ “server” เช่น http://localhost:8080."
+
+#: apps/config-editor/src/known.rs
+msgid "The providers you’ve allowed to receive text. You’re asked before others get any."
+msgstr "ผู้ให้บริการที่คุณอนุญาตให้ได้รับข้อความ ระบบจะถามคุณก่อนส่งให้ผู้ให้บริการอื่น"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages to translate text into."
+msgstr "ภาษาที่จะแปลข้อความเป็น"
+
+#: apps/config-editor/src/main.rs
+msgid "Config Editor"
+msgstr "ตัวแก้ไขการกำหนดค่า"
+
+#: apps/config-editor/src/main.rs
+msgid "No app is installed that can open this type of file."
+msgstr "ไม่ได้ติดตั้งแอปที่เปิดไฟล์ประเภทนี้ได้"
+
+#: apps/config-editor/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "เปิดไฟล์ไม่ได้"
+
+#: apps/config-editor/src/main.rs
+msgid "A key with this name already exists"
+msgstr "มีคีย์ชื่อนี้อยู่แล้ว"
+
+#: apps/config-editor/src/main.rs
+msgid "The file is too large."
+msgstr "ไฟล์มีขนาดใหญ่เกินไป"
+
+#: apps/config-editor/src/main.rs
+msgid "The file couldn’t be imported"
+msgstr "นำเข้าไฟล์ไม่ได้"
+
+#: apps/config-editor/src/main.rs
+msgid "Apps can’t be opened because byo-apps isn’t running."
+msgstr "เปิดแอปไม่ได้เนื่องจาก byo-apps ไม่ได้ทำงานอยู่"
+
+#: apps/config-editor/src/main.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/config-editor/src/main.rs
+msgid "Export “{domain}”"
+msgstr "ส่งออก “{domain}”"
+
+#: apps/config-editor/src/main.rs
+msgid "Import Settings"
+msgstr "นำเข้าการตั้งค่า"
+
+#: apps/config-editor/src/main.rs
+msgid "The settings couldn’t be exported"
+msgstr "ส่งออกการตั้งค่าไม่ได้"
+
+#. The verb, such as on a button
+#: apps/config-editor/src/sheet.rs
+msgid "Import"
+msgstr "นำเข้า"
+
+#. All settings of one app, not an internet domain
+#: apps/config-editor/src/sheet.rs
+#: apps/config-editor/src/tree.rs
+msgid "Domain"
+msgstr "โดเมน"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Changing settings here can cause problems"
+msgstr "การเปลี่ยนการตั้งค่าที่นี่อาจทำให้เกิดปัญหา"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Config Editor shows all settings of all apps, including those that aren’t meant to be changed by hand. If an app stops working, undo the change or remove the key."
+msgstr "ตัวแก้ไขการกำหนดค่าแสดงการตั้งค่าทั้งหมดของทุกแอป รวมถึงการตั้งค่าที่ไม่ได้มีไว้ให้เปลี่ยนเอง หากแอปหยุดทำงาน ให้เลิกทำการเปลี่ยนแปลงหรือเอาคีย์ออก"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New domain"
+msgstr "โดเมนใหม่"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Domains are usually named after the ID of an app, such as org.example.Notes. The domain is saved when you add its first key."
+msgstr "โดเมนมักตั้งชื่อตาม ID ของแอป เช่น org.example.Notes ระบบจะบันทึกโดเมนเมื่อคุณเพิ่มคีย์แรก"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New text"
+msgstr "ข้อความใหม่"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New number"
+msgstr "ตัวเลขใหม่"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New boolean"
+msgstr "บูลีนใหม่"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New date"
+msgstr "วันที่ใหม่"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New list"
+msgstr "รายการใหม่"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New table"
+msgstr "ตารางใหม่"
+
+#. {place} is a domain and the tables in it, such as “dock › edge”
+#: apps/config-editor/src/sheet.rs
+msgid "In {place}"
+msgstr "ใน {place}"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit text"
+msgstr "แก้ไขข้อความ"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit number"
+msgstr "แก้ไขตัวเลข"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit boolean"
+msgstr "แก้ไขบูลีน"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit date"
+msgstr "แก้ไขวันที่"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit list"
+msgstr "แก้ไขรายการ"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit table"
+msgstr "แก้ไขตาราง"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Rename “{name}”"
+msgstr "เปลี่ยนชื่อ “{name}”"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Import settings"
+msgstr "นำเข้าการตั้งค่า"
+
+#: apps/config-editor/src/sheet.rs
+msgid "This domain already has settings. You can replace all of them, or add only the keys from the file."
+msgstr "โดเมนนี้มีการตั้งค่าอยู่แล้ว คุณแทนที่ทั้งหมดหรือเพิ่มเฉพาะคีย์จากไฟล์ได้"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Choose the domain that the settings are for."
+msgstr "เลือกโดเมนที่จะใช้การตั้งค่านี้"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Decimal"
+msgstr "ฐานสิบ"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Hexadecimal"
+msgstr "ฐานสิบหก"
+
+#: apps/config-editor/src/sheet.rs
+msgid "To edit the contents of a table, open it in the list."
+msgstr "หากต้องการแก้ไขเนื้อหาของตาราง ให้เปิดตารางในรายการ"
+
+#: apps/config-editor/src/sheet.rs
+msgid "12 or 1.5"
+msgstr "12 หรือ 1.5"
+
+#: apps/config-editor/src/sheet.rs
+msgid "2026-12-24, 2026-12-24 18:00 or 18:00"
+msgstr "2026-12-24, 2026-12-24 18:00 หรือ 18:00"
+
+#: apps/config-editor/src/sheet.rs
+msgid "One item per line"
+msgstr "บรรทัดละหนึ่งรายการ"
+
+#: apps/config-editor/src/sheet.rs
+msgid "[ … ], in TOML format"
+msgstr "[ … ] ในรูปแบบ TOML"
+
+#: apps/config-editor/src/tree.rs
+msgid "{count} domain"
+msgid_plural "{count} domains"
+msgstr[0] "{count} โดเมน"
+
+#: apps/config-editor/src/value.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#. A kind of value
+#: apps/config-editor/src/value.rs
+msgid "Number"
+msgstr "ตัวเลข"
+
+#: apps/config-editor/src/value.rs
+msgid "Boolean"
+msgstr "บูลีน"
+
+#. A kind of value in a file: names with values
+#: apps/config-editor/src/value.rs
+msgid "Table"
+msgstr "ตาราง"
+
+#: apps/config-editor/src/value.rs
+msgid "Path"
+msgstr "เส้นทาง"
+
+#: apps/config-editor/src/value.rs
+msgid "“{text}” isn’t true or false"
+msgstr "“{text}” ไม่ใช่ true หรือ false"
+
+#: apps/config-editor/src/value.rs
+msgid "“{line}” isn’t a number, but the other items are"
+msgstr "“{line}” ไม่ใช่ตัวเลข แต่รายการอื่นเป็นตัวเลข"
+
+#: apps/config-editor/src/value.rs
+msgid "Lists start with [ and end with ]"
+msgstr "รายการต้องขึ้นต้นด้วย [ และลงท้ายด้วย ]"
+
+#: apps/config-editor/src/value.rs
+msgid "The value is incomplete"
+msgstr "ค่าไม่สมบูรณ์"
+
+#: apps/config-editor/src/value.rs
+msgid "“{text}” isn’t a number"
+msgstr "“{text}” ไม่ใช่ตัวเลข"
+
+#: apps/config-editor/src/value.rs
+msgid "{count} key"
+msgid_plural "{count} keys"
+msgstr[0] "{count} คีย์"
+
+#~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
+#~ msgstr "เมื่อใดที่แป้นพิมพ์บนหน้าจอจะปรากฏ “auto” คือปรากฏบนโทรศัพท์ และบนอุปกรณ์อื่นเมื่อคุณแตะช่องข้อความ"
+
+#~ msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
+#~ msgstr "แหล่งที่มาของภาพพื้นหลังออนไลน์: Wikimedia Commons, the Art Institute of Chicago หรือ The Met แหล่งที่มาจะเห็นที่อยู่ IP ของคุณ"
+
+#~ msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "มุมหน้าจอด้านซ้ายบน: แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป"
+
+#~ msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "มุมหน้าจอด้านขวาบน: แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป"
+
+#~ msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "มุมหน้าจอด้านซ้ายล่าง: แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป"
+
+#~ msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "มุมหน้าจอด้านขวาล่าง: แสดงหน้าต่างทั้งหมด หน้าต่างของแอป หรือเดสก์ท็อป"

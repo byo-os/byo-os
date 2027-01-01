@@ -1,0 +1,747 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "הדיסק ״{name}״ חסר."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "לא ניתן היה לפתוח את הדיסק ״{name}״: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "״{name}״ אינו אימג׳ של דיסק בפורמט QCOW2."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "הדיסק ״{name}״ תלוי בקובץ אחר, ודבר זה אינו נתמך."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "פורמט דיסק לא ידוע"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "לכמה תמונות מצב יש את השם הזה. הפעילו את המכונה כדי למחוק אחת מהן."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "האימג׳ הזה תלוי בקבצים בתיקיות אחרות, ודבר זה אינו נתמך."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "אימג׳ים בפורמט ״{format}״ אינם נתמכים."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "לא צוינה סיבה."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "אימג׳ים של דיסקים אופטיים"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "אימג׳ים של דיסקים"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "מכונה חדשה…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "העברה לפח…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "מכונה"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "הפעלה"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "כיבוי"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "הפעלה מחדש…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "עצירה מיידית…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "בחירת אימג׳ של דיסק אופטי…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "הוצאת האימג׳ של הדיסק האופטי"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "יצירת תמונת מצב…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "שליחת Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "הצגת הגדרות המכונה"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "מכונות וירטואליות"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "הצגת המסך"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "הגדרות המכונה"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "מכונה חדשה"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "בחיפוש מכונות…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "לא נבחרה מכונה"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "אין מכונות"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "צרו מכונה, או שחררו כאן אימג׳ של דיסק או של דיסק אופטי."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "בהפעלה…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "לא ניתן לפתוח את המכונה הזו"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "לחצו על {keys} כדי לשחרר את המקלדת"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "בחרו את המסך כדי להשתמש במכונה"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "למכונה הזו יש סוג מעבד שונה מזה של המחשב הזה, ולכן היא תהיה איטית."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "המכונה הזו תהיה איטית. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "התקינו את QEMU עבור {arch} כדי להפעיל את המכונה הזו."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "השינויים ייכנסו לתוקף בפעם הבאה שהיא תופעל."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "בוחר התקנים שיש להם מנהלי התקנים במערכת"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "מערכת"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "חומרה"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "ארכיטקטורה"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "מעבדים"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "מערכות מותקנות מופעלות בדרך כלל רק עם הקושחה שאיתה הותקנו."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "קושחה"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "חד יותר בצגים ברזולוציה גבוהה, אבל איטי יותר"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "רזולוציה מלאה"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, {used} בשימוש"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "דיסק"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "הגדלה…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "אימג׳ של דיסק אופטי"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "הוצאה"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "הפעלה מהאימג׳ של הדיסק האופטי"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "תמונות מצב מכילות את הדיסק, אבל לא את מה שפתוח בזיכרון."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "תמונות מצב"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "שחזור…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "הפתחה במחשב הזה, ולאחריה הפתחה במכונה. רק המחשב הזה יכול להשתמש בהן."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "פתחות מועברות"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "שיתוף"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "נדרש ״spice-vdagent״ במכונה"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "הגרסה הזו של QEMU לא תומכת בכך."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "שיתוף לוח העריכה"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "תיקייה משותפת"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "לאפשר שינויים"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "הפעילו את הפקודה הזו במכונה כדי לפתוח אותה ב-״/mnt״: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "פקודה"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "אימג׳ של דיסק אופטי"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "אימג׳ של דיסק"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "דיסק ריק"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "מתקין מערכת מקובץ ISO."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "מעתיק דיסק שכבר יש בו מערכת. המקור נשאר כפי שהוא."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "יוצר מכונה ללא מערכת."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "אימג׳"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "תופס מקום במחשב הזה רק כשנעשה בו שימוש"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "גודל הדיסק"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "ל-Windows 11 נדרש TPM, שאינו קיים במכונות האלה."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "מכונה וירטואלית חדשה"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "יצירת ״{name}״…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "יצירת תמונת מצב"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "תוכלו לשחזר את הדיסק למצב הזה מאוחר יותר. מומלץ לכבות קודם את המכונה."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "לשחזר את ״{name}״?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "כל מה שבדיסק של ״{name}״ יחזור למצב שבו היה אז. שינויים מאוחרים יותר יאבדו."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "שחזור"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "למחוק את תמונת המצב ״{name}״?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "״{name}״ עצמה תישאר כפי שהיא. לא ניתן לבטל זאת."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "הגדלת הדיסק"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "הזינו את הגודל החדש ב-GB. לא ניתן להקטין אותו מאוחר יותר. המערכת שבמכונה צריכה להגדיל בעצמה את המחיצות שלה."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "גודל ב-GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "הגדלה"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "לעצור מיד את ״{name}״?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "הדבר דומה לניתוק מהחשמל. עבודה שלא נשמרה תאבד."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "עצירה מיידית"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "להפעיל מחדש את ״{name}״ ללא כיבוי?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "עבודה שלא נשמרה תאבד."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "להעביר את ״{name}״ לפח?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "כולל הדיסק שלה וכל תמונות המצב."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "להשאיר את ״{name}״ פועלת?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "להשאיר מכונה אחת פועלת?"
+msgstr[1] "להשאיר שתי מכונות פועלות?"
+msgstr[2] "להשאיר {count} מכונות פועלות?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "מכונות שימשיכו לפעול יופיעו כאן כשתפתחו שוב את ״מכונות וירטואליות״."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "לא לשאול שוב"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "המשך הפעולה"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "לא ניתן היה להעביר את ״{name}״ לפח: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "לא ניתן היה ליצור את התיקייה: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "היא כבר פועלת."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "לא ניתן היה להגדיר את הקושחה: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "לא ניתן היה להפעיל את QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU לא מגיב."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "לא ניתן היה להתחבר אל QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "הפתחה {port} במחשב הזה כבר בשימוש."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "הדיסק שלה נמצא בשימוש של תוכנית אחרת."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "אין מספיק זיכרון פנוי."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "לא ניתן היה ליצור את תמונת המצב: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "לא ניתן היה לשחזר את תמונת המצב: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "לא ניתן היה למחוק את תמונת המצב: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "לא ניתן היה להגדיל את הדיסק: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel או AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "״{key}״ ב-״{file}״ אינו תקין. ערכים אפשריים: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "״{key}״ ב-״{file}״ חייב להיות שם של קובץ באותה תיקייה."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "״{key}״ ב-״{file}״ חייב להיות רשימה כמו {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "לא ניתן היה לקרוא את ״{file}״: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "לא ניתן היה לשמור את ״{file}״: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "״{key}״ ב-״{file}״ חייב להיות טקסט."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "״{key}״ ב-״{file}״ חייב להיות true או false."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "״{key}״ ב-״{file}״ חייב להיות מספר בין {least} ל-{most}."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "״{key}״ ב-״{file}״ חייב להיות נתיב מלא."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "״{file}״ אינו תקין: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "מכונה"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "לא ניתן לפתיחה"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "בכיבוי…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "פועל"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "״{name}״ לא נכבתה. אם היא לא מגיבה, בחרו מכונה > עצירה מיידית."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "חלק מהמכונות עדיין לא נכבו."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "לא ניתן היה להפעיל את ״{name}״: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "״{name}״ נעצרה באופן לא צפוי: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "״{name}״ לא הצליחה לשנות את תמונות המצב: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "״{name}״ לא הצליחה להכניס את האימג׳ של הדיסק האופטי: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "״{name}״ לא הצליחה להוציא את האימג׳ של הדיסק האופטי: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "״{name}״ לא הצליחה לעבור להשהיה: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "״{name}״ לא הצליחה להיכבות: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "התקינו את QEMU כדי ליצור מכונה."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "יצירת מכונה וירטואלית"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "לא ניתן היה ליצור את המכונה: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "״{name}״ אינו אימג׳ של דיסק או של דיסק אופטי."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "תמונת מצב"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "הגודל החדש חייב להיות גדול מהגודל הנוכחי."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "בחירת אימג׳ של דיסק אופטי"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "בחירת תיקייה משותפת"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "ניתן להשתמש בכל פתחה של המחשב הזה רק פעם אחת."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "״{text}״ אינו תקין. הזינו פתחות בצורה ״2222:22״ או ״5353:53/udp״."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "לא ניתן היה להציג את התיקייה: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "הגרסה הזו של QEMU לא תומכת בווירטואליזציה בחומרה."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "לא ניתן להשתמש ב-״{path}״ בגלל השם שלו."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "קושחת UEFI לארכיטקטורה הזו אינה מותקנת."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "האימג׳ של הדיסק האופטי ״{name}״ חסר. הוציאו אותו או בחרו אימג׳ אחר."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "התיקייה המשותפת ״{path}״ חסרה."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "תיקיית המכונות"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "תיקיית ברירת המחדל למכונות חדשות"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "סגירת החלון כשמכונות פועלות"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "לשאול"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "ממשיכה את פעולתן"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "מכבה אותן"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "שליחת ⌘ למכונות בתור"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "מקש Command או Windows"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "אנשים אחרים יכולים לפתוח את ״{path}״"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "מחשב ה-Mac הזה לא תומך בווירטואליזציה בחומרה."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "אין לכם הרשאה להשתמש ב-KVM. הוסיפו את החשבון שלכם לקבוצה ״kvm״, ולאחר מכן התחברו שוב."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM לא זמין. ייתכן שהווירטואליזציה בחומרה כבויה בהגדרות הקושחה של המחשב הזה."
+
+#~ msgid "Restart"
+#~ msgstr "הפעלה מחדש"
+
+#~ msgid "Sharing"
+#~ msgstr "שיתוף"
+
+#~ msgid "Image"
+#~ msgstr "תמונה"
+
+#~ msgid "Choose Image"
+#~ msgstr "בחירת אימג׳"
+
+#~ msgid "Usual folder"
+#~ msgstr "התיקייה הרגילה"

@@ -34,6 +34,7 @@ fn clock() -> i64 {
 fn main() -> ExitCode {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let out = SharedOut::new(io::stdout());
+    byo_kit::formats::observe(&out);
     let disk = Disk::ours();
     let saved = match disk.load() {
         Ok(saved) => saved,

@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "ครึ่งซ้าย"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "ครึ่งขวา"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "ครึ่งบน"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "ครึ่งล่าง"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "ซ้ายบน"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "ขวาบน"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "ซ้ายล่าง"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "ขวาล่าง"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "หนึ่งในสามทางซ้าย"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "หนึ่งในสามตรงกลาง"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "หนึ่งในสามทางขวา"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "สองในสามทางซ้าย"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "สองในสามทางขวา"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "เกี่ยวกับ {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "คอนโซล"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "ซ่อน {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "ออกจาก {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "ย่อหน้าต่าง"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "ซูม"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "เต็มพื้นที่"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "จัดกึ่งกลาง"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "ย้ายและปรับขนาด"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "กลับเป็นขนาดก่อนหน้า"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "วางและทำให้สไตล์ตรงกัน"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "ค้นหาและแทนที่…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "เริ่มอ่านออกเสียง"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "หยุดอ่านออกเสียง"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "เริ่มการป้อนตามคำบอก"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "แสดงแท็บก่อนหน้า"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "แสดงแท็บถัดไป"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "แสดงแท็บทั้งหมด"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "ย้ายแท็บไปที่หน้าต่างใหม่"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "รวมหน้าต่างทั้งหมด"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "อีโมจิและสัญลักษณ์"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "วิธีใช้ {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "ย้ายไปที่พื้นที่ทำงาน"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "พื้นที่ทำงานใหม่"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "ย้ายไปที่ {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "นำทั้งหมดมาด้านหน้า"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "หน้าต่าง"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (ย่ออยู่)"
+
+#~ msgid "Zoom"
+#~ msgstr "ซูม"
+
+#~ msgid "Fill"
+#~ msgstr "เต็มพื้นที่"

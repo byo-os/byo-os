@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "BYO/OS संग्रह"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "जानी-पहचानी जगहें"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "कैलिफ़ोर्निया"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "नमूना तस्वीरें"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "रेगिस्तान"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "अंतरिक्ष"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "आसमान और मौसम"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "शांत नज़ारे"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "अलबेले जानवर"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "अज्ञात लेखक"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "आज की तस्वीर"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "प्राकृतिक दृश्य"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "पानी"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "आसमान और अंतरिक्ष"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "स्तनधारी"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "पक्षी"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "शहर"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "वास्तुकला"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "रात"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who} से संपर्क नहीं हो सकता"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} व्यस्त है। बाद में फिर से कोशिश करें।"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} ने अनुरोध अस्वीकार किया। कल फिर से कोशिश करें।"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} ने अमान्य जवाब भेजा"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} के पास इस स्क्रीन में फ़िट होने वाली कोई और इमेज नहीं है"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "कोई ऑनलाइन स्रोत नहीं चुना गया"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "यह इमेज अब वॉलपेपर नहीं है"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "इमेज सेव नहीं की जा सकी: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "स्रोत अज्ञात है"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "इमेज अब वहाँ नहीं है"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "कोई दूसरी इमेज चुनी गई"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "तस्वीर"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title}, {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "पब्लिक डोमेन"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "अज्ञात कलाकार"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "फूल"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "जानवर"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "प्रभाववाद"
+
+#~ msgid "Space"
+#~ msgstr "अंतरिक्ष"
+
+#~ msgid "Architecture"
+#~ msgstr "आर्किटेक्चर"

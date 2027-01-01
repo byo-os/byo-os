@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/reach/src/service.rs
+msgid "Controlling “{name}”"
+msgstr "Mengendalikan “{name}”"
+
+#. {keys} is a keyboard shortcut
+#: services/reach/src/service.rs
+msgid "{keys} to stop"
+msgstr "{keys} untuk berhenti"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is controlling this device"
+msgstr "“{device}” sedang mengendalikan perangkat ini"
+
+#: services/reach/src/service.rs
+msgid "Unknown Device"
+msgstr "Perangkat Tidak Dikenal"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is using the pointer and keyboard."
+msgstr "“{device}” menggunakan penunjuk dan papan ketik."
+
+#: services/reach/src/service.rs
+msgid "{person} is using the pointer and keyboard with “{device}”."
+msgstr "{person} menggunakan penunjuk dan papan ketik dengan “{device}”."
+
+#: services/reach/src/service.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: services/reach/src/service.rs
+msgid "This device is being controlled"
+msgstr "Perangkat ini sedang dikendalikan"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is playing sound here"
+msgstr "“{device}” sedang memutar suara di sini"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is using the microphone"
+msgstr "“{device}” sedang menggunakan mikrofon"
+
+#: services/reach/src/sound/mod.rs
+msgid "This device isn’t known."
+msgstr "Perangkat ini tidak dikenal."
+
+#: services/reach/src/sound/mod.rs
+msgid "Too many devices are connected for sound."
+msgstr "Terlalu banyak perangkat yang tersambung untuk suara."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound may use a lot of data, and this network is metered."
+msgstr "Suara mungkin menggunakan banyak data, dan jaringan ini berkuota."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound isn’t playing on “{name}”"
+msgstr "Suara tidak diputar di “{name}”"
+
+#: services/reach/src/sound/mod.rs
+msgid "The microphone of “{name}” isn’t available"
+msgstr "Mikrofon “{name}” tidak tersedia"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire couldn’t be started."
+msgstr "PipeWire tidak dapat dimulai."
+
+#: services/reach/src/sound/mod.rs
+msgid "It was stopped there."
+msgstr "Suara dihentikan di sana."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire can’t send sound to other devices, here or there."
+msgstr "PipeWire tidak dapat mengirim suara ke perangkat lain, di sini atau di sana."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire has ended."
+msgstr "PipeWire telah berakhir."
+
+#: services/reach/src/sound/mod.rs
+msgid "The connection was lost."
+msgstr "Sambungan terputus."
+
+#: services/reach/src/sound/mod.rs
+msgid "Allow “{name}” to use the microphone?"
+msgstr "Izinkan “{name}” menggunakan mikrofon?"
+
+#: services/reach/src/sound/mod.rs
+msgid "It hears everything around this device until you stop it in the menu bar."
+msgstr "Perangkat itu mendengar semua yang ada di sekitar perangkat ini hingga Anda menghentikannya di bar menu."
+
+#: services/reach/src/sound/run.rs
+msgid "Sound can only be shared between computers with Linux."
+msgstr "Suara hanya dapat dibagikan antarkomputer dengan Linux."
+
+#: services/reach/src/sound/run.rs
+msgid "Sharing sound needs PipeWire, which isn’t installed."
+msgstr "Berbagi suara memerlukan PipeWire, yang belum diinstal."

@@ -9,6 +9,7 @@ use byo::Prop;
 use crate::dialog::Actions;
 use crate::page::{self, Page};
 use crate::props::get;
+use crate::tr;
 
 /// The window, and the start of all IDs in it
 pub const SHEET: &str = "consent";
@@ -69,7 +70,7 @@ impl Question<'_> {
         let content = |page: &mut Page<I>| {
             page.text("consent-text", self.text, "text-sm text-fg w-full");
             let class = "text-xs text-fg-muted w-full";
-            let once = "You’re only asked once. You can change this in Settings.";
+            let once = tr!("You’re only asked once. You can change this in Settings.");
             page.text("consent-once", once, class);
             // It stays there, as what isn't mentioned when it is drawn again would.
             let (more, class) = match self.shows_more {
@@ -79,13 +80,13 @@ impl Question<'_> {
             page.text("consent-all", more, class);
         };
         let label = match self.shows_more {
-            true => "Hide Details",
-            false => "Show Details",
+            true => tr!("Hide Details"),
+            false => tr!("Show Details"),
         };
         let actions = Actions::new()
             .extra(MORE, label)
             .variant("ghost")
-            .cancel(NO, "Cancel")
+            .cancel(NO, tr!("Cancel"))
             .confirm(YES, self.yes);
         sheet.draw(page, content, actions);
     }

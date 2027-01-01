@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "無法連接伺服器。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "伺服器回應時間過長。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "訂閱來源太大。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "連線不會加密。"
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "此操作已取消。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "無法讀取伺服器的回應。"
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "此訂閱來源已不存在。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "伺服器忙碌中。請稍後再試一次。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "伺服器不允許取用此內容。"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "此位址沒有任何內容。"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "伺服器發生問題。"
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "此位址沒有訂閱來源。"
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "這不是網站的位址。"

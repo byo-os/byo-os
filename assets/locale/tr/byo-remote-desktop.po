@@ -1,0 +1,430 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Separate session"
+msgstr "Ayrı oturum"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Shared screen"
+msgstr "Paylaşılan ekran"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "The port must be a number from 1 to 65535"
+msgstr "Port 1 ile 65535 arasında bir sayı olmalıdır"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Used as second display"
+msgstr "İkinci ekran olarak kullanılıyor"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Shows this screen"
+msgstr "Bu ekranı gösteriyor"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Linked device"
+msgstr "Bağlı aygıt"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer…"
+msgstr "Bilgisayar Ekle…"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Bilgisayar"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Open Separate Session"
+msgstr "Ayrı Oturum Aç"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Show My Screen There"
+msgstr "Ekranımı Orada Göster"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Use as Second Display"
+msgstr "İkinci Ekran Olarak Kullan"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Connection"
+msgstr "Bağlantı"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect"
+msgstr "Yeniden Bağlan"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Request Control"
+msgstr "Denetim İste"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session…"
+msgstr "Oturumu Sonlandır…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Match Window Size"
+msgstr "Pencere Boyutuna Uydur"
+
+#. Shows the other computer without controlling it
+#: apps/remote-desktop/src/draw.rs
+msgid "View Only"
+msgstr "Yalnızca Görüntüle"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Remote Desktop"
+msgstr "Uzak Masaüstü"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "No Computers"
+msgstr "Bilgisayar Yok"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add a computer to view and control its screen."
+msgstr "Ekranını görüntülemek ve denetlemek için bir bilgisayar ekleyin."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer"
+msgstr "Bilgisayar Ekle"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Edit Computer"
+msgstr "Bilgisayarı Düzenle"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+msgstr "BYO/OS bulunan bir bilgisayarda size ait bir masaüstü. Bağlantınız yokken uygulamaları çalışmaya devam eder."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+msgstr "BYO/OS bulunan bir bilgisayarda kişilerin gördüğü ekran. Orada birisinin izin vermesi gerekir."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen of a Mac or another computer with a VNC server"
+msgstr "Bir Mac’in veya VNC sunucusu olan başka bir bilgisayarın ekranı"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Same as address"
+msgstr "Adresle aynı"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "VNC port"
+msgstr "VNC portu"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "SSH port"
+msgstr "SSH portu"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Without SSH, the screen and everything you type are sent unencrypted"
+msgstr "SSH olmadan ekran ve yazdığınız her şey şifrelenmeden gönderilir"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect through SSH"
+msgstr "SSH üzerinden bağlan"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only"
+msgstr "Yalnızca görüntüle"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” kaldırılsın mı?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The computer will be removed from the list. A session that is running there isn’t ended."
+msgstr "Bilgisayar listeden kaldırılacak. Orada çalışan bir oturum sonlandırılmaz."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen"
+msgstr "Ekran"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen {number}"
+msgstr "Ekran {number}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Waiting for it to reconnect…"
+msgstr "Yeniden bağlanması bekleniyor…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Yeniden bağlanılıyor…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect Now"
+msgstr "Şimdi Yeniden Bağlan"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster screen, update BYO/OS on this computer."
+msgstr "“{name}” üzerinde BYO/OS’nin daha yeni bir sürümü olduğu için ekranı resim olarak gönderiliyor. Daha keskin ve hızlı bir ekran için bu bilgisayarda BYO/OS’yi güncelleyin."
+
+#: apps/remote-desktop/src/draw.rs
+msgid ""
+"You haven’t connected to this computer before, so its identity can’t be verified. Compare the fingerprint with the one that the computer shows.\n"
+"{kind}: {fingerprint}"
+msgstr ""
+"Bu bilgisayara daha önce bağlanmadığınız için kimliği doğrulanamıyor. Parmak izini bilgisayarın gösterdiğiyle karşılaştırın.\n"
+"{kind}: {fingerprint}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect to “{name}”?"
+msgstr "“{name}” bilgisayarına bağlanılsın mı?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the password for “{name}”"
+msgstr "“{name}” için parola girin"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The key is saved in {path}."
+msgstr "Anahtar şuraya kaydedilir: {path}."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the passphrase for your SSH key"
+msgstr "SSH anahtarınızın parola öbeğini girin"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” daha fazla bilgi istiyor"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Continue connecting to “{name}”?"
+msgstr "“{name}” bilgisayarına bağlanmaya devam edilsin mi?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End the session on “{name}”?"
+msgstr "“{name}” üzerindeki oturum sonlandırılsın mı?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."
+msgstr "Oturumdaki tüm uygulamalar kapanır ve kaydedilmemiş değişiklikler kaybolur. Çalışmaya devam etmesi için bunun yerine bağlantıyı kesin."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session"
+msgstr "Oturumu Sonlandır"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers can’t be read because of a mistake in “{path}”."
+msgstr "“{path}” dosyasındaki bir hata nedeniyle bilgisayar listesi okunamıyor."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers couldn’t be saved."
+msgstr "Bilgisayar listesi kaydedilemedi."
+
+#: apps/remote-desktop/src/main.rs
+msgid "“{name}” doesn’t let you see its screen."
+msgstr "“{name}” ekranını görmenize izin vermiyor."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The device can’t be reached."
+msgstr "Aygıta ulaşılamıyor."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Another device"
+msgstr "Başka bir aygıt"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Too many screens are open. Close one to connect to another computer."
+msgstr "Çok fazla ekran açık. Başka bir bilgisayara bağlanmak için birini kapatın."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Showing My Screen There"
+msgstr "Ekranımı Orada Göstermeyi Durdur"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Using as Second Display"
+msgstr "İkinci Ekran Olarak Kullanmayı Durdur"
+
+#: apps/remote-desktop/src/main.rs
+msgid "This screen can’t be shown on “{name}”."
+msgstr "Bu ekran “{name}” üzerinde gösterilemiyor."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Enter the address of the computer"
+msgstr "Bilgisayarın adresini girin"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The address can’t contain spaces or special characters"
+msgstr "Adres boşluk veya özel karakter içeremez"
+
+#: apps/remote-desktop/src/main.rs
+msgid "{person} on {computer}"
+msgstr "{person}, {computer}"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Share the clipboard"
+msgstr "Panoyu paylaş"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Text and images that you copy can be pasted on the other computer while you use its screen, and the other way around"
+msgstr "Ekranını kullanırken, kopyaladığınız metin ve görüntüler diğer bilgisayarda yapıştırılabilir, orada kopyaladıklarınız da burada"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Show the last screen in the list"
+msgstr "Listede son ekranı göster"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Saves a small picture of each screen on this computer"
+msgstr "Her ekranın küçük bir resmini bu bilgisayara kaydeder"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "This computer"
+msgstr "Bu bilgisayar"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "When another computer requests this screen"
+msgstr "Başka bir bilgisayar bu ekranı istediğinde"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Only people who can log in to this computer over SSH can send requests"
+msgstr "Yalnızca bu bilgisayarda SSH üzerinden oturum açabilen kişiler istek gönderebilir"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Ask"
+msgstr "Sor"
+
+#. An option in the settings: ask each time
+#: apps/remote-desktop/src/settings.rs
+msgid "Decline"
+msgstr "Reddet"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH bu bilgisayarda yüklü değil"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+msgstr "“{name}” üzerinde BYO/OS yüklü değil. Yerleşik ekran paylaşımını kullanmak için bağlantıyı düzenleyip VNC’yi seçin."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "Can’t find “{name}”. Check the address."
+msgstr "“{name}” bulunamıyor. Adresi denetleyin."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure screen sharing is turned on there."
+msgstr "“{name}” bağlantıyı reddetti. Orada ekran paylaşımının açık olduğundan emin olun."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure an SSH server is running there."
+msgstr "“{name}” bağlantıyı reddetti. Orada bir SSH sunucusunun çalıştığından emin olun."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” yanıt vermiyor"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "“{name}” bilgisayarına bu ağdan ulaşılamıyor"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "“{name}” bilgisayarının anahtarı değişti. Birisi bağlantıyı gizlice dinliyor olabilir veya bilgisayar yeniden ayarlanmıştır. Bunu bekliyorduysanız eski anahtarını ~/.ssh/known_hosts dosyasından çıkarın."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "“{name}” bilgisayarının kimliği onaylanmadı"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” kullanıcı adını, parolayı veya anahtarı reddetti"
+
+#: apps/remote-desktop/src/ssh.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "Can’t connect to “{name}”"
+msgstr "“{name}” ile bağlantı kurulamıyor"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Uses this device as a display"
+msgstr "Bu aygıtı ekran olarak kullanıyor"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Shows its screen here"
+msgstr "Ekranını burada gösteriyor"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Requesting control…"
+msgstr "Denetim isteniyor…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Not responding"
+msgstr "Yanıt vermiyor"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "< 1 ms"
+msgstr "< 1 ms"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "{number} ms"
+msgstr "{number} ms"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only · {time}"
+msgstr "Yalnızca görüntüleme · {time}"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection to “{name}” was lost"
+msgstr "“{name}” ile bağlantı kesildi"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Starting a session…"
+msgstr "Oturum başlatılıyor…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "“{name}” üzerinde onay bekleniyor…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” declined the request"
+msgstr "“{name}” isteği reddetti"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Nobody is logged in to BYO/OS on “{name}”"
+msgstr "“{name}” üzerinde BYO/OS’de oturum açmış kimse yok"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Someone else is already viewing the screen of “{name}”"
+msgstr "Başka birisi “{name}” ekranını zaten görüntülüyor"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "This session was opened on another computer"
+msgstr "Bu oturum başka bir bilgisayarda açıldı"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session has ended"
+msgstr "Oturum sona erdi"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Start New Session"
+msgstr "Yeni Oturum Başlat"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” stopped sharing its screen"
+msgstr "“{name}” ekranını paylaşmayı durdurdu"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session on “{name}” couldn’t be started. For details, see ~/.local/share/byo-os/remote/session.log there."
+msgstr "“{name}” üzerindeki oturum başlatılamadı. Ayrıntılar için orada ~/.local/share/byo-os/remote/session.log dosyasına bakın."
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Screen sharing is turned off on “{name}”"
+msgstr "“{name}” üzerinde ekran paylaşımı kapalı"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "You can only view this screen"
+msgstr "Bu ekranı yalnızca görüntüleyebilirsiniz"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection was canceled"
+msgstr "Bağlantıdan vazgeçildi"

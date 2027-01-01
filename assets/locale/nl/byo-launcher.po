@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — Van {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — Van telefoon"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Alle apps"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Internet"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Kantoor"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "Grafisch"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Audio en video"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Ontwikkeling"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Spellen"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Onderwijs"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Hulpprogramma’s"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "Vastgezet"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Thuismap"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Open in Bestanden"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Open venster van {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Hef groep op"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Verwijder uit dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Voeg toe aan dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Toon alle vensters"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Toon console"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Houd in dock of taakbalk"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Houd in dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Houd in taakbalk"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Toon bureaublad"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Plaats links"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Plaats onderaan"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Plaats rechts"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Plaats bovenaan"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Verberg automatisch"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Toon achtergrond"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Minimaliseer naar apppictogram"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Verwijder uit taakbalk"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Toon bestanden op bureaublad"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Pictogrammen"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Mappen"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Geen vastgezette apps"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Minimaliseer"
+
+#~ msgid "Graphics"
+#~ msgstr "Grafische kaart"
+
+#~ msgid "Pinned"
+#~ msgstr "Vastgezet"

@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/preview/src/lib.rs
+msgid "This file no longer exists"
+msgstr "Цього файлу більше не існує"
+
+#: services/preview/src/lib.rs
+msgid "You don’t have permission to open this file"
+msgstr "У вас немає дозволу відкрити цей файл"
+
+#: services/preview/src/lib.rs
+msgid "This file can’t be opened"
+msgstr "Цей файл не можна відкрити"
+
+#: services/preview/src/lib.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} елемент"
+msgstr[1] "{count} елементи"
+msgstr[2] "{count} елементів"
+
+#: services/preview/src/lib.rs
+msgid "Stored in the cloud. Open to download."
+msgstr "Зберігається у хмарі. Відкрийте, щоб завантажити."
+
+#: services/preview/src/lib.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} байт"
+msgstr[1] "{count} байти"
+msgstr[2] "{count} байтів"

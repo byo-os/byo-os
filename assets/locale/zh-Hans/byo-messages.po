@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "无法在此设备上保存消息。"
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "此设备尚未连接到账户。"
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "此群组中还没有其他人。"
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "你已不在此群组中。"
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "你已阻止 {person}。"
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} 不是你的联系人。"
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "此对话不存在。"
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "消息为空。"
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "一条消息最多可包含 {count} 个文件。"
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "只能更改自己的消息。"
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "此消息已不存在。"
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "这不能用作回应。"
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "以前的对话"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "对方已被阻止。"
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "对方已不是你的联系人。"
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "“{device}”未接受。"
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "另一台设备未接受。"
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "30 天内未能送达。"
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "消息过长。请改为以文件形式发送。"
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "消息已删除"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 个文件"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "无法更改此对话：{error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "无法搜索消息。"
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "“{device}”已不再提供此文件。"
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "另一台设备已不再提供此文件。"
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "之前 {count} 条消息"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "聊天"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "回复"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "标记为已读"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "无法读取“{name}”。"
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "“{name}”不是文件。压缩文件夹后才能发送。"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "未命名设备"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "未命名的联系人"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "未命名的群组"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "以前的成员"

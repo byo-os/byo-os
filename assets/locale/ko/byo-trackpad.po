@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "텍스트 입력란"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "키"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "느린 포인터"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "보통 포인터"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "빠른 포인터"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "트랙패드"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "기기 선택"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "기기 없음"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "여기에서 제어하려면 기기를 추가하세요."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "다시 연결 중…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "연결이 느림"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "텍스트 입력 또는 받아쓰기"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "왼쪽"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "아래쪽"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "위쪽"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "오른쪽"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "이전"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "재생 또는 일시 정지"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "다음"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "음소거"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "음량 낮추기"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "음량 높이기"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "기기 선택"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "‘{device}’의 허용 대기 중"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "‘{device}’ 기기가 잠겨 있음"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "계속하려면 잠금을 해제하세요."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "‘{device}’에서 허용하지 않음"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "해당 기기의 설정에서 이 기기의 제어를 허용하세요."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "‘{device}’에서 중단됨"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "다른 기기에서 ‘{device}’ 기기를 제어 중"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "‘{device}’ 대기 중"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "‘{device}’ 기기에 연결할 수 없음"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "‘{device}’ 기기에 연결 중…"

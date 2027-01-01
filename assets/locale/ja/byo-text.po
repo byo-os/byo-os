@@ -1,0 +1,45 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "候補が見つかりません"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "スペルを学習"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "ノーマル"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "挿入"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "置換"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "ビジュアル"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "ビジュアル行"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "新しいテキストをコピー"

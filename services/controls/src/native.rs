@@ -436,11 +436,15 @@ impl StdinHandler {
         if has_none && self.bars.is_empty() && self.sources.is_empty() && self.sidebars.is_empty() {
             return Ok(false);
         }
+        self.ask_for_containers()?;
+        Ok(true)
+    }
+
+    pub fn ask_for_containers(&mut self) -> io::Result<()> {
         Emitter::new(&mut self.stdout).frame(|em| {
             em.unclaim_many(&TYPES)?;
             em.claim_many(&TYPES)
-        })?;
-        Ok(true)
+        })
     }
 
     /// Someone has done something with the widget of a button, checkbox, slider or scroll bar.

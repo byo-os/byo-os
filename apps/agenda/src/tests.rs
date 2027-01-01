@@ -89,7 +89,7 @@ fn a_week() {
     let seq = t.0.next;
     t.send(&format!(".events {seq} {EVENTS}"));
     // A scroll bar with its own space makes the days above the hours narrower, too.
-    let bar = "pr-[16.0px]";
+    let bar = "pe-[16.0px]";
     let out = t.send("!resize 2 hours width=684 height=500");
     assert!(out.contains(bar), "{out}");
     let out = t.send("!resize 3 hours width=700 height=500");

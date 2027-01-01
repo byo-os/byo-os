@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "نسخ اللون كنص"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "نسخ اللون كصورة"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "مسح الألوان المحتفظ بها"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "اللون"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "الاحتفاظ باللون"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "إظهار الألوان"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "التباين"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "قفل الموضع"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "قفل X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "قفل Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "تكبير منطقة القياس"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "تصغير منطقة القياس"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "سداسي عشري"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "0 إلى 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "مقياس الألوان"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "المنطقة المحيطة بالمؤشر"
+
+#. The button that keeps the color that is shown, while the pointer moves on
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "احتفاظ"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 بكسل"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} بكسل"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "size"
+msgid "Aperture"
+msgstr "منطقة القياس"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "التنسيق"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "الألوان"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "اختر \"احتفاظ\" للاحتفاظ بلون"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "اضغط على مفتاح المسافة للاحتفاظ بلون"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "نسخ اللون"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "احتفظ بلونين لمقارنة التباين بينهما"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "نص"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "الخلفية"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "تبديل اللونين"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "الشاشة مقفلة"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "لا يوجد إذن بعرض الشاشة"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "تعذرت قراءة الشاشة"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "ألوان الشاشة غير متوفرة"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y} (مقفل)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (مقفل), {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "ممتاز للنص"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "جيد للنص"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "للنص الكبير فقط"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "منخفض جدًا للنص"
+
+#~ msgid "Aperture"
+#~ msgstr "منطقة القياس"

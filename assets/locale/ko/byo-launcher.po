@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — {device}에서"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — 휴대전화에서"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "모든 앱"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "인터넷"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "사무"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "그래픽"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "오디오 및 동영상"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "개발"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "게임"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "교육"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "유틸리티"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "고정됨"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "홈"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "파일 앱에서 열기"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "열려 있는 {app} 창"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "그룹 해제"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Dock에서 제거"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Dock에 추가"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "모든 창 보기"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "콘솔 보기"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Dock 또는 작업 표시줄에 유지"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Dock에 유지"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "작업 표시줄에 유지"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "바탕 화면 보기"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "왼쪽에 배치"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "아래쪽에 배치"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "오른쪽에 배치"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "위쪽에 배치"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "자동으로 가리기"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "배경 표시"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "앱 아이콘으로 최소화"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "작업 표시줄에서 제거"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "바탕 화면에 파일 표시"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "아이콘"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "폴더"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "고정된 앱 없음"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "최소화"
+
+#~ msgid "Graphics"
+#~ msgstr "그래픽"
+
+#~ msgid "Pinned"
+#~ msgstr "고정됨"

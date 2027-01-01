@@ -4,12 +4,13 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use byo::{Command, Prop};
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::out::{SharedOut, flag, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::{tr, tr_later};
 
 use crate::gallery::{self, Gallery, Of};
-use crate::parts::{button, card, label, link, plain_row, row, select, switch, with_own};
+use crate::parts::{button, card, label, later, link, plain_row, row, select, switch, with_own};
 use crate::settings::Settings;
 
 /// All that there is, each picture that is shown, and those that one can choose
@@ -26,7 +27,12 @@ const FIRST: &str = "collection";
 
 const OFF: &str = "off";
 
-const CHANGES: &str = "hour=Every hour\nday=Every day\nweek=Every week\nmanual=Manually";
+const CHANGES: [(&str, &str); 4] = [
+    ("hour", tr_later!("Every hour")),
+    ("day", tr_later!("Every day")),
+    ("week", tr_later!("Every week")),
+    ("manual", tr_later!("Manually")),
+];
 
 #[derive(Default)]
 pub struct Wallpapers {
@@ -94,18 +100,20 @@ impl Wallpapers {
 
     pub fn draw_page(&self, settings: &Settings, gallery: &Gallery, page: &mut Page) {
         if !self.is_there() {
-            let text = "Online wallpapers aren’t available because byo-wallpapers isn’t running";
+            let text =
+                tr!("Online wallpapers aren’t available because byo-wallpapers isn’t running");
             return page.text("no-web", text, "text-sm text-fg-muted");
         }
         let source = self.looks_at(settings);
         let is_shown = self.source.is_none() && self.of("browse-source") == source;
         card("web", "", page, |page| {
-            let note = "Online sources can see your IP address";
-            row("web-source-r", "Source", note, page, |page| {
+            let note = tr!("Online sources can see your IP address");
+            row("web-source-r", tr!("Source"), note, page, |page| {
                 select("web-source", self.of("sources"), source, page);
             });
             if is_shown {
-                row("web-topic-r", "Topic", "", page, |page| {
+                // Translators: What the wallpapers show, such as landscapes
+                row("web-topic-r", tr!("Topic"), "", page, |page| {
                     let topic = self.of("browse-topic");
                     select("web-topic", self.of("browse-topics"), topic, page);
                 });
@@ -116,15 +124,15 @@ impl Wallpapers {
                 .filter(|(name, _)| *name == source)
                 .map(|(_, label)| label)
                 .next();
-            let label = label.unwrap_or("this source");
-            let note = "Nothing is downloaded before you press this button";
+            let label = label.unwrap_or_default();
+            let note = tr!("Nothing is downloaded before you press this button");
             row(
                 "web-show-r",
-                &format!("Images from {label}"),
+                &tr!("Images from {source}", source = label),
                 note,
                 page,
                 |page| {
-                    button("web-show", "Show Images", "primary", page);
+                    button("web-show", tr!("Show Images"), "primary", page);
                 },
             );
         });
@@ -147,10 +155,10 @@ impl Wallpapers {
                 });
             }
             let note = match state {
-                "loading" => "Downloading…",
+                "loading" => tr!("Downloading…"),
                 "trouble" => self.of("browse-trouble"),
-                _ if all.is_empty() => "No images fit this display",
-                _ => "Choose an image to use it as your wallpaper",
+                _ if all.is_empty() => tr!("No images fit this display"),
+                _ => tr!("Choose an image to use it as your wallpaper"),
             };
             let about = self.place.as_ref().map(|(_, about)| about);
             let has_more = about.is_some_and(|a| has(a, "browse-more"));
@@ -162,9 +170,9 @@ impl Wallpapers {
             row("web-more-r", label, "", page, |page| {
                 if has_more && state != "loading" {
                     let label = if state == "trouble" {
-                        "Try Again"
+                        tr!("Try Again")
                     } else {
-                        "Load More"
+                        tr!("Load More")
                     };
                     button("web-more", label, "default", page);
                 }
@@ -202,7 +210,7 @@ impl Wallpapers {
                         "flex-1 min-w-0 flex flex-col",
                         |page| {
                             let title = if is_loading {
-                                "Downloading…"
+                                tr!("Downloading…")
                             } else {
                                 of("title")
                             };
@@ -221,7 +229,7 @@ impl Wallpapers {
                         val("class", "p-1 shrink-0"),
                         val("events", "pointerdown"),
                         val("cursor", "pointer"),
-                        val("aria-label", "Web Page"),
+                        val("aria-label", tr!("Web Page")),
                     ];
                     page.put_with("view", &format!("web-page-{n}"), &props, |page| {
                         let names = "sf:info.circle fd:help-about";
@@ -325,7 +333,7 @@ impl Wallpapers {
     pub fn draw_link(&self, page: &mut Page) {
         if self.is_there() {
             let icons = "sf:photo.on.rectangle fd:folder-pictures";
-            link(NAME, icons, "Online Wallpapers", "", page);
+            link(NAME, icons, tr!("Online Wallpapers"), "", page);
         }
     }
 
@@ -338,31 +346,32 @@ impl Wallpapers {
         let of = |name| get(about, name).unwrap_or_default();
         let is_on = source != OFF && !of("host").is_empty();
         let note = match is_on {
-            true => format!(
-                "Images come from {}, which can see your IP address",
-                of("host")
+            true => tr!(
+                "Images come from {server}, which can see your IP address",
+                server = of("host")
             ),
-            false => "Online sources can see your IP address".to_owned(),
+            false => tr!("Online sources can see your IP address").to_owned(),
         };
-        row("wall-source-r", "Source", &note, page, |page| {
-            let options = format!("{OFF}=Your Choice\n{}", of("sources"));
+        row("wall-source-r", tr!("Source"), &note, page, |page| {
+            let own = options(&[(OFF, tr!("Your Choice"))]);
+            let options = format!("{own}\n{}", of("sources"));
             let options = with_own(&options, source, || source.to_owned());
             select("opt-wallpapers-source", &options, source, page);
         });
         if !is_on {
             return false;
         }
-        row("wall-topic-r", "Topic", "", page, |page| {
+        row("wall-topic-r", tr!("Topic"), "", page, |page| {
             select("opt-wallpapers-topic", of("topics"), of("topic"), page);
         });
-        row("wall-change-r", "Change image", "", page, |page| {
+        row("wall-change-r", tr!("Change image"), "", page, |page| {
             let change = settings.get("wallpapers-change");
-            let options = with_own(CHANGES, change, || change.to_owned());
+            let options = with_own(&later(&CHANGES), change, || change.to_owned());
             select("opt-wallpapers-change", &options, change, page);
         });
         let switches = [
-            ("dark", "Dark images in Dark Mode"),
-            ("per-screen", "Different image on each display"),
+            ("dark", tr!("Dark images in Dark Mode")),
+            ("per-screen", tr!("Different image on each display")),
         ];
         for (key, label) in switches {
             let name = format!("wallpapers-{key}");
@@ -374,11 +383,11 @@ impl Wallpapers {
             draw_picture(i, picture, page);
         }
         let note = match of("state") {
-            "loading" => "Downloading…",
+            "loading" => tr!("Downloading…"),
             _ => of("trouble"),
         };
-        row("wall-next-r", "Next image", note, page, |page| {
-            button("wall-next", "Next Picture", "default", page);
+        row("wall-next-r", tr!("Next image"), note, page, |page| {
+            button("wall-next", tr!("Next Picture"), "default", page);
         });
         true
     }
@@ -439,10 +448,15 @@ fn draw_picture(i: usize, picture: &[Prop], page: &mut Page) {
             page.put("thumbnail", &format!("{id}-picture"), &props);
             label(&id, of("title"), &facts.join(", "), page);
             if !of("url").is_empty() {
-                button(&format!("wall-page-{i}"), "Web Page", "default", page);
+                button(&format!("wall-page-{i}"), tr!("Web Page"), "default", page);
             }
             if !of("license-url").is_empty() {
-                button(&format!("wall-license-{i}"), "License", "default", page);
+                button(
+                    &format!("wall-license-{i}"),
+                    tr!("License"),
+                    "default",
+                    page,
+                );
             }
         });
     });

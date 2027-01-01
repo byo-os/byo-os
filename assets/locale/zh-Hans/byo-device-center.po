@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "添加设备…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "添加联系人…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "设备"
+
+#. The verb: shows the files of another device
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "打开文件"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "打开终端"
+
+#. The verb: shows the apps of another device
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "打开应用"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "显示屏幕"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "用作触控板和键盘"
+
+#. Makes the other device play a sound so that it can be found
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "响铃"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "丢失的设备…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "此设备"
+
+#. The state of a device
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "未确认"
+
+#. The state of a device that its owner can’t find
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "已丢失"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "我的设备"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "与我共享"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "附近"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "账户…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "添加设备"

@@ -1,5 +1,6 @@
 //! A widget with the newest episodes. It is drawn by the same program, started with `--widgets`.
 
+use byo_kit::tr;
 use std::path::PathBuf;
 
 use byo::tree::ObjectTree;
@@ -68,7 +69,7 @@ fn draw(ask: &Ask, library: &Library, covers: &std::path::Path) -> Timeline {
             if all.is_empty() {
                 page.view("nothing", "m-auto flex-col items-center gap-2", |page| {
                     page.symbol("nothing-icon", ICON, 28, "text-fg-faint");
-                    page.text("nothing-text", "No New Episodes", "text-xs text-fg-muted");
+                    page.text("nothing-text", tr!("No New Episodes"), "text-xs text-fg-muted");
                 });
             }
         });

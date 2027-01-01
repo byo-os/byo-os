@@ -5,6 +5,7 @@ use std::io;
 use byo::Prop;
 use byo_kit::icons::Picture;
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 
 /// More than any screen has
 const MAX_SIZE: u32 = 32_768;
@@ -28,13 +29,13 @@ impl Shared {
     pub fn parse(props: &[Prop]) -> Result<Self, String> {
         if let Some(error) = get(props, "error") {
             return Err(match error {
-                "locked" => "The screen is locked".to_owned(),
-                "not-found" => "The window is no longer open".to_owned(),
+                "locked" => tr!("The screen is locked").to_owned(),
+                "not-found" => tr!("The window is no longer open").to_owned(),
                 "unhandled" | "not-allowed" => {
-                    "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+                    tr!("byo-capture isn’t allowed to capture the screen. It requires the profile “screen”.")
                         .to_owned()
                 }
-                other => format!("The screen couldn’t be captured: {other}"),
+                other => tr!("The screen couldn’t be captured: {error}", error = other),
             });
         }
         let side = |name| {
@@ -59,7 +60,7 @@ impl Shared {
                 time: get(props, "time").unwrap_or_default().to_owned(),
             })
         };
-        read().ok_or_else(|| "The screen couldn’t be captured: invalid response".to_owned())
+        read().ok_or_else(|| tr!("The screen couldn’t be captured: invalid response").to_owned())
     }
 
     /// Blue, green, red and alpha of each pixel, without gaps between the rows
@@ -68,7 +69,7 @@ impl Shared {
         let row = self.width as usize * 4;
         // The last row doesn't have to be complete.
         if data.len() < self.stride * (self.height as usize - 1) + row {
-            return Err(io::Error::other("the image is incomplete"));
+            return Err(io::Error::other(tr!("the image is incomplete")));
         }
         if self.stride == row {
             let mut data = data;

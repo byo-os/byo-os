@@ -8,6 +8,7 @@ use std::time::Duration;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
+use byo_kit::tr;
 use byo_kit::{component, folders, programs};
 use byo_peers::{Asker, Error, Stream, read_message, write_message};
 use serde::{Deserialize, Serialize};
@@ -117,7 +118,7 @@ pub fn exchange(mut stream: Stream, key: &str) -> Result<Welcome, Error> {
     let is_fine = !answer.ok || (is_key(&answer.host) && is_user(&answer.user));
     match is_fine {
         true => Ok(answer),
-        false => Err(Error::Failed("it sent an invalid key".into())),
+        false => Err(Error::Failed(tr!("it sent an invalid key").into())),
     }
 }
 

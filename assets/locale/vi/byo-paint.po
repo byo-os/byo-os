@@ -1,0 +1,471 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "Cọ"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "Bút thư pháp"
+
+#. A thick pen to draw with
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "Bút dạ"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "Bút sáp màu"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "Xóa menu"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "Thay đổi kích cỡ…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "Thu phóng"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "Cắt xén theo vùng chọn"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "Di chuyển mọi thứ"
+
+#. When moving a selection, its background is moved, too
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "Không trong suốt"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "Bỏ qua Màu 2"
+
+#. Color 2 is left out when drawing
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "Trong suốt"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "Chỉ tô màu này"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "Tô cả các màu tương tự"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "Phông chữ…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} px"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "Màu {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "Hoán đổi màu"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} điểm ảnh"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "Lưu thay đổi đối với “{name}”?"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Các thay đổi của bạn sẽ bị mất nếu bạn không lưu."
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” đã bị một ứng dụng khác thay đổi"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Nếu bạn tải phiên bản mới, các thay đổi của bạn sẽ bị mất."
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Bạn có thể tải phiên bản mới hoặc giữ phiên bản của mình."
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "Bạn có muốn thay thế tệp bằng phiên bản của mình không?"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "Bạn có muốn thay thế không?"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Hoàn nguyên “{name}” về phiên bản đã lưu?"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Các thay đổi kể từ lần lưu gần nhất sẽ bị mất."
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "Giữ phiên bản của tôi"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "Tải phiên bản mới"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "Hoàn nguyên"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "Kích cỡ khung vẽ"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "Thay đổi kích cỡ hình ảnh"
+
+#. The verb, on a button: change the size of the canvas
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "Thay đổi"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "Thay đổi kích cỡ"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "Chiều rộng"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "Chiều cao"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "Điểm ảnh"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "Phần trăm"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "Giữ tỷ lệ"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "Tệp không còn tồn tại."
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "Bạn không có quyền truy cập tệp này."
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "Đĩa đã đầy."
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "Đĩa chỉ cho phép đọc."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "Đây không phải là hình ảnh mà Vẽ có thể mở."
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "Hình ảnh quá lớn: {width} × {height} điểm ảnh."
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "Hình ảnh bị hỏng."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "Đây không phải là tệp."
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "Tệp quá lớn."
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "Không thể chuyển đổi hình ảnh sang {format}: {error}."
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "Mới từ bảng nhớ tạm"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "Mở gần đây"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "Hoàn nguyên về bản đã lưu"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "Bỏ chọn"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "Hình ảnh"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "Kích cỡ khung vẽ…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "Xoay 180°"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "Lật ngang"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "Lật dọc"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "Đảo màu"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "Nền trong suốt"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "Lưới điểm ảnh"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "Không có hình ảnh trong bảng nhớ tạm."
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "Vẽ"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "Chưa đặt tên {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Đang mở “{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Không thể mở “{name}”"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "Đang lưu “{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "Không thể lưu “{name}”"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "Lưu thành"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "Đang chuẩn bị hình ảnh"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "Không thể chia sẻ hình ảnh"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "Hình ảnh"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "Đang sao chép hình ảnh"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "Đang dán hình ảnh"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "Không thể dán hình ảnh"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "Không thể mở tệp"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr "Trung bình"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "High"
+msgstr "Cao"
+
+#. The best quality of a saved image
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "Tối đa"
+
+#. The activity, not a picture
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "Vẽ"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "Làm mịn cạnh"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "Khi tắt, mỗi điểm ảnh có đúng màu bạn đã chọn"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "Hiển thị lưới điểm ảnh"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "Ở mức 600% trở lên"
+
+#. A heading above settings for how images are saved
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "Lưu"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "Chất lượng JPEG"
+
+#. Only the edge of a shape is drawn. A noun
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "Đường viền"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "Tô màu có đường viền"
+
+#. Shapes are filled and have no outline
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "Có tô màu"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "Chọn vùng tự do"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "Chọn vùng hình chữ nhật"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "Tẩy"
+
+#. The verb: a tool that fills an area with a color
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "Tô màu"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "Lấy màu"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "Kính lúp"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "Bút chì"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "Bình phun màu"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "Đường thẳng"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "Đường cong"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "Hình chữ nhật"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "Đa giác"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "Hình elip"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "Hình chữ nhật bo góc"
+
+#. Only areas of exactly the same color are filled
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "Chính xác"
+
+#: apps/paint/src/tools.rs
+msgctxt "colors"
+msgid "Similar"
+msgstr "Màu tương tự"
+
+#~ msgid "High"
+#~ msgstr "Cao"
+
+#~ msgid "Similar"
+#~ msgstr "Tương tự"

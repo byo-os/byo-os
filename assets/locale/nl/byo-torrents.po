@@ -1,0 +1,529 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "Open torrent…"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "Voeg link toe…"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "Pauzeer alles"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "Hervat alles"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "Start nu"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "Kopieer link"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "Controleer bestanden"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "Vraag trackers om meer peers"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "Wachtrij"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "Verplaats naar begin"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "Verplaats naar einde"
+
+#. Computers of others that share the same torrent
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "Peers"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "Trackers"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "Torrents"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "Open torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "Voeg link toe"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "Download {down} · Upload {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "Open een torrentbestand of link."
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "Open een torrentbestand of link, of zet hier bestanden neer."
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "Geen torrents"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission is niet actief"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "Transmission starten…"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "Geen torrent geselecteerd"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "De bestandslijst verschijnt zodra een peer die heeft gestuurd."
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "{number} van {count} bestand, {size}"
+msgstr[1] "{number} van {count} bestanden, {size}"
+
+#: apps/torrents/src/draw.rs
+msgctxt "bytes"
+msgid "Downloaded"
+msgstr "Gedownload"
+
+#. A label before how much was sent to others
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "Geüpload"
+
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}, verhouding {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "Snelheid"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "Download {down}, upload {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "{connected} verbonden, {sending} verzenden, {receiving} ontvangen"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{size} van {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "Ja, peers worden alleen via de trackers ervan gevonden"
+
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
+#: apps/torrents/src/draw.rs
+msgctxt "torrent"
+msgid "Private"
+msgstr "Privé"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "Opmerking"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "{count} deel van {size}"
+msgstr[1] "{count} delen van {size}"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "Client"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "Voltooid"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "Download"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "Upload"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "Deze torrent heeft geen trackers. Peers worden in plaats daarvan via andere peers gevonden."
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "Nog geen informatie"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "Volledig: {seeds} · Aan het downloaden: {others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{progress} van {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "Voeg torrent toe"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "Bewaar in"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "Trackers: {names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "De grootte en bestandslijst zijn pas beschikbaar als andere peers die hebben gestuurd. Daarna kun je bestanden kiezen. Anderen kunnen je IP-adres zien terwijl je downloadt of deelt."
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "Anderen kunnen je IP-adres zien terwijl je downloadt of deelt."
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "Start direct"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission is nog niet actief. De torrent wordt toegevoegd zodra het programma start."
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "Deze torrent downloaden?"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "Dit is geen magneetlink. Magneetlinks beginnen met ‘magnet:’."
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "Voer een link in die begint met ‘magnet:’. Om een torrentbestand toe te voegen, download je het eerst en open je het daarna hier."
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "‘{name}’ verwijderen?"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "De torrent wordt uit de lijst verwijderd."
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "Verplaats gedownloade bestanden naar de prullenmand"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "Er is geen reden opgegeven."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "Kan Transmission niet starten: {error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission is onverwacht gestopt."
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "‘{name}’ is gestopt omdat de torrent bestandsnamen bevat die naar een plek buiten de map ervan verwijzen."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "Kan ‘{path}’ niet naar de prullenmand verplaatsen: {error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "‘{name}’ staat al in de lijst."
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "Torrentfout"
+
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Gedownload"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "Van {count} peer"
+msgstr[1] "Van {count} peers"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "Er worden te veel torrents tegelijk toegevoegd."
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "Dit is geen magneetlink."
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "Open torrents"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "Kies map"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "Kan het bestand niet openen: {error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "Controleren, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "Voltooid, {size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "Gepauzeerd, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "Wacht op seeden"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "Wacht in wachtrij"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "Seeden, verhouding {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "Seeden, {speed} naar {count} peer"
+msgstr[1] "Seeden, {speed} naar {count} peers"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "De bestandslijst van {count} peer ophalen"
+msgstr[1] "De bestandslijst van {count} peers ophalen"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "Geen peers beschikbaar"
+
+#: apps/torrents/src/model.rs
+msgctxt "state"
+msgid "Downloading"
+msgstr "Wordt gedownload"
+
+#. The state of a torrent that is complete and uploaded to others
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "Seeden"
+
+#: apps/torrents/src/model.rs
+msgctxt "torrent"
+msgid "Completed"
+msgstr "Voltooid"
+
+#. Torrents that have failed
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "Fouten"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission reageert niet: {error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission gaf fout {number} terug."
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "Geen limiet"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 KB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "De helft van de grootte"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "Dezelfde grootte"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "Tweemaal de grootte"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "5 keer de grootte"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "Map Downloads"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "Geef een melding als een download klaar is"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "Limieten"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "Maximale downloadsnelheid"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "Maximale uploadsnelheid"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "Stop met seeden na uploaden van"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "Vergeleken met de downloadgrootte"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "Gelijktijdige downloads"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "Gelijktijdige uploads"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "Open automatisch een poort"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "Vraagt je router om inkomende verbindingen toe te staan voor snellere overdrachten"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "Zoek peers zonder trackers"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "Gebruikt DHT en vergelijkbare methoden. Voor de meeste magneetlinks is dit nodig."
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "Vereis versleuteling"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "Helpt als je internetaanbieder BitTorrent vertraagt. Het verbergt niets voor andere peers."
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "Kan ‘{name}’ niet openen: {error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "‘{name}’ is geen torrent."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "‘{name}’ is geen torrent of is beschadigd."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "‘{name}’ bevat bestandsnamen die naar een plek buiten de map ervan verwijzen en kan daarom niet worden gebruikt."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "‘{name}’ gebruikt alleen BitTorrent v2. Dat wordt niet ondersteund door Transmission."
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Privé"
+
+#~ msgid "Completed"
+#~ msgstr "Voltooid"
+
+#~ msgid "Downloading"
+#~ msgstr "Downloaden"

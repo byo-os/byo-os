@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "التشغيل"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "تشغيل أو إيقاف مؤقت"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "التقدم 10 ثوانٍ"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "الرجوع 10 ثوانٍ"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "أسرع"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "أبطأ"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "السرعة العادية"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "التكرار"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "قائمة التشغيل"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "افتح فيديوهات أو موسيقى لتشغيلها"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "الصوت"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "الترجمة المصاحبة"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "رفع مستوى الصوت"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "خفض مستوى الصوت"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "المشغل"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "الفيديوهات والموسيقى"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "جميع الملفات"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "تشغيل الملف التالي تلقائيًا"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "تغيير حجم النافذة ليلائم الفيديو"

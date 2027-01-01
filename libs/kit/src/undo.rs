@@ -1,5 +1,6 @@
 //! Taking back changes of files that other programs can change, too, such as those that synchronize calendars.
 
+use crate::tr;
 use std::io;
 use std::path::PathBuf;
 
@@ -67,13 +68,13 @@ impl History {
             false => (&mut self.undo, &mut self.redo),
         };
         let Some(step) = from.pop() else {
-            return Err(io::Error::other("There’s nothing to undo."));
+            return Err(io::Error::other(tr!("There’s nothing to undo.")));
         };
         let is_other = |(path, was): &(PathBuf, Option<Vec<u8>>)| std::fs::read(path).ok() != *was;
         if step.after.iter().any(is_other) {
-            return Err(io::Error::other(
-                "Another program has changed this since, so it can’t be undone.",
-            ));
+            return Err(io::Error::other(tr!(
+                "Another program has changed this since, so it can’t be undone."
+            )));
         }
         to.push(Step::new(restore(step.before)?));
         Ok(())

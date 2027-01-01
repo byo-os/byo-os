@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "Nuevo comentario"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "Guardar en un archivo…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "Informe de problema"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "Asistente de comentarios"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "Relacionado con"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "Se incluye en el informe. Aquí puedes cambiar o eliminar lo que quieras."
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "Qué estabas haciendo cuando ocurrió"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "Qué has hecho, qué esperabas y qué ha ocurrido en su lugar"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "Qué quieres hacer y qué se podría mejorar"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "Problema"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "Sugerencia"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "Recopilando detalles…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "El servicio “{name}” se ha cerrado inesperadamente"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "“{app}” se ha cerrado inesperadamente"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "Describe lo que ha ocurrido para ayudar a corregir este problema."
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "Solo se incluye si guardas el informe en un archivo"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "Captura de pantalla"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "Quitar captura de pantalla"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "Este informe es demasiado largo para GitHub. Acórtalo en {count} carácter aproximadamente o guárdalo en un archivo."
+msgstr[1] "Este informe es demasiado largo para GitHub. Acórtalo en unos {count} caracteres o guárdalo en un archivo."
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "No se envía nada hasta que confirmes."
+
+#. A button that opens the app again that has crashed
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "Volver a abrir"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "Informar en GitHub"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "¿Descartar este informe?"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "Se perderán tus cambios."
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "Descartar"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "No se ha podido abrir la app."
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "No se ha podido abrir la página. Guarda el informe en un archivo."
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "Abierto en el navegador. Envía allí el informe."
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "Guardado como “{name}”."
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "El título, la descripción y los detalles se envían a GitHub cuando la página se abre en tu navegador. El informe se hace público cuando lo envías allí, para lo que se necesita una cuenta de GitHub."
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "La captura de pantalla no se incluye."
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "¿Abrir este informe en GitHub?"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "Ninguna app puede abrir sitios web. Guarda el informe en un archivo."
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "Guardar informe"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "Añadir captura de pantalla"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "Imágenes"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "Solo se pueden añadir imágenes."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "La captura de pantalla no es una imagen."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "La captura de pantalla ya no existe."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "La captura de pantalla es demasiado grande."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "No se puede abrir la captura de pantalla."
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "No tienes permiso para guardar en esta carpeta."
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "No hay suficiente espacio para guardar el informe."
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "No se ha podido guardar el informe: {error}"

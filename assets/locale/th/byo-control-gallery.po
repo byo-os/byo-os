@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "ถามคำถาม…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "แสดงการทำงานล่าสุด"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "ไม่พร้อมใช้งาน"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "แอปเปิล"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "กล้วย"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "เชอร์รี"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "แกลเลอรีตัวควบคุม"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "ผลไม้"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "เปิดหรือปิด"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "ช่องทำเครื่องหมาย"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "ผสม"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "ปิดใช้งานอยู่"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "สวิตช์"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "เปิดอยู่ตั้งแต่เริ่ม"
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "สวิตช์อีกตัว"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "เลือกหนึ่งจากหลายตัวเลือก"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "เมนูป๊อปอัป"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "ตัวควบคุมแบบแบ่งส่วน"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "ปุ่มตัวเลือก"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "ยังไม่ได้เลือก"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "เลือกผลไม้"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "ตัวเลข"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "แถบเลื่อนปรับค่า"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "ปุ่มเพิ่มลดค่า"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "ความคืบหน้า"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "ไม่ทราบระยะเวลา"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "ปกติ"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "สำคัญที่สุด"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "ไม่มีเส้นขอบ"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "มีไอคอน"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "ประเภท"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "ขนาด"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "ใหญ่พิเศษ"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "ใหญ่เท่าพื้นที่ที่มี"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "ฟองอากาศ"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "ช่อง"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "ข้อความบางส่วน"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "ว่างเปล่า"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "ชื่อของคุณ"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "เปลี่ยนไม่ได้"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "หลายบรรทัด"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"หนึ่งบรรทัด\n"
+"และอีกบรรทัด"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "มีแผง"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "อีกหน้า"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "รายการที่ {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "คำเตือนและชีต"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "เกิดข้อผิดพลาด"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "ปุ่มเดียว"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "คำถามที่ต้องระวัง"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "ลบและยกเลิก"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "การบันทึก"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "สามปุ่ม"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "คำถามให้ป้อนชื่อ"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "มีช่องข้อความ"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "คำถามเพื่อขอรหัสผ่าน"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "มีช่องข้อความและช่องทำเครื่องหมาย"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "ชีต"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "มีช่องและปุ่มของตัวเอง"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "แสดง…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "อาหารกลางวัน"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "ทั้งวัน"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "ตัวควบคุม"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "ปุ่ม"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "รายการ"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "กล่องโต้ตอบ"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "เปิดไฟล์ไม่ได้"
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "คุณไม่มีสิทธิ์อ่านไฟล์นี้"
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "ลบ “แผน” หรือไม่"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "บันทึกการเปลี่ยนแปลงใน “แผน” หรือไม่"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "มิฉะนั้นการเปลี่ยนแปลงจะหายไป"
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "ชื่อของโฟลเดอร์ใหม่"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "รหัสผ่านของ “สำนักงาน”"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "จำเป็นต้องใช้เพื่อเชื่อมต่อกับเครือข่ายนี้"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "จำรหัสผ่าน"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "กิจกรรมใหม่"
+
+#~ msgid "Go"
+#~ msgstr "ไป"
+
+#~ msgid "Empty"
+#~ msgstr "ว่าง"

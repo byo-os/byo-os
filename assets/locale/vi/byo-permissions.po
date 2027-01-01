@@ -1,0 +1,259 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/permissions/src/draw.rs
+msgid "Allow “{name}” to change your firewall rules?"
+msgstr "Cho phép “{name}” thay đổi quy tắc tường lửa của bạn?"
+
+#: services/permissions/src/draw.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "{count} yêu cầu khác"
+
+#: services/permissions/src/draw.rs
+msgid "Add {count} rule"
+msgid_plural "Add {count} rules"
+msgstr[0] "Thêm {count} quy tắc"
+
+#: services/permissions/src/draw.rs
+msgid "Remove {count} rule"
+msgid_plural "Remove {count} rules"
+msgstr[0] "Gỡ bỏ {count} quy tắc"
+
+#: services/permissions/src/draw.rs
+msgid "Change the order of rules"
+msgstr "Thay đổi thứ tự quy tắc"
+
+#: services/permissions/src/helper.rs
+msgid "polkit-agent-helper-1 isn’t installed, which belongs to polkit."
+msgstr "polkit-agent-helper-1, một phần của polkit, chưa được cài đặt."
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: unexpected response from polkit"
+msgstr "Xác thực không thành công: polkit phản hồi ngoài dự kiến"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: polkit quit unexpectedly"
+msgstr "Xác thực không thành công: polkit đã thoát đột ngột"
+
+#: services/permissions/src/login.rs
+msgid "Incorrect password"
+msgstr "Mật khẩu không đúng"
+
+#: services/permissions/src/login.rs
+msgid "Authentication failed"
+msgstr "Xác thực không thành công"
+
+#: services/permissions/src/login.rs
+msgid "Authentication is required"
+msgstr "Cần xác thực"
+
+#: services/permissions/src/login.rs
+msgid "Authenticating…"
+msgstr "Đang xác thực…"
+
+#: services/permissions/src/login.rs
+msgid "Enter the password for {name}."
+msgstr "Nhập mật khẩu của {name}."
+
+#: services/permissions/src/login.rs
+msgid "Choose a user and enter their password."
+msgstr "Chọn người dùng và nhập mật khẩu của họ."
+
+#: services/permissions/src/login.rs
+msgid "Authenticate"
+msgstr "Xác thực"
+
+#: services/permissions/src/login.rs
+msgid "Requested by an unknown program"
+msgstr "Được yêu cầu bởi một chương trình không xác định"
+
+#: services/permissions/src/login.rs
+msgid "Requested by {program}"
+msgstr "Được yêu cầu bởi {program}"
+
+#: services/permissions/src/login.rs
+msgid "Command: {command}"
+msgstr "Lệnh: {command}"
+
+#: services/permissions/src/login.rs
+msgid "{action}, from {vendor}"
+msgstr "{action}, từ {vendor}"
+
+#: services/permissions/src/polkit.rs
+msgid "process {number}, which belongs to someone else or has ended"
+msgstr "tiến trình {number}, thuộc về người khác hoặc đã kết thúc"
+
+#: services/permissions/src/words.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "Ứng dụng này có thể thấy mọi thứ trên màn hình của bạn, kể cả các ứng dụng khác."
+
+#: services/permissions/src/words.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "Ứng dụng này có thể gõ và bấm trong các ứng dụng khác như thể đó là bạn."
+
+#: services/permissions/src/words.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "Ứng dụng này có thể bật camera để đọc mã QR. Ứng dụng nhận được nội dung của mã nhưng không nhận được hình ảnh."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everyone in your address books."
+msgstr "Ứng dụng này có thể đọc và thay đổi mọi người trong sổ địa chỉ của bạn."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "Ứng dụng này có thể đọc toàn bộ thư của bạn và gửi thư dưới tên bạn."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "Ứng dụng này có thể đọc toàn bộ tin nhắn của bạn và gửi tin nhắn dưới tên bạn."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your reminders."
+msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ lời nhắc của bạn."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your events."
+msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ sự kiện của bạn."
+
+#: services/permissions/src/words.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "Ứng dụng này có thể yêu cầu nhà cung cấp bạn đã chọn trong Cài đặt viết lại, dịch và tóm tắt văn bản."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "Ứng dụng này có thể đọc toàn bộ mật khẩu của bạn khi chúng được mở khóa."
+
+#: services/permissions/src/words.rs
+msgid "It can show notifications while you use other apps."
+msgstr "Ứng dụng này có thể hiển thị thông báo trong khi bạn dùng các ứng dụng khác."
+
+#: services/permissions/src/words.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "Ứng dụng này có thể phản hồi một số phím trong khi bạn dùng các ứng dụng khác."
+
+#: services/permissions/src/words.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "Ứng dụng này có thể đọc nội dung bạn đã sao chép, ngay cả khi bạn không dán."
+
+#: services/permissions/src/words.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "Ứng dụng này có thể thấy tên của chúng, điều này có thể tiết lộ vị trí của bạn."
+
+#: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "Widget của ứng dụng có thể cập nhật ngay khi bạn nhìn thấy. Ứng dụng sẽ biết khi nào bạn xem chúng."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "Ứng dụng này có thể đọc và thay đổi mọi thứ trong thư mục chính của bạn và trên các đĩa khác."
+
+#: services/permissions/src/words.rs
+msgid "It can send any data it has access to over the network."
+msgstr "Ứng dụng này có thể gửi qua mạng mọi dữ liệu mà ứng dụng có quyền truy cập."
+
+#: services/permissions/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Cho phép mọi thứ, kể cả gõ trong các ứng dụng khác và xem màn hình của bạn."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Cho phép đọc mật khẩu của bạn khi chúng được mở khóa."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Cho phép đọc hoặc mô phỏng những gì bạn gõ và bấm."
+
+#: services/permissions/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Cho phép thấy những gì trên màn hình của bạn."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Cho phép đọc nội dung bạn đã sao chép."
+
+#: services/permissions/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Cho phép khởi động, thoát hoặc thay đổi các chương trình khác."
+
+#: services/permissions/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Cho phép thay đổi những gì máy khác có thể kết nối tới trên máy tính này."
+
+#: services/permissions/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Áp dụng cho nhiều chương trình."
+
+#: services/permissions/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Một số phần của môi trường làm việc có thể ngừng hoạt động."
+
+#. {question} is the rest of the sentence, such as “control other apps”
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to {question}?"
+msgstr "Cho phép “{name}” {question}?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to see and record your screen?"
+msgstr "Cho phép “{name}” xem và ghi màn hình của bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to control other apps?"
+msgstr "Cho phép “{name}” điều khiển các ứng dụng khác?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use the camera to scan codes?"
+msgstr "Cho phép “{name}” dùng camera để quét mã?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your contacts?"
+msgstr "Cho phép “{name}” sử dụng danh bạ của bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your mail?"
+msgstr "Cho phép “{name}” sử dụng thư của bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your messages?"
+msgstr "Cho phép “{name}” sử dụng tin nhắn của bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your reminders?"
+msgstr "Cho phép “{name}” sử dụng lời nhắc của bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your calendars?"
+msgstr "Cho phép “{name}” sử dụng lịch của bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use Writing Tools?"
+msgstr "Cho phép “{name}” sử dụng Công cụ viết?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your passwords?"
+msgstr "Cho phép “{name}” đọc mật khẩu của bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to send you notifications?"
+msgstr "Cho phép “{name}” gửi thông báo cho bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use global keyboard shortcuts?"
+msgstr "Cho phép “{name}” sử dụng phím tắt toàn cục?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your clipboard?"
+msgstr "Cho phép “{name}” đọc bảng nhớ tạm của bạn?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to find nearby networks and devices?"
+msgstr "Cho phép “{name}” tìm mạng và thiết bị ở gần?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "Cho phép “{name}” biết khi nào bạn xem widget của ứng dụng?"

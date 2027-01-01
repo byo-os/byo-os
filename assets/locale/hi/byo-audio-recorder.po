@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "नई रिकॉर्डिंग"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "ट्रिम करें"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "प्लेबैक"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "चलाएँ या पॉज़ करें"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 सेकंड पीछे जाएँ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 सेकंड आगे जाएँ"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "शुरुआत पर जाएँ"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "ऑडियो रिकॉर्डर"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "एक्सपोर्ट करें"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "रिकॉर्ड करें"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "डिफ़ॉल्ट माइक्रोफ़ोन"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "बोली (मोनो, 16-बिट)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "संगीत (स्टीरियो, 24-बिट)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "कोई रिकॉर्डिंग नहीं"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "शुरू करने के लिए लाल बटन दबाएँ। आपकी रिकॉर्डिंग साथ-साथ सेव होती रहती है।"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "शुरू करने के लिए “रिकॉर्ड करें” चुनें। आपकी रिकॉर्डिंग साथ-साथ सेव होती रहती है।"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "कोई रिकॉर्डिंग नहीं चुनी गई"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "सेव हो रहा है…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "माइक्रोफ़ोन की प्रतीक्षा हो रही है…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "रिकॉर्ड हो रहा है"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "माइक्रोफ़ोन से कोई आवाज़ नहीं आ रही।"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "माइक्रोफ़ोन से कोई आवाज़ नहीं आ रही। हो सकता है कि वह म्यूट हो, या कोई दूसरा चुना गया हो।"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "रखने वाला हिस्सा चुनने के लिए हैंडल ड्रैग करें।"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "{length} रहेगा।"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "ट्रिम हो रहा है…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "रिकॉर्डिंग रोकें"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (मूल)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "“.{kind}” सपोर्ट किया जाने वाला फ़ॉर्मैट नहीं है।"
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "आप इसके बिना WAV फ़ाइलें एक्सपोर्ट कर सकते हैं।"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg शुरू नहीं किया जा सका: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg बिना त्रुटि संदेश के विफल हुआ।"
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "इस रिकॉर्डिंग में रुकावट आई थी और इसे रिकवर किया गया है। इसमें रुकावट तक का सब कुछ है।"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "रिकॉर्डिंग का नाम नहीं बदला जा सका: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "रिकॉर्डिंग रद्दी में नहीं डाली जा सकी: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "रिकॉर्डिंग एक्सपोर्ट करें"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "“{name}” को एक्सपोर्ट नहीं किया जा सका। {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "रिकॉर्डिंग {date}, {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "रिकॉर्डिंग शुरू नहीं की जा सकी: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "“फ़ाइलें” ऐप नहीं खोला जा सका: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "रिकॉर्डिंग ट्रिम नहीं की जा सकी: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "“{name}” को एक्सपोर्ट किया जा रहा है"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "बोलने की आवाज़"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "ऐप फ़ोल्डर"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "क्वालिटी"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "रिकॉर्डिंग यहाँ सेव करें"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "रद्दी में डालना पूर्ववत करें"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "ट्रिम करना पूर्ववत करें"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "फिर से रद्दी में डालें"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "फिर से ट्रिम करें"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "यह अब रद्दी में नहीं है।"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "“{name}” को रीस्टोर नहीं किया जा सका। {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "WAV फ़ाइल की अधिकतम लंबाई पूरी हो गई"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "यह WAV फ़ाइल नहीं है"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "इस ऐप से रिकॉर्ड नहीं की गई"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "कुछ भी नहीं बचेगा"
+
+#~ msgid "Record"
+#~ msgstr "रिकॉर्ड करें"
+
+#~ msgid "Stop Recording"
+#~ msgstr "रिकॉर्डिंग रोकें"
+
+#~ msgid "Recording"
+#~ msgstr "रिकॉर्डिंग"

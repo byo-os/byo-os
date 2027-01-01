@@ -203,7 +203,7 @@ fn cmd_prop(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
     match read_props()?.iter().rfind(|p| p.key() == name) {
         Some(Prop::Value { value, .. }) => println!("{value}"),
         Some(Prop::Boolean { .. }) => {}
-        Some(Prop::Remove { .. }) | None => process::exit(1),
+        Some(Prop::Remove { .. } | Prop::Refer { .. }) | None => process::exit(1),
     }
     Ok(())
 }
@@ -218,7 +218,7 @@ fn cmd_props(_args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
         match prop {
             Prop::Value { key, value } => writeln!(out, "{key}\t{value}\tvalue")?,
             Prop::Boolean { key } => writeln!(out, "{key}\t\tflag")?,
-            Prop::Remove { key } => writeln!(out, "{key}\t\tremove")?,
+            Prop::Remove { key } | Prop::Refer { key, .. } => writeln!(out, "{key}\t\tremove")?,
         }
     }
     out.flush()?;
@@ -646,7 +646,7 @@ fn write_json_props_field(out: &mut (impl Write + ?Sized), props: &[Prop]) -> io
                 write_json_str(out, key)?;
                 out.write_all(b":true")?;
             }
-            Prop::Remove { key } => {
+            Prop::Remove { key } | Prop::Refer { key, .. } => {
                 let k = format!("~{key}");
                 write_json_str(out, &k)?;
                 out.write_all(b":true")?;

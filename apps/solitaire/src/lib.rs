@@ -31,6 +31,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::pieces::{Files, Look, Pieces};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, OWN, Settings};
+use byo_kit::tr;
 use fall::{Canvas, Fall};
 use game::{Game, Move, Pile, Scoring};
 use layout::{Cursor, Layout, Place, Rect};
@@ -172,6 +173,7 @@ impl App {
         let options = Options::default();
         let game = game.filter(|g| !g.is_won);
         let game = game.unwrap_or_else(|| Game::new(seed, options.rules));
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe("appearance")?;
             let back = [
@@ -182,7 +184,13 @@ impl App {
             em.upsert("setting", "back", &back)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(options::DOMAIN, APP, "Solitaire", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            options::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Solitaire"),
+            &settings::CARDS,
+        );
         let settings = settings.with_own(draw::space_of_backs(backs.len()));
         settings.start(&out);
         let mut pieces = Pieces::new(files, art::draw).with_dark(art::dark);
@@ -243,6 +251,13 @@ impl App {
         page.send(&self.out);
         self.pieces.clean(&self.out);
         self.store();
+    }
+
+    /// Everything in another language
+    fn translate(&mut self) {
+        let title = [val("title", tr!("Solitaire"))];
+        self.page(|page| page.patch("app-window", "w", &title));
+        self.draw(false);
     }
 
     /// After something has happened in the game. The clock alone isn't worth writing a file each second.
@@ -393,7 +408,7 @@ impl App {
         let hints = self.game.hints();
         if hints.is_empty() {
             self.hint = None;
-            self.note = Some("No moves left. Deal again, or undo a move.".into());
+            self.note = Some(tr!("No moves left. Deal again, or undo a move.").into());
         } else {
             self.hint = Some((hints[self.hints % hints.len()], self.now + HINT));
             self.hints += 1;
@@ -698,7 +713,7 @@ impl App {
             if cards.pile != pile {
                 let one = cards.to(pile);
                 if !self.game.can(one) {
-                    self.note = Some("These cards can’t go there.".into());
+                    self.note = Some(tr!("These cards can’t go there.").into());
                     return self.draw(false);
                 }
                 self.play(one);
@@ -1152,6 +1167,9 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
         });
         match inputs.recv_timeout(wait) {
             Ok(Input::Commands(commands)) => {
+                if byo_kit::formats::is_new(&commands) {
+                    app.translate();
+                }
                 let now = Instant::now();
                 if !commands.into_iter().all(|c| app.update(c, now)) {
                     break;

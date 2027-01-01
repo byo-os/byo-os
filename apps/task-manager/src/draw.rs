@@ -6,6 +6,8 @@ use byo_kit::device;
 use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Sheet, flag_if};
+use byo_kit::trc;
+use byo_kit::{formats, tr, tr_later, tr_now, trc_later, trn};
 
 use crate::perf::cores_item;
 use crate::power::describe_watts;
@@ -19,35 +21,39 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("info", "Show Info", "Ctrl+I"),
+            ("info", tr_later!("Show Info"), "Ctrl+I"),
             LINE,
-            ("end", "Quit…", "Ctrl+Backspace"),
-            ("force", "Force Quit…", "Ctrl+Shift+Backspace"),
+            ("end", tr_later!("Quit…"), "Ctrl+Backspace"),
+            ("force", tr_later!("Force Quit…"), "Ctrl+Shift+Backspace"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
-    ("Edit", &[("find", "Find…", "Ctrl+F")]),
     (
-        "View",
+        trc_later!("menu", "Edit"),
+        &[("find", tr_later!("Find…"), "Ctrl+F")],
+    ),
+    (
+        trc_later!("menu", "View"),
         &[
-            ("apps", "Apps", "Ctrl+1"),
-            ("processes", "Processes", "Ctrl+2"),
-            ("performance", "Performance", "Ctrl+3"),
-            ("energy", "Energy", "Ctrl+4"),
-            ("tasks", "Tasks", "Ctrl+5"),
+            ("apps", tr_later!("Apps"), "Ctrl+1"),
+            ("processes", tr_later!("Processes"), "Ctrl+2"),
+            ("performance", tr_later!("Performance"), "Ctrl+3"),
+            ("energy", tr_later!("Energy"), "Ctrl+4"),
+            // Translators: What takes the computer a while, such as copying files
+            ("tasks", tr_later!("Tasks"), "Ctrl+5"),
             LINE,
-            ("list", "As List", "Ctrl+Shift+L"),
-            ("tree", "As Tree", "Ctrl+Shift+T"),
-            ("cores", "Graph for Each Core", "Ctrl+Shift+C"),
+            ("list", tr_later!("As List"), "Ctrl+Shift+L"),
+            ("tree", tr_later!("As Tree"), "Ctrl+Shift+T"),
+            ("cores", tr_later!("Graph for Each Core"), "Ctrl+Shift+C"),
             LINE,
-            ("clear", "Clear Recent Tasks", ""),
+            ("clear", tr_later!("Clear Recent Tasks"), ""),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
@@ -60,27 +66,30 @@ struct Column(Sort, &'static str, u32, bool);
 const REST: u32 = 4000;
 
 const COLUMNS: [Column; 5] = [
-    Column(Sort::Name, "Name", REST, false),
-    Column(Sort::Cpu, "CPU", 80, true),
-    Column(Sort::Memory, "Memory", 100, true),
+    Column(Sort::Name, tr_later!("Name"), REST, false),
+    Column(Sort::Cpu, tr_later!("CPU"), 80, true),
+    Column(Sort::Memory, tr_later!("Memory"), 100, true),
     Column(Sort::Pid, "PID", 80, true),
-    Column(Sort::User, "User", 110, false),
+    Column(Sort::User, tr_later!("User"), 110, false),
 ];
 
 /// If energy is measured
 const MEASURED: [Column; 5] = [
-    Column(Sort::Name, "Name", REST, false),
-    Column(Sort::Energy, "Power", 100, true),
-    Column(Sort::Average, "Average", 100, true),
-    Column(Sort::Wakes, "Wake-ups/s", 100, true),
+    Column(Sort::Name, tr_later!("Name"), REST, false),
+    // Translators: Electrical power, such as in watts
+    Column(Sort::Energy, tr_later!("Power"), 100, true),
+    // Translators: Column with the average energy use of a program
+    Column(Sort::Average, tr_later!("Average"), 100, true),
+    Column(Sort::Wakes, tr_later!("Wake-ups/s"), 100, true),
     Column(Sort::Pid, "PID", 80, false),
 ];
 
 const GUESSED: [Column; 5] = [
-    Column(Sort::Name, "Name", REST, false),
-    Column(Sort::Energy, "Energy impact", 120, true),
-    Column(Sort::Average, "Average", 100, true),
-    Column(Sort::Wakes, "Wake-ups/s", 100, true),
+    Column(Sort::Name, tr_later!("Name"), REST, false),
+    Column(Sort::Energy, tr_later!("Energy impact"), 120, true),
+    // Translators: Column with the average energy use of a program
+    Column(Sort::Average, tr_later!("Average"), 100, true),
+    Column(Sort::Wakes, tr_later!("Wake-ups/s"), 100, true),
     Column(Sort::Pid, "PID", 80, false),
 ];
 
@@ -111,7 +120,7 @@ fn all_columns(manager: &Manager) -> &'static [Column] {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Task Manager"),
+        val("title", tr!("Task Manager")),
         val("app-id", APP),
         val("width", "920"),
         val("height", "640"),
@@ -161,7 +170,7 @@ fn is_checked(manager: &Manager, name: &str) -> Option<bool> {
 }
 
 pub fn menus(manager: &Manager) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         if name == "cores" {
             item.props.extend(cores_item(manager.performance.each_core));
@@ -187,13 +196,13 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
     let tabs = Part::new("button-group", "tabs", |id, page| {
         let props = [
             val("name", "tabs"),
-            val("label", "Pages"),
+            val("label", tr!("Pages")),
             val("priority", "2"),
             flag("always"),
         ];
         page.put_with("button-group", id, &props, |page| {
             for (tab, name, label) in Tab::ALL {
-                let mut props = vec![val("label", label)];
+                let mut props = vec![val("label", tr_now!(label))];
                 flag_if(&mut props, "selected", tab == manager.tab);
                 page.put("button", &format!("do-{name}"), &props);
             }
@@ -206,15 +215,19 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
     let modes = Part::new("button-group", "modes", |id, page| {
         let mut props = vec![
             val("name", "modes"),
-            val("label", "View"),
+            val("label", trc!("noun", "View")),
             val("priority", "-1"),
         ];
         let can = is_possible(manager, "tree");
         flag_if(&mut props, "disabled", !can);
         page.put_with("button-group", id, &props, |page| {
             for (name, icon, label) in [
-                ("list", "sf:list.bullet fd:view-list", "As List"),
-                ("tree", "sf:list.bullet.indent fd:view-list-tree", "As Tree"),
+                ("list", "sf:list.bullet fd:view-list", tr!("As List")),
+                (
+                    "tree",
+                    "sf:list.bullet.indent fd:view-list-tree",
+                    tr!("As Tree"),
+                ),
             ] {
                 let mut props = vec![val("label", label), val("icon", icon)];
                 flag_if(&mut props, "disabled", !can);
@@ -233,12 +246,17 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
         button(
             "info",
             "sf:info.circle fd:dialog-information",
-            "Show Info",
+            tr!("Show Info"),
             None,
         ),
-        button("end", "sf:xmark.octagon fd:process-stop", "Quit…", None),
+        button(
+            "end",
+            "sf:xmark.octagon fd:process-stop",
+            tr!("Quit…"),
+            None,
+        ),
         // For those who want it
-        button("force", force, "Force Quit…", Some(flag("hidden"))),
+        button("force", force, tr!("Force Quit…"), Some(flag("hidden"))),
     ]
 }
 
@@ -246,11 +264,15 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
 fn search(manager: &Manager, class: &str, more: Option<Prop>) -> Part {
     let is_table = manager.tab.is_table();
     Part::new("toolbar-item", "search", |id, page| {
-        let mut props = vec![val("label", "Search"), flag("field"), val("priority", "1")];
+        let mut props = vec![
+            val("label", tr!("Search")),
+            flag("field"),
+            val("priority", "1"),
+        ];
         props.extend(more);
         page.put_with("toolbar-item", id, &props, |page| {
             let mut props = vec![
-                val("placeholder", "Search"),
+                val("placeholder", tr!("Search")),
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
@@ -266,9 +288,13 @@ fn search(manager: &Manager, class: &str, more: Option<Prop>) -> Part {
 /// A menu for the pages, and the search. All else is in the menus of the app.
 fn narrow_bar(manager: &Manager) -> Vec<Part> {
     let pages = Part::new("toolbar-item", "pages", |id, page| {
-        let props = [val("label", "Pages"), val("priority", "2"), flag("always")];
+        let props = [
+            val("label", tr!("Pages")),
+            val("priority", "2"),
+            flag("always"),
+        ];
         page.put_with("toolbar-item", id, &props, |page| {
-            let options = Tab::ALL.map(|(_, name, label)| format!("{name}={label}"));
+            let options = Tab::ALL.map(|(_, name, label)| format!("{name}={}", tr_now!(label)));
             let props = [
                 val("options", options.join("\n")),
                 val("value", manager.tab.name()),
@@ -291,7 +317,7 @@ fn columns(manager: &Manager) -> String {
                 _ => (FEW_WIDTH, " right"),
             };
             // “Energy impact” would be cut off.
-            let label = label.split(' ').next().unwrap_or_default();
+            let label = tr_now!(label).split(' ').next().unwrap_or_default();
             format!("{}={label} {width}{side}", sort.name())
         });
         return lines.collect::<Vec<_>>().join("\n");
@@ -307,7 +333,7 @@ fn columns(manager: &Manager) -> String {
         let name = sort.name();
         let width = width_of(name).unwrap_or(f64::from(*width));
         let side = if *is_right { " right" } else { "" };
-        format!("{name}={label} {width}{side}")
+        format!("{name}={} {width}{side}", tr_now!(label))
     });
     lines.collect::<Vec<_>>().join("\n")
 }
@@ -363,7 +389,10 @@ fn cell(sort: Sort, row: &Row, is_measured: bool) -> (String, &'static str) {
         Some(value) => format!("{value:.1}"),
     };
     match sort {
-        Sort::Cpu => (format!("{:.1}%", used.cpu), "text-fg"),
+        Sort::Cpu => (
+            tr!("{number}%", number = formats::fixed(used.cpu, 1)),
+            "text-fg",
+        ),
         Sort::Memory => {
             let memory = Some(used.memory).filter(|m| *m > 0);
             let memory = memory.map(|m| describe_size(m as f64));
@@ -453,29 +482,33 @@ fn draw_name(list: &str, index: usize, row: &Row, can_open: bool, page: &mut Pag
         }
         if node.is_hanging {
             let class = "text-xs text-danger whitespace-nowrap";
-            page.text(&format!("{id}-h"), "Not responding", class);
+            page.text(&format!("{id}-h"), tr!("Not responding"), class);
         }
     });
 }
 
 /// The line below the list
 pub fn status(manager: &Manager) -> String {
-    let count = |count: usize, one: &str, more: &str| match count {
-        1 => format!("1 {one}"),
-        count => format!("{count} {more}"),
-    };
     let mut parts = Vec::new();
     let chosen = manager.chosen.len();
     if chosen > 1 {
-        parts.push(format!("{chosen} selected"));
+        // Translators: Processes
+        parts.push(trn!("{count} selected", "{count} selected", chosen));
     }
-    parts.push(count(manager.processes.len(), "process", "processes"));
+    parts.push(trn!(
+        "{count} process",
+        "{count} processes",
+        manager.processes.len()
+    ));
     if let Some(sample) = manager.performance.sample() {
-        parts.push(format!("CPU {:.0}%", sample.cpu));
+        parts.push(tr!(
+            "CPU {percent}",
+            percent = formats::percent(sample.cpu / 100.0)
+        ));
         let (used, total) = sample.memory;
-        parts.push(format!(
-            "Memory {}",
-            describe_part(used as f64, total as f64)
+        parts.push(tr!(
+            "Memory {part}",
+            part = describe_part(used as f64, total as f64)
         ));
     }
     parts.join("  ·  ")
@@ -483,21 +516,36 @@ pub fn status(manager: &Manager) -> String {
 
 /// Ask before something ends.
 pub fn ask(names: &[String], force: bool, has_system: bool, page: &mut Page) {
-    let what = match names {
-        [name] => format!("“{}”", byo_kit::page::shorten(name, 40)),
-        names => format!("{} processes", names.len()),
+    let title = match (names, force) {
+        ([name], true) => tr!(
+            "Force Quit “{name}”?",
+            name = byo_kit::page::shorten(name, 40)
+        ),
+        ([name], false) => tr!("Quit “{name}”?", name = byo_kit::page::shorten(name, 40)),
+        (_, true) => trn!(
+            "Force Quit {count} process?",
+            "Force Quit {count} processes?",
+            names.len()
+        ),
+        (_, false) => trn!(
+            "Quit {count} process?",
+            "Quit {count} processes?",
+            names.len()
+        ),
     };
     let note = match (force, has_system) {
-        (false, _) => "You may be asked to save your changes first.",
-        (true, false) => "Unsaved changes will be lost.",
+        (false, _) => tr!("You may be asked to save your changes first."),
+        (true, false) => tr!("Unsaved changes will be lost."),
         (true, true) => {
-            "This is part of BYO/OS. Most parts restart automatically, but quitting some of \
+            tr!(
+                "This is part of BYO/OS. Most parts restart automatically, but quitting some of \
              them, such as the compositor, closes all apps. Unsaved changes will be lost."
+            )
         }
     };
     let alert = match force {
-        true => Alert::new(&format!("Force Quit {what}?")).danger("yes", "Force Quit"),
-        false => Alert::new(&format!("Quit {what}?")).button("yes", "Quit"),
+        true => Alert::new(&title).danger("yes", tr!("Force Quit")),
+        false => Alert::new(&title).button("yes", tr!("Quit")),
     };
     let alert = alert.text(note).cancel().with("app-id", APP);
     alert.parent("w").put("ask", page);
@@ -508,8 +556,7 @@ fn describe_moment(seconds: u64) -> String {
     let time = time.and_then(|s| jiff::Timestamp::from_second(s).ok());
     time.map_or(String::new(), |time| {
         let time = time.to_zoned(jiff::tz::TimeZone::system());
-        time.strftime(&byo_kit::formats::shown("%-d %B %Y at %H:%M"))
-            .to_string()
+        formats::time(&time, "%-d %B %Y at %H:%M")
     })
 }
 
@@ -529,17 +576,22 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
         .checked_sub(details.started)
         .filter(|_| details.started > 0);
     let rows = [
-        ("Process ID", details.pid.to_string()),
-        ("User", details.user.clone()),
-        ("Parent process", parent),
-        ("Started", describe_moment(details.started)),
-        ("Running for", runs.map_or(String::new(), describe_duration)),
-        ("Memory", size(details.memory)),
-        ("Read from disk", size(details.read)),
-        ("Written to disk", size(details.written)),
-        ("Executable", details.program.clone()),
-        ("Command", describe_command(&details.command)),
-        ("Working folder", details.folder.clone()),
+        (tr!("Process ID"), details.pid.to_string()),
+        (tr!("User"), details.user.clone()),
+        (tr!("Parent process"), parent),
+        // Translators: A label for when the process was started
+        (tr!("Started"), describe_moment(details.started)),
+        (
+            tr!("Running for"),
+            runs.map_or(String::new(), describe_duration),
+        ),
+        (tr!("Memory"), size(details.memory)),
+        (tr!("Read from disk"), size(details.read)),
+        (tr!("Written to disk"), size(details.written)),
+        // Translators: A noun: the file of the program
+        (tr!("Executable"), details.program.clone()),
+        (tr!("Command"), describe_command(&details.command)),
+        (tr!("Working folder"), details.folder.clone()),
     ];
     let content = |page: &mut Page| {
         page.view("sheet-rows", "w-full shrink-0 flex-col gap-2", |page| {
@@ -554,7 +606,7 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
             }
         });
     };
-    let actions = Actions::new().confirm("sheet-done", "Done");
+    let actions = Actions::new().confirm("sheet-done", tr!("Done"));
     Sheet::new(APP, &details.name, 520).draw(page, content, actions);
 }
 
@@ -566,7 +618,7 @@ pub fn popup(manager: &Manager, at: &[Prop], page: &mut Page) {
                 page.put("menu-item", "pop-line", &[val("type", "separator")]);
                 continue;
             }
-            let mut props = vec![val("label", *label), val("shortcut", *keys)];
+            let mut props = vec![val("label", tr_now!(label)), val("shortcut", *keys)];
             flag_if(&mut props, "disabled", !is_possible(manager, name));
             flag_if(&mut props, "danger", *name == "force");
             page.put("menu-item", &format!("pop-{name}"), &props);

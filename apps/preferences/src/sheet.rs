@@ -6,10 +6,12 @@ use std::collections::BTreeMap;
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::dialog::{Actions, Dialog};
+use byo_kit::formats;
 use byo_kit::objects::{Object, is, text};
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::out::{SharedOut, flag, options, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has};
+use byo_kit::{tr, trc};
 use jiff::civil;
 
 use crate::hardware::{Hardware, explain};
@@ -67,7 +69,7 @@ fn fact(id: &str, label: &str, value: &str, page: &mut Page) {
         // Addresses are often needed elsewhere.
         let props = [
             val("content", value.replace('\n', ", ")),
-            val("class", "text-sm text-fg-muted text-right"),
+            val("class", "text-sm text-fg-muted text-end"),
             flag("selectable"),
         ];
         page.put("text", &format!("fact-{id}-value"), &props);
@@ -80,13 +82,13 @@ fn fact(id: &str, label: &str, value: &str, page: &mut Page) {
 
 fn describe_security(network: &Object) -> &str {
     match text(network, "security") {
-        "none" => "None",
-        "open" => "Encrypted, no password",
-        "wep" => "WEP (insecure)",
+        "none" => tr!("None"),
+        "open" => tr!("Encrypted, no password"),
+        "wep" => tr!("WEP (insecure)"),
         "wpa2" => "WPA2",
         "wpa3" => "WPA3",
         "wpa2-wpa3" => "WPA2/WPA3",
-        "enterprise" => "WPA Enterprise",
+        "enterprise" => tr!("WPA Enterprise"),
         _ => "",
     }
 }
@@ -96,32 +98,39 @@ fn describe_signal(network: &Object) -> String {
         return String::new();
     };
     let word = match percent {
-        ..35.0 => "Weak",
-        ..65.0 => "Fair",
-        ..85.0 => "Good",
-        _ => "Excellent",
+        // Translators: The Wi-Fi signal
+        ..35.0 => tr!("Weak"),
+        // Translators: How strong a Wi-Fi signal is
+        ..65.0 => tr!("Fair"),
+        ..85.0 => tr!("Good"),
+        // Translators: How strong a Wi-Fi signal is
+        _ => tr!("Excellent"),
     };
-    format!("{word} ({percent:.0}%)")
+    format!("{word} ({})", formats::percent(percent / 100.0))
 }
 
 /// What an `error` of the requests here means
 fn describe_error(props: &[Prop]) -> &'static str {
     match (get(props, "error").unwrap_or_default(), get(props, "field")) {
-        ("invalid", Some("address")) => "The IP address isn’t valid",
-        ("invalid", Some("mask")) => "The subnet mask isn’t valid",
-        ("invalid", Some("router")) => "The router address isn’t valid",
-        ("invalid", Some("dns")) => "DNS servers must be IP addresses",
-        ("invalid", Some("search")) => "A search domain isn’t valid",
-        ("invalid", Some("proxy")) => "The proxy configuration must start with http:// or https://",
-        ("name", _) => "The network name must have 1 to 32 characters",
-        ("login", _) => "Enter your user name",
-        ("password", _) => "Check the user name and password",
-        ("domain", _) => "Enter the server’s domain, or turn off “Verify server”",
-        ("not-allowed", _) => "You don’t have permission to change this network",
-        ("reverted", _) => "Couldn’t connect with these settings. The previous ones were restored.",
-        ("busy", _) => "Confirm the previous change first",
+        ("invalid", Some("address")) => tr!("The IP address isn’t valid"),
+        ("invalid", Some("mask")) => tr!("The subnet mask isn’t valid"),
+        ("invalid", Some("router")) => tr!("The router address isn’t valid"),
+        ("invalid", Some("dns")) => tr!("DNS servers must be IP addresses"),
+        ("invalid", Some("search")) => tr!("A search domain isn’t valid"),
+        ("invalid", Some("proxy")) => {
+            tr!("The proxy configuration must start with http:// or https://")
+        }
+        ("name", _) => tr!("The network name must have 1 to 32 characters"),
+        ("login", _) => tr!("Enter your user name"),
+        ("password", _) => tr!("Check the user name and password"),
+        ("domain", _) => tr!("Enter the server’s domain, or turn off “Verify server”"),
+        ("not-allowed", _) => tr!("You don’t have permission to change this network"),
+        ("reverted", _) => {
+            tr!("Couldn’t connect with these settings. The previous ones were restored.")
+        }
+        ("busy", _) => tr!("Confirm the previous change first"),
         (error @ ("timeout" | "not-supported"), _) => explain(error),
-        _ => "Couldn’t apply the changes",
+        _ => tr!("Couldn’t apply the changes"),
     }
 }
 
@@ -168,54 +177,78 @@ impl Sheet {
             return;
         }
         card("sheet-ip", "TCP/IP", page, |page| {
-            let options = "auto=Automatic (DHCP)\nmanual=Manual\noff=Off";
-            self.choice("method", "Configure IPv4", options, page);
+            let ways = &options(&[
+                ("auto", tr!("Automatic (DHCP)")),
+                // Translators: Network addresses are entered by hand, instead of Automatic (DHCP)
+                ("manual", tr!("Manual")),
+                ("off", tr!("Off")),
+            ]);
+            self.choice("method", tr!("Configure IPv4"), ways, page);
             if self.of("method") == "manual" {
-                self.field("address", "IP address", "192.168.1.20", page);
-                self.field("mask", "Subnet mask", "255.255.255.0", page);
-                self.field("router", "Router", "192.168.1.1", page);
+                self.field("address", tr!("IP address"), "192.168.1.20", page);
+                self.field("mask", tr!("Subnet mask"), "255.255.255.0", page);
+                self.field("router", tr!("Router"), "192.168.1.1", page);
             }
             // Another way than these two stays as it is.
             let options = match self.of("method6") {
-                "other" => "auto=Automatic\noff=Off\nother=Other",
-                _ => "auto=Automatic\noff=Off",
+                "other" => options(&[
+                    ("auto", tr!("Automatic")),
+                    ("off", tr!("Off")),
+                    ("other", tr!("Other")),
+                ]),
+                _ => options(&[("auto", tr!("Automatic")), ("off", tr!("Off"))]),
             };
-            self.choice("method6", "Configure IPv6", options, page);
+            self.choice("method6", tr!("Configure IPv6"), &options, page);
         });
-        card("sheet-dns", "DNS and proxy", page, |page| {
-            self.field("dns", "DNS servers", "Automatic", page);
-            self.field("search", "Search domains", "Automatic", page);
-            self.field("proxy", "Proxy configuration URL", "None", page);
+        card("sheet-dns", tr!("DNS and proxy"), page, |page| {
+            self.field("dns", tr!("DNS servers"), tr!("Automatic"), page);
+            self.field("search", tr!("Search domains"), tr!("Automatic"), page);
+            self.field("proxy", tr!("Proxy configuration URL"), tr!("None"), page);
         });
     }
 
     fn draw_join(&self, network: Option<&Object>, page: &mut Page) {
         card("sheet-join", "", page, |page| {
             if network.is_none() {
-                self.field("name", "Network name", "", page);
-                let options = "none=None\nwpa2=WPA2 Personal\nwpa3=WPA3 Personal\nenterprise=WPA2/WPA3 Enterprise";
-                self.choice("security", "Security", options, page);
+                self.field("name", tr!("Network name"), "", page);
+                let options = &options(&[
+                    ("none", tr!("None")),
+                    ("wpa2", tr!("WPA2 Personal")),
+                    ("wpa3", tr!("WPA3 Personal")),
+                    ("enterprise", tr!("WPA2/WPA3 Enterprise")),
+                ]);
+                self.choice("security", tr!("Security"), options, page);
             }
             let is_enterprise = self.of("security") == "enterprise";
             if is_enterprise {
-                self.choice("method", "Authentication", "peap=PEAP\nttls=TTLS", page);
-                self.field("user", "User name", "", page);
+                self.choice(
+                    "method",
+                    tr!("Authentication"),
+                    &options(&[("peap", "PEAP"), ("ttls", "TTLS")]),
+                    page,
+                );
+                self.field("user", tr!("User name"), "", page);
             }
             if self.of("security") != "none" {
-                self.field("password", "Password", "", page);
+                self.field("password", tr!("Password"), "", page);
             }
             if is_enterprise {
-                self.field("anonymous", "Anonymous identity", "Optional", page);
+                self.field(
+                    "anonymous",
+                    tr!("Anonymous identity"),
+                    tr!("Optional"),
+                    page,
+                );
                 let is_verified = self.of("verify") != "false";
                 let note = match is_verified {
                     true => "",
-                    false => "Others could pretend to be this network and get your password",
+                    false => tr!("Others could pretend to be this network and get your password"),
                 };
-                row("sheet-verify-r", "Verify server", note, page, |page| {
+                row("sheet-verify-r", tr!("Verify server"), note, page, |page| {
                     switch("field-verify", is_verified, page);
                 });
                 if is_verified {
-                    self.field("domain", "Server domain", "example.com", page);
+                    self.field("domain", tr!("Server domain"), "example.com", page);
                 }
             }
         });
@@ -223,23 +256,23 @@ impl Sheet {
 
     fn draw_zones(&self, page: &mut Page) {
         card("sheet-zones", "", page, |page| {
-            self.field("find", "Closest city", "Search", page);
+            self.field("find", tr!("Closest city"), tr!("Search"), page);
             let query = self.of("find");
             if query.trim().is_empty() {
                 return;
             }
             let found = zones::search(query, MOST);
             if found.is_empty() {
-                return row("zones-none", "No results", "", page, |_| ());
+                return row("zones-none", tr!("No results"), "", page, |_| ());
             }
             for (i, zone) in found {
                 row(
                     &format!("zone-{i}"),
                     &zone.city,
-                    &zone.country,
+                    &zone.shown_country(),
                     page,
                     |page| {
-                        button(&format!("zone-{i}"), "Choose", "default", page);
+                        button(&format!("zone-{i}"), tr!("Choose"), "default", page);
                     },
                 );
             }
@@ -269,28 +302,40 @@ impl Hardware {
             (Some(About::Network(_)), Some(network)) => self.draw_details(network, page),
             (Some(About::Device(_)), Some(device)) => {
                 card("sheet-device", "", page, |page| {
-                    sheet.field("name", "Name", "", page);
-                    row("sheet-auto-r", "Connect automatically", "", page, |page| {
-                        switch("field-auto", is(device, "auto"), page);
-                    });
+                    sheet.field("name", tr!("Name"), "", page);
+                    row(
+                        "sheet-auto-r",
+                        tr!("Connect automatically"),
+                        "",
+                        page,
+                        |page| {
+                            switch("field-auto", is(device, "auto"), page);
+                        },
+                    );
                 });
                 card("sheet-facts", "", page, |page| {
                     let battery = text(device, "battery");
                     let battery = match battery {
                         "" => String::new(),
-                        battery => format!("{battery}%"),
+                        battery => formats::percent(battery.parse().unwrap_or(0.0) / 100.0),
                     };
-                    fact("type", "Type", kind_of_device(text(device, "looks")), page);
-                    fact("battery", "Battery", &battery, page);
-                    fact("address", "Address", text(device, "address"), page);
+                    fact(
+                        "type",
+                        // Translators: The kind of device; not the verb
+                        tr!("Type"),
+                        kind_of_device(text(device, "looks")),
+                        page,
+                    );
+                    fact("battery", tr!("Battery"), &battery, page);
+                    fact("address", tr!("Address"), text(device, "address"), page);
                 });
             }
             (Some(About::Join(_)), network) => sheet.draw_join(network, page),
             (Some(About::Zone), _) => sheet.draw_zones(page),
             (Some(About::Time), _) => {
                 card("sheet-time", "", page, |page| {
-                    sheet.field("date", "Date", "2026-01-31", page);
-                    sheet.field("time", "Time", "14:30", page);
+                    sheet.field("date", tr!("Date"), "2026-01-31", page);
+                    sheet.field("time", tr!("Time"), "14:30", page);
                 });
             }
             _ => {}
@@ -302,49 +347,81 @@ impl Hardware {
         let is_wifi = of("kind") == "wifi";
         if is(network, "configurable") {
             card("sheet-options", "", page, |page| {
-                row("sheet-auto-r", "Connect automatically", "", page, |page| {
-                    switch("field-auto", is(network, "auto"), page);
-                });
+                row(
+                    "sheet-auto-r",
+                    tr!("Connect automatically"),
+                    "",
+                    page,
+                    |page| {
+                        switch("field-auto", is(network, "auto"), page);
+                    },
+                );
                 if of("kind") != "vpn" {
-                    let note = "Apps can use less data on metered networks";
-                    row("sheet-metered-r", "Metered network", note, page, |page| {
-                        let options = "auto=Automatic\nyes=Yes\nno=No";
-                        select("field-metered", options, of("metered-setting"), page);
-                    });
+                    let note = tr!("Apps can use less data on metered networks");
+                    row(
+                        "sheet-metered-r",
+                        tr!("Metered network"),
+                        note,
+                        page,
+                        |page| {
+                            let options = &options(&[
+                                ("auto", tr!("Automatic")),
+                                ("yes", tr!("Yes")),
+                                ("no", tr!("No")),
+                            ]);
+                            select("field-metered", options, of("metered-setting"), page);
+                        },
+                    );
                 }
             });
         }
-        card("sheet-facts", "Connection", page, |page| {
+        card("sheet-facts", tr!("Connection"), page, |page| {
             let state = match of("state") {
-                "connected" => "Connected",
-                "connecting" => "Connecting…",
-                "away" => "Not in range",
-                "unplugged" => "Cable unplugged",
-                _ => "Not connected",
+                "connected" => tr!("Connected"),
+                "connecting" => tr!("Connecting…"),
+                "away" => tr!("Not in range"),
+                "unplugged" => tr!("Cable unplugged"),
+                _ => tr!("Not connected"),
             };
-            fact("state", "Status", state, page);
+            fact("state", tr!("Status"), state, page);
             if is_wifi {
-                fact("signal", "Signal", &describe_signal(network), page);
-                fact("security", "Security", describe_security(network), page);
+                // Translators: How strong the Wi-Fi signal is
+                fact("signal", tr!("Signal"), &describe_signal(network), page);
+                fact(
+                    "security",
+                    tr!("Security"),
+                    describe_security(network),
+                    page,
+                );
             }
             let channel = match (of("channel"), of("band")) {
                 ("", _) => String::new(),
-                (channel, band) => format!("{channel} ({band} GHz)"),
+                // Translators: The channel of a wireless network, and its frequency
+                (channel, band) => tr!("{channel} ({band} GHz)", channel, band),
             };
-            fact("channel", "Channel", &channel, page);
+            // Translators: The channel of a Wi-Fi network
+            fact("channel", tr!("Channel"), &channel, page);
             let speed = match of("speed").parse::<f64>() {
-                Ok(speed) if speed >= 1000.0 => format!("{} Gbit/s", speed / 1000.0),
-                Ok(speed) => format!("{speed} Mbit/s"),
+                Ok(speed) if speed >= 1000.0 => {
+                    tr!("{speed} Gbit/s", speed = formats::number(speed / 1000.0, 2))
+                }
+                Ok(speed) => tr!("{speed} Mbit/s", speed = formats::number(speed, 2)),
                 Err(_) => String::new(),
             };
-            fact("speed", "Speed", &speed, page);
-            fact("address", "IP address", of("address"), page);
-            fact("address6", "IPv6 address", of("address6"), page);
-            fact("router", "Router", of("router"), page);
-            fact("dns", "DNS servers", of("dns"), page);
-            fact("search", "Search domains", of("search"), page);
-            fact("hardware", "Hardware address", of("hardware-address"), page);
-            fact("interface", "Interface", of("interface"), page);
+            fact("speed", tr!("Speed"), &speed, page);
+            fact("address", tr!("IP address"), of("address"), page);
+            fact("address6", tr!("IPv6 address"), of("address6"), page);
+            fact("router", tr!("Router"), of("router"), page);
+            fact("dns", tr!("DNS servers"), of("dns"), page);
+            fact("search", tr!("Search domains"), of("search"), page);
+            fact(
+                "hardware",
+                tr!("Hardware address"),
+                of("hardware-address"),
+                page,
+            );
+            // Translators: A network interface, such as eth0
+            fact("interface", tr!("Interface"), of("interface"), page);
         });
         self.sheet.draw_settings(page);
     }
@@ -355,11 +432,11 @@ impl Hardware {
         let forget = match (&sheet.about, object) {
             (Some(About::Network(_)), Some(n)) if is(n, "saved") && is(n, "configurable") => {
                 match text(n, "kind") {
-                    "vpn" => "Remove VPN…",
-                    _ => "Forget This Network…",
+                    "vpn" => tr!("Remove VPN…"),
+                    _ => tr!("Forget This Network…"),
                 }
             }
-            (Some(About::Device(_)), Some(_)) => "Unpair…",
+            (Some(About::Device(_)), Some(_)) => tr!("Unpair…"),
             _ => "",
         };
         // Another question comes after it, so it looks like the others.
@@ -367,22 +444,22 @@ impl Hardware {
             all.danger("sheet-forget", forget).variant("default")
         });
         let apply = match sheet.about {
-            Some(About::Join(_)) => "Join",
-            Some(About::Device(_)) => "Save",
-            Some(About::Time) => "Set",
-            Some(About::Network(_)) if sheet.old.is_some() => "Apply",
+            Some(About::Join(_)) => trc!("network", "Join"),
+            Some(About::Device(_)) => tr!("Save"),
+            Some(About::Time) => trc!("button", "Set"),
+            Some(About::Network(_)) if sheet.old.is_some() => tr!("Apply"),
             _ => "",
         };
         let actions = match apply {
-            "" => actions.confirm("sheet-cancel", "Done"),
+            "" => actions.confirm("sheet-cancel", tr!("Done")),
             _ => {
                 let label = if sheet.is_busy {
-                    "Connecting…"
+                    tr!("Connecting…")
                 } else {
                     apply
                 };
                 actions
-                    .cancel("sheet-cancel", "Cancel")
+                    .cancel("sheet-cancel", tr!("Cancel"))
                     .confirm("sheet-apply", label)
                     .disabled_if(sheet.is_busy)
             }
@@ -443,7 +520,7 @@ impl Hardware {
             height.map_or(flag("fit-height"), |height| val("height", height)),
         ];
         page.put_with("app-window", SHEET, &window, |page| {
-            let class = "w-full h-full flex flex-col gap-3 p-dialog skin-window-content \
+            let class = "w-full h-full flex flex-col gap-3 p-dialog skin-window-content dir-auto \
                          rounded-concentric overflow-clip";
             let body = [
                 val("class", class),
@@ -485,8 +562,8 @@ impl Hardware {
             Some(text(network, "name").to_owned())
         });
         let title = match &network {
-            Some(name) => format!("Join “{name}”"),
-            None => "Join Other Network".to_owned(),
+            Some(name) => tr!("Join “{name}”", name),
+            None => tr!("Join Other Network").to_owned(),
         };
         let security = if network.is_some() {
             "enterprise"
@@ -500,11 +577,11 @@ impl Hardware {
     }
 
     pub fn open_zones(&mut self, out: &SharedOut) {
-        self.open_sheet(About::Zone, "Time Zone", ("420", Some("460")), out);
+        self.open_sheet(About::Zone, tr!("Time Zone"), ("420", Some("460")), out);
     }
 
     pub fn open_time(&mut self, out: &SharedOut) {
-        self.open_sheet(About::Time, "Set Date and Time", ("380", None), out);
+        self.open_sheet(About::Time, tr!("Set Date and Time"), ("380", None), out);
         let now = self
             .zone()
             .map(|zone| jiff::Timestamp::now().to_zoned(zone));
@@ -546,13 +623,15 @@ impl Hardware {
                 self.close_sheet(&mut page);
                 if let Some(seconds) = get(props, "trial").and_then(|t| t.parse::<u32>().ok()) {
                     let name = target.rsplit(':').next().unwrap_or(target);
-                    let text = format!(
-                        "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+                    let text = tr!(
+                        "The previous settings will be restored in {seconds} seconds unless you keep the new ones.",
+                        seconds
                     );
-                    Alert::new("Keep New Network Settings?")
+                    Alert::new(tr!("Keep New Network Settings?"))
                         .text(&text)
-                        .button("keep", "Keep")
-                        .button("cancel", "Restore")
+                        // Translators: The button that keeps the new settings, instead of restoring the old ones
+                        .button("keep", tr!("Keep"))
+                        .button("cancel", trc!("settings", "Restore"))
                         .parent("settings")
                         .put(&format!("trial-{name}"), &mut page);
                     let delay = [val("delay", (seconds * 1000).to_string())];
@@ -605,7 +684,7 @@ impl Hardware {
                 let (kind, target) = match (target, self.first("network-system")) {
                     (Some(target), _) => ("connect", target),
                     (None, Some(system)) => ("join", system.id.clone()),
-                    (None, None) => return Err("Couldn’t join the network"),
+                    (None, None) => return Err(tr!("Couldn’t join the network")),
                 };
                 let number = self.number();
                 out.batch(|em| em.request(kind, number, &target, &props));
@@ -623,7 +702,7 @@ impl Hardware {
             }
             About::Time => {
                 let time = read_time(self.sheet.of("date"), self.sheet.of("time"), self.zone());
-                let time = time.ok_or("The date or time isn’t valid")?;
+                let time = time.ok_or(tr!("The date or time isn’t valid"))?;
                 if let Some(clock) = self.first("system-clock") {
                     let props = [val("time", time.to_string())];
                     out.batch(|em| em.message("set", &clock.id, &props));
@@ -645,15 +724,21 @@ impl Hardware {
         let is_device = object.kind.as_type() == Some("bluetooth-device");
         let (title, text, button) = match text(object, "kind") {
             _ if is_device => (
-                "Unpair",
-                "To use it again, you’ll need to pair it again.",
-                "Unpair",
+                tr!("Unpair"),
+                tr!("To use it again, you’ll need to pair it again."),
+                tr!("Unpair"),
             ),
-            "vpn" => ("Remove", "Its settings will be deleted.", "Remove"),
+            "vpn" => (
+                tr!("Remove"),
+                tr!("Its settings will be deleted."),
+                tr!("Remove"),
+            ),
             _ => (
-                "Forget",
-                "You’ll need the password to join this network again.",
-                "Forget",
+                // Translators: Removes a saved Wi-Fi network
+                tr!("Forget"),
+                tr!("You’ll need the password to join this network again."),
+                // Translators: Removes a saved Wi-Fi network
+                tr!("Forget"),
             ),
         };
         let mut page = Page::new(());
@@ -754,17 +839,19 @@ impl Hardware {
 
 fn kind_of_device(looks: &str) -> &'static str {
     match looks {
-        l if l.contains("headset") => "Headset",
-        l if l.contains("headphone") => "Headphones",
-        "audio-card" | "audio-speakers" => "Speaker",
-        "input-mouse" => "Mouse",
-        "input-keyboard" => "Keyboard",
-        "input-gaming" => "Game controller",
-        "input-tablet" => "Tablet",
-        "phone" => "Phone",
-        "computer" => "Computer",
-        "printer" => "Printer",
-        "camera-photo" | "camera-video" => "Camera",
+        l if l.contains("headset") => tr!("Headset"),
+        l if l.contains("headphone") => tr!("Headphones"),
+        // Translators: A loudspeaker, not a person
+        "audio-card" | "audio-speakers" => tr!("Speaker"),
+        "input-mouse" => tr!("Mouse"),
+        "input-keyboard" => tr!("Keyboard"),
+        "input-gaming" => tr!("Game controller"),
+        // Translators: A graphics tablet with a pen, not a computer
+        "input-tablet" => trc!("drawing", "Tablet"),
+        "phone" => tr!("Phone"),
+        "computer" => tr!("Computer"),
+        "printer" => tr!("Printer"),
+        "camera-photo" | "camera-video" => tr!("Camera"),
         _ => "",
     }
 }

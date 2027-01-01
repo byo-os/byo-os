@@ -7,6 +7,7 @@ use byo::Prop;
 
 use crate::out::{flag, val};
 use crate::page::Part;
+use crate::tr;
 
 /// The title in the toolbar of `window`, which takes the space that the buttons leave. While the window has a title
 /// bar, that has all of it. Without `title`, it is the name of the file, and without both, there is only space.
@@ -18,7 +19,7 @@ pub fn item(window: &str, path: Option<&Path>, title: &str, note: &str) -> Part 
     }
     Part::new("toolbar-item", "title", |id, page| {
         let place = [
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "90"),
             flag("flexible"),
             flag("always"),

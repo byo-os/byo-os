@@ -5,6 +5,7 @@ use serde_json::Value;
 
 use crate::out::val;
 use crate::props::get;
+use crate::{here, tr_later};
 
 /// More than that in one answer isn't looked at.
 const MOST: usize = 500;
@@ -60,6 +61,22 @@ pub fn more(props: &[Prop]) -> Option<String> {
     get(props, "more").map(str::to_owned)
 }
 
+/// What there is, and the headings, in their order. Everything else is a file.
+const HEADINGS: [(&str, &str); 11] = [
+    ("file", tr_later!("Files")),
+    ("setting", tr_later!("Settings")),
+    ("contact", tr_later!("Contacts")),
+    // Translators: Events in a calendar
+    ("event", tr_later!("Events")),
+    ("reminder", tr_later!("Reminders")),
+    ("mail", tr_later!("Mail")),
+    ("message", tr_later!("Messages")),
+    ("bookmark", tr_later!("Bookmarks")),
+    ("history", tr_later!("History")),
+    ("item", tr_later!("Other")),
+    ("elsewhere", tr_later!("Other Devices")),
+];
+
 impl Hit {
     fn can_open(&self) -> bool {
         std::path::Path::new(&self.path).is_absolute()
@@ -69,39 +86,16 @@ impl Hit {
 
     /// The heading above those of its kind
     pub fn heading(&self) -> &'static str {
-        match self.kind.as_str() {
-            _ if !self.place.is_empty() => "Other Devices",
-            "contact" => "Contacts",
-            "event" => "Events",
-            "reminder" => "Reminders",
-            "mail" => "Mail",
-            "message" => "Messages",
-            "bookmark" => "Bookmarks",
-            "history" => "History",
-            "setting" => "Settings",
-            "item" => "Other",
-            _ => "Files",
-        }
+        here!().of(HEADINGS[self.order()].1)
     }
 
     /// Where its heading comes. That is always the same, so that people know where to look.
     pub fn order(&self) -> usize {
-        const ALL: [&str; 11] = [
-            "Files",
-            "Settings",
-            "Contacts",
-            "Events",
-            "Reminders",
-            "Mail",
-            "Messages",
-            "Bookmarks",
-            "History",
-            "Other",
-            "Other Devices",
-        ];
-        ALL.iter()
-            .position(|h| *h == self.heading())
-            .unwrap_or(ALL.len())
+        let kind = match &*self.kind {
+            _ if !self.place.is_empty() => "elsewhere",
+            kind => kind,
+        };
+        HEADINGS.iter().position(|(k, _)| *k == kind).unwrap_or(0)
     }
 
     /// The name of an icon. Files here have one of their own.

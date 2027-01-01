@@ -206,7 +206,7 @@ impl Browse {
             val("browse-source", self.source.name()),
             val("browse-label", self.source.label()),
             val("browse-host", self.source.host()),
-            val("browse-topics", crate::options(self.source.topics())),
+            val("browse-topics", crate::topics(self.source)),
             val("browse-topic", self.topic),
             val("browse-state", state),
         ];

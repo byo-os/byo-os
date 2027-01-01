@@ -1,0 +1,330 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr ""
+
+#. The verb, such as on a button
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr ""
+
+#. A one-time code to sign in
+#: apps/keyring/src/draw.rs
+msgctxt "one-time code"
+msgid "Code"
+msgstr ""
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr ""
+
+#. The button that makes a random password
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr ""
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr ""
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr ""
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr ""
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr ""

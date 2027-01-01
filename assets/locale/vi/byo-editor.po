@@ -1,0 +1,540 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "Đây là một thư mục."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Đây không phải là tệp thông thường."
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "Kích cỡ tệp là {size}. Trình soạn thảo văn bản có thể mở tệp tối đa {largest}."
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "Tài liệu có quá nhiều văn bản để hiển thị cùng định dạng."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "Đây không phải là tệp văn bản."
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "Tệp không còn tồn tại."
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "Bạn không có quyền truy cập tệp này."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "Đĩa đã đầy."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "Đĩa chỉ cho phép đọc."
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — Chỉ đọc"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — Đã sửa"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "Chuyển thành văn bản thuần"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "Xóa menu"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "Nội dung"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "Đậm"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "Nghiêng"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "Gạch chân"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "Gạch ngang"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "Danh sách dấu đầu dòng"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "Danh sách đánh số"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "Kiểu văn bản"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "Danh sách"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "Thêm liên kết"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "Không tìm thấy"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number}/{all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "Tìm thấy {count}"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "Phân biệt chữ hoa chữ thường"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "Thay thế bằng"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr "Thay thế"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "Phông chữ tài liệu"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "Phông chữ văn bản thuần"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "Tệp này quá lớn để sửa. Chỉ hiển thị {count, number} dòng đầu tiên."
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "Tệp này quá lớn để sửa."
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "Dòng {line, number}, cột {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "Đã chọn {words, plural, other {# từ}} và {characters, plural, other {# ký tự}}"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} dòng"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} từ"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} ký tự"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "Tệp không còn tồn tại"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "Giữ phiên bản của tôi"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "Tải phiên bản mới"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "Vẫn lưu"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "Lưu dưới dạng UTF-8"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "Chuyển đổi"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "Hoàn nguyên"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "Đặt liên kết"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "Gỡ bỏ liên kết"
+
+#. The button that goes to the line that was entered
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "Đi"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "Lưu thay đổi đối với “{name}”?"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Các thay đổi của bạn sẽ bị mất nếu bạn không lưu."
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” đã bị một ứng dụng khác thay đổi"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Nếu bạn tải phiên bản mới, các thay đổi của bạn sẽ bị mất."
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Bạn có thể tải phiên bản mới hoặc giữ phiên bản của mình."
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "Tệp đã thay đổi kể từ khi bạn mở. Bạn có muốn thay thế tệp bằng phiên bản của mình không?"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "“{name}” có nội dung không thể lưu"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "Trình soạn thảo văn bản không thể lưu: {things}. Để giữ bản gốc, hãy lưu thành một tệp khác."
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "Không thể lưu “{c}” trong tệp này"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "Tệp này dùng {encoding}, bảng mã không có ký tự này. UTF-8 hỗ trợ mọi ký tự."
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "Chuyển đổi thành văn bản thuần?"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "Kiểu, liên kết, danh sách và lịch sử hoàn tác sẽ bị mất."
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Hoàn nguyên “{name}” về phiên bản đã lưu?"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Các thay đổi kể từ lần lưu gần nhất sẽ bị mất."
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "Liên kết"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "Nhập địa chỉ web hoặc email."
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "Đi tới dòng"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "Nhập số dòng từ 1 đến {count, number}."
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "Văn bản có định dạng"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "Tài liệu văn bản mới"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "Tài liệu có định dạng mới"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "Mở gần đây"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "Hoàn nguyên về bản đã lưu"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "Tìm và thay thế…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "Đi tới dòng…"
+
+#: apps/editor/src/lib.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Mã"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "Thêm liên kết…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "Tiêu đề 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "Tiêu đề 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "Tiêu đề 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "Khối mã"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "Phông chữ…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "Chuyển thành văn bản có định dạng"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "Ngắt dòng"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "Phông chữ đơn cách"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "Lớn hơn"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "Nhỏ hơn"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "Kích cỡ mặc định"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "Mở tệp trong tab"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "Trình soạn thảo văn bản"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "Chưa đặt tên {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "Đang mở “{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "Văn bản được chia sẻ"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Không thể mở “{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "Đang lưu “{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "Không thể lưu “{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "Lưu thành"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "Không thể mở tệp"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} bản sao"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "nhóm lồng quá sâu"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "ký hiệu"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "ký tự trong bảng mã cũ"
+
+#. Colors of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "màu"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "chỉ số trên và chỉ số dưới"
+
+#. In a list of what this file has that the app can’t keep
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "hình"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "đầu trang và chân trang"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "cước chú"
+
+#. Comments in a document, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "nhận xét"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "văn bản đã xóa"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "dấu ngắt trang"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "bảng"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "mọi nội dung vượt quá giới hạn kích cỡ"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "cấp danh sách"
+
+#. Alignment of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "căn lề"
+
+#. In a list of what this file has that the app can’t keep. Space before lines
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "thụt lề"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "phông chữ và kích cỡ"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "Văn bản thuần"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "Ngắt dòng"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "Cửa sổ"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "Mở tệp trong tab"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "Thay vì trong các cửa sổ riêng"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "ký tự không đọc được"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "dấu kết thúc dòng không đồng nhất"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "ký tự điều khiển"
+
+#~ msgid "Code"
+#~ msgstr "Mã"

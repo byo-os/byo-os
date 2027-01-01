@@ -1,6 +1,7 @@
 //! A board with widgets, which people can add, move and remove.
 
 use byo_kit::out::{flag, val};
+use byo_kit::tr;
 use byo_kit::widgets::Size;
 
 use crate::manifest::Manifests;
@@ -209,7 +210,7 @@ pub fn tile(
         children.push(cover);
         children.push(corner(
             part("remove"),
-            "Remove",
+            tr!("Remove"),
             "sf:minus fd:list-remove",
             "-left-0.5 -top-0.5",
         ));
@@ -218,7 +219,7 @@ pub fn tile(
             let sign = "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen";
             children.push(corner(
                 part("size"),
-                "Change Size",
+                tr!("Change Size"),
                 sign,
                 "-right-0.5 -bottom-0.5",
             ));
@@ -227,7 +228,7 @@ pub fn tile(
             let sign = "sf:gearshape.fill fd:preferences-system";
             children.push(corner(
                 part("settings"),
-                "Settings",
+                tr!("Settings"),
                 sign,
                 "-right-0.5 -top-0.5",
             ));
@@ -253,15 +254,15 @@ pub fn below(
     };
     let Some(editing) = editing else {
         let label = if is_empty {
-            "Add Widgets"
+            tr!("Add Widgets")
         } else {
-            "Edit Widgets"
+            tr!("Edit Widgets")
         };
         return vec![row(vec![button(format!("{board}-edit"), label, "ghost")])];
     };
-    let done = button(format!("{board}-done"), "Done", "primary");
+    let done = button(format!("{board}-done"), tr!("Done"), "primary");
     if !editing.has_gallery {
-        let add = button(format!("{board}-add"), "Add Widget", "default");
+        let add = button(format!("{board}-add"), tr!("Add Widget"), "default");
         return vec![row(vec![add, done])];
     }
     let mut rows = Vec::new();
@@ -274,10 +275,14 @@ pub fn below(
             let words = vec![
                 text(
                     part("name"),
-                    &widget.name,
+                    crate::manifest::TEXTS.of(&widget.name),
                     "w-full text-sm font-medium text-fg truncate",
                 ),
-                text(part("about"), &widget.about, "w-full text-xs text-fg-muted"),
+                text(
+                    part("about"),
+                    crate::manifest::TEXTS.of(&widget.about),
+                    "w-full text-xs text-fg-muted",
+                ),
             ];
             let children = vec![
                 icon(part("icon"), &widget.icon, 24, "text-fg-muted"),
@@ -294,9 +299,16 @@ pub fn below(
             row.props.extend([
                 val("events", "click"),
                 val("cursor", "pointer"),
-                val("tooltip", format!("Add {}", widget.name)),
+                val(
+                    "tooltip",
+                    tr!("Add {name}", name = crate::manifest::TEXTS.of(&widget.name)),
+                ),
             ]);
-            rows.push((widget.name.to_lowercase(), kind, row));
+            rows.push((
+                crate::manifest::TEXTS.of(&widget.name).to_lowercase(),
+                kind,
+                row,
+            ));
         }
     }
     rows.sort_by(|a, b| (&a.0, &a.1).cmp(&(&b.0, &b.1)));

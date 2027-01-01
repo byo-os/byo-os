@@ -1,6 +1,7 @@
 //! A grid of characters. The `grid-view` of the controls daemon has it scroll, and asks for the cells that can
 //! be seen.
 
+use byo_kit::{tr, tr_later, tr_now};
 use std::collections::BTreeMap;
 
 use byo::Prop;
@@ -20,12 +21,12 @@ const FIRST: usize = 120;
 
 /// The colors of skin, as they are in menus
 const TONES: [&str; 6] = [
-    "Yellow",
-    "Light",
-    "Medium Light",
-    "Medium",
-    "Medium Dark",
-    "Dark",
+    tr_later!("Yellow"),
+    tr_later!("skin tone", "Light"),
+    tr_later!("Medium Light"),
+    tr_later!("skin tone", "Medium"),
+    tr_later!("Medium Dark"),
+    tr_later!("skin tone", "Dark"),
 ];
 
 /// What an app says
@@ -53,7 +54,7 @@ impl Settings {
         let names = ["width", "height"];
         let outside = props.iter().filter(|p| names.contains(&p.key())).cloned();
         let class = get(props, "class").unwrap_or("w-full h-full");
-        let paddings = ["p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-"];
+        let paddings = ["p-", "px-", "py-", "pt-", "pr-", "pb-", "pl-", "ps-", "pe-"];
         let (inside, around): (Vec<&str>, Vec<&str>) = class
             .split_whitespace()
             .partition(|c| paddings.iter().any(|p| c.starts_with(p)));
@@ -353,9 +354,9 @@ impl View {
 
     fn note(&self) -> &'static str {
         match () {
-            () if !self.text.trim().is_empty() => "No results",
-            () if self.category == FAVORITES => "Your favorites appear here",
-            () => "Characters you use appear here",
+            () if !self.text.trim().is_empty() => tr!("No results"),
+            () if self.category == FAVORITES => tr!("Your favorites appear here"),
+            () => tr!("Characters you use appear here"),
         }
     }
 
@@ -483,30 +484,30 @@ impl View {
             entry(
                 page,
                 "copy",
-                &[val("label", "Copy"), val("shortcut", "Ctrl+C")],
+                &[val("label", tr!("Copy")), val("shortcut", "Ctrl+C")],
             );
             let label = match used.is_favorite(&text) {
-                true => "Remove from Favorites",
-                false => "Add to Favorites",
+                true => tr!("Remove from Favorites"),
+                false => tr!("Add to Favorites"),
             };
             entry(page, "favor", &[val("label", label)]);
             if self.settings.is_shared {
-                let mut props = vec![val("label", byo_kit::share::LABEL)];
+                let mut props = vec![val("label", tr_now!(byo_kit::share::LABEL))];
                 flag_if(&mut props, "disabled", text.is_empty());
                 entry(page, "share", &props);
             }
             if DATA.has_tones(item) {
-                let more = [val("label", "Skin Tone")];
+                let more = [val("label", tr!("Skin Tone"))];
                 page.put_with("menu-item", &self.id("do-tones"), &more, |page| {
                     for (i, label) in TONES.iter().enumerate() {
-                        let mut props = vec![val("label", *label), val("type", "radio")];
+                        let mut props = vec![val("label", tr_now!(label)), val("type", "radio")];
                         flag_if(&mut props, "checked", used.tone == i);
                         entry(page, &format!("tone{i}"), &props);
                     }
                 });
             }
             if !self.is_picker {
-                let mut props = vec![val("label", "Show in Block")];
+                let mut props = vec![val("label", tr!("Show in Block"))];
                 flag_if(&mut props, "disabled", self.is_at_home(item));
                 entry(page, "reveal", &props);
             }

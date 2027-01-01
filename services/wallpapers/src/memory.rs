@@ -9,6 +9,7 @@ use std::time::SystemTime;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 use crate::source::{Entry, Picture};
+use byo_kit::tr;
 
 /// How many pictures that were shown are remembered, so that they don't come again soon
 const SEEN: usize = 3000;
@@ -157,7 +158,7 @@ pub fn keep(slot: &Slot, folder: &Path) -> io::Result<PathBuf> {
         .take(80)
         .collect();
     let name = match name.trim().trim_start_matches('.') {
-        "" => "Picture",
+        "" => tr!("Picture"),
         name => name,
     };
     let end = slot
@@ -180,7 +181,14 @@ pub fn keep(slot: &Slot, folder: &Path) -> io::Result<PathBuf> {
     io::copy(&mut from, &mut to)?;
     let p = &slot.picture;
     let file = path.file_name().unwrap_or_default().to_string_lossy();
-    let mut lines = vec![file.into_owned(), format!("{} by {}", p.title, p.by)];
+    let mut lines = vec![
+        file.into_owned(),
+        tr!(
+            "{title} by {artist}",
+            title = p.shown_title(),
+            artist = p.shown_by()
+        ),
+    ];
     lines.extend([&p.license, &p.license_url, &p.page].map(String::clone));
     lines.retain(|l| !l.is_empty());
     let mut credits = std::fs::File::options()

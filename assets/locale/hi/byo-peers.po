@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "“{device}” इसकी अनुमति नहीं देता।"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "दूसरा डिवाइस इसकी अनुमति नहीं देता।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "“{device}” पर इस डिवाइस की पुष्टि नहीं हुई है। “{device}” की सेटिंग्ज़ में इसकी पुष्टि करें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "दूसरे डिवाइस पर इस डिवाइस की पुष्टि नहीं हुई है। दूसरे डिवाइस की सेटिंग्ज़ में इसकी पुष्टि करें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "“{device}” पर किसी ने जवाब नहीं दिया।"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "दूसरे डिवाइस पर किसी ने जवाब नहीं दिया।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "“{device}” इसे सपोर्ट नहीं करता।"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "दूसरा डिवाइस इसे सपोर्ट नहीं करता।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "“{device}” लॉक है।"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "दूसरा डिवाइस लॉक है।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "“{device}” व्यस्त है।"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "दूसरा डिवाइस व्यस्त है।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "“{device}” ऑफ़लाइन है।"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "दूसरा डिवाइस ऑफ़लाइन है।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "“{device}” स्लीप में है।"
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "दूसरा डिवाइस स्लीप में है।"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "“{device}” से कनेक्शन टूट गया।"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "दूसरे डिवाइस से कनेक्शन टूट गया।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "“{device}” के खोने की रिपोर्ट की गई है, इसलिए उसे कुछ नहीं भेजा जाता।"
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "दूसरे डिवाइस के खोने की रिपोर्ट की गई है, इसलिए उसे कुछ नहीं भेजा जाता।"
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "इस ऐप को दूसरे डिवाइस का उपयोग करने की अनुमति नहीं है।"
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "इस कंप्यूटर पर कनेक्टेड डिवाइस सेटअप नहीं हैं।"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "“{device}” से कनेक्ट नहीं किया जा सकता: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "दूसरे डिवाइस से कनेक्ट नहीं किया जा सकता: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "“{device}” पर किसी ने जवाब नहीं दिया। फिर से कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "दूसरे डिवाइस पर किसी ने जवाब नहीं दिया। फिर से कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "“{device}” लॉक है। उसे अनलॉक करें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "दूसरा डिवाइस लॉक है। उसे अनलॉक करें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "“{device}” व्यस्त है। थोड़ी देर में फिर से कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "दूसरा डिवाइस व्यस्त है। थोड़ी देर में फिर से कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "“{device}” ऑफ़लाइन है। पक्का करें कि वह चालू है और नेटवर्क से कनेक्टेड है।"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "दूसरा डिवाइस ऑफ़लाइन है। पक्का करें कि वह चालू है और नेटवर्क से कनेक्टेड है।"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "“{device}” से कनेक्शन टूट गया। फिर से कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "दूसरे डिवाइस से कनेक्शन टूट गया। फिर से कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "इसकी सेवा नहीं चल रही है।"
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "यह डिवाइस अभी इसके लिए तैयार नहीं है। थोड़ी देर में फिर से कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "यह अब उपलब्ध नहीं है।"
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "आपके परिवार या समूह के नियम इसकी अनुमति नहीं देते।"
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "कोड की समय-सीमा ख़त्म हो गई है। दूसरे डिवाइस पर नया बनाएँ।"
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "इस कोड का उपयोग पहले ही हो चुका है। दूसरे डिवाइस पर नया बनाएँ।"
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "यह कोड ग़लत है। इसे जाँचें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "कोड बहुत बार ग़लत डाला गया। दूसरे डिवाइस पर नया बनाएँ।"
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "यह कोड किसी और चीज़ के लिए है। आपके अपने डिवाइस और लोगों के कोड अलग-अलग होते हैं।"
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "नंबर मेल नहीं खाए, इसलिए कुछ भी कनेक्ट नहीं किया गया। हो सकता है कि इस नेटवर्क में कोई दख़ल दे रहा हो।"
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "इसे दूसरे डिवाइस पर रद्द किया गया।"
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "आप इस डिवाइस से पहले से कनेक्टेड हैं।"
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "यह कोड इसी डिवाइस का है। इसे दूसरे डिवाइस पर डालें।"
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "दोनों डिवाइस पहले से सेटअप थे। उनमें से एक पर “यह डिवाइस हटाएँ…” चुनें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "दोनों में से कोई डिवाइस अभी सेटअप नहीं था। उनमें से एक पर “यह डिवाइस सेटअप करें…” चुनें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "छोटे कोड सिर्फ़ उसी नेटवर्क में, बिना सर्वर के काम करते हैं। QR कोड या उसके टेक्स्ट का उपयोग करें।"
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "यह भेजने के लिए बहुत बड़ा है।"
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "सर्वर पर इसके लिए अब जगह नहीं है।"
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "इस नाम का उपयोग नहीं किया जा सकता। कोई दूसरा चुनें।"
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "यह नाम किसी और का है। कोई दूसरा चुनें।"
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "इस सर्वर के लिए आमंत्रण ज़रूरी है। इसे चलाने वाले व्यक्ति से पूछें।"
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "यह पता किसी का नहीं है। इसे जाँचें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "यह पता अब पहले से अलग व्यक्ति का है। उस व्यक्ति से पूछें कि क्या यह सही है।"
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "इस व्यक्ति ने आपको भरोसेमंद व्यक्ति के रूप में नहीं चुना है।"
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "पहले रिमोट ऐक्सेस के लिए पासफ़्रेज़ चुनें।"
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "वहाँ मौजूद व्यक्ति उस डिवाइस का ऐडमिनिस्ट्रेटर नहीं है।"
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "यह डिवाइस आपको इसे प्रबंधित करने की अनुमति नहीं देता।"
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "पहले किसी वयस्क को इसकी अनुमति देनी होगी। उनसे पूछा गया है।"
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "यह पासवर्ड बूझना बहुत आसान है। कोई लंबा पासवर्ड चुनें।"
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "पता या पासवर्ड ग़लत है। दोनों जाँचें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "यह सर्वर किसी को पासवर्ड से साइन इन नहीं करने देता।"
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "आप अकेले आयोजक हैं। पहले किसी और को आयोजक बनाएँ।"
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "आपके किसी डिवाइस ने इसे अस्वीकार किया है।"
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "कोई ऐप इसे नहीं खोल सकता।"
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "दूसरे डिवाइस पर BYO/OS का संस्करण अलग है। दोनों अपडेट करें, फिर दोबारा कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "कुछ गड़बड़ हो गई। फिर से कोशिश करें।"
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "दूसरा डिवाइस जवाब नहीं दे रहा है।"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "“{device}” जवाब नहीं दे रहा है।"

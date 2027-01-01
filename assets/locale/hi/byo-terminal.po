@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "चुना हुआ शेयर करें…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "शेल"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "सुरक्षित कीबोर्ड इनपुट"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "और बड़ा"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "और छोटा"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "डिफ़ॉल्ट आकार"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "पिछला टैब दिखाएँ"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "अगला टैब दिखाएँ"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "सभी टैब दिखाएँ"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "सुरक्षित इनपुट"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "यहाँ नई विंडो"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "“{one}” के चलते हुए बंद करें?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "बंद करने पर यह प्रोग्राम बंद हो जाएगा।"
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "{count} प्रोग्राम के चलते हुए बंद करें?"
+msgstr[1] "{count} प्रोग्राम के चलते हुए बंद करें?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "बंद करने पर ये प्रोग्राम बंद हो जाएँगे: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "क्रैश हुआ: {reason}। बंद करने के लिए कोई भी कुंजी दबाएँ।"
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "कोई कंसोल उपलब्ध नहीं: {error}। बंद करने के लिए कोई भी कुंजी दबाएँ।"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "पासफ़्रेज़ की प्रतीक्षा हो रही है…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "“{name}” की प्रतीक्षा हो रही है। टर्मिनल खोलने के लिए “{name}” पर ऐक्सेस की अनुमति दें।"
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "“{name}” से कनेक्ट हो रहा है…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "फिर से कनेक्ट करने के लिए Return दबाएँ।"
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "ssh शुरू नहीं किया जा सकता: {error}।"
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "{name} को शुरू नहीं किया जा सकता: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "बंद करने के लिए कोई भी कुंजी दबाएँ"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "“{name}” से कनेक्शन टूट गया।"
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "प्रोसेस कोड {code} के साथ ख़त्म हुआ। बंद करने के लिए कोई भी कुंजी दबाएँ।"
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "प्रोसेस ख़त्म हुआ। बंद करने के लिए कोई भी कुंजी दबाएँ।"
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "टर्मिनल में"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "“{name}” से कनेक्ट नहीं किया जा सका।"
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1,000 पंक्तियाँ"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5,000 पंक्तियाँ"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10,000 पंक्तियाँ"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "स्क्रोलबैक"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "कितना आउटपुट पीछे स्क्रोल करके देखा जा सकता है"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "नई विंडो यहाँ खुलें"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "होम फ़ोल्डर"
+
+#. The program that reads commands, such as bash
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "शेल"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "नए टैब पर लागू होता है"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "बंद करने से पहले पुष्टि करें"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "जब कोई प्रोग्राम अब भी चल रहा हो"

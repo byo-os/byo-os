@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/widgets/src/board.rs
+msgid "Change Size"
+msgstr "आकार बदलें"
+
+#: services/widgets/src/board.rs
+msgid "Add Widgets"
+msgstr "विजेट जोड़ें"
+
+#: services/widgets/src/board.rs
+#: services/widgets/src/lib.rs
+msgid "Edit Widgets"
+msgstr "विजेट संपादित करें"
+
+#: services/widgets/src/board.rs
+msgid "Add Widget"
+msgstr "विजेट जोड़ें"
+
+#: services/widgets/src/board.rs
+msgid "Add {name}"
+msgstr "{name} जोड़ें"
+
+#: services/widgets/src/lib.rs
+msgid "Not Available"
+msgstr "उपलब्ध नहीं"
+
+#: services/widgets/src/lib.rs
+msgid "No Data"
+msgstr "कोई डेटा नहीं"
+
+#: services/widgets/src/lib.rs
+msgid "Edit “{name}”…"
+msgstr "“{name}” संपादित करें…"
+
+#: services/widgets/src/lib.rs
+msgid "Remove Widget"
+msgstr "विजेट हटाएँ"
+
+#: services/widgets/src/ui.rs
+msgid "{minutes} min"
+msgstr "{minutes} मिनट"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h"
+msgstr "{hours} घं॰"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} घं॰ {minutes} मि॰"
+
+#: services/widgets/src/ui.rs
+msgid "1 day {hours} h"
+msgstr "1 दिन {hours} घं॰"
+
+#: services/widgets/src/ui.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} दिन"
+msgstr[1] "{count} दिन"

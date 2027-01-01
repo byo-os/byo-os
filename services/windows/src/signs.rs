@@ -413,14 +413,14 @@ impl Window {
             x += 1.0;
             wide -= if is_last { 2.0 } else { 1.0 };
             high -= 1.0;
-            for (corner, counts) in [("bl", is_first), ("br", is_last)] {
+            for (corner, counts) in [("es", is_first), ("ee", is_last)] {
                 if counts {
                     corners += &format!("rounded-{corner}-[3px] ");
                 }
             }
         }
         let class = format!(
-            "absolute left-[{x}px] top-[{along}px] w-[{wide}px] h-[{high}px] pointer-events-none \
+            "absolute start-[{x}px] top-[{along}px] w-[{wide}px] h-[{high}px] pointer-events-none \
              {corners}{inside}{look}"
         );
         let face = [Prop::val("class", class)];

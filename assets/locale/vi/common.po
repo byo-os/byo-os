@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "Tệp"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "Sửa"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "Xem"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "Chèn"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "Định dạng"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "Đi"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "Cửa sổ"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "Trợ giúp"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "Công cụ"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Save As…"
+msgstr "Lưu thành…"
+
+msgid "Save…"
+msgstr "Lưu…"
+
+msgid "Don’t Save"
+msgstr "Không lưu"
+
+msgid "Don't Save"
+msgstr "Không lưu"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "Delete…"
+msgstr "Xóa…"
+
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+msgid "Remove…"
+msgstr "Gỡ bỏ…"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Add…"
+msgstr "Thêm…"
+
+msgid "Create"
+msgstr "Tạo"
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "Skip"
+msgstr "Bỏ qua"
+
+msgid "Try Again"
+msgstr "Thử lại"
+
+msgid "Allow"
+msgstr "Cho phép"
+
+msgid "Don’t Allow"
+msgstr "Không cho phép"
+
+msgid "Don't Allow"
+msgstr "Không cho phép"
+
+msgid "Allow Once"
+msgstr "Cho phép một lần"
+
+msgid "More Info"
+msgstr "Thông tin thêm"
+
+msgid "Restore Defaults"
+msgstr "Khôi phục mặc định"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+msgid "Settings…"
+msgstr "Cài đặt…"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Print"
+msgstr "In"
+
+msgid "Print…"
+msgstr "In…"
+
+msgid "Share"
+msgstr "Chia sẻ"
+
+msgid "Share…"
+msgstr "Chia sẻ…"
+
+msgid "Undo"
+msgstr "Hoàn tác"
+
+msgid "Redo"
+msgstr "Làm lại"
+
+msgid "Cut"
+msgstr "Cắt"
+
+msgid "Copy"
+msgstr "Sao chép"
+
+msgid "Paste"
+msgstr "Dán"
+
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+msgid "Quit"
+msgstr "Thoát"
+
+msgid "Find"
+msgstr "Tìm"
+
+msgid "Find…"
+msgstr "Tìm…"
+
+msgid "Find Next"
+msgstr "Tìm mục tiếp theo"
+
+msgid "Find Previous"
+msgstr "Tìm mục trước"
+
+msgid "Replace"
+msgstr "Thay thế"
+
+msgid "Replace…"
+msgstr "Thay thế…"
+
+msgid "Replace All"
+msgstr "Thay thế tất cả"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Close Window"
+msgstr "Đóng cửa sổ"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "Mở"
+
+msgid "Open…"
+msgstr "Mở…"
+
+msgid "Open With"
+msgstr "Mở bằng"
+
+msgid "Open With…"
+msgstr "Mở bằng…"
+
+#. To the page before
+msgid "Back"
+msgstr "Quay lại"
+
+msgid "Forward"
+msgstr "Tiến"
+
+msgid "Next"
+msgstr "Tiếp theo"
+
+msgid "Previous"
+msgstr "Trước"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Edit…"
+msgstr "Sửa…"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Rename…"
+msgstr "Đổi tên…"
+
+msgid "Duplicate"
+msgstr "Nhân bản"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "Mới"
+
+msgid "New Window"
+msgstr "Cửa sổ mới"
+
+msgid "New Tab"
+msgstr "Tab mới"
+
+msgid "New Folder"
+msgstr "Thư mục mới"
+
+msgid "Close Tab"
+msgstr "Đóng tab"
+
+msgid "Choose…"
+msgstr "Chọn…"
+
+msgid "Change…"
+msgstr "Thay đổi…"
+
+msgid "Apply"
+msgstr "Áp dụng"
+
+msgid "Reset"
+msgstr "Đặt lại"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "Xóa"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Reload"
+msgstr "Tải lại"
+
+msgid "Update"
+msgstr "Cập nhật"
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "Install…"
+msgstr "Cài đặt…"
+
+msgid "Uninstall"
+msgstr "Gỡ cài đặt"
+
+msgid "Download"
+msgstr "Tải về"
+
+msgid "Export…"
+msgstr "Xuất…"
+
+msgid "Import…"
+msgstr "Nhập…"
+
+#. The verb
+msgid "Show"
+msgstr "Hiển thị"
+
+msgid "Hide"
+msgstr "Ẩn"
+
+msgid "Show in Files"
+msgstr "Hiển thị trong Tệp"
+
+msgid "Show Info"
+msgstr "Hiển thị thông tin"
+
+msgid "Move to Trash"
+msgstr "Chuyển vào Thùng rác"
+
+msgid "Zoom In"
+msgstr "Phóng to"
+
+msgid "Zoom Out"
+msgstr "Thu nhỏ"
+
+msgid "Actual Size"
+msgstr "Kích cỡ thực"
+
+msgid "Zoom to Fit"
+msgstr "Thu phóng cho vừa"
+
+msgid "Enter Full Screen"
+msgstr "Vào chế độ toàn màn hình"
+
+msgid "Exit Full Screen"
+msgstr "Thoát chế độ toàn màn hình"
+
+msgid "Customize Toolbar…"
+msgstr "Tùy chỉnh thanh công cụ…"
+
+msgid "Hide Sidebar"
+msgstr "Ẩn thanh bên"
+
+msgid "Show Sidebar"
+msgstr "Hiển thị thanh bên"
+
+msgid "Play"
+msgstr "Phát"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Resume"
+msgstr "Tiếp tục"
+
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "Connect…"
+msgstr "Kết nối…"
+
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+msgid "Connecting…"
+msgstr "Đang kết nối…"
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
+msgid "Loading…"
+msgstr "Đang tải…"
+
+msgid "Waiting…"
+msgstr "Đang chờ…"
+
+msgid "Searching…"
+msgstr "Đang tìm kiếm…"
+
+msgid "Paused"
+msgstr "Đã tạm dừng"
+
+msgid "No Results"
+msgstr "Không có kết quả"
+
+msgid "No results"
+msgstr "Không có kết quả"
+
+msgid "Untitled"
+msgstr "Chưa đặt tên"
+
+#. No item is chosen
+msgid "None"
+msgstr "Không có"
+
+#. Everything of a list
+msgid "All"
+msgstr "Tất cả"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "Khác"
+
+msgid "Unknown"
+msgstr "Không xác định"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Default"
+msgstr "Mặc định"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "Tùy chỉnh"
+
+msgid "Custom…"
+msgstr "Tùy chỉnh…"
+
+#. A state
+msgid "On"
+msgstr "Bật"
+
+#. A state
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "No"
+msgstr "Không"
+
+msgid "Never"
+msgstr "Không bao giờ"
+
+msgid "Always"
+msgstr "Luôn luôn"
+
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "Yesterday"
+msgstr "Hôm qua"
+
+msgid "Tomorrow"
+msgstr "Ngày mai"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgid "Size"
+msgstr "Kích cỡ"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "Loại"
+
+msgid "Type"
+msgstr "Kiểu"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Date"
+msgstr "Ngày"
+
+msgid "Time"
+msgstr "Thời gian"
+
+msgid "Description"
+msgstr "Mô tả"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "Version"
+msgstr "Phiên bản"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Username"
+msgstr "Tên người dùng"
+
+msgid "Email"
+msgstr "Email"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "Địa chỉ"
+
+msgid "Folder"
+msgstr "Thư mục"
+
+#. A file, not the menu
+msgid "File"
+msgstr "Tệp"
+
+msgid "Files"
+msgstr "Tệp"
+
+msgid "Device"
+msgstr "Thiết bị"
+
+msgid "Devices"
+msgstr "Thiết bị"
+
+msgid "Computer"
+msgstr "Máy tính"
+
+msgid "Phone"
+msgstr "Điện thoại"
+
+msgid "Color"
+msgstr "Màu"
+
+msgid "Font"
+msgstr "Phông chữ"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Region"
+msgstr "Vùng"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Appearance"
+msgstr "Giao diện"
+
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgid "Privacy"
+msgstr "Quyền riêng tư"
+
+msgid "Notifications"
+msgstr "Thông báo"
+
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+#. The hardware
+msgid "Display"
+msgstr "Màn hình"
+
+msgid "Sound"
+msgstr "Âm thanh"
+
+msgid "Network"
+msgstr "Mạng"
+
+msgid "Battery"
+msgstr "Pin"
+
+msgid "Storage"
+msgstr "Dung lượng lưu trữ"
+
+#. RAM
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "Learn More"
+msgstr "Tìm hiểu thêm"
+
+msgid "Get Started"
+msgstr "Bắt đầu"
+
+msgid "Sign In"
+msgstr "Đăng nhập"
+
+msgid "Sign In…"
+msgstr "Đăng nhập…"
+
+msgid "Sign Out"
+msgstr "Đăng xuất"
+
+msgid "Turn On"
+msgstr "Bật"
+
+msgid "Turn Off"
+msgstr "Tắt"
+
+#. The side
+msgid "Left"
+msgstr "Trái"
+
+#. The side
+msgid "Right"
+msgstr "Phải"
+
+msgid "Center"
+msgstr "Giữa"
+
+#. The edge
+msgid "Top"
+msgstr "Trên"
+
+msgid "Bottom"
+msgstr "Dưới"
+
+msgid "Small"
+msgstr "Nhỏ"
+
+msgid "Medium"
+msgstr "Vừa"
+
+msgid "Large"
+msgstr "Lớn"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "Sáng"
+
+msgid "Dark"
+msgstr "Tối"
+
+msgid "Desktop"
+msgstr "Màn hình nền"
+
+msgid "Downloads"
+msgstr "Tải về"
+
+msgid "Documents"
+msgstr "Tài liệu"
+
+msgid "Pictures"
+msgstr "Hình ảnh"
+
+msgid "Music"
+msgstr "Nhạc"
+
+msgid "Videos"
+msgstr "Video"
+
+#. The place
+msgid "Trash"
+msgstr "Thùng rác"
+
+msgid "Quick Look"
+msgstr "Xem nhanh"
+
+#. The verb
+msgid "Send"
+msgstr "Gửi"
+
+msgid "Send…"
+msgstr "Gửi…"
+
+msgid "Receive"
+msgstr "Nhận"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "Gần đây"
+
+msgid "Favorites"
+msgstr "Mục ưa thích"
+
+msgid "Sort By"
+msgstr "Sắp xếp theo"
+
+msgid "View As"
+msgstr "Xem dưới dạng"
+
+#. A way to show items
+msgid "List"
+msgstr "Danh sách"
+
+msgid "Grid"
+msgstr "Lưới"
+
+msgid "Error"
+msgstr "Lỗi"
+
+msgid "Warning"
+msgstr "Cảnh báo"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "Đã sao chép"
+
+msgid "Move Up"
+msgstr "Di chuyển lên"
+
+msgid "Move Down"
+msgstr "Di chuyển xuống"
+
+msgid "Rotate Left"
+msgstr "Xoay trái"
+
+msgid "Rotate Right"
+msgstr "Xoay phải"
+
+msgid "Previous Tab"
+msgstr "Tab trước"
+
+msgid "Next Tab"
+msgstr "Tab tiếp theo"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "Ghim"
+
+msgid "Unpin"
+msgstr "Bỏ ghim"
+
+msgid "Preview"
+msgstr "Xem trước"
+
+msgid "Options"
+msgstr "Tùy chọn"
+
+msgid "Not Now"
+msgstr "Để sau"

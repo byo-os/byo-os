@@ -1,0 +1,256 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "Sarı"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Açık"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "Orta açık"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Orta"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "Orta koyu"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Koyu"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "picture"
+msgid "Castle"
+msgstr "Kale"
+
+#. A pattern on the back of playing cards, not the suit
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "Baklava Deseni"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "Balık"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "Yapraklar"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "Gece"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "Robot"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "Dalgalar"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Oyun"
+
+#. The verb: deal the cards for a new game
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "Dağıt"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "Bu Oyunu Baştan Başlat"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "Kart Arkaları…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "Desteden Çek"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "Tümünü Temellere Taşı"
+
+#. Shows a move that is possible in the game
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "İpucu"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "Durum Çubuğu"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "Ana Hatlarla Sürükleme"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "Nasıl Oynanır"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "Soliter"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Geri Al ve Yinele"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "Temellere Taşı"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "Kart Arkaları"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "Puan: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "Süre: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "Kart arkaları"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "Ten rengi"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "Süre ödülü: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "Süre: {count} saniye"
+msgstr[1] "Süre: {count} saniye"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "Kazandınız"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "Yeniden Dağıt"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "Tüm kartları sağ üstteki dört temele, her takımı astan papaza sırayla taşıyın."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "Yedi sütunda bir kartı, kendisinden bir büyük ve karşıt renkte bir kartın üzerine koyun. Sıralıysalar birkaç kartı birlikte taşıyabilirsiniz. Boş bir sütuna yalnızca papaz gidebilir."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "Kart çekmek için desteye basın. Bir kartı temeline taşımak için çift tıklayın veya uyan tüm kartları taşımak için herhangi bir yere sağ tıklayın."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "Standart puanlama: Temele taşınan kart için 10, desteden sütuna taşınan veya çevrilen kart için 5 puan. Temelden kart geri almak 15, her 10 saniye 2 puan kaybettirir. Destenin yeniden dolaşılması, tek kart çekiyorsanız ilkinden sonra 100, üç kart çekiyorsanız üçüncüden sonra 20 puan kaybettirir. Kazanırsanız süre ödülü alırsınız."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Vegas puanlaması: Bir oyun 52 $ tutar, temeldeki her kart 5 $ kazandırır. Desteyi yalnızca bir kez, üç kart çekiyorsanız üç kez dolaşabilirsiniz."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "Klavye: Kartları seçmek için ok tuşlarını, bir sütunda daha çok kart seçmek için Yukarı’yı kullanın. Kartları almak veya bırakmak için Boşluk tuşuna veya Enter’a, çekmek için D’ye, bir kartı temeline taşımak için F’ye, tümünü taşımak için A’ya, ipucu için H’ye basın."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "Başka hamle kalmadı. Yeniden dağıtın veya bir hamleyi geri alın."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "Bu kartlar oraya gidemez."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "Sonraki oyundan itibaren"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "Desteden çekme"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "Bir kart"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "Üç kart"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "Puanlama"
+
+#. The ordinary way to count points, next to “Vegas”
+#: apps/solitaire/src/settings.rs
+msgctxt "scoring"
+msgid "Standard"
+msgstr "Standart"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "Süreli oyun"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "Birikimli Vegas puanı"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "Oyundan oyuna aktarılır"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "Kartları otomatik olarak çevir"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "Üstleri açıldığında"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "Durum çubuğunu göster"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "Ana hatlarla sürükleme"
+
+#~ msgid "Castle"
+#~ msgstr "Kale"
+
+#~ msgid "Standard"
+#~ msgstr "Standart"

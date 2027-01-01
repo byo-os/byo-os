@@ -3,6 +3,7 @@
 use byo::tree::ObjectTree;
 use byo_kit::dictionary;
 use byo_kit::out::val;
+use byo_kit::tr;
 use byo_kit::widgets::{self, Answers, Ask, Draw, Question, Size, Timeline};
 
 /// Words that are worth knowing, and in each dictionary of English
@@ -52,7 +53,7 @@ impl widgets::Provider for Provider {
             .at(ask.now, class, |page| {
                 page.link("all", "app:byo-lexicon", "w-full h-full flex-col", |page| {
                     let class = "text-[10px] font-bold text-[#a0703a]";
-                    page.text("title", "WORD OF THE DAY", class);
+                    page.text("title", tr!("WORD OF THE DAY"), class);
                     let size = if ask.is(Size::Small) {
                         "text-lg"
                     } else {
@@ -69,7 +70,7 @@ impl widgets::Provider for Provider {
                         Some((class, sense)) => (class.as_str(), sense.text.as_str()),
                         None => (
                             "",
-                            "Get a dictionary in the app Dictionary to see what it means.",
+                            tr!("Get a dictionary in the app Dictionary to see what it means."),
                         ),
                     };
                     if !kind.is_empty() {

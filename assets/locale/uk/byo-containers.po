@@ -1,0 +1,976 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "Не вдалося прочитати відповідь «container»."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, одна віртуальна машина для кожного контейнера"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "Цього контейнера більше не існує."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "Цей рушій не може призупиняти контейнери."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "Цей контейнер не має оболонки."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "Рушій не відповідає."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "З’єднання з рушієм втрачено: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "Рушій не працює."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "У вас немає дозволу користуватися рушієм."
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "Зупинено"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Установіть пакет «docker-compose», щоб користуватися проєктами Compose."
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "Завершено через брак пам’яті"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "Рушій повернув помилку {status}."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "Цей сокет не належить рушію контейнерів."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "Не вдалося прочитати відповідь рушія."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "Запустити образ…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "Завантажити образ…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Відкрити файл Compose…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "Новий том…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "Нова мережа…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "Очистити…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "Копіювати назву"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "Копіювати ідентифікатор"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "Контейнер"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "Запустити"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "Перезапустити"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "Примусово зупинити"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "Показати журнали"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "Відкрити термінал"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "Відкрити в Браузері"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "Контейнери"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "Образи"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "Томи"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "Мережі"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "Шукати рушії"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "Інформація"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "Журнали"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "Термінал"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "Виконується"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "Не запущено"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "Недоступно"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "Не підтримується"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "Рушії"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "Рушій"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "Запуск образу"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "Запустити"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "Завантаження образу"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "Новий том"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "Нова мережа"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "Очистити"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "Запуск {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "Це може тривати кілька хвилин."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "Запустити {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "Пошук рушіїв контейнерів…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "Жоден рушій контейнерів не працює"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "З’єднання з {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} не працює"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "У вас немає дозволу користуватися {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "Ним можуть користуватися лише адміністратори та учасники групи «docker». Учасники цієї групи мають повний доступ до цього комп’ютера. Після додавання до групи вийдіть із системи та ввійдіть знову."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name}: недоступно"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "Створено"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "Використовується"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "Стан"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "Процесор"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "Драйвер"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "Підмережа"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "Образ"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "Порти"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "Немає образів"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "Виберіть образ, щоб завантажити його."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "Немає томів"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "Томи зберігають дані контейнерів."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "Немає мереж"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "Немає контейнерів"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "Запустіть образ, щоб створити контейнер."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Немає результатів для «{text}»"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "Без назви ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, внутрішня"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "Працює {running} із {total}"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "Працює…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "Процесор {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "Пам’ять {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "Копіювати все"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "Прокрутити донизу"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "Контейнер не працює."
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "Якщо не зупинено"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "У разі помилки"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, із кодом {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "Ідентифікатор"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "Команда"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "Робоча папка"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "Користувач"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "Запущено"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "Завершено"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "Перезапуск"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "Перезапусків"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} раз"
+msgstr[1] "{count} рази"
+msgstr[2] "{count} разів"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "Обмеження пам’яті"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "Обмеження процесора"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} процесор"
+msgstr[1] "{count} процесори"
+msgstr[2] "{count} процесорів"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "Привілейований"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "Так, контейнер має повний доступ до хоста"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Проєкт Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "Лише для інших контейнерів"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "Лише на цьому комп’ютері"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "Змонтоване"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "Том без назви ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "Том «{name}»"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "У пам’яті"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, лише для читання"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Порожньо"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "Середовище"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "Сховати значення"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "Показати значення"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "Система"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "Процесори"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "З’єднання"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "Дані"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "Запустити…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "Адреса цього комп’ютера неприпустима."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "З’єднання через TLS не підтримуються. Натомість використовуйте ssh."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "Цей тип з’єднання не підтримується."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "Немає чого запускати"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "Назви мають містити щонайменше 2 символи: літери, цифри, «_», «.» і «-». Вони починаються з літери або цифри."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "Введіть назву образу."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "«{image}» — неприпустима назва образу."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "Змінна {number} неприпустима. Вводьте по одній у рядку, наприклад NAME=value."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "У команді не закрито лапки."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "«{text}» — неприпустимий порт. Вводьте порти у вигляді 8080:80."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "«{text}» — неприпустимий том. Вводьте томи у вигляді data:/data або ~/Sites:/srv."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "Не вдалося створити папку для з’єднання: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "Не вдалося запустити ssh: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "З’єднання закрито."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "Не вдалося з’єднатися з «{host}»: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "«{host}» не відповідає."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Не вдалося запустити «{name}»: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "Не вдалося зупинити «{name}»: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "Не вдалося перезапустити «{name}»: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "Не вдалося призупинити «{name}»: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "Не вдалося продовжити «{name}»: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "Не вдалося видалити «{name}»: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "Не вдалося запустити {name}: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "Завантаження «{name}»"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "«{name}» працює."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "«{name}» завантажено."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "Не вдалося завантажити «{name}»"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "Запуск контейнера…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "Запуск «{name}»"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "Не вдалося запустити «{name}»"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "Не вдалося створити «{name}»: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Відкриття файлу Compose"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Файли Compose"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "Файли Compose для «{project}» не знайдено."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "Цей рушій не може відкривати файли Compose."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "Не вдалося відкрити браузер: {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "Несправний"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "Запускається"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "Перезапускається"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "Створено"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "Видалення…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "Помилка"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "Завершено ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "Без тегу ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "Кеш збірки"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "Рядків для завантаження"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "Показувати позначки часу"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "Розмір шрифту"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "Зупинені контейнери"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "Невикористані образи"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "Невикористані томи"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "Невикористані мережі"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} контейнер"
+msgstr[1] "{count} контейнери"
+msgstr[2] "{count} контейнерів"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} образ"
+msgstr[1] "{count} образи"
+msgstr[2] "{count} образів"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} том"
+msgstr[1] "{count} томи"
+msgstr[2] "{count} томів"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} мережа"
+msgstr[1] "{count} мережі"
+msgstr[2] "{count} мереж"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "кеш збірки"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "Нічого не видалено."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "Видалено: {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "Видалено: {items}, разом {size}."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "Не вдалося видалити {count} елемент. {error}"
+msgstr[1] "Не вдалося видалити {count} елементи. {error}"
+msgstr[2] "Не вдалося видалити {count} елементів. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "Це неприпустима назва образу."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "Завантаження образу"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "Завантажити"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "Новий том"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "Нова мережа"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "Цю дію не можна відмінити."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "Контейнер працює, тому його буде зупинено."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "Зміни, внесені всередині контейнера, буде втрачено."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "Томи буде збережено: {names}."
+msgstr[1] "Томи буде збережено: {names}."
+msgstr[2] "Томи буде збережено: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "Також видалити {count} том без назви та дані в ньому"
+msgstr[1] "Також видалити {count} томи без назви та дані в них"
+msgstr[2] "Також видалити {count} томів без назви та дані в них"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "Образ також буде видалено під іншими назвами: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "Усі дані в томі буде видалено."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "Видалити «{name}»?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "Буде зупинено та видалено контейнери: {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "Буде зупинено та видалено контейнери: {containers}, а також видалено мережі: {networks}."
+msgstr[1] "Буде зупинено та видалено контейнери: {containers}, а також видалено мережі: {networks}."
+msgstr[2] "Буде зупинено та видалено контейнери: {containers}, а також видалено мережі: {networks}."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "Зміни, внесені всередині контейнерів, буде втрачено. Томи буде збережено."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "Видалити контейнери «{project}»?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose створює та запускає все із цих файлів, що може дати контейнерам доступ до вашого комп’ютера:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "Запустити «{name}»?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "Вибирає рушій"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "З образу"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "Дозволити з’єднання з інших пристроїв"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "По одному в рядку"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "Перезапускати автоматично"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "Пошук невикористаних елементів…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "Немає невикористаних елементів."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "і ще {count}"
+msgstr[1] "і ще {count}"
+msgstr[2] "і ще {count}"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "Немає записів у журналі"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "Сеанс завершено."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "Натисніть Enter, щоб почати новий сеанс."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "Невідома помилка"
+
+#~ msgid "Ended"
+#~ msgstr "Завершено"
+
+#~ msgid "Restarted"
+#~ msgstr "Перезапущено"
+
+#~ msgid "Empty"
+#~ msgstr "Порожньо"
+
+#~ msgid "Images"
+#~ msgstr "Зображення"
+
+#~ msgid "Image"
+#~ msgstr "Зображення"

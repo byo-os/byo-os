@@ -1,0 +1,1123 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "Зберегти звіт…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "Зберегти звіт з іменами, адресами та серійними номерами…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "Копіювати розділ"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "Попередній розділ"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "Наступний розділ"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "Відомості про пристрій"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "Результати пошуку"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} результат"
+msgstr[1] "{count} результати"
+msgstr[2] "{count} результатів"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "Розділи"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "Збирання інформації…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "Інформація недоступна"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "Цей комп’ютер"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "Допоміжні програми"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "Віртуальна машина"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "Ноутбук"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "Планшет"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "Моноблок"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Настільний комп’ютер"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "Одноплатний комп’ютер"
+
+#. The model of a computer or a part, such as a product name
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "Модель"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "Процесор"
+
+#. The graphics card of the computer
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "Графіка"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "Материнська плата"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "Мікропрограма"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "Серійний номер"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "Система"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "Операційна система"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "Ядро"
+
+#. How long the computer has been running since it was started
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "Час роботи"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "Сімейство {family}, модель {model}, степінг {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "Виробник"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "Архітектура"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "Мікрокод"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "Процесори"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "Ядра"
+
+#. How many things a processor can do at once
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "Потоки"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "Максимальна частота"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "Мінімальна частота"
+
+#. What decides how fast the processor runs (Linux cpufreq)
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "Регулятор частоти"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "Можливості"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "Підтримується"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level}, дані"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level}, інструкції"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "Кеші"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "Кешовані файли"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "Очікує запису"
+
+#. Memory that several programs use together
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "Спільна"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "memory"
+msgid "Installed"
+msgstr "Установлено"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "Модуль {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "Швидкість"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "Номер деталі"
+
+#. Software for hardware, not a person
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "Драйвер"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "Версія драйвера"
+
+#. The share that is used, in percent
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgctxt "usage"
+msgid "In use"
+msgstr "Використовується"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "Використана пам’ять"
+
+#. What connects the hardware in a computer
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "Шина"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "Ідентифікатор"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "Вбудований дисплей"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} дюймів ({width} × {height} см)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "Власна роздільність"
+
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "Виготовлено"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "Під’єднано до"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Система"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "Домашні папки"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "Завантаження системи"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "Картка пам’яті"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "Оптичний привід"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "Віртуальний диск"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "Знімний диск"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "Жорсткий диск"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "Розділ {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. A kind of network connection
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "Міст"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN або віртуальна машина"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "Віртуальна"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "Адреси"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "Маршрутизатор"
+
+#. How strong the Wi-Fi signal is
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "Сигнал"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "Отримано"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "Надіслано"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "MAC-адреса"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "DNS-сервери"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "Адаптер {name}"
+
+#. A network interface, such as eth0
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "Інтерфейс"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "Мікросхеми"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "Невідомий пристрій"
+
+#. Electrical power, such as in watts
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "Живлення"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "Версія USB"
+
+#. Where a USB device is plugged in
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "Порт"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "Виробник карти"
+
+#: apps/device-info/src/linux.rs
+msgctxt "connection"
+msgid "Link"
+msgstr "З’єднання"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "Трекпад"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "Сенсорний екран"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "Ігровий контролер"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "Миша"
+
+#. An input device with a few buttons, such as the power button
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "Кнопки"
+
+#. How a device is connected
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "Вбудований"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "Вбудований (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "Вбудований (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "З’єднання"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "Джерело живлення ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "Під’єднано до мережі, не заряджається"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "Заряджається"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "Розряджається"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "Заряджено"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "Акумулятор ({name})"
+
+#. How full a battery is
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "Рівень заряду"
+
+#. Whether a disk works as it should
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "Стан"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "Ємність повного заряду"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "Кількість циклів"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "Напруга"
+
+#. The chemistry of a battery, such as lithium-ion
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "Технологія"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "Температура {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} об/хв"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "Вентилятор {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "Потужність {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "Напруга {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "Струм {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "Температури"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "Збірка ядра"
+
+#. How many software packages are installed
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "Пакети"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "Процесор ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "Графіка ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "Диск ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "Материнська плата ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} байт"
+msgstr[1] "{count} байти"
+msgstr[2] "{count} байтів"
+
+#. How busy the processor is
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "Активність"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "Середнє навантаження (1, 5, 15 хв)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "Використання ядер"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "Ядро {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "Використання"
+
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "Використовується"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "Доступно"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "Використаний файл підкачки"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "Знімний, лише для читання"
+
+#. About a disk, such as a USB stick
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "Знімний"
+
+#. About a disk
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "Лише для читання"
+
+#: apps/device-info/src/live.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "Формат"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "Точка монтування"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "Ідентифікатор моделі"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "Номер моделі"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "Апаратний UUID"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "Продуктивні"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "Енергоощадні"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "Рівень {number}"
+
+#. How fast the processor runs
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "Частота"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "Ядра: {name}"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1, інструкції"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1, дані"
+
+#. A memory module
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "Модуль"
+
+#. Apple’s software for graphics. Don’t translate it
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "Увімкнено, основний дисплей"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "Роздільність"
+
+#. A label before the size that everything looks like, such as 1440 × 900
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "Масштабовано до"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "Внутрішній"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Зовнішній"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "Місце"
+
+#. The channel of a Wi-Fi network
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "Канал"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "Сигнал і шум"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "Безпека"
+
+#. The Bluetooth hardware of the computer
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "Адаптер"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "Мікросхема"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "лівий {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "правий {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "футляр {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "Вихід і вхід"
+
+#. For sound, such as loudspeakers
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "Вихід"
+
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "Вхід"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "Типовий для"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "Вихідні канали"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "Вхідні канали"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "Частота дискретизації"
+
+#. Where a card is plugged in
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "Гніздо"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "Швидкість з’єднання"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "Ширина з’єднання"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "Миша або трекпад"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "Сенсор або перо"
+
+#. How worn the battery is
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "Стан"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "Джерело живлення"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "Завантажувальний диск"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "Захист цілісності системи"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "Користувач"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, залишилося {time}"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "Збирання інформації про цей комп’ютер"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "Збереження звіту"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "Не вдалося зберегти звіт"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "Огляд"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "Дисплеї"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "Пристрої введення"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "Датчики"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "Програмне забезпечення"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} КБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} МБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} ГБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} ТБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} ПБ"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} із {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} день"
+msgstr[1] "{count} дні"
+msgstr[2] "{count} днів"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} година"
+msgstr[1] "{count} години"
+msgstr[2] "{count} годин"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} хвилина"
+msgstr[1] "{count} хвилини"
+msgstr[2] "{count} хвилин"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "Менше ніж хвилина"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "Відомості про пристрій, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "Версія {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (рекомендовано)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "Масштаб"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "Звук вимкнено"
+
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Використовується"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "Гучність"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "З’єднання Wi-Fi"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "З’єднання Ethernet"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "З’єднання VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "З’єднання {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "Сила сигналу"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "Зашифровано"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "Поточний стан"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "Час до повного заряду"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "Залишок часу"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "Енергоощадний"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Збалансований"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "Висока продуктивність"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "Профіль живлення"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "Компоненти робочого стола"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "Не відповідає"
+
+#. The state of a program
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "Виконується"
+
+#~ msgid "Installed"
+#~ msgstr "Установлено"
+
+#~ msgid "Link"
+#~ msgstr "Посилання"
+
+#~ msgid "Received"
+#~ msgstr "Отримано"
+
+#~ msgid "Sent"
+#~ msgstr "Надіслано"
+
+#~ msgid "Format"
+#~ msgstr "Формат"

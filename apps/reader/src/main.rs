@@ -40,6 +40,7 @@ use byo_kit::settings::{Heard, Settings};
 use byo_kit::text_tools::{self, TextTools};
 use byo_kit::web::{Curl, Fetch};
 use byo_kit::{context, files, folders, formats, opening, routes, share};
+use byo_kit::{tr, trn};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -275,7 +276,14 @@ impl App {
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         formats::observe(&out);
-        let settings = Settings::new(settings::DOMAIN, APP, "Reader", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            // Translators: The name of the app for feeds and books, not a person
+            byo_kit::tr_later!("Reader"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         let books = folders.data.as_ref().map(|f| f.join("books"));
         let shelf = folders.cache.as_deref().map(library::remembered);
@@ -416,15 +424,15 @@ impl App {
         self.pictures.sweep(&self.out);
         if let Err(e) = self.store.save() {
             tracing::error!("can't save the articles: {e}");
-            self.tell("Your changes couldn’t be saved to the disk.");
+            self.tell(tr!("Your changes couldn’t be saved to the disk."));
         }
     }
 
     fn tell(&self, body: &str) {
         let note = [
-            val("app", "Reader"),
+            val("app", tr!("Reader")),
             val("app-id", APP),
-            val("summary", "The action couldn’t be completed"),
+            val("summary", tr!("The action couldn’t be completed")),
             val("body", body),
             flag("transient"),
         ];
@@ -810,10 +818,11 @@ impl App {
         };
         let body = match fresh.len() {
             1 => shorten(title, 200),
-            count => format!(
-                "{}, such as “{}”",
-                formats::count(count, "new article"),
-                shorten(title, 150)
+            count => trn!(
+                "{count} new article, such as “{title}”",
+                "{count} new articles, such as “{title}”",
+                count,
+                title = shorten(title, 150)
             ),
         };
         if self.in_background {
@@ -827,7 +836,7 @@ impl App {
                 .page(|page| page.put("background-notification", &format!("news-{id}"), &note));
         }
         let note = [
-            val("app", "Reader"),
+            val("app", tr!("Reader")),
             val("app-id", APP),
             val("summary", shorten(sub.name(), 100)),
             val("body", body),
@@ -874,7 +883,7 @@ impl App {
                 let is_shown = self.shown.as_ref() == Some(&key);
                 let problem = match text {
                     Ok(text) if text.is_empty() => {
-                        Some("The article couldn’t be found on its page.")
+                        Some(tr!("The article couldn’t be found on its page."))
                     }
                     Ok(text) => {
                         self.store.change_article(&key, |a| a.full = Some(text));
@@ -882,7 +891,7 @@ impl App {
                     }
                     Err(problem) => Some(match problem {
                         byo_feeds::Problem::Web(byo_kit::web::Trouble::TooLarge) => {
-                            "The page is too large."
+                            tr!("The page is too large.")
                         }
                         problem => problem.text(),
                     }),
@@ -943,8 +952,8 @@ impl App {
             self.alert(
                 "alert-info",
                 "w",
-                "The book couldn’t be added",
-                "Check that there is enough space on the disk.",
+                tr!("The book couldn’t be added"),
+                tr!("Check that there is enough space on the disk."),
             );
         }
         self.is_scanning = false;
@@ -998,15 +1007,16 @@ impl App {
             .ok()
             .and_then(|data| byo_feeds::opml::parse(&data));
         let Some(list) = list.filter(|l| !l.is_empty()) else {
-            let text = "The file isn’t a list of feeds (OPML).";
-            return self.alert("alert-info", "w", "No feeds could be imported", text);
+            let text = tr!("The file isn’t a list of feeds (OPML).");
+            return self.alert("alert-info", "w", tr!("No feeds could be imported"), text);
         };
-        let title = format!("Import {}?", formats::count(list.len(), "feed"));
+        let title = trn!("Import {count} feed?", "Import {count} feeds?", list.len());
         self.outlines = list;
         self.page(|page| {
             Alert::new(&title)
-                .text("Their servers will be asked for new articles regularly, and see your IP address.")
-                .button("import", "Import")
+                .text(tr!("Their servers will be asked for new articles regularly, and see your IP address."))
+                // Translators: The verb, such as on a button
+                .button("import", tr!("Import"))
                 .cancel()
                 .parent("w")
                 .put("alert-import", page);
@@ -1031,14 +1041,14 @@ impl App {
             "file-import" => self.import(&first),
             "file-book" => self.add_books(paths),
             _ => {
-                let text = byo_feeds::opml::write("Feeds", &self.store.outlines());
+                let text = byo_feeds::opml::write(tr!("Feeds"), &self.store.outlines());
                 if let Err(e) = files::write(&first, text) {
                     tracing::error!("can't export: {e}");
                     self.alert(
                         "alert-info",
                         "w",
-                        "The feeds couldn’t be exported",
-                        "The file couldn’t be written.",
+                        tr!("The feeds couldn’t be exported"),
+                        tr!("The file couldn’t be written."),
                     );
                 }
             }
@@ -1104,15 +1114,22 @@ impl App {
             "import" => {
                 let props = [
                     val("mode", "open"),
-                    val("title", "Import Feeds"),
-                    val("filters", "Lists of feeds:*.opml *.xml;All files:*"),
+                    val("title", tr!("Import Feeds")),
+                    val(
+                        "filters",
+                        format!(
+                            "{}:*.opml *.xml;{}:*",
+                            tr!("Lists of feeds"),
+                            tr!("All files")
+                        ),
+                    ),
                 ];
                 self.file_dialog("file-import", &props);
             }
             "export" => {
                 let props = [
                     val("mode", "save"),
-                    val("title", "Export Feeds"),
+                    val("title", tr!("Export Feeds")),
                     val("name", "Feeds.opml"),
                 ];
                 self.file_dialog("file-export", &props);
@@ -1120,9 +1137,9 @@ impl App {
             "add-book" => {
                 let props = [
                     val("mode", "open"),
-                    val("title", "Add Books"),
-                    val("filters", "Books:*.epub"),
-                    val("accept", "Add"),
+                    val("title", tr!("Add Books")),
+                    val("filters", format!("{}:*.epub", tr!("Books"))),
+                    val("accept", tr!("Add")),
                     flag("multiple"),
                 ];
                 self.file_dialog("file-book", &props);
@@ -1203,7 +1220,7 @@ impl App {
             app.page(|page| {
                 Alert::new(title)
                     .field(value, hint)
-                    .button("ok", "OK")
+                    .button("ok", tr!("OK"))
                     .cancel()
                     .parent("w")
                     .put(id, page);
@@ -1211,18 +1228,26 @@ impl App {
         };
         match (name, &choice, feed) {
             ("mark", ..) => self.mark_all(&choice),
-            ("rename", Choice::Folder(folder), _) => {
-                ask(self, "alert-rename", "Rename folder", folder, "Name")
-            }
-            ("rename", _, Some(sub)) => {
-                ask(self, "alert-rename", "Rename feed", sub.name(), "Name")
-            }
+            ("rename", Choice::Folder(folder), _) => ask(
+                self,
+                "alert-rename",
+                tr!("Rename folder"),
+                folder,
+                tr!("Name"),
+            ),
+            ("rename", _, Some(sub)) => ask(
+                self,
+                "alert-rename",
+                tr!("Rename feed"),
+                sub.name(),
+                tr!("Name"),
+            ),
             ("move", _, Some(sub)) => ask(
                 self,
                 "alert-move",
-                "Move to folder",
+                tr!("Move to folder"),
                 &sub.folder,
-                "Name of the folder",
+                tr!("Name of the folder"),
             ),
             ("take-out", _, Some(sub)) => self.store.change(&sub.id, |s| s.folder.clear()),
             ("notify", _, Some(sub)) => self.store.change(&sub.id, |s| s.notifies = !s.notifies),
@@ -1233,11 +1258,13 @@ impl App {
             }
             ("copy-address", _, Some(sub)) => self.copy(sub.url, ""),
             ("remove", _, Some(sub)) => {
-                let title = format!("Remove “{}”?", shorten(sub.name(), 60));
+                let title = tr!("Remove “{feed}”?", feed = shorten(sub.name(), 60));
                 self.page(|page| {
                     Alert::new(&title)
-                        .text("Its articles are removed as well, including those you saved.")
-                        .danger("remove", "Remove")
+                        .text(tr!(
+                            "Its articles are removed as well, including those you saved."
+                        ))
+                        .danger("remove", tr!("Remove"))
                         .cancel()
                         .parent("w")
                         .put("alert-remove", page);

@@ -5,6 +5,7 @@ use std::process::Command;
 use std::time::Duration;
 
 use byo_kit::programs;
+use byo_kit::tr;
 
 /// What something is called, and what it is, if anyone knows
 type Fact = (&'static str, Option<String>);
@@ -47,29 +48,31 @@ fn processor(name: &str) -> String {
 }
 
 fn memory(bytes: f64) -> String {
-    format!("{:.0} GB", (bytes / f64::from(1 << 30)).ceil())
+    let size = byo_kit::formats::fixed((bytes / f64::from(1 << 30)).ceil(), 0);
+    tr!("{size} GB", size)
 }
 
 /// From an answer of `sysctl`
 fn mac(answer: &str) -> [Fact; 6] {
     let get = |name| line(answer, name).map(str::to_owned);
     [
-        ("Name", get("kern.hostname")),
-        ("Model", get("hw.model")),
+        (tr!("Name"), get("kern.hostname")),
+        // Translators: The model of a computer or a part, such as a product name
+        (tr!("Model"), get("hw.model")),
         (
-            "Processor",
+            tr!("Processor"),
             get("machdep.cpu.brand_string").map(|n| processor(&n)),
         ),
         (
-            "Memory",
+            tr!("Memory"),
             get("hw.memsize").and_then(|m| m.parse().ok()).map(memory),
         ),
         (
-            "Base system",
+            tr!("Base system"),
             get("kern.osproductversion").map(|v| format!("macOS {v}")),
         ),
         (
-            "Kernel",
+            tr!("Kernel"),
             get("kern.osrelease").map(|k| format!("Darwin {k}")),
         ),
     ]
@@ -86,20 +89,28 @@ fn linux() -> [Fact; 6] {
     let kib = line(&all, "MemTotal").and_then(|m| m.split(' ').next()?.parse::<f64>().ok());
     let kernel = text("/proc/sys/kernel/osrelease");
     [
-        ("Name", text("/proc/sys/kernel/hostname")),
-        ("Model", text("/sys/devices/virtual/dmi/id/product_name")),
-        ("Processor", line(&cpu, "model name").map(processor)),
-        ("Memory", kib.map(|k| memory(k * 1024.0))),
+        (tr!("Name"), text("/proc/sys/kernel/hostname")),
         (
-            "Base system",
+            // Translators: The model of a computer or a part, such as a product name
+            tr!("Model"),
+            text("/sys/devices/virtual/dmi/id/product_name"),
+        ),
+        (tr!("Processor"), line(&cpu, "model name").map(processor)),
+        (tr!("Memory"), kib.map(|k| memory(k * 1024.0))),
+        (
+            tr!("Base system"),
             line(&release, "PRETTY_NAME").map(str::to_owned),
         ),
-        ("Kernel", kernel.map(|k| format!("Linux {k}"))),
+        (tr!("Kernel"), kernel.map(|k| format!("Linux {k}"))),
     ]
 }
 
-/// Of BYO/OS
+/// Of BYO/OS. [`version`] is for people.
 pub const VERSION: &str = concat!("Version ", env!("CARGO_PKG_VERSION"));
+
+pub fn version() -> String {
+    tr!("Version {number}", number = env!("CARGO_PKG_VERSION"))
+}
 
 #[cfg(test)]
 mod tests {

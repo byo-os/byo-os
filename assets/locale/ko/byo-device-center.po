@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "기기 추가…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "사람 추가…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "기기"
+
+#. The verb: shows the files of another device
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "파일 열기"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "터미널 열기"
+
+#. The verb: shows the apps of another device
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "앱 열기"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "화면 보기"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "트랙패드 및 키보드로 사용"
+
+#. Makes the other device play a sound so that it can be found
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "벨 울리기"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "분실한 기기…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "이 기기"
+
+#. The state of a device
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "확인되지 않음"
+
+#. The state of a device that its owner can’t find
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "분실됨"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "내 기기"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "나와 공유됨"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "근처"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "계정…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "기기 추가"

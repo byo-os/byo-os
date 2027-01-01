@@ -5,9 +5,9 @@ use std::path::{Path, PathBuf};
 
 use byo::Prop;
 use byo_feeds::{Answer, Found, Problem, chapters, opml};
-use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::task::Task;
+use byo_kit::{tr, trn};
 
 use crate::consent::{Consent, Who};
 use crate::downloads::{Download, File, Loaded, Over, State, What as Load, end_of};
@@ -26,7 +26,7 @@ pub fn file_name(title: &str) -> String {
     let name = name.split_whitespace().collect::<Vec<_>>().join(" ");
     let name: String = name.trim_start_matches('.').chars().take(80).collect();
     match name.trim() {
-        "" => "Untitled".into(),
+        "" => tr!("Untitled").into(),
         name => name.to_owned(),
     }
 }
@@ -49,7 +49,7 @@ impl App {
                 self.is_searching = false;
                 match result {
                     Ok(hits) if hits.is_empty() => {
-                        self.note = format!("No results for “{}”", self.typed.trim());
+                        self.note = tr!("No results for “{text}”", text = self.typed.trim());
                     }
                     Ok(hits) => (self.hits, self.note) = (hits, String::new()),
                     Err(trouble) => self.note = trouble,
@@ -292,7 +292,7 @@ impl App {
         self.search += 1;
         self.hits.clear();
         self.is_searching = true;
-        self.note = "Searching…".into();
+        self.note = tr!("Searching…").into();
         self.search
     }
 
@@ -306,7 +306,7 @@ impl App {
             self.settings.set(who.setting(), who.host(), &self.out);
             self.find();
         } else {
-            self.note = "Nothing was sent.".into();
+            self.note = tr!("Nothing was sent.").into();
             self.draw();
         }
     }
@@ -315,7 +315,7 @@ impl App {
     fn found(&mut self, result: Result<Found, Problem>) {
         match result {
             Ok(Found::Feed(news)) if news.feed.items.iter().all(|i| i.media().is_none()) => {
-                self.note = "This feed has no episodes.".into();
+                self.note = tr!("This feed has no episodes.").into();
             }
             Ok(Found::Feed(news)) => {
                 let number = self.library.follow(&news.url, &news.feed.title);
@@ -324,7 +324,7 @@ impl App {
                 self.replace(View::Show(number));
             }
             Ok(Found::Links(links)) => {
-                self.note = "This website has several feeds.".into();
+                self.note = tr!("This website has several feeds.").into();
                 let hit = |l: byo_feeds::Link| Hit {
                     title: match l.title.is_empty() {
                         true => byo_feeds::address::short(&l.url).to_owned(),
@@ -345,7 +345,7 @@ impl App {
             return;
         };
         if *self.view() == View::FreeBooks {
-            self.note = format!("Getting “{}”…", hit.title);
+            self.note = tr!("Getting “{title}”…", title = hit.title);
             self.online.ask(Job::FreeBook(hit));
             return self.draw();
         }
@@ -385,7 +385,7 @@ impl App {
         });
         let mut files: Vec<_> = files.collect();
         if files.is_empty() {
-            self.note = "This book has no files.".into();
+            self.note = tr!("This book has no files.").into();
             return;
         }
         if let Some(url) = &feed.image {
@@ -394,7 +394,7 @@ impl App {
                 path: place.join("cover.jpg"),
             });
         }
-        self.note = format!("Downloading “{}”", hit.title);
+        self.note = tr!("Downloading “{title}”", title = hit.title);
         self.downloads.add(&hit.title, Load::Book(folder), files);
     }
 
@@ -404,8 +404,8 @@ impl App {
         let list = fs::read(path).ok().and_then(|data| opml::parse(&data));
         let Some(list) = list.filter(|l| !l.is_empty()) else {
             return self.trouble(
-                "The podcasts couldn’t be imported",
-                "This file has no list of podcasts.",
+                tr!("The podcasts couldn’t be imported"),
+                tr!("This file has no list of podcasts."),
             );
         };
         let old = self.library.shows().len();
@@ -417,7 +417,11 @@ impl App {
         self.refresh(false);
         self.go(View::Shows);
         self.tell_people(
-            &format!("Imported {}", formats::count(count, "podcast")),
+            &trn!(
+                "Imported {count} podcast",
+                "Imported {count} podcasts",
+                count
+            ),
             "",
         );
     }
@@ -430,11 +434,12 @@ impl App {
             folder: String::new(),
         };
         let list: Vec<_> = self.library.shows().iter().map(one).collect();
-        if let Err(e) = byo_kit::files::write(Path::new(path), opml::write("Podcasts", &list)) {
+        if let Err(e) = byo_kit::files::write(Path::new(path), opml::write(tr!("Podcasts"), &list))
+        {
             tracing::warn!("can't export: {e}");
             self.trouble(
-                "The podcasts couldn’t be exported",
-                "The file couldn’t be saved.",
+                tr!("The podcasts couldn’t be exported"),
+                tr!("The file couldn’t be saved."),
             );
         }
     }
@@ -495,9 +500,11 @@ impl App {
         if !self.make_space(size) {
             if !is_automatic {
                 let limit = self.settings.get("limit").to_owned();
-                let text =
-                    format!("Downloads can use up to {limit} GB. You can change this in Settings.");
-                self.trouble("There isn’t enough space for this download", &text);
+                let text = tr!(
+                    "Downloads can use up to {limit} GB. You can change this in Settings.",
+                    limit
+                );
+                self.trouble(tr!("There isn’t enough space for this download"), &text);
             }
             return;
         }
@@ -537,8 +544,8 @@ impl App {
                 if let Err(e) = fs::rename(hidden(&folder), &folder) {
                     tracing::warn!("can't rename a folder: {e}");
                     self.trouble(
-                        "The audiobook couldn’t be saved",
-                        "Its folder couldn’t be renamed.",
+                        tr!("The audiobook couldn’t be saved"),
+                        tr!("Its folder couldn’t be renamed."),
                     );
                 }
                 self.scan();
@@ -674,7 +681,10 @@ pub fn forget(download: &Download) {
 /// What the panel shows of one
 fn about(download: &Download) -> Vec<Prop> {
     let mut props = vec![
-        val("title", format!("Downloading “{}”", download.title)),
+        val(
+            "title",
+            tr!("Downloading “{title}”", title = download.title),
+        ),
         val("app-id", APP),
         flag("default"),
     ];

@@ -8,6 +8,7 @@ use byo::tree::ObjectTree;
 use byo_kit::linked::{self, COMPUTER, DEVICE, SCREEN, SHELL};
 use byo_kit::objects::text;
 use byo_kit::out::clean;
+use byo_kit::tr;
 use byo_remote::peers::is_device;
 use byo_remote::screens::DISPLAY;
 
@@ -55,10 +56,10 @@ impl Device {
     /// How it is, for people
     pub fn status(&self) -> &'static str {
         match self.away {
-            _ if self.is_extra => "Used as second display",
-            _ if self.is_mirror => "Shows this screen",
+            _ if self.is_extra => tr!("Used as second display"),
+            _ if self.is_mirror => tr!("Shows this screen"),
             Some(away) => away,
-            None => "Linked device",
+            None => tr!("Linked device"),
         }
     }
 }

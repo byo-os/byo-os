@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "Bu bilgisayardaki bir sunucu kullanılsın mı?"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "Söyledikleriniz {name} sunucusuna gönderilsin mi?"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "Dikte için çevrimiçi bir hizmet kullanılsın mı?"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "OpenAI transkripsiyon API’sini destekleyen bir sunucunun adresini girin."
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "Söyledikleriniz bu sunucuya gönderilir. Bu bilgisayarda çalışır ama kayıtları başkalarına iletebilir."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Dikte ederken sesinizin kayıtları şifreli bir bağlantı üzerinden {name} sunucusuna gönderilir. Kayıtlar için o hizmetin koşulları geçerlidir ve ücret alınabilir. Dikte etmediğinizde hiçbir şey gönderilmez."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Dikte ederken sesinizin kayıtları {name} sunucusuna şifrelenmeden gönderilir, bu yüzden ağdaki başkaları dinleyebilir. Kayıtlar için o hizmetin koşulları geçerlidir ve ücret alınabilir. Dikte etmediğinizde hiçbir şey gönderilmez."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "Bir sunucu adresi girin, örneğin api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "Bir model adı girin."
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "Anahtar yalnızca harf, rakam ve simge içerebilir, boşluk içeremez."
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "Çevrimiçi Dikte"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "Sunucu"
+
+#: services/dictation/src/consent.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Model"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "Anahtar"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "Saklanan bir anahtar var. Onu korumak için alanı boş bırakın."
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Anahtar bu bilgisayarda yalnızca sizin okuyabileceğiniz bir dosyada saklanır."
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "Artık İzin Verme"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "Dikte"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "Gönderilen: {who}"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "Konuşma tanıyıcı başlatılamıyor."
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "Konuşma tanıyıcı beklenmedik şekilde kapandı."
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} yanıt vermiyor."
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} anahtarı kabul etmedi. Dikte ayarlarında denetleyin."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} sunucusunda “{model}” modeli yok."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} şu anda sizden başka istek kabul etmiyor."
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} şunu bildiriyor: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} {status} durumuyla yanıt verdi."
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Bunun için curl gerekiyor ama yüklü değil."
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "{name} sunucusunun yanıtı bir kaydın metni değil."
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "Söyledikleriniz bu bilgisayarda metne dönüştürülür. Kaydedilmez ve hiçbir yere gönderilmez."
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "Söyledikleriniz metne dönüştürülmek üzere şuraya gönderilir: {who}."
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "Dikte mikrofonu kullanabilsin mi?"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "Konuşma tanıyıcı bulunamıyor."
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "Anahtar saklanamıyor: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "Anahtar kaldırılamıyor: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "Dikte kullanılamıyor"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "Mikrofondan ses gelmiyor. Bağlı olduğunu ve sesinin kapalı olmadığını denetleyin."
+
+#. What was said is being written as text
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "Yazılıyor…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "Bir metin alanı seçin"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "Başlatılıyor…"
+
+#. The computer hears what someone says, for dictation
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "Dinleniyor"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "Konuşma modeli açılamıyor."
+
+#~ msgid "Model"
+#~ msgstr "Model"

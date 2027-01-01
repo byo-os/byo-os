@@ -1,0 +1,985 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "Permitido"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "Nenhum servidor está definido para isto nos ajustes"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "Obtendo rotas…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Nada foi enviado"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, um servidor da OpenStreetMap Foundation"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, um servidor da FOSSGIS, uma associação alemã do OpenStreetMap. Ele registra as solicitações"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "Buscar online?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "Obter rotas online?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” é enviado para {server}. Nada é enviado até você concordar."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” e, aproximadamente, a parte do mapa que você está vendo são enviados para {server}. Nada é enviado até você concordar."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Esta localização exata é enviada para {server}. Nada é enviado até você concordar."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "A partida e o destino exatos são enviados para {server}. Nada é enviado até você concordar."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "A localização exata de {count} lugar é enviada para {server}. Nada é enviado até você concordar."
+msgstr[1] "As localizações exatas de todos os {count} lugares são enviadas para {server}. Nada é enviado até você concordar."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Se você concordar, as próximas buscas também serão enviadas para este servidor, assim como a localização exata em “O Que Há Aqui?”. Cada solicitação inclui seus idiomas, a parte do mapa em graus inteiros, o nome deste app e o endereço IP do seu computador. Nada é enviado enquanto você digita."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Se você concordar, os lugares das próximas rotas também serão enviados para este servidor. Cada solicitação inclui o meio de transporte, o nome deste app e o endereço IP do seu computador. Os nomes dos lugares não são enviados."
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Buscar"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Obter Rotas"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Adicionar aos Favoritos"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "Limpar Lugares Recentes"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "Copiar Link"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "Copiar Coordenadas"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "Mostrar o Mundo Inteiro"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "Inclinar Mais"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "Inclinar Menos"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "Redefinir Rotação e Inclinação"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "Estilo do Mapa"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "Pontos de Interesse"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "Mapa Escuro"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "Edifícios"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "Rótulos"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "Inverter Rota"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "Adicionar Parada"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "Iniciar Navegação"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "Próxima Etapa"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "Etapa Anterior"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "Localização Atual"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "Padrão"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "Discreto"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "Clássico"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "Poucos"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "Automático"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "Mapas"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "Barra Lateral"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "Favorito"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "Rotas"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "Busque um lugar ou endereço"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "Seus lugares favoritos aparecem aqui"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "Os lugares que você buscou aparecem aqui"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "Recentes"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Remover dos Favoritos"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "De"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "Para"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "Parada"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "Via {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "Rotas por OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "Relatar um problema no mapa"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "Iniciar"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "Agora"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "Em {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "Após {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "A seguir: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "Etapa {number} de {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "Seguinte"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "Recalcular Rota a Partir Daqui"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "Encerrar Navegação"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "Bússola"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "O Que Há Aqui?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "Rotas a Partir Daqui"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "Adicionar Parada Aqui"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "Rotas até Aqui"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "Sua localização não está disponível. Use Próximo e Voltar para percorrer as etapas."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "Sua localização é apenas aproximada"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "Você está fora da rota"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "O servidor enviou uma resposta inválida"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "Não é possível salvar seus lugares"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} pés"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} mi"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} h"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Não é possível acessar o servidor de mapas"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "O servidor de mapas está ocupado"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "O servidor de mapas recusou o acesso a este app"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "Sua localização não está disponível para este app neste sistema"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Não é possível determinar sua localização"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Este app não tem permissão para usar sua localização"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Encontrar sua localização requer o GeoClue, que não está instalado ou não está funcionando"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "O mapa padrão não está disponível, por isso é mostrado o mapa clássico"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "Depois {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "Encontrando sua localização…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "Redimensionar Painel"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "Não é possível enviar a solicitação"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "Quilômetros"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "Milhas"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "Mover o mapa"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "Ampliar ou reduzir"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "Perguntar antes"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "Mapa"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "Estilo do mapa"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "O OpenFreeMap pode ver quais lugares você visualiza. Com o estilo Clássico, quem pode vê-los é a OpenStreetMap Foundation."
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "Mapa escuro"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "Pontos de interesse"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "“Poucos” mostra estações, hospitais e atrações"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "Mostrados ao ampliar"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "Distâncias"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "Roda de rolagem"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Rolar com Ctrl sempre muda o zoom"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "Tamanho do cache"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "Lugares que você já viu carregam mais rápido"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "Busca online"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "Envia suas buscas a um servidor"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "Rotas online"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "Envia localizações exatas a um servidor"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "Aeroporto"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "Aeródromo"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "Estação"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "Terminal de ônibus"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "Balsa"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "Hospital"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "Museu"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "Castelo"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "Monumento"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "Atração"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "Mirante"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "Estádio"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "Teatro"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "Montanha"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "Ponto de ônibus"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "Parada de bonde"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Biblioteca"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "Edifício público"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "Local de culto"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "Escola"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "Polícia"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "Corpo de bombeiros"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "Farmácia"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "Médico"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "Cinema"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "Galeria de arte"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "Hotel"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "Restaurante"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "Café"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "Bar"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "Mercado"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "Loja"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "Correios"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "Banco"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "Posto de combustível"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "Estacionamento"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "Esportes"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "Natação"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "Parquinho"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "De Carro"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "De Bicicleta"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "A Pé"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction} em direção a {places}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "Chegue à parada {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "Chegue ao seu destino"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "Chegue ao seu destino, à esquerda"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "Chegue ao seu destino, à direita"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "Pegue a balsa"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "Pegue a balsa “{road}”"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "Saia da balsa"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "Saia da balsa para {road}"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "Empurre a bicicleta"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "Empurre a bicicleta em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "Faça o retorno"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "Faça o retorno para {road}"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "Siga em frente"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "Siga em frente em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "Vire levemente à esquerda"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "Vire levemente à esquerda em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "Vire levemente à direita"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "Vire levemente à direita em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "Faça uma curva fechada à esquerda"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "Faça uma curva fechada à esquerda em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "Faça uma curva fechada à direita"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "Faça uma curva fechada à direita em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "Vire à esquerda"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "Vire à esquerda em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "Vire à direita"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "Vire à direita em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "Comece em {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "Na rotatória"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "Na rotatória {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "Na rotatória, pegue a saída {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "Na rotatória, pegue a saída {exit} para {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "Na rotatória {name}, pegue a saída {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "Na rotatória {name}, pegue a saída {exit} para {road}"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "Saia da rotatória"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "Saia da rotatória para {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "Na rotatória, vire à esquerda"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "Na rotatória, vire à esquerda em {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "Na rotatória, vire à direita"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "Na rotatória, vire à direita em {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "Na rotatória, faça o retorno"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "Na rotatória, faça o retorno para {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "Na rotatória, siga em frente"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "Na rotatória, siga em frente para {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "Entre na via"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "Entre em {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "Pegue a alça de acesso"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "Pegue a alça de acesso para {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "Pegue a saída"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "Pegue a saída para {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "Pegue a saída {number}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "Pegue a saída {number} para {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "Mantenha-se à esquerda"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "Mantenha-se à esquerda para {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "Mantenha-se à direita"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "Mantenha-se à direita para {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "Continue"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "Continue em {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "No fim da rua, vire à esquerda"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "No fim da rua, vire à esquerda em {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "No fim da rua, vire à direita"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "No fim da rua, vire à direita em {road}"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "Nenhuma rota encontrada"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "A rota é longa demais para o servidor"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "O endereço do servidor não é criptografado"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "Não é possível acessar o servidor"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "O servidor não está mais neste endereço"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "O servidor recusou o acesso a este app"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "O servidor está ocupado. Tente novamente mais tarde."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "O servidor informou um erro ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "Padrão"
+
+#~ msgid "From"
+#~ msgstr "De"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Library"
+#~ msgstr "Biblioteca"
+
+#~ msgid "Quiet"
+#~ msgstr "Discreto"
+
+#~ msgid "To"
+#~ msgstr "Para"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "O OpenFreeMap pode ver quais lugares você visualiza. Com o estilo Clássico, a OpenStreetMap Foundation pode"
+
+#~ msgid "Merge"
+#~ msgstr "Mesclar"

@@ -1,0 +1,337 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "Chia sẻ trang web…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "Mật khẩu mới"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "Kho mật khẩu mới…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "Mở tệp KeePass…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "Nhập mật khẩu…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "Thay đổi mật khẩu kho…"
+
+#. The verb, such as on a button
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "Khóa"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "Sao chép tên người dùng"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "Sao chép mật khẩu"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "Sao chép mã"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "Mở trang web"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "Mật khẩu"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "Có mã"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "Yếu hoặc dùng lại"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "Đã xóa"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "Giữ mật khẩu của bạn ở một nơi"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "Mật khẩu của bạn được lưu trong một tệp được mã hóa trên máy tính này mà chỉ bạn mới có thể mở khóa. Các ứng dụng khác hỗ trợ tệp KeePass cũng có thể dùng tệp này."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "Tạo kho mật khẩu"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "Mở tệp có sẵn…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” đã bị khóa"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "Mở khóa"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "Không có mật khẩu"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "Chưa chọn mật khẩu"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "Mật khẩu này dễ đoán. Hãy thay đổi trên trang web hoặc trong ứng dụng, sau đó cập nhật ở đây."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "Bạn cũng dùng mật khẩu này ở nơi khác. Nếu có người biết được, tất cả các tài khoản đó đều gặp rủi ro."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "Tên người dùng"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Trang web"
+
+#: apps/keyring/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "Bạn có thể dán mật khẩu trong 30 giây."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "Đã thay đổi {time}"
+
+#. A one-time code to sign in
+#: apps/keyring/src/draw.rs
+msgctxt "one-time code"
+msgid "Code"
+msgstr "Mã xác minh"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} giây"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "Sửa mật khẩu"
+
+#. The button that makes a random password
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "Tạo"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "Ví dụ: {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "Ví dụ: Công việc"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "Trang web hoặc ứng dụng"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "Hoặc địa chỉ email"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "Khóa thiết lập"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "Được trang web hiển thị cùng với mã QR"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "Nhóm"
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "Bí mật"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "Giá trị"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "Thêm trường"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "Thêm trường bí mật"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "Hoàn tác xóa"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "Làm lại xóa"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "Xóa vĩnh viễn mật khẩu này?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "Bạn không thể hoàn tác tác vụ này."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "Bạn có thay đổi chưa lưu"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "Trước tiên, hãy lưu hoặc hủy các thay đổi."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "Tệp CSV"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "Nhập mật khẩu"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "Mở tệp KeePass"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "Mật khẩu {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "Dịch vụ mật khẩu không chạy hoặc Mật khẩu không được phép sử dụng dịch vụ này."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "Mục này không còn tồn tại."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "Mục này không chứa thông tin đó."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "Kho mật khẩu không còn tồn tại."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Không thể hoàn tất tác vụ"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "Đã nhập {count} mật khẩu"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "Hãy xóa tệp gốc. Bất kỳ ai cũng có thể đọc các mật khẩu trong đó."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 phút"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 phút"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 phút"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 phút"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 giờ"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 ký tự"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 ký tự"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 ký tự"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 ký tự"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 ký tự"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "Tự động khóa sau"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "Mật khẩu mới"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "Độ dài"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "Bao gồm ký hiệu"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "Tránh các ký tự giống nhau"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "Chẳng hạn 0 và O"
+
+#~ msgid "Notes"
+#~ msgstr "Ghi chú"
+
+#~ msgid "Code"
+#~ msgstr "Mã"

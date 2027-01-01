@@ -2,6 +2,7 @@
 //!
 //! These wait for the answer, so they are for a thread of their own.
 
+use byo_kit::tr;
 use std::time::Duration;
 
 use byo_kit::web::{Fetch, Hosts, Reply, Request, Stop, Trouble};
@@ -105,19 +106,19 @@ impl Problem {
     /// A sentence for people
     pub fn text(self) -> &'static str {
         match self {
-            Self::Web(Trouble::Offline) => "The server couldn’t be reached.",
-            Self::Web(Trouble::Slow) => "The server took too long to answer.",
-            Self::Web(Trouble::TooLarge) => "The feed is too large.",
-            Self::Web(Trouble::NotAllowed) => "The connection wouldn’t be encrypted.",
-            Self::Web(Trouble::Stopped) => "This was canceled.",
-            Self::Web(Trouble::Broken) => "The server’s answer couldn’t be read.",
-            Self::Gone => "This feed no longer exists.",
-            Self::Wait(_) => "The server is busy. Try again later.",
-            Self::Status(401 | 403) => "The server doesn’t give access to this.",
-            Self::Status(404) => "There is nothing at this address.",
-            Self::Status(_) => "The server had a problem.",
-            Self::NoFeed => "There is no feed at this address.",
-            Self::NoAddress => "This isn’t an address of a website.",
+            Self::Web(Trouble::Offline) => tr!("The server couldn’t be reached."),
+            Self::Web(Trouble::Slow) => tr!("The server took too long to answer."),
+            Self::Web(Trouble::TooLarge) => tr!("The feed is too large."),
+            Self::Web(Trouble::NotAllowed) => tr!("The connection wouldn’t be encrypted."),
+            Self::Web(Trouble::Stopped) => tr!("This was canceled."),
+            Self::Web(Trouble::Broken) => tr!("The server’s answer couldn’t be read."),
+            Self::Gone => tr!("This feed no longer exists."),
+            Self::Wait(_) => tr!("The server is busy. Try again later."),
+            Self::Status(401 | 403) => tr!("The server doesn’t give access to this."),
+            Self::Status(404) => tr!("There is nothing at this address."),
+            Self::Status(_) => tr!("The server had a problem."),
+            Self::NoFeed => tr!("There is no feed at this address."),
+            Self::NoAddress => tr!("This isn’t an address of a website."),
         }
     }
 }

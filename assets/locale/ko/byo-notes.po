@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "새 메모"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Markdown으로 내보내기…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "텍스트로 내보내기…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "삭제 실행 취소"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "제목"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "머리말"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "부머리말"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "본문"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "인용"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "코드 블록"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "글머리 기호 목록"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "번호 매기기 목록"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "굵게"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "기울임꼴"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "밑줄"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "취소선"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "코드"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "링크 추가…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "메모"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "고정됨"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "다음으로 이동"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "되돌려 놓기"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "편집일순으로 정렬"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "제목순으로 정렬"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "영구적으로 삭제"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "메모"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "폴더"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "설명 없음"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "스타일"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "텍스트 스타일"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "목록"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "링크 추가"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "최근 삭제된 항목"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "결과"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "모든 메모"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "모두 삭제"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "표시할 수 없음"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "추가 텍스트 없음"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "선택한 메모 없음"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "텍스트 파일이 아니거나 너무 커서 열 수 없습니다"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "이 메모는 여기로 이동된 지 30일이 지나면 영구적으로 삭제됩니다."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "작성 시작"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "링크 주소"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "링크 제거"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "이 동작은 실행 취소할 수 없습니다."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "메모를 열 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "메모를 저장할 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "이 메모는 다른 곳에서도 변경되었습니다"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "두 버전을 모두 별도의 메모로 보관했습니다."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "메모를 생성할 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "이 메모를 영구적으로 삭제하겠습니까?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "일부 메모를 삭제할 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "메모를 되돌려 놓을 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "폴더를 생성할 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "폴더 이름을 변경할 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "폴더를 삭제할 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "‘{name}’ 앱을 열 수 없습니다"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "텍스트 파일이 아닙니다."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "메모 내보내기"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "내보내기"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "메모를 내보낼 수 없습니다"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "메모 가져오기"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "‘최근 삭제된 항목’에 있는 모든 메모를 영구적으로 삭제하겠습니까?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "편집일"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "정렬 기준"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "새 메모"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "기본 폴더"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "폴더를 선택하지 않은 경우"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "첫 줄 스타일"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "메모가 아닙니다."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "삭제된 메모만 영구적으로 삭제할 수 있습니다."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "이 폴더는 삭제할 수 없습니다."
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "최신 메모"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "메모"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "메모 없음"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "메모 {count}개"
+
+#~ msgid "Code"
+#~ msgstr "코드"

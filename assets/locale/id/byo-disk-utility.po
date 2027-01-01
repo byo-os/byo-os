@@ -1,0 +1,1030 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Buka Image Disk…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Image Baru dari Pilihan…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Disk"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Pasang"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Buka Kunci…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Keluarkan"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "Pertolongan Pertama"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Buat Partisi"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Hapus…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Pulihkan dari Image…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Utilitas Disk"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Buka Kunci"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Lepaskan"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Hapus"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Pulihkan"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Disk ini mulai rusak. Salin file Anda ke disk lain, lalu ganti disk ini."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "Disk tidak dapat dibaca"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Tidak Ada Disk"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "di {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "Sedang digunakan oleh sistem. Tidak dapat dihapus."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "Sedang digunakan oleh {by, select, swap {sistem sebagai ruang swap} pool {pool ZFS} group {grup volume} raid {RAID} btrfs {sistem file Btrfs di beberapa disk} other {perangkat lain}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Terenkripsi"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, terenkripsi"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "Tidak ada ruang untuk partisi di disk ini."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Disk ini kosong atau formatnya tidak dikenal. Hapus disk untuk menggunakannya."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Ruang kosong"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Terpakai"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Tersedia"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "Solid-state drive"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Hard disk drive"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Tidak tersedia"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "Terverifikasi"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Mulai rusak"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Kapasitas"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Peta partisi"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Partisi"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "Sambungan"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "Status SMART"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Nomor seri"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Tidak dipasang"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Titik pemasangan"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "Format"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Pilih partisi atau ruang kosong untuk mengubahnya."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "Tidak ada yang diubah hingga Anda memilih Terapkan."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Perubahan yang direncanakan"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Urungkan Perubahan Terakhir"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Tambah Partisi…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Ubah Ukuran…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Hapus Disk"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Hapus Volume"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Tambah Partisi"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "Hapus “{name}”"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "Tanpa Judul"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "Hingga {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "Buka kunci “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Masukkan kata sandi volume ini."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "Ganti nama “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "Masukkan ukuran dari {least} hingga {most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "Ubah ukuran “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Ubah Ukuran"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "Disk telah terputus atau berubah sementara itu. Tidak ada yang diubah. Periksa disk, lalu coba lagi."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Komputer Anda berjalan dari disk ini."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Volume ini diperlukan oleh sistem."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Disk ini hanya baca."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Pilih volume terlebih dahulu."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Ini tidak didukung untuk volume ini."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Disk ini tidak dapat dikeluarkan."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "Disk ini tidak memiliki peta partisi. Hapus disk untuk membuatnya."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Buka kunci volume ini terlebih dahulu."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "Volume ini tidak memiliki sistem file yang dapat dipasang."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Volume ini sudah dipasang."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Volume ini tidak dipasang."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Volume ini tidak dikunci."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Pilih disk atau partisi terlebih dahulu."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "Image disk tidak boleh berada di “{disk}” itu sendiri. Pilih file di disk lain."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}” tidak ada lagi."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "Anda tidak memiliki izin untuk membuka “{name}”."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "“{name}” tidak dapat dibaca: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "“{name}” bukan file."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "“{name}” kosong."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "“{name}” dikompresi. Ekstrak terlebih dahulu, lalu pulihkan image."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” adalah disk virtual {program}. Hanya image mentah yang dapat dipulihkan, seperti file .iso dan .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” adalah image disk Apple. Hanya image mentah yang dapat dipulihkan, seperti file .iso dan .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Pembacaan berakhir setelah {done} dari {total}."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "Pembacaan gagal setelah {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Ruang kosong tidak cukup untuk image disk."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Penulisan gagal: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "Partisi Sistem EFI"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "Partisi Boot BIOS"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Partisi Cadangan Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Partisi Pemulihan Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Partisi Boot Loader"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Swap"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "Kartu SD"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Image disk"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Volume Terenkripsi"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "Volume LVM"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "Volume RAID"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Sektor rusak"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Suhu"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} jam"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Lama menyala"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "Layanan disk tidak berjalan."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Kata sandi tidak dimasukkan."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "Anda tidak memiliki izin untuk melakukan ini."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "Sedang digunakan. Keluar dari aplikasi yang membuka file di dalamnya, lalu coba lagi."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "Sudah dipasang."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "Tidak dipasang."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "Disk tidak merespons."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "Layanan disk tidak membuka disk: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "Disk terputus."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Kata sandi mungkin salah."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "Disk ini tidak memiliki peta partisi."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "Sistem file memiliki kesalahan yang tidak dapat diperbaiki. Tidak ada ukuran yang diubah."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "File tidak dapat dibaca: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "Kontainer APFS"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "Kontainer Sistem iBoot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Kontainer Pemulihan"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Partisi Boot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Peta Partisi"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "“{name}” tidak dapat dimulai: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "“{name}” berhenti tiba-tiba."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "Jawaban “{name}” tidak dapat dibaca."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "“authopen” tidak memiliki output."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "“authopen” tidak memiliki input."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "Tidak ada yang dapat dibuka di dalam image ini."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS tidak menulis semuanya ke disk."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Membatalkan…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Terapkan atau batalkan perubahan yang direncanakan terlebih dahulu."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "Perubahan yang direncanakan dibuang karena disk telah berubah."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "Pertolongan Pertama menemukan kesalahan di “{name}”."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "Image disk tidak dapat dibuka. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Tunggu hingga operasi saat ini di disk ini selesai."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Membuka “{name}”"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "Program untuk membuat sistem file belum diinstal."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "Masukkan ukuran, seperti 20 GB."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "Ini bukan ukuran."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Ukuran ini tidak mungkin."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Image disk"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Buka Image Disk"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Pulihkan dari Image"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Buat Image Disk"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Image Baru…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "Peta Partisi GUID"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "Nama di {format} dapat berisi hingga {count} karakter."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "Nama di {format} tidak boleh berisi “{character}”."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Nama tidak boleh diawali dengan “-” atau “%”."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "“{name}” sedang digunakan oleh {by, select, swap {sistem sebagai ruang swap} pool {pool ZFS} group {grup volume} raid {RAID} btrfs {sistem file Btrfs di beberapa disk} other {perangkat lain}}."
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Internal"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Eksternal"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Image Disk"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Virtual"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Partisi ini tidak ada lagi."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Hapus partisi baru ini, lalu tambahkan partisi dengan ukuran lain."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Hanya partisi dengan sistem file yang dapat diubah ukurannya."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "Mengubah ukuran partisi {format} tidak didukung di komputer ini."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Pasang volume ini terlebih dahulu untuk mengetahui ukuran terkecilnya."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Tidak ada ruang kosong untuk mengubah ukuran partisi ini."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Hanya partisi yang dapat dihapus."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "Ukuran harus antara {least} dan {most}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Disk dengan Master Boot Record dapat memiliki hingga 4 partisi."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Ruang kosong tidak cukup untuk partisi ini."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "Disk ini memiliki partisi extended, yang belum didukung."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} memerlukan Peta Partisi GUID."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} memerlukan setidaknya {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} dapat berukuran hingga {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "“{name}” diperlukan oleh sistem."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "nomor seri {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "terenkripsi"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} terpakai"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "dan {count} volume lagi"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Anda tidak dapat mengurungkan tindakan ini."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "Di {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Volume yang dipasang akan dilepaskan terlebih dahulu."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Semua isinya akan dihapus."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "Ini akan dihapus, beserta semua file di dalamnya:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "Hapus “{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "Ganti semua isi “{title}” dengan “{image}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Semua file di partisi yang dihapus akan hilang."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Cadangkan file Anda terlebih dahulu. Jangan memutuskan sambungan disk atau mematikan komputer hingga ini selesai."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "Terapkan perubahan pada “{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "Pertolongan Pertama memeriksa kesalahan pada sistem file. Volume mungkin tidak tersedia hingga ini selesai."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "Pertolongan Pertama memeriksa kesalahan pada sistem file."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "Jalankan Pertolongan Pertama di “{title}”?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Jalankan"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "Pertolongan Pertama menemukan kesalahan pada sistem file. Memperbaikinya dapat menghapus file yang rusak. Jika Anda memerlukan file di volume ini, salin ke disk lain terlebih dahulu."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "Perbaiki “{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Perbaiki"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "Hapus “{name}” ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Tambah partisi ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "Tambah “{name}” ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "Ubah ukuran “{name}” dari {old} menjadi {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "Menghapus “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Menambahkan partisi"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "Menambahkan “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "Mengubah ukuran “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "Memasang “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "Melepaskan “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "Membuka kunci “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "Mengeluarkan “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "Memeriksa “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "Memperbaiki “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "Mengganti nama “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "Menghapus “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "Mempartisi “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "Membuat image “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "Memulihkan “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "Pemulihan “{title}” dibatalkan. Disk harus dihapus sebelum dapat digunakan."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "“{title}” telah diperbaiki."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "“{title}” tampaknya baik-baik saja."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "“{title}” tidak dapat diperbaiki. Salin file Anda ke disk lain, lalu hapus volume."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "Image “{title}” telah dibuat."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "“{title}” telah dipulihkan."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "“{title}” tidak dapat dipasang."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "“{title}” tidak dapat dilepaskan."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "Kunci “{title}” tidak dapat dibuka."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "“{title}” tidak dapat dikeluarkan."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "“{title}” tidak dapat diperiksa."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "“{title}” tidak dapat diperbaiki."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "Nama “{title}” tidak dapat diganti."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "“{title}” tidak dapat dihapus."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "“{title}” tidak dapat dipartisi."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "Image “{title}” tidak dapat dibuat."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "“{title}” tidak dapat dipulihkan."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "Layanan yang mengelola disk belum diinstal."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "Melepaskan “{name}”"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "“{name}” masih digunakan. Keluar dari aplikasi yang menggunakannya, lalu coba lagi."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Memeriksa sistem file"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Memperbaiki sistem file"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Menghapus"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "Membaca"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "Ukuran image adalah {size}, lebih besar dari “{name}” ({space})."
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "Menulis"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Menyelesaikan"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "Hanya {done} dari {count} perubahan yang dilakukan."
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Membuka"
+
+#~ msgid "Verified"
+#~ msgstr "Terverifikasi"
+
+#~ msgid "External"
+#~ msgstr "Eksternal"
+
+#~ msgid "Reading"
+#~ msgstr "Membaca"
+
+#~ msgid "Writing"
+#~ msgstr "Menulis"
+
+#~ msgid "Format"
+#~ msgstr "Format"

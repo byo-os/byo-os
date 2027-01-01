@@ -2,6 +2,7 @@
 //! same as in Settings > Display, which asks for that with `.identify`.
 
 use byo_kit::out::val;
+use byo_kit::tr;
 
 use super::*;
 
@@ -21,7 +22,7 @@ impl Daemon {
         let of = |s: &byo::screens::Screen| {
             let display = self.displays.iter().find(|d| d.id == s.id)?;
             let name = match s.name.is_empty() {
-                true => "Display",
+                true => tr!("Display"),
                 false => s.name.as_str(),
             };
             Some((name.to_owned(), display.area))

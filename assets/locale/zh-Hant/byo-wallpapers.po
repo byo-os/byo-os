@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "BYO/OS 精選"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "熟悉的地方"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "加州"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "範例圖片"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "沙漠"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "太空"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "天空與天氣"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "寧靜風景"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "個性動物"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "作者不明"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "每日圖片"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "風景"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "水"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "天空與太空"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "哺乳類動物"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "鳥類"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "城市"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "建築"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "夜晚"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "無法連接 {who}"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} 忙碌中。請稍後再試一次。"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} 拒絕了要求。請明天再試一次。"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} 傳送了無效的回應"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} 沒有其他符合此螢幕的影像"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "未選取線上來源"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "該影像已不是背景圖片"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "無法儲存影像：{error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "來源未知"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "影像已不存在"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "已選擇其他影像"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "圖片"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title}，{artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "公眾領域"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "藝術家不明"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "花卉"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "動物"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "印象派"
+
+#~ msgid "Space"
+#~ msgstr "太空"
+
+#~ msgid "Architecture"
+#~ msgstr "建築"

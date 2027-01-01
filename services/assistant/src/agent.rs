@@ -19,6 +19,7 @@ use serde_json::{Value, json};
 use crate::local::Model;
 use crate::prompts::{LONGEST_ANSWER, Prompt};
 use crate::web::Stop;
+use byo_kit::tr;
 
 /// It may have to be downloaded first.
 const PATIENCE: Duration = Duration::from_secs(300);
@@ -233,9 +234,9 @@ impl Errand {
                     return vec![self.go_on()];
                 }
                 let why = match e.code {
-                    rpc::NEEDS_LOGIN => format!(
-                        "You aren’t signed in to {0}. Sign in to {0} in Agents.",
-                        self.name
+                    rpc::NEEDS_LOGIN => tr!(
+                        "You aren’t signed in to {name}. Sign in to {name} in Agents.",
+                        name = self.name
                     ),
                     _ => words::line(&words::reveal(&e.message), 200),
                 };
@@ -251,7 +252,10 @@ impl Errand {
         match self.step {
             Step::Hello => {
                 if result["protocolVersion"] != 1 {
-                    let why = format!("{} uses another version of the protocol.", self.name);
+                    let why = tr!(
+                        "{name} uses another version of the protocol.",
+                        name = self.name
+                    );
                     return vec![Act::Failed(why)];
                 }
                 self.step = Step::New;
@@ -271,11 +275,14 @@ impl Errand {
             }
             Step::Prompt => match result["stopReason"].as_str() {
                 Some("end_turn") => vec![Act::Done],
-                Some("refusal") => vec![Act::Failed(format!("{} declined to do this.", self.name))],
-                Some("max_tokens") => vec![Act::Failed("The answer is too long.".to_owned())],
-                _ => vec![Act::Failed(format!(
-                    "{} stopped before it was done.",
-                    self.name
+                Some("refusal") => vec![Act::Failed(tr!(
+                    "{name} declined to do this.",
+                    name = self.name
+                ))],
+                Some("max_tokens") => vec![Act::Failed(tr!("The answer is too long.").to_owned())],
+                _ => vec![Act::Failed(tr!(
+                    "{name} stopped before it was done.",
+                    name = self.name
                 ))],
             },
         }
@@ -289,7 +296,7 @@ impl Errand {
             "agent_message_chunk" => {
                 self.text += update["content"]["text"].as_str().unwrap_or_default();
                 match self.text.len() > LONGEST_ANSWER {
-                    true => vec![Act::Failed("The answer is too long.".to_owned())],
+                    true => vec![Act::Failed(tr!("The answer is too long.").to_owned())],
                     false => vec![Act::Text(self.text.clone())],
                 }
             }
@@ -358,7 +365,7 @@ pub fn run(
     let folder = Folder::new().map_err(|e| e.to_string())?;
     let (launch, _) = agent
         .launch(Some(folder.0.clone()))
-        .ok_or_else(|| format!("{} isn’t installed.", agent.name))?;
+        .ok_or_else(|| tr!("{name} isn’t installed.", name = agent.name))?;
     let (sender, events) = mpsc::channel();
     let hear = move |event| sender.send(event).is_ok();
     let mut connection = Connection::start(&launch, hear).map_err(|e| e.to_string())?;
@@ -381,14 +388,14 @@ pub fn run(
         acts = match events.recv_timeout(OFTEN) {
             Ok(Event::Message(message)) => errand.hear(message),
             Ok(Event::Ended(why)) => return Err(words::line(&words::reveal(&why), 200)),
-            Err(RecvTimeoutError::Disconnected) => return Err("The agent quit.".to_owned()),
+            Err(RecvTimeoutError::Disconnected) => return Err(tr!("The agent quit.").to_owned()),
             Err(RecvTimeoutError::Timeout) => Vec::new(),
         };
         if stop.is_stopped() {
             return Err(String::new());
         }
         if Instant::now() > end {
-            return Err(format!("{} took too long.", agent.name));
+            return Err(tr!("{name} took too long.", name = agent.name));
         }
     }
 }

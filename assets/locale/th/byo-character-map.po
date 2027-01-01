@@ -1,0 +1,126 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "คัดลอกโค้ดพอยต์"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "คัดลอกสำหรับ HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "คัดลอกชื่อ"
+
+#. Adds this to the favorites, or removes it
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "รายการโปรด"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "แสดงในบล็อก"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "โค้ดพอยต์"
+
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Block"
+msgstr "บล็อก"
+
+#. A writing system, such as Latin or Arabic
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "ระบบการเขียน"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "หมวดหมู่"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "เวอร์ชันอีโมจิ"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "ลำดับหลีก"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "ผังอักขระ"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "ข้อมูล"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "อีโมจิ"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "สัญลักษณ์"
+
+#. Writing systems, such as Latin and Arabic
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "ระบบการเขียน"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "บล็อก"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} อักขระ"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "หมวดหมู่"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "เอาออกจากรายการโปรด"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "เพิ่มในรายการโปรด"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "ชื่อ รหัส หรืออักขระ"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "เลือกอักขระเพื่อดูรายละเอียด"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "ชื่ออื่น"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "คำสำคัญ"
+
+#. A heading above characters that are related to this one
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Related"
+msgstr "อักขระที่เกี่ยวข้อง"
+
+#~ msgid "Related"
+#~ msgstr "ที่เกี่ยวข้อง"
+
+#~ msgid "Block"
+#~ msgstr "บล็อก"

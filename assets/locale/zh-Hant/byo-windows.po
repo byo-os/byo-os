@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "最小化"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "縮放"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#. The state of a window, with a check mark
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "已最大化"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "左半邊"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "右半邊"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "上半部"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "下半部"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "移到上一個工作區"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "移到下一個工作區"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "移到新工作區"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "顯示所有視窗"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "選單列"
+
+#: services/windows/src/proxy.rs
+msgctxt "document"
+msgid "Edited"
+msgstr "已編輯"
+
+#. Stands in for the name of another computer
+#: services/windows/src/remote.rs
+msgctxt "computer"
+msgid "Remote"
+msgstr "遠端電腦"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "正在重新連接…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "App 仍在該電腦上執行。"
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "重新連接"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "與「{name}」的連線已中斷"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "重新打開"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "App 已不在「{name}」上執行"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "移到 {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "桌面 {number}"
+
+#~ msgid "Edited"
+#~ msgstr "已編輯"
+
+#~ msgid "Remote"
+#~ msgstr "遠端"
+
+#~ msgid "Zoom"
+#~ msgstr "縮放"

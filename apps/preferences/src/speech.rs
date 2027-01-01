@@ -1,11 +1,13 @@
 //! “Dictation” and “Spoken Text”: writing by speaking, and having text read aloud. `byo-dictation` and `byo-speech` do that.
 
 use byo::{Command, Prop};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::formats;
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now, trc};
 
-use crate::parts::{button, card, row, select, switch, with_own};
+use crate::parts::{button, card, later, row, select, switch, with_own};
 use crate::settings::Settings;
 
 pub const NAME: &str = "speech";
@@ -13,18 +15,40 @@ pub const DICTATION: &str = "dictation";
 pub const OBSERVED: [&str; 2] = ["speech", "dictation"];
 
 /// Long enough to try out other rates meanwhile
-const SAMPLE: &str = "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, \
-                      and thinks about the way home.";
+const SAMPLE: &str = tr_later!(
+    "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, \
+                      and thinks about the way home."
+);
 
-const KEYS: &str = "Control*2=Press Control Twice\nAlt*2=Press Alt Twice\nnone=Off";
+const KEYS: [(&str, &str); 3] = [
+    ("Control*2", tr_later!("Press Control Twice")),
+    ("Alt*2", tr_later!("Press Alt Twice")),
+    ("none", tr_later!("Off")),
+];
 
-const ENGINES: &str = "whisper=Whisper\nlive=Live\nonline=Online Service";
+const ENGINES: [(&str, &str); 3] = [
+    ("whisper", "Whisper"),
+    // Translators: A kind of dictation that writes words while someone speaks
+    ("live", tr_later!("Live")),
+    ("online", tr_later!("Online Service")),
+];
 
-const MODELS: &str = "fast=Fast\nbalanced=Balanced\naccurate=Accurate";
+const MODELS: [(&str, &str); 3] = [
+    // Translators: A speech model that is fast, but makes more mistakes
+    ("fast", tr_later!("Fast")),
+    // Translators: A speech model that is neither the fastest nor the most accurate
+    ("balanced", tr_later!("Balanced")),
+    ("accurate", tr_later!("Accurate")),
+];
 
-const LIVE_MODELS: &str = "fast=Fast\naccurate=Accurate";
+const LIVE_MODELS: [(&str, &str); 2] = [
+    // Translators: A speech model that is fast, but makes more mistakes
+    ("fast", tr_later!("Fast")),
+    // Translators: A speech model that makes few mistakes
+    ("accurate", tr_later!("Accurate")),
+];
 
-const RATES: &str = "0.5=0.5×\n0.75=0.75×\n1=1×\n1.25=1.25×\n1.5=1.5×\n2=2×\n2.5=2.5×\n3=3×";
+const RATES: [&str; 8] = ["0.5", "0.75", "1", "1.25", "1.5", "2", "2.5", "3"];
 
 /// What the two services say. `None` for one that isn't there
 #[derive(Default)]
@@ -115,7 +139,7 @@ impl Speech {
             ("press", "speech-sample") => {
                 // It is about the voice, also if that is one for another language.
                 let voice = settings.get("speech-voice");
-                let mut sample = vec![val("text", SAMPLE), val("voice", voice)];
+                let mut sample = vec![val("text", tr_now!(SAMPLE)), val("voice", voice)];
                 sample.extend(get(props, "seat").map(|s| val("seat", s)));
                 self.say("speak", &sample, out);
             }
@@ -138,95 +162,122 @@ fn draw_dictation(languages: &str, settings: &Settings, page: &mut Page) {
     let engine = settings.get("dictation-engine");
     let server = settings.get("dictation-address");
     let server = server.split_once("://").map_or(server, |(_, rest)| rest);
-    let sent = format!("What you say is sent to {server}");
+    let sent = tr!("What you say is sent to {server}", server);
     let note = match engine {
         "online" => sent.as_str(),
-        _ => "What you say is turned into text on this computer and isn’t sent anywhere",
+        _ => tr!("What you say is turned into text on this computer and isn’t sent anywhere"),
     };
     let is_on = settings.is("dictation-enabled");
     row(
         "dictation-enabled-r",
-        "Use the microphone for dictation",
+        tr!("Use the microphone for dictation"),
         note,
         page,
         |page| {
             switch("opt-dictation-enabled", is_on, page);
         },
     );
-    row("dictation-shortcut-r", "Shortcut", "", page, |page| {
+    // Translators: The keys that start dictation
+    row("dictation-shortcut-r", tr!("Shortcut"), "", page, |page| {
         let keys = settings.get("dictation-shortcut");
-        let options = with_own(KEYS, keys, || keys.to_owned());
+        let options = with_own(&later(&KEYS), keys, || keys.to_owned());
         select("opt-dictation-shortcut", &options, keys, page);
     });
-    row("dictation-language-r", "Language", "", page, |page| {
+    row("dictation-language-r", tr!("Language"), "", page, |page| {
         let language = settings.get("dictation-language");
-        let options = format!("system=System Language\nauto=Detect Automatically\n-\n{languages}");
+        let own = options(&[
+            ("system", tr!("System Language")),
+            ("auto", tr!("Detect Automatically")),
+            ("-", ""),
+        ]);
+        let options = format!("{own}\n{languages}");
         let options = with_own(&options, language, || language.to_owned());
         select("opt-dictation-language", &options, language, page);
     });
     let note = match engine {
-        "live" => "Text appears while you speak",
-        "online" => "Requires an account with the service",
+        "live" => tr!("Text appears while you speak"),
+        "online" => tr!("Requires an account with the service"),
         _ => {
-            "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+            tr!(
+                "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+            )
         }
     };
     row(
         "dictation-engine-r",
-        "Speech recognition",
+        tr!("Speech recognition"),
         note,
         page,
         |page| {
-            let options = with_own(ENGINES, engine, || engine.to_owned());
+            let options = with_own(&later(&ENGINES), engine, || engine.to_owned());
             select("opt-dictation-engine", &options, engine, page);
         },
     );
-    let model = |name: &str, options: &str, note: &str, page: &mut Page| {
-        row("dictation-model-r", "Model", note, page, |page| {
-            let model = settings.get(name);
-            let options = with_own(options, model, || model.to_owned());
-            select(&format!("opt-{name}"), &options, model, page);
-        });
+    let model = |name: &str, options: &[(&str, &str)], note: &str, page: &mut Page| {
+        row(
+            "dictation-model-r",
+            trc!("AI", "Model"),
+            note,
+            page,
+            |page| {
+                let model = settings.get(name);
+                let options = with_own(&later(options), model, || model.to_owned());
+                select(&format!("opt-{name}"), &options, model, page);
+            },
+        );
     };
     match engine {
         "live" => {
-            let note = "Fast is only for English, German and Spanish. Other languages always use Accurate.";
-            model("dictation-live-model", LIVE_MODELS, note, page);
+            let note = tr!(
+                "Fast is only for English, German and Spanish. Other languages always use Accurate."
+            );
+            model("dictation-live-model", &LIVE_MODELS, note, page);
         }
-        "online" => row("dictation-model-r", "Server", server, page, |page| {
-            button("dictation-set-up", "Set Up…", "default", page);
+        "online" => row("dictation-model-r", tr!("Server"), server, page, |page| {
+            button("dictation-set-up", tr!("Set Up…"), "default", page);
         }),
         _ => model(
             "dictation-model",
-            MODELS,
-            "Accurate needs a fast computer",
+            &MODELS,
+            tr!("Accurate needs a fast computer"),
             page,
         ),
     }
 }
 
 fn draw_spoken(reader: &Reader, settings: &Settings, page: &mut Page) {
-    row("speech-voice-r", "Voice", "", page, |page| {
+    row("speech-voice-r", tr!("Voice"), "", page, |page| {
         let voice = settings.get("speech-voice");
-        let options = format!("auto=Automatic\n-\n{}", reader.voices);
-        let options = with_own(&options, voice, || "Not Installed".to_owned());
+        let own = options(&[("auto", tr!("Automatic")), ("-", "")]);
+        let options = format!("{own}\n{}", reader.voices);
+        let options = with_own(&options, voice, || tr!("Not Installed").to_owned());
         select("opt-speech-voice", options.trim_end(), voice, page);
     });
-    row("speech-rate-r", "Speaking rate", "", page, |page| {
+    row("speech-rate-r", tr!("Speaking rate"), "", page, |page| {
         let rate = settings.get("speech-rate");
-        let options = with_own(RATES, rate, || format!("{rate}×"));
+        let times = |rate: &str| match rate.parse() {
+            Ok(number) => format!("{}×", formats::number(number, 2)),
+            Err(_) => format!("{rate}×"),
+        };
+        let all = RATES.map(|rate| format!("{rate}={}", times(rate)));
+        let options = with_own(&all.join("\n"), rate, || times(rate));
         select("opt-speech-rate", &options, rate, page);
     });
     // Whoever changes the rate meanwhile hears that at once.
-    row("speech-sample-r", "Sample", "", page, |page| {
-        match reader.is_speaking {
-            true => button("speech-stop", "Stop", "default", page),
-            false => button("speech-sample", "Play", "default", page),
-        }
-    });
+    row(
+        "speech-sample-r",
+        // Translators: A label next to a button that plays how the voice sounds
+        trc!("sound", "Sample"),
+        "",
+        page,
+        |page| match reader.is_speaking {
+            true => button("speech-stop", tr!("Stop"), "default", page),
+            false => button("speech-sample", tr!("Play"), "default", page),
+        },
+    );
     row(
         "speech-controls-r",
-        "Show controls while speaking",
+        tr!("Show controls while speaking"),
         "",
         page,
         |page| {

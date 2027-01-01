@@ -12,6 +12,7 @@ use byo_kit::app_menu::{self, Shown, Titles};
 use byo_kit::objects::text;
 use byo_kit::out::val;
 use byo_kit::page::Page;
+use byo_kit::tr;
 
 use crate::controls::{MENUS_BUTTON as SIDE, Menus};
 use crate::manager::seat_prop;
@@ -269,7 +270,7 @@ impl Window {
         if !self.has_shown_row() {
             return Ok(());
         }
-        let class = "absolute left-0 right-0 flex-row items-center overflow-hidden px-1 pointer-events-auto \
+        let class = "absolute left-0 right-0 dir-auto flex-row items-center overflow-hidden px-1 pointer-events-auto \
                      skin-window-menu-bar";
         let props = [
             val("class", class),
@@ -304,11 +305,11 @@ impl Window {
             None => "",
         };
         let class = format!(
-            "absolute items-center justify-center pointer-events-auto skin-menu-bar-item{open}"
+            "absolute dir-auto items-center justify-center pointer-events-auto skin-menu-bar-item{open}"
         );
         let props = [
             val("class", class),
-            length("left", left),
+            length("start", left),
             length("top", top),
             length("width", SIDE),
             length("height", SIDE),
@@ -582,7 +583,7 @@ impl Daemon {
                 let props = [val("type", "separator")];
                 page.put("menu-item", &format!("{popup}-line"), &props);
             }
-            let mut props = vec![val("label", "Menu Bar"), val("type", "checkbox")];
+            let mut props = vec![val("label", tr!("Menu Bar")), val("type", "checkbox")];
             props.extend(window.has_menus_row().then(|| Prop::flag("checked")));
             page.put("menu-item", &format!("{popup}{CHANGE}"), &props);
         });

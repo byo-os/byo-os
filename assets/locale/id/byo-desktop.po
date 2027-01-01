@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "Mengenai Gambar Ini"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Gambar Berikutnya"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Simpan Gambar Ini"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "Jangan Tampilkan Lagi"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "Jendela File Baru"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Kompres"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Salin sebagai Jalur"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Pindahkan Item ke Sini"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Tumpukan"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Perbesar Ukuran Ikon"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Perkecil Ukuran Ikon"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Ukuran Ikon Default"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Tampilkan File Tersembunyi"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Manual"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Tanggal Diubah"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Tanggal Terakhir Dibuka"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Tanggal Ditambahkan"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Tanggal Dibuat"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Tag"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Aplikasi"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Ubah Gambar Desktop…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Rumah"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Tampilkan Halaman Web"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Tampilkan Lisensi"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "File tidak dapat dibuka karena byo-apps tidak berjalan"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Gambar daring tidak tersedia"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "Gambar telah disimpan ke folder Gambar Anda"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Tidak ada aplikasi yang diinstal yang dapat membuka file ini"

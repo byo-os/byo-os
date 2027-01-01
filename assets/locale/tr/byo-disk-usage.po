@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Yeni Tarama"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Klasör Tara…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Yeniden Tara"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Taramayı Durdur"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Seçili Klasörü Yeniden Tara"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Yolu Kopyala"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Liste ve Harita"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Yalnızca Harita"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Yalnızca Liste"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Üst Klasörü Seç"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Kenar Çubuğunu Göster veya Gizle"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Oran"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Disk Kullanımı"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Türler"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Dosya haritası"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Görünüş"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Birimler"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Disk bölümü bulunamadı"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Klasörler"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Ana Klasör"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Tara"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Başka bir klasör"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free}/{total} kullanılabilir"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "“{name}” taranıyor"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "“{name}” okunamadı."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Bazı klasörler okunamadığı için boyutları eksik."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Tarama durdurulduğu için boyutlar tam değil."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Okunamıyor"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Başka disk bölümü"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Başka yerde sayıldı"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "Bulutta"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Taranmadı"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "Sembolik bağlantı"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Küçük dosyalar: {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Çöp Sepeti’ne Taşımayı Geri Al"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Çöp Sepeti’ne Taşımayı Yinele"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "“{name}” geri yüklenemedi"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "“{name}” Çöp Sepeti’ne taşınamadı"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Ses"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Görüntüler"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Arşivler ve disk kalıpları"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Uygulamalar"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Kaynak kodu"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Veriler"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” açılamıyor"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Adı desteklenmeyen karakterler içeriyor."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Klasör Seç"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "“{name}” Çöp Sepeti’ne taşındı. Kapladığı alanı boşaltmak için Çöp Sepeti’ni boşaltın."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Bu tür dosya için uygulama yok."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Öge açılamadı"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Boyutlar"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Diskteki boyut"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Dosya boyutu"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Diğer disk bölümlerini dahil et"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Sonraki taramada geçerli olur"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Yerel Disk"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} dosya"
+msgstr[1] "{count} dosya"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<%{number}"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "%{number}"
+
+#~ msgid "View"
+#~ msgstr "Görünüş"
+
+#~ msgid "Link"
+#~ msgstr "Bağlantı"

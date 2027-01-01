@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "遠端"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "螢幕 {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "另一部裝置"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "另一部電腦"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "另一部電腦可以看到此螢幕上的所有內容。取得控制權後，它也可以使用你的所有 App 和檔案。你可以隨時在選單列中停止分享。"
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "要允許「{name}」控制此螢幕嗎？"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "僅供檢視"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "遠端桌面"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "已開始管理者取用"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "已開始螢幕分享"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "「{name}」擁有管理者權限"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "「{name}」可以檢視和控制此螢幕"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "「{name}」可以檢視此螢幕"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "中斷「{name}」的連接"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "正在顯示螢幕"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "正在連接「{name}」…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "正在等待「{name}」上的核准…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "「{name}」正在顯示這部電腦的螢幕"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "正在等待「{name}」…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "停止在「{name}」上顯示"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "停止分享"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "正與 {count} 部裝置分享螢幕"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "螢幕分享"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "無法顯示螢幕"

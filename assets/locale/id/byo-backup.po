@@ -1,0 +1,252 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic belum diinstal."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "Versi restic yang diinstal terlalu lama. Diperlukan versi 0.17 atau yang lebih baru."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "Tidak ada cadangan di lokasi ini."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "Cadangan sedang digunakan oleh program lain."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "Kata sandi tidak cocok dengan cadangan ini."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "Ruang tidak cukup."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "Dihentikan."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "Item ini tidak ada dalam cadangan."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic gagal."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic gagal: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "kata sandi tidak dapat dibaca"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "Cadangan"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "Menghentikan…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "Menunggu “{name}”…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "Menyiapkan…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "Mencadangkan (langkah {number} dari {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "Mencadangkan…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "Menghapus cadangan lama…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "Memeriksa cadangan…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "Menunggu “{name}”"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” tidak tersambung."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "Menunggu jaringan"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "Menunggu jaringan yang tidak berkuota"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "Menunggu adaptor daya"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "Pencadangan otomatis mati."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "Pencadangan dijeda."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "Item Lain"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "Mencadangkan ke “{name}”"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "Perangkat Saya"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "Kata sandi cadangan tidak dapat dibaca."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "Tidak ada pencadangan ke “{name}” selama {count} hari"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "Tidak dapat mencadangkan ke “{name}”"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "{count} cadangan lama di “{name}” menghilang"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "Cadangan tersebut dihapus di sana. Selama 30 hari, cadangan dapat dipulihkan di perangkat yang menyimpannya."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "Cadangan tersebut dihapus oleh sesuatu selain Cadangan."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "Perangkat tidak ada lagi."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "Kata sandi hanya dapat dipilih sebelum pencadangan pertama disiapkan."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "Kata sandi tidak dapat disimpan: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "Folder tidak ada."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "Cadangan sudah disimpan ke “{name}”."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "Item tidak ada dalam cadangan."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "Memulihkan file"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "Memulihkan file Anda"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "Memulihkan “{name}”"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "Orang ini tidak tersambung dengan Anda."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "Sudah ada penyimpanan untuk “{name}”."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "Penyimpanan harus setidaknya 1 GB."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "Pencadangan"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "Cache"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "File dan Paket Build"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "Komponen yang Diunduh"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Game dari Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "Kontainer"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "Mesin Virtual"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "“{name}” tidak menawarkan penyimpanan untuk perangkat ini."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "“{name}” berisi cadangan yang berbeda dari yang diharapkan."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "Cadangan di “{name}” rusak."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "Kata sandi harus memiliki setidaknya {least} karakter."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "penyimpanan menjawab dengan status {status}"

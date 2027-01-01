@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "ใช้เซิร์ฟเวอร์บนคอมพิวเตอร์เครื่องนี้หรือไม่"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "ส่งสิ่งที่คุณพูดไปยัง {name} หรือไม่"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "ใช้บริการออนไลน์สำหรับการป้อนตามคำบอกหรือไม่"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "ป้อนที่อยู่ของเซิร์ฟเวอร์ที่รองรับ API การถอดเสียงของ OpenAI"
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "สิ่งที่คุณพูดจะถูกส่งไปยังเซิร์ฟเวอร์นี้ เซิร์ฟเวอร์ทำงานบนคอมพิวเตอร์เครื่องนี้ แต่อาจส่งเสียงที่บันทึกต่อให้ผู้อื่นได้"
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "ขณะที่คุณป้อนตามคำบอก เสียงของคุณที่บันทึกไว้จะถูกส่งไปยัง {name} ผ่านการเชื่อมต่อแบบเข้ารหัส โดยเป็นไปตามข้อกำหนดของผู้ให้บริการและอาจมีค่าใช้จ่าย ระบบจะไม่ส่งข้อมูลใดๆ เมื่อคุณไม่ได้ป้อนตามคำบอก"
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "ขณะที่คุณป้อนตามคำบอก เสียงของคุณที่บันทึกไว้จะถูกส่งไปยัง {name} โดยไม่เข้ารหัส ผู้อื่นในเครือข่ายจึงฟังได้ โดยเป็นไปตามข้อกำหนดของผู้ให้บริการและอาจมีค่าใช้จ่าย ระบบจะไม่ส่งข้อมูลใดๆ เมื่อคุณไม่ได้ป้อนตามคำบอก"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "ป้อนที่อยู่ของเซิร์ฟเวอร์ เช่น api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "ป้อนชื่อของโมเดล"
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "คีย์มีได้เฉพาะตัวอักษร ตัวเลข และสัญลักษณ์ โดยไม่มีช่องว่าง"
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "การป้อนตามคำบอกออนไลน์"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "เซิร์ฟเวอร์"
+
+#: services/dictation/src/consent.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "โมเดล"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "คีย์"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "มีคีย์จัดเก็บไว้แล้ว เว้นช่องว่างไว้เพื่อใช้คีย์เดิม"
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "คีย์จัดเก็บอยู่ในไฟล์บนคอมพิวเตอร์เครื่องนี้ที่คุณเท่านั้นอ่านได้"
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "เลิกอนุญาต"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "การป้อนตามคำบอก"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "ส่งไปยัง {who}"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "เริ่มตัวรู้จำเสียงพูดไม่ได้"
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "ตัวรู้จำเสียงพูดหยุดทำงานกะทันหัน"
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} ไม่ตอบสนอง"
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} ไม่ยอมรับคีย์ ตรวจสอบคีย์ในการตั้งค่าการป้อนตามคำบอก"
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} ไม่มีโมเดล “{model}”"
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} ไม่รับคำขอจากคุณเพิ่มในขณะนี้"
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} แจ้งว่า: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} ตอบกลับด้วยสถานะ {status}"
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "ต้องใช้ curl ซึ่งไม่ได้ติดตั้งไว้"
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "คำตอบของ {name} ไม่ใช่ข้อความจากเสียงที่บันทึก"
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "สิ่งที่คุณพูดจะถูกแปลงเป็นข้อความบนคอมพิวเตอร์เครื่องนี้ โดยไม่มีการบันทึกหรือส่งไปที่ใด"
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "สิ่งที่คุณพูดจะถูกส่งไปยัง {who} เพื่อแปลงเป็นข้อความ"
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "อนุญาตให้การป้อนตามคำบอกใช้ไมโครโฟนหรือไม่"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "ไม่พบตัวรู้จำเสียงพูด"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "จัดเก็บคีย์ไม่ได้: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "เอาคีย์ออกไม่ได้: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "การป้อนตามคำบอกไม่พร้อมใช้งาน"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "ไม่มีเสียงจากไมโครโฟน ตรวจสอบว่าเชื่อมต่ออยู่และไม่ได้ปิดเสียง"
+
+#. What was said is being written as text
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "กำลังเขียน…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "เลือกช่องข้อความ"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "กำลังเริ่ม…"
+
+#. The computer hears what someone says, for dictation
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "กำลังฟัง"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "เปิดโมเดลเสียงพูดไม่ได้"
+
+#~ msgid "Model"
+#~ msgstr "รุ่น"

@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "Arkiv"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "Redigera"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "Visa"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "Infoga"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "Format"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "Gå"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "Fönster"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "Hjälp"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "Verktyg"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Done"
+msgstr "Klar"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Save As…"
+msgstr "Spara som …"
+
+msgid "Save…"
+msgstr "Spara …"
+
+msgid "Don’t Save"
+msgstr "Spara inte"
+
+msgid "Don't Save"
+msgstr "Spara inte"
+
+msgid "Delete"
+msgstr "Radera"
+
+msgid "Delete…"
+msgstr "Radera …"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Remove…"
+msgstr "Ta bort …"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Add…"
+msgstr "Lägg till …"
+
+msgid "Create"
+msgstr "Skapa"
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "Skip"
+msgstr "Hoppa över"
+
+msgid "Try Again"
+msgstr "Försök igen"
+
+msgid "Allow"
+msgstr "Tillåt"
+
+msgid "Don’t Allow"
+msgstr "Tillåt inte"
+
+msgid "Don't Allow"
+msgstr "Tillåt inte"
+
+msgid "Allow Once"
+msgstr "Tillåt en gång"
+
+msgid "More Info"
+msgstr "Mer information"
+
+msgid "Restore Defaults"
+msgstr "Återställ förval"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Settings…"
+msgstr "Inställningar …"
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "Print"
+msgstr "Skriv ut"
+
+msgid "Print…"
+msgstr "Skriv ut …"
+
+msgid "Share"
+msgstr "Dela"
+
+msgid "Share…"
+msgstr "Dela …"
+
+msgid "Undo"
+msgstr "Ångra"
+
+msgid "Redo"
+msgstr "Gör om"
+
+msgid "Cut"
+msgstr "Klipp ut"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Paste"
+msgstr "Klistra in"
+
+msgid "Select All"
+msgstr "Markera allt"
+
+msgid "Quit"
+msgstr "Avsluta"
+
+msgid "Find"
+msgstr "Sök"
+
+msgid "Find…"
+msgstr "Sök …"
+
+msgid "Find Next"
+msgstr "Sök nästa"
+
+msgid "Find Previous"
+msgstr "Sök föregående"
+
+msgid "Replace"
+msgstr "Ersätt"
+
+msgid "Replace…"
+msgstr "Ersätt …"
+
+msgid "Replace All"
+msgstr "Ersätt alla"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Close Window"
+msgstr "Stäng fönster"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Open…"
+msgstr "Öppna …"
+
+msgid "Open With"
+msgstr "Öppna med"
+
+msgid "Open With…"
+msgstr "Öppna med …"
+
+#. To the page before
+msgid "Back"
+msgstr "Tillbaka"
+
+msgid "Forward"
+msgstr "Framåt"
+
+msgid "Next"
+msgstr "Nästa"
+
+msgid "Previous"
+msgstr "Föregående"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "Edit…"
+msgstr "Redigera …"
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Rename…"
+msgstr "Byt namn …"
+
+msgid "Duplicate"
+msgstr "Duplicera"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "Ny"
+
+msgid "New Window"
+msgstr "Nytt fönster"
+
+msgid "New Tab"
+msgstr "Ny flik"
+
+msgid "New Folder"
+msgstr "Ny mapp"
+
+msgid "Close Tab"
+msgstr "Stäng flik"
+
+msgid "Choose…"
+msgstr "Välj …"
+
+msgid "Change…"
+msgstr "Ändra …"
+
+msgid "Apply"
+msgstr "Verkställ"
+
+msgid "Reset"
+msgstr "Återställ"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "Rensa"
+
+msgid "Refresh"
+msgstr "Uppdatera"
+
+msgid "Reload"
+msgstr "Ladda om"
+
+msgid "Update"
+msgstr "Uppdatera"
+
+msgid "Install"
+msgstr "Installera"
+
+msgid "Install…"
+msgstr "Installera …"
+
+msgid "Uninstall"
+msgstr "Avinstallera"
+
+msgid "Download"
+msgstr "Hämta"
+
+msgid "Export…"
+msgstr "Exportera …"
+
+msgid "Import…"
+msgstr "Importera …"
+
+#. The verb
+msgid "Show"
+msgstr "Visa"
+
+msgid "Hide"
+msgstr "Göm"
+
+msgid "Show in Files"
+msgstr "Visa i Filer"
+
+msgid "Show Info"
+msgstr "Visa info"
+
+msgid "Move to Trash"
+msgstr "Flytta till papperskorgen"
+
+msgid "Zoom In"
+msgstr "Zooma in"
+
+msgid "Zoom Out"
+msgstr "Zooma ut"
+
+msgid "Actual Size"
+msgstr "Verklig storlek"
+
+msgid "Zoom to Fit"
+msgstr "Anpassa till fönstret"
+
+msgid "Enter Full Screen"
+msgstr "Använd helskärm"
+
+msgid "Exit Full Screen"
+msgstr "Avsluta helskärm"
+
+msgid "Customize Toolbar…"
+msgstr "Anpassa verktygsfältet …"
+
+msgid "Hide Sidebar"
+msgstr "Göm sidofältet"
+
+msgid "Show Sidebar"
+msgstr "Visa sidofältet"
+
+msgid "Play"
+msgstr "Spela upp"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Resume"
+msgstr "Återuppta"
+
+msgid "Stop"
+msgstr "Stoppa"
+
+msgid "Mute"
+msgstr "Stäng av ljudet"
+
+msgid "Connect"
+msgstr "Anslut"
+
+msgid "Connect…"
+msgstr "Anslut …"
+
+msgid "Disconnect"
+msgstr "Koppla från"
+
+msgid "Connecting…"
+msgstr "Ansluter …"
+
+msgid "Connected"
+msgstr "Ansluten"
+
+msgid "Not connected"
+msgstr "Inte ansluten"
+
+msgid "Loading…"
+msgstr "Läser in …"
+
+msgid "Waiting…"
+msgstr "Väntar …"
+
+msgid "Searching…"
+msgstr "Söker …"
+
+msgid "Paused"
+msgstr "Pausad"
+
+msgid "No Results"
+msgstr "Inga resultat"
+
+msgid "No results"
+msgstr "Inga resultat"
+
+msgid "Untitled"
+msgstr "Namnlös"
+
+#. No item is chosen
+msgid "None"
+msgstr "Ingen"
+
+#. Everything of a list
+msgid "All"
+msgstr "Alla"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "Övrigt"
+
+msgid "Unknown"
+msgstr "Okänd"
+
+msgid "Automatic"
+msgstr "Automatiskt"
+
+msgid "Default"
+msgstr "Förval"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "Anpassat"
+
+msgid "Custom…"
+msgstr "Anpassat …"
+
+#. A state
+msgid "On"
+msgstr "På"
+
+#. A state
+msgid "Off"
+msgstr "Av"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nej"
+
+msgid "Never"
+msgstr "Aldrig"
+
+msgid "Always"
+msgstr "Alltid"
+
+msgid "Today"
+msgstr "Idag"
+
+msgid "Yesterday"
+msgstr "Igår"
+
+msgid "Tomorrow"
+msgstr "Imorgon"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Size"
+msgstr "Storlek"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "Typ"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Time"
+msgstr "Tid"
+
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Details"
+msgstr "Detaljer"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Password"
+msgstr "Lösenord"
+
+msgid "Username"
+msgstr "Användarnamn"
+
+msgid "Email"
+msgstr "Mejl"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "Adress"
+
+msgid "Folder"
+msgstr "Mapp"
+
+#. A file, not the menu
+msgid "File"
+msgstr "Fil"
+
+msgid "Files"
+msgstr "Filer"
+
+msgid "Device"
+msgstr "Enhet"
+
+msgid "Devices"
+msgstr "Enheter"
+
+msgid "Computer"
+msgstr "Dator"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Color"
+msgstr "Färg"
+
+msgid "Font"
+msgstr "Typsnitt"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Region"
+msgstr "Region"
+
+msgid "General"
+msgstr "Allmänt"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Advanced"
+msgstr "Avancerat"
+
+msgid "Privacy"
+msgstr "Integritet"
+
+msgid "Notifications"
+msgstr "Notiser"
+
+msgid "Keyboard"
+msgstr "Tangentbord"
+
+#. The hardware
+msgid "Display"
+msgstr "Skärm"
+
+msgid "Sound"
+msgstr "Ljud"
+
+msgid "Network"
+msgstr "Nätverk"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Storage"
+msgstr "Lagring"
+
+#. RAM
+msgid "Memory"
+msgstr "Minne"
+
+msgid "Help"
+msgstr "Hjälp"
+
+msgid "Learn More"
+msgstr "Läs mer"
+
+msgid "Get Started"
+msgstr "Kom igång"
+
+msgid "Sign In"
+msgstr "Logga in"
+
+msgid "Sign In…"
+msgstr "Logga in …"
+
+msgid "Sign Out"
+msgstr "Logga ut"
+
+msgid "Turn On"
+msgstr "Slå på"
+
+msgid "Turn Off"
+msgstr "Stäng av"
+
+#. The side
+msgid "Left"
+msgstr "Vänster"
+
+#. The side
+msgid "Right"
+msgstr "Höger"
+
+msgid "Center"
+msgstr "Centrerat"
+
+#. The edge
+msgid "Top"
+msgstr "Överkant"
+
+msgid "Bottom"
+msgstr "Nederkant"
+
+msgid "Small"
+msgstr "Liten"
+
+msgid "Medium"
+msgstr "Medel"
+
+msgid "Large"
+msgstr "Stor"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "Ljust"
+
+msgid "Dark"
+msgstr "Mörkt"
+
+msgid "Desktop"
+msgstr "Skrivbord"
+
+msgid "Downloads"
+msgstr "Hämtade filer"
+
+msgid "Documents"
+msgstr "Dokument"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Videos"
+msgstr "Videor"
+
+#. The place
+msgid "Trash"
+msgstr "Papperskorg"
+
+msgid "Quick Look"
+msgstr "Överblick"
+
+#. The verb
+msgid "Send"
+msgstr "Skicka"
+
+msgid "Send…"
+msgstr "Skicka …"
+
+msgid "Receive"
+msgstr "Ta emot"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "Senaste"
+
+msgid "Favorites"
+msgstr "Favoriter"
+
+msgid "Sort By"
+msgstr "Sortera efter"
+
+msgid "View As"
+msgstr "Visa som"
+
+#. A way to show items
+msgid "List"
+msgstr "Lista"
+
+msgid "Grid"
+msgstr "Rutnät"
+
+msgid "Error"
+msgstr "Fel"
+
+msgid "Warning"
+msgstr "Varning"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "Kopierat"
+
+msgid "Move Up"
+msgstr "Flytta upp"
+
+msgid "Move Down"
+msgstr "Flytta ned"
+
+msgid "Rotate Left"
+msgstr "Rotera åt vänster"
+
+msgid "Rotate Right"
+msgstr "Rotera åt höger"
+
+msgid "Previous Tab"
+msgstr "Föregående flik"
+
+msgid "Next Tab"
+msgstr "Nästa flik"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "Fäst"
+
+msgid "Unpin"
+msgstr "Lossa"
+
+msgid "Preview"
+msgstr "Förhandsvisning"
+
+msgid "Options"
+msgstr "Alternativ"
+
+msgid "Not Now"
+msgstr "Inte nu"

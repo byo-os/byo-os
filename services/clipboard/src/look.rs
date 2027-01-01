@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::formats;
 use byo_kit::out::{clean, val};
 use byo_kit::page::{Page, Part};
+use byo_kit::{tr, trn};
 
 use crate::row::{Kind, Row};
 
@@ -139,7 +140,8 @@ pub fn preview(
                     file(&format!("{id}-{i}"), path, page);
                 }
                 if count > MOST_FILES {
-                    let more = format!("{} more", count - MOST_FILES);
+                    // Translators: Files that were copied
+                    let more = trn!("{count} more", "{count} more", count - MOST_FILES);
                     page.text(&format!("{id}-more"), &more, "text-xs text-fg-muted");
                 }
             });
@@ -173,7 +175,7 @@ pub fn preview(
             }
             page.view(&format!("{id}-lines"), "flex-1 min-w-0 flex-col", |page| {
                 let from = match row.app.as_str() {
-                    "" => "Unknown app",
+                    "" => tr!("Unknown app"),
                     app => app,
                 };
                 let class = "text-xs font-medium text-fg truncate w-full";
@@ -217,7 +219,7 @@ fn details(row: &Row, content: &Content, now: i64) -> String {
             parts.push(format!("{} × {}", content.width, content.height));
         }
         Kind::Color => parts.push(row.title.clone()),
-        Kind::Text if row.is_rich => parts.push("Formatted text".to_owned()),
+        Kind::Text if row.is_rich => parts.push(tr!("Formatted text").to_owned()),
         _ => {}
     }
     if row.kind != Kind::Files && row.kind != Kind::Color {

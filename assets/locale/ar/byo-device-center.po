@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "إضافة جهاز…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "إضافة شخص…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "الجهاز"
+
+#. The verb: shows the files of another device
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "فتح الملفات"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "فتح طرفية"
+
+#. The verb: shows the apps of another device
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "فتح التطبيقات"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "إظهار الشاشة"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "استخدام كلوحة تعقب ولوحة مفاتيح"
+
+#. Makes the other device play a sound so that it can be found
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "تشغيل الرنين"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "جهاز مفقود…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "هذا الجهاز"
+
+#. The state of a device
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "غير مؤكد"
+
+#. The state of a device that its owner can’t find
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "مفقود"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "أجهزتي"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "المشتركة معي"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "القريبة"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "الحساب…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "إضافة جهاز"

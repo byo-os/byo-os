@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "ชื่ออื่น: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "ชื่อเล่น"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "บริษัท"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "แผนก"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "ตำแหน่งงาน"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "วันเกิด: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "วันเกิดต้องอยู่ในรูปแบบ 1985-04-12 หรือ --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "รูปภาพนี้มีขนาดใหญ่เกินไป"
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "ไฟล์นี้ไม่ใช่รูปภาพที่รองรับ"
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "รายชื่อติดต่อ"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "ไม่มีรายชื่อติดต่อนี้"
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "รายชื่อติดต่อนี้ไม่มีรูปถ่าย"
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "อ่านรูปถ่ายไม่ได้"
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "ไม่มีสมุดที่อยู่ที่เปลี่ยนแปลงได้"
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "เลือกรายชื่อติดต่ออย่างน้อยสองรายการเพื่อผสาน"
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "ไม่มีกลุ่มนี้"
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "ไม่มีไฟล์นี้"
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "ไม่มีสมุดที่อยู่นี้"

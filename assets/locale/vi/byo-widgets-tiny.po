@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr "Trăng non"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr "Trăng lưỡi liềm đầu tháng"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr "Trăng thượng huyền"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr "Trăng khuyết đầu tháng"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr "Trăng tròn"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr "Trăng khuyết cuối tháng"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr "Trăng hạ huyền"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr "Trăng lưỡi liềm cuối tháng"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr "Chiếu sáng {share}"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] "Trăng tròn sau {count} ngày nữa"
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "Không có ảnh"
+
+#. Counts down a time and then rings
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "Hẹn giờ"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] "Hẹn giờ {count} phút đã kết thúc."
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr "Hết giờ"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr "Bắt đầu lại"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr "Nút {number, number}"
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr "phút"
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr "TỪ CỦA NGÀY"
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr "Tải một từ điển trong ứng dụng Từ điển để xem nghĩa của từ."

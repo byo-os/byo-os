@@ -1,0 +1,803 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "新建规则…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "应用更改"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "复原更改"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "搜索程序"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "新建规则"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "撤销和重做"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "复原"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "无响应"
+
+#. What was allowed and blocked recently
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "活动"
+
+#. The name of a page where one can try out which rule applies
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "测试"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "传入连接"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "应用连接"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "应用规则"
+
+#. The verb: hide a message
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "忽略"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "你的更改会在你允许后应用。"
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "正在等待确认…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "system.toml 中的“log-only”已打开。规则会接受检查并显示在“活动”中，但不会强制执行。"
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "不会阻止任何操作"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "下次正常启动后，你的规则会重新应用。此会话启动时使用了 --safe."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "你的规则已关闭"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "你的部分规则无法读取，因此未使用"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "无规则"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "无活动"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "规则阻止的操作会显示在此处。"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "没有“{query}”的结果"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "你的规则"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "你为配置文件“{name}”设定的规则"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "应用于使用此配置文件的所有程序"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "此程序的规则"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "来自 system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "配置文件“{name}”"
+
+#. The state of a program
+#: apps/rules/src/draw.rs
+msgid "Running"
+msgstr "正在运行"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "未运行"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "在 system.toml 中"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "按名称分配的配置文件：{names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "包含配置文件 {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "没有程序使用"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "由 {programs} 使用"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "列表中位置较高的规则优先。"
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "桌面依赖于此程序，因此你的规则无法拒绝其任何操作。"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Deny"
+msgstr "拒绝"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "适用于所有名为 {name} 的程序"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "对此程序无效"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "更多"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "为所有名为 {name} 的程序新建规则"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "所有名为 {name} 的程序的规则"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "为“{name}”新建规则"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "“{name}”的规则"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "为使用配置文件“{name}”的所有程序新建规则"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "使用配置文件“{name}”的所有程序的规则"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "已在运行的程序必须重新打开，此规则才会生效。"
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "仅适用于 {program}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "已允许"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "仅记录日志"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "已阻止"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "程序"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "操作"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "结果"
+
+#. Column: how often something has happened
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "次数"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "拒绝…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "允许…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "规则：{rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "显示规则"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "包含已允许的操作"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "显示决定某项操作的规则。包含你尚未应用的更改。"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "显示决定某项操作的规则。"
+
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr "测试"
+
+#. The program that gets a message, event or request
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "接收方"
+
+#. In an empty field: objects of any program
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "任意"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "使用 * 表示全部"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "编辑规则"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "规则"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "规则类型"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "防火墙"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "桌面协议"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr "正在运行"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "未运行"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "配置文件"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "无法读取规则"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "请从启动器或程序坞打开“防火墙”。从终端启动时，它未获准查看规则。"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "协调程序无响应。"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "无法载入规则"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "规则无法准确描述此操作。"
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "只有 system.toml 可以允许此操作。"
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "关闭前应用你的更改？"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "如果不应用，你对规则的更改将会丢失。"
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "不应用"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "无法运行测试"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "协调程序报告：{error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "请求权限"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "不允许"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "允许服务或端口"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "网络防火墙服务未运行。"
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "请从启动器或程序坞打开“防火墙”，然后重试。"
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "请输入服务名称，或类似 8080/tcp 的端口。"
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "移除 SSH 的规则？"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "你可能无法再从其他电脑连接到这台电脑。"
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "删除“{name}”？"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "删除“{program}”的规则？"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "下次需要时会再次询问你。"
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "无法进行更改"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "正在安装 {name}…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "防火墙不可用"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "无法载入防火墙的规则"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "由 {by} 管理"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "其他传入连接"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "用于未分配到其他区域的网络"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "默认区域"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "阻止所有传入连接"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "隐身模式"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "打开“系统设置”…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "应用"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "规则"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "在区域“{zone}”中允许"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "需要管理员密码。"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "无应用"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "允许服务或端口…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "适用于所有网络"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "在区域“{zone}”中"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "服务或端口"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh 或 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch 已关闭"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "打开 OpenSnitch 以控制应用的连接。"
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "退出 OpenSnitch 应用，即可在此处查看其连接和规则。"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch 已打开"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "其配置中包含另一台电脑的地址。"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch 由远程管理"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "无连接"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "应用建立的连接会显示在此处。"
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "你对连接询问的回答会显示在此处。"
+
+#: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "应用"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "服务器"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "始终拒绝"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "始终允许"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "无规则"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "任何应用"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "直到重新启动"
+
+#: apps/rules/src/network_draw.rs
+msgid "Remove the rule for “{app}”"
+msgstr "移除“{app}”的规则"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "允许所有操作，包括在其他应用中键入以及查看屏幕。"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "允许在密码解锁期间读取密码。"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "允许读取或模拟你的键入和点击。"
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "允许查看屏幕上的内容。"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "允许读取你复制的内容。"
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "允许启动、退出或更改其他程序。"
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "允许更改其他人可以连接到这台电脑上的哪些内容。"
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "适用于多个程序。"
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "桌面的某些部分可能会停止工作。"
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "创建对象"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "对象类型"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "查看对象"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "渲染对象"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "发送事件"
+
+#: apps/rules/src/words.rs
+msgctxt "program"
+msgid "Event"
+msgstr "事件"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "读取事件"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "发送请求"
+
+#. The kind of request that a program sends to another one
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "请求"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "回应请求"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "启动程序"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "退出程序"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "设定环境变量"
+
+#. An environment variable of a program
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "变量"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "全部"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {创建所有类型的对象} other {创建 {objects} 类型的对象}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {查看所有类型的对象} other {查看 {objects} 类型的对象}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {渲染所有类型的对象} other {渲染 {objects} 类型的对象}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "向{objects, select, all {所有类型} other { {objects} }}发送{names, select, all {所有事件} other { {names} 事件}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "读取{objects, select, all {所有类型} other { {objects} }}的{names, select, all {所有事件} other { {names} 事件}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "向{objects, select, all {所有类型} other { {objects} }}发送{names, select, all {所有请求} other { {names} 请求}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "回应{objects, select, all {所有类型} other { {objects} }}的{names, select, all {所有请求} other { {names} 请求}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {启动所有程序} other {启动 {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {退出所有程序} other {退出 {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {设定所有环境变量} other {设定 {objects}}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "{action}（在所有程序中）"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{action}（在 {programs} 中）"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "此规则无效：{error}。"
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "未允许这些更改"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "另一项更改正在等待确认。"
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "规则在此期间已更改。请检查你的更改，然后重新应用。"
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "无法写入包含你的规则的文件。"
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "更改需要确认，但 byo-permissions 未运行。"
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "无法应用更改"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "程序始终可以将此内容发送到自己的对象。"
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "由“设置”中的权限“{name}”决定。"
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "由 system.toml 为此程序设定的“{rule}”决定。"
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "由配置文件“{name}”中的“{rule}”决定。"
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "由你的规则“{rule}”决定。"
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "没有涵盖此操作的规则。"
+
+#~ msgid "Event"
+#~ msgstr "日程"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "“{app}”的规则"

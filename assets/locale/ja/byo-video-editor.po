@@ -1,0 +1,714 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "新規プロジェクト"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "プロジェクトを開く…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "プロジェクトを保存"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "プロジェクトを別名で保存…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "ビデオまたはオーディオを追加…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "オーディオのみを書き出す…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "最後に書き出したファイルを共有…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "再生ヘッドの位置で分割"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "先頭を再生ヘッドまでトリム"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "末尾を再生ヘッドまでトリム"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "クリップ"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "トリミング"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "左右反転"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "上下反転"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "見つからないファイルを探す…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "オーディオを追加…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "追加したオーディオを取り除く"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "元のオーディオ"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "再生"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "再生/一時停止"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "巻き戻し"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "早送り"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "前のフレーム"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "次のフレーム"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "前のカット"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "次のカット"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "先頭へ移動"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "最後へ移動"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "詳細を表示"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "自由"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "オリジナル"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9（ワイドスクリーン）"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16（縦向き）"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1（正方形）"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "ビデオエディター"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "書き出す"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "ビデオまたはオーディオを追加"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "クリップを削除"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "ファイルが移動、名称変更、または削除されたか、読み取れない可能性があります。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "プレビューを利用できません"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "書き出しはできる可能性があります。"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "オーディオのみ"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "ここの映像は黒です。"
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "探す…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "開いています…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "ビデオなし"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "ビデオをここにドロップ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "ビデオを切り分け、結合、トリミングしたり、ほかの形式に変換したりできます。元のファイルは変更されません。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "ビデオを追加…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height}ピクセル"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "アスペクト比"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "すべてのクリップに適用"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "トリミングを変更…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "トリミング…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "クリップのオーディオ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "音量"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "100%を超える音量は、書き出したファイルでのみ聞くことができます。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "オーディオトラック"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "フェードイン"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "フェードアウト"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "標準"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "プロジェクトのオーディオ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "オーディオを書き出す…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "ファイルを読み取り中…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "「{name}」を書き出しました（{size}）"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "「{name}」を書き出し中"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "このプロジェクトを保存しますか？"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "保存しないと編集内容は失われます。元のビデオは変更されません。"
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "約{size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "一部のクリップはHDRで、このバージョンのffmpegでは適切に変換できません（zscaleなし）。カラーが淡く見えます。"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "オプションを減らす"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "その他のオプション"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "オーディオのビットレート"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "形式"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "オリジナル"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "解像度"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "オリジナル"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "フレームレート"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "コーデック"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "目標"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "音質"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "ファイルのサイズ"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "利用可能な場合はハードウェアエンコードを使用"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "はるかに高速ですが、ファイルはやや大きくなります。"
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebMではOpusオーディオを使用します。"
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "高品質、見た目の劣化はほとんどなし"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "ウェブ向け、どこでも再生可能"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "最小のファイルサイズ"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "アニメーションGIF、音声なし"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "エンコードなし、高速で劣化なし"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264（最も高い互換性）"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC（約半分のサイズ）"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1（さらに小さいが低速）"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime（MOV）"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska（MKV）"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC（ロスレス）"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV（ロスレス）"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "元のファイルと同じ"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "書き出すものがありません。"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "異なるファイルのクリップを結合するにはエンコードが必要です。"
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "クリップのオーディオトラックが異なります。"
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "トリミング、回転、フェード、速度や音量の変更にはエンコードが必要です。"
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "追加したオーディオにはエンコードが必要です。"
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "このプロジェクトには映像がありません。代わりに「オーディオのみ」を選択してください。"
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "この形式はエンコードなしでは正確に切り分けられません。"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "回転したビデオのクリップを結合するにはエンコードが必要です。"
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "このビデオを切り分けられる位置を確認中です。"
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "すべてのカットは正確です。"
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "ビデオは{wanted}ではなく{there}から始まります（{much}秒{way, select, earlier {早い} other {遅い}}位置）。"
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "1つのクリップは{wanted}ではなく{there}から始まります（{much}秒{way, select, earlier {早い} other {遅い}}位置）。"
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count}個のクリップは、カットした位置からは始まりません。最初のクリップは{wanted}ではなく{there}から始まります（{much}秒{way, select, earlier {早い} other {遅い}}位置）。"
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "正確なカットにはエンコードが必要です。"
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "複数のクリップを結合するにはエンコードが必要です。"
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "フェード、速度や音量の変更にはエンコードが必要です。"
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "プロジェクトのオーディオがファイルのオーディオと異なります。"
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "このクリップにはオーディオがありません。"
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "{codec}に対応するオーディオ形式がありません。"
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "「{name}」はもうありません。"
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "一度に書き出せるクリップは{most}個までです。プロジェクトを分けて書き出してから、結合してください。"
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "このフォルダーの名前に、対応していない文字が含まれています。"
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "このオーディオに対応するファイル形式がありません。"
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "このプロジェクトにはオーディオがありません。"
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "このバージョンのffmpegには「{encoder}」が含まれていません。"
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{length}のビデオに{size} MBは小さすぎます。"
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "このファイルはプロジェクトで使用されています。別の名前を選択してください。"
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "このバージョンのffmpegは{codec}ビデオのエンコードに対応していません。"
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "適切なエンコーダーを利用できません。"
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "ファイルに書き込めません：{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "プロジェクトを保存できませんでした：{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "「{name}」を開けませんでした。{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "「{name}」を追加できませんでした。{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "ほか{count}個のファイルも失敗しました。"
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "ビデオ"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "ビデオとオーディオ"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "プロジェクトを開く"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "プロジェクト"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "オーディオを追加"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "オーディオ"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name}（編集済み）"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "「{name}」を探す"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "ffmpegを確認中…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "「{name}」を書き出しました"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "「{name}」を書き出せませんでした。{error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "書き出しに失敗しました"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "ほかのアプリを開けませんでした：{error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "このファイルにはビデオもオーディオもありません。"
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "長さが不明です。ファイルが不完全か、まだ収録中の可能性があります。"
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "トラック{number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "このプロジェクトは新しいバージョンの「ビデオエディター」で作成されました。"
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "「ビデオエディター」のプロジェクトではありません。"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpegがインストールされていません"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "Homebrewのバージョンをインストールしてください：brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "一部のLinuxディストリビューションではこれが省かれています。RPM Fusion（Fedora）とPackman（openSUSE）のバージョンには含まれています。"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpegはインストールされていますが、動作していません。インストールし直してください。"
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "ffmpegを起動できませんでした：{error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "ファイルが見つかりません。"
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "ファイルの読み取りに時間がかかりすぎました。"
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "ディスクに空き領域がありません。"
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "いずれかのファイルを読み書きする権限がありません。"
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "このバージョンのffmpegは対応していません。"
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "いずれかのファイルが壊れているか、不完全です。"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpegからの報告：{error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpegがエラーメッセージなしで失敗しました。"
+
+#~ msgid "Free"
+#~ msgstr "空き"
+
+#~ msgid "Original"
+#~ msgstr "オリジナル"
+
+#~ msgid "Normal"
+#~ msgstr "標準"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count}個のクリップは、指定した位置より早く始まります。最初のクリップは{wanted}ではなく{there}から始まります（{much}秒{way, select, earlier {早い} other {遅い}}位置）。"

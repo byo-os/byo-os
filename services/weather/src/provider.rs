@@ -7,6 +7,7 @@ use serde_json::Value;
 
 use crate::forecast::{Forecast, Moment, Period};
 use crate::place::At;
+use byo_kit::tr;
 
 pub trait Provider: Sync {
     /// What the setting calls it
@@ -55,7 +56,7 @@ impl Provider for MetNorway {
 
     fn credit(&self) -> [&'static str; 4] {
         [
-            "Weather data from MET Norway",
+            tr!("Weather data from MET Norway"),
             "https://www.met.no/en",
             "CC BY 4.0",
             "https://creativecommons.org/licenses/by/4.0/",

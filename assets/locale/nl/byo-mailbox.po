@@ -1,0 +1,823 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "Het concept kon niet worden geopend"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "Dit bericht is al verstuurd"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "Mail probeert het opnieuw aan de map ‘Verzonden’ toe te voegen."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "Het concept kon niet worden bewaard"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "De mailservice is niet actief. Wijzigingen worden bewaard zodra de service beschikbaar is."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "Wijzigingen konden niet worden bewaard. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "Voer minstens één ontvanger in."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "Versturen…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "‘{subject}’ versturen…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "Maak versturen ongedaan"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "Het bericht kon niet worden verstuurd"
+
+#. The verb, on a button: attach files to a message
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "Voeg bijlage toe"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "Nieuw bericht"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "Haal nieuwe mail op"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "Bewaar bijlagen…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "Voeg account toe…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "Accounts"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "Leeg map"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "Zoek op server"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "Bericht"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "Wijzig concept"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "Antwoord"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "Antwoord allen"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Stuur door"
+
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "Gelezen"
+
+#: apps/mail/src/draw.rs
+msgctxt "message"
+msgid "Flagged"
+msgstr "Met vlag"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Vat samen"
+
+#. The verb: moves messages to the archive
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "Archiveer"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Junk"
+msgstr "Spam"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "Geen spam"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "Verplaats naar"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Groepeer op gesprek"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "Alleen ongelezen"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "Laad afbeeldingen"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "Toon als platte tekst"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "Toon alle ontvangers"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "Laad bericht opnieuw"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "Mappen"
+
+#. The verb: mark a message with a flag
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "Voeg vlag toe"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "Antwoorden en doorsturen"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "Archiveren en verwijderen"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "Alle inkomend"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "Inkomend"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Met vlag"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "Concepten"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "Uitgaand"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "offline"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "inloggen vereist"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "Wachtwoord…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "niet beveiligd"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "Bekijk…"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "vergrendeld"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "Ontgrendel"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "Resultaten op server"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "Resultaten"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "Toon alles"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "De mailservice is niet actief, of Mail heeft geen toestemming om deze te gebruiken."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "Geen accounts"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "Geen ongelezen berichten"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "Geen berichten"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "Geen ontvangers"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "Aan: {people}"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr "Gelezen"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Unread"
+msgstr "Ongelezen"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "Geen onderwerp"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "Wacht op verzending"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "Geen bericht geselecteerd"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} bericht"
+msgstr[1] "{count} berichten"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Markeer als ongelezen"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "Markeer als gelezen"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "Dit bericht kon niet worden verstuurd. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "Wacht op verzending. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "Annuleer en wijzig"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Cc: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "Toon minder"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "De naam van de afzender lijkt op een e-mailadres, maar dit bericht is verstuurd vanaf {address}."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "Het adres {address} bevat tekens die op andere lijken. De afzender is mogelijk niet wie je denkt."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "Antwoorden gaan naar een ander domein dan dat van de afzender."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "Dit bericht is versleuteld en kan niet worden weergegeven."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "{count} externe afbeelding is niet geladen. Door deze te laden kan de afzender zien dat je dit bericht leest."
+msgstr[1] "{count} externe afbeeldingen zijn niet geladen. Door ze te laden kan de afzender zien dat je dit bericht leest."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "Bewaar alles…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, kan als programma worden uitgevoerd"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "Hiermee wordt mail van deze computer en van de server verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "Deze link openen?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "Dit adres bevat ongebruikelijke tekens. Mogelijk wordt een website nagebootst die je kent."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "Deze website is niet versleuteld. Anderen op het netwerk kunnen lezen wat je invoert."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "Bewaar concept"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "Voeg bestanden toe…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "Verwijder concept"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Opgemaakte tekst"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "Vet"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "Cursief"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "Onderstrepen"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "Lijst met opsommingstekens"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "Genummerde lijst"
+
+#. A paragraph style for text that someone else has written
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "Citaat"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "Voeg link toe…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "Verwijder link"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Toon cc en bcc"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "Voeg bestanden toe"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "Voeg link toe"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "Tekststijl"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "Lijsten"
+
+#. The name of a group of buttons that put something into an email
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "Voeg in"
+
+#. The people who get an email
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "Aan"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Cc"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Bcc"
+
+#. The subject line of an email
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "Onderwerp"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Cc, bcc"
+
+#. Who sends an email, in front of the address
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "Van"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "Bijlage toevoegen…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "Linkadres"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "{count} bericht verwijderd"
+msgstr[1] "{count} berichten verwijderd"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "{count} bericht gearchiveerd"
+msgstr[1] "{count} berichten gearchiveerd"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "{count} bericht verplaatst"
+msgstr[1] "{count} berichten verplaatst"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "{count} bericht naar Spam verplaatst"
+msgstr[1] "{count} berichten naar Spam verplaatst"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "{count} bericht naar Inkomend verplaatst"
+msgstr[1] "{count} berichten naar Inkomend verplaatst"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "Het bericht is hier nog niet"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "Mail op dit apparaat heeft het mogelijk nog niet ontvangen of heeft het account niet."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "Kan niet zoeken op de server"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "Geen enkele app kan dit onderdeel openen, of Mail heeft geen toestemming om andere apps te openen."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Dit onderdeel kon niet worden geopend"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "Het is te lang."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "Schrijfhulp staat uit in Instellingen."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "De service voor Schrijfhulp is niet actief, of Mail heeft geen toestemming om deze te gebruiken."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "Het bericht kon niet worden samengevat"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "De bijlage kon niet worden geopend"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "De bijlage kon niet worden bewaard"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "Het bestand kon niet als bijlage worden toegevoegd"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "De handeling kon niet worden voltooid"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "Dit bericht verwijderen?"
+msgstr[1] "Deze {count} berichten verwijderen?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "Deze link kan niet worden geopend"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "Deze leidt niet naar een website."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "De service die bestanden en links opent, is niet actief."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "Bewaar hier"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "Kan geen verbinding maken met de server"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "Het bericht in deze map verwijderen?"
+msgstr[1] "Alle {count} berichten in deze map verwijderen?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "Elke minuut"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "Elke 5 minuten"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "Elke 15 minuten"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Elke 30 minuten"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "Elk uur"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 seconden"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 seconden"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 seconden"
+
+#. An option in the settings: ask each time
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "Vraag"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "Controleer op nieuwe mail"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "Voor servers die nieuwe mail niet zelf melden"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "Meldingen voor nieuwe mail"
+
+#. A heading above settings for reading mail
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "Lezen"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Groepeer op gesprek"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "Laad externe afbeeldingen"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "Afzenders kunnen zien wanneer je hun berichten leest"
+
+#. Settings for writing messages
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "Opstellen"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "Bedenktijd bij versturen"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "Geen (alleen op deze computer)"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "Account"
+
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "Ongewijzigd"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "Versleuteling"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "Voeg account toe"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "Controleer de servers"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "De identiteit van de server kan niet worden geverifieerd"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "Dit account verwijderen?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "Voer het wachtwoord voor {address} in. Het wordt bewaard in Wachtwoorden."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "Verwijderen…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "Vertrouw toch"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "Mail zoekt de servers op met het deel van je adres na de ‘@’. Je kunt ze controleren voordat je wachtwoord wordt verstuurd."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "Zichtbaar voor ontvangers"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "E-mailadres"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "Dit zijn de bekende servers van deze aanbieder."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "De aanbieder vermeldt deze servers."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "Het domein vermeldt deze servers."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "Voor dit adres zijn geen servers vermeld. Dit is een gok, dus controleer ze zorgvuldig."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "Vraag je aanbieder welke servers je moet invoeren."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} Je wachtwoord wordt naar deze servers gestuurd."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "Open {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "Inkomende mail"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "Uitgaande mail"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "Zonder versleuteling kan iedereen op het netwerk je mail en wachtwoord lezen. Dit is alleen toegestaan voor een server op deze computer."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "Het certificaat van {server} wordt door deze computer niet vertrouwd. Mogelijk onderschept iemand de verbinding en krijgt die zo je wachtwoord in handen. Ga alleen door als dit je eigen server is en dit de vingerafdruk ervan is (SHA-256):"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "Je hebt eerder een ander certificaat vertrouwd. Ga niet door, tenzij je weet dat het is vervangen."
+
+#. The text at the end of each email
+#: apps/mail/src/setup.rs
+msgctxt "mail"
+msgid "Signature"
+msgstr "Handtekening"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "Accountnaam"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "Mail van {address} wordt van deze computer verwijderd, ook wijzigingen die de server nog niet hebben bereikt. Mail op de server blijft behouden."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "Verwijder ook het bewaarde wachtwoord"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "Met vlag"
+
+#~ msgid "Junk"
+#~ msgstr "Spam"
+
+#~ msgid "Unread"
+#~ msgstr "Ongelezen"
+
+#~ msgid "Signature"
+#~ msgstr "Handtekening"

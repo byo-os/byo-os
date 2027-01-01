@@ -1,0 +1,306 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/capture/src/draw.rs
+msgid "Capture Entire Screen"
+msgstr "擷取整個螢幕"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Window"
+msgstr "擷取所選視窗"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Portion"
+msgstr "擷取所選部分"
+
+#: services/capture/src/draw.rs
+msgid "Record Entire Screen"
+msgstr "錄製整個螢幕"
+
+#: services/capture/src/draw.rs
+msgid "Record Selected Portion"
+msgstr "錄製所選部分"
+
+#: services/capture/src/draw.rs
+msgid "Manage Components…"
+msgstr "管理元件…"
+
+#. A button that starts recording a video of the screen
+#: services/capture/src/draw.rs
+msgid "Record"
+msgstr "錄製"
+
+#. The verb, on a button: take a picture of the screen
+#: services/capture/src/draw.rs
+msgid "Capture"
+msgstr "擷取"
+
+#: services/capture/src/draw.rs
+msgid "Capture in {seconds} s"
+msgstr "{seconds} 秒後擷取"
+
+#: services/capture/src/draw.rs
+msgid "Save To"
+msgstr "儲存到"
+
+#: services/capture/src/draw.rs
+msgid "Clipboard"
+msgstr "剪貼簿"
+
+#: services/capture/src/draw.rs
+msgid "Other Folder…"
+msgstr "其他資料夾…"
+
+#. Waits some seconds before the picture is taken
+#: services/capture/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "計時器"
+
+#: services/capture/src/draw.rs
+msgid "5 Seconds"
+msgstr "5 秒"
+
+#: services/capture/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 秒"
+
+#: services/capture/src/draw.rs
+msgid "Microphone"
+msgstr "麥克風"
+
+#: services/capture/src/draw.rs
+msgid "Default Microphone"
+msgstr "預設麥克風"
+
+#: services/capture/src/draw.rs
+msgid "Record Computer Audio"
+msgstr "錄製電腦音訊"
+
+#: services/capture/src/draw.rs
+msgid "Show Pointer"
+msgstr "顯示指標"
+
+#: services/capture/src/draw.rs
+msgid "Include Window Shadows"
+msgstr "包含視窗陰影"
+
+#: services/capture/src/draw.rs
+msgid "Show Floating Thumbnail"
+msgstr "顯示浮動縮圖"
+
+#: services/capture/src/draw.rs
+#: services/capture/src/main.rs
+msgid "Stop Recording"
+msgstr "停止錄製"
+
+#: services/capture/src/draw.rs
+msgid "Discard Recording"
+msgstr "捨棄錄製項目"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "無法啟動 ffmpeg：{error}"
+
+#: services/capture/src/encoder.rs
+msgid "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+msgstr "已安裝的 ffmpeg 版本無法編碼 H.264 或 MPEG-4"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg doesn’t accept input"
+msgstr "ffmpeg 不接受輸入"
+
+#: services/capture/src/encoder.rs
+#: services/capture/src/record.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "無法儲存影片：{error}"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be saved: {error}"
+msgstr "無法儲存截圖：{error}"
+
+#: services/capture/src/main.rs
+msgid "Screenshot"
+msgstr "截圖"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be taken"
+msgstr "無法截圖"
+
+#: services/capture/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "沒有安裝可以打開此檔案的 App"
+
+#: services/capture/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "無法打開「檔案」"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be copied"
+msgstr "無法複製截圖"
+
+#: services/capture/src/main.rs
+msgid "The file couldn’t be moved to the Trash"
+msgstr "無法將檔案丟到垃圾桶"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be copied"
+msgstr "無法複製錄製項目"
+
+#: services/capture/src/main.rs
+msgid "A recording is already in progress"
+msgstr "已在錄製"
+
+#: services/capture/src/main.rs
+msgid "Stop it before you start a new one."
+msgstr "請先停止，再開始新的錄製。"
+
+#: services/capture/src/main.rs
+msgid "Screen recording"
+msgstr "螢幕錄影"
+
+#: services/capture/src/main.rs
+msgid "The screen can’t be recorded"
+msgstr "無法錄製螢幕"
+
+#: services/capture/src/main.rs
+msgid "The recording was stopped"
+msgstr "錄製已停止"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be saved"
+msgstr "無法儲存錄製項目"
+
+#: services/capture/src/main.rs
+msgid "Recording Paused"
+msgstr "錄製已暫停"
+
+#: services/capture/src/main.rs
+msgid "A program sees what is on the screen"
+msgstr "有程式正在查看螢幕上的內容"
+
+#: services/capture/src/main.rs
+msgid "Choose a Folder for Screenshots and Recordings"
+msgstr "選擇截圖和錄製項目的資料夾"
+
+#: services/capture/src/main.rs
+msgid "“{name}” contains everything up to the interruption."
+msgstr "「{name}」包含中斷前的所有內容。"
+
+#: services/capture/src/main.rs
+msgid "Screen recording recovered"
+msgstr "已復原螢幕錄影"
+
+#: services/capture/src/main.rs
+msgid "Saving screen recording"
+msgstr "正在儲存螢幕錄影"
+
+#: services/capture/src/names.rs
+msgid "{what} {date} at {time}"
+msgstr "{what} {date} {time}"
+
+#: services/capture/src/picture.rs
+msgid "The screen is locked"
+msgstr "螢幕已鎖定"
+
+#: services/capture/src/picture.rs
+msgid "The window is no longer open"
+msgstr "視窗已關閉"
+
+#: services/capture/src/picture.rs
+msgid "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+msgstr "不允許 byo-capture 擷取螢幕。它需要「screen」描述檔。"
+
+#: services/capture/src/picture.rs
+#: services/capture/src/record.rs
+msgid "The screen couldn’t be captured: {error}"
+msgstr "無法擷取螢幕：{error}"
+
+#: services/capture/src/picture.rs
+msgid "The screen couldn’t be captured: invalid response"
+msgstr "無法擷取螢幕：回應無效"
+
+#: services/capture/src/picture.rs
+msgid "the image is incomplete"
+msgstr "影像不完整"
+
+#: services/capture/src/record.rs
+#: services/capture/src/videos.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "無法寫入「{folder}」：{error}"
+
+#: services/capture/src/record.rs
+msgid "The recording ended early. {error}"
+msgstr "錄影提早結束。{error}"
+
+#: services/capture/src/record.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "已停止錄製聲音。{why}"
+
+#: services/capture/src/record.rs
+msgid "Computer audio isn’t being recorded."
+msgstr "未錄製電腦音訊。"
+
+#: services/capture/src/record.rs
+msgid "The microphone isn’t being recorded."
+msgstr "未錄製麥克風。"
+
+#: services/capture/src/sound.rs
+msgid "macOS asks only once whether the app that started this one, such as Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > Microphone."
+msgstr "macOS 只會詢問一次，是否允許啟動此 App 的 App（例如「終端機」）使用麥克風。你可以在「系統設定」>「隱私權與安全性」>「麥克風」中更改。"
+
+#: services/capture/src/sound.rs
+msgid "No microphone found. Connect one and try again."
+msgstr "找不到麥克風。請連接麥克風，然後再試一次。"
+
+#: services/capture/src/sound.rs
+msgid "Computer audio"
+msgstr "電腦音訊"
+
+#: services/capture/src/sound.rs
+msgid "The microphone"
+msgstr "麥克風"
+
+#: services/capture/src/sound.rs
+msgid "{what} is no longer available"
+msgstr "{what}已無法使用"
+
+#: services/capture/src/sound.rs
+msgid "{what} can’t be recorded. Sound may not be working on this computer."
+msgstr "無法錄製{what}。這部電腦的聲音可能無法運作。"
+
+#: services/capture/src/sound.rs
+msgid "This input device is no longer available"
+msgstr "此輸入裝置已無法使用"
+
+#: services/capture/src/sound.rs
+msgid "Recording computer audio requires PipeWire"
+msgstr "錄製電腦音訊需要 PipeWire"
+
+#: services/capture/src/sound.rs
+msgid "This input device can’t be used: {error}"
+msgstr "無法使用此輸入裝置：{error}"
+
+#: services/capture/src/sound.rs
+msgid "The audio format {format} isn’t supported"
+msgstr "不支援音訊格式 {format}"
+
+#: services/capture/src/sound.rs
+msgid "The microphone isn’t responding"
+msgstr "麥克風沒有回應"
+
+#: services/capture/src/sound.rs
+msgid "Sound isn’t available because PipeWire isn’t running"
+msgstr "無法使用聲音，因為 PipeWire 未執行"
+
+#: services/capture/src/sound.rs
+msgid "PipeWire couldn’t start recording: {error}"
+msgstr "PipeWire 無法開始錄製：{error}"
+
+#~ msgid "Timer"
+#~ msgstr "計時器"

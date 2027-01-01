@@ -50,6 +50,9 @@ widget = "count"
 
 `service` is like `app`, for a daemon in `system.toml`.
 
+The names and what they are about are in English here. Ours are translated in `assets/locale/<language>/widgets.po`, where `byo-strings update` puts them. If someone
+chooses another language, or another way to write times and numbers, all providers are asked again.
+
 | Size | Cells of 4 columns | About, in px |
 |---|---|---|
 | `mini` | 2 × 1 | 142 × 65 |

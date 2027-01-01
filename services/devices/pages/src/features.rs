@@ -7,6 +7,7 @@ use jiff::tz::TimeZone;
 use serde_json::Value;
 
 use crate::model::{Group, Model, OWN};
+use byo_kit::{tr, tr_later};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Allow {
@@ -41,10 +42,11 @@ impl Allow {
 
     fn label(self) -> &'static str {
         match self {
-            Always => "Always",
-            Once => "Ask the first time",
-            Ask => "Ask",
-            Never => "Never",
+            Always => tr!("Always"),
+            Once => tr!("Ask the first time"),
+            // Translators: An option in the settings: ask each time
+            Ask => tr!("Ask"),
+            Never => tr!("Never"),
         }
     }
 
@@ -97,155 +99,157 @@ const fn strong(feature: Feature) -> Feature {
 /// They are together as people think of them, not as programs do it.
 pub static SECTIONS: [(&str, &[Feature]); 4] = [
     (
-        "Everyday",
+        // Translators: Heading: things for everyday life
+        tr_later!("Everyday"),
         &[
             feature(
                 "presence",
-                "See when I’m online",
+                tr_later!("See when I’m online"),
                 "",
                 [Always, Always, Always],
-                "Saw that you’re online",
+                tr_later!("Saw that you’re online"),
             ),
             feature(
                 "send",
-                "Send me files, links, and text",
+                tr_later!("Send me files, links, and text"),
                 "",
                 [Always, Ask, Ask],
-                "Sent you something",
+                tr_later!("Sent you something"),
             ),
             feature(
                 "chat",
-                "Send me messages",
+                tr_later!("Send me messages"),
                 "",
                 [Always, Always, Always],
-                "Sent you a message",
+                tr_later!("Sent you a message"),
             ),
             feature(
                 "clipboard",
-                "Shared clipboard",
-                "Passwords are never shared.",
+                tr_later!("Shared clipboard"),
+                tr_later!("Passwords are never shared."),
                 [Always, Never, Never],
-                "Used the clipboard",
+                tr_later!("Used the clipboard"),
             ),
             feature(
                 "continue",
-                "Continue on other devices",
-                "What you are working on can be continued on them.",
+                tr_later!("Continue on other devices"),
+                tr_later!("What you are working on can be continued on them."),
                 [Always, Never, Never],
-                "Continued in an app",
+                tr_later!("Continued in an app"),
             ),
             feature(
                 "notifications",
-                "Show and answer my notifications",
+                tr_later!("Show and answer my notifications"),
                 "",
                 [Once, Never, Never],
-                "Showed notifications",
+                tr_later!("Showed notifications"),
             ),
             feature(
                 "settings",
-                "Synchronize settings and themes",
+                tr_later!("Synchronize settings and themes"),
                 "",
                 [Always, Never, Never],
-                "Synchronized settings",
+                tr_later!("Synchronized settings"),
             ),
         ],
     ),
     (
-        "Files and printing",
+        tr_later!("Files and printing"),
         &[
             feature(
                 "shares",
-                "Open shared folders",
-                "Only folders that you share with them",
+                tr_later!("Open shared folders"),
+                tr_later!("Only folders that you share with them"),
                 [Always, Always, Always],
-                "Opened a shared folder",
+                tr_later!("Opened a shared folder"),
             ),
             feature(
                 "sync",
-                "Keep shared folders on their devices",
-                "Only folders that you share with them",
+                tr_later!("Keep shared folders on their devices"),
+                tr_later!("Only folders that you share with them"),
                 [Always, Always, Always],
-                "Updated a copy of a shared folder",
+                tr_later!("Updated a copy of a shared folder"),
             ),
             feature(
                 "print",
-                "Use my printers",
+                tr_later!("Use my printers"),
                 "",
                 [Always, Always, Ask],
-                "Printed",
+                // Translators: What a device has done here: “Printed”, in a list of what happened
+                tr_later!("Printed"),
             ),
             feature(
                 "store",
-                "Keep encrypted backups here",
-                "You can’t see what is in them.",
+                tr_later!("Keep encrypted backups here"),
+                tr_later!("You can’t see what is in them."),
                 [Always, Ask, Ask],
-                "Stored a backup",
+                tr_later!("Stored a backup"),
             ),
             feature(
                 "search",
-                "Search my files",
+                tr_later!("Search my files"),
                 "",
                 [Once, Never, Never],
-                "Searched your files",
+                tr_later!("Searched your files"),
             ),
         ],
     ),
     (
-        "Sound and video",
+        tr_later!("Sound and video"),
         &[
             feature(
                 "media",
-                "See and control what is playing",
+                tr_later!("See and control what is playing"),
                 "",
                 [Always, Ask, Never],
-                "Controlled what is playing",
+                tr_later!("Controlled what is playing"),
             ),
             feature(
                 "play",
-                "Play sound and videos here",
+                tr_later!("Play sound and videos here"),
                 "",
                 [Always, Ask, Ask],
-                "Played something here",
+                tr_later!("Played something here"),
             ),
         ],
     ),
     (
-        "Screen and control",
+        tr_later!("Screen and control"),
         &[
             feature(
                 "screen",
-                "See my screen",
+                tr_later!("See my screen"),
                 "",
                 [Once, Ask, Ask],
-                "Saw your screen",
+                tr_later!("Saw your screen"),
             ),
             strong(feature(
                 "control",
-                "Control the pointer and keyboard",
+                tr_later!("Control the pointer and keyboard"),
                 "",
                 [Once, Ask, Ask],
-                "Controlled the pointer and keyboard",
+                tr_later!("Controlled the pointer and keyboard"),
             )),
             feature(
                 "app",
-                "Use an app together with me",
+                tr_later!("Use an app together with me"),
                 "",
                 [Always, Ask, Ask],
-                "Used an app with you",
+                tr_later!("Used an app with you"),
             ),
             strong(feature(
                 "shell",
-                "Use the terminal, apps, and all files",
-                "This allows everything that you can do yourself.",
+                tr_later!("Use the terminal, apps, and all files"),
+                tr_later!("This allows everything that you can do yourself."),
                 [Once, Never, Never],
-                "Used the terminal, apps, or files",
+                tr_later!("Used the terminal, apps, or files"),
             )),
             strong(feature(
                 "agents",
-                "Use my agents",
+                tr_later!("Use my agents"),
                 "",
                 [Once, Never, Never],
-                "Used an agent",
+                tr_later!("Used an agent"),
             )),
         ],
     ),
@@ -316,7 +320,9 @@ impl Grant {
 
     /// What the menu has. The default is always the first, and says what it is.
     pub fn options(&self) -> String {
-        let mut options = format!("default={} (default)", self.usual.label());
+        // Translators: {answer} is what counts if nobody chooses anything, such as “Ask”.
+        let usual = tr!("{answer} (default)", answer = self.usual.label());
+        let mut options = format!("default={usual}");
         for answer in [Always, Once, Ask, Never] {
             let is_present = self.is_chosen && self.answer == answer;
             // It is confusing next to “Ask”, so it is only there where it is usual.

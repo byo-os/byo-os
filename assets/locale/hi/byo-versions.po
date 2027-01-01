@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "यह फ़ाइल नहीं है।"
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "अज्ञात लेखक"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – संस्करण"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "संस्करण"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "संस्करण ब्राउज़ करें"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "कॉपी रीस्टोर करें"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "रीस्टोर करें"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "सिर्फ़ पिछला {count} संस्करण दिखाया गया है।"
+msgstr[1] "सिर्फ़ पिछले {count} संस्करण दिखाए गए हैं।"
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "मौजूदा संस्करण"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "कमिट नहीं किया गया"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "कोई वर्णन नहीं"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "“{name}” से नाम बदला गया"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state}, पहले “{name}”"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "सामग्री में कोई बदलाव नहीं"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "इस फ़ाइल के बदलाव नहीं दिखाए जा सकते।"
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "इस संस्करण में फ़ाइल डिलीट की गई थी।"
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "इस फ़ोल्डर के सभी आइटम नए हैं।"
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "पिछले कमिट के बाद के बदलाव"
+
+#. A noun: what was changed in a file
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "बदलाव"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "पंक्ति {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "{count} और पंक्ति नहीं दिखाई गई है"
+msgstr[1] "{count} और पंक्तियाँ नहीं दिखाई गई हैं"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "कुछ नहीं चुना गया"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "कोई बदलाव नहीं"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "“{name}” के सभी बदलाव कमिट किए जा चुके हैं।"
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "कोई संस्करण नहीं"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "“{name}” को अभी तक कमिट नहीं किया गया है।"
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "संस्करण उपलब्ध नहीं हैं"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "इस बीच फ़ाइल बदल गई है। फिर से कोशिश करें।"
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "आपको यह फ़ोल्डर बदलने की अनुमति नहीं है।"
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "यह डिस्क सिर्फ़ पढ़ने के लिए है।"
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "डिस्क में पर्याप्त जगह नहीं है।"
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "फ़ोल्डर अब मौजूद नहीं है।"
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "फ़ाइल सेव नहीं की जा सकती: {error}"
+
+#. The state of a file that differs from the last version
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "बदला गया"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "ट्रैक नहीं किया जाता"
+
+#. The state of a file
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "नाम बदला गया"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Deleted"
+msgstr "डिलीट की गई"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Added"
+msgstr "जोड़ी गई"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "विरोध"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "यह आइटम संस्करण नियंत्रण में नहीं है।"
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} इंस्टॉल नहीं है।"
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "{app} {version} या बाद का ज़रूरी है।"
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "यह फ़ोल्डर किसी दूसरे यूज़र का है, इसलिए Git इस पर भरोसा नहीं करता।"
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "संस्करण इतिहास लोड होने में बहुत ज़्यादा समय लग रहा है।"
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "यह संस्करण दिखाने के लिए बहुत बड़ा है।"
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "इस संस्करण की सामग्री इस कंप्यूटर पर नहीं, एक सर्वर पर है।"
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "संस्करण इतिहास नहीं पढ़ा जा सकता।"
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "“{name}” को किसी पुराने संस्करण से बदलें?"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "मौजूदा संस्करण की जगह {day} का {author} का संस्करण आ जाएगा, और मौजूदा संस्करण के कमिट न किए गए बदलाव खो जाएँगे। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "मौजूदा संस्करण की जगह {day} का {author} का संस्करण आ जाएगा। मौजूदा संस्करण इतिहास में बना रहता है।"
+
+#. The file is as it was in an older version
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "रीस्टोर किया गया"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "“{name}” के रूप में सेव किया गया"
+
+#~ msgid "Deleted"
+#~ msgstr "डिलीट किए गए"
+
+#~ msgid "Added"
+#~ msgstr "जोड़ा गया"

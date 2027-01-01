@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "Скопировать кодовую точку"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "Скопировать для HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "Скопировать имя"
+
+#. Adds this to the favorites, or removes it
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "В избранном"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "Показать в блоке"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "Кодовая точка"
+
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Block"
+msgstr "Блок"
+
+#. A writing system, such as Latin or Arabic
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "Письменность"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "Категория"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "Версия эмодзи"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "Экранированная запись"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "Таблица символов"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "Сведения"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "Эмодзи"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "Символы"
+
+#. Writing systems, such as Latin and Arabic
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "Письменности"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "Блоки"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} символ"
+msgstr[1] "{count} символа"
+msgstr[2] "{count} символов"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "Категории"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Убрать из избранного"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Добавить в избранное"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "Имя, код или символ"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "Чтобы увидеть подробности, выберите символ"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "Другие названия"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "Ключевые слова"
+
+#. A heading above characters that are related to this one
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Related"
+msgstr "Похожие"
+
+#~ msgid "Related"
+#~ msgstr "Похожие"
+
+#~ msgid "Block"
+#~ msgstr "Блок"

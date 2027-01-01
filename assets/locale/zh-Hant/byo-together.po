@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "無法取得其檔案。"
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "無法在這部裝置上打開「{title}」。"
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "無法在這部裝置上打開。"
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "無法從「{device}」接續"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "裝置沒有回應，或該內容已不在那裡打開。"
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "其他裝置"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "文件"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "新訊息"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "新通知"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "文件太大，無法傳送"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "文件不是 PDF"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "「{device}」已沒有此印表機"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "「{device}」已不再分享其印表機"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "「{device}」已重新啟動。文件可能已列印"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "無法讀取文件"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "「{device}」無法列印"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "印表機已不在那裡"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "無法以此方式列印文件"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "等待列印的文件過多"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "未列印「{title}」"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "「{title}」可能未列印"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "正在等待「{device}」"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "正在「{device}」上列印"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "正在傳送到「{device}」"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "正在列印「{title}」"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "「{name}」中的「{key}」不斷改回原值，因此目前在各裝置上不一致。"
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "有設定未同步"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "無法備份這部電腦的設定，因此未更改任何內容。"
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "無法使用另一部裝置的設定"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "這部電腦的時鐘不正確"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "「{device}」的時鐘比這部電腦快"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "「{device}」的時鐘比這部電腦慢"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "正在取得「{from}」的設定"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "正在等待「{from}」"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "大型圖片正在等待非計量付費的網路"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "正在取得其他裝置的圖片"

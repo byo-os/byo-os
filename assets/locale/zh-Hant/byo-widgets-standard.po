@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr "沒有播放中的項目"
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "沒有工作"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] "{count} 個工作"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "失敗"
+
+#: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr "已完成"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr "尚未複製任何內容"
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr "App {number, number}"
+
+#. Takes a picture of the whole screen
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "螢幕"
+
+#. Takes a picture of a selected part of the screen
+#: services/widgets/standard/src/apps.rs
+msgctxt "area"
+msgid "Selection"
+msgstr "所選區域"
+
+#. Takes a picture of one window
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "視窗"
+
+#. A button that starts recording a video of the screen
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "錄製"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr "錄製中…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr "尚未設定備份"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr "正在備份…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr "備份失敗"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr "備份已過時"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr "已備份"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "立即備份"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr "在「設定」中選擇背景圖片來源"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "新增行程"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "整日"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr "沒有即將到來的行程"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "提醒事項"
+
+#. The state of one reminder
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "已逾期"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr "全部完成"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr "每週開始日"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "星期一"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "星期日"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "星期六"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr "安克拉治"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr "洛杉磯"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr "丹佛"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr "墨西哥城"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr "芝加哥"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr "紐約"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr "多倫多"
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr "聖保羅"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr "布宜諾斯艾利斯"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr "雷克雅維克"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr "里斯本"
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr "倫敦"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr "拉哥斯"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr "巴黎"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr "柏林"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr "基輔"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr "開羅"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr "奈洛比"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr "伊斯坦堡"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr "杜拜"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr "德里"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr "達卡"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr "曼谷"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr "上海"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr "新加坡"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr "首爾"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr "東京"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr "雪梨"
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr "這一天"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr "新年"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] "剩下 {count} 天"
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr "就是今天"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day since} other {days since}}"
+msgstr "{count, plural, other {天前}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day until} other {days until}}"
+msgstr "{count, plural, other {天後}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr "當地時間"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "顯示秒數"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr "城市 {number, number}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr "例如 2027-06-21"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "橙色"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "藍色"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "綠色"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "粉紅色"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "城市"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr "鐘面"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "藍牙"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "勿擾模式"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "深色模式"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "麥克風"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr "沒有聲音輸出"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "音量"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "亮度"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr "未連接"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "乙太網路"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr "資料夾不存在"
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr "{name}是空的"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "已充滿"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "已接上電源，未充電"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "{time}後充滿"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "充電中"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "剩下 {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "使用電池電源"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr "這部電腦沒有電池"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr "找不到電池"
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr "在「郵件」中加入帳號"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr "{count, plural, other {未讀電子郵件}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "收件匣"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr "收件匣 · {count, number} 封未讀"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr "沒有郵件"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr "{count, plural, other {未讀訊息}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "沒有訊息"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] "{count} 天後"
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr "近期沒有生日"
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr "{day} · 滿 {age} 歲"
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "生日"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr "滿 {age} 歲"
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{used}，共 {total}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/秒"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr "找不到磁碟"
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr "{name} 的可用空間"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "{size} 可用"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr "今天太陽不會落下"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr "今天太陽不會升起"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr "沒人知道這裡的太陽何時落下"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "日出"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr "日落時間"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "日落"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr "打開「天氣」以開啟預報"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr "無法取得天氣資訊"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr "在「天氣」中加入地點"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr "與選單列相同"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "位置"
+
+#~ msgid "Selection"
+#~ msgstr "選取範圍"

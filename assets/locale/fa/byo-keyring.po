@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "هم‌رسانی وبگاه…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "گذرواژهٔ جدید"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "گاوصندوق جدید…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "باز کردن پروندهٔ KeePass…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "درون‌برد گذرواژه‌ها…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "تغییر گذرواژهٔ گاوصندوق…"
+
+#. The verb, such as on a button
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "قفل کردن"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "رونوشت نام کاربری"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "رونوشت گذرواژه"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "رونوشت کد"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "باز کردن وبگاه"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "گذرواژه‌ها"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "دارای کد"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "ضعیف یا تکراری"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "حذف‌شده"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "گذرواژه‌هایتان را در یک جا نگه دارید"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "گذرواژه‌های شما در پرونده‌ای رمزنگاری‌شده روی این رایانه نگه داشته می‌شوند که فقط شما می‌توانید قفل آن را باز کنید. برنامه‌های دیگری که از پرونده‌های KeePass پشتیبانی می‌کنند هم می‌توانند از آن استفاده کنند."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "ایجاد گاوصندوق"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "باز کردن پروندهٔ موجود…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "«{name}» قفل است"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "باز کردن قفل"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "گذرواژه‌ای نیست"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "گذرواژه‌ای انتخاب نشده است"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "حدس زدن این گذرواژه آسان است. آن را در وبگاه یا برنامه تغییر دهید و سپس در اینجا به‌روز کنید."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "از این گذرواژه در جای دیگری هم استفاده می‌کنید. اگر کسی آن را بفهمد، همهٔ این حساب‌ها در خطر هستند."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "نام کاربری"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "وبگاه"
+
+#: apps/keyring/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "یادداشت‌ها"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "تا ۳۰ ثانیه می‌توانید آن را بچسبانید."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "تغییر در {time}"
+
+#. A one-time code to sign in
+#: apps/keyring/src/draw.rs
+msgctxt "one-time code"
+msgid "Code"
+msgstr "کد"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} ث"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "ویرایش گذرواژه"
+
+#. The button that makes a random password
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "تولید"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "مثلاً {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "مثلاً کار"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "وبگاه یا برنامه"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "یا نشانی ایمیل"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "کلید راه‌اندازی"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "وبگاه آن را همراه کد QR خود نمایش می‌دهد"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "گروه"
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "مقدار محرمانه"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "مقدار"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "افزودن کادر"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "افزودن کادر محرمانه"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "واگرد حذف"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "ازنو حذف"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "این گذرواژه برای همیشه حذف شود؟"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "این کار قابل واگرد نیست."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "تغییرات ذخیره‌نشده دارید"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "ابتدا تغییراتتان را ذخیره یا لغو کنید."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "پرونده‌های CSV"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "درون‌برد گذرواژه‌ها"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "باز کردن پروندهٔ KeePass"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "گذرواژه‌ها {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "خدمت گذرواژه‌ها در حال اجرا نیست، یا برنامهٔ گذرواژه‌ها اجازهٔ استفاده از آن را ندارد."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "این مورد دیگر وجود ندارد."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "این مورد چنین اطلاعاتی ندارد."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "این گاوصندوق دیگر وجود ندارد."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "این کار کامل نشد"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "{count} گذرواژه درون‌برد شد"
+msgstr[1] "{count} گذرواژه درون‌برد شدند"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "پروندهٔ اصلی را حذف کنید. هر کسی می‌تواند گذرواژه‌های درون آن را بخواند."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "۱ دقیقه"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "۵ دقیقه"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "۱۰ دقیقه"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "۳۰ دقیقه"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "۱ ساعت"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "۱۲ نویسه"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "۱۶ نویسه"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "۲۰ نویسه"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "۳۲ نویسه"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "۶۴ نویسه"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "قفل خودکار پس از"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "گذرواژه‌های جدید"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "طول"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "همراه با نمادها"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "پرهیز از نویسه‌های مشابه"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "مانند 0 و O"
+
+#~ msgid "Notes"
+#~ msgstr "یادداشت‌ها"
+
+#~ msgid "Code"
+#~ msgstr "کد"

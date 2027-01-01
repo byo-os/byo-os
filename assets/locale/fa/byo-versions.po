@@ -1,0 +1,232 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "پرونده نیست."
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "نویسنده‌ای ناشناخته"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – نسخه‌ها"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "نسخه‌ها"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "مرور نسخه‌ها"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "بازیابی به صورت رونوشت"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "بازیابی"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "فقط آخرین {count} نسخه نمایش داده می‌شود."
+msgstr[1] "فقط آخرین {count} نسخه نمایش داده می‌شوند."
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "نسخهٔ کنونی"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "کامیت‌نشده"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "بدون توضیح"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "تغییر نام از «{name}»"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state} از «{name}»"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "محتوا تغییری نکرده است"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "نمی‌توان تغییرات این پرونده را نمایش داد."
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "پرونده در این نسخه حذف شده است."
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "همهٔ موارد این پوشه جدید هستند."
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "تغییرات از آخرین کامیت"
+
+#. A noun: what was changed in a file
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "تغییرات"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "خط {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "{count} خط دیگر نمایش داده نمی‌شود"
+msgstr[1] "{count} خط دیگر نمایش داده نمی‌شوند"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "چیزی انتخاب نشده است"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "تغییری نیست"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "همهٔ تغییرات «{name}» کامیت شده‌اند."
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "نسخه‌ای نیست"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "«{name}» هنوز کامیت نشده است."
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "نسخه‌ها در دسترس نیستند"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "پرونده در این فاصله تغییر کرده است. دوباره تلاش کنید."
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "اجازهٔ تغییر این پوشه را ندارید."
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "این دیسک فقط‌خواندنی است."
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "فضای کافی روی دیسک نیست."
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "پوشه دیگر وجود ندارد."
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "نمی‌توان پرونده را ذخیره کرد: {error}"
+
+#. The state of a file that differs from the last version
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "تغییریافته"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "پیگیری‌نشده"
+
+#. The state of a file
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "تغییرنام‌یافته"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Deleted"
+msgstr "حذف‌شده"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Added"
+msgstr "افزوده‌شده"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "تعارض"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "این مورد تحت کنترل نسخه نیست."
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} نصب نیست."
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "{app} نسخهٔ {version} یا جدیدتر لازم است."
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "این پوشه به کاربر دیگری تعلق دارد، بنابراین Git به آن اعتماد ندارد."
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "بارگیری تاریخچهٔ نسخه‌ها بیش از حد طول می‌کشد."
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "این نسخه برای نمایش بیش از حد بزرگ است."
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "محتوای این نسخه روی سرور ذخیره شده است، نه روی این رایانه."
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "نمی‌توان تاریخچهٔ نسخه‌ها را خواند."
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "«{name}» با نسخه‌ای پیشین جایگزین شود؟"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "نسخهٔ {author} از {day} جایگزین نسخهٔ کنونی می‌شود و تغییرات کامیت‌نشدهٔ آن از دست می‌رود. این کار قابل واگرد نیست."
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "نسخهٔ {author} از {day} جایگزین نسخهٔ کنونی می‌شود که در تاریخچهٔ نسخه‌ها می‌ماند."
+
+#. The file is as it was in an older version
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "بازیابی شد"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "با نام «{name}» ذخیره شد"
+
+#~ msgid "Deleted"
+#~ msgstr "حذف‌شده"
+
+#~ msgid "Added"
+#~ msgstr "اضافه‌شده"

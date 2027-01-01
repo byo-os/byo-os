@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Logga in"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Lås upp"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "PIN-kod"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "Använd PIN-kod"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "Använd mönster"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "Använd lösenord"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "Använd ansikte"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Användarnamn"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Välj en användare"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Byt användare"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Annan användare …"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Göm tangentbord"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Visa tangentbord"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Vila"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Starta om"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Stäng av"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "Ingen kamera hittades."
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "Ansiktsmodellerna är inte installerade."
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "Titta in i kameran."
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "Bara en person får vara framför kameran."
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "Flytta dig närmare kameran."
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "Det är svårt att se dig. Prova med mer ljus framför dig och mindre bakom dig."
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "Vrid huvudet långsamt."
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "Ansiktet kunde inte registreras. Försök igen med mer ljus."
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "Höger pekfinger"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "Höger tumme"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "Höger långfinger"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "Höger ringfinger"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "Höger lillfinger"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "Vänster pekfinger"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "Vänster tumme"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "Vänster långfinger"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "Vänster ringfinger"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "Vänster lillfinger"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "Ingen fingeravtrycksläsare hittades."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "Fingeravtrycksläsaren känner inte till några fingrar."
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "Du får inte använda fingeravtrycksläsaren."
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "Ett annat program använder fingeravtrycksläsaren."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "Fingeravtrycksläsaren fungerar inte."
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "Försök igen."
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "Dra fingret lite längre."
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "Lägg fingret mitt på läsaren."
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "Lyft fingret och försök sedan igen."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "Fingeravtrycksläsaren känner redan till det här fingret."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "Fingeravtrycksläsaren har inte plats för fler fingrar."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "Fingeravtrycksläsaren kopplades från."
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Inloggningen misslyckades"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Det gick inte att starta sessionen"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Det går inte att låsa skärmen"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Lösenord kan inte kontrolleras på den här datorn."
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "Skärmlås"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "Fel lösenord"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "En PIN-kod innehåller bara siffror"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "Fel mönster"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "Fel PIN-kod"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "För många försök. Ange lösenordet."
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "Låsskärm"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "För många försök. Ange PIN-koden."
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "För många försök. Rita mönstret."
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "Ansiktet kändes inte igen"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "Fingeravtrycket kändes inte igen"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "Letar efter ditt ansikte …"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "Rör vid fingeravtrycksläsaren eller säkerhetsnyckeln"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "Rör vid fingeravtrycksläsaren"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "Rör vid säkerhetsnyckeln"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Lösenord kan inte kontrolleras på den här datorn"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Lösenord kan inte kontrolleras på den här datorn ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "För många försök. Försök igen senare."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Autentiseringen misslyckades ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "Mönster"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Svep uppåt för att låsa upp"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "Ställ in PIN-kod"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "Ställ in mönster"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "Lägg till fingeravtryck"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "Lägg till säkerhetsnyckel"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "Ställ in ansiktsigenkänning"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "Det fungerar inte på den här datorn."
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "Det kunde inte sparas ({reason})."
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "Kontot har inget lösenord. Ställ in ett först."
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "PIN-koderna stämmer inte överens. Försök igen."
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "Förbind minst 4 punkter."
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "Mönstren stämmer inte överens. Försök igen."
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "Lägg till ett finger till …"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "Lägg till en nyckel till …"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "Lägg till finger"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "Använd kända fingrar"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "Starta"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "Ange lösenordet för att ändra hur skärmen låses upp."
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "Kontrollerar datorn …"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "Välj en PIN-kod på 4 till 16 siffror."
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "Ny PIN-kod"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "Efter 5 felaktiga försök kan skärmen bara låsas upp med lösenordet."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "Ange PIN-koden igen."
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "Rita ett mönster som förbinder minst 4 punkter."
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "Rita mönstret igen."
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "Andra kan lätt se ett mönster medan du ritar det. En PIN-kod är säkrare."
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: rör vid fingeravtrycksläsaren och lyft fingret igen tills det här är klart."
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "Läsaren känner redan till dessa: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "Finger"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "Alla fingrar som läsaren känner till låser upp skärmen."
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "Anslut säkerhetsnyckeln och rör vid den när den blinkar."
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "Den som har nyckeln kan låsa upp skärmen med den."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "Ange säkerhetsnyckelns PIN-kod."
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "Kameran tittar på ditt ansikte och gör om det till siffror som stannar på den här datorn. Inga bilder sparas."
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "Det här är mindre säkert än en PIN-kod: någon som liknar dig, eller ett bra foto av dig, kan kanske låsa upp skärmen."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "Du kan nu låsa upp skärmen med ditt fingeravtryck."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "Du kan nu låsa upp skärmen med säkerhetsnyckeln."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "Du kan nu låsa upp skärmen med ditt ansikte."
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "Säkerhetsnyckel"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "Anslut bara den säkerhetsnyckel som du vill lägga till."
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "Säkerhetsnyckeln har redan lagts till."
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "Säkerhetsnyckeln är blockerad eftersom PIN-koden var fel för många gånger."
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "PIN-koden var fel för många gånger. Koppla från säkerhetsnyckeln och anslut den sedan igen."
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "Säkerhetsnyckeln fungerar inte."
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "Använd bara siffror."
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "Använd minst 4 siffror."
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "Använd högst 16 siffror."
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "PIN-koden är för lätt att gissa."
+
+#~ msgid "Restart"
+#~ msgstr "Starta om"
+
+#~ msgid "Lock"
+#~ msgstr "Lås"

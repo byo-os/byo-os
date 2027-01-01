@@ -3,12 +3,12 @@
 use byo::tree::ObjectTree;
 use byo_kit::dates;
 use byo_kit::form;
-use byo_kit::formats;
 use byo_kit::objects::{self, Object, is, local, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::plain;
 use byo_kit::widgets::{Answers, Ask, Draw, Press, Provider, Question, Size, Timeline};
+use byo_kit::{tr, trc, trn};
 
 use crate::look::{self, rows};
 
@@ -57,7 +57,7 @@ impl Provider for Media {
             return look::nothing(
                 ask.now,
                 "sf:music.note fd:audio-x-generic",
-                "Nothing Playing",
+                tr!("Nothing Playing"),
                 "",
             );
         };
@@ -148,7 +148,7 @@ impl Provider for Tasks {
         const ICON: &str = "sf:checklist fd:view-list";
         let all = tree.objects_of_type("task");
         if all.is_empty() {
-            return look::nothing(ask.now, ICON, "No Tasks", "app:byo-task-manager");
+            return look::nothing(ask.now, ICON, tr!("No Tasks"), "app:byo-task-manager");
         }
         let count = if ask.is(Size::Large) { 7 } else { 3 };
         Timeline::new().at(ask.now, "", |page| {
@@ -160,7 +160,7 @@ impl Provider for Tasks {
                     look::title(
                         page,
                         ICON,
-                        &formats::count(all.len(), "task"),
+                        &trn!("{count} task", "{count} tasks", all.len()),
                         "text-fg-muted",
                     );
                     for (i, task) in all.iter().take(count).enumerate() {
@@ -180,9 +180,9 @@ impl Provider for Tasks {
                                     "flex-1 min-w-0 truncate text-xs font-medium text-fg",
                                 );
                                 let state = match text(task, "state") {
-                                    "failed" => "Failed".to_owned(),
-                                    "done" => "Done".to_owned(),
-                                    "paused" => "Paused".to_owned(),
+                                    "failed" => tr!("Failed").to_owned(),
+                                    "done" => trc!("state", "Done").to_owned(),
+                                    "paused" => tr!("Paused").to_owned(),
                                     _ => share
                                         .map(|s| format!("{:.0}%", s * 100.0))
                                         .unwrap_or_default(),
@@ -226,7 +226,7 @@ impl Provider for Clipboard {
             return look::nothing(
                 ask.now,
                 icon,
-                "Nothing copied yet",
+                tr!("Nothing copied yet"),
                 "app:byo-clipboard-history",
             );
         }
@@ -355,7 +355,7 @@ impl Provider for Shortcuts {
                 let id = format!("app{i}");
                 form::row(
                     &format!("{id}-row"),
-                    &format!("App {}", i + 1),
+                    &tr!("App {number, number}", number = i + 1),
                     "",
                     page,
                     |page| {
@@ -383,25 +383,29 @@ impl Provider for Capture {
         let all = [
             (
                 "screen",
-                "Screen",
+                // Translators: Takes a picture of the whole screen
+                tr!("Screen"),
                 "sf:macwindow fd:view-fullscreen",
                 "from-[#6aa9ff] to-[#2e6bea]",
             ),
             (
                 "area",
-                "Selection",
+                // Translators: Takes a picture of a selected part of the screen
+                trc!("area", "Selection"),
                 "sf:rectangle.dashed fd:select-rectangular",
                 "from-[#74d680] to-[#219a52]",
             ),
             (
                 "window",
-                "Window",
+                // Translators: Takes a picture of one window
+                tr!("Window"),
                 "sf:macwindow.on.rectangle fd:window-new",
                 "from-[#b59bff] to-[#6b47dd]",
             ),
             (
                 "record-screen",
-                "Record",
+                // Translators: A button that starts recording a video of the screen
+                tr!("Record"),
                 "sf:record.circle fd:media-record",
                 "from-[#ff8a80] to-[#dd3a35]",
             ),
@@ -420,7 +424,7 @@ impl Provider for Capture {
                                     page.symbol(&format!("{mode}-icon"), icon, 24, "text-white");
                                 });
                                 if !is_small {
-                                    let label = if is_on && *mode == "record-screen" { "Recording…" } else { label };
+                                    let label = if is_on && *mode == "record-screen" { tr!("Recording…") } else { label };
                                     page.text(&format!("{mode}-label"), label, "text-xs font-medium text-fg-muted");
                                 }
                             });
@@ -448,25 +452,31 @@ impl Provider for Backup {
         const APP: &str = "app:byo-backup-browser";
         let all = tree.objects_of_type("backup-place");
         let Some(place) = all.iter().max_by_key(|p| number(p, "last") as i64) else {
-            return look::nothing(ask.now, ICON, "Backups aren’t set up", APP);
+            return look::nothing(ask.now, ICON, tr!("Backups aren’t set up"), APP);
         };
         let (state, last) = (text(place, "state"), number(place, "last") as i64);
         let (class, title) = match state {
-            "running" => ("bg-linear-to-br from-[#3aa0ff] to-[#2456dd]", "Backing Up…"),
+            "running" => (
+                "bg-linear-to-br from-[#3aa0ff] to-[#2456dd]",
+                tr!("Backing Up…"),
+            ),
             "failed" => (
                 "bg-linear-to-br from-[#ff7a6e] to-[#c22a26]",
-                "Backup Failed",
+                tr!("Backup Failed"),
             ),
             // Two weeks without one are worth a look.
             _ if ask.now - last > 14 * 86_400 => (
                 "bg-linear-to-br from-[#ffb14a] to-[#e0701b]",
-                "Backup Is Old",
+                tr!("Backup Is Old"),
             ),
-            _ => ("bg-linear-to-br from-[#4fd08c] to-[#12835c]", "Backed Up"),
+            _ => (
+                "bg-linear-to-br from-[#4fd08c] to-[#12835c]",
+                tr!("Backed Up"),
+            ),
         };
         let name = plain::line(text(place, "name"), 60);
         let when = match last {
-            0 => "Never".to_owned(),
+            0 => tr!("Never").to_owned(),
             last => dates::moment(last, &ask.time()),
         };
         Timeline::new()
@@ -493,7 +503,7 @@ impl Provider for Backup {
                                 page.action("start", ("start", ""), button, |page| {
                                     page.text(
                                         "start-label",
-                                        "Back Up Now",
+                                        tr!("Back Up Now"),
                                         "text-xs font-semibold text-white",
                                     );
                                 });
@@ -522,7 +532,7 @@ impl Provider for Wallpaper {
         let all = tree.objects_of_type("wallpaper").into_iter();
         let Some(now) = all.into_iter().find(|w| is(w, "picture")) else {
             let icon = "sf:photo.artframe fd:preferences-desktop-wallpaper";
-            let words = "Choose a source for wallpapers in Settings";
+            let words = tr!("Choose a source for wallpapers in Settings");
             return look::nothing(ask.now, icon, words, "app:byo-preferences");
         };
         let (title, by) = (

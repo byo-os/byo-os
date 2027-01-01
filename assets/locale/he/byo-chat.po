@@ -1,0 +1,403 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "שיחה חדשה…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "צירוף קבצים…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "עריכת ההודעה האחרונה"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "שיחה"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "הצגת הפרטים"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "השיחה הבאה"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "השיחה הקודמת"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "גלילה לסוף"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "צ׳אט"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "שיחה חדשה"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "חבר אחד"
+msgstr[1] "שני חברים"
+msgstr[2] "{count} חברים"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "אין שיחות"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "אין תוצאות עבור ״{text}״"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "טיוטה: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "אתם"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "ההודעות מגיעות לכולם בקבוצה הזו."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "אמרו שלום ל-{person}."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "אין הודעות"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "לא ניתן להציג הודעות, כי השירות שלהן אינו פועל."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "לא זמין"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "לא נבחרה שיחה"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "כתבו לאנשים ולקבוצות שלכם."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "הוספת אדם…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "הוסיפו אדם כדי לכתוב לו."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "חדשות"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "ההודעה נמחקה"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "ההודעה לא זמינה"
+
+#. Shown at a message that was changed after it was sent
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "נערכה"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "בשליחה…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "לא נשמרה"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "לא במכשיר הזה"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "הודעה חדשה אחת"
+msgstr[1] "שתי הודעות חדשות"
+msgstr[2] "{count} הודעות חדשות"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "אתם כבר לא בקבוצה הזו."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "לא ניתן עוד לכתוב ל-{person}."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "עריכת הודעה"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "תשובה ל-{person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "הודעה אל {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "צירוף קבצים"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "תגובות"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "שליחה אל"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "אין אנשים"
+
+#: apps/chat/src/draw.rs
+msgctxt "conversation"
+msgid "Start"
+msgstr "התחלה"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "משאיר אותה בראש הרשימה"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "מכבה את העדכונים עליה"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "חברי הקבוצה"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "הצגת הקבוצה בהגדרות"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "הצגה בהגדרות"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "תמונות וקבצים"
+
+#: apps/chat/src/draw.rs
+msgctxt "files"
+msgid "None yet"
+msgstr "עדיין אין"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "לא ניתן היה לשנות את ההודעה"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "לא ניתן היה לשלוח את ההודעה"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "דחסו תיקייה כדי לשלוח אותה."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "הודעה יכולה לכלול עד 20 קבצים."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "לא ניתן היה לצרף את הכול"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את הפריט"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את ״קבצים״"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את ״מכשירים״"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "לא ניתן היה לשמור את הקובץ"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "תשובה"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "הוספת תגובה…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "שליחה חוזרת"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "גם המכשירים של כל חברי הקבוצה יתבקשו למחוק אותה. ייתכן שמישהו כבר קרא אותה. לא ניתן לבטל את הפעולה הזו."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "גם המכשירים של האדם האחר יתבקשו למחוק אותה. ייתכן שההודעה כבר נקראה. לא ניתן לבטל את הפעולה הזו."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "למחוק את ההודעה הזו?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "לא ניתן היה להוסיף את התגובה"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "לא ניתן היה לשנות את השיחה"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "לא ניתן היה למחוק את ההודעה"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "ביטול ההשתקה"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "סימון כנקרא"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "השירות לכך לא מגיב."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "לא ניתן היה להדביק את התמונה"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "לא ניתן היה לשמור: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "אתם: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} ועוד אחד"
+msgstr[1] "{first}, {second} ועוד שניים"
+msgstr[2] "{first}, {second} ועוד {count}"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} בהקלדה…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} בהקלדה…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "בהמתנה למכשירים האחרים"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "בהמתנה אל {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "נשלחה"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "לא נמסרה אל {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "לא נמסרה"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgctxt "state"
+msgid "Read"
+msgstr "נקראה"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "נקראה על ידי {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "נמסרה"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "שליחת אישורי קריאה"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "אם האפשרות כבויה, לא תראו את אישורי הקריאה של אחרים"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "הצגה לאחרים כשאתם כותבים"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "אם האפשרות כבויה, לא תראו כשאחרים כותבים"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "הצגת עדכונים"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "שמירה אוטומטית של תמונות"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "עד 20 MB כל אחת"
+
+#~ msgid "Start"
+#~ msgstr "הפעלה"
+
+#~ msgid "None yet"
+#~ msgstr "עדיין אין"
+
+#~ msgid "Read"
+#~ msgstr "נקרא"

@@ -8,6 +8,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::catalog::{Icon, Set};
 use super::{APP, About, App, NAME, Place, SIZES};
@@ -22,51 +23,51 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("folder", "Open Folder…", "Ctrl+O"),
-            ("file", "Open Image…", "Ctrl+Shift+O"),
+            ("folder", tr_later!("Open Folder…"), "Ctrl+O"),
+            ("file", tr_later!("Open Image…"), "Ctrl+Shift+O"),
             LINE,
-            ("save", "Save Image…", "Ctrl+S"),
+            ("save", tr_later!("Save Image…"), "Ctrl+S"),
             ("share", share::LABEL, ""),
-            ("show", "Show in Files", "Ctrl+R"),
+            ("show", tr_later!("Show in Files"), "Ctrl+R"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("copy-name", "Copy Name", "Ctrl+C"),
-            ("copy-line", "Copy as Command", "Ctrl+Shift+C"),
-            ("copy-picture", "Copy Image", "Ctrl+Alt+C"),
+            ("copy-name", tr_later!("Copy Name"), "Ctrl+C"),
+            ("copy-line", tr_later!("Copy as Command"), "Ctrl+Shift+C"),
+            ("copy-picture", tr_later!("Copy Image"), "Ctrl+Alt+C"),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("larger", "Larger Icons", "Ctrl++"),
-            ("smaller", "Smaller Icons", "Ctrl+-"),
-            ("usual", "Actual Size", "Ctrl+0"),
+            ("larger", tr_later!("Larger Icons"), "Ctrl++"),
+            ("smaller", tr_later!("Smaller Icons"), "Ctrl+-"),
+            ("usual", tr_later!("Actual Size"), "Ctrl+0"),
             LINE,
-            ("details", "Details", "Ctrl+I"),
-            ("toolbar", "Customize Toolbar…", ""),
+            ("details", tr_later!("Details"), "Ctrl+I"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
 ];
 
 /// Those for the right button
 const POPUP: [Item; 8] = [
-    ("copy-name", "Copy Name", "Ctrl+C"),
-    ("copy-line", "Copy as Command", "Ctrl+Shift+C"),
-    ("copy-picture", "Copy Image", "Ctrl+Alt+C"),
-    ("save", "Save Image…", "Ctrl+S"),
+    ("copy-name", tr_later!("Copy Name"), "Ctrl+C"),
+    ("copy-line", tr_later!("Copy as Command"), "Ctrl+Shift+C"),
+    ("copy-picture", tr_later!("Copy Image"), "Ctrl+Alt+C"),
+    ("save", tr_later!("Save Image…"), "Ctrl+S"),
     ("share", share::LABEL, ""),
     LINE,
-    ("show", "Show in Files", "Ctrl+R"),
-    ("details", "Details", "Ctrl+I"),
+    ("show", tr_later!("Show in Files"), "Ctrl+R"),
+    ("details", tr_later!("Details"), "Ctrl+I"),
 ];
 
 /// The sizes that icons are usually shown in
@@ -100,7 +101,7 @@ pub struct Places {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", NAME),
+        val("title", tr_now!(NAME)),
         val("app-id", APP),
         val("width", "1080"),
         val("height", "700"),
@@ -113,7 +114,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                split::phone_bar(page, "w", NAME);
+                split::phone_bar(page, "w", tr_now!(NAME));
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "rows", &list);
@@ -177,17 +178,8 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.parts.titles.update_in("menu", "bar", parts, page);
 }
 
-/// With commas between thousands
 fn thousands(n: usize) -> String {
-    let digits = n.to_string();
-    let mut out = String::new();
-    for (i, digit) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            out.push(',');
-        }
-        out.push(digit);
-    }
-    out
+    byo_kit::formats::number(n as f64, 0)
 }
 
 fn bar(app: &App) -> Vec<Part> {
@@ -209,11 +201,15 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let mut all = Vec::new();
     if !app.is_wide() && app.can("back") {
-        all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
+        all.push(button(
+            "back",
+            "sf:chevron.left fd:go-previous",
+            tr!("Back"),
+        ));
     }
     let rows = app.catalog.rows();
     let row = app.catalog.row_of(&app.choice).and_then(|at| rows.get(at));
-    let title = row.map_or("Icons", |r| r.label.as_str());
+    let title = row.map_or(tr!("Icons"), |r| r.label.as_str());
     let folder = app
         .folder
         .as_ref()
@@ -225,13 +221,10 @@ fn bar(app: &App) -> Vec<Part> {
         None => folder.as_deref().unwrap_or(title),
         Some(_) => title,
     };
-    let note = match app.shown.len() {
-        1 => "1 icon".to_owned(),
-        n => format!("{} icons", thousands(n)),
-    };
+    let note = trn!("{count} icon", "{count} icons", app.shown.len());
     all.push(Part::new("toolbar-item", "title", |id, page| {
         let props = [
-            val("label", "Title"),
+            val("label", tr!("Title")),
             val("min-width", "100"),
             val("class", "flex-col items-start px-1"),
             flag("flexible"),
@@ -244,45 +237,45 @@ fn bar(app: &App) -> Vec<Part> {
         });
     }));
     all.push(Part::new("button-group", "sizes", |id, page| {
-        let props = [val("label", "Size"), flag("separators")];
+        let props = [val("label", tr!("Size")), flag("separators")];
         page.put_with("button-group", id, &props, |page| {
             let image = "sf:minus.magnifyingglass fd:zoom-out";
-            icon(page, "smaller", image, "Smaller Icons", &[]);
+            icon(page, "smaller", image, tr!("Smaller Icons"), &[]);
             let image = "sf:plus.magnifyingglass fd:zoom-in";
-            icon(page, "larger", image, "Larger Icons", &[]);
+            icon(page, "larger", image, tr!("Larger Icons"), &[]);
         });
     }));
     all.push(button(
         "copy-name",
         "sf:doc.on.doc fd:edit-copy",
-        "Copy Name",
+        tr!("Copy Name"),
     ));
     all.push(share::button("tb-share", app.can("share")));
     all.push(button(
         "details",
         "sf:sidebar.right fd:sidebar-show-right",
-        "Details",
+        tr!("Details"),
     ));
     // For those who want them
     all.push(hidden(
         "copy-line",
         "sf:terminal fd:utilities-terminal",
-        "Copy as Command",
+        tr!("Copy as Command"),
     ));
     all.push(hidden(
         "copy-picture",
         "sf:photo fd:image-x-generic",
-        "Copy Image",
+        tr!("Copy Image"),
     ));
     all.push(hidden(
         "save",
         "sf:square.and.arrow.down fd:document-save",
-        "Save Image…",
+        tr!("Save Image…"),
     ));
     all.push(hidden(
         "folder",
         "sf:folder fd:document-open",
-        "Open Folder",
+        tr!("Open Folder"),
     ));
     all
 }
@@ -297,7 +290,7 @@ fn do_button(name: &str, label: &str, is_disabled: bool, page: &mut Page) {
 fn top(app: &App) -> Vec<Part> {
     let field = Part::new("text-field", app.field(), |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input,change"),
@@ -308,7 +301,7 @@ fn top(app: &App) -> Vec<Part> {
     });
     let mut all = vec![split::search_row(field)];
     if app.is_narrow() && !app.text.is_empty() {
-        let label = format!("Show {} Icons", thousands(app.shown.len()));
+        let label = trn!("Show {count} Icon", "Show {count} Icons", app.shown.len());
         all.push(Part::new("button", "do-results", |_, page| {
             do_button("results", &label, app.shown.is_empty(), page);
         }));
@@ -361,10 +354,10 @@ fn picture(id: &str, icon: &Icon, size: u32, has_accent: bool, page: &mut Page) 
 fn middle(app: &mut App, page: &mut Page) {
     if app.shown.is_empty() {
         let text = match (app.service.is_some(), app.missing > 0, app.text.is_empty()) {
-            (false, ..) => "The icon service (byo-icons) isn’t available.",
+            (false, ..) => tr!("The icon service (byo-icons) isn’t available."),
             (_, true, _) => "",
-            (_, _, false) => "No results",
-            _ => "No Icons",
+            (_, _, false) => tr!("No results"),
+            _ => tr!("No Icons"),
         };
         app.parts.items.clear();
         app.range = (0, 0);
@@ -454,10 +447,10 @@ fn line(id: &str, label: &str, value: &str, button: Option<(&str, &str)>, page: 
 
 fn details(app: &App) -> Vec<Part> {
     let Some(icon) = app.icon() else {
-        return vec![Empty::new("No Icon Selected").part("none-chosen")];
+        return vec![Empty::new(tr!("No Icon Selected")).part("none-chosen")];
     };
     let mut all = vec![head(app, icon)];
-    all.push(heading("samples", "Common sizes"));
+    all.push(heading("samples", tr!("Common sizes")));
     for (i, (on_accent, has_accent)) in [(false, false), (true, false), (false, true), (true, true)]
         .into_iter()
         .enumerate()
@@ -467,17 +460,18 @@ fn details(app: &App) -> Vec<Part> {
             all.push(samples(i, icon, on_accent, has_accent));
         }
     }
-    all.push(heading("names", "Usage"));
+    // Translators: A heading above the names with which programs use this icon
+    all.push(heading("names", trc!("icon", "Usage")));
     all.push(names(app, icon));
-    all.push(heading("from", "Source"));
+    all.push(heading("from", tr!("Source")));
     all.push(from(app, icon));
     let others = app.catalog.equivalents(icon);
     if !others.is_empty() {
-        all.push(heading("others", "Equivalent icons"));
+        all.push(heading("others", tr!("Equivalent icons")));
         all.push(equivalents(&others));
     }
     if app.can("save") {
-        all.push(heading("picture", "Export"));
+        all.push(heading("picture", trc!("noun", "Export")));
         all.push(export(app));
     }
     all
@@ -485,12 +479,15 @@ fn details(app: &App) -> Vec<Part> {
 
 fn head(app: &App, icon: &Icon) -> Part {
     let note = match icon.set {
-        Set::Files => "Image file".to_owned(),
+        Set::Files => tr!("Image file").to_owned(),
         Set::Theme if app.catalog.is_missing(icon) => {
             let themes = app.catalog.themes_of(icon);
             let from = themes.iter().find(|(_, has)| *has).map(|(theme, _)| *theme);
-            let from = from.map_or("another theme".to_owned(), |t| format!("“{t}”"));
-            format!("Not in “{}”, shown from {from}", app.catalog.theme)
+            let theme = &app.catalog.theme;
+            match from {
+                Some(other) => tr!("Not in “{theme}”, shown from “{other}”", theme, other),
+                None => tr!("Not in “{theme}”, shown from another theme", theme),
+            }
         }
         set => set.label().to_owned(),
     };
@@ -529,8 +526,8 @@ fn samples(i: usize, icon: &Icon, on_accent: bool, has_accent: bool) -> Part {
             });
             if has_accent {
                 let text = match on_accent {
-                    true => "Accent color on accent background",
-                    false => "Accent color",
+                    true => tr!("Accent color on accent background"),
+                    false => tr!("Accent color"),
                 };
                 page.text(&format!("{id}-note"), text, SMALL);
             }
@@ -546,20 +543,30 @@ fn names(app: &App, icon: &Icon) -> Part {
             .copied
             .as_ref()
             .is_some_and(|c| c.by.0 == by && c.by.1 == full);
-        if is_copied { "Copied" } else { "Copy" }
+        if is_copied {
+            tr!("Copied")
+        } else {
+            tr!("Copy")
+        }
     };
     Part::new("view", "names-card", |id, page| {
         page.view(id, CARD, |page| {
             let what = if icon.set == Set::Files {
-                "Path"
+                tr!("Path")
             } else {
-                "Name"
+                tr!("Name")
             };
             let button = ("do-copy-name", label("name"));
             line("name-row", what, &full, Some(button), page);
             if icon.set != Set::Files {
                 let button = ("do-copy-line", label("line"));
-                line("line-row", "Command", &app.line(icon), Some(button), page);
+                line(
+                    "line-row",
+                    tr!("Command"),
+                    &app.line(icon),
+                    Some(button),
+                    page,
+                );
             }
         });
     })
@@ -586,7 +593,8 @@ fn sizes(about: &About) -> String {
         }
     }
     let mut sizes: Vec<_> = own.iter().map(u32::to_string).collect();
-    sizes.extend(has_any.then(|| "any".to_owned()));
+    // Translators: At the end of a list of sizes, such as “16, 22, any”
+    sizes.extend(has_any.then(|| tr!("any").to_owned()));
     sizes.join(", ")
 }
 
@@ -601,38 +609,35 @@ fn from(app: &App, icon: &Icon) -> Part {
         page.view(id, CARD, |page| {
             let about = app.about.as_ref();
             if let Some(file) = app.file() {
-                let show = Some(("do-show", "Show"));
-                line("file-row", "File", file, show, page);
+                let show = Some(("do-show", tr!("Show")));
+                line("file-row", tr!("File"), file, show, page);
             } else if icon.set == Set::Apps {
-                let text = "Provided by the app";
-                line("file-row", "File", text, None, page);
+                let text = tr!("Provided by the app");
+                line("file-row", tr!("File"), text, None, page);
             } else if about.is_some() {
-                let text = "Not in any theme, drawn by the system";
-                line("file-row", "File", text, None, page);
+                let text = tr!("Not in any theme, drawn by the system");
+                line("file-row", tr!("File"), text, None, page);
             }
             if let Some(about) = about {
                 let own = icon.name.replace('/', "-");
                 if !about.found.is_empty() && about.found != own {
-                    line("found-row", "Icon", &about.found, None, page);
+                    line("found-row", tr!("Icon"), &about.found, None, page);
                 }
                 let sizes = sizes(about);
                 if !sizes.is_empty() {
-                    line("sizes-row", "Sizes in pixels", &sizes, None, page);
+                    line("sizes-row", tr!("Sizes in pixels"), &sizes, None, page);
                 }
             }
             if !with.is_empty() {
-                line("with-row", "Included in", &with, None, page);
+                line("with-row", tr!("Included in"), &with, None, page);
             }
             if !without.is_empty() && !with.is_empty() {
-                line("without-row", "Missing from", &without, None, page);
+                line("without-row", tr!("Missing from"), &without, None, page);
             }
             let same: &[String] = about.map_or(&[], |a| a.same.as_slice());
             if !same.is_empty() {
-                let mut names = same[..same.len().min(MOST_SAME)].join(", ");
-                if same.len() > MOST_SAME {
-                    names += &format!(" and {} more", same.len() - MOST_SAME);
-                }
-                line("same-row", "Also named", &names, None, page);
+                let names = byo_kit::formats::names(same, MOST_SAME);
+                line("same-row", tr!("Also named"), &names, None, page);
             }
         });
     })
@@ -655,13 +660,13 @@ fn equivalents(others: &[(String, bool)]) -> Part {
                     page.text(&format!("{id}-name"), name, &class);
                     if *is_there {
                         let props = [
-                            val("label", "Show"),
+                            val("label", tr!("Show")),
                             val("size", "sm"),
                             val("variant", "ghost"),
                         ];
                         page.put("button", &format!("to-{i}"), &props);
                     } else {
-                        page.text(&format!("{id}-note"), "Not available", SMALL);
+                        page.text(&format!("{id}-note"), tr!("Not available"), SMALL);
                     }
                 });
             }
@@ -677,8 +682,8 @@ fn export(app: &App) -> Part {
     Part::new("view", "picture-card", |id, page| {
         page.view(id, CARD, |page| {
             page.view("size-row", ROW, |page| {
-                page.text("size-label", "Size", "text-sm text-fg flex-1 min-w-0");
-                let options = PICTURES.map(|size| format!("{size}={size} px"));
+                page.text("size-label", tr!("Size"), "text-sm text-fg flex-1 min-w-0");
+                let options = PICTURES.map(|size| format!("{size}={}", tr!("{size} px", size)));
                 let props = [
                     val("options", options.join("\n")),
                     val("value", app.picture_size.to_string()),
@@ -688,16 +693,20 @@ fn export(app: &App) -> Part {
             });
             page.view("accent-row", ROW, |page| {
                 let props = [
-                    val("label", "Accent color"),
+                    val("label", tr!("Accent color")),
                     val("checked", app.has_accent.to_string()),
                     val("class", "flex-1"),
                 ];
                 page.put("switch", "picture-accent", &props);
             });
             page.view("buttons-row", ROW, |page| {
-                let label = if is_copied { "Copied" } else { "Copy" };
+                let label = if is_copied {
+                    tr!("Copied")
+                } else {
+                    tr!("Copy")
+                };
                 do_button("copy-picture", label, false, page);
-                do_button("save", "Save…", false, page);
+                do_button("save", tr!("Save…"), false, page);
             });
         });
     })
@@ -706,16 +715,21 @@ fn export(app: &App) -> Part {
 fn menus(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                draw_items(app, "menu", title, items, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    draw_items(app, "menu", title, items, page);
+                },
+            );
         })
     });
     menus.collect()
 }
 
 fn draw_items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         if item.name == "copy-name" {
             item.standard = "copy";
         }

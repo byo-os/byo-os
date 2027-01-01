@@ -6,6 +6,7 @@ use byo::tree::{ObjectState, ObjectTree};
 
 use crate::bar;
 use crate::objects::{is, text};
+use crate::{tr, trc};
 
 /// One of the menus of an app
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -134,6 +135,7 @@ fn role_of_label(label: &str) -> Role {
     let label = label.trim_end_matches(['…', '.']).to_lowercase();
     let first = label.split(' ').next().unwrap_or_default();
     match (first, label.as_str()) {
+        _ if label == plain(tr!("Settings…")) => Role::Settings,
         ("about", _) => Role::About,
         ("quit", _) | (_, "exit") => Role::Quit,
         (_, "settings" | "preferences") => Role::Settings,
@@ -263,7 +265,17 @@ fn of(items: &[AppItem], roles: &[Role]) -> Vec<String> {
 }
 
 fn is_called(title: &MenuTitle, name: &str) -> bool {
-    title.standard == name || title.label.eq_ignore_ascii_case(name)
+    let translated = match name {
+        "file" => trc!("menu", "File"),
+        "edit" => trc!("menu", "Edit"),
+        "view" => trc!("menu", "View"),
+        "window" => trc!("menu", "Window"),
+        "help" => trc!("menu", "Help"),
+        "tools" => trc!("menu", "Tools"),
+        _ => name,
+    };
+    // Those of other programs are often in English, whatever the language is.
+    title.standard == name || title.label.eq_ignore_ascii_case(name) || title.label == translated
 }
 
 /// The titles of a row, with the items of the menu of the app at the end of the others
@@ -298,7 +310,7 @@ fn in_row(titles: &[MenuTitle], items: &[AppItem]) -> Vec<Shown> {
     // Those that come later are moved by one if it has to be made.
     let mut moved = 0;
     if file.is_none() && needs_file {
-        row.insert(0, Shown::new("File"));
+        row.insert(0, Shown::new(trc!("menu", "File")));
         (file, moved) = (Some(0), 1);
     }
     let mut add = |at: Option<usize>, group: Vec<String>| {
@@ -320,7 +332,7 @@ fn in_row(titles: &[MenuTitle], items: &[AppItem]) -> Vec<Shown> {
     if help.is_some() {
         add(after(help), about);
     } else if !about.is_empty() {
-        let mut made = Shown::new("Help");
+        let mut made = Shown::new(trc!("menu", "Help"));
         made.groups.push(about);
         row.push(made);
     }
@@ -330,8 +342,9 @@ fn in_row(titles: &[MenuTitle], items: &[AppItem]) -> Vec<Shown> {
     match after(tools) {
         Some(at) => row[at].groups.push(others),
         None => {
-            let end = row.len() - usize::from(row.last().is_some_and(|t| t.label == "Help"));
-            let mut made = Shown::new("Tools");
+            let end = row.len()
+                - usize::from(row.last().is_some_and(|t| t.label == trc!("menu", "Help")));
+            let mut made = Shown::new(trc!("menu", "Tools"));
             made.groups.push(others);
             row.insert(after(window).or(after(help)).unwrap_or(end), made);
         }

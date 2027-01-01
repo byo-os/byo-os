@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "Kết nối đã bị từ chối: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "Kết nối đã bị từ chối."
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "Không thể đăng nhập: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "Mật khẩu không đúng"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "Bên kia không dùng giao thức VNC."
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "Bên kia yêu cầu một cách đăng nhập không được hỗ trợ."
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "Đã mất kết nối: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "Kết nối đã bị đóng."
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "Kết nối đã bị đóng vì dữ liệu không hợp lệ: {error}"

@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "โฟลเดอร์ที่แชร์"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "บันทึกรายการโฟลเดอร์ไม่ได้: {error}"
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "โฟลเดอร์นี้ทับซ้อนกับ “{folder}”"
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "บริการอื่นซิงค์โฟลเดอร์นี้อยู่แล้ว"
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "ไม่มีใครที่ใช้ชื่อนี้"
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "นี่เป็นสำเนาของโฟลเดอร์จากอุปกรณ์เครื่องอื่น ให้แชร์ต้นฉบับ"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "ไม่ได้ติดตั้ง Syncthing"
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "โฟลเดอร์ที่ใช้ร่วมกับผู้อื่นต้องใช้ Syncthing 2.2 ขึ้นไป"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "เริ่ม Syncthing ไม่ได้"
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "อ่านรหัสผ่านของสำเนาที่เข้ารหัสไม่ได้: {error}"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "ที่นั่นไม่ต้องการเก็บสำเนาที่เข้ารหัส"
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "ที่นั่นมีพื้นที่ไม่พอสำหรับสำเนาที่เข้ารหัส"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "ที่นั่นไม่อนุญาตให้เก็บสำเนาที่เข้ารหัส"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing ไม่ได้ทำงานอยู่"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "ไม่พบโฟลเดอร์ ดิสก์ของโฟลเดอร์เชื่อมต่ออยู่หรือไม่"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "พื้นที่สำหรับสำเนาที่เข้ารหัสนี้เต็มแล้ว"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "กำลังรอ “{device}”"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}” ไม่ได้แชร์โฟลเดอร์นี้แล้ว ไฟล์ที่นี่จะยังคงอยู่"
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "อุปกรณ์ไม่ได้แชร์โฟลเดอร์นี้แล้ว ไฟล์ที่นี่จะยังคงอยู่"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "กำลังรออุปกรณ์"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "กำลังรอ “{device}” ซึ่งออฟไลน์อยู่"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "กำลังรออุปกรณ์ซึ่งออฟไลน์อยู่"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "ไม่มีโฟลเดอร์นี้"
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "นี่ไม่ใช่โฟลเดอร์"
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "โฟลเดอร์บ้านของคุณมีไฟล์ส่วนตัวของแอปอยู่ เลือกโฟลเดอร์ย่อยในนั้น"
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "โฟลเดอร์นี้มีไฟล์ส่วนตัวของแอปอยู่"
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "โฟลเดอร์นี้เป็นของระบบ"
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "เส้นทางของโฟลเดอร์นี้มีอักขระที่ไม่รองรับ"
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "กู้คืนไฟล์แล้ว"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} ไฟล์กลับมาที่ “{folder}” แล้ว"
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "กู้คืนไฟล์ไม่ได้"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "ไฟล์ยังอยู่ในโฟลเดอร์ “.stversions” ใน “{folder}”: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "ไม่มีโฟลเดอร์นี้"
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "สำเนาที่เข้ารหัสสำหรับ {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "กำลังอัปเดต “{name}”"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "ผู้ใช้ทำสิ่งนี้ไม่ได้"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "โฟลเดอร์นี้ไม่ได้อยู่บนคอมพิวเตอร์เครื่องนี้"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "โฟลเดอร์นี้ไม่ได้แชร์แล้ว"
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "อุปกรณ์นี้ไม่ได้เชื่อมโยงแล้ว"
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "อุปกรณ์ของคุณเองเก็บตัวโฟลเดอร์ได้โดยตรง"
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "ยังไม่มีสำเนาที่เข้ารหัสบนอุปกรณ์นี้"
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "ทำสิ่งนี้กับโฟลเดอร์นี้ไม่ได้"
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "โฟลเดอร์นี้เปิดได้จากระยะไกลเท่านั้น"
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "โฟลเดอร์นี้อยู่บนอุปกรณ์เครื่องนี้แล้ว"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "สร้างโฟลเดอร์ไม่ได้: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "มีสิ่งอื่นอยู่ในโฟลเดอร์นี้แล้ว เลือกโฟลเดอร์ว่าง"
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} แชร์ “{folder}” กับคุณ"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "คุณเปิดและเปลี่ยนแปลงได้"
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "คุณเปิดและเพิ่มไฟล์ได้"
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "คุณเปิดได้"
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "เก็บไว้บนอุปกรณ์เครื่องนี้"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} แชร์ {count} โฟลเดอร์กับคุณ"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "มี {count} ไฟล์ถูกลบออกจาก “{folder}”"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "มีคนลบไฟล์บนอุปกรณ์เครื่องอื่น กู้คืนได้ภายใน 30 วัน"
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "กู้คืน"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "โฟลเดอร์ที่แชร์"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "พักโฟลเดอร์ไม่ได้"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "เก็บโฟลเดอร์ไว้ที่นี่ไม่ได้"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"เอกสารกู้คืนสำหรับ “{folder}”\n"
+"\n"
+"สำเนาที่เข้ารหัสของโฟลเดอร์นี้อยู่บน “{device}” เอกสารนี้เป็นวิธีเดียวที่จะอ่านสำเนาได้หากคุณทำอุปกรณ์หายทั้งหมด เก็บไว้ในที่ที่ไม่มีใครพบ และไม่ใช่บนอุปกรณ์เดียวกัน\n"
+"\n"
+"ID โฟลเดอร์:  {id}\n"
+"รหัสผ่าน:   {password}\n"
+"\n"
+"หากต้องการนำไฟล์กลับมา ให้คัดลอกโฟลเดอร์ที่เข้ารหัสไปยังคอมพิวเตอร์ที่มี Syncthing แล้วเรียกใช้คำสั่งนี้ในเทอร์มินัล คำสั่งจะไม่ถามอะไรเพิ่ม เขียนรหัสผ่านโดยไม่เว้นวรรค:\n"
+"\n"
+"FOLDER_PASSWORD=<รหัสผ่าน> syncthing decrypt --folder-id={id} --to=<new folder> <โฟลเดอร์ที่เข้ารหัส>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "เก็บสำเนาที่เข้ารหัสไว้ให้ {name} หรือไม่"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "ขณะนี้ต้องใช้พื้นที่ {size} และจะใช้ไม่เกิน {largest} คุณอ่านสำเนาไม่ได้ และ {name} จะไม่เห็นสิ่งใดของคุณ"
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "นี่ไม่ใช่โฟลเดอร์เดิม ดิสก์ของโฟลเดอร์เชื่อมต่ออยู่หรือไม่"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "พื้นที่บนดิสก์นี้ไม่พอ"
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "คุณไม่มีสิทธิ์เปลี่ยนแปลงโฟลเดอร์นี้"
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing ทำงานต่อไม่ได้: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "พักอยู่ขณะใช้ข้อมูลมือถือ"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "กำลังเริ่ม…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "กำลังค้นหาการเปลี่ยนแปลง"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "อัปเดตไม่ได้ {count} รายการ"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "ยังไม่ได้อยู่บนอุปกรณ์เครื่องอื่น"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} ออฟไลน์อยู่"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "อัปเดตล่าสุด {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "กำลังดาวน์โหลด {count} รายการ"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} ไฟล์มีสองเวอร์ชัน"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "เป็นปัจจุบันแล้ว"

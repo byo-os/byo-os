@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "新規メモ"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Markdownとして書き出す…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "テキストとして書き出す…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "削除を取り消す"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "タイトル"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "見出し"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "小見出し"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "本文"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "引用"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "コードブロック"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "箇条書き"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "番号付きリスト"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "太字"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "斜体"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "下線"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "取り消し線"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "コード"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "リンクを追加…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "メモ"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "固定済み"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "移動先"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "元に戻す"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "編集日で並べ替え"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "タイトルで並べ替え"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "完全に削除"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "メモ"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "フォルダー"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "メモなし"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "スタイル"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "テキストスタイル"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "リスト"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "リンクを追加"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "最近削除した項目"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "検索結果"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "すべてのメモ"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "すべて削除"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "表示できません"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "追加のテキストなし"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "メモが選択されていません"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "このファイルはテキストではないか、大きすぎて開けません"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "このメモは、ここに移動してから30日後に完全に削除されます。"
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "メモを入力"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "リンクのアドレス"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "リンクを取り除く"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "この操作は取り消せません。"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "メモを開けませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "メモを保存できませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "このメモはほかの場所でも変更されました"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "両方のバージョンを別々のメモとして残しました。"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "メモを作成できませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "操作を完了できませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "このメモを完全に削除しますか？"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "一部のメモを削除できませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "メモを元に戻せませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "フォルダーを作成できませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "フォルダーの名称を変更できませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "フォルダーを削除できませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "「{name}」を開けませんでした"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "テキストファイルではありません。"
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "メモを書き出す"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "書き出す"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "メモを書き出せませんでした"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "メモを読み込む"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "「最近削除した項目」のメモをすべて完全に削除しますか？"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "編集日"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "並べ替え"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "新規メモ"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "デフォルトのフォルダー"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "フォルダーが選択されていない場合"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "最初の行"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "これはメモではありません。"
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "完全に削除できるのは、削除済みのメモだけです。"
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "このフォルダーは削除できません。"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "最新のメモ"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "メモ"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "メモなし"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count}件のメモ"
+
+#~ msgid "Code"
+#~ msgstr "コード"

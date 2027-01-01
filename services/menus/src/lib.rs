@@ -23,6 +23,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 use byo_kit::watch::Watch;
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use define::{Bars, Item};
 use keys::Keys;
@@ -106,21 +107,29 @@ struct Menus {
 /// Parts of the screen that a window can fill, with what they are called and their keys. See
 /// `WINDOWS.md`. There is a line for each empty one.
 const TILES: [(&str, &str, &str); 15] = [
-    ("left", "Left Half", "Control+Alt+Left"),
-    ("right", "Right Half", "Control+Alt+Right"),
-    ("top", "Top Half", ""),
-    ("bottom", "Bottom Half", ""),
+    ("left", tr_later!("Left Half"), "Control+Alt+Left"),
+    ("right", tr_later!("Right Half"), "Control+Alt+Right"),
+    ("top", tr_later!("Top Half"), ""),
+    ("bottom", tr_later!("Bottom Half"), ""),
     ("", "", ""),
-    ("top-left", "Top Left", "Control+Alt+U"),
-    ("top-right", "Top Right", "Control+Alt+I"),
-    ("bottom-left", "Bottom Left", "Control+Alt+J"),
-    ("bottom-right", "Bottom Right", "Control+Alt+K"),
+    ("top-left", tr_later!("Top Left"), "Control+Alt+U"),
+    ("top-right", tr_later!("Top Right"), "Control+Alt+I"),
+    ("bottom-left", tr_later!("Bottom Left"), "Control+Alt+J"),
+    ("bottom-right", tr_later!("Bottom Right"), "Control+Alt+K"),
     ("", "", ""),
-    ("left-third", "Left Third", "Control+Alt+D"),
-    ("center-third", "Center Third", "Control+Alt+F"),
-    ("right-third", "Right Third", "Control+Alt+G"),
-    ("left-two-thirds", "Left Two Thirds", "Control+Alt+E"),
-    ("right-two-thirds", "Right Two Thirds", "Control+Alt+T"),
+    ("left-third", tr_later!("Left Third"), "Control+Alt+D"),
+    ("center-third", tr_later!("Center Third"), "Control+Alt+F"),
+    ("right-third", tr_later!("Right Third"), "Control+Alt+G"),
+    (
+        "left-two-thirds",
+        tr_later!("Left Two Thirds"),
+        "Control+Alt+E",
+    ),
+    (
+        "right-two-thirds",
+        tr_later!("Right Two Thirds"),
+        "Control+Alt+T",
+    ),
 ];
 
 /// The name of one of our apps or services, such as `TaskManager` or `remote-host`, as people write it
@@ -472,21 +481,36 @@ impl Menus {
         };
         let mut edit = Page::new(());
         let characters = self.tree.objects_of_type("characters");
-        edit.put_with("menu", "edit", &props("edit", "Edit"), |page| {
-            making.edit(page, &standard, characters.first().copied());
-        });
+        edit.put_with(
+            "menu",
+            "edit",
+            &props("edit", trc!("menu", "Edit")),
+            |page| {
+                making.edit(page, &standard, characters.first().copied());
+            },
+        );
         let mut window = Page::new(());
-        window.put_with("menu", "window", &props("window", "Window"), |page| {
-            making.rest_of_window(page, &standard);
-            making.windows(page, &windows, &spaces);
-        });
+        window.put_with(
+            "menu",
+            "window",
+            &props("window", trc!("menu", "Window")),
+            |page| {
+                making.rest_of_window(page, &standard);
+                making.windows(page, &windows, &spaces);
+            },
+        );
         let mut menus = vec![("edit", edit.commands), ("window", window.commands)];
         if let Some(app) = self.app(HELP) {
             let mut help = Page::new(());
-            help.put_with("menu", "help", &props("help", "Help"), |page| {
-                let does = Does::Link(app.id.clone(), "help:welcome".to_owned());
-                making.help(page, &standard, "BYO/OS", does);
-            });
+            help.put_with(
+                "menu",
+                "help",
+                &props("help", trc!("menu", "Help")),
+                |page| {
+                    let does = Does::Link(app.id.clone(), "help:welcome".to_owned());
+                    making.help(page, &standard, "BYO/OS", does);
+                },
+            );
             menus.push(("help", help.commands));
         }
         Some(menus)
@@ -587,7 +611,7 @@ impl Menus {
             if let (Some(app), Some(licenses)) = (about, licenses) {
                 let url = format!("about:{}", text(app, "app-id"));
                 let does = Does::Link(licenses.id.clone(), url);
-                let label = format!("About {name}");
+                let label = tr!("About {app}", app = name);
                 making.item(page, "app-about", &label, &[], Some(does));
                 Making::line(page, "app-about-line");
             }
@@ -626,12 +650,12 @@ impl Menus {
                 let mut props = vec![val("type", "checkbox")];
                 props.extend(is_shown.then(|| flag("checked")));
                 let does = Does::Console(app.id.clone(), target.to_owned());
-                making.item(page, "app-console", "Console", &props, Some(does));
+                making.item(page, "app-console", tr!("Console"), &props, Some(does));
                 Making::line(page, "app-line-2");
             }
             if can_hide {
                 let does = Does::Window(all.clone(), "minimize".into());
-                let label = format!("Hide {name}");
+                let label = tr!("Hide {app}", app = name);
                 making.item(page, "app-hide", &label, &keys("Super+H"), Some(does));
             }
             let quit = actions.filter(|a| has_action(a, "names", "app.quit"));
@@ -640,7 +664,7 @@ impl Menus {
                 (None, Some(app)) => Does::Quit(app.id.clone()),
                 (None, None) => Does::Window(all.clone(), "close".into()),
             };
-            let label = format!("Quit {name}");
+            let label = tr!("Quit {app}", app = name);
             let quits = match is_alone && !is_mac {
                 true => vec![val("shortcut", "Ctrl+Q")],
                 false => keys("Super+Q"),
@@ -655,11 +679,11 @@ impl Menus {
         }
         let is_native = app.is_some_and(|a| is(a, "native"));
         // It is in the tree, too, once everyone has got it.
-        let is_ours = |b: &&define::Bar| b.menu.iter().any(|i| i.label == "Edit");
+        let is_ours = |b: &&define::Bar| b.menu.iter().any(|i| standard::is_edit(&i.label));
         let has_other = bar.filter(is_ours).is_some_and(|b| b.replace);
         if standard.has_edit(is_native) && !has_other {
             let characters = self.tree.objects_of_type("characters");
-            let props = [val("standard", "edit"), val("label", "Edit")];
+            let props = [val("standard", "edit"), val("label", trc!("menu", "Edit"))];
             menu("edit", &props, &mut |page| {
                 making.edit(page, &standard, characters.first().copied());
             });
@@ -680,7 +704,10 @@ impl Menus {
         if listed.is_empty() {
             listed.push(window);
         }
-        let props = [val("standard", "window"), val("label", "Window")];
+        let props = [
+            val("standard", "window"),
+            val("label", trc!("menu", "Window")),
+        ];
         // A window that doesn't say where it is is on the main screen.
         let looks = self.tree.objects_of_type("appearance");
         let is_phone = match is(window, "screen") {
@@ -699,19 +726,37 @@ impl Menus {
             // On a phone, they are all as large as the screen.
             if !is_phone {
                 let minimize = tell("minimize");
-                making.item(page, "window-min", "Minimize", &keys("Super+M"), minimize);
+                making.item(
+                    page,
+                    "window-min",
+                    tr!("Minimize"),
+                    &keys("Super+M"),
+                    minimize,
+                );
                 let zoom = tell("zoom");
-                making.item(page, "window-max", "Zoom", &on(is_max), zoom);
+                making.item(
+                    page,
+                    "window-max",
+                    trc!("window", "Zoom"),
+                    &on(is_max),
+                    zoom,
+                );
             }
             // Where windows can go is up to the platform if they are its own.
             if !is_phone && !is_alone {
                 let fill = tell("maximize").filter(|_| !is_max);
                 let shortcut = shows("Control+Alt+Enter");
-                making.item(page, "window-fill", "Fill", &shortcut, fill);
+                making.item(page, "window-fill", trc!("window", "Fill"), &shortcut, fill);
                 let center = tell("tile to=center");
                 let shortcut = shows("Control+Alt+C");
-                making.item(page, "window-center", "Center", &shortcut, center);
-                let label = [val("label", "Move & Resize")];
+                making.item(
+                    page,
+                    "window-center",
+                    trc!("window", "Center"),
+                    &shortcut,
+                    center,
+                );
+                let label = [val("label", tr!("Move & Resize"))];
                 page.put_with("menu-item", "window-tile", &label, |page| {
                     for (i, (to, label, keys)) in TILES.iter().enumerate() {
                         if to.is_empty() {
@@ -722,7 +767,13 @@ impl Menus {
                         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                         props.extend((mode == *to).then(|| flag("checked")));
                         let does = tell(&format!("tile to={to}"));
-                        making.item(page, &format!("window-tile-{to}"), label, &props, does);
+                        making.item(
+                            page,
+                            &format!("window-tile-{to}"),
+                            tr_now!(label),
+                            &props,
+                            does,
+                        );
                     }
                     Making::line(page, "window-restore-line");
                     let restore = tell("unmaximize").filter(|_| !matches!(mode, "" | "floating"));
@@ -730,7 +781,7 @@ impl Menus {
                     making.item(
                         page,
                         "window-restore",
-                        "Return to Previous Size",
+                        tr!("Return to Previous Size"),
                         &shortcut,
                         restore,
                     );
@@ -746,7 +797,7 @@ impl Menus {
                 } else {
                     "fullscreen"
                 });
-                making.item(page, "window-full", "Full Screen", &props, full);
+                making.item(page, "window-full", tr!("Full Screen"), &props, full);
             }
             if is_alone {
                 // There are only screens that stand for windows.
@@ -761,14 +812,14 @@ impl Menus {
                     .collect();
                 making.screens(page, &others);
             }
-            making.item(page, "window-close", "Close", &[], tell("close"));
+            making.item(page, "window-close", tr!("Close"), &[], tell("close"));
             making.tabs(page, &standard);
             making.rest_of_window(page, &standard);
             making.windows(page, &listed, &spaces);
         });
         let explained = explained.filter(|_| standard.has_help());
         if let (Some(app), Some(help)) = (explained, self.app(HELP)) {
-            let props = [val("standard", "help"), val("label", "Help")];
+            let props = [val("standard", "help"), val("label", trc!("menu", "Help"))];
             menu("help", &props, &mut |page| {
                 let url = format!("help:{}", text(app, "app-id"));
                 let does = Does::Link(help.id.clone(), url);
@@ -797,6 +848,7 @@ pub fn run(io: Io, _args: Vec<String>) -> i32 {
     let _watcher = watch(&folders, sender.clone());
     let mut menus = Menus::new(SharedOut::new(io.output), folders);
     menus.out.batch(|em| em.observe_many(&OBSERVED));
+    byo_kit::formats::observe(&menus.out);
     std::thread::spawn(move || {
         // Nobody listens any more if everything ends.
         byo_kit::input::read_from(io.input, |commands| {

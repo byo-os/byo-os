@@ -1,0 +1,524 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "Mở torrent…"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "Thêm liên kết…"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "Tạm dừng tất cả"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "Tiếp tục tất cả"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "Bắt đầu ngay"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "Sao chép liên kết"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "Xác minh tệp"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "Yêu cầu tracker tìm thêm máy ngang hàng"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "Hàng đợi"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "Di chuyển lên đầu"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "Di chuyển xuống cuối"
+
+#. Computers of others that share the same torrent
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "Máy ngang hàng"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "Tracker"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "Mở torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "Thêm liên kết"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "Xuống {down} · Lên {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "Mở tệp hoặc liên kết torrent."
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "Mở tệp hoặc liên kết torrent, hoặc thả tệp vào đây."
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "Không có torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission không chạy"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "Đang khởi động Transmission…"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "Chưa chọn torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "Danh sách tệp sẽ xuất hiện khi có máy ngang hàng gửi đến."
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "{number}/{count} tệp, {size}"
+
+#: apps/torrents/src/draw.rs
+msgctxt "bytes"
+msgid "Downloaded"
+msgstr "Đã tải về"
+
+#. A label before how much was sent to others
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "Đã tải lên"
+
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}, tỷ lệ {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "Tốc độ"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "Xuống {down}, lên {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "{connected} đã kết nối, {sending} đang gửi, {receiving} đang nhận"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{size}/{total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "Có, máy ngang hàng chỉ được tìm qua tracker của torrent"
+
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
+#: apps/torrents/src/draw.rs
+msgctxt "torrent"
+msgid "Private"
+msgstr "Riêng tư"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "Nhận xét"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "{count} mảnh, mỗi mảnh {size}"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "Ứng dụng"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "Hoàn thành"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "Tải về"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "Tải lên"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "Torrent này không có tracker. Máy ngang hàng được tìm qua các máy ngang hàng khác."
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "Chưa có thông tin"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "Hoàn thành: {seeds} · Đang tải về: {others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{progress}/{total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "Thêm torrent"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "Lưu vào"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "Tracker: {names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "Kích cỡ và danh sách tệp chỉ có khi các máy ngang hàng khác đã gửi đến. Sau đó, bạn có thể chọn tệp. Người khác có thể thấy địa chỉ IP của bạn trong khi bạn tải về hoặc chia sẻ."
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "Người khác có thể thấy địa chỉ IP của bạn trong khi bạn tải về hoặc chia sẻ."
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "Bắt đầu ngay lập tức"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission chưa chạy. Torrent sẽ được thêm khi Transmission khởi động."
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "Tải về torrent này?"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "Đây không phải là liên kết magnet. Liên kết magnet bắt đầu bằng “magnet:”."
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "Nhập một liên kết bắt đầu bằng “magnet:”. Để thêm tệp torrent, trước tiên hãy tải tệp về rồi mở tại đây."
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Gỡ bỏ “{name}”?"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "Torrent sẽ bị gỡ bỏ khỏi danh sách."
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "Chuyển các tệp đã tải về vào Thùng rác"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "Không có lý do nào được đưa ra."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "Không thể khởi động Transmission: {error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission đã thoát đột ngột."
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "“{name}” đã bị dừng vì chứa các tên tệp trỏ ra ngoài thư mục của torrent."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "Không thể chuyển “{path}” vào Thùng rác: {error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "“{name}” đã có trong danh sách."
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "Lỗi torrent"
+
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Đã tải về"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "Từ {count} máy ngang hàng"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "Có quá nhiều torrent đang được thêm cùng lúc."
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "Đây không phải là liên kết magnet."
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "Mở torrent"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "Chọn thư mục"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "Không thể mở tệp: {error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "Đang xác minh, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "Đã hoàn thành, {size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "Đã tạm dừng, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "Đang chờ seed"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "Đang chờ trong hàng đợi"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "Đang seed, tỷ lệ {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "Đang seed, {speed} đến {count} máy ngang hàng"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "Đang lấy danh sách tệp từ {count} máy ngang hàng"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "Không có máy ngang hàng nào"
+
+#: apps/torrents/src/model.rs
+msgctxt "state"
+msgid "Downloading"
+msgstr "Đang tải về"
+
+#. The state of a torrent that is complete and uploaded to others
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "Đang seed"
+
+#: apps/torrents/src/model.rs
+msgctxt "torrent"
+msgid "Completed"
+msgstr "Đã hoàn thành"
+
+#. Torrents that have failed
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "Lỗi"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size}/giây"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission không phản hồi: {error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission trả về lỗi {number}."
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "Không giới hạn"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 KB/giây"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/giây"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/giây"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/giây"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/giây"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 MB/giây"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "Một nửa kích cỡ"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "Cùng kích cỡ"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "Gấp đôi kích cỡ"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "Gấp 5 lần kích cỡ"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "Thư mục Tải về"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "Thông báo khi tải về xong"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "Giới hạn"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "Tốc độ tải về tối đa"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "Tốc độ tải lên tối đa"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "Dừng seed sau khi tải lên"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "So với kích cỡ tải về"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "Số lượt tải về đồng thời"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "Số lượt tải lên đồng thời"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "Tự động mở cổng"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "Yêu cầu bộ định tuyến cho phép kết nối đến để truyền nhanh hơn"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "Tìm máy ngang hàng không cần tracker"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "Dùng DHT và các phương thức tương tự. Hầu hết liên kết magnet cần tính năng này."
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "Yêu cầu mã hóa"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "Hữu ích nếu nhà cung cấp của bạn làm chậm BitTorrent. Tùy chọn này không che giấu điều gì với các máy ngang hàng khác."
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "Không thể mở “{name}”: {error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "“{name}” không phải là torrent."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "“{name}” không phải là torrent hoặc bị hỏng."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "“{name}” chứa các tên tệp trỏ ra ngoài thư mục của torrent nên không thể sử dụng."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "“{name}” chỉ dùng BitTorrent v2, Transmission không hỗ trợ phiên bản này."
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Riêng tư"
+
+#~ msgid "Completed"
+#~ msgstr "Đã hoàn thành"
+
+#~ msgid "Downloading"
+#~ msgstr "Đang tải về"

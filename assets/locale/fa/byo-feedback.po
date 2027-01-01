@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "بازخورد جدید"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "ذخیره در پرونده…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "گزارش مشکل"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "دستیار بازخورد"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "مربوط به"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "در گزارش گنجانده می‌شود. می‌توانید هر چیزی را در اینجا تغییر دهید یا حذف کنید."
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "کاری که هنگام رخ دادن آن انجام می‌دادید"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "چه کردید، چه انتظاری داشتید و به جای آن چه شد"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "چه می‌خواهید بکنید، و چه چیزی می‌تواند بهتر باشد"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "مشکل"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "پیشنهاد"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "در حال گردآوری جزئیات…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "خدمت «{name}» به طور نامنتظر بسته شد"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "«{app}» به طور نامنتظر بسته شد"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "برای کمک به رفع این مشکل، آنچه را رخ داد توضیح دهید."
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "فقط اگر گزارش را در پرونده ذخیره کنید گنجانده می‌شود"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "نماگرفت"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "برداشتن نماگرفت"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "این گزارش برای GitHub بیش از حد طولانی است. آن را حدود {count} نویسه کوتاه کنید، یا در پرونده ذخیره کنید."
+msgstr[1] "این گزارش برای GitHub بیش از حد طولانی است. آن را حدود {count} نویسه کوتاه کنید، یا در پرونده ذخیره کنید."
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "تا تأیید نکنید چیزی فرستاده نمی‌شود."
+
+#. A button that opens the app again that has crashed
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "باز کردن دوباره"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "گزارش در GitHub"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "این گزارش دور انداخته شود؟"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "تغییرات شما از دست می‌رود."
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "دور انداختن"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "برنامه باز نشد."
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "صفحه باز نشد. به جای آن، گزارش را در پرونده ذخیره کنید."
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "در مرورگر شما باز شد. گزارش را در آنجا ثبت کنید."
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "با نام «{name}» ذخیره شد."
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "وقتی صفحه در مرورگر شما باز شود، عنوان، توضیح و جزئیات به GitHub فرستاده می‌شوند. وقتی گزارش را در آنجا ثبت کنید عمومی می‌شود و این کار به حساب GitHub نیاز دارد."
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "نماگرفت گنجانده نمی‌شود."
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "این گزارش در GitHub باز شود؟"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "برنامه‌ای نیست که بتواند وبگاه‌ها را باز کند. به جای آن، گزارش را در پرونده ذخیره کنید."
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "ذخیرهٔ گزارش"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "افزودن نماگرفت"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "تصویرها"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "فقط تصویر می‌توان اضافه کرد."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "نماگرفت تصویر نیست."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "نماگرفت دیگر وجود ندارد."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "نماگرفت بیش از حد بزرگ است."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "نمی‌توان نماگرفت را باز کرد."
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "اجازهٔ ذخیره در این پوشه را ندارید."
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "فضای کافی برای ذخیرهٔ گزارش نیست."
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "گزارش ذخیره نشد: {error}"

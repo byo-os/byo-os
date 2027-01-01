@@ -13,6 +13,7 @@ use std::time::Duration;
 
 use byo_capture::program;
 use byo_kit::programs;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::media::{self, Media};
 use crate::time::Time;
@@ -21,16 +22,18 @@ use crate::time::Time;
 const PATIENCE: Duration = Duration::from_secs(60);
 
 /// Then the window offers to install it.
-pub const MISSING: &str = "ffmpeg isn’t installed";
+pub const MISSING: &str = tr_later!("ffmpeg isn’t installed");
 
 /// What to do if it can't do something
-pub const LESS: &str = match cfg!(target_os = "macos") {
-    true => "Install the Homebrew version: brew install ffmpeg",
-    false => {
-        "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman \
-         (openSUSE) include it."
+pub fn less() -> &'static str {
+    match cfg!(target_os = "macos") {
+        true => tr!("Install the Homebrew version: brew install ffmpeg"),
+        false => tr!(
+            "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman \
+             (openSUSE) include it."
+        ),
     }
-};
+}
 
 /// Only files are read, even if one says that the rest of it is on some server.
 pub const FILES_ONLY: [&str; 2] = ["-protocol_whitelist", "file"];
@@ -55,7 +58,7 @@ impl Abilities {
     }
 
     pub fn find() -> Result<Self, String> {
-        if program::find("ffprobe").is_none() {
+        if program::find("ffprobe").is_none() || program::find("ffmpeg").is_none() {
             return Err(MISSING.to_owned());
         }
         let ask = |what: &str| -> Result<String, String> {
@@ -65,7 +68,9 @@ impl Abilities {
         };
         let encoders = names(&ask("-encoders")?);
         if encoders.is_empty() {
-            return Err("ffmpeg is installed but isn’t working. Try reinstalling it.".to_owned());
+            return Err(
+                tr!("ffmpeg is installed but isn’t working. Try reinstalling it.").to_owned(),
+            );
         }
         Ok(Self {
             encoders,
@@ -81,11 +86,11 @@ fn names(list: &str) -> HashSet<String> {
 }
 
 fn failed_to_start(e: &std::io::Error) -> String {
-    format!("Couldn’t start ffmpeg: {e}")
+    tr!("Couldn’t start ffmpeg: {error}", error = e)
 }
 
 pub fn command(name: &str) -> Result<Command, String> {
-    let program = program::find(name).ok_or(MISSING)?;
+    let program = program::find(name).ok_or(tr_now!(MISSING))?;
     Ok(Command::new(program))
 }
 
@@ -99,13 +104,13 @@ fn complete(output: Output) -> Result<Vec<u8>, String> {
 /// Find out what is in a file.
 pub fn probe(path: &Path) -> Result<Media, String> {
     if !path.is_file() {
-        return Err("The file can’t be found.".to_owned());
+        return Err(tr!("The file can’t be found.").to_owned());
     }
     let mut command = command("ffprobe")?;
     command.args(media::PROBE).args(FILES_ONLY);
     let done = programs::run(command.arg("-i").arg(path), PATIENCE);
     let done = done.map_err(|e| match e.kind() {
-        std::io::ErrorKind::TimedOut => "Reading the file took too long.".to_owned(),
+        std::io::ErrorKind::TimedOut => tr!("Reading the file took too long.").to_owned(),
         _ => failed_to_start(&e),
     })?;
     match done.is_right() {
@@ -133,16 +138,20 @@ pub fn keys(media: &Media) -> Result<Vec<Time>, String> {
 pub fn why(errors: &str) -> String {
     let has = |text: &str| errors.contains(text);
     if has("No space left on device") {
-        return "The disk is full.".to_owned();
+        return tr!("The disk is full.").to_owned();
     }
     if has("Permission denied") {
-        return "You don’t have permission to read or write one of the files.".to_owned();
+        return tr!("You don’t have permission to read or write one of the files.").to_owned();
     }
     if has("Unknown encoder") || has("No such filter") || has("Encoder not found") {
-        return format!("This version of ffmpeg doesn’t support this. {LESS}");
+        return format!(
+            "{} {}",
+            tr!("This version of ffmpeg doesn’t support this."),
+            less()
+        );
     }
     if has("Invalid data found when processing input") || has("moov atom not found") {
-        return "One of the files is damaged or incomplete.".to_owned();
+        return tr!("One of the files is damaged or incomplete.").to_owned();
     }
     let lines = errors.lines().map(str::trim).filter(|l| !l.is_empty());
     // The last ones only say that nothing was written.
@@ -159,8 +168,8 @@ pub fn why(errors: &str) -> String {
     let last = lines.clone().rfind(|l| !is_vague(l));
     let last = last.or_else(|| lines.clone().next_back());
     match last {
-        Some(line) => format!("ffmpeg reported: {}", without_place(line)),
-        None => "ffmpeg failed without an error message.".to_owned(),
+        Some(line) => tr!("ffmpeg reported: {error}", error = without_place(line)),
+        None => tr!("ffmpeg failed without an error message.").to_owned(),
     }
 }
 

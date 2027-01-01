@@ -1,0 +1,933 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} ledigt"
+
+#. About the disk or folder that is shown
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "skrivskyddad"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "Packa upp …"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Tom"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} objekt, {size}"
+msgstr[1] "{count} objekt, {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "och {count} till"
+msgstr[1] "och {count} till"
+
+#. Files in a stack below the one that is shown
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} till"
+msgstr[1] "{count} till"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "Öppna terminal"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "Visa skärm"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "Enhetsinställningar …"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "Tjänsten för att skicka filer körs inte."
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "Det gick inte att skicka filerna"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "Inte ansluten till ”{name}”."
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "Den enheten är inte längre ihopkopplad med den här."
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "den här enheten"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "Ansluter till ”{name}” …"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "Filerna på ”{name}” är inte tillgängliga."
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "Väntar på lösenfrasen …"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"Väntar på ”{name}”\n"
+"Tillåt åtkomst på ”{name}” för att se filerna."
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Det gick inte att ansluta till ”{name}”."
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "Välj en mapp"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "Välj"
+
+#. Files and folders
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} markerat"
+msgstr[1] "{count} markerade"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "”{name}” finns redan. Vill du ersätta objektet?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "Mappnamn"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "Namnet kan inte användas för en mapp"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "”{name}” finns redan"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "Du har inte behörighet att skapa mappar här"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "Det gick inte att skapa mappen: {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "Öppna i ny flik"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "Visa innehåll"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "Packa upp här"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "Packa upp till …"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "Kopiera som sökväg"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "Komprimera"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "Komprimera som tar.gz"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "Skicka till"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "Radera omedelbart"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "Bläddra bland versioner"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "Lägg till i sidofältet"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "Flytta hit objekt"
+
+#. Shows files of the same kind as one pile
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "Travar"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "Symbolstorlek"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "Visa kolumner"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "Visa gömda filer"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "Visa ändringar"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "Kopiera till …"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "Lägg tillbaka"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "Töm papperskorgen"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "Ändringsdatum"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "Den här platsen är skrivskyddad"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "Lås upp ”{name}”"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "Lås upp"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "Du kan inte ångra den här åtgärden."
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "Vill du radera ”{name}”?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "Vill du radera {count} objekt?"
+msgstr[1] "Vill du radera {count} objekt?"
+
+#. Files are sorted by hand
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "Manuellt"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "Inga appar tillgängliga"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "Mappen finns inte"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "Du har inte behörighet att öppna den här mappen"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "Det här är inte en mapp"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "Det går inte att öppna mappen: {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "Oformaterad text"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "PDF-dokument"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "Körbar fil"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "Program"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "Textdokument"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "Kalkylark"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "Presentation"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "Arkiv"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "{format}-bild"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "{format}-video"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "{format}-ljud"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "{format}-typsnitt"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "{format}-textfil"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "{format}-fil"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "Bild"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "Video"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "Ljud"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "Textfil"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "Idag {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "Igår {time}"
+
+#. The folder with all files of a person
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "Hem"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "Senast öppnad"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "Datum tillagd"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "Datum skapad"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "Taggar"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "Typsnitt"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "Arkiv"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "Upp till 1 KB"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "1 KB till 1 MB"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "1 till 100 MB"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "100 MB till 1 GB"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "Mer än 1 GB"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "Inget datum"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "Senaste 7 dagarna"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "Senaste 30 dagarna"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "Inga taggar"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "Okänd app"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "Det går bara att söka i mappar på den här datorn"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "Sökning är inte tillgänglig. Söktjänsten körs inte."
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "Namnlös mapp"
+
+#. {name} is the folder in which one searches
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "Sök i ”{name}”"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "”{text}” i {name}"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "”{name}” kan inte öppnas"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "Kopierar"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "Flyttar"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "Raderar"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "Packar upp"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "Komprimerar"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "Skapar en mapp"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "I ”{folder}”"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "Till hemmappen"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "Till ”{folder}”"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "Kopierar ”{name}”"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "Flyttar ”{name}”"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "Raderar ”{name}”"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "Packar upp ”{name}”"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "Komprimerar ”{name}”"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "Kopierar {count} objekt"
+msgstr[1] "Kopierar {count} objekt"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "Flyttar {count} objekt"
+msgstr[1] "Flyttar {count} objekt"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "Raderar {count} objekt"
+msgstr[1] "Raderar {count} objekt"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "Packar upp {count} objekt"
+msgstr[1] "Packar upp {count} objekt"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "Komprimerar {count} objekt"
+msgstr[1] "Komprimerar {count} objekt"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what} …"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}, {size} hittills …"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "Det går inte att flytta ”{name}”: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "Det går inte att byta namn på ”{name}”: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "Det går inte att radera ”{name}”: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "Det går inte att kopiera ”{name}”: {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "du har inte behörighet"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "objektet finns inte längre"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "det finns inte tillräckligt med skivutrymme"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "skivan är skrivskyddad"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "det finns redan ett objekt med det här namnet"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "namnet är inte tillåtet"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "namnet är inte giltigt"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "en mapp kan inte placeras i sig själv"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "objektet ändrades under kopieringen"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "det är inte en vanlig fil"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "objektet ändrades under kopieringen, så originalet behölls"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "Extra liten"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "Extra stor"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "Mycket stor"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} fil"
+msgstr[1] "{count} filer"
+
+#. When a file was changed last
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgctxt "date"
+msgid "Modified"
+msgstr "Ändrad"
+
+#: services/files/src/panel.rs
+msgctxt "date"
+msgid "Created"
+msgstr "Skapad"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "Plats"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgctxt "file"
+msgid "Original"
+msgstr "Original"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "Det går inte att ändra filen: {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "Ta bort från sidofältet"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "Återställ förvalda mappar"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "Platser"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}, {count} fil"
+msgstr[1] "{size}, {count} filer"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}, {count} fil …"
+msgstr[1] "{size}, {count} filer …"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "Namn och lösenord krävs"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "Ett lösenord krävs"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "Åtgärden kanske inte är säker"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "Objektet finns inte längre"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "Du har inte behörighet att göra detta"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "Ingen anslutning"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "Det finns redan ett objekt med det här namnet"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "Otillräckligt skivutrymme"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "Platsen stöder inte den här åtgärden"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "Avbrutet"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "Filen är skadad"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "Tjänsten som tillhandahåller filerna avslutades"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "Åtgärden kunde inte slutföras"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "Tjänsten för den här platsen körs inte"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "Fel lösenord"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "Tjänsten som skapar arkiv körs inte"
+
+#: services/files/src/system.rs
+msgctxt "file"
+msgid "Locked"
+msgstr "Låst"
+
+#: services/files/src/system.rs
+msgctxt "state"
+msgid "Executable"
+msgstr "Körbar"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "I Windows kan länkar bara skapas i utvecklarläge"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "Klistrar in"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "{count} objekt hoppades över: specialfiler eller filer som hör hemma utanför mappen"
+msgstr[1] "{count} objekt hoppades över: specialfiler eller filer som hör hemma utanför mappen"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "Den här platsen har ingen papperskorg"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "”{name}” kan inte ändras"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "En mapp kan inte placeras i sig själv"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "Vissa objekt kunde inte kopieras, så originalen behölls"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "Det går inte att flytta objekt mellan de här platserna"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "Det innehåller objekt som inte kan kopieras"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "Arkivtypen stöds inte"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "Arkiv kan bara packas upp till en mapp på den här datorn"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "Arkivet är tomt"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "Arkiv kan bara skapas på den här datorn"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "Kopiera objekten till den här datorn först"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "Sidofält"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "Bakåt och framåt"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "Överordnad mapp"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "Sökväg"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Visning"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "Symboler"
+
+#. Shows folders in a list that can be opened in place
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "Trädstruktur"
+
+#. A view of files with one column for each folder
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "Kolumner"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "Skriv för att söka"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "Inga matchande objekt"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "Mappen är tom"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "Det här är en kopia. Ändringar sparas inte i ”{root}”."
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "Det gick inte att skapa en mapp: {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "Den ursprungliga platsen är okänd. Kopiera objektet till en mapp i stället."
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "Packa upp till"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "Packa upp"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "Det går inte att ändra sidofältet: {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "Det går inte att klistra in: {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "tomt innehåll"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "det finns inga filer i innehållet"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "Det går inte att skapa ”{name}”: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Ändrad"
+
+#~ msgid "Created"
+#~ msgstr "Skapad"
+
+#~ msgid "Original"
+#~ msgstr "Original"
+
+#~ msgid "Locked"
+#~ msgstr "Låst"
+
+#~ msgid "Executable"
+#~ msgstr "Körbar"

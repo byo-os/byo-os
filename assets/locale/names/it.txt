@@ -1,0 +1,929 @@
+# From Unicode CLDR 49.1 (Unicode License v3), made by cldr.py
+l aa afar
+l ab abcaso
+l ace accinese
+l ach acioli
+l ada adangme
+l ady adyghe
+l ae avestan
+l aeb arabo tunisino
+l af afrikaans
+l afh afrihili
+l agq aghem
+l ain ainu
+l ak akan
+l akk accado
+l akz alabama
+l ale aleuto
+l aln albanese ghego
+l alt altai meridionale
+l am amarico
+l an aragonese
+l ang inglese antico
+l ann obolo
+l anp angika
+l ar arabo
+l arc aramaico
+l arn mapudungun
+l aro araona
+l arp arapaho
+l arq arabo algerino
+l ars arabo najd
+l arw aruaco
+l ary arabo marocchino
+l arz arabo egiziano
+l as assamese
+l asa asu
+l ase lingua dei segni americana
+l ast asturiano
+l atj atikamekw
+l av avaro
+l avk kotava
+l awa awadhi
+l ay aymara
+l az azerbaigiano
+l ba baschiro
+l bal beluci
+l ban balinese
+l bar bavarese
+l bas basa
+l bax bamun
+l bbc batak toba
+l bbj ghomala
+l be bielorusso
+l bej begia
+l bem wemba
+l bew betawi
+l bez bena
+l bfd bafut
+l bfq badaga
+l bg bulgaro
+l bgc haryanvi
+l bgn beluci occidentale
+l bho bhojpuri
+l bi bislama
+l bik bicol
+l bin bini
+l bjn banjar
+l bkm kom
+l bla siksika
+l blo anii
+l bm bambara
+l bn bengalese
+l bo tibetano
+l bpy bishnupriya
+l bqi bakhtiari
+l br bretone
+l bra braj
+l brh brahui
+l brx bodo
+l bs bosniaco
+l bss akoose
+l bua buriat
+l bug bugi
+l bum bulu
+l byn blin
+l byv medumba
+l ca catalano
+l cad caddo
+l car caribico
+l cay cayuga
+l cch atsam
+l ccp chakma
+l ce ceceno
+l ceb cebuano
+l cgg chiga
+l ch chamorro
+l chb chibcha
+l chg ciagataico
+l chk chuukese
+l chm mari
+l chn gergo chinook
+l cho choctaw
+l chp chipewyan
+l chr cherokee
+l chy cheyenne
+l ckb curdo centrale
+l clc chilcotin
+l co corso
+l cop copto
+l cps capiznon
+l cr cree
+l crg métchif
+l crh turco crimeo
+l crj cree sud-orientale
+l crk cree delle pianure
+l crl cree nord-orientale
+l crm cree moose
+l crr algonchino della Carolina
+l crs creolo delle Seychelles
+l cs ceco
+l csb kashubian
+l csw cree delle paludi
+l cu slavo ecclesiastico
+l cv ciuvascio
+l cy gallese
+l da danese
+l dak dakota
+l dar dargwa
+l dav taita
+l de tedesco
+l del delaware
+l den slave
+l dgr dogrib
+l din dinca
+l dje zarma
+l doi dogri
+l dsb basso sorabo
+l dtp dusun centrale
+l dua duala
+l dum olandese medio
+l dv divehi
+l dyo jola-fony
+l dyu diula
+l dz dzongkha
+l dzg dazaga
+l ebu embu
+l ee ewe
+l efi efik
+l egl emiliano
+l egy egiziano antico
+l eka ekajuka
+l el greco
+l elx elamitico
+l en inglese
+l en-GB inglese britannico
+l en-US inglese americano
+l enm inglese medio
+l eo esperanto
+l es spagnolo
+l es-419 spagnolo latinoamericano
+l es-ES spagnolo europeo
+l esu yupik centrale
+l et estone
+l eu basco
+l ewo ewondo
+l ext estremegno
+l fa persiano
+l fan fang
+l fat fanti
+l ff fulah
+l fi finlandese
+l fil filippino
+l fit finlandese del Tornedalen
+l fj figiano
+l fo faroese
+l fon fon
+l fr francese
+l fr-CA francese canadese
+l frc francese cajun
+l frm francese medio
+l fro francese antico
+l frp francoprovenzale
+l frr frisone settentrionale
+l frs frisone orientale
+l fur friulano
+l fy frisone occidentale
+l ga irlandese
+l gaa ga
+l gag gagauzo
+l gan gan
+l gay gayo
+l gba gbaya
+l gbz dari zoroastriano
+l gd gaelico scozzese
+l gez geez
+l gil gilbertese
+l gl galiziano
+l glk gilaki
+l gmh tedesco medio alto
+l gn guaraní
+l goh tedesco antico alto
+l gon gondi
+l gor gorontalo
+l got gotico
+l grb grebo
+l grc greco antico
+l gsw tedesco svizzero
+l gu gujarati
+l guc wayuu
+l guz gusii
+l gv mannese
+l gwi gwichʼin
+l ha hausa
+l hai haida
+l hak hakka
+l haw hawaiano
+l hax haida meridionale
+l he ebraico
+l hi hindi
+l hif hindi figiano
+l hil ilongo
+l hit hittite
+l hmn hmong
+l ho hiri motu
+l hr croato
+l hsb alto sorabo
+l hsn xiang
+l ht creolo haitiano
+l hu ungherese
+l hup hupa
+l hur halkomelem
+l hy armeno
+l hz herero
+l ia interlingua
+l iba iban
+l ibb ibibio
+l id indonesiano
+l ie interlingue
+l ig igbo
+l ii sichuan yi
+l ik inupiak
+l ikt inuktitut canadese occidentale
+l ilo ilocano
+l inh ingush
+l io ido
+l is islandese
+l it italiano
+l iu inuktitut
+l izh ingrico
+l ja giapponese
+l jam creolo giamaicano
+l jbo lojban
+l jgo ngamambo
+l jmc machame
+l jpr giudeo persiano
+l jrb giudeo arabo
+l jut jutlandico
+l jv giavanese
+l ka georgiano
+l kaa kara-kalpak
+l kab cabilo
+l kac kachin
+l kaj jju
+l kam kamba
+l kaw kawi
+l kbd cabardino
+l kbl kanembu
+l kcg tyap
+l kde makonde
+l kea capoverdiano
+l kfo koro
+l kg kongo
+l kgp kaingang
+l kha khasi
+l kho khotanese
+l khq koyra chiini
+l khw khowar
+l ki kikuyu
+l kiu kirmanjki
+l kj kuanyama
+l kk kazako
+l kkj kako
+l kl groenlandese
+l kln kalenjin
+l km khmer
+l kmb kimbundu
+l kn kannada
+l ko coreano
+l koi permiaco
+l kok konkani
+l kos kosraean
+l kpe kpelle
+l kr kanuri
+l krc karachay-Balkar
+l krl careliano
+l kru kurukh
+l ks kashmiri
+l ksb shambala
+l ksf bafia
+l ksh coloniese
+l ku curdo
+l kum kumyk
+l kut kutenai
+l kv komi
+l kw cornico
+l kwk kwakʼwala
+l kxv kuvi
+l ky kirghiso
+l la latino
+l lad giudeo-spagnolo
+l lag langi
+l lah lahnda
+l lam lamba
+l lb lussemburghese
+l lez lesgo
+l lfn Lingua Franca Nova
+l lg ganda
+l li limburghese
+l lij ligure
+l lil lillooet
+l liv livone
+l lkt lakota
+l lld ladino
+l lmo lombardo
+l ln lingala
+l lo lao
+l lol lolo bantu
+l lou creolo della Louisiana
+l loz lozi
+l lrc luri settentrionale
+l lsm samia
+l lt lituano
+l ltg letgallo
+l lu luba-katanga
+l lua luba-lulua
+l lui luiseno
+l lun lunda
+l lus lushai
+l luy luyia
+l lv lettone
+l lzh cinese classico
+l lzz laz
+l mad madurese
+l maf mafa
+l mag magahi
+l mai maithili
+l mak makasar
+l man mandingo
+l mas masai
+l mde maba
+l mdf moksha
+l mdr mandar
+l men mende
+l mer meru
+l mfe creolo mauriziano
+l mg malgascio
+l mga irlandese medio
+l mgh makhuwa-meetto
+l mgo meta’
+l mh marshallese
+l mi maori
+l mic micmac
+l min menangkabau
+l mk macedone
+l ml malayalam
+l mn mongolo
+l mnc manchu
+l mni manipuri
+l moe innu-aimun
+l moh mohawk
+l mos mossi
+l mr marathi
+l mrj mari occidentale
+l ms malese
+l mt maltese
+l mua mundang
+l mus creek
+l mwl mirandese
+l mwr marwari
+l mwv mentawai
+l my birmano
+l mye myene
+l myv erzya
+l mzn mazandarani
+l na nauru
+l nan min nan
+l nap napoletano
+l naq nama
+l nb norvegese bokmål
+l nd ndebele del nord
+l nds basso tedesco
+l ne nepalese
+l new newari
+l ng ndonga
+l nia nias
+l niu niue
+l njo ao
+l nl olandese
+l nmg kwasio
+l nn norvegese nynorsk
+l nnh ngiemboon
+l no norvegese
+l nog nogai
+l non norse antico
+l nov novial
+l nqo n’ko
+l nr ndebele del sud
+l nso sotho del nord
+l nus nuer
+l nv navajo
+l nwc newari classico
+l ny nyanja
+l nym nyamwezi
+l nyn nyankole
+l nyo nyoro
+l nzi nzima
+l oc occitano
+l oj ojibwa
+l ojb ojibwe nord-occidentale
+l ojc ojibwe centrale
+l ojs oji-cree
+l ojw ojibwe occidentale
+l oka okanagan
+l om oromo
+l or odia
+l os ossetico
+l osa osage
+l ota turco ottomano
+l pa punjabi
+l pag pangasinan
+l pal pahlavi
+l pam pampanga
+l pap papiamento
+l pau palau
+l pcd piccardo
+l pcm pidgin nigeriano
+l pdc tedesco della Pennsylvania
+l peo persiano antico
+l pfl tedesco palatino
+l phn fenicio
+l pi pali
+l pis pijin
+l pl polacco
+l pms piemontese
+l pnt pontico
+l pon ponape
+l pqm malecite-passamaquoddy
+l prg prussiano
+l pro provenzale antico
+l ps pashto
+l pt portoghese
+l pt-BR portoghese brasiliano
+l pt-PT portoghese europeo
+l qu quechua
+l quc k’iche’
+l qug quechua dell’altopiano del Chimborazo
+l raj rajasthani
+l rap rapanui
+l rar rarotonga
+l rgn romagnolo
+l rhg rohingya
+l rif tarifit
+l rm romancio
+l rn rundi
+l ro rumeno
+l rof rombo
+l rom romani
+l rtm rotumano
+l ru russo
+l rue ruteno
+l rug roviana
+l rup arumeno
+l rw kinyarwanda
+l rwk rwa
+l sa sanscrito
+l sad sandawe
+l sah sacha
+l sam aramaico samaritano
+l saq samburu
+l sas sasak
+l sat santali
+l saz saurashtra
+l sba ngambay
+l sbp sangu
+l sc sardo
+l scn siciliano
+l sco scozzese
+l sd sindhi
+l sdc sassarese
+l sdh curdo meridionale
+l se sami del nord
+l see seneca
+l seh sena
+l sei seri
+l sel selkup
+l ses koyraboro senni
+l sg sango
+l sga irlandese antico
+l sgs samogitico
+l sh serbo-croato
+l shi tashelhit
+l shn shan
+l shu arabo ciadiano
+l si singalese
+l sid sidamo
+l sk slovacco
+l sl sloveno
+l slh lushootseed meridionale
+l sli tedesco slesiano
+l sly selayar
+l sm samoano
+l sma sami del sud
+l smj sami di Lule
+l smn sami di Inari
+l sms sami skolt
+l sn shona
+l snk soninke
+l so somalo
+l sog sogdiano
+l sq albanese
+l sr serbo
+l srn sranan tongo
+l srr serer
+l ss swati
+l ssy saho
+l st sotho del sud
+l stq saterfriesisch
+l str salish straits
+l su sundanese
+l suk sukuma
+l sus susu
+l sux sumero
+l sv svedese
+l sw swahili
+l swb comoriano
+l syc siriaco classico
+l syr siriaco
+l szl slesiano
+l ta tamil
+l tce tutchone meridionale
+l tcy tulu
+l te telugu
+l tem temne
+l teo teso
+l ter tereno
+l tet tetum
+l tg tagico
+l tgx tagish
+l th thailandese
+l tht tahltan
+l ti tigrino
+l tig tigre
+l tiv tiv
+l tk turcomanno
+l tkl tokelau
+l tkr tsakhur
+l tl tagalog
+l tlh klingon
+l tli tlingit
+l tly taliscio
+l tmh tamashek
+l tn tswana
+l to tongano
+l tog nyasa del Tonga
+l tok toki pona
+l tpi tok pisin
+l tr turco
+l tru turoyo
+l trv taroko
+l ts tsonga
+l tsd zaconico
+l tsi tsimshian
+l tt tataro
+l ttm tutchone settentrionale
+l ttt tat islamico
+l tum tumbuka
+l tvl tuvalu
+l tw ci
+l twq tasawaq
+l ty taitiano
+l tyv tuvinian
+l tzm tamazight
+l udm udmurt
+l ug uiguro
+l uga ugaritico
+l uk ucraino
+l umb mbundu
+l ur urdu
+l uz uzbeco
+l ve venda
+l vec veneto
+l vep vepso
+l vi vietnamita
+l vls fiammingo occidentale
+l vmw macua
+l vo volapük
+l vot voto
+l vro võro
+l vun vunjo
+l wa vallone
+l wae walser
+l wal walamo
+l war waray
+l was washo
+l wbp warlpiri
+l wo wolof
+l wuu wu
+l xal kalmyk
+l xh xhosa
+l xmf mengrelio
+l xnr kangri
+l xog soga
+l yao yao (bantu)
+l yap yapese
+l yav yangben
+l ybb yemba
+l yi yiddish
+l yo yoruba
+l yrl nheengatu
+l yue cantonese
+l za zhuang
+l zap zapotec
+l zbl blissymbol
+l zea zelandese
+l zen zenaga
+l zgh tamazight del Marocco standard
+l zh cinese
+l zh-Hans cinese semplificato
+l zh-Hant cinese tradizionale
+l zu zulu
+l zun zuni
+l zza zaza
+c AC Isola Ascensione
+c AD Andorra
+c AE Emirati Arabi Uniti
+c AF Afghanistan
+c AG Antigua e Barbuda
+c AI Anguilla
+c AL Albania
+c AM Armenia
+c AO Angola
+c AQ Antartide
+c AR Argentina
+c AS Samoa Americane
+c AT Austria
+c AU Australia
+c AW Aruba
+c AX Isole Åland
+c AZ Azerbaigian
+c BA Bosnia ed Erzegovina
+c BB Barbados
+c BD Bangladesh
+c BE Belgio
+c BF Burkina Faso
+c BG Bulgaria
+c BH Bahrein
+c BI Burundi
+c BJ Benin
+c BL Saint-Barthélemy
+c BM Bermuda
+c BN Brunei
+c BO Bolivia
+c BQ Caraibi Olandesi
+c BR Brasile
+c BS Bahamas
+c BT Bhutan
+c BV Isola Bouvet
+c BW Botswana
+c BY Bielorussia
+c BZ Belize
+c CA Canada
+c CC Isole Cocos (Keeling)
+c CD Congo - Kinshasa
+c CF Repubblica Centrafricana
+c CG Congo-Brazzaville
+c CH Svizzera
+c CI Costa d’Avorio
+c CK Isole Cook
+c CL Cile
+c CM Camerun
+c CN Cina
+c CO Colombia
+c CP Isola di Clipperton
+c CQ Sark
+c CR Costa Rica
+c CU Cuba
+c CV Capo Verde
+c CW Curaçao
+c CX Isola Christmas
+c CY Cipro
+c CZ Cechia
+c DE Germania
+c DG Diego Garcia
+c DJ Gibuti
+c DK Danimarca
+c DM Dominica
+c DO Repubblica Dominicana
+c DZ Algeria
+c EA Ceuta e Melilla
+c EC Ecuador
+c EE Estonia
+c EG Egitto
+c EH Sahara Occidentale
+c ER Eritrea
+c ES Spagna
+c ET Etiopia
+c FI Finlandia
+c FJ Figi
+c FK Isole Falkland
+c FM Micronesia
+c FO Isole Fær Øer
+c FR Francia
+c GA Gabon
+c GB Regno Unito
+c GD Grenada
+c GE Georgia
+c GF Guyana Francese
+c GG Guernsey
+c GH Ghana
+c GI Gibilterra
+c GL Groenlandia
+c GM Gambia
+c GN Guinea
+c GP Guadalupa
+c GQ Guinea Equatoriale
+c GR Grecia
+c GS Georgia del Sud e Sandwich Australi
+c GT Guatemala
+c GU Guam
+c GW Guinea-Bissau
+c GY Guyana
+c HK Hong Kong
+c HM Isole Heard e McDonald
+c HN Honduras
+c HR Croazia
+c HT Haiti
+c HU Ungheria
+c IC Isole Canarie
+c ID Indonesia
+c IE Irlanda
+c IL Israele
+c IM Isola di Man
+c IN India
+c IO Territorio Britannico dell’Oceano Indiano
+c IQ Iraq
+c IR Iran
+c IS Islanda
+c IT Italia
+c JE Jersey
+c JM Giamaica
+c JO Giordania
+c JP Giappone
+c KE Kenya
+c KG Kirghizistan
+c KH Cambogia
+c KI Kiribati
+c KM Comore
+c KN Saint Kitts e Nevis
+c KP Corea del Nord
+c KR Corea del Sud
+c KW Kuwait
+c KY Isole Cayman
+c KZ Kazakistan
+c LA Laos
+c LB Libano
+c LC Saint Lucia
+c LI Liechtenstein
+c LK Sri Lanka
+c LR Liberia
+c LS Lesotho
+c LT Lituania
+c LU Lussemburgo
+c LV Lettonia
+c LY Libia
+c MA Marocco
+c MC Monaco
+c MD Moldavia
+c ME Montenegro
+c MF Saint Martin
+c MG Madagascar
+c MH Isole Marshall
+c MK Macedonia del Nord
+c ML Mali
+c MM Myanmar (Birmania)
+c MN Mongolia
+c MO Macao
+c MP Isole Marianne Settentrionali
+c MQ Martinica
+c MR Mauritania
+c MS Montserrat
+c MT Malta
+c MU Mauritius
+c MV Maldive
+c MW Malawi
+c MX Messico
+c MY Malaysia
+c MZ Mozambico
+c NA Namibia
+c NC Nuova Caledonia
+c NE Niger
+c NF Isola Norfolk
+c NG Nigeria
+c NI Nicaragua
+c NL Paesi Bassi
+c NO Norvegia
+c NP Nepal
+c NR Nauru
+c NU Niue
+c NZ Nuova Zelanda
+c OM Oman
+c PA Panama
+c PE Perù
+c PF Polinesia Francese
+c PG Papua Nuova Guinea
+c PH Filippine
+c PK Pakistan
+c PL Polonia
+c PM Saint-Pierre e Miquelon
+c PN Isole Pitcairn
+c PR Portorico
+c PS Palestina
+c PT Portogallo
+c PW Palau
+c PY Paraguay
+c QA Qatar
+c RE Riunione
+c RO Romania
+c RS Serbia
+c RU Russia
+c RW Ruanda
+c SA Arabia Saudita
+c SB Isole Salomone
+c SC Seychelles
+c SD Sudan
+c SE Svezia
+c SG Singapore
+c SH Sant’Elena
+c SI Slovenia
+c SJ Svalbard e Jan Mayen
+c SK Slovacchia
+c SL Sierra Leone
+c SM San Marino
+c SN Senegal
+c SO Somalia
+c SR Suriname
+c SS Sud Sudan
+c ST São Tomé e Príncipe
+c SV El Salvador
+c SX Sint Maarten
+c SY Siria
+c SZ Eswatini
+c TA Tristan da Cunha
+c TC Isole Turks e Caicos
+c TD Ciad
+c TF Terre Australi Francesi
+c TG Togo
+c TH Thailandia
+c TJ Tagikistan
+c TK Tokelau
+c TL Timor Est
+c TM Turkmenistan
+c TN Tunisia
+c TO Tonga
+c TR Turchia
+c TT Trinidad e Tobago
+c TV Tuvalu
+c TW Taiwan
+c TZ Tanzania
+c UA Ucraina
+c UG Uganda
+c UM Isole Minori Esterne degli Stati Uniti
+c US Stati Uniti
+c UY Uruguay
+c UZ Uzbekistan
+c VA Città del Vaticano
+c VC Saint Vincent e Grenadine
+c VE Venezuela
+c VG Isole Vergini Britanniche
+c VI Isole Vergini Americane
+c VN Vietnam
+c VU Vanuatu
+c WF Wallis e Futuna
+c WS Samoa
+c XK Kosovo
+c YE Yemen
+c YT Mayotte
+c ZA Sudafrica
+c ZM Zambia
+c ZW Zimbabwe
+m AED dirham degli Emirati Arabi Uniti
+m ARS peso argentino
+m AUD dollaro australiano
+m BRL real brasiliano
+m CAD dollaro canadese
+m CHF franco svizzero
+m CLP peso cileno
+m CNY yuan cinese
+m COP peso colombiano
+m CZK corona ceca
+m DKK corona danese
+m EGP sterlina egiziana
+m EUR euro
+m GBP sterlina britannica
+m HKD dollaro di Hong Kong
+m HUF fiorino ungherese
+m IDR rupia indonesiana
+m ILS nuovo siclo israeliano
+m INR rupia indiana
+m IRR rial iraniano
+m JPY yen giapponese
+m KRW won sudcoreano
+m MNT tugrik mongolo
+m MXN peso messicano
+m MYR ringgit malese
+m NOK corona norvegese
+m NZD dollaro neozelandese
+m PHP peso filippino
+m PLN zloty polacco
+m RUB rublo russo
+m SAR riyal saudita
+m SEK corona svedese
+m SGD dollaro di Singapore
+m THB baht thailandese
+m TRY lira turca
+m TWD nuovo dollaro taiwanese
+m UAH grivnia ucraina
+m USD dollaro statunitense
+m VND dong vietnamita
+m ZAR rand sudafricano

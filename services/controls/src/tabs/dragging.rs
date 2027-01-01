@@ -5,6 +5,8 @@ use std::io;
 use byo::protocol::Prop;
 
 use super::{FAR, Ghost, OUT, TYPE, Tabs, client, px, seat_of};
+use byo_kit::mirror;
+
 use crate::bars::{Answer, Out, frame, get};
 use crate::state::{Daemon, number};
 
@@ -37,7 +39,10 @@ impl Tabs {
             (view.slides, view.gap) = (true, None);
             return self.drag(out, id, props);
         }
-        held.by = along;
+        held.by = match !is_vertical && mirror::is_rtl(props) {
+            true => -along,
+            false => along,
+        };
         let begins = !held.is_moving && along.abs() > FAR;
         held.is_moving |= begins;
         if !held.is_moving {

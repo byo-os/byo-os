@@ -2,12 +2,15 @@
 
 use byo_capture::sound::Choice;
 use byo_kit::settings::{Card, Control, Settings, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "camera";
 
 /// Which others there are is only known later.
-const MICROPHONES: Control =
-    Control::Select(&[("default", "Default microphone"), ("none", "None")]);
+const MICROPHONES: Control = Control::Select(&[
+    ("default", tr_later!("Default microphone")),
+    ("none", tr_later!("None")),
+]);
 
 const SIZES: Control = Control::Select(&[("1080", "1080p"), ("720", "720p")]);
 
@@ -18,9 +21,15 @@ pub static CARDS: [Card; 2] = [
     Card {
         title: "",
         settings: &[
-            setting("folder", "", "Save to", "", FOLDER),
-            setting("size", "1080", "Resolution", "", SIZES),
-            setting("microphone", "default", "Microphone", "", MICROPHONES),
+            setting("folder", "", tr_later!("Save to"), "", FOLDER),
+            setting("size", "1080", tr_later!("Resolution"), "", SIZES),
+            setting(
+                "microphone",
+                "default",
+                tr_later!("Microphone"),
+                "",
+                MICROPHONES,
+            ),
         ],
     },
     Card {
@@ -29,18 +38,18 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "mirror",
                 "true",
-                "Mirror the preview",
-                "Cameras on the back are never mirrored.",
+                tr_later!("Mirror the preview"),
+                tr_later!("Cameras on the back are never mirrored."),
                 Control::Switch,
             ),
             setting(
                 "save-mirrored",
                 "false",
-                "Save as previewed",
-                "Photos and videos are mirrored, too.",
+                tr_later!("Save as previewed"),
+                tr_later!("Photos and videos are mirrored, too."),
                 Control::Switch,
             ),
-            setting("grid", "false", "Show grid", "", Control::Switch),
+            setting("grid", "false", tr_later!("Show grid"), "", Control::Switch),
             // These are next to the picture.
             setting("camera", "", "", "", Control::Hidden),
             setting("timer", "0", "", "", Control::Hidden),

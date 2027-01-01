@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "{site} को आपके कैमरे का उपयोग करने की अनुमति दें?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "{site} को आपके माइक्रोफ़ोन का उपयोग करने की अनुमति दें?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "{site} को आपके स्थान का उपयोग करने की अनुमति दें?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "{site} को सूचनाएँ दिखाने की अनुमति दें?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "{site} को एक प्रतिबंधित सुविधा का उपयोग करने की अनुमति दें?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} का संदेश"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "{site} में साइन इन करें"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "यह पेज छोड़ें?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "{site} को कोई दूसरा ऐप खोलने की अनुमति दें?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "{site} को क्लिपबोर्ड पढ़ने की अनुमति दें?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "रंग चुनें"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "समय चुनें"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "महीना चुनें"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "सप्ताह चुनें"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "तारीख़ चुनें"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "यह पेज क्रैश हो गया"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "पासवर्ड"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "आप जो डालते हैं, वह एन्क्रिप्ट नहीं होता। नेटवर्क पर दूसरे लोग उसे पढ़ सकते हैं।"
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "हो सकता है कि आपके किए गए बदलाव सेव न हों।"
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "दूसरे पेजों पर असर नहीं पड़ा है।"
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "यूज़र का नाम"
+
+#. A button that stays on the page without closing it
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "यहीं रहें"
+
+#: services/webview/src/asks.rs
+msgctxt "page"
+msgid "Leave"
+msgstr "पेज छोड़ें"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "{site} से डाउनलोड किया गया"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "{site} से"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "सपोर्ट की जाने वाली फ़ाइलें"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "वेब इंजन अचानक बंद हो गया।"
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "यह पेज नहीं दिखाया जा सकता"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "यह वेबसाइट {site} पर ले जाती है, जिसे यहाँ नहीं खोला जा सकता।"
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "“{words}” को वेब पर खोजें"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "ब्राउज़र इंजन कई बार क्रैश हुआ।"
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "यह पता यहाँ नहीं खोला जा सकता।"
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "लिंक ब्राउज़र में खोलें"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "लिंक कॉपी करें"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "लिंक इस रूप में सेव करें…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "इमेज इस रूप में सेव करें…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "इमेज कॉपी करें"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "कोई अनुमान नहीं मिला"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "वर्तनी सीखें"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "वर्तनी अनदेखी करें"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "वह टेक्स्ट चुनें जिसके लिए आप लेखन टूल का उपयोग करना चाहते हैं।"
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "कोई टेक्स्ट नहीं चुना गया"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "नया टेक्स्ट कॉपी करें"
+
+#~ msgid "Leave"
+#~ msgstr "छोड़ें"

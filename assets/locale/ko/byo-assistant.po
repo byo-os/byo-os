@@ -1,0 +1,210 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "{name}에 로그인되어 있지 않습니다. 에이전트 앱에서 {name}에 로그인하세요."
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name}에서 다른 버전의 프로토콜을 사용합니다."
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name}에서 이 작업을 거절했습니다."
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "답변이 너무 깁니다."
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name}에서 작업을 완료하기 전에 중단되었습니다."
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} 에이전트가 설치되어 있지 않습니다."
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "에이전트가 종료되었습니다."
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name}에서 시간이 너무 오래 걸렸습니다."
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "아래에 삽입"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "변경 사항을 설명하세요"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "작업 중…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "오류를 찾을 수 없음"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "답변이 비어 있습니다"
+
+#. The verb: has mistakes in a text corrected
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "교정"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "재작성"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "간결하게"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "친근하게"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "전문적으로"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "요약"
+
+#: services/assistant/src/prompts.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "번역"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "변경 사항 설명"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "이 모델은 이 컴퓨터가 아니라 Ollama(ollama.com)의 서버에서 실행됩니다."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "텍스트는 {name}에 설정된 {company} 또는 다른 제공업체의 계정으로 전송됩니다."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "텍스트는 {name}에 설정된 제공업체로 전송됩니다."
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name}은(는) 이 컴퓨터에서 실행되지만 모델과 설정에 따라 다른 회사로 텍스트를 보낼 수 있습니다."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "텍스트는 암호화된 연결을 통해 전송됩니다."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "텍스트는 암호화되지 않고 전송되므로 네트워크의 다른 사용자가 읽을 수 있습니다."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name}에서 응답하지 않습니다."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "이 컴퓨터에서 {name} 앱이 실행 중이 아니거나 서버가 꺼져 있습니다."
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "이 컴퓨터의 {name}에 모델이 없습니다. 먼저 {name}에서 모델을 다운로드하세요."
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "{name}에서 ‘{wanted}’ 모델을 사용할 수 없습니다. 설정에서 다른 모델을 선택하세요."
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "설정에 따라 다른 회사로 텍스트를 보낼 수 있습니다."
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "이 컴퓨터에서 실행됩니다."
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "아직 이 컴퓨터에 모델이 없습니다."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "텍스트는 {name}에 설정된 제공업체로 전송됩니다."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "텍스트는 {name}에 전송됩니다."
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "서버에 키가 필요하지만 아직 지원되지 않습니다."
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "서버에서 상태 {status} 응답을 보냈습니다."
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "curl이 필요하지만 설치되어 있지 않습니다."
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "답변이 비어 있습니다."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "글쓰기 도구가 꺼져 있습니다."
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "번역하는 텍스트가 {name}에 전송됩니다."
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "글쓰기 도구를 선택할 때 글쓰기 도구에서 텍스트를 보내는 것도 허용됩니다."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "글쓰기 도구에서 선택한 텍스트를 {name}에 보냅니다. 선택한 텍스트가 없으면 입력란의 모든 텍스트를 보냅니다."
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "글쓰기 도구를 선택하거나 번역할 때만 텍스트가 전송됩니다."
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "텍스트를 이 컴퓨터에만 두려면 Ollama 또는 LM Studio 같은 앱의 모델을 선택하세요."
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "텍스트를 {name}에 보내겠습니까?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "텍스트 보내기"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "이 컴퓨터의 {name} 사용"
+
+#~ msgid "Translate"
+#~ msgstr "번역"

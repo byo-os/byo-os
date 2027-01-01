@@ -7,6 +7,7 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
 use byo_kit::text_tools::{self, Can, Item};
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::field::id_prefix;
 use crate::verb::Verb;
@@ -27,12 +28,12 @@ pub struct Menu {
 
 /// Name, label, shortcut and verb of what is always there
 const ITEMS: [(&str, &str, &str, Verb); 4] = [
-    ("cut", "Cut", "Ctrl+X", Verb::Cut),
-    ("copy", "Copy", "Ctrl+C", Verb::Copy),
-    ("paste", "Paste", "Ctrl+V", Verb::Paste),
+    ("cut", tr_later!("Cut"), "Ctrl+X", Verb::Cut),
+    ("copy", tr_later!("Copy"), "Ctrl+C", Verb::Copy),
+    ("paste", tr_later!("Paste"), "Ctrl+V", Verb::Paste),
     (
         "all",
-        "Select All",
+        tr_later!("Select All"),
         "Ctrl+A",
         Verb::Select(crate::edit::Step::All),
     ),
@@ -95,13 +96,14 @@ impl Daemon {
                         byo_write!(em, +menu-item {id.as_str()} label={suggestion.as_str()})?;
                     }
                     let (none, learn) = (format!("{popup}-none"), format!("{popup}-learn"));
+                    let (none_found, learn_it) = (tr!("No Guesses Found"), tr!("Learn Spelling"));
                     if suggestions.is_empty() {
-                        byo_write!(em, +menu-item {none.as_str()} label="No Guesses Found" disabled)?;
+                        byo_write!(em, +menu-item {none.as_str()} label={none_found} disabled)?;
                     }
                     let lines = [1, 2].map(|i| format!("{popup}-line{i}"));
                     byo_write!(em,
                         +menu-item {lines[0].as_str()} type=separator
-                        +menu-item {learn.as_str()} label="Learn Spelling"
+                        +menu-item {learn.as_str()} label={learn_it}
                         +menu-item {lines[1].as_str()} type=separator
                     )?;
                 }
@@ -109,6 +111,7 @@ impl Daemon {
                     text_tools::write(em, &[look_up, Item::Line("line3")], &id_of)?;
                 }
                 for (name, label, shortcut, _) in ITEMS {
+                    let label = tr_now!(label);
                     let is_on = match name {
                         "cut" => can_change && !range.is_empty() && !is_secret,
                         "copy" => !range.is_empty() && !is_secret,

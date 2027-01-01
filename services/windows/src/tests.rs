@@ -1907,8 +1907,8 @@ fn buttons_with_signs() {
     let out = t.open("a", "width=400 height=300 icon=\"$img(1)\"");
     has(&out, "height=26");
     // Three of them, and a bit of space before the last one
-    has(&out, "top=0 right=0 width=70 height=26");
-    has(&out, "left-[4px] top-[4px] w-[20px] h-[18px]");
+    has(&out, "top=0 end=0 width=70 height=26");
+    has(&out, "start-[4px] top-[4px] w-[20px] h-[18px]");
     has(&out, "+view app_-a-closesign1 ");
     has(&out, "+view app_-a-appicon ");
     has(&out, "skin-window-frame");
@@ -1942,8 +1942,8 @@ fn flat_buttons_need_no_frame() {
     let out = t.open("a", "width=400 height=300 icon=\"$img(1)\"");
     has(&out, "height=40");
     // Three of 32 pixels, 4 between them, and as much around as above them
-    has(&out, "top=0 right=0 width=112 height=40");
-    has(&out, "left-[4px] top-[4px] w-[32px] h-[32px]");
+    has(&out, "top=0 end=0 width=112 height=40");
+    has(&out, "start-[4px] top-[4px] w-[32px] h-[32px]");
     has(&out, "rounded-t-window");
     assert!(!out.contains("skin-window-frame"), "{out}");
     has(&out, "+view app_-a-closesign1 ");
@@ -1995,8 +1995,8 @@ fn buttons_with_signs_at_any_side() {
     assert_eq!(names(&t), [["minimize", "maximize", "close"]]);
     // The icon and the title come after them.
     let out = look(&mut t, SQUARES, "left");
-    has(&out, "top=0 left=0 width=70 height=26");
-    has(&out, "pl-[74px] pr-[8px]");
+    has(&out, "top=0 start=0 width=70 height=26");
+    has(&out, "ps-[74px] pe-[8px]");
     assert_eq!(names(&t), [["close", "minimize", "maximize"]]);
     look(&mut t, SQUARES, "split");
     assert_eq!(names(&t), [vec!["close"], vec!["minimize", "maximize"]]);
@@ -2022,8 +2022,8 @@ fn a_button_with_the_menu_of_the_window() {
     has(&out, "skin-window-button-menu");
     has(&out, "skin-window-menu-sign");
     // They are as high as the title bar without the line below it.
-    has(&out, "top=0 left=0 width=19 height=18");
-    has(&out, "top=0 right=0 width=38 height=18");
+    has(&out, "top=0 start=0 width=19 height=18");
+    has(&out, "top=0 end=0 width=38 height=18");
     assert!(!out.contains("app_-a-close"), "{out}");
     let press = |t: &mut Test, x: i32| t.pointer("pointerdown", "app_-a-menu", x, 190);
     let away = |t: &mut Test, x: i32| {
@@ -2120,7 +2120,7 @@ fn title_bars_with_the_sizes_of_a_theme() {
     has(&out, "height=18");
     has(&out, "w-[16px] h-[14px]");
     // The buttons are 2 px from the edges, and all of that is theirs.
-    has(&out, "top=0 right=0 width=54 height=18");
+    has(&out, "top=0 end=0 width=54 height=18");
     let sizes =
         "titlebar-height=20 window-frame-width=6 window-frame-top=2 window-button-height=13";
     let out = t.send(&format!("+appearance settings:look {BOXES} {sizes}"));
@@ -2168,7 +2168,7 @@ fn a_wide_button_to_close() {
     t.send(&format!("+appearance settings:look {SQUARES} {wide}"));
     let out = t.open("a", "width=400 height=300");
     // Three of them, and a bit of space before the last one
-    has(&out, "top=0 right=0 width=108 height=26");
+    has(&out, "top=0 end=0 width=108 height=26");
     has(&out, "w-[46px] h-[18px]");
     has(&out, "skin-window-button-close");
     has(&out, "skin-titlebar-title-active");
@@ -2185,15 +2185,15 @@ fn buttons_in_one_strip() {
     );
     let out = t.open("a", "width=400 height=300");
     // Right below the line around the window, and close to its corner. No button is next to a gap.
-    has(&out, "top=-7 right=-1 width=104 height=18");
-    has(&out, "left=28 top=0 width=1 height=17");
-    has(&out, "left=56 top=0 width=1 height=17");
+    has(&out, "top=-7 end=-1 width=104 height=18");
+    has(&out, "start=28 top=0 width=1 height=17");
+    has(&out, "start=56 top=0 width=1 height=17");
     has(&out, "skin-window-strip");
     has(&out, "skin-window-sign-line");
     // The last one ends before the line at the side, and is round there.
     has(
         &out,
-        "w-[46px] h-[17px] pointer-events-none rounded-br-[3px]",
+        "w-[46px] h-[17px] pointer-events-none rounded-ee-[3px]",
     );
 }
 
@@ -2789,7 +2789,7 @@ fn title_bars_that_are_tabs() {
     has(&out, "class=\"absolute   pointer-events-none\"");
     has(
         &out,
-        "absolute top-0 left-[-5px] max-w-[410px] pointer-events-auto",
+        "absolute top-0 start-[-5px] max-w-[410px] pointer-events-auto",
     );
     has(&out, "height=19");
     has(&out, "left-[-5px] top-[19px] right-[-5px] bottom-[-5px]");
@@ -2804,9 +2804,9 @@ fn title_bars_that_are_tabs() {
     has(&out, ".capture app_-a-bar");
     assert!(t.0.drags.is_empty());
     let out = t.pointer("pointermove", "app_-a-bar", 170, 205);
-    has(&out, "left-[45px]");
+    has(&out, "start-[45px]");
     let out = t.pointer("pointermove", "app_-a-bar", 900, 205);
-    has(&out, "left-[295px]");
+    has(&out, "start-[295px]");
     t.pointer("pointerup", "app_-a-bar", 900, 205);
     assert!(
         !t.pointer("pointermove", "app_-a-bar", 170, 205)

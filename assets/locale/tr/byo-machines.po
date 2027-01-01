@@ -1,0 +1,746 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "“{name}” diski eksik."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "“{name}” diski açılamadı: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "“{name}” QCOW2 biçiminde bir disk kalıbı değil."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "“{name}” diski başka bir dosyaya bağlı, bu desteklenmiyor."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "Bilinmeyen disk biçimi"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "Birkaç anlık görüntü bu adı taşıyor. Birini silmek için makineyi başlatın."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "Bu kalıp başka klasörlerdeki dosyalara bağlı, bu desteklenmiyor."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "“{format}” biçimindeki kalıplar desteklenmiyor."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "Neden belirtilmedi."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "Optik disk kalıpları"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "Disk kalıpları"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "Yeni Makine…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "Çöp Sepeti’ne Taşı…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "Makine"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "Başlat"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "Sistemi Kapat"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "Yeniden Başlat…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "Durmaya Zorla…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "Optik Disk Kalıbı Seç…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "Optik Disk Kalıbını Çıkar"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "Anlık Görüntü Al…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Ctrl+Alt+Delete Gönder"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "Makine Ayarlarını Göster"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "Sanal Makineler"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "Ekranı Göster"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "Makine Ayarları"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "Yeni Makine"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "Makineler aranıyor…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "Makine Seçilmedi"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "Makine Yok"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "Bir makine oluşturun veya buraya bir optik disk ya da disk kalıbı bırakın."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "Başlatılıyor…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "Bu makine açılamıyor"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "Klavyeyi serbest bırakmak için {keys} tuşlarına basın"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "Makineyi kullanmak için ekranı seçin"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "Bu makinenin işlemcisi bu bilgisayarınkinden farklı türde, bu yüzden yavaş çalışır."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "Bu makine yavaş çalışır. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "Bu makineyi çalıştırmak için {arch} için QEMU’yu yükleyin."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "Değişiklikler makine bir sonraki kez başlatıldığında geçerli olur."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "Sistemin sürücülerini içerdiği aygıtları seçer"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "Sistem"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "Donanım"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "Mimari"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "İşlemciler"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "Yüklü sistemler genellikle yalnızca yüklendikleri seçenekle başlar."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "Ürün yazılımı"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "Yüksek çözünürlüklü ekranlarda daha keskin ama daha yavaş"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "Tam çözünürlük"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, {used} kullanılıyor"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "Genişlet…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "Optik disk kalıbı"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "Çıkar"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "Optik disk kalıbından başlat"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "Anlık görüntüler diski içerir, bellekte açık olanları içermez."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "Anlık Görüntüler"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "Geri Yükle…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "Önce bu bilgisayardaki port, sonra makinedeki port. Bunları yalnızca bu bilgisayar kullanabilir."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "Yönlendirilen portlar"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "Paylaşım"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "Makinede “spice-vdagent” gerektirir"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "Bu QEMU sürümü bunu desteklemiyor."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "Panoyu paylaş"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "Paylaşılan klasör"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "Değişikliklere izin ver"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "“/mnt” içinde açmak için makinede şunu çalıştırın: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "Komut"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "Optik Disk Kalıbı"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "Disk Kalıbı"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "Boş Disk"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "Bir ISO dosyasından sistem yükler."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "Üzerinde sistem bulunan bir diski kopyalar. Özgün disk olduğu gibi kalır."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "Sistemsiz bir makine oluşturur."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "Kalıp"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "Bu bilgisayarda yalnızca kullanıldıkça yer kaplar"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "Disk boyutu"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11, bu makinelerde olmayan bir TPM gerektirir."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "Yeni Sanal Makine"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "“{name}” oluşturuluyor…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "Anlık Görüntü Al"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "Diski daha sonra bu duruma geri yükleyebilirsiniz. En iyisi önce makineyi kapatmaktır."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "“{name}” geri yüklensin mi?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "“{name}” diskindeki her şey o zamanki hâline döner. Sonraki değişiklikler kaybolur."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "“{name}” anlık görüntüsü silinsin mi?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "“{name}” olduğu gibi kalır. Bu işlemi geri alamazsınız."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "Diski Genişlet"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "Yeni boyutu GB olarak girin. Daha sonra küçültülemez. Makinedeki sistemin bölüntülerini kendisinin genişletmesi gerekir."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "GB olarak boyut"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "Genişlet"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "“{name}” durmaya zorlansın mı?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "Bu, makinenin fişini çekmek gibidir. Kaydedilmemiş çalışmalar kaybolur."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "Durmaya Zorla"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "“{name}” kapatılmadan yeniden başlatılsın mı?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "Kaydedilmemiş çalışmalar kaybolur."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Yeniden Başlat"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "“{name}” çöp sepetine taşınsın mı?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "Buna diski ve tüm anlık görüntüler dahildir."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "“{name}” çalışmaya devam etsin mi?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "{count} makine çalışmaya devam etsin mi?"
+msgstr[1] "{count} makine çalışmaya devam etsin mi?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "Çalışmaya devam eden makineler, Sanal Makineler’i yeniden açtığınızda burada olur."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Bir daha sorma"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "Çalışmaya Devam Et"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "“{name}” çöp sepetine taşınamadı: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "Klasör oluşturulamadı: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "Zaten çalışıyor."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "Ürün yazılımı ayarlanamadı: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "QEMU başlatılamadı: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU yanıt vermiyor."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "QEMU’ya bağlanılamadı: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "Bu bilgisayarda {port} portu zaten kullanılıyor."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "Diski başka bir program tarafından kullanılıyor."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "Yeterli boş bellek yok."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "Anlık görüntü alınamadı: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "Anlık görüntü geri yüklenemedi: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "Anlık görüntü silinemedi: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "Disk genişletilemedi: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel veya AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "“{file}” dosyasındaki “{key}” geçerli değil. Olası değerler: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "“{file}” dosyasındaki “{key}” aynı klasördeki bir dosyanın adı olmalıdır."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "“{file}” dosyasındaki “{key}” şöyle bir liste olmalıdır: {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "“{file}” okunamadı: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "“{file}” kaydedilemedi: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "“{file}” dosyasındaki “{key}” metin olmalıdır."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "“{file}” dosyasındaki “{key}” true veya false olmalıdır."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "“{file}” dosyasındaki “{key}” {least} ile {most} arasında bir sayı olmalıdır."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "“{file}” dosyasındaki “{key}” tam bir yol olmalıdır."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "“{file}” geçerli değil: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "Makine"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "Açılamıyor"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "Kapatılıyor…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "Çalışıyor"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "“{name}” kapanmadı. Yanıt vermiyorsa Makine > Durmaya Zorla’yı seçin."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "Bazı makineler henüz kapanmadı."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "“{name}” başlatılamadı: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "“{name}” beklenmedik şekilde durdu: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "“{name}” anlık görüntüleri değiştiremedi: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "“{name}” optik disk kalıbını takamadı: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "“{name}” optik disk kalıbını çıkaramadı: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "“{name}” duraklatılamadı: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "“{name}” kapatılamadı: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "Makine oluşturmak için QEMU’yu yükleyin."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "Sanal Makine Oluşturuluyor"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "Makine oluşturulamadı: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "“{name}” bir optik disk veya disk kalıbı değil."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "Anlık Görüntü"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "Yeni boyut şu anki boyuttan büyük olmalıdır."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "Optik Disk Kalıbı Seç"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "Paylaşılan Klasör Seç"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "Bu bilgisayarın her portu yalnızca bir kez kullanılabilir."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "“{text}” geçerli değil. Portları “2222:22” veya “5353:53/udp” biçiminde girin."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "Klasör gösterilemedi: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "Bu QEMU sürümü donanımsal sanallaştırmayı desteklemiyor."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "“{path}” adı nedeniyle kullanılamıyor."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "Bu mimarinin UEFI ürün yazılımı yüklü değil."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "“{name}” optik disk kalıbı eksik. Çıkarın veya başka bir tane seçin."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "“{path}” paylaşılan klasörü eksik."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "Makineler klasörü"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "Yeni makineler için varsayılan klasör"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "Makineler çalışırken pencereyi kapatma"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "Sor"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "Makineler çalışmaya devam eder"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "Makineler kapatılır"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "⌘ tuşunun makinelerdeki karşılığı"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Command veya Windows tuşu"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "“{path}” başka kişiler tarafından açılabilir"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Bu Mac donanımsal sanallaştırmayı desteklemiyor."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "KVM’yi kullanma izniniz yok. Hesabınızı “kvm” grubuna ekleyin, sonra oturumu yeniden açın."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM kullanılamıyor. Donanımsal sanallaştırma bu bilgisayarın ürün yazılımı ayarlarında kapalı olabilir."
+
+#~ msgid "Restart"
+#~ msgstr "Yeniden Başlat"
+
+#~ msgid "Sharing"
+#~ msgstr "Paylaşım"
+
+#~ msgid "Image"
+#~ msgstr "Görüntü"
+
+#~ msgid "Choose Image"
+#~ msgstr "Kalıp Seç"
+
+#~ msgid "Usual folder"
+#~ msgstr "Olağan klasör"

@@ -23,6 +23,7 @@ use byo_kit::opening;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use index::LONGEST;
 use library::{Answer, Dictionary, Folders, Kind, Library, Task};
@@ -162,6 +163,7 @@ impl Service {
     }
 
     fn start(&mut self) {
+        byo_kit::formats::observe(&self.out);
         self.page(|page| {
             // Settings can install and remove dictionaries, too.
             page.write(|em| em.observe("components"));
@@ -183,7 +185,7 @@ impl Service {
             val("version", self.version.to_string()),
             val("count", self.used().len().to_string()),
         ];
-        let own = items::write("dictionary", "Dictionary", &self.unknown());
+        let own = items::write("dictionary", tr!("Dictionary"), &self.unknown());
         self.page(|page| {
             page.put("dictionary", ALL, &props);
             page.put(items::TYPE, ITEMS, &own);
@@ -268,16 +270,16 @@ impl Service {
 
     fn remove(&mut self, id: &str) -> Vec<Prop> {
         let Some(one) = self.installed.iter().find(|d| d.id == id) else {
-            return vec![val("error", "The dictionary doesn’t exist.")];
+            return vec![val("error", tr!("The dictionary doesn’t exist."))];
         };
         if !one.is_own {
-            let error = "This dictionary was installed by your system’s package manager.";
+            let error = tr!("This dictionary was installed by your system’s package manager.");
             return vec![val("error", error)];
         }
         if let Err(e) = self.folders.remove(id) {
             return vec![val(
                 "error",
-                format!("The dictionary couldn’t be removed: {e}"),
+                tr!("The dictionary couldn’t be removed: {error}", error = e),
             )];
         }
         self.installed.retain(|d| d.id != id);
@@ -705,6 +707,10 @@ fn main() {
         match inputs.recv_timeout(wait) {
             Ok(Input::Commands(commands)) => {
                 let now = Instant::now();
+                // Some are called what their languages are.
+                if byo_kit::formats::is_new(&commands) {
+                    (service.work)(Job::Scan);
+                }
                 commands.into_iter().for_each(|c| service.command(c, now));
             }
             Ok(Input::Scanned(all)) => service.scanned(all),

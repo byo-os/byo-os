@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Maths"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Maths symbol"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Your favourites appear here"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Remove from Favourites"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Add to Favourites"

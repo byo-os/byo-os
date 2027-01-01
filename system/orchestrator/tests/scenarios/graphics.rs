@@ -632,3 +632,45 @@ async fn images_of_others_can_be_shown() {
     let shown = recv_byo_raw(&mut compositor_rx);
     assert!(!shown.contains(&icon), "{shown}");
 }
+
+/// What people type or copy can look like a reference. It is only one in props that are for that.
+#[tokio::test]
+async fn text_stays_as_it_is() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (daemon, mut daemon_rx) = mock_process(2, "daemon");
+    let (app, mut app_rx) = mock_process(3, "app");
+    for process in [compositor, daemon, app] {
+        router.add_process(process);
+    }
+    send_byo(&mut router, pid(1), "#observe view,text").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    let text = "$img(1) $buf(x) $font(f) $view(v)";
+
+    let both = format!("+text t content=\"{text}\" font-family=\"$font(f)\"");
+    send_byo(&mut router, pid(3), &both).await;
+    let seen = recv_byo_raw(&mut compositor_rx);
+    assert!(
+        seen.contains(text) && seen.contains("$font(app:f)"),
+        "{seen}"
+    );
+
+    let event = format!("!input 0 app:t value=\"{text}\"");
+    send_byo(&mut router, pid(2), &event).await;
+    let seen = recv_byo_raw(&mut app_rx);
+    assert!(seen.contains(text), "{seen}");
+
+    send_byo(&mut router, pid(2), "?paste 0 app:t type=\"text/plain\"").await;
+    recv_byo_raw(&mut app_rx);
+    send_byo(&mut router, pid(3), &format!(".paste 0 text=\"{text}\"")).await;
+    let seen = recv_byo_raw(&mut daemon_rx);
+    assert!(seen.contains(text), "{seen}");
+
+    send_byo(&mut router, pid(3), &format!("+button b label=\"{text}\"")).await;
+    let seen = recv_byo_raw(&mut daemon_rx);
+    assert!(seen.contains(text), "{seen}");
+    let answer = format!(".expand 0 {{ +text l content=\"{text}\" }}");
+    send_byo(&mut router, pid(2), &answer).await;
+    let seen = recv_byo_raw(&mut compositor_rx);
+    assert!(seen.contains(text), "{seen}");
+}

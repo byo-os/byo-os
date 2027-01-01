@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "新規会話…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "ファイルを添付…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "最後のメッセージを編集"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "会話"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "詳細を表示"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "次の会話"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "前の会話"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "末尾までスクロール"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "チャット"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "新規会話"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count}人のメンバー"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "会話なし"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "「{text}」の検索結果なし"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "下書き：{text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "自分"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "メッセージはこのグループの全員に送信されます。"
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "{person}にあいさつしましょう。"
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "メッセージなし"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "メッセージサービスが動作していないため、メッセージを表示できません。"
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "利用できません"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "会話が選択されていません"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "ほかの人やグループにメッセージを送信できます。"
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "人を追加…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "メッセージを送信するには、人を追加してください。"
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "新着"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "削除されたメッセージ"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "メッセージを利用できません"
+
+#. Shown at a message that was changed after it was sent
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "編集済み"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "送信中…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "保存されていません"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "このデバイスにはありません"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count}件の新着メッセージ"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "このグループのメンバーではなくなりました。"
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "{person}にはメッセージを送信できなくなりました。"
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "メッセージを編集"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "{person}に返信"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "{name}へのメッセージ"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "ファイルを添付"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "リアクション"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "送信先"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "人がいません"
+
+#: apps/chat/src/draw.rs
+msgctxt "conversation"
+msgid "Start"
+msgstr "開始"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "リストの一番上に表示します"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "この会話の通知をオフにします"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "メンバー"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "グループを「設定」で表示"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "「設定」で表示"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "画像とファイル"
+
+#: apps/chat/src/draw.rs
+msgctxt "files"
+msgid "None yet"
+msgstr "まだありません"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "メッセージを変更できませんでした"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "メッセージを送信できませんでした"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "フォルダーを送信するには、圧縮してください。"
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "1件のメッセージに添付できるファイルは20個までです。"
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "一部の項目を添付できませんでした"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "項目を開けませんでした"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "「ファイル」を開けませんでした"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "「デバイス」を開けませんでした"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "ファイルを保存できませんでした"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "返信"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "リアクションを追加…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "再送信"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "このグループの全員のデバイスにも削除が依頼されます。すでに読まれている可能性があります。この操作は取り消せません。"
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "相手のデバイスにも削除が依頼されます。すでに読まれている可能性があります。この操作は取り消せません。"
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "このメッセージを削除しますか？"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "リアクションを追加できませんでした"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "会話を変更できませんでした"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "メッセージを削除できませんでした"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "ミュートを解除"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "既読にする"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "メッセージサービスが応答していません。"
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "画像をペーストできませんでした"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "保存できませんでした：{error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "自分：{text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}、{second}、ほか{count}人"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person}が入力中…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people}が入力中…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "ほかのデバイスを待っています"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "{people}を待っています"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "送信済み"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "{people}に未配信"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "未配信"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgctxt "state"
+msgid "Read"
+msgstr "既読"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "既読：{people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "配信済み"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "開封証明を送信"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "オフにすると、ほかの人の開封証明も表示されません"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "入力中であることを相手に表示"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "オフにすると、ほかの人が入力中かどうかも表示されません"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "通知を表示"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "画像を自動的に保存"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "1枚20 MBまで"
+
+#~ msgid "Start"
+#~ msgstr "開始"
+
+#~ msgid "None yet"
+#~ msgstr "まだありません"
+
+#~ msgid "Read"
+#~ msgstr "既読"

@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "“{device}” ไม่อนุญาต"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "อุปกรณ์อีกเครื่องไม่อนุญาต"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "“{device}” ยังไม่ได้ยืนยันอุปกรณ์เครื่องนี้ ยืนยันในการตั้งค่าบน “{device}” แล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "อุปกรณ์อีกเครื่องยังไม่ได้ยืนยันอุปกรณ์เครื่องนี้ ยืนยันในการตั้งค่าบนอุปกรณ์อีกเครื่อง แล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "ไม่มีใครตอบบน “{device}”"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "ไม่มีใครตอบบนอุปกรณ์อีกเครื่อง"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "“{device}” ไม่รองรับ"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "อุปกรณ์อีกเครื่องไม่รองรับ"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "“{device}” ล็อกอยู่"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "อุปกรณ์อีกเครื่องล็อกอยู่"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "“{device}” ไม่ว่าง"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "อุปกรณ์อีกเครื่องไม่ว่าง"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "“{device}” ออฟไลน์อยู่"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "อุปกรณ์อีกเครื่องออฟไลน์อยู่"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "“{device}” พักเครื่องอยู่"
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "อุปกรณ์อีกเครื่องพักเครื่องอยู่"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "การเชื่อมต่อกับ “{device}” ขาดหาย"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "การเชื่อมต่อกับอุปกรณ์อีกเครื่องขาดหาย"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "“{device}” ถูกแจ้งว่าสูญหาย จึงไม่มีการส่งสิ่งใดไป"
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "อุปกรณ์อีกเครื่องถูกแจ้งว่าสูญหาย จึงไม่มีการส่งสิ่งใดไป"
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "แอปนี้ไม่ได้รับอนุญาตให้ใช้อุปกรณ์เครื่องอื่น"
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "คอมพิวเตอร์เครื่องนี้ไม่ได้ตั้งค่าอุปกรณ์ที่เชื่อมต่อไว้"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "เชื่อมต่อกับ “{device}” ไม่ได้: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "เชื่อมต่อกับอุปกรณ์อีกเครื่องไม่ได้: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "ไม่มีใครตอบบน “{device}” ลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "ไม่มีใครตอบบนอุปกรณ์อีกเครื่อง ลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "“{device}” ล็อกอยู่ ปลดล็อกแล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "อุปกรณ์อีกเครื่องล็อกอยู่ ปลดล็อกแล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "“{device}” ไม่ว่าง ลองอีกครั้งในอีกสักครู่"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "อุปกรณ์อีกเครื่องไม่ว่าง ลองอีกครั้งในอีกสักครู่"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "“{device}” ออฟไลน์อยู่ ตรวจสอบว่าเปิดเครื่องและเชื่อมต่อกับเครือข่ายแล้ว"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "อุปกรณ์อีกเครื่องออฟไลน์อยู่ ตรวจสอบว่าเปิดเครื่องและเชื่อมต่อกับเครือข่ายแล้ว"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "การเชื่อมต่อกับ “{device}” ขาดหาย ลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "การเชื่อมต่อกับอุปกรณ์อีกเครื่องขาดหาย ลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "บริการสำหรับสิ่งนี้ไม่ได้ทำงานอยู่"
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "อุปกรณ์เครื่องนี้ยังไม่พร้อม ลองอีกครั้งในอีกสักครู่"
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "รายการนี้ไม่มีให้ใช้แล้ว"
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "กฎของครอบครัวหรือกลุ่มของคุณไม่อนุญาต"
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "รหัสหมดอายุแล้ว สร้างรหัสใหม่บนอุปกรณ์อีกเครื่อง"
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "รหัสนี้ถูกใช้ไปแล้ว สร้างรหัสใหม่บนอุปกรณ์อีกเครื่อง"
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "รหัสนี้ไม่ถูกต้อง ตรวจสอบแล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "ป้อนรหัสผิดหลายครั้งเกินไป สร้างรหัสใหม่บนอุปกรณ์อีกเครื่อง"
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "รหัสนี้ใช้สำหรับอย่างอื่น รหัสสำหรับอุปกรณ์ของคุณเองและสำหรับบุคคลไม่เหมือนกัน"
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "ตัวเลขไม่ตรงกัน จึงไม่มีการเชื่อมต่อ อาจมีผู้แทรกแซงในเครือข่ายนี้"
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "อุปกรณ์อีกเครื่องยกเลิกแล้ว"
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "คุณเชื่อมต่อกับอุปกรณ์นี้อยู่แล้ว"
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "รหัสนี้มาจากอุปกรณ์เครื่องนี้ ให้ป้อนบนอีกเครื่อง"
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "อุปกรณ์ทั้งสองเครื่องตั้งค่าไว้แล้ว เลือก “เอาอุปกรณ์เครื่องนี้ออก…” บนเครื่องใดเครื่องหนึ่ง แล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "อุปกรณ์ทั้งสองเครื่องยังไม่ได้ตั้งค่า เลือก “ตั้งค่าอุปกรณ์เครื่องนี้…” บนเครื่องใดเครื่องหนึ่ง แล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "รหัสสั้นใช้ได้เฉพาะในเครือข่ายเดียวกันหากไม่มีเซิร์ฟเวอร์ ใช้คิวอาร์โค้ดหรือข้อความของโค้ดแทน"
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "รายการนี้มีขนาดใหญ่เกินกว่าจะส่งได้"
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "เซิร์ฟเวอร์ไม่มีพื้นที่เหลือสำหรับสิ่งนี้"
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "ใช้ชื่อนี้ไม่ได้ เลือกชื่ออื่น"
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "มีผู้อื่นใช้ชื่อนี้แล้ว เลือกชื่ออื่น"
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "เซิร์ฟเวอร์นี้ต้องมีคำเชิญ ขอจากผู้ดูแลเซิร์ฟเวอร์"
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "ไม่มีใครใช้ที่อยู่นี้ ตรวจสอบแล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "ที่อยู่นี้นำไปยังคนอื่นที่ไม่ใช่คนเดิม ถามบุคคลนั้นว่าถูกต้องหรือไม่"
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "บุคคลนี้ไม่ได้เลือกคุณเป็นบุคคลที่เชื่อถือได้"
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "เลือกวลีรหัสผ่านสำหรับการเข้าถึงระยะไกลก่อน"
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "ผู้ใช้ที่นั่นไม่ใช่ผู้ดูแลระบบของอุปกรณ์นั้น"
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "อุปกรณ์นี้ไม่อนุญาตให้คุณจัดการ"
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "ผู้ใหญ่ต้องอนุญาตสิ่งนี้ก่อน ระบบส่งคำถามไปแล้ว"
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "รหัสผ่านนี้เดาง่ายเกินไป เลือกรหัสผ่านที่ยาวขึ้น"
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "ที่อยู่หรือรหัสผ่านไม่ถูกต้อง ตรวจสอบทั้งสองอย่างแล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "เซิร์ฟเวอร์นี้ไม่ให้ลงชื่อเข้าด้วยรหัสผ่าน"
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "คุณเป็นผู้จัดการคนเดียว ตั้งคนอื่นเป็นผู้จัดการก่อน"
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "อุปกรณ์เครื่องหนึ่งของคุณปฏิเสธคำขอนี้"
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "ไม่มีแอปที่เปิดรายการนี้ได้"
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "อุปกรณ์อีกเครื่องมี BYO/OS คนละเวอร์ชัน อัปเดตทั้งสองเครื่องแล้วลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "เกิดข้อผิดพลาด ลองอีกครั้ง"
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "อุปกรณ์อีกเครื่องไม่ตอบสนอง"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "“{device}” ไม่ตอบสนอง"

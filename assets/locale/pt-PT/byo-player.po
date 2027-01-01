@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Reprodução"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Reproduzir ou pausar"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Avançar 10 segundos"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Recuar 10 segundos"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Mais depressa"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Mais devagar"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Velocidade normal"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Repetir"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Ecrã completo"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Lista de reprodução"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Abra vídeos ou música para os reproduzir"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Áudio"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Legendas"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Aumentar volume"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Diminuir volume"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Leitor multimédia"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Vídeos e música"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Todos os ficheiros"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Reproduzir o ficheiro seguinte automaticamente"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Redimensionar a janela para se ajustar ao vídeo"

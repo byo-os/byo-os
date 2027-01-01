@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "הקול של המערכת"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "מנוע הדיבור כבר לא מותקן."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "מנוע הדיבור לא החזיר שמע."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "מנוע הדיבור נסגר באופן לא צפוי."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "לא נמצא התקן פלט שמע."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "פורמט השמע {other} אינו נתמך."
+
+#. The name of the service that reads text aloud
+#: services/speech/src/service.rs
+msgctxt "reading aloud"
+msgid "Speech"
+msgstr "הקראה"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "אין קול עבור {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "לא ניתן להקריא את הטקסט"
+
+#. The title of a small panel while text is read aloud
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "הקראה"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "לאט יותר"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "מהר יותר"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "עצירת ההקראה"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "התקנת קול…"
+
+#~ msgid "Speech"
+#~ msgstr "דיבור"

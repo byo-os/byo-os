@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "इसकी फ़ाइलों तक नहीं पहुँचा जा सकता।"
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "“{title}” को इस डिवाइस पर नहीं खोला जा सकता।"
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "इसे इस डिवाइस पर नहीं खोला जा सकता।"
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "“{device}” से जारी नहीं रखा जा सकता"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "डिवाइस ने जवाब नहीं दिया, या यह अब वहाँ खुला नहीं है।"
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "दूसरा डिवाइस"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "दस्तावेज़"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "नया संदेश"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "नई सूचना"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "दस्तावेज़ भेजने के लिए बहुत बड़ा है"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "दस्तावेज़ PDF नहीं है"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "“{device}” पर अब यह प्रिंटर नहीं है"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "“{device}” अब अपने प्रिंटर शेयर नहीं करता"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "“{device}” को रीस्टार्ट किया गया। हो सकता है कि यह प्रिंट हो गया हो"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "दस्तावेज़ नहीं पढ़ा जा सकता"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "“{device}” इसे प्रिंट नहीं कर सका"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "प्रिंटर अब वहाँ नहीं है"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "दस्तावेज़ इस तरह प्रिंट नहीं किया जा सकता"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "बहुत ज़्यादा दस्तावेज़ प्रिंट होने की प्रतीक्षा में हैं"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "“{title}” को प्रिंट नहीं किया गया"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "हो सकता है कि “{title}” प्रिंट न हुआ हो"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” की प्रतीक्षा हो रही है"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "“{device}” पर प्रिंट हो रहा है"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "“{device}” को भेजा जा रहा है"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "“{title}” को प्रिंट किया जा रहा है"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "“{name}” में “{key}” बार-बार वापस बदल जाती है, इसलिए फ़िलहाल यह सभी डिवाइस पर एक जैसी नहीं है।"
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "एक सेटिंग सिंक नहीं हुई है"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "इस कंप्यूटर की सेटिंग्ज़ का बैकअप नहीं लिया जा सका, इसलिए कुछ नहीं बदला गया।"
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "किसी दूसरे डिवाइस की सेटिंग्ज़ का उपयोग नहीं किया जा सकता"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "इस कंप्यूटर की घड़ी सही नहीं है"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "“{device}” की घड़ी इस कंप्यूटर की घड़ी से आगे है"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "“{device}” की घड़ी इस कंप्यूटर की घड़ी से पीछे है"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "“{from}” की सेटिंग्ज़ लाई जा रही हैं"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "“{from}” की प्रतीक्षा हो रही है"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "बड़ी तस्वीरें ऐसे नेटवर्क की प्रतीक्षा में हैं जिसमें डेटा सीमित न हो"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "दूसरे डिवाइस की तस्वीरें लाई जा रही हैं"

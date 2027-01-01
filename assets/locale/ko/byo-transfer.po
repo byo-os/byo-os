@@ -1,0 +1,689 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "보낼 항목이 없습니다."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "이 컴퓨터에 없는 파일입니다."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "텍스트가 너무 깁니다. 먼저 파일로 저장하세요."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "먼저 다른 질문에 응답하세요."
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "링크가 있는 모든 사람이 {count}일 동안 나에게 파일을 보낼 수 있습니다. 파일은 받은 파일 폴더에 저장됩니다."
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "파일을 받기 위한 링크를 생성하겠습니까?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "무엇이 필요합니까?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "최대 {count}회"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "링크가 있는 모든 사람이 {count}일 동안 {times} 받을 수 있습니다."
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "모바일 데이터를 사용 중입니다."
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "이 네트워크에서만"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "링크 생성"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "링크를 생성할 수 없습니다"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "링크가 너무 많습니다. 먼저 그중 하나의 공유를 중단하세요."
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "받은 파일"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "링크용 파일 업로드 중"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "링크가 아직 준비되지 않았습니다."
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "지금은 링크를 사용할 수 없습니다"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "파일을 받기 위한 링크가 준비되었습니다"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "링크가 있는 모든 사람이 브라우저로 나에게 파일을 보낼 수 있습니다."
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "링크가 있는 모든 사람이 브라우저로 열 수 있습니다."
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "이 컴퓨터가 켜져 있는 동안 이 네트워크에서만 작동합니다."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "링크 복사"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "공유 중단"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "누군가"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "파일 전송"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "링크로 받은 파일"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "{name}에게서 읽을 수 없는 항목을 받았습니다."
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "서버 대기 중"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "서버에 이 항목을 저장할 공간이 부족합니다."
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "링크가 만료되었습니다."
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "서버에서 거부했습니다."
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "파일이 변경되고 있습니다. 변경이 완료되면 다시 시도하세요."
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "파일이 더 이상 존재하지 않습니다."
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "파일을 읽을 수 없습니다: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "보낼 수 있는 항목이 없습니다."
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "링크로 보내기에는 용량이 너무 큽니다."
+
+#: services/transfer/src/links.rs
+msgid "There are too many files for a link."
+msgstr "링크로 보내기에는 파일이 너무 많습니다."
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "파일이 변경되었습니다. 새 링크를 만드세요."
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "링크가 손상되었습니다."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "파일을 더 이상 읽을 수 없습니다."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "파일을 저장할 수 없습니다: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "받은 파일을 저장할 공간이 부족합니다."
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "다른 사람이 이 컴퓨터에 연결할 수 없습니다: {error}."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "이 기기가 더 이상 근처에 없습니다."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There are too many files. Put them in a folder first."
+msgstr "파일이 너무 많습니다. 먼저 폴더에 넣으세요."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "‘{device}’ 기기로 암호화하지 않고 보내겠습니까?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "해당 기기의 LocalSend에서 암호화가 꺼져 있습니다. 이 네트워크의 다른 사람이 보내는 내용을 읽을 수 있습니다."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "그래도 보내기"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "아무것도 전송되지 않았습니다"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "받는 기기: ‘{device}’"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "받는 기기: ‘{device}’(LocalSend)"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "‘{device}’에서 수락하기를 기다리는 중"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "‘{device}’에서 PIN을 요구합니다"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "‘{device}’에서 거절했습니다."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "‘{device}’의 PIN 입력"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "해당 기기의 LocalSend는 PIN이 있어야만 파일을 받습니다."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "이 네트워크에 있는 기기의 LocalSend에서 보낸 항목이며, 기기 이름은 임의로 지정할 수 있습니다. 받을 예정이었던 경우에만 수락하세요."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "수락"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "거절"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "보낸 기기: ‘{device}’(LocalSend)"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "{name}에게서 받은 텍스트"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "{name}에게서 받은 파일"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "다른 기기에서 보내기를 중단했습니다."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "이 컴퓨터에 공간이 부족합니다."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "파일을 저장할 수 없습니다: {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "파일을 읽을 수 없습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "안에 파일이 없습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend는 한 번에 이렇게 많은 파일을 보낼 수 없습니다. 먼저 압축하세요."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "다른 기기에서 다른 파일을 처리하고 있습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "다른 기기에서 당분간 아무것도 받지 않습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "다른 기기에 문제가 발생했습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "다른 기기에서 예상하지 못한 응답을 보냈습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "보내는 동안 ‘{file}’ 파일이 변경되었습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "‘{file}’ 파일을 읽을 수 없습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "전송된 파일이 원본과 일치하지 않습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "다른 기기에서 파일을 저장할 수 없습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "다른 기기가 응답하지 않았습니다."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "연결이 끊어졌습니다."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "일주일 동안 다른 기기를 사용할 수 없었습니다."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "보낼 수 있는 항목이 없습니다."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "‘{file}’ 파일이 더 이상 존재하지 않습니다."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "‘{file}’ 파일을 읽을 권한이 없습니다."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "다른 기기에 파일을 저장할 수 없습니다."
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "링크 열기"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "이 기기는 더 이상 연동되어 있지 않습니다."
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "이 파일의 용도를 알 수 없습니다."
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "알 수 없는 기기"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "{name} 님이 거절했습니다."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "오프라인 상태인 ‘{device}’ 대기 중"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "{name} 님이 수락하기를 기다리는 중"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "‘{device}’에서 일시 정지됨"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "‘{device}’에 공간이 부족합니다"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "모바일 데이터 사용 중이어서 일시 정지되었습니다. 그래도 사용하려면 재개하세요."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "‘{device}’ 대기 중"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "이 컴퓨터에 공간이 부족합니다"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "파일을 저장할 수 없습니다."
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "받는 사람: {name}"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "보낸 사람: {name}"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "‘{device}’ 기기와 숫자를 비교하세요"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "다른 기기에 다른 숫자가 표시되면 그곳에서 수락하지 마세요."
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "보내기 취소"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "{name}에게서 받은 링크"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "항목 {count}개를 보낼 수 없습니다."
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "게스트"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "게스트({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "항목 {count}개, {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "연락처에 없는 기기입니다. 다른 기기에 같은 숫자가 표시되는 경우에만 수락하세요."
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "‘{device}’ 기기에서 보냈습니다."
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "{name}에게서 항상 수락"
+
+#. What was sent, on its own in a list, next to “a link” and “files”
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "텍스트"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "링크"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "파일"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "항목 {count}개"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "텍스트 보내는 중"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "링크 보내는 중"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "파일 보내는 중"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "‘{name}’ 보내는 중"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "항목 {count}개 보내는 중"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "텍스트 보냄"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "링크 보냄"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "파일 보냄"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "‘{name}’ 보냄"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "항목 {count}개 보냄"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "텍스트를 보낼 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "링크를 보낼 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "파일을 보낼 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "‘{name}’ 항목을 보낼 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "항목 {count}개를 보낼 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "텍스트 받는 중"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "링크 받는 중"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "파일 받기"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "‘{name}’ 받는 중"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "항목 {count}개 받는 중"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "텍스트를 받을 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "링크를 받을 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "파일을 받을 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "‘{name}’ 항목을 받을 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "항목 {count}개를 받을 수 없습니다"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "{from}에게서 텍스트를 받겠습니까?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "{from}에게서 링크를 받겠습니까?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "{from}에게서 파일을 받겠습니까?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "{from}에게서 ‘{name}’ 항목을 받겠습니까?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "{from}에게서 항목 {count}개를 받겠습니까?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "‘{name}’ 항목이 ‘{folder}’ 폴더에 있습니다."
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "항목 {count}개가 ‘{folder}’ 폴더에 있습니다."
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "파일이 ‘{folder}’ 폴더에 있습니다."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "{from}에게서 받은 ‘{name}’ 항목이 ‘{folder}’ 폴더에 저장되었습니다."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "{from}에게서 받은 항목 {count}개가 ‘{folder}’ 폴더에 저장되었습니다."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "{from}에게서 받은 파일이 ‘{folder}’ 폴더에 저장되었습니다."
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "‘{name}’ 항목의 링크를 생성하겠습니까?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "항목 {count}개의 링크를 생성하겠습니까?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "이 텍스트의 링크를 생성하겠습니까?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "‘{name}’ 항목의 링크가 준비되었습니다"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "항목 {count}개의 링크가 준비되었습니다"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "텍스트의 링크가 준비되었습니다"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "‘{name}’"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "항목 {count}개를 읽을 수 없어 보내지 않았습니다."
+
+#~ msgid "These are too many files for a link."
+#~ msgstr "링크로 보내기에는 파일이 너무 많습니다."
+
+#~ msgid "These are too many files. Put them in a folder first."
+#~ msgstr "파일이 너무 많습니다. 먼저 폴더에 넣으세요."

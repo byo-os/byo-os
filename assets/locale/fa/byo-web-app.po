@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "نمی‌توان برنامه را به‌روزرسانی کرد"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "نمی‌توان داده‌های برنامه را حذف کرد: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "نمی‌توان این را در برنامه باز کرد"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "متن بیش از حد زیادی در آن است."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "باز کردن در مرورگر"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "برداشتن برنامه…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "صفحهٔ خانگی"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "بارگذاری دوبارهٔ صفحه"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "نمایش دکمه‌های پیمایش"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "پنهان کردن نوار عنوان"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "باز کردن وبگاه‌های دیگر در اینجا"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "بازگشت و جلو"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "یافتن در صفحه"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "یافت نشد"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} از {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} بخشی از {name} نیست، بنابراین در مرورگر باز شد."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} در {site} ادامه می‌یابد، شاید برای ورود به حساب."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "باز کردن در اینجا"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "{site} رونوشتی از آنچه با این برنامه باز می‌کنید دریافت می‌کند."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "دیگر پرسیده نشود"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "نام «{name}» به «{new}» تغییر کند؟"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "نماد «{name}» تغییر کند؟"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} می‌خواهد نام و نماد این برنامه را تغییر دهد."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} می‌خواهد نام این برنامه را تغییر دهد."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} نماد جدیدی برای این برنامه دارد."
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "تغییر"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "تغییر نکند"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "تأثیری بر وبگاه ندارد و می‌توانید برنامه را دوباره از مرورگر نصب کنید. داده‌های آن مثلاً شامل وارد بودن شما به حساب است."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "«{name}» برداشته شود؟"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "داده‌های برنامه هم حذف شود"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "اتصال به وبگاه رمزنگاری‌شده نیست."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "وبگاه در دسترس نیست."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "پاسخ وبگاه بیش از حد طول کشید."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "وبگاه داده‌های درخواست‌شده را نفرستاد."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "وبگاه پاسخ نامعتبری فرستاد."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "فقط وبگاه‌ها را می‌توان به عنوان برنامه نصب کرد."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "فقط وبگاه‌های رمزنگاری‌شده (https) را می‌توان به عنوان برنامه نصب کرد."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "«{file}» در «{app}» باز شود؟"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "{count} مورد در «{app}» باز شود؟"
+msgstr[1] "{count} مورد در «{app}» باز شوند؟"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "نمی‌توان «{file}» را باز کرد"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "نمی‌توان {count} مورد را باز کرد"
+msgstr[1] "نمی‌توان {count} مورد را باز کرد"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "هم‌زمان حداکثر {count} پرونده را می‌توانید باز کنید."
+msgstr[1] "هم‌زمان حداکثر {count} پرونده را می‌توانید باز کنید."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "نمی‌توان «{name}» را خواند: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "برنامه‌های وب هم‌زمان حداکثر {most} MB را می‌توانند باز کنند."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "از {site}"
+
+#~ msgid "Home"
+#~ msgstr "خانه"

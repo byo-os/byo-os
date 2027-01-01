@@ -1,5 +1,6 @@
 //! Hands mail to a server that sends it on (RFC 5321 and 6409).
 
+use byo_kit::tr;
 use std::io::{self, BufRead, BufReader, ErrorKind, Read, Write};
 
 use zeroize::Zeroizing;
@@ -53,7 +54,7 @@ impl Reply {
 
     /// The server says no, for now or for good.
     fn failure(&self) -> Failure {
-        let said = format!("The server responded: {}", self.text());
+        let said = tr!("The server responded: {answer}", answer = self.text());
         match self.code {
             500..600 => Failure::Never(said),
             _ => Failure::Later(Trouble::Refused(self.text())),
@@ -80,9 +81,10 @@ impl Client<Stream> {
 
     fn start_tls(mut self, server: &Server) -> Result<Self> {
         if !self.can("STARTTLS") {
-            return Err(Trouble::Offline(format!(
-                "{} doesn’t offer encryption on port {}.",
-                server.host, server.port
+            return Err(Trouble::Offline(tr!(
+                "{server} doesn’t offer encryption on port {port}.",
+                server = server.host,
+                port = server.port
             )));
         }
         let reply = self.ask("STARTTLS")?;
@@ -209,7 +211,7 @@ impl<S: Read + Write> Client<S> {
             reply
         } else {
             return Err(Trouble::Login(
-                "it doesn’t allow sign-in with a password".into(),
+                tr!("it doesn’t allow sign-in with a password").into(),
             ));
         };
         match reply.code {
@@ -226,8 +228,9 @@ impl<S: Read + Write> Client<S> {
         let largest: usize = size.and_then(|s| s.trim().parse().ok()).unwrap_or(0);
         if largest > 0 && data.len() > largest {
             let limit = largest.div_ceil(1_000_000);
-            return Err(Failure::Never(format!(
-                "This message is too large. The server accepts messages of up to {limit} MB."
+            return Err(Failure::Never(tr!(
+                "This message is too large. The server accepts messages of up to {limit} MB.",
+                limit
             )));
         }
         let mut people = envelope.to.iter().chain([&envelope.from]);
@@ -239,14 +242,16 @@ impl<S: Read + Write> Client<S> {
         if !is_ascii {
             if !self.can("SMTPUTF8") {
                 return Err(Failure::Never(
-                    "The server doesn’t support special characters in addresses.".into(),
+                    tr!("The server doesn’t support special characters in addresses.").into(),
                 ));
             }
             more += " BODY=8BITMIME SMTPUTF8";
         }
         // Whoever has checked the addresses may have forgotten something.
         if !(envelope.to.iter().chain([&envelope.from])).all(|a| crate::mime::is_address(a)) {
-            return Err(Failure::Never("One of the addresses isn’t valid.".into()));
+            return Err(Failure::Never(
+                tr!("One of the addresses isn’t valid.").into(),
+            ));
         }
         self.expect(&format!("MAIL FROM:<{}>{more}", envelope.from), 250)?;
         for address in &envelope.to {

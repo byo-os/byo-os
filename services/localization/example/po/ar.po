@@ -1,0 +1,29 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Notes"
+msgstr "الملاحظات"
+
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "لا توجد ملاحظات"
+msgstr[1] "ملاحظة واحدة"
+msgstr[2] "ملاحظتان"
+msgstr[3] "{count} ملاحظات"
+msgstr[4] "{count} ملاحظة"
+msgstr[5] "{count} ملاحظة"
+
+msgid "{name} shared a note with you"
+msgstr "{gender, select, female {شاركت {name} ملاحظة معك} other {شارك {name} ملاحظة معك}}"
+
+msgid "Delete “{title}”?"
+msgstr "هل تريد حذف «{title}»؟"
+
+msgid "{size, bytes} used"
+msgstr "{size, bytes} مستخدمة"
+
+msgid "New Note"
+msgstr "ملاحظة جديدة"

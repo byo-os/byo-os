@@ -1,0 +1,617 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. A picture can be cut to any shape
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "自由形式"
+
+#: apps/photos/src/crop.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "オリジナル"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "正方形"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "ファイルはもうありません。"
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "ファイルを読み込めません：{error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "項目はファイルではありません。"
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "ファイルが大きすぎます。"
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "ファイルを開く権限がありません。"
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "ファイルを変換できません。"
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "この画像形式には対応していません。"
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "この形式の画像を編集するには、FFmpegをインストールしてください。"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "アルバムに追加"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "新規アルバム"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "フォルダーを追加…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "写真"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "オリジナルに戻す"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "お気に入りに追加"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "アルバムから取り除く"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "「地図」で表示"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "年別"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "月別"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "日別"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "すべての写真"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "スライドショーを再生"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "アルバムを削除"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "写真"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "お気に入りから取り除く"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "グループ分け"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "選択項目を読み込む"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "新しい項目をすべて読み込む"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "新しい項目{count}件を読み込む"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "情報"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "アルバム"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "ビデオ"
+
+#. On a photo of a memory card that is in the library already
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "読み込み済み"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "寸法"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "長さ"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "カメラ"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "レンズ"
+
+#: apps/photos/src/draw.rs
+msgctxt "time"
+msgid "Exposure"
+msgstr "露出時間"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "絞り"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "焦点距離"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} mm"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "場所"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "フォルダー"
+
+#. A tab with sliders for the light and colors of a photo
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "調整"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "フィルター"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "トリミング"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "ツール"
+
+#. The verb, on a button: improves a photo automatically
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "自動補正"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "調整をリセット"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "傾きを補正"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "アスペクト比"
+
+#. The verb: mirror a photo
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "反転"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "トリミングをリセット"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "空き領域が足りません。"
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "「{name}」をコピーできません。{why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "お気に入りの変更を取り消す"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "アルバムの内容の変更を取り消す"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "アルバムの操作を取り消す"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "名称変更を取り消す"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "編集を取り消す"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "ゴミ箱への移動を取り消す"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "お気に入りの変更をやり直す"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "アルバムの内容の変更をやり直す"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "アルバムの操作をやり直す"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "名称変更をやり直す"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "編集をやり直す"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "ゴミ箱への移動をやり直す"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "名称未設定アルバム"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "名称未設定アルバム{n}"
+
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "露出"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "コントラスト"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "ハイライト"
+
+#. A slider that changes how light the dark parts of a photo are
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "シャドウ"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "彩度"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "暖かみ"
+
+#. A slider that makes a photo more green or more purple
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "色合い"
+
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "オリジナル"
+
+#. A filter that makes the colors of photos stronger
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "鮮やか"
+
+#. A filter that makes photos more yellow
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "暖色"
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "寒色"
+
+#: apps/photos/src/look.rs
+msgctxt "photo"
+msgid "Fade"
+msgstr "フェード"
+
+#. A filter for photos
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "ドラマチック"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "モノクロ"
+
+#. A black and white look with much contrast, as in old films
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "ノアール"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "セピア"
+
+#. All photos and videos that there are
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "ライブラリ"
+
+#: apps/photos/src/main.rs
+msgctxt "photos"
+msgid "Edited"
+msgstr "編集済み"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "撮影地"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "情報を非表示"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "{count}項目を書き出し中…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "読み込み中…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "写真を読み込み中：{done, number} / {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "フォルダー「{folder}」は利用できません。"
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "このデバイスには写真がありません"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "写真を読み込み中…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "写真の入ったフォルダーを追加するか、カメラから読み込んでください。"
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "写真なし"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "お気に入りなし"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "写真を選択してハートを押すと、ここに追加されます。"
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "ビデオなし"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "編集済みの写真なし"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "撮影地なし"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "位置情報を含む写真がここに表示されます。"
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "このアルバムに追加するには、ここに写真をドラッグしてください。"
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "写真を読み込めませんでした"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "{count}項目を読み込み中"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "一部の項目を読み込めませんでした"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "「{name}」はまだ元の場所にあります。{why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "一部の項目をゴミ箱に入れられませんでした"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "「{name}」はまだゴミ箱にあります。{why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "一部の項目を元に戻せませんでした"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "写真を編集できませんでした"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "この写真への変更を保存しますか？"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "オリジナルの写真は変更されません。"
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "しばらくしてからもう一度試してください。それでも解決しない場合は、編集できなかった写真をオリジナルに戻してください。"
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "まだ完了していない編集があります"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "「写真」にフォルダーを追加"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "読み込み元を選択"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "選択"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "書き出し先"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "書き出す"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "この撮影地の名称を変更"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "一部の項目を書き出せませんでした"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "メモリが足りないため、この写真を編集できません。"
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "写真が大きすぎます。"
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "新しい順"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "古い順"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "日別"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "月別"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "サブフォルダーなし"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "写真の並べ替え"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "各スライドの表示時間"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "読み込んだ写真の整理"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "項目なし"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count}枚の写真"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count}本のビデオ"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "写真{photos, number}枚、ビデオ{videos, number}本"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count}項目"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part}秒"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds}秒"
+
+#~ msgid "Fade"
+#~ msgstr "フェード"
+
+#~ msgid "Edited"
+#~ msgstr "編集済み"

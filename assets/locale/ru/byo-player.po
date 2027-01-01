@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Воспроизведение"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Воспроизвести или приостановить"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Вперед на 10 секунд"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Назад на 10 секунд"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Быстрее"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Медленнее"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Обычная скорость"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Повтор"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Плейлист"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Откройте видео или музыку для воспроизведения"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Аудио"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Субтитры"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Увеличить громкость"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Уменьшить громкость"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Плеер"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Видео и музыка"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Все файлы"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Автоматически воспроизводить следующий файл"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Подгонять размер окна под видео"

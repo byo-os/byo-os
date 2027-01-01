@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "הקלטה חדשה"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "קיצוץ"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "השמעה"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "ניגון או השהיה"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "דילוג 10 שניות לאחור"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "דילוג 10 שניות קדימה"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "מעבר להתחלה"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "רשמקול"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "ייצוא"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "הקלטה"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "מיקרופון ברירת המחדל"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "דיבור (מונו, 16 סיביות)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "מוזיקה (סטריאו, 24 סיביות)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "אין הקלטות"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "לחצו על הכפתור האדום כדי להתחיל. ההקלטה נשמרת תוך כדי."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "בחרו ״הקלטה״ כדי להתחיל. ההקלטה נשמרת תוך כדי."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "לא נבחרה הקלטה"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "בשמירה…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "בהמתנה למיקרופון…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "בהקלטה"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "אין צליל מהמיקרופון."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "אין צליל מהמיקרופון. ייתכן שהוא מושתק, או שנבחר מיקרופון אחר."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "גררו את הידיות כדי לבחור את החלק שיישמר."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "יישארו {length}."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "בקיצוץ…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "עצירת ההקלטה"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (מקורי)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "״.{kind}״ אינו פורמט נתמך."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "אפשר לייצא קובצי WAV גם בלעדיו."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "לא ניתן היה להפעיל את ffmpeg: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg נכשל ללא הודעת שגיאה."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "ההקלטה הזו נקטעה ושוחזרה. היא כוללת את הכול עד לקטיעה."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "לא ניתן היה לשנות את שם ההקלטה: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "לא ניתן היה להעביר את ההקלטה לפח: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "ייצוא ההקלטה"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "לא ניתן היה לייצא את ״{name}״. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "הקלטה {date} ב-{time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "לא ניתן היה להתחיל להקליט: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "לא ניתן היה לפתוח את ״קבצים״: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "לא ניתן היה לקצץ את ההקלטה: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "ייצוא ״{name}״"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "דיבור"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "תיקיית היישום"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "מיקרופון"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "איכות"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "מיקום לשמירת הקלטות"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "ביטול ההעברה לפח"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "ביטול הקיצוץ"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "ביצוע שוב של ההעברה לפח"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "ביצוע שוב של הקיצוץ"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "היא כבר לא בפח."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "לא ניתן היה לשחזר את ״{name}״. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "הגעתם לאורך המרבי של קובץ WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "לא קובץ WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "לא הוקלט ביישום הזה"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "לא יישאר דבר"
+
+#~ msgid "Record"
+#~ msgstr "הקלטה"
+
+#~ msgid "Stop Recording"
+#~ msgstr "עצירת ההקלטה"
+
+#~ msgid "Recording"
+#~ msgstr "בהקלטה"

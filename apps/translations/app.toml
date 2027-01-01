@@ -1,0 +1,19 @@
+id = "org.byo.Translations"
+program = "byo-translations"
+name = "Translations"
+generic-name = "Translation Editor"
+comment = "Translate the texts of apps in PO files"
+keywords = ["translation", "translate", "localization", "gettext", "po", "pot", "catalog", "language", "strings"]
+categories = ["Development", "Translation"]
+icon = "org.byo.Translations"
+accent = "#0e7490"
+arguments = "%F"
+types = ["text/x-gettext-translation", "text/x-gettext-translation-template"]
+
+services = ["assistant", "files"]
+needs = ["own-files"]
+
+[[action]]
+name = "settings"
+label = "Settings…"
+arguments = "--settings"

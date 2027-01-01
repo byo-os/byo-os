@@ -32,7 +32,7 @@ const fn wall(
 
 pub static LOGOS: &[Wall] = &[
     wall(
-        ("logo-stack", "Stacked Letters"),
+        ("logo-stack", tr_later!("Stacked Letters")),
         Group::Logo,
         &["paper"],
         &[0xf4f1ea, 0x1d1d1f],
@@ -40,7 +40,7 @@ pub static LOGOS: &[Wall] = &[
         logo_stack,
     ),
     wall(
-        ("logo-neon", "Neon Sign"),
+        ("logo-neon", tr_later!("Neon Sign")),
         Group::Logo,
         &["redwood-classic"],
         &[0x0d0a14, 0x2a1f3a],
@@ -48,7 +48,7 @@ pub static LOGOS: &[Wall] = &[
         logo_neon,
     ),
     wall(
-        ("logo-blueprint", "Blueprint"),
+        ("logo-blueprint", tr_later!("Blueprint")),
         Group::Logo,
         &["menlo-classic"],
         &[0x1c4e8f, 0xdcebff],
@@ -56,7 +56,7 @@ pub static LOGOS: &[Wall] = &[
         logo_blueprint,
     ),
     wall(
-        ("logo-echo", "Echo"),
+        ("logo-echo", tr_later!("Echo")),
         Group::Logo,
         &[],
         &[0xffffff],
@@ -64,7 +64,7 @@ pub static LOGOS: &[Wall] = &[
         logo_echo,
     ),
     wall(
-        ("logo-glass", "Glass Letters"),
+        ("logo-glass", tr_later!("Glass Letters")),
         Group::Logo,
         &["redmond-glass", "cupertino-pinstripe"],
         &[0xcfe8ff, 0xffd9ec, 0xfff3c9],
@@ -72,7 +72,7 @@ pub static LOGOS: &[Wall] = &[
         logo_glass,
     ),
     wall(
-        ("logo-prompt", "Terminal Prompt"),
+        ("logo-prompt", tr_later!("Terminal Prompt")),
         Group::Logo,
         &[],
         &[0x0b0f0c, 0x35ff6b],
@@ -83,7 +83,8 @@ pub static LOGOS: &[Wall] = &[
 
 pub static ABSTRACT: &[Wall] = &[
     wall(
-        ("bloom", "Bloom"),
+        // Translators: The name of an abstract wallpaper
+        ("bloom", tr_later!("Bloom")),
         Group::Abstract,
         &["redmond-glass"],
         &[0xdcebfb, 0x1f6fe5, 0x7cc5ff, 0x0a3fb0],
@@ -91,7 +92,7 @@ pub static ABSTRACT: &[Wall] = &[
         bloom,
     ),
     wall(
-        ("bloom-rose", "Bloom, Rose"),
+        ("bloom-rose", tr_later!("Bloom, Rose")),
         Group::Abstract,
         &[],
         &[0xfbe6ea, 0xe5396f, 0xffb08a, 0x8f1457],
@@ -99,7 +100,8 @@ pub static ABSTRACT: &[Wall] = &[
         bloom,
     ),
     wall(
-        ("swell", "Swell"),
+        // Translators: A wallpaper with long, smooth waves like those of the sea
+        ("swell", tr_later!("Swell")),
         Group::Abstract,
         &[],
         &[0xffe3b8, 0xff9a5a, 0xf2556b, 0xb32f86, 0x5b2a9b, 0x23217a],
@@ -107,7 +109,7 @@ pub static ABSTRACT: &[Wall] = &[
         swell,
     ),
     wall(
-        ("swell-sea", "Swell, Sea"),
+        ("swell-sea", tr_later!("Swell, Sea")),
         Group::Abstract,
         &["cupertino-pinstripe"],
         &[0xe9f8f4, 0xa5e3df, 0x54bfd0, 0x258bbd, 0x17589a, 0x10306b],
@@ -115,7 +117,7 @@ pub static ABSTRACT: &[Wall] = &[
         swell,
     ),
     wall(
-        ("satin", "Satin"),
+        ("satin", tr_later!("Satin")),
         Group::Abstract,
         &[],
         &[0xe8ddff, 0x8a63e8, 0xff8fc4],
@@ -123,7 +125,7 @@ pub static ABSTRACT: &[Wall] = &[
         satin,
     ),
     wall(
-        ("satin-graphite", "Satin, Graphite"),
+        ("satin-graphite", tr_later!("Satin, Graphite")),
         Group::Abstract,
         &["redwood-classic"],
         &[0xdadde2, 0x8d939e, 0xffffff],
@@ -131,7 +133,7 @@ pub static ABSTRACT: &[Wall] = &[
         satin,
     ),
     wall(
-        ("mesh", "Soft Colors"),
+        ("mesh", tr_later!("Soft Colors")),
         Group::Abstract,
         &["paper"],
         &[0xfff4e0, 0xffb8c9, 0xb9a8ff, 0x9fe6e0, 0xffe08a],
@@ -139,7 +141,7 @@ pub static ABSTRACT: &[Wall] = &[
         mesh,
     ),
     wall(
-        ("facets", "Facets"),
+        ("facets", tr_later!("Facets")),
         Group::Abstract,
         &[],
         &[0xf7d9c4, 0xe98f7b, 0xa05a8a, 0x3e4a89],
@@ -147,7 +149,7 @@ pub static ABSTRACT: &[Wall] = &[
         facets,
     ),
     wall(
-        ("facets-ice", "Facets, Ice"),
+        ("facets-ice", tr_later!("Facets, Ice")),
         Group::Abstract,
         &["redmond-glass"],
         &[0xf4fbff, 0xbfe3f2, 0x7db7d8, 0x3f7fae],
@@ -155,7 +157,7 @@ pub static ABSTRACT: &[Wall] = &[
         facets,
     ),
     wall(
-        ("contours", "Contour Lines"),
+        ("contours", tr_later!("Contour Lines")),
         Group::Abstract,
         &["paper"],
         &[0xf3efe4, 0xe4dcc6, 0x7a6f55],
@@ -163,7 +165,7 @@ pub static ABSTRACT: &[Wall] = &[
         contours,
     ),
     wall(
-        ("marbled", "Marbled Ink"),
+        ("marbled", tr_later!("Marbled Ink")),
         Group::Abstract,
         &["workstation-classic", "mountain-view-studio"],
         &[0xf4ecdd, 0x27406b, 0xc2573f, 0xe0b45a, 0xf4ecdd],
@@ -171,7 +173,7 @@ pub static ABSTRACT: &[Wall] = &[
         marbled,
     ),
     wall(
-        ("halftone", "Halftone"),
+        ("halftone", tr_later!("Halftone")),
         Group::Abstract,
         &[],
         &[0xffe14d, 0xf23d5e],
@@ -179,7 +181,7 @@ pub static ABSTRACT: &[Wall] = &[
         halftone,
     ),
     wall(
-        ("paper-shapes", "Cut Paper"),
+        ("paper-shapes", tr_later!("Cut Paper")),
         Group::Abstract,
         &["paper"],
         &[0xe9ddff, 0xd0bcff, 0xb69df8, 0x9a82db, 0xffd8e4, 0x6750a4],
@@ -187,7 +189,7 @@ pub static ABSTRACT: &[Wall] = &[
         paper_shapes,
     ),
     wall(
-        ("paper-shapes-sage", "Cut Paper, Sage"),
+        ("paper-shapes-sage", tr_later!("Cut Paper, Sage")),
         Group::Abstract,
         &["paper"],
         &[0xdfeed8, 0xbfdcb6, 0x9cc592, 0x7bab71, 0xf6e3b4, 0x3f6837],
@@ -195,7 +197,7 @@ pub static ABSTRACT: &[Wall] = &[
         paper_shapes,
     ),
     wall(
-        ("aqua", "Aqua"),
+        ("aqua", tr_later!("Aqua")),
         Group::Abstract,
         &["cupertino-pinstripe"],
         &[0x2e63b8, 0x6fa6e6, 0xcfe4fb],
@@ -203,7 +205,7 @@ pub static ABSTRACT: &[Wall] = &[
         aqua,
     ),
     wall(
-        ("aqua-graphite", "Aqua, Graphite"),
+        ("aqua-graphite", tr_later!("Aqua, Graphite")),
         Group::Abstract,
         &["cupertino-pinstripe"],
         &[0x6f7985, 0xa7b0bb, 0xe4e8ec],
@@ -211,7 +213,7 @@ pub static ABSTRACT: &[Wall] = &[
         aqua,
     ),
     wall(
-        ("glow", "Afterglow"),
+        ("glow", tr_later!("Afterglow")),
         Group::Abstract,
         &["redmond-glass"],
         &[0x0b4f86, 0x2fb7c9, 0xb9f26b, 0xffffff],
@@ -219,7 +221,8 @@ pub static ABSTRACT: &[Wall] = &[
         glow,
     ),
     wall(
-        ("glaze", "Glazed"),
+        // Translators: A wallpaper that looks like glazed ceramics
+        ("glaze", tr_later!("Glazed")),
         Group::Abstract,
         &["ceramic"],
         &[0x4f79b7, 0x7fa4d6, 0xdfeaf7],
@@ -227,7 +230,7 @@ pub static ABSTRACT: &[Wall] = &[
         glaze,
     ),
     wall(
-        ("orbits", "Orbits"),
+        ("orbits", tr_later!("Orbits")),
         Group::Abstract,
         &["mountain-view-studio"],
         &[0xf2f0eb, 0x24304f, 0xe2563b, 0x3b8ea5, 0xe9b44c],
@@ -238,7 +241,7 @@ pub static ABSTRACT: &[Wall] = &[
 
 pub static SCENES: &[Wall] = &[
     wall(
-        ("meadow", "Green Hill"),
+        ("meadow", tr_later!("Green Hill")),
         Group::Scene,
         &["redmond-blue"],
         &[0x2f6fd0, 0xbfe0fb, 0x8fc13e, 0x3f7d1e],
@@ -246,7 +249,7 @@ pub static SCENES: &[Wall] = &[
         meadow,
     ),
     wall(
-        ("clouds", "Clouds"),
+        ("clouds", tr_later!("Clouds")),
         Group::Scene,
         &["redmond-classic"],
         &[0x3d7cc9, 0xa9cdf0, 0xffffff],
@@ -254,7 +257,7 @@ pub static SCENES: &[Wall] = &[
         clouds,
     ),
     wall(
-        ("spheres", "Mirror Spheres"),
+        ("spheres", tr_later!("Mirror Spheres")),
         Group::Scene,
         &["redwood-classic", "mountain-view-studio"],
         &[0x5f8fd0, 0xe7eefb, 0xe8e2d6, 0x8a2f2b],
@@ -262,7 +265,7 @@ pub static SCENES: &[Wall] = &[
         spheres,
     ),
     wall(
-        ("ridges", "Misty Ridges"),
+        ("ridges", tr_later!("Misty Ridges")),
         Group::Scene,
         &["ceramic"],
         &[0xffe9cf, 0xf7b58c, 0xb5728a, 0x51406f, 0x1f1d3d],
@@ -270,7 +273,7 @@ pub static SCENES: &[Wall] = &[
         ridges,
     ),
     wall(
-        ("dunes", "Dunes"),
+        ("dunes", tr_later!("Dunes")),
         Group::Scene,
         &["cupertino-pinstripe"],
         &[0x9cc4e4, 0xf9dfc0, 0xe8a561, 0x8a4a2b],
@@ -278,7 +281,7 @@ pub static SCENES: &[Wall] = &[
         dunes,
     ),
     wall(
-        ("northern-lights", "Northern Lights"),
+        ("northern-lights", tr_later!("Northern Lights")),
         Group::Scene,
         &["redmond-glass"],
         &[0x050a1c, 0x37f2a0, 0x6a5cff],
@@ -286,7 +289,7 @@ pub static SCENES: &[Wall] = &[
         northern_lights,
     ),
     wall(
-        ("planet", "Ringed Planet"),
+        ("planet", tr_later!("Ringed Planet")),
         Group::Scene,
         &["redwood-classic", "menlo-classic"],
         &[0x0a0a18, 0xe2b981, 0x8d5a4a],

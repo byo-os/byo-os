@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "Нова подія"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "Новий календар"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "Видалити подію"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "День"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "Тиждень"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "Місяць"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "Синій"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "Бірюзовий"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "Зелений"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "Золотий"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "Помаранчевий"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "Червоний"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "Рожевий"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "Фіолетовий"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "Календар"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "Навігація"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Вигляд"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "Календарі"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "Подія"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "Лише ця"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "Ця й наступні"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Усі"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "Місце"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "Увесь день"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "Початок"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "Кінець"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "Повторення"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "До"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Дата або «{example}»"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "Сповіщення"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "У день події"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "За 1 день"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "За 1 тиждень"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "На початку події"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "За 5 хвилин"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "За 10 хвилин"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "За 30 хвилин"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "За 1 годину"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "Посилання"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Примітки"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "Немає подій"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Ще {count}"
+msgstr[1] "Ще {count}"
+msgstr[2] "Ще {count}"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "Служба календаря не працює, або Календарю не дозволено нею користуватися."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "У вас немає дозволу змінювати цей календар."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Не вдалося завершити дію"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "Понеділок"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "Субота"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "Неділя"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 хвилин"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 хвилин"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 хвилин"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 година"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ години"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 години"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "Типовий вигляд"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "Перший день тижня"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "Нові події"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "Тривалість"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "Не для подій на весь день"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "Щодня"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "Щодня в будні"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "Щотижня"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Кожні 2 тижні"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "Щомісяця"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "Щороку"
+
+#~ msgid "Notes"
+#~ msgstr "Нотатки"
+
+#~ msgid "View"
+#~ msgstr "Вигляд"
+
+#~ msgid "Repeat"
+#~ msgstr "Повторення"
+
+#~ msgid "Only this"
+#~ msgstr "Лише цю"
+
+#~ msgid "Future"
+#~ msgstr "Майбутні"

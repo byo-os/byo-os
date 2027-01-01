@@ -1,0 +1,473 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "端口必须是数字。"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "邮件"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "该账户不存在。"
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "这不是有效的电子邮件地址。"
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "未找到此地址的服务器。"
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "此账户已添加。"
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "输入密码。"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "无法写入磁盘：{error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "无法删除该账户的部分数据：{error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "转发的邮件"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "发件人"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "主题"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "收件人"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "抄送"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} 写道："
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{who} 于 {date} 写道："
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "在其他应用可以连接之前，你需要在提供商网站的设置中打开 IMAP。"
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google 要求使用应用专用密码，而不是你的常用密码。如需创建，你需要启用两步验证。"
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple 要求使用 App 专用密码，而不是你的常用密码。"
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft 仅接受已向其注册的应用，不接受其他应用提供的密码。“邮件”尚未注册。"
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo 要求使用应用专用密码，而不是你的常用密码。可在账户设置中创建。"
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL 要求使用应用专用密码，而不是你的常用密码。可在账户设置中创建。"
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail 要求使用应用专用密码，而不是你的常用密码。可在其设置中创建。"
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online 要求为邮件应用使用单独的密码，你可以在客户中心设定。"
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "其他应用只能通过 Proton Mail Bridge 连接。如果它正在这台电脑上运行，请输入其显示的服务器和密码。"
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "此提供商可能不允许使用密码登录。"
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "“{address}”不是有效的电子邮件地址。"
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "输入至少一位收件人。"
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "附件总大小不能超过 50 MB。"
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "该草稿不存在。"
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "无法读取“{file}”：{error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "连接在服务器确认此邮件之前断开，因此邮件可能已发送。再次发送前，请检查“已发送”文件夹或询问收件人。"
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "只能附加文件。"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} 在端口 {port} 上未提供加密。"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "服务器关闭了连接。"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "它不允许使用密码登录"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "该文件夹不存在。"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "此邮件已不存在。"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "未指定文件。"
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "该文件不存在。"
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "路径必须以斜杠开头。"
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "此文件可作为程序运行，因此只能保存，不能打开。"
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "无法保存文件：{error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "标记为已读"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "标记为未读"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "加旗标"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "移除旗标"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "旗标必须是“seen”或“flagged”。"
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "归档"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "移到垃圾邮件"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "移动"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "邮件不能在账户之间移动。"
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "此邮件已在回收站中。"
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "只能清空回收站和垃圾邮件。"
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "没有可撤销的操作。"
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "未指定搜索文本。"
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "没有账户。"
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "此邮件过大，无法显示。"
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "目前无法连接到服务器。"
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "用户名或密码不正确。"
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "服务器的证书不受信任。"
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "你的密码已锁定。"
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "没有为此账户保存密码。"
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "正在移动此邮件。"
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "此邮件已不在服务器上。"
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "无法在服务器上创建文件夹“{name}”：{reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "（无主题）"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "正在下载“{subject}”"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "无法在服务器上进行更改"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} 条新消息"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "回复"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "无法归档此邮件"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "正在发送“{subject}”"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "服务器名称无效。"
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "端口无效。"
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "如果不加密，只能使用这台电脑上的服务器。"
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "服务器拒绝了用户名或密码：{reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "{server} 的证书不受信任：{reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "服务器响应：{answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "服务器发送了意外的响应：{reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "服务器无响应。"
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "服务器拒绝了连接。"
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "证书已过期，或这台电脑的时钟有误"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "证书尚未生效，或这台电脑的时钟有误"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "证书属于另一台服务器"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "证书已被吊销"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "证书并非由这台电脑信任的机构签发。可能有人正在截取连接"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "证书无效"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "找不到 {server}。"
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} 在端口 {port} 上未提供加密连接。"
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "此邮件过大。服务器接受的邮件最大为 {limit} MB。"
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "服务器不支持地址中的特殊字符。"
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "其中一个地址无效。"
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "收件箱"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "草稿"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "已发送"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "归档"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "垃圾邮件"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "所有邮件"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "服务器上的文件夹已更改。"
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "此草稿已不存在。"
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "没有可用于发送的账户。"
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "此邮件已在发送中。"
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "正在发送此邮件。"
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "无法附加“{name}”：{error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "此邮件已发送过。"
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "无法发送“{subject}”"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "撰写时使用的账户已不存在。"
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "邮件已发送，但无法添加到“已发送”文件夹：{reason}"
+
+#~ msgid "Move"
+#~ msgstr "移动"
+
+#~ msgid "Sent"
+#~ msgstr "已发送"

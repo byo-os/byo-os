@@ -1,0 +1,341 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr "Disque externe"
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "Disque"
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "Utilisé"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr "Trop petit"
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr "Préparation du disque"
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr "Installation du système"
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr "Copie du système"
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr "Configuration du compte"
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr "Configuration du démarrage du disque"
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr "Saisissez un nom de compte"
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr "Utilisez uniquement des lettres minuscules, des chiffres, - et _, en commençant par une lettre"
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr "Le nom du compte est trop long"
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr "Le système utilise ce nom de compte"
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr "Utilisez uniquement des lettres, des chiffres et - dans le nom de l’ordinateur"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr "Le nom ne peut pas contenir « : », « , » ou « = »"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr "Saisissez un mot de passe"
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr "Le disque n’est plus connecté"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr "« {name} » ne peut pas être utilisé : {why}"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr "« {name} » a changé depuis que vous l’avez choisi. Rien n’y a été écrit."
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr "L’espace libre sur le disque n’est plus suffisant"
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr "Installer {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr "Bienvenue dans {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Time Zone"
+msgstr "Fuseau horaire"
+
+#: apps/installer/src/window/draw.rs
+msgid "Your Account"
+msgstr "Votre compte"
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr "Prêt à installer"
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr "Installation de {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr "{system} est installé"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr "Impossible d’installer {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr "Essayer {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr "Continuer l’essai"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr "Redémarrer maintenant"
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Ouvrir Utilitaire de disque"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr "Laissez l’ordinateur allumé et branché. Vous pouvez utiliser d’autres apps en attendant."
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr "Redémarrez l’ordinateur pour l’utiliser. Retirez le disque ou la clé USB quand l’écran s’assombrit."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr "Vous pouvez aussi continuer à essayer le système. Vos modifications seront perdues au redémarrage."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+msgstr "Vous pouvez essayer {system} sans rien modifier sur cet ordinateur, ou l’installer sur un disque. Tout ce que vous faites pendant l’essai est perdu au redémarrage."
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr "La langue du système et de ses apps, et le format des dates et des nombres"
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr "Langue et région"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr "Choisissez la disposition qui correspond à ce qui est imprimé sur votre clavier."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr "Rechercher une disposition"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr "Choisissez une ville de votre fuseau horaire."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr "Rechercher une ville"
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr "Écrivez ici pour essayer la disposition actuelle"
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr "Effacer {name}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr "{name}, effacé"
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr "{size} d’espace libre sur {name}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr "{path} n’a pas de partitions."
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr "Tout ce qui se trouve sur {path} sera supprimé : {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr "Ce qui se trouve sur {path} est conservé : {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr "Aucun disque ne peut être utilisé. Il en faut un d’au moins 26 Go, dont rien n’est en cours d’utilisation. Connectez un autre disque et choisissez Actualiser."
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr "Où installer {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr "Personne ne peut lire les fichiers sans le mot de passe, même si le disque est déplacé dans un autre ordinateur."
+
+#: apps/installer/src/window/draw.rs
+msgid "Security"
+msgstr "Sécurité"
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr "Chiffrer le disque"
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr "Vous le saisissez à chaque démarrage de l’ordinateur. Si vous l’oubliez, vos fichiers ne pourront pas être récupérés."
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr "Répéter le mot de passe"
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "Nom complet"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr "Aussi le nom de votre dossier personnel"
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "Nom du compte"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr "Le nom sous lequel les autres appareils voient cet ordinateur"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr "Nom de l’ordinateur"
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr "Sans demander le mot de passe au démarrage de l’ordinateur"
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr "Ouvrir la session automatiquement"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr "Rien n’a encore été modifié sur le disque."
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr "Démarrage"
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr "Impossible de démarrer le programme d’installation : {reason}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr "L’installation s’est arrêtée de manière inattendue."
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr "Les mots de passe ne correspondent pas"
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr "Impossible de modifier la disposition du clavier."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Impossible d’ouvrir Utilitaire de disque."
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr "Le bureau redémarre avec cette disposition. Enregistrez d’abord votre travail dans les autres apps. Le programme d’installation reprendra ensuite ici."
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr "Utiliser cette disposition du clavier ?"
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr "Utiliser la disposition"
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr "Effacer « {name} » et installer {system} ?"
+
+#: apps/installer/src/window.rs
+msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgstr "Tous les fichiers et systèmes de ce disque seront supprimés. Cette action est irréversible."
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr "Effacer et installer"
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr "Installer {system} sur « {name} » ?"
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr "De nouvelles partitions sont créées dans l’espace libre. Le reste du contenu du disque est conservé."
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "Fuseau horaire"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "Chiffrement"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "Compte"
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr "Démarrez l’ordinateur à partir d’un disque ou d’une clé USB pour installer le système."

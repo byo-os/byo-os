@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "Remote-Apps"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "„{name}“ ist auf diesem Computer angemeldet"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "Dort können ein Terminal und alle deine Dateien verwendet werden. Du kannst das in den Einstellungen ändern."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "Die Verbindung wurde getrennt."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "Der andere Computer reagiert nicht."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "Der andere Computer gibt nicht an, welches System er hat."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "Das Hilfsprogramm kann hier nicht für „{system}“ erstellt werden."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} Auch auf dem anderen Computer kann es nicht erstellt werden, da Rust dort nicht installiert ist."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "Das Hilfsprogramm wurde auf dem anderen Computer erstellt, läuft dort aber nicht."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "Das Hilfsprogramm konnte nicht gelesen werden: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "Das Hilfsprogramm für {system} läuft auf dem anderen Computer nicht."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "Das Hilfsprogramm konnte nicht kopiert werden. Achte darauf, dass auf dem anderen Computer genug Speicherplatz vorhanden ist."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "Das Hilfsprogramm wurde nach ~/.local/bin kopiert, läuft dort aber nicht."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "Der Quellcode konnte nicht auf den anderen Computer kopiert werden."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "Das Hilfsprogramm konnte auf dem anderen Computer nicht erstellt werden."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "Der andere Computer erlaubt keine Dateien in ~/.local/bin."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "ungültiger Schlüssel empfangen"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "Das Hilfsprogramm für macOS kann nur auf einem Mac erstellt werden."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "Rust ist auf diesem Computer nicht installiert. Es wird benötigt, um das Hilfsprogramm für {system} zu erstellen."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "Der Quellcode konnte nicht geschrieben werden: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "Rust auf diesem Computer kann nichts für {system} erstellen, da das Ziel {target} nicht installiert ist."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Das Rust-Ziel {target} konnte nicht geladen werden."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "Das Hilfsprogramm für {system} konnte auf diesem Computer nicht erstellt werden."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "Das Hilfsprogramm konnte nicht gespeichert werden: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "die Verbindung endet sofort"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "Das Hilfsprogramm dort ist eine andere Version."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "Das Hilfsprogramm ist dort nicht installiert."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "mit der Verbindung beendet"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "die beiden Computer sind sich nicht einig, was gesendet wurde"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "„{name}“ kann nicht geöffnet werden"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "Die App wurde nicht rechtzeitig zu diesem Computer hinzugefügt."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "Warten auf deine Antwort …"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "Verbinde dich neu, um dich wieder anzumelden."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "Warten, bis „{name}“ online ist"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "Mit „{name}“ kann keine Verbindung hergestellt werden"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "Keine App auf „{computer}“, die mit BYO/OS funktioniert, kann diese Datei öffnen."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "Hilfsprogramm wird auf „{name}“ installiert"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "Das Hilfsprogramm für „{name}“ kann auf diesem Computer erstellt werden. Dafür lädt rustup das Rust-Ziel {target} vom Rust-Projekt."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "Laden, was Rust zum Erstellen für {system} benötigt?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} Rust ist auf „{name}“ installiert, daher kann es dort erstellt werden. Der Quellcode wird auf diesen Computer kopiert und danach entfernt."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "Hilfsprogramm auf „{name}“ erstellen?"
+
+#. The verb, on a button: build a program from its source code
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "Erstellen"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Das Hilfsprogramm kann auf „{name}“ nicht installiert werden"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "Die Liste der Computer konnte nicht gespeichert werden: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "Das Hilfsprogramm wird bereits installiert."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "~/.ssh/config konnte nicht geändert werden: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "Gib eine Adresse ein, zum Beispiel office.example.com oder ana@office.example.com."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "Der Port muss eine Zahl von 1 bis 65535 sein."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "Der zugehörige Computer wurde aus „Remote-Apps“ entfernt."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "„{app}“ kann auf „{computer}“ nicht geöffnet werden"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "Hilfsprogramm installieren"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "Hilfsprogramm aktualisieren"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"Das ist die erste Verbindung zu diesem Computer. Achte darauf, dass der Fingerabdruck des {kind}-Schlüssels derselbe wie auf „{name}“ ist, sonst könnte jemand die Verbindung abfangen.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "„{name}“ vertrauen?"
+
+#. A button that says that the other computer is the right one
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "Vertrauen"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "Passwort für „{name}“ eingeben"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "Dieser Schlüssel auf deinem Computer wird verwendet, um dich bei „{name}“ anzumelden."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "Passphrase für „{file}“ eingeben"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "„{name}“ benötigt weitere Informationen"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "Das für „{name}“ erlauben?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "Link aus „{app}“ auf „{computer}“ öffnen?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"Er wird in einer App auf deinem Computer geöffnet:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "Was gemeldet wurde"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "Warten auf Bestätigung …"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "Der andere Computer hat eine unerwartete Antwort gesendet"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "Entfernter Computer"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "Nicht mit „{name}“ verbunden"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH ist auf diesem Computer nicht installiert"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "Es wurde kein Computer mit dem Namen „{address}“ gefunden"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "„{name}“ hat die Verbindung abgelehnt. Achte darauf, dass dort ein SSH-Server läuft."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "„{name}“ reagiert nicht"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "„{name}“ ist aus diesem Netzwerk nicht erreichbar"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "Der Hostschlüssel von „{name}“ hat sich geändert. Möglicherweise fängt jemand die Verbindung ab, oder der Computer wurde neu eingerichtet. Wenn du das erwartet hast, entferne den alten Schlüssel aus ~/.ssh/known_hosts."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "Die Identität von „{name}“ wurde nicht bestätigt"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "„{name}“ hat Benutzername, Passwort oder Schlüssel abgelehnt"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "„{name}“ ist offline oder im Ruhezustand"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "„{name}“ erlaubt das nicht. Du kannst das dort in den Einstellungen unter „Terminal, Apps und Dateien“ ändern."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "Auf „{name}“ hat niemand geantwortet"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "„{name}“ ist gesperrt"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "„Remote-Apps“ ist auf „{name}“ nicht verfügbar"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "„{name}“ hat keinen SSH-Server. Installiere dort „OpenSSH Server“ in „Einstellungen“ > „Komponenten“."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "Der SSH-Server von „{name}“ kann nicht gestartet werden"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "Geräte sind auf diesem Computer derzeit nicht verfügbar"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "Linux auf x86-64"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "Linux auf 64-Bit-ARM"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "Linux auf 32-Bit-ARM"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "macOS auf Intel"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "macOS auf Apple-Chips"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "Wird vorbereitet …"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "Wird kopiert …"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "Rust-Ziel für {system} wird geladen …"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "Wird für {system} erstellt …"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "Wird auf dem anderen Computer erstellt …"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "„{name}“ konnte nicht gestartet werden: {error}."

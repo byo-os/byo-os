@@ -1,0 +1,803 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "새 규칙…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "변경 사항 적용"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "변경 사항 되돌리기"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "프로그램 검색"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "새 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "실행 취소 및 다시 실행"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "되돌리기"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "응답 없음"
+
+#. What was allowed and blocked recently
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "활동"
+
+#. The name of a page where one can try out which rule applies
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "테스트"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "수신 연결"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "앱 연결"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "앱 규칙"
+
+#. The verb: hide a message
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "닫기"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "변경 사항은 허용하면 적용됩니다."
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "확인 대기 중…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "system.toml에서 ‘log-only’가 켜져 있습니다. 규칙이 확인되고 활동에 표시되지만 적용되지는 않습니다."
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "차단된 항목 없음"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "세션이 다음 옵션으로 시작되었습니다: --safe. 규칙은 다음에 정상적으로 시작한 후 다시 적용됩니다."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "규칙이 꺼져 있습니다"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "일부 규칙을 읽을 수 없어 사용되지 않습니다"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "규칙 없음"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "활동 없음"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "규칙에 의해 차단된 동작이 여기에 표시됩니다."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "‘{query}’에 대한 결과 없음"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "내 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "‘{name}’ 프로필에 대한 내 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "이 프로필을 사용하는 모든 프로그램에 적용"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "이 프로그램의 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "system.toml에서 가져옴"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "‘{name}’ 프로필"
+
+#. The state of a program
+#: apps/rules/src/draw.rs
+msgid "Running"
+msgstr "실행 중"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "실행 중이 아님"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "system.toml에 있음"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "이름으로 할당된 프로필: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "포함된 프로필: {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "사용하는 프로그램 없음"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "사용하는 프로그램: {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "목록에서 위에 있는 규칙이 우선합니다."
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "데스크톱이 이 프로그램에 의존하므로 내 규칙으로 아무것도 거부할 수 없습니다."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Deny"
+msgstr "거부"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "이름이 {name}인 모든 프로그램"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "이 프로그램에는 효과가 없음"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "더 보기"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "이름이 {name}인 모든 프로그램의 새 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "이름이 {name}인 모든 프로그램의 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "‘{name}’의 새 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "‘{name}’의 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "‘{name}’ 프로필을 사용하는 모든 프로그램의 새 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "‘{name}’ 프로필을 사용하는 모든 프로그램의 규칙"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "이미 실행 중인 프로그램에 이 규칙을 적용하려면 프로그램을 다시 열어야 합니다."
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "{program}에만 적용됨"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "허용됨"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "기록만 됨"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "차단됨"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "프로그램"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "동작"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "결과"
+
+#. Column: how often something has happened
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "횟수"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "거부…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "허용…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "규칙: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "규칙 보기"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "허용된 동작 포함"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "동작을 결정하는 규칙을 표시합니다. 적용하지 않은 변경 사항도 포함됩니다."
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "동작을 결정하는 규칙을 표시합니다."
+
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr "테스트"
+
+#. The program that gets a message, event or request
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "받는 쪽"
+
+#. In an empty field: objects of any program
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "모두"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "모두 선택하려면 *를 사용하세요"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "규칙 편집"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "규칙"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "규칙 유형"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "방화벽"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "데스크톱 프로토콜"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr "실행 중"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "실행 중이 아님"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "프로필"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "규칙을 읽을 수 없습니다"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "실행기나 Dock에서 방화벽을 여세요. 터미널에서 시작하면 규칙을 볼 권한이 없습니다."
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "오케스트레이터가 응답하지 않습니다."
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "규칙을 로드할 수 없습니다"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "이 동작을 정확히 설명할 수 있는 규칙이 없습니다."
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "system.toml에서만 허용할 수 있습니다."
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "닫기 전에 변경 사항을 적용하겠습니까?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "적용하지 않으면 규칙의 변경 사항이 손실됩니다."
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "적용 안 함"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "테스트를 실행할 수 없습니다"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "오케스트레이터에서 보고한 오류: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "권한을 묻습니다"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "허용 안 됨"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "서비스 또는 포트 허용"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "네트워크 방화벽 서비스가 실행 중이 아닙니다."
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "실행기나 Dock에서 방화벽을 연 다음 다시 시도하세요."
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "서비스의 이름이나 포트(예: 8080/tcp)를 입력하세요."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "SSH 규칙을 제거하겠습니까?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "다른 컴퓨터에서 이 컴퓨터에 더 이상 연결하지 못할 수 있습니다."
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "‘{name}’ 항목을 삭제하겠습니까?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "‘{program}’의 규칙을 삭제하겠습니까?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "다음에 필요할 때 다시 묻습니다."
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "변경할 수 없습니다"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "{name} 설치 중…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "방화벽을 사용할 수 없음"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "방화벽의 규칙을 로드할 수 없습니다"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "관리: {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "기타 수신 연결"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "다른 영역에 할당되지 않은 네트워크에 사용됩니다"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "기본 영역"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "모든 수신 연결 차단"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "스텔스 모드"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "시스템 설정 열기…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "앱"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "규칙"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "‘{zone}’ 영역에서 허용됨"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "관리자 암호가 필요합니다."
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "앱 없음"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "서비스 또는 포트 허용…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "모든 네트워크"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "‘{zone}’ 영역"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "서비스 또는 포트"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh 또는 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch가 꺼져 있음"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "앱이 연결하는 대상을 제어하려면 켜세요."
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "여기에서 연결과 규칙을 보려면 OpenSnitch 앱을 종료하세요."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch가 열려 있음"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "구성에 다른 컴퓨터의 주소가 있습니다."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch가 원격으로 관리됨"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "연결 없음"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "앱의 연결이 여기에 표시됩니다."
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "연결에 대한 질문에 응답한 내용이 여기에 표시됩니다."
+
+#: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "앱"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "서버"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "항상 거부"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "항상 허용"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "규칙 없음"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "모든 앱"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "다시 시작할 때까지"
+
+#: apps/rules/src/network_draw.rs
+msgid "Remove the rule for “{app}”"
+msgstr "‘{app}’ 규칙 제거"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "다른 앱에서 입력하거나 화면을 보는 것을 포함하여 모든 작업을 허용합니다."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "암호가 잠금 해제되어 있는 동안 암호를 읽도록 허용합니다."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "입력과 클릭을 읽거나 흉내 내도록 허용합니다."
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "화면에 표시되는 내용을 보도록 허용합니다."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "복사한 내용을 읽도록 허용합니다."
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "다른 프로그램을 시작, 종료 또는 변경하도록 허용합니다."
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "이 컴퓨터에서 다른 사용자가 연결할 수 있는 대상을 변경하도록 허용합니다."
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "둘 이상의 프로그램에 적용됩니다."
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "데스크톱의 일부가 작동하지 않을 수 있습니다."
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "객체 생성"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "객체 유형"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "객체 보기"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "객체 렌더링"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "이벤트 보내기"
+
+#: apps/rules/src/words.rs
+msgctxt "program"
+msgid "Event"
+msgstr "이벤트"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "이벤트 읽기"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "요청 보내기"
+
+#. The kind of request that a program sends to another one
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "요청"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "요청에 응답"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "프로그램 시작"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "프로그램 종료"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "환경 변수 설정"
+
+#. An environment variable of a program
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "변수"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "모두"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {모든 유형의 객체 생성} other {{objects} 객체 생성}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {모든 유형의 객체 보기} other {{objects} 객체 보기}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {모든 유형의 객체 렌더링} other {{objects} 객체 렌더링}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {모든 유형} other {{objects}}}에 {names, select, all {모든 이벤트} other {{names} 이벤트}} 보내기"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {모든 유형} other {{objects}}}의 {names, select, all {모든 이벤트} other {{names} 이벤트}} 읽기"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {모든 유형} other {{objects}}}에 {names, select, all {모든 요청} other {{names} 요청}} 보내기"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {모든 유형} other {{objects}}}에 대한 {names, select, all {모든 요청} other {{names} 요청}}에 응답"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {모든 프로그램 시작} other {{objects} 시작}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {모든 프로그램 종료} other {{objects} 종료}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {모든 환경 변수 설정} other {{objects} 설정}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "모든 프로그램에서 {action}"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{programs}에서 {action}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "이 규칙은 유효하지 않습니다: {error}."
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "변경이 허용되지 않았습니다"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "다른 변경이 확인을 기다리고 있습니다."
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "그사이에 규칙이 변경되었습니다. 변경 사항을 확인한 다음 다시 적용하세요."
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "규칙 파일에 쓸 수 없습니다."
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "변경 사항을 확인해야 하지만 byo-permissions가 실행 중이 아닙니다."
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "변경 사항을 적용할 수 없습니다"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "프로그램은 언제나 자체 객체에 이를 보낼 수 있습니다."
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "설정의 ‘{name}’ 권한에 따라 결정됩니다."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "system.toml에 있는 이 프로그램의 ‘{rule}’ 규칙에 따라 결정되었습니다."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "‘{name}’ 프로필의 ‘{rule}’ 규칙에 따라 결정되었습니다."
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "내 규칙 ‘{rule}’에 따라 결정되었습니다."
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "이에 해당하는 규칙이 없습니다."
+
+#~ msgid "Event"
+#~ msgstr "이벤트"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "‘{app}’ 규칙"

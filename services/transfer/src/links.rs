@@ -24,6 +24,7 @@ use byo_kit::files::store;
 use byo_kit::folders::make_private;
 use byo_kit::out::{flag, val};
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_kit::{component, web};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -187,13 +188,13 @@ enum End {
 impl From<Trouble> for End {
     fn from(trouble: Trouble) -> Self {
         let Trouble::Refused(word) = trouble else {
-            return Self::Again("Waiting for the server".into());
+            return Self::Again(tr!("Waiting for the server").into());
         };
         match &*word {
-            "full" => Self::Failed("There isn’t enough space for this on your server.".into()),
-            "gone" => Self::Failed("The link has expired.".into()),
-            "failed" => Self::Again("Waiting for the server".into()),
-            _ => Self::Failed("Your server refused this.".into()),
+            "full" => Self::Failed(tr!("There isn’t enough space for this on your server.").into()),
+            "gone" => Self::Failed(tr!("The link has expired.").into()),
+            "failed" => Self::Again(tr!("Waiting for the server").into()),
+            _ => Self::Failed(tr!("Your server refused this.").into()),
         }
     }
 }
@@ -557,7 +558,7 @@ impl Links {
             };
         }
         Err(End::Failed(
-            "The files are being changed. Try again once that is done.".into(),
+            tr!("The files are being changed. Try again once that is done.").into(),
         ))
     }
 
@@ -567,8 +568,8 @@ impl Links {
         let paths = saved.paths.clone();
         let list = scan(&paths, &|| !link.is_stopped()).map_err(|e| match e.kind() {
             io::ErrorKind::Interrupted => End::Stopped,
-            io::ErrorKind::NotFound => End::Failed("The files don’t exist any more.".into()),
-            _ => End::Failed(format!("The files can’t be read: {e}.")),
+            io::ErrorKind::NotFound => End::Failed(tr!("The files don’t exist any more.").into()),
+            _ => End::Failed(tr!("The files can’t be read: {error}.", error = e)),
         })?;
         let items: Vec<Item> = list.items.into_iter().filter(|i| !i.entry.folder).collect();
         let file = |item: &Item| File {
@@ -585,14 +586,16 @@ impl Links {
         };
         if items.is_empty() && about.text.is_none() && about.url.is_none() {
             return Err(End::Failed(
-                "There is nothing in it that can be sent.".into(),
+                tr!("There is nothing in it that can be sent.").into(),
             ));
         }
         let parts = about.number();
-        let parts = parts.ok_or_else(|| End::Failed("This is too much for a link.".into()))?;
+        let parts = parts.ok_or_else(|| End::Failed(tr!("This is too much for a link.").into()))?;
         let text = serde_json::to_vec(&about).unwrap_or_default();
         if text.len() as u64 > PART {
-            return Err(End::Failed("These are too many files for a link.".into()));
+            return Err(End::Failed(
+                tr!("There are too many files for a link.").into(),
+            ));
         }
         let facts = items
             .iter()
@@ -602,14 +605,14 @@ impl Links {
         if saved.phase == Phase::Ready && saved.version != version {
             // Someone could have half of the old ones already.
             return Err(End::Failed(
-                "The files were changed. Make a new link.".into(),
+                tr!("The files were changed. Make a new link.").into(),
             ));
         }
         let sealed =
             about.bytes() + u64::from(parts) * byo_drops::cipher::MORE as u64 + text.len() as u64;
         let place = self.reserve(link, sealed + PART)?;
-        let secret =
-            Key::parse(&saved.secret).ok_or_else(|| End::Failed("The link is damaged.".into()))?;
+        let secret = Key::parse(&saved.secret)
+            .ok_or_else(|| End::Failed(tr!("The link is damaged.").into()))?;
         let first = if saved.version == version {
             saved.sent
         } else {
@@ -644,7 +647,9 @@ impl Links {
                 }
                 let part = source.part(number).map_err(|e| match e {
                     Unread::Changed => End::Again(String::new()),
-                    Unread::Unreadable => End::Failed("The files can’t be read any more.".into()),
+                    Unread::Unreadable => {
+                        End::Failed(tr!("The files can’t be read any more.").into())
+                    }
                 })?;
                 self.call(&place, "POST", "/drop/part", &format!("&n={number}"), &part)?;
                 self.set(link, |state| {
@@ -666,8 +671,8 @@ impl Links {
     fn ask(self: &Arc<Self>, link: &Link) -> Result<(), End> {
         let place = self.reserve(link, ANSWERS)?;
         let saved = lock(&link.state).saved.clone();
-        let secret =
-            Key::parse(&saved.secret).ok_or_else(|| End::Failed("The link is damaged.".into()))?;
+        let secret = Key::parse(&saved.secret)
+            .ok_or_else(|| End::Failed(tr!("The link is damaged.").into()))?;
         let about = List {
             from: saved.from,
             note: saved.note,
@@ -752,12 +757,13 @@ impl Links {
         };
         got.from = line(list.from.trim(), 60);
         let to = lock(&self.to).clone();
-        let failed = |e: io::Error| End::Again(format!("The files can’t be saved: {e}."));
+        let failed =
+            |e: io::Error| End::Again(tr!("The files can’t be saved: {error}.", error = e));
         fs::create_dir_all(&to).map_err(failed)?;
         let room = (self.room)(&to);
         if room.is_some_and(|room| room < list.bytes().saturating_add(RESERVE)) {
             return Err(End::Again(
-                "There isn’t enough space for files that were sent to you.".into(),
+                tr!("There isn’t enough space for files that were sent to you.").into(),
             ));
         }
         let landing = Landing::new(&to, &key_of(&[&place.drop, id])).map_err(failed)?;
@@ -791,8 +797,12 @@ impl Links {
             .and_then(|p| p.trim().parse::<u16>().ok());
         let bind = |port| TcpListener::bind((Ipv4Addr::UNSPECIFIED, port));
         let listener = bind(port.unwrap_or(0)).or_else(|_| bind(0));
-        let failed =
-            |e: io::Error| End::Again(format!("Others can’t connect to this computer: {e}."));
+        let failed = |e: io::Error| {
+            End::Again(tr!(
+                "Others can’t connect to this computer: {error}.",
+                error = e
+            ))
+        };
         let listener = listener.map_err(failed)?;
         let own = self.own.clone();
         let new = Listening::new(listener, CONNECTIONS, move |stream, _| {

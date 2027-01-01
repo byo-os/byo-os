@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{flag_if, shorten};
+use byo_kit::{tr, trc};
 
 use super::{
     COLUMN, EDITS, IN_STACK, MODES, Mode, Pane, SMALL, Stack, Told, View, draw_open, draw_sign,
@@ -124,29 +125,30 @@ impl View {
                     page.put("button", &id(name), &props);
                 };
             let unless = |can: bool| (!can).then(|| flag("disabled"));
-            let look = ["sf:sidebar.left fd:sidebar-show", "Sidebar"];
+            let look = ["sf:sidebar.left fd:sidebar-show", tr!("Sidebar")];
             button(page, "side", look, self.side_props());
             let (back, forward) = (!self.past.is_empty(), !self.future.is_empty());
             let mut props = vec![
                 val("name", "past"),
-                val("label", "Back and Forward"),
+                val("label", tr!("Back and Forward")),
                 flag("separators"),
             ];
             props.extend(unless(back || forward));
             page.put_with("button-group", &id("past"), &props, |page| {
-                let look = ["sf:arrow.left fd:go-previous", "Back"];
+                let look = ["sf:arrow.left fd:go-previous", tr!("Back")];
                 button(page, "back", look, unless(back).into_iter().collect());
-                let look = ["sf:arrow.right fd:go-next", "Forward"];
+                let look = ["sf:arrow.right fd:go-next", tr!("Forward")];
                 button(page, "forward", look, unless(forward).into_iter().collect());
             });
             let mut props = vec![val("name", "up")];
             let has_parent = self.search().is_some() || place::above(&self.path).is_some();
             props.extend(unless(has_parent));
-            let look = ["sf:arrow.up.folder fd:go-up", "Enclosing Folder"];
+            // Translators: a button that goes to the folder that this one is in
+            let look = ["sf:arrow.up.folder fd:go-up", tr!("Enclosing Folder")];
             button(page, "up", look, props);
             let props = [
                 val("name", "place"),
-                val("label", "Path"),
+                val("label", tr!("Path")),
                 val("min-width", "140"),
                 flag("flexible"),
                 flag("always"),
@@ -160,7 +162,11 @@ impl View {
                 page.put_with("view", &id("find"), &props, |page| {
                     let props = [
                         val("value", text),
-                        val("placeholder", format!("Search “{}”", name_of(folder))),
+                        val(
+                            "placeholder",
+                            // Translators: {name} is the folder in which one searches
+                            tr!("Search “{name}”", name = name_of(folder)),
+                        ),
                         val("purpose", "search"),
                         val("spelling", "off"),
                         val("events", "input,change"),
@@ -245,21 +251,24 @@ impl View {
             page.commands.extend(b"\n}");
             let mut props = vec![val("name", "search")];
             props.extend(self.search().map(|_| flag("selected")));
-            let look = ["sf:magnifyingglass fd:edit-find", "Search"];
+            let look = ["sf:magnifyingglass fd:edit-find", tr!("Search")];
             button(page, "look", look, props);
             let props = [
                 val("name", "modes"),
-                val("label", "View"),
+                // Translators: as icons, a list and so on
+                val("label", trc!("noun", "View")),
                 val("size", "sm"),
                 val("priority", "-1"),
             ];
             page.put_with("button-group", &id("modes"), &props, |page| {
                 for (mode, name, icon) in MODES {
                     let label = match mode {
-                        Mode::Grid => "Icons",
-                        Mode::List => "List",
-                        Mode::Tree => "Tree",
-                        Mode::Columns => "Columns",
+                        Mode::Grid => tr!("Icons"),
+                        Mode::List => tr!("List"),
+                        // Translators: Shows folders in a list that can be opened in place
+                        Mode::Tree => tr!("Tree"),
+                        // Translators: A view of files with one column for each folder
+                        Mode::Columns => tr!("Columns"),
                     };
                     let selected = (mode == self.mode).then(|| flag("selected"));
                     let rest = selected.into_iter().collect();
@@ -272,11 +281,23 @@ impl View {
             }
             // For those who want them. They do the same as those in the menu.
             let more = [
-                ("folder", "sf:folder.badge.plus fd:folder-new", "New Folder"),
-                ("trash", "sf:trash fd:user-trash", "Move to Trash"),
-                ("info", "sf:info.circle fd:dialog-information", "Show Info"),
-                ("peek", "sf:eye fd:view-reveal", "Quick Look"),
-                ("hidden", "sf:eye.slash fd:view-hidden", "Show Hidden Files"),
+                (
+                    "folder",
+                    "sf:folder.badge.plus fd:folder-new",
+                    tr!("New Folder"),
+                ),
+                ("trash", "sf:trash fd:user-trash", tr!("Move to Trash")),
+                (
+                    "info",
+                    "sf:info.circle fd:dialog-information",
+                    tr!("Show Info"),
+                ),
+                ("peek", "sf:eye fd:view-reveal", tr!("Quick Look")),
+                (
+                    "hidden",
+                    "sf:eye.slash fd:view-hidden",
+                    tr!("Show Hidden Files"),
+                ),
             ];
             for (name, icon, label) in more {
                 let changes = matches!(name, "folder" | "trash");
@@ -387,13 +408,14 @@ impl View {
             all.find_map(|w| w.strip_prefix(name)?.strip_prefix('=')?.parse().ok())
                 .unwrap_or(usual)
         };
-        let mut text = format!("name=Name {}", width("name", 300));
+        let mut text = format!("name={} {}", tr!("Name"), width("name", 300));
         for sort in &self.columns_shown() {
             let (label, usual, more) = match sort {
-                Sort::Size => ("Size", 90, " right"),
-                Sort::Modified => ("Modified", 140, ""),
-                Sort::Place => ("Where", 160, ""),
-                _ => ("Kind", 130, ""),
+                Sort::Size => (tr!("Size"), 90, " right"),
+                // Translators: When a file was changed last
+                Sort::Modified => (trc!("date", "Modified"), 140, ""),
+                Sort::Place => (tr!("Where"), 160, ""),
+                _ => (tr!("Kind"), 130, ""),
             };
             let name = sort.name();
             text += &format!("\n{name}={label} {}{more}", width(name, usual));
@@ -453,7 +475,7 @@ impl View {
         flag_if(&mut props, "draggable", self.settings.is_editable);
         flag_if(&mut props, "autofocus", focus && pane.number == 1);
         let class = match is_column {
-            true => "relative flex-col h-full shrink-0 border-r border-line-faint",
+            true => "relative flex-col h-full shrink-0 border-e border-line-faint",
             false => "relative flex-col flex-1 min-h-0 w-full",
         };
         let mut outer = vec![val("class", class)];
@@ -504,13 +526,13 @@ impl View {
                 page.put("button", &format!("{id}-{name}"), &props);
             };
             if !note.is_empty() && page.icons.devices.can_stop(&pane.folder) {
-                button(page, "cancel", "Cancel");
+                button(page, "cancel", tr!("Cancel"));
             }
             if !note.is_empty()
                 && pane.rows.is_empty()
                 && page.icons.devices.can_retry(&pane.folder)
             {
-                button(page, "again", "Try Again");
+                button(page, "again", tr!("Try Again"));
             }
         });
     }
@@ -653,7 +675,7 @@ impl View {
                     }
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 80), &class);
-                    self.draw_badge(&part("v"), entry, "text-xs shrink-0 pl-1", page);
+                    self.draw_badge(&part("v"), entry, "text-xs shrink-0 ps-1", page);
                 };
                 page.slot("name", |page| {
                     let class = "w-full flex-row items-center gap-1";
@@ -734,7 +756,7 @@ impl View {
     pub(super) fn draw_branch(&self, page: &mut Page) {
         let Some(branch) = &self.branch else { return };
         let id = |part: &str| format!("{}-branch{part}", self.prefix);
-        let class = "flex-row items-center gap-1 ml-2 px-1 rounded min-w-0 overflow-clip";
+        let class = "flex-row items-center gap-1 ms-2 px-1 rounded min-w-0 overflow-clip";
         let props = [
             val("class", class),
             val("events", "pointerdown"),

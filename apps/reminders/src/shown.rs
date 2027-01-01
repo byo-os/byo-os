@@ -5,6 +5,7 @@ use std::collections::{HashMap, HashSet};
 use byo::Prop;
 use byo_kit::dates::{days_between, read_time};
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later};
 use jiff::civil::{Date, DateTime};
 
 use crate::words;
@@ -110,10 +111,10 @@ pub enum Sort {
 
 impl Sort {
     pub const ALL: [(Self, &'static str, &'static str); 4] = [
-        (Self::Manual, "manual", "Sort Manually"),
-        (Self::Due, "due", "Sort by Due Date"),
-        (Self::Priority, "priority", "Sort by Priority"),
-        (Self::Title, "title", "Sort by Title"),
+        (Self::Manual, "manual", tr_later!("Sort Manually")),
+        (Self::Due, "due", tr_later!("Sort by Due Date")),
+        (Self::Priority, "priority", tr_later!("Sort by Priority")),
+        (Self::Title, "title", tr_later!("Sort by Title")),
     ];
 
     pub fn of(name: &str) -> Self {
@@ -155,7 +156,8 @@ fn heading(label: impl Into<String>) -> Row {
 
 fn late() -> Row {
     Row::Heading {
-        label: "Overdue".to_owned(),
+        // Translators: A heading above reminders that are late
+        label: tr!("Overdue").to_owned(),
         is_late: true,
     }
 }
@@ -312,8 +314,8 @@ impl View<'_> {
             let day = self.todos[at].completed.map(|c| c.date());
             let label = match day {
                 Some(day) if days_between(day, today) <= 6 => day_ago(day, today),
-                Some(day) => day.strftime("%B %Y").to_string(),
-                None => "Unknown date".to_owned(),
+                Some(day) => byo_kit::formats::time(day, "%B %Y"),
+                None => tr!("Unknown date").to_owned(),
             };
             if label != last {
                 rows.push(heading(&*label));
@@ -344,7 +346,7 @@ impl View<'_> {
 fn day_ago(day: Date, today: Date) -> String {
     match days_between(day, today) {
         ..=1 => words::day(day, today),
-        _ => day.strftime("%A").to_string(),
+        _ => byo_kit::formats::time(day, "%A"),
     }
 }
 

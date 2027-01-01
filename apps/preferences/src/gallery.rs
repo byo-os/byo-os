@@ -1,6 +1,7 @@
 //! Small pictures to choose from: wallpapers and screen savers that are drawn by code, and files. They are made in a thread
 //! once a page with them is shown.
 
+use byo_kit::tr;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -57,12 +58,15 @@ pub struct Gallery {
     open: BTreeSet<String>,
 }
 
+/// What the pictures of `byo-scenes` are called
+pub const SCENES: byo_kit::localized::Domain = byo_kit::localized::Domain("byo-scenes");
+
 fn saver(id: &str) -> Option<Picture> {
     let about = savers::find(id)?;
     let ask = savers::Ask::new(PIXELS, 11);
     let (mut saver, mut sheet) = (about.make(&ask), Sheet::new(PIXELS.0, PIXELS.1));
     let now = jiff::Zoned::now();
-    let of = |format| now.strftime(&byo_kit::formats::shown(format)).to_string();
+    let of = |format| byo_kit::formats::time(&now, format);
     let mut now = Now {
         time: 0.0,
         step: 0.0,
@@ -231,8 +235,8 @@ pub fn grid(id: &str, tile: &str, page: &mut Page, tiles: impl FnOnce(&mut Page)
 /// The button below a group that has more than one sees
 pub fn more(group: &str, is_open: bool, count: usize, page: &mut Page) {
     let label = match is_open {
-        true => "Show Less".to_owned(),
-        false => format!("Show All {count}"),
+        true => tr!("Show Less").to_owned(),
+        false => tr!("Show All {count, number}", count),
     };
     let props = [
         val("label", label),

@@ -3,6 +3,7 @@
 use std::ops::Range;
 
 use byo_kit::formats;
+use byo_kit::tr;
 use jiff::Timestamp;
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
@@ -28,7 +29,7 @@ pub fn when(at: i64, now: i64, zone: &TimeZone) -> String {
         return show(at, "%H:%M", zone);
     }
     if day.tomorrow().is_ok_and(|d| d == today) {
-        return "Yesterday".into();
+        return tr!("Yesterday").into();
     }
     let usual = if day.year() == today.year() {
         "%-d %b"
@@ -45,22 +46,16 @@ pub fn moment(at: i64, zone: &TimeZone) -> String {
 
 fn show(at: i64, usual: &str, zone: &TimeZone) -> String {
     let time = Timestamp::from_second(at).map(|t| t.to_zoned(zone.clone()));
-    time.map_or(String::new(), |t| {
-        t.strftime(&formats::shown(usual)).to_string()
-    })
+    time.map_or(String::new(), |t| formats::time(&t, usual))
 }
 
 /// `24%`, from 0 to 1. Only what is over is 100%.
 pub fn share(share: f64) -> String {
-    let percent = (share * 100.0).clamp(0.0, 100.0);
-    format!(
-        "{}%",
-        if percent > 99.0 && share < 0.999 {
-            99.0
-        } else {
-            percent.round()
-        }
-    )
+    formats::percent(if share > 0.99 && share < 0.999 {
+        0.99
+    } else {
+        share.clamp(0.0, 1.0)
+    })
 }
 
 #[cfg(test)]

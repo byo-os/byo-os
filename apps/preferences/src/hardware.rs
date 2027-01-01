@@ -4,10 +4,12 @@ use std::collections::HashMap;
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::formats;
 use byo_kit::objects::{Object, is, text};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::{tr, trc};
 
 use crate::parts::{button, card, row, row_with_icon, select, switch};
 use crate::sheet::{Ask, Sheet};
@@ -72,20 +74,23 @@ fn slider(id: &str, level: f64, page: &mut Page) {
 /// What an `error` of `?connect` means
 pub fn explain(error: &str) -> &'static str {
     match error {
-        "password" => "Incorrect password",
-        "not-supported" => "This type of security isn’t supported",
-        "timeout" => "Not responding",
-        "refused" => "Pairing was declined",
-        _ => "Couldn’t connect",
+        "password" => tr!("Incorrect password"),
+        "not-supported" => tr!("This type of security isn’t supported"),
+        "timeout" => tr!("Not responding"),
+        "refused" => tr!("Pairing was declined"),
+        _ => tr!("Couldn’t connect"),
     }
 }
 
 fn describe_time(seconds: f64) -> String {
     let minutes = (seconds / 60.0).round() as u64;
     match (minutes / 60, minutes % 60) {
-        (0, m) => format!("{m} min"),
-        (h, 0) => format!("{h} h"),
-        (h, m) => format!("{h} h {m} min"),
+        // Translators: A short time in minutes
+        (0, minutes) => tr!("{minutes} min", minutes),
+        // Translators: A time in hours
+        (hours, 0) => tr!("{hours} h", hours),
+        // Translators: A time in hours and minutes
+        (hours, minutes) => tr!("{hours} h {minutes} min", hours, minutes),
     }
 }
 
@@ -228,7 +233,9 @@ impl Hardware {
     pub fn note(&self, object: &Object, state: String) -> String {
         match self.errors.get(&object.id) {
             Some(error) => explain(error).to_owned(),
-            None if self.requests.values().any(|r| *r == object.id) => "Connecting…".to_owned(),
+            None if self.requests.values().any(|r| *r == object.id) => {
+                tr!("Connecting…").to_owned()
+            }
             None => state,
         }
     }
@@ -240,11 +247,13 @@ impl Hardware {
         let is_on = is(radio, "on");
         card("blue", "", page, |page| {
             let names = "fd:bluetooth sf:wave.3.right";
-            row_with_icon("blue-main", names, "Bluetooth", "", page, |page| {
+            row_with_icon("blue-main", names, tr!("Bluetooth"), "", page, |page| {
                 if is_on && !is(radio, "fixed") {
                     match is(radio, "scanning") {
-                        true => page.text("blue-scans", "Searching…", "text-xs text-fg-muted"),
-                        false => button("scan-bluetooth", "Search for Devices", "default", page),
+                        true => page.text("blue-scans", tr!("Searching…"), "text-xs text-fg-muted"),
+                        false => {
+                            button("scan-bluetooth", tr!("Search for Devices"), "default", page)
+                        }
                     }
                 }
                 if !is(radio, "fixed") {
@@ -255,7 +264,10 @@ impl Hardware {
         let all = self.all("bluetooth-device");
         let (mut own, near): (Vec<_>, Vec<_>) = all.into_iter().partition(|d| is(d, "paired"));
         own.sort_by_key(|d| text(d, "state") != "connected");
-        for (id, title, devices) in [("own", "My devices", own), ("near", "Nearby devices", near)] {
+        for (id, title, devices) in [
+            ("own", tr!("My devices"), own),
+            ("near", tr!("Nearby devices"), near),
+        ] {
             if devices.is_empty() {
                 continue;
             }
@@ -270,9 +282,11 @@ impl Hardware {
     fn draw_device(&self, device: &Object, page: &mut Page) {
         let id = local(device);
         let is_connected = text(device, "state") == "connected";
-        let mut note = if is_connected { "Connected" } else { "" }.to_owned();
-        if let Some(battery) = Some(text(device, "battery")).filter(|b| !b.is_empty()) {
-            note += &format!(" · Battery {battery}%");
+        let mut note = if is_connected { tr!("Connected") } else { "" }.to_owned();
+        if let Ok(battery) = text(device, "battery").parse::<f64>() {
+            let level = formats::percent(battery / 100.0);
+            note += " · ";
+            note += &tr!("Battery {level}", level);
         }
         let names = match text(device, "looks") {
             looks if looks.contains("headset") || looks.contains("headphone") => {
@@ -297,11 +311,11 @@ impl Hardware {
                     return;
                 }
                 if is(device, "paired") {
-                    button(&format!("details-{id}"), "Details…", "default", page);
+                    button(&format!("details-{id}"), tr!("Details…"), "default", page);
                 }
                 let (what, label) = match is_connected {
-                    true => ("disconnect", "Disconnect"),
-                    false => ("connect", "Connect"),
+                    true => ("disconnect", tr!("Disconnect")),
+                    false => ("connect", tr!("Connect")),
                 };
                 button(&format!("{what}-{id}"), label, "default", page);
             },
@@ -320,14 +334,14 @@ impl Hardware {
         let is_muted = is(object, "muted");
         let level = self.level(object, "volume");
         let note = match is_muted {
-            true => "Muted".to_owned(),
-            false => format!("{:.0}%", level * 100.0),
+            true => tr!("Muted").to_owned(),
+            false => formats::percent(level),
         };
         let stream = text(object, "name");
         let is_stream = object.kind.as_type() == Some("audio-stream");
-        let label = if is_stream { stream } else { "Volume" };
+        let label = if is_stream { stream } else { tr!("Volume") };
         row(&format!("{id}-volume"), label, &note, page, |page| {
-            let label = if is_muted { "Unmute" } else { "Mute" };
+            let label = if is_muted { tr!("Unmute") } else { tr!("Mute") };
             button(&format!("mute-{id}"), label, "default", page);
             slider(&format!("level-{id}"), level, page);
         });
@@ -335,21 +349,28 @@ impl Hardware {
 
     fn draw_sound(&self, page: &mut Page) {
         let devices = self.all("audio-device");
-        for (direction, title) in [("output", "Output"), ("input", "Input")] {
+        // Translators: For sound, such as a microphone
+        for (direction, title) in [("output", tr!("Output")), ("input", tr!("Input"))] {
             let Some(chosen) = self.chosen(direction) else {
                 continue;
             };
             let of = devices.iter().filter(|d| text(d, "direction") == direction);
             card(direction, title, page, |page| {
-                row(&format!("{direction}-device"), "Device", "", page, |page| {
-                    let names = of.map(|d| format!("{}={}", d.id, text(d, "name")));
-                    let names = names.collect::<Vec<_>>().join("\n");
-                    select(&format!("choose-{direction}"), &names, &chosen.id, page);
-                });
+                row(
+                    &format!("{direction}-device"),
+                    tr!("Device"),
+                    "",
+                    page,
+                    |page| {
+                        let names = of.map(|d| format!("{}={}", d.id, text(d, "name")));
+                        let names = names.collect::<Vec<_>>().join("\n");
+                        select(&format!("choose-{direction}"), &names, &chosen.id, page);
+                    },
+                );
                 self.draw_volume(chosen, page);
                 let has_levels = self.first("audio-system").is_some_and(|s| is(s, "levels"));
                 if direction == "input" && has_levels {
-                    row("input-meter", "Input level", "", page, |page| {
+                    row("input-meter", tr!("Input level"), "", page, |page| {
                         let props = [val("value", "0"), val("class", "w-[110px] @md:w-[180px]")];
                         page.put("progress-bar", "input-level", &props);
                     });
@@ -359,11 +380,11 @@ impl Hardware {
         card("mixer", "", page, |page| {
             row(
                 "mixer-r",
-                "Volume and connections of apps",
+                tr!("Volume and connections of apps"),
                 "",
                 page,
                 |page| {
-                    button("launch-mixer", "Open Audio Mixer", "default", page);
+                    button("launch-mixer", tr!("Open Audio Mixer"), "default", page);
                 },
             );
         });
@@ -371,7 +392,7 @@ impl Hardware {
         // Audio Mixer shows those that record, too. Nothing can be done with fixed ones.
         streams.retain(|s| text(s, "direction") != "input" && !is(s, "fixed"));
         if !streams.is_empty() {
-            card("streams", "Apps", page, |page| {
+            card("streams", tr!("Apps"), page, |page| {
                 for stream in streams {
                     self.draw_volume(stream, page);
                 }
@@ -387,38 +408,39 @@ impl Hardware {
         let battery = self.all("battery").first().copied();
         let profile = self.all("power-profile").first().copied();
         if battery.is_some() || profile.is_some() {
-            card("power", "Battery", page, |page| {
+            card("power", tr!("Battery"), page, |page| {
                 if let Some(battery) = battery {
                     let left = text(battery, "left").parse().ok().map(describe_time);
                     let note = match (text(battery, "state"), left) {
-                        ("charging", Some(left)) => format!("Charging, {left} until full"),
-                        ("charging", None) => "Charging".to_owned(),
-                        ("full", _) => "Fully charged".to_owned(),
-                        ("holding", _) => "Plugged in, not charging".to_owned(),
-                        (_, Some(left)) => format!("{left} remaining"),
-                        (_, None) => "On battery power".to_owned(),
+                        ("charging", Some(left)) => tr!("Charging, {time} until full", time = left),
+                        ("charging", None) => tr!("Charging").to_owned(),
+                        ("full", _) => tr!("Fully charged").to_owned(),
+                        ("holding", _) => tr!("Plugged in, not charging").to_owned(),
+                        (_, Some(left)) => tr!("{time} remaining", time = left),
+                        (_, None) => tr!("On battery power").to_owned(),
                     };
-                    let level = format!("{}%", text(battery, "level"));
+                    let level = text(battery, "level").parse().unwrap_or(0.0);
+                    let level = formats::percent(level / 100.0);
                     let names = "sf:battery.75 fd:battery";
                     row_with_icon("battery", names, &level, &note, page, |_| ());
                 }
                 if let Some(profile) = profile {
                     let chosen = text(profile, "chosen");
                     let note = match chosen {
-                        "power-saver" => "Slower, for longer battery life",
-                        "performance" => "Uses more energy",
+                        "power-saver" => tr!("Slower, for longer battery life"),
+                        "performance" => tr!("Uses more energy"),
                         _ => "",
                     };
-                    row("profile-r", "Power mode", note, page, |page| {
-                        let options = text(profile, "all").split_whitespace().map(|p| match p {
-                            "power-saver" => "power-saver=Low Power".to_owned(),
-                            "balanced" => "balanced=Balanced".to_owned(),
-                            "performance" => "performance=High Performance".to_owned(),
-                            other => format!("{other}={other}"),
+                    row("profile-r", tr!("Power mode"), note, page, |page| {
+                        let all = text(profile, "all").split_whitespace().map(|p| match p {
+                            "power-saver" => (p, tr!("Low Power")),
+                            "balanced" => (p, trc!("power", "Balanced")),
+                            "performance" => (p, tr!("High Performance")),
+                            other => (other, other),
                         });
-                        let options: Vec<_> = options.collect();
+                        let all: Vec<_> = all.collect();
                         let props = [
-                            val("options", options.join("\n")),
+                            val("options", options(&all)),
                             val("value", chosen),
                             val("events", "change"),
                         ];
@@ -428,11 +450,11 @@ impl Hardware {
             });
         }
         if let Some(light) = self.all("backlight").first() {
-            card("light", "Display", page, |page| {
+            card("light", tr!("Display"), page, |page| {
                 let level = self.level(light, "level");
-                let note = format!("{:.0}%", level * 100.0);
+                let note = formats::percent(level);
                 let names = "sf:sun.max.fill fd:display-brightness";
-                row_with_icon("bright", names, "Brightness", &note, page, |page| {
+                row_with_icon("bright", names, tr!("Brightness"), &note, page, |page| {
                     slider(&format!("level-{}", local(light)), level, page);
                 });
             });

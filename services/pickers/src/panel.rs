@@ -94,8 +94,7 @@ impl Panel {
         let tabs = self.chooser.tabs();
         let parts = self.chooser.body(cx);
         let body = Part::new("view", self.id("body"), |id, page| {
-            let class =
-                "w-full h-full flex-col rounded-concentric overflow-clip skin-window-content";
+            let class = "w-full h-full flex-col rounded-concentric overflow-clip skin-window-content dir-auto";
             let props = [
                 val("class", class),
                 val("events", "keydown"),
@@ -205,6 +204,10 @@ pub fn column(page: &mut Page, id: &str, class: &str, parts: Vec<Part>) {
 }
 
 impl Item for Panel {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn eyedropper(&mut self, cx: &mut Cx) {
         self.redraw(cx);
     }

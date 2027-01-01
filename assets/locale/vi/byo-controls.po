@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "Khoảng trống"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "Khoảng trống linh hoạt"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "Dấu phân cách"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "Thêm"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "Biểu tượng và văn bản"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "Chỉ biểu tượng"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "Tùy chỉnh thanh công cụ"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "Kéo các mục vào thanh công cụ để thêm hoặc kéo ra ngoài để gỡ bỏ."
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "Bị ẩn vì thanh công cụ quá hẹp"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "Chỉ mục phần"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "Sắp xếp lại {name}"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "Tìm kiếm tab"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "Đóng các tab bên dưới"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "Đóng các tab bên phải"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "Bỏ ghim tab"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "Ghim tab"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "Bật tiếng tab"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "Tắt tiếng tab"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "Chuyển tab sang cửa sổ mới"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "Hiển thị tất cả tab"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "Đóng các tab khác"

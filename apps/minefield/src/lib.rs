@@ -26,6 +26,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::pieces::{Files, Look, Pieces};
 use byo_kit::props::{get, has, number, toolbar_height};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use layout::Layout;
 use saved::{Best, Saved};
 
@@ -137,11 +138,18 @@ impl App {
         let size = saved.level.size().unwrap_or(saved.custom);
         let board = saved.board.take().filter(|b| b.size == size);
         let board = board.unwrap_or_else(|| Board::new(size, seed));
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe("appearance")?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Minefield", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Minefield"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         let mut pieces = Pieces::new(files, art::draw)
             .with_dark(dark::draw)
@@ -201,6 +209,13 @@ impl App {
         page.send(&self.out);
         self.pieces.clean(&self.out);
         self.store();
+    }
+
+    /// Everything in another language
+    fn translate(&mut self) {
+        let title = [val("title", tr!("Minefield"))];
+        self.page(|page| page.patch("app-window", "w", &title));
+        self.draw();
     }
 
     fn text(&self) -> String {
@@ -923,6 +938,9 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
         });
         match inputs.recv_timeout(wait) {
             Ok(Input::Commands(commands)) => {
+                if byo_kit::formats::is_new(&commands) {
+                    app.translate();
+                }
                 let now = Instant::now();
                 if !commands.into_iter().all(|c| app.update(c, now)) {
                     break;

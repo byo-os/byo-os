@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "США, международная"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "Хирагана"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "Катакана"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "Катакана половинной ширины"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "Латиница полной ширины"
+
+#. The mode of an input method that types Latin letters
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "Латиница"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "Хангыль"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "Китайский"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "Английский"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "Загрузка словарей"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "Загрузить словари"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "Скрыть клавиатуру"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "Показать клавиатуру"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "Загрузка словаря «{name}»: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "Загрузка словаря «{name}»"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "Не удалось загрузить словарь «{name}»: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "Словарь «{name}» не установлен"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "Японский"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "Корейский (2-Set)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "Корейский (3-Set)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "Китайский, упрощенный (пиньинь)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "Китайский, традиционный (пиньинь)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "Китайский, традиционный (чжуинь)"

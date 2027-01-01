@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "حدث جديد"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "تقويم جديد"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "حذف الحدث"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "يوم"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "أسبوع"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "شهر"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "أزرق"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "فيروزي"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "أخضر"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "ذهبي"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "برتقالي"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "أحمر"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "وردي"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "أرجواني"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "التقويم"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "التنقل"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "العرض"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "التقاويم"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "الحدث"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "هذا فقط"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "هذا وما بعده"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "الكل"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "الموقع"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "طوال اليوم"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "يبدأ"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "ينتهي"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "التكرار"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "حتى"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "تاريخ أو \"{example}\""
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "التنبيه"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "في يوم الحدث"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "قبل يوم واحد"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "قبل أسبوع واحد"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "وقت الحدث"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "قبل 5 دقائق"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "قبل 10 دقائق"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "قبل 30 دقيقة"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "قبل ساعة واحدة"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "الرابط"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "الملاحظات"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "لا توجد أحداث"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "لا يوجد المزيد"
+msgstr[1] "واحد آخر"
+msgstr[2] "اثنان آخران"
+msgstr[3] "{count} أخرى"
+msgstr[4] "{count} آخر"
+msgstr[5] "{count} آخر"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "خدمة التقويم لا تعمل، أو لا يُسمح لتطبيق التقويم باستخدامها."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "ليس لديك إذن بتغيير هذا التقويم."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "تعذر إكمال الإجراء"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "الاثنين"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "السبت"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "الأحد"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 دقيقة"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 دقيقة"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 دقيقة"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "ساعة واحدة"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "ساعة ونصف"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "ساعتان"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "العرض الافتراضي"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "أول أيام الأسبوع"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "الأحداث الجديدة"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "المدة"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "لا ينطبق على أحداث اليوم الكامل"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "كل يوم"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "كل يوم عمل"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "كل أسبوع"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "كل أسبوعين"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "كل شهر"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "كل سنة"
+
+#~ msgid "Notes"
+#~ msgstr "الملاحظات"
+
+#~ msgid "View"
+#~ msgstr "العرض"
+
+#~ msgid "Repeat"
+#~ msgstr "التكرار"
+
+#~ msgid "Only this"
+#~ msgstr "هذا فقط"
+
+#~ msgid "Future"
+#~ msgstr "المستقبلية"

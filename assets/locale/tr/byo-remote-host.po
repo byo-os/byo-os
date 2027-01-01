@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "Uzak"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "Ekran {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "Başka bir aygıt"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "Başka bir bilgisayar"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "Bu ekrandaki her şey diğer bilgisayarda görünür. Denetim verirseniz tüm uygulamalarınızı ve dosyalarınızı da kullanabilir. Paylaşmayı menü çubuğundan istediğiniz zaman durdurabilirsiniz."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "“{name}” bu ekranı denetleyebilsin mi?"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "Yalnızca Görüntüle"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "Uzak Masaüstü"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "Yönetici erişimi başladı"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "Ekran paylaşımı başladı"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "“{name}” yönetici erişimine sahip"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "“{name}” bu ekranı görüntüleyebilir ve denetleyebilir"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "“{name}” bu ekranı görüntüleyebilir"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "“{name}” ile Bağlantıyı Kes"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "Ekran gösteriliyor"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "“{name}” aygıtına bağlanıyor…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "“{name}” üzerinde onay bekleniyor…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "“{name}” bu bilgisayarın bir ekranını gösteriyor"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "“{name}” bekleniyor…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "“{name}” Üzerinde Göstermeyi Durdur"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "Paylaşmayı Durdur"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "Ekranlar {count} aygıtla paylaşılıyor"
+msgstr[1] "Ekranlar {count} aygıtla paylaşılıyor"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "Ekran Paylaşımı"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "Ekran gösterilemiyor"

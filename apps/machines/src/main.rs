@@ -28,6 +28,7 @@ use byo_kit::out::{Image, SharedOut, clean, val};
 use byo_kit::page::{Page, Parts, cut};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use byo_kit::{context, folders, routes, uri};
 use serde_json::{Value, json};
 
@@ -143,13 +144,14 @@ impl Entry {
 
     fn status(&self) -> &'static str {
         match (&self.run, &self.machine) {
-            (None, Err(_)) => "Can’t be opened",
-            (None, Ok(_)) => "Off",
-            (Some(run), _) if run.ending.is_some() || run.forced.is_some() => "Shutting down…",
+            (None, Err(_)) => tr!("Can’t be opened"),
+            (None, Ok(_)) => tr!("Off"),
+            (Some(run), _) if run.ending.is_some() || run.forced.is_some() => tr!("Shutting down…"),
             (Some(run), _) => match run.phase {
-                Phase::Starting => "Starting…",
-                Phase::Running => "Running",
-                Phase::Paused => "Paused",
+                Phase::Starting => tr!("Starting…"),
+                // Translators: The state of a virtual machine
+                Phase::Running => tr!("Running"),
+                Phase::Paused => tr!("Paused"),
             },
         }
     }
@@ -299,10 +301,17 @@ fn usual_place() -> PathBuf {
 impl App {
     fn new(out: SharedOut, wishes: Sender<Wish>) -> Self {
         out.batch(|em| {
-            em.observe_many(&["clipboard", byo_kit::formats::OBSERVED])?;
+            em.observe("clipboard")?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Virtual Machines", &settings::CARDS);
+        byo_kit::formats::observe(&out);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Virtual Machines"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         let mut installer = Installer::new(&settings::QEMU, APP);
         installer.can_copy = true;
@@ -461,8 +470,10 @@ impl App {
                     continue;
                 }
                 run.ending = None;
-                problem = Some(format!(
-                    "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+                // Translators: use the names of the menu and of the item in it
+                problem = Some(tr!(
+                    "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop.",
+                    name
                 ));
             }
         }
@@ -495,7 +506,7 @@ impl App {
         if now >= at {
             // Someone has to decide.
             self.open();
-            self.complain("Some machines haven’t shut down yet.".to_owned());
+            self.complain(tr!("Some machines haven’t shut down yet.").to_owned());
             return later;
         }
         at
@@ -709,7 +720,7 @@ impl App {
         let folder = entry.folder.clone();
         let Some(program) = self.program(machine.arch).cloned() else {
             let arch = machine.arch.name();
-            return self.complain(format!("Install QEMU for {arch} to run this machine."));
+            return self.complain(tr!("Install QEMU for {arch} to run this machine.", arch));
         };
         self.problem.clear();
         self.shows_details = false;
@@ -882,8 +893,8 @@ impl App {
                 self.stopped(at);
                 let name = self.entries[at].name();
                 self.problem = match is_new {
-                    true => format!("Couldn’t start “{name}”: {why}"),
-                    false => format!("“{name}” stopped unexpectedly: {why}"),
+                    true => tr!("Couldn’t start “{name}”: {error}", name, error = why),
+                    false => tr!("“{name}” stopped unexpectedly: {error}", name, error = why),
                 };
             }
             Said::Heard(folder, heard) => return self.heard_of(&folder, heard),
@@ -983,16 +994,29 @@ impl App {
                 _ => return,
             },
             qmp::Heard::Answer(id, Err(why)) => {
-                let what = match &*id {
-                    "snapshot" => "change the snapshots",
-                    "insert" => "insert the disc image",
-                    "eject" => "eject the disc image",
-                    "pause" => "pause",
-                    "stop" => "shut down",
+                let error = cut(&why, 300);
+                // Translators: {name} is a virtual machine
+                self.problem = match &*id {
+                    "snapshot" => tr!(
+                        "“{name}” couldn’t change the snapshots: {error}",
+                        name,
+                        error
+                    ),
+                    "insert" => tr!(
+                        "“{name}” couldn’t insert the disc image: {error}",
+                        name,
+                        error
+                    ),
+                    "eject" => tr!(
+                        "“{name}” couldn’t eject the disc image: {error}",
+                        name,
+                        error
+                    ),
+                    "pause" => tr!("“{name}” couldn’t pause: {error}", name, error),
+                    "stop" => tr!("“{name}” couldn’t shut down: {error}", name, error),
                     _ => return tracing::warn!("{id}: {why}"),
                 };
                 self.entries[at].is_busy = false;
-                self.problem = format!("“{name}” couldn’t {what}: {}", cut(&why, 300));
             }
         }
         self.draw();
@@ -1016,7 +1040,7 @@ impl App {
             return;
         }
         if !self.can_create() {
-            return self.complain("Install QEMU to create a machine.".to_owned());
+            return self.complain(tr!("Install QEMU to create a machine.").to_owned());
         }
         let arch = self.found.as_ref().and_then(|f| f.archs().first().copied());
         let machine = self.usual(System::Linux, arch.unwrap_or(Arch::X86));
@@ -1123,7 +1147,7 @@ impl App {
             return;
         };
         let task = [
-            val("title", "Creating Virtual Machine"),
+            val("title", tr!("Creating Virtual Machine")),
             val("done", format!("{percent:.0}")),
             val("total", "100"),
             val("state", "running"),
@@ -1159,7 +1183,7 @@ impl App {
             Err(why) if why.is_empty() => self.close_sheet(),
             Err(why) => {
                 self.close_sheet();
-                self.problem = format!("Couldn’t create the machine: {why}");
+                self.problem = tr!("Couldn’t create the machine: {error}", error = why);
             }
         }
     }
@@ -1172,7 +1196,7 @@ impl App {
             return self.new_machine(Some(path));
         }
         let name = machine::name_of(path);
-        self.complain(format!("“{name}” isn’t a disc or disk image."));
+        self.complain(tr!("“{name}” isn’t a disc or disk image.", name));
     }
 
     // -- Sheets ---------------------------------------------------------------
@@ -1259,7 +1283,8 @@ impl App {
     /// What a new snapshot is called, which none of the others is
     fn snapshot_name(&self, text: &str) -> String {
         let name = match text {
-            "" => "Snapshot".to_owned(),
+            // Translators: The name of a saved state of a virtual machine; not a photo
+            "" => tr!("Snapshot").to_owned(),
             text => cut(text, 60),
         };
         let info = self.entry().and_then(|e| e.disk.as_ref()?.as_ref().ok());
@@ -1315,7 +1340,7 @@ impl App {
                 self.change_disk(folder, Change::Grow(size));
             }
             _ => {
-                self.problem = "The new size must be larger than the current one.".to_owned();
+                self.problem = tr!("The new size must be larger than the current one.").to_owned();
             }
         }
     }
@@ -1363,7 +1388,7 @@ impl App {
             "grow" => self.ask_about(Ask::Grow),
             "trash" => self.ask_about(Ask::Trash),
             "keys" => self.send_keys(),
-            "cd" => self.ask_for_file("open-cd", "Choose Disc Image", draw::DISCS, "w"),
+            "cd" => self.ask_for_file("open-cd", tr!("Choose Disc Image"), &draw::discs(), "w"),
             "eject" => self.insert(None),
             "full" => self.toggle_full(),
             "details" => {
@@ -1438,7 +1463,7 @@ impl App {
     fn ask_for_folder(&mut self) {
         let props = [
             val("mode", "folder"),
-            val("title", "Choose Shared Folder"),
+            val("title", tr!("Choose Shared Folder")),
             val("parent", "w"),
         ];
         self.page(|page| page.put("file-dialog", "open-folder", &props));
@@ -1622,10 +1647,10 @@ impl App {
                 }
                 "file" => {
                     let filters = match self.draft.as_ref().map(|d| d.kind) {
-                        Some(Kind::Disk) => draw::DISKS,
-                        _ => draw::DISCS,
+                        Some(Kind::Disk) => draw::disks(),
+                        _ => draw::discs(),
                     };
-                    self.ask_for_file("open-new", "Choose Image", filters, "sheet");
+                    self.ask_for_file("open-new", tr!("Choose Disc Image"), &filters, "sheet");
                 }
                 _ => return false,
             },
@@ -1692,11 +1717,12 @@ impl App {
                 let words = value.split([',', ' ']).filter(|w| !w.is_empty());
                 match words.map(Port::parse).collect::<Option<Vec<_>>>() {
                     Some(ports) if is_each_once(&ports) => self.edit(|m| m.ports = ports),
-                    Some(_) => self
-                        .complain("Each port of this computer can only be used once.".to_owned()),
-                    None => self.complain(format!(
-                        "“{}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”.",
-                        cut(value, 100)
+                    Some(_) => self.complain(
+                        tr!("Each port of this computer can only be used once.").to_owned(),
+                    ),
+                    None => self.complain(tr!(
+                        "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”.",
+                        text = cut(value, 100)
                     )),
                 }
             }
@@ -1738,8 +1764,6 @@ impl App {
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
                 self.someone_copied(&id, &props);
             }
-            // Dates are written in another way.
-            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
             Command::Destroy { kind, id }
                 if kind == "clipboard" && self.text_here.as_deref() == Some(&*id) =>
             {
@@ -1770,7 +1794,7 @@ impl App {
         }
         let Some(drag) = self.dropping.remove(&seq) else {
             if let Some(error) = get(props, "error") {
-                self.complain(format!("Couldn’t show the folder: {error}"));
+                self.complain(tr!("Couldn’t show the folder: {error}", error));
             }
             return;
         };
@@ -1824,7 +1848,12 @@ fn main() {
             break;
         }
         match inputs.recv_timeout(wait) {
-            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| app.command(c)),
+            Ok(Input::Commands(commands)) => {
+                if byo_kit::formats::is_new(&commands) {
+                    app.draw();
+                }
+                commands.into_iter().for_each(|c| app.command(c));
+            }
             Ok(Input::Said(said)) => app.said(said),
             Ok(Input::Component(news)) => app.heard(news),
             Ok(Input::Gone) => app.gone(),

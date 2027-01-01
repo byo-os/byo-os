@@ -1,0 +1,164 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "复制页面"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "搜索所有主题"
+
+#. Goes to the first page of the help
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "欢迎"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "主题"
+
+#. The table of contents
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "目录"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "手册页"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "未找到"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "找到 {count} 处"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "在此页面中查找"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "没有“{text}”的结果"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "无页面"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} 个结果"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "搜索结果"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} 个页面"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "基础知识"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "应用"
+
+#: apps/help/src/lib.rs
+msgctxt "book"
+msgid "Manual"
+msgstr "手册"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "无法打开“{name}”"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "该页面可能缺失或已损坏。"
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "从边栏中选择主题，或进行搜索。"
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "没有此主题的帮助"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "命令"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "系统管理"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "文件格式"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "概述与约定"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "游戏"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "系统调用"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "库函数"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "内核函数"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "Tcl 命令"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "本地页面"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "没有此页面"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "没有此文件"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "页面缺失或为空"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "耗时过长"
+
+#~ msgid "Go"
+#~ msgstr "前往"
+
+#~ msgid "Manual"
+#~ msgstr "手动"

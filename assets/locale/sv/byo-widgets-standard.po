@@ -1,0 +1,504 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr "Inget spelas"
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "Inga uppgifter"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] "{count} uppgift"
+msgstr[1] "{count} uppgifter"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "Misslyckades"
+
+#: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Klart"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr "Inget kopierat än"
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr "App {number, number}"
+
+#. Takes a picture of the whole screen
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "Skärm"
+
+#. Takes a picture of a selected part of the screen
+#: services/widgets/standard/src/apps.rs
+msgctxt "area"
+msgid "Selection"
+msgstr "Markering"
+
+#. Takes a picture of one window
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "Fönster"
+
+#. A button that starts recording a video of the screen
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "Spela in"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr "Spelar in …"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr "Säkerhetskopiering är inte inställd"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr "Säkerhetskopierar …"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr "Säkerhetskopieringen misslyckades"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr "Säkerhetskopian är gammal"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr "Säkerhetskopierat"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "Säkerhetskopiera nu"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr "Välj en källa för bakgrundsbilder i Inställningar"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "Ny händelse"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "Hela dagen"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr "Inga kommande händelser"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "Påminnelser"
+
+#. The state of one reminder
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "Försenade"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr "Allt klart"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr "Veckan börjar på"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "Måndag"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "Söndag"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "Lördag"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr "Anchorage"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr "Los Angeles"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr "Denver"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr "Mexico City"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr "Chicago"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr "New York"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr "Toronto"
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr "São Paulo"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr "Buenos Aires"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr "Reykjavik"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr "Lissabon"
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr "London"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr "Lagos"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr "Paris"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr "Berlin"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr "Kyjiv"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr "Kairo"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr "Nairobi"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr "Istanbul"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr "Dubai"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr "Delhi"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr "Dhaka"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr "Bangkok"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr "Shanghai"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr "Singapore"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr "Seoul"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr "Tokyo"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr "Sydney"
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr "Den stora dagen"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr "Nyår"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] "{count} dag kvar"
+msgstr[1] "{count} dagar kvar"
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr "är i dag"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day since} other {days since}}"
+msgstr "{count, plural, one {dag sedan} other {dagar sedan}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day until} other {days until}}"
+msgstr "{count, plural, one {dag till} other {dagar till}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr "Lokal tid"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "Visa sekunder"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr "Stad {number, number}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr "Till exempel 2027-06-21"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "Orange"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "Blå"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "Grön"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "Rosa"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "Ort"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr "Urtavla"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Stör ej"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "Mörkt läge"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr "Ingen ljudutgång"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "Volym"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "Ljusstyrka"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr "Inte ansluten"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr "Mappen finns inte"
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr "{name} är tom"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "Fulladdat"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Inkopplad, laddar inte"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "{time} tills fulladdat"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "Laddar"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} återstår"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "På batteri"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr "Den här datorn har inget batteri"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr "Inga batterier hittades"
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr "Lägg till ett konto i Mejl"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr "{count, plural, one {Oläst mejl} other {Olästa mejl}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "Inkorg"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr "Inkorg · {count, number} olästa"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr "Inga mejl"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr "{count, plural, one {Oläst meddelande} other {Olästa meddelanden}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "Inga meddelanden"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] "Om {count} dag"
+msgstr[1] "Om {count} dagar"
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr "Inga födelsedagar snart"
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr "{day} · fyller {age}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "Födelsedagar"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr "Fyller {age}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{used} av {total}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr "Inga skivor hittades"
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr "ledigt på {name}"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "{size} ledigt"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr "Solen går inte ned i dag"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr "Solen går inte upp i dag"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr "Ingen vet när solen går ned här"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "Soluppgång"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr "Solen gick ned kl."
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "Solnedgång"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr "Öppna Väder för att aktivera prognoser"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr "Vädret är inte tillgängligt"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr "Lägg till en plats i Väder"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr "Samma som i menyraden"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "Plats"
+
+#~ msgid "Selection"
+#~ msgstr "Markering"

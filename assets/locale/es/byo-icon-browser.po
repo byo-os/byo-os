@@ -1,0 +1,371 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Símbolos"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Tema de iconos"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Tipos de archivo"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Flechas"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "Comunicación"
+
+#. A group of symbols, such as a pencil and scissors
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Edición"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "Archivos y carpetas"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "Salud"
+
+#. A category of symbols: houses, furniture and so on
+#: apps/icon-browser/src/catalog.rs
+msgctxt "house"
+msgid "Home"
+msgstr "Casa"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Multimedia"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Dinero y compras"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Naturaleza"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
+msgid "People"
+msgstr "Personas"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Texto"
+
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr "Tiempo"
+
+#. A category of icons, such as cars and trains
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Transporte"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Tiempo"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Letras y números"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Formas"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Un solo color"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Elementos de la interfaz"
+
+#. Icons of faces, such as smileys
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Caras"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Imágenes"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Tipos de letra"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "Modelos 3D"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Documentos de apps"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Carpetas y dispositivos"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Carpetas especiales"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Discos y tarjetas"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Todos los iconos"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "No están en {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Abrir carpeta…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Abrir imagen…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Guardar imagen…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Copiar nombre"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Copiar como comando"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Copiar imagen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Iconos más grandes"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Iconos más pequeños"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Iconos"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} icono"
+msgstr[1] "{count} iconos"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Abrir carpeta"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "Mostrar {count} icono"
+msgstr[1] "Mostrar {count} iconos"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "El servicio de iconos (byo-icons) no está disponible."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "No hay iconos"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Ningún icono seleccionado"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Tamaños habituales"
+
+#. A heading above the names with which programs use this icon
+#: apps/icon-browser/src/draw.rs
+msgctxt "icon"
+msgid "Usage"
+msgstr "Uso"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Fuente"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Iconos equivalentes"
+
+#: apps/icon-browser/src/draw.rs
+msgctxt "noun"
+msgid "Export"
+msgstr "Exportación"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "Archivo de imagen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "No está en “{theme}”; se muestra el de “{other}”"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "No está en “{theme}”; se muestra el de otro tema"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Color de énfasis sobre fondo de énfasis"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Color de énfasis"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Ruta"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Comando"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "cualquiera"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Lo proporciona la app"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "No está en ningún tema; lo dibuja el sistema"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Icono"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Tamaños en píxeles"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "Incluido en"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "Falta en"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Otros nombres"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "No disponible"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Explorador de iconos"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Guardar imagen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Abrir imagen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "No se ha podido abrir la carpeta"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "No se han encontrado imágenes"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Esta carpeta es muy grande"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Solo se muestra {count} imagen."
+msgstr[1] "Solo se muestran {count} imágenes."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "No se ha podido mostrar el archivo"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Ninguna app puede abrir carpetas."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "No se ha podido guardar la imagen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "No se ha podido compartir la imagen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "No se ha podido crear la imagen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "El servicio de iconos no ha proporcionado ninguna imagen."
+
+#~ msgid "People"
+#~ msgstr "Personas"
+
+#~ msgid "Usage"
+#~ msgstr "Uso"
+
+#~ msgid "Export"
+#~ msgstr "Exportar"
+
+#~ msgid "Health"
+#~ msgstr "Estado"
+
+#~ msgid "Home"
+#~ msgstr "Inicio"

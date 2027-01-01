@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
+use byo_kit::tr;
 use byo_kit::web::{Request, Stop, quoted};
 
 use crate::library::Id;
@@ -95,12 +96,12 @@ fn head(path: &Path) -> PathBuf {
 /// What to say if curl ends with that. See “Exit codes” in its manual.
 fn trouble(code: Option<i32>) -> &'static str {
     match code {
-        Some(5..=7) => "The server couldn’t be reached.",
-        Some(22) => "The file isn’t on the server any more.",
-        Some(23) => "The file couldn’t be saved. There may not be enough space.",
-        Some(28) => "The server took too long.",
-        Some(63) => "The file is too large.",
-        _ => "The connection was interrupted.",
+        Some(5..=7) => tr!("The server couldn’t be reached."),
+        Some(22) => tr!("The file isn’t on the server any more."),
+        Some(23) => tr!("The file couldn’t be saved. There may not be enough space."),
+        Some(28) => tr!("The server took too long."),
+        Some(63) => tr!("The file is too large."),
+        _ => tr!("The connection was interrupted."),
     }
 }
 

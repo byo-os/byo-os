@@ -2,6 +2,7 @@
 //!
 //! What goes over it isn't logged, as there can be anything in it, also secrets.
 
+use byo_kit::tr;
 use std::collections::VecDeque;
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::os::unix::process::{CommandExt, ExitStatusExt};
@@ -44,7 +45,9 @@ impl Failure {
 
     /// Many only say what is wrong in `data`.
     fn read(error: &Value) -> Self {
-        let message = error["message"].as_str().unwrap_or("Something went wrong");
+        let message = error["message"]
+            .as_str()
+            .unwrap_or(tr!("Something went wrong"));
         let data = &error["data"];
         let more = ["details", "message", "error"].iter();
         let more = more.filter_map(|name| data[*name].as_str()).next();
@@ -139,13 +142,13 @@ pub struct Connection {
 fn describe(status: io::Result<ExitStatus>) -> String {
     match status {
         Ok(status) => match (status.code(), status.signal()) {
-            (Some(0), _) => "The agent quit.".to_owned(),
-            (Some(127), _) => "The agent’s program can’t be found.".to_owned(),
-            (Some(code), _) => format!("The agent quit with status {code}."),
-            (None, Some(signal)) => format!("The agent crashed with signal {signal}."),
-            (None, None) => "The agent crashed.".to_owned(),
+            (Some(0), _) => tr!("The agent quit.").to_owned(),
+            (Some(127), _) => tr!("The agent’s program can’t be found.").to_owned(),
+            (Some(code), _) => tr!("The agent quit with status {code}.", code),
+            (None, Some(signal)) => tr!("The agent crashed with signal {signal}.", signal),
+            (None, None) => tr!("The agent crashed.").to_owned(),
         },
-        Err(e) => format!("The agent quit: {e}"),
+        Err(e) => tr!("The agent quit: {error}", error = e),
     }
 }
 
@@ -154,7 +157,7 @@ fn read_line(reader: &mut impl BufRead, line: &mut Vec<u8>) -> io::Result<bool> 
     line.clear();
     let count = reader.take(LONGEST).read_until(b'\n', line)?;
     if count as u64 == LONGEST {
-        return Err(io::Error::other("a message is too long"));
+        return Err(io::Error::other(tr!("a message is too long")));
     }
     Ok(count > 0)
 }
@@ -270,7 +273,12 @@ fn pass_on(stdout: impl Read, tell: &impl Fn(Event) -> bool) -> Option<String> {
         match read_line(&mut reader, &mut line) {
             Ok(true) => {}
             Ok(false) => return None,
-            Err(e) => return Some(format!("The agent’s response can’t be read: {e}")),
+            Err(e) => {
+                return Some(tr!(
+                    "The agent’s response can’t be read: {error}",
+                    error = e
+                ));
+            }
         }
         let message = std::str::from_utf8(&line).ok().and_then(read);
         if let Some(message) = message

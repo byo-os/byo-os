@@ -8,6 +8,8 @@ use byo::protocol::{EventKind, MessageKind, Prop};
 use byo::{byo_read_props, byo_write};
 use tracing::debug;
 
+use byo_kit::mirror;
+
 use crate::expand::page_step;
 use crate::fit::Step;
 use crate::refresh::Pull;
@@ -221,8 +223,8 @@ impl StdinHandler {
     ) -> io::Result<()> {
         byo_read_props!(props,
             client_y: f64 = "client-y",
-            client_x: f64 = "client-x",
         );
+        let client_x = mirror::across(props).unwrap_or(0.0);
         let state = self.daemon.get(source_qid).unwrap();
 
         let is_vertical = state.is_vertical();

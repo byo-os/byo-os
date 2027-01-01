@@ -1,0 +1,6178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "Deze computer"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "Hardwaredetails"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "Apparaatinfo"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "Softwarelicenties"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "Licenties"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "Geavanceerde instellingen"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "Configuratie-editor"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "Meer"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "Dit apparaat is niet bereikbaar. Probeer het later opnieuw."
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "Instellingen kunnen nu niet worden gedeeld. Probeer het opnieuw."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "Account"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "Stel account in"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "Verbind je apparaten"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "Bestanden ontvangen"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "Plak wat in de afgelopen twee minuten op een ander apparaat is gekopieerd"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "Gedeeld klembord"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "Waar je op een ander apparaat mee bezig bent, staat aan het eind van het dock"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "Ga door op andere apparaten"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "Mediaregelaars"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "Printers"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "Toon meldingen op mijn andere apparaten"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Alleen voor dit apparaat"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Hetzelfde op alle apparaten"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Zoals ‘{name}’"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "De huidige instellingen van dit apparaat worden 30 dagen bewaard."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "Instellingen en thema’s"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "Maak wijziging van {setting} ongedaan"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "Pas wijziging van {setting} opnieuw toe"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "Vensters en knoppen"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "Velden en lijsten"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "Titelbalk"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "Inactieve titelbalk"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "Inactieve titel"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "Selectie"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "Geselecteerde tekst"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "Knopinfo"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "Kleurenschema"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "Pas aan…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "Inactief"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "Actief"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "Geselecteerd"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "Knop"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "Knopinfo"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (rechts)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "Kleurenschema"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "‘{name}’ verwijderen?"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "Dit kan niet ongedaan worden gemaakt."
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "Bewaar kleurenschema"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "Beheer onderdelen…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count} geïnstalleerd"
+msgstr[1] "{count} geïnstalleerd"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "Beschikbare woordenboeken"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "Beschikbare stemmen"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "Beschikbare spraakmodellen"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "Beschikbare lettertypen"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "Beschikbare programma’s"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "Onderdelen"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "Niets geïnstalleerd"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "Onderdelen controleren…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "Toont je lettertypen, voegt ze toe en verwijdert ze"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "Lettertypen"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "Open Lettertypecatalogus"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "Programma’s, woordenboeken en stemmen die apps gebruiken"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "Oudere versie"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}. Voer dit commando uit in een terminal om het te installeren: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "Toon minder"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "Toon alles"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} beschikbaar"
+msgstr[1] "{count} beschikbaar"
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "Webbrowser"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "Agenda"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Afbeeldingen"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "Pdf-documenten"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "Tekstbestanden"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "Mappen"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "Archieven"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "Standaardapp voor"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "Stel in als standaard"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "De standaardapp kon niet worden gewijzigd"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "Apps kunnen niet worden getoond omdat byo-apps niet actief is"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "Vul scherm"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "Pas in scherm"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "Naast elkaar"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "Extra klein"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "Extra groot"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "Reusachtig"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "Wijzigingsdatum"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "Datum laatst geopend"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "Datum toegevoegd"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "Aanmaakdatum"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "Tags"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "Programma"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "Zwart"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "Wit"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "Grijs"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "Blauw"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "Groen"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "Rood"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "Grafiet"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "Zilver"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "Groenblauw"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "Marineblauw"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "Paars"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "Pruim"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "Oranje"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "Geel"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "Bruin"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "Op deze computer"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "Verandert met de donkere modus"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "Getekend voor je beeldscherm"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "Je afbeelding"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "Kies bestand…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "Gebruik standaard"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "Zelfde afbeelding"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "Afbeelding in donkere modus"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "Gebruik dezelfde afbeelding"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "Schaling"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "Achtergrondkleur"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "Achtergrond"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "Past bij {theme}"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "Kleuren"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "Toon bestanden op het bureaublad"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "Pictogramgrootte"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "Sorteer op"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "Keer volgorde om"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "Druk op een stapel om deze uit te vouwen"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "Groepeer in stapels op"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "Kies achtergrond"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "Woordenboeken"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "Van het LibreOffice-project"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "Meer talen"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (aanbevolen)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} ({own} aanbevolen)"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "Lijkt op {width} × {height}"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "Meer ruimte"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "Groter"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "Schaal"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "Niet beschikbaar bij deze schaal, omdat er te veel pixels nodig zijn"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "Heeft bij deze schaal geen effect"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "Alles wordt groter getekend en daarna verkleind, zodat lijnen gelijkmatig zijn"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "Tekst en regelaars zijn scherp. Alleen wat apps zelf tekenen, wordt verkleind."
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "Schaling met tussenstappen"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "Scherp"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "Gelijkmatig"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "Grafische processor"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "Software"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "Software, zonder transparantie"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "Software, zonder compositing"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "Software, vereenvoudigd"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "Miljoenen"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "Duizenden"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 grijstinten"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 grijstinten"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "Zwart-wit"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "Normaal"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "Rendering"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "Toon alles met minder kleuren"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "Beperk kleuren"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "Teken minder en grotere pixels, zoals op oude beeldschermen"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "Pixelgrootte"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "Stijl"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "Taakbalk"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "Pictogrammen op bureaublad"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Positie"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "Verberg de taakbalk automatisch"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "Beweeg de aanwijzer naar de schermrand van de taakbalk om deze te tonen"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Verberg het dock automatisch"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Beweeg de aanwijzer naar de schermrand van het dock om het te tonen"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "Minimaliseer vensters naar apppictogram"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "Toon achtergrond"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "Toon voorvertoningen van vensters"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "Houd de aanwijzer op een app om de vensters ervan te zien"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "Menubalk"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "Appmenu’s"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "Bovenaan het scherm"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "In vensters"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "Zwevend"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "Toon appmenu’s als knop"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "Beweeg de aanwijzer naar de bovenkant van het scherm om de menubalk te tonen"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "Verberg de menubalk automatisch"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "In schermvullende weergave"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "Toon logo in kleur"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "Gebruikt in Agenda en in de kalender van de menubalk"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "Menu"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "Twee kolommen"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "Alle apps"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "Toon vastgezette apps op het bureaublad"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "Bestanden op het bureaublad zijn verborgen"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "Vastgezette apps"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "Eerste dag van de week"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "Maandag"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "Zondag"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "Groepeer vensters per app"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "Als de taakbalk vol is"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "Toon apps die in de taakbalk blijven"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "Gepauzeerd omdat de schijf bijna vol is"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "Alleen op naam zoeken is mogelijk, omdat bestanden op dit systeem niet veilig kunnen worden geopend"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "De index is vol, dus van nieuwe bestanden wordt alleen de naam doorzocht"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} bestand"
+msgstr[1] "{count} bestanden"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "Gaat door als je computer het minder druk heeft"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "Gaat door als je computer wordt opgeladen"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "Bestanden zoeken…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "Nog {count} bestand"
+msgstr[1] "Nog {count} bestanden"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "Toon minder"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "Toon alle {count, number}"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "Onjuist wachtwoord"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "Dit type beveiliging wordt niet ondersteund"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "Reageert niet"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "Het koppelen is geweigerd"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "Kan geen verbinding maken"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} u"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} u {minutes} min"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "Zoek naar apparaten"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "Mijn apparaten"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "Apparaten in de buurt"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "Batterij {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "Details…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "Geluid uit"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "Zet geluid aan"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "Uitvoer"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "Invoer"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "Invoerniveau"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "Volume en verbindingen van apps"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "Open Audiomixer"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "Opladen, {time} tot vol"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "Laadt op"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "Volledig opgeladen"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Aangesloten, laadt niet op"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "nog {time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "Op batterijstroom"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "Langzamer, maar de batterij gaat langer mee"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "Verbruikt meer energie"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "Energiemodus"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "Energiebesparing"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Gebalanceerd"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "Hoge prestaties"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "Helderheid"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "De eerste apps die in het dock blijven, worden getoond"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Apps in het dock"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "Zet alle apps terug en verwijdert mappen"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "Standaardindeling"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "Herstel beginscherm"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "Het beginscherm herstellen?"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "Alle apps gaan terug naar hun oorspronkelijke plaats en mappen worden verwijderd. De apps blijven geïnstalleerd."
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "Fysiek toetsenbord"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C om te kopiëren, ⌘Q om te stoppen, ⌘Tab om van app te wisselen"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C om te kopiëren, Alt+F4 om te stoppen, Alt+Tab om van app te wisselen"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "Toetscombinaties"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Cupertino-stijl"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Redmond-stijl"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Met Tab ga je langs alle regelaars. Druk op ⌃F7 om dit uit te zetten."
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Met Tab ga je alleen langs tekstvelden en lijsten. Druk op ⌃F7 om dit aan te zetten."
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "Toetsenbordnavigatie"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K voor kill, ⌃Y voor yank, ⌃Spatie om de markering te zetten"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "Velden van één regel starten in invoegmodus"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "Tekst wijzigen"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "Standaard"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "Meerkleurig"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "Roze"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "Schuifbalken"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "Bij het scrollen"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "Voorbij het einde scrollen"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "Terugveren"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "Uitrekken"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "Gloed"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "Titelbalken"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "Alleen indien nodig"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "Werkbalken"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "Alleen pictogrammen"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "Pictogrammen en tekst"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "Vensteranimaties"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "Vervagen en zoomen"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "In- en uitfaden"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "Vervagen en kantelen"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "Contouren"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "Contouren bij minimaliseren"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "Bewegende titelbalk"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "Vensters verplaatsen"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "Toon inhoud"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "Toon contour"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "Toon kader"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "Maximaliseerknop"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "Maximaliseer"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "Pas aan inhoud aan"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} heeft alleen een lichte weergave"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} heeft alleen een donkere weergave"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "Ingesteld door {name}"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "Accentkleur"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "Accentkleuren van apps"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "Open apps opnieuw om de nieuwe pictogrammen te zien"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "App- en bestandspictogrammen"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "Zoals Agenda met de dag erop"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "Live apppictogrammen"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "Werkbalkpictogrammen"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "Kleurrijke werkbalkpictogrammen"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "Vorm van apppictogram"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "Achtergrond van apppictogram"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "Op basis van pictogram"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "Voegt licht en schaduwen toe"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "Schaduwwerking van apppictogram"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "Scherper op lcd-schermen"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "Alleen grote tekst"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "Toegankelijkheid"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "Tekstgrootte"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "Vloeiende tekst"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "Vanaf {value} pixels"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "Verhoog contrast"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "Verminder beweging"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "Instellingen zijn niet beschikbaar omdat byo-settings niet actief is"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Flat"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "Origineel"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "Afgerond"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "Squircle"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "Cirkel"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Monochrome"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Dockstijl"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "Stijl van ‘Alle apps’"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "Twee kolommen"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "Schermvullend"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Positie van dock"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "Stijl van appmenu"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "Titels"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "Klok en menubalkpictogrammen"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "In de menubalk"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "In de hoek"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "In de taakbalk"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "Bureaubladachtergrond"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "Standaardachtergrond"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "Achtergrond van het thema"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "Zelfde voor alle"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "Verschillend"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "Positie van knoppen"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "Dialoogvensters"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "Vast aan venster"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "Apart venster"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "Midden van scherm"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "Positie van schuifbalk"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "Beide kanten"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "Minimaliseer, sluit"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "Sluit, maximaliseer"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "Menuknop"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "Alleen menu"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "Kleuren en pictogrammen"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "Bureaublad en dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "Menu’s"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "Vensters"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "Scrollen"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "Andere instellingen aan ‘{theme}’ aanpassen?"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "Pas instellingen aan ‘{theme}’ aan"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "Pas alles aan"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "Behoud huidige instellingen"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "Pas aan thema aan"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "Dit thema beveelt andere instellingen aan voor {a}, {b} en nog {count}."
+msgstr[1] "Dit thema beveelt andere instellingen aan voor {a}, {b} en nog {count} andere."
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "Dit thema beveelt andere instellingen aan voor {settings}."
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "Pas aan thema aan"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "Aanbevolen: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "Notities"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "Inkomend"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "Foto’s"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "Thuismap"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "Facturen"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "Recepten"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "Reizen"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "Alle notities"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "Boodschappen"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "Appels"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "Brood"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "Koffie"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "Olijfolie"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "Tomaten"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "Er niet naast"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "Erboven"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "Eronder"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "Niet op hetzelfde netwerk"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "Vergrendeld"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "Staat bediening niet toe"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "Duw de aanwijzer tegen de rand van het beeldscherm om naar een apparaat ernaast te gaan"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "Toetsenbord en aanwijzer"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "Eén toetsenbord en aanwijzer voor alle apparaten"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "Zoek netwerken"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "Bekende netwerken"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "Netwerken buiten bereik"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "Andere netwerken"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "Verborgen netwerk"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "Verbind met ander netwerk…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard of OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "Voeg toe uit bestand"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "Niet binnen bereik"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "Kabel losgekoppeld"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "Onbeveiligd: anderen kunnen onversleutelde gegevens zien"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "Dit is geen WireGuard- of OpenVPN-bestand"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "Wijzig eerst de bestandsnaam: maximaal 15 letters, cijfers en streepjes, gevolgd door .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "Ondersteuning voor dit type VPN is niet geïnstalleerd"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "VPN-bestanden kunnen op deze computer niet worden geïmporteerd"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "Kan het bestand niet importeren"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "Archieven openen"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "Pak uit"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "Toon inhoud"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Zoeken"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "Als dit uit staat, worden alleen bestandsnamen doorzocht"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "Zoek in inhoud van bestanden"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "Zoek op je andere apparaten"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "Alleen als ze online zijn"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "Pauzeer indexering"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "Index"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "Bouw index opnieuw op"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "Schermafbeeldingen en opnamen"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "Opnamen worden op het bureaublad bewaard"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "Bewaar in"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "Klembord"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "Toon aanwijzer"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "Toon zwevende miniatuur"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "Verschijnt enkele seconden in de hoek. Druk erop om deze te openen of sleep deze ergens heen."
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "Neem vensterschaduwen mee"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "Opnamen"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "Neem geluid van computer op"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "Beeldsnelheid"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "Na 1 minuut"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "Na 5 minuten"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "Na 10 minuten"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "Na 30 minuten"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "Na 1 uur"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "Na {count} minuut"
+msgstr[1] "Na {count} minuten"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "Vergrendelscherm"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "Als de computer niet wordt gebruikt"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "Vergrendel automatisch"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "Vergrendel voor sluimerstand"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "Wachtwoorden"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "Als de kluis niet wordt gebruikt"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "Alleen dringende meldingen verschijnen direct. Alle andere gaan naar de lijst."
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "Niet storen"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "Deel met hostsysteem"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "Als BYO/OS in een venster actief is, kun je kopiëren en plakken tussen BYO/OS en het systeem eromheen"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "Geschiedenis"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Als je dit uitzet, wordt de geschiedenis verwijderd, ook vastgezette onderdelen"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "Houd klembordgeschiedenis bij"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Als dit uit staat, wordt het gekozen onderdeel alleen gekopieerd"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "Plak gekozen onderdeel direct"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "Meer opties"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "Onderdelen"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "Vastgezette onderdelen tellen niet mee"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "Maximumaantal"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "Bewaar"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 dag"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 dagen"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 dagen"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 jaar"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "Voor altijd"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} dag"
+msgstr[1] "{count} dagen"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "Neem afbeeldingen op"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "De bestanden zijn niet versleuteld. Als dit uit staat, wordt de geschiedenis verwijderd als je uitlogt."
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "Bewaar geschiedenis op schijf"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "Hardware"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "Systeem"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "instellen aanmelden inloggen uitloggen apparaten gezin familie vrienden mensen groepen synchroniseren delen gedeelde mappen herstellen herstel wachtwoord kwijt koppelen verbinden"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "Inloggen en herstel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "herstellen herstel kwijt vergeten wachtwoord e-mail wachtwoordzin kit vertrouwde mensen server apparaten terugkrijgen"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "Gedeeld tussen mijn apparaten"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "synchroniseren delen klembord meldingen doorgaan instellingen thema’s printers media telefoon laptop andere apparaten pauzeren"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "Gedeelde mappen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "synchroniseren delen bestanden link mensen apparaten"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "Gezin"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "kinderen kind ouderlijk toezicht volwassenen gezin leden organisator"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "Mensen en groepen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "vrienden contacten lijst lijsten team huishouden geblokkeerd gast pas toestemmingen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "thema uiterlijk stijl donker licht"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "achtergrond vensters menubalk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "achtergrond bestanden"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "Onlineachtergronden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "foto’s schilderijen commons museum bladeren downloaden achtergrond"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "Schermbeveiliging"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "schermbeveiliging screensaver inactief animatie buizen vliegend"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock en menubalk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "paneel taakbalk"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "interactieve hoeken actieve hoeken"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "Beginscherm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "apps mappen dock herstellen startscherm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "stil waarschuwingen berichten toestemmingen notificaties"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "draadloos wifi wlan internet netwerk wachtwoord verborgen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "internet ethernet kabel vpn wireguard openvpn ip-adres dhcp dns router proxy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "apparaten koptelefoon oordopjes"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "audio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "scherm schermen monitor monitoren resolutie rangschikking"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Energie"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "energie stroom accu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "typen talen toetscombinaties sneltoetsen"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "Schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "aanraken touch virtueel telefoon tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "Invoerbronnen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "invoermethoden talen indeling typen japans chinees koreaans"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "Spelling"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "woordenboeken woordenboek fouten tekst spellingcontrole"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "Dictee"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "stem spreken spraak naar tekst microfoon whisper dicteren toegankelijkheid"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "Muisaanwijzer"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "cursor cursors muis"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "afdrukken printen wachtrij taken scanner"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "systeem computer"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "Over"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "versie computer processor geheugen licenties"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "Taal en regio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "land notatie eenheden celsius fahrenheit metrisch landinstelling"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "Datum en tijd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "klok tijdzone 24-uurs kalender automatisch ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "schijf ruimte vrij vol volumes"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "Gebruikers"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "accounts naam foto profielfoto avatar"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "Bestanden en zoeken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "archieven"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "kopiëren plakken geschiedenis"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "Schermafbeeldingen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "opnamen video’s schermopname screenshot schermafdruk"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "Schrijfhulp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ai taalmodel assistent proeflezen herschrijven samenvatten vertalen ollama lm studio agents"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "Hulp en beheer"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "hulp krijgen ondersteuning op afstand beheerder beheren instellen code team"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "programma’s instellingen toestemmingen kaarten speler viewer herinneringen contacten torrents virtuele machines agents extern bureaublad schermdeling"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "Standaardapps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "openen met browser mail muziek afbeeldingen video’s tekst pdf mappen archieven agenda"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "installeren geïnstalleerd verwijderen afhankelijkheden pakketten downloads gedownload opslag ruimte grootte optioneel extensies engine woordenboek woordenboeken stemmen modellen spraak dicteren spelling lettertypen ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "Privacy en beveiliging"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "toestemmingen apps sandbox contacten agenda’s meldingen opnemen machtigingen"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "Sandboxen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "sandbox beperken bestanden netwerk toegang apps"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "Vergrendelscherm"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "vergrendelen ontgrendelen wachtwoorden pincode patroon vingerafdruk beveiligingssleutel security key yubikey gezichtsherkenning privacy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "tekstgrootte contrast beweging zoomen aanwijzer groter toetsenbord dicteren"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "Voorgelezen tekst"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "stem stemmen spreken voorlezen tekst naar spraak piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "Thema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "stijl skin retro klassiek redmond cupertino paper aanpassen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "kleuren thema combinatie aanpassen vlak knoppen woestijn baksteen hoog contrast"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "donker of licht kleuren modus thema nacht"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "markering accent"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "Pictogramthema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "pictogrammen iconen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "pictogrammen iconen tegels afgerond squircle cirkel ios android vierkant hoeken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "pictogrammen iconen tegels kleur wit zwart"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "widgets dynamisch agenda kalender dag weer klok veranderend"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "pictogrammen iconen tegels licht schaduwen diepte verloop plat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "altijd tonen verbergen scrollen scrollbalk overlay"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "aan het einde bij scrollen stuiteren elastiek veren uitrekken gloed licht stoppen geen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "vensters altijd titel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "openen sluiten minimaliseren effecten zoomen vervagen glas contouren titelbalk geen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "verplaatsen grootte wijzigen slepen contour omtrek inhoud live draadmodel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "zoomen groen volledig scherm schermvullend passend inhoud vullen grootte optie venster dubbelklikken titelbalk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "lettertype groter kleiner schaal zoomen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "lettertype antialiasing anti-aliasing gladde letters vloeiend pixels scherp cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "meer hoog toegankelijkheid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "minder animaties toegankelijkheid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "achtergrond afbeelding foto"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "Bron van achtergrond"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "online web internet foto’s schilderijen museum wikimedia afbeelding van de dag"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "Onderwerp van achtergrond"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "landschappen dieren steden online afbeeldingen"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "Wijzig achtergrond automatisch"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "elk uur dag week volgende wisselen diavoorstelling"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "Achtergrond in donkere modus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "als alles donker is achtergrond afbeelding foto"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "Effen kleur als achtergrond"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "effen egaal kleur achtergrond"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "Schaling van achtergrond"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "grootte van de achtergrond vullen passend midden naast elkaar uitrekken"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "Achtergrondkleur van bureaublad"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "rondom eromheen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "pictogrammen iconen verbergen"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "Grootte van bureaubladpictogrammen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "grootte van pictogrammen iconen op het bureaublad groter kleiner"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "Sorteer bestanden op het bureaublad"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "volgorde ordenen rangschikken"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "Sorteer bestanden in omgekeerde volgorde"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "andersom aflopend bureaublad"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "Groepeer bestanden in stapels"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "stapels van bureaublad soort"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "beginscherm startscherm aantal"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "standaard indeling volgorde mappen ordenen"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Positie van het dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "kant links rechts onder"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "tonen automatisch verbergen"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Stijl van het dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "taakbalk balk knoppen vensters start uiterlijk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "kleine afbeeldingen van bij aanwijzen apps dock taakbalk miniaturen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "dock app applicatie programma pictogram"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Toon achtergrond van dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "van de transparant pictogrammen doorzichtig"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "launcher menu lijst twee kolommen schermvullend start"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "launcher beginscherm pictogrammen in plaats van bestanden achtergrond"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "Herstel vastgezette apps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "launcher standaard mappen volgorde alle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "menubalk positie globaal in vensters zwevend verticaal paneel losmaken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "menubalk hamburger titels verbergen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "tonen schermvullend volledig scherm paneel automatisch verbergen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "met kleuren menubalk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "kalender agenda maandag zondag"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Volgorde van apps in het dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "de verplaatsen ordenen rangschikken pictogrammen"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "Menubalkpictogrammen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "in het systeemvak tonen verbergen volgorde verplaatsen klembord weer taken geluid batterij"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "Positie van vensterknoppen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "knoppen van vensters kant links rechts sluiten minimaliseren titelbalk"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "Gebarenbalk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "onderaan vensters aanraken greep vinger vegen thuis"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "Interactieve hoeken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "van het scherm overzicht toon bureaublad alle vensters"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "Toon de plank"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "slepen en neerzetten vasthouden verzamelen rand schudden"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "Positie van plank"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "slepen en neerzetten kant links rechts rand van het scherm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "meldingen rustig stil focus"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "Vernieuw apps op de achtergrond"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "achtergrond verversen bijwerken update ophalen nieuws batterij accu data gesloten"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "Toon badges op apppictogrammen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "badge aantal getal ongelezen dock taakbalk rode stip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "toetsen mac pc command control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab focus knoppen regelaars toegankelijkheid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "bewerken wijzigen emacs vim toetsen"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "Controleer spelling"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "fouten woordenboek"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "Spellingtalen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "van het woordenboek"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "Spellingwoordenboeken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "voor de downloaden installeren talen hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "Schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "tonen aanraken touch virtueel telefoon tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "Voeg schermtoetsenbord toe"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "indeling taal qwerty azerty qwertz dvorak japans chinees koreaans"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "Toetsgrootte van schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "toetsenbord groter kleiner"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "Automatisch hoofdletters"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "hoofdletters zinnen schermtoetsenbord shift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "Snel een punt typen"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "punt dubbeltik spatie tweemaal schermtoetsenbord"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "Voorvertoning van tekens"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "verschijnen letters toetsen schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "Positie van schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "één hand eenhandig links rechts gesplitst zwevend liggend"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "Suggesties tijdens het typen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "woorden voorspellen voorspellend aanvullen schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "Autocorrectie"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "autocorrectie typefouten tikfouten fouten verbeteren schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "Vegen om te typen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "vegen swipen gebaar schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "Stel woordgroepen voor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "voorspellen zinnen woorden ai taalmodel schermtoetsenbord"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "Slimme leestekens"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "aanhalingstekens streepjes schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "Cijferrij"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "cijfers getallen schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "Speciale toetsen op het scherm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "control option command escape tab terminal code"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "Toetskliks"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "geluid van het schermtoetsenbord klik"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "Trilling van het schermtoetsenbord"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "haptisch haptische feedback trillen aanraking"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "Stickers"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "schermtoetsenbord afbeeldingen plaatjes"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "Toon toetsenbordpaneel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "schermtoetsenbord virtueel bureaublad muis venster toegankelijkheid"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "Functietoetsen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape schermtoetsenbord paneel"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "Invoertalen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "om te typen invoermethode indeling japans chinees koreaans"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "Leer van je keuzes"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "onthouden wat gekozen is japans chinees invoer"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "Grootte van aanwijzer"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "van de muis cursor groter toegankelijkheid"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "Kleur van aanwijzer"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "van de muis cursor"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "Schud aanwijzer om te vinden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "de muis cursor vinden groter"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "Gebruik aanwijzers van systeem"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "van het cursor thema muis"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "spreken stem spraakherkenning naar tekst microfoon typen whisper dicteren"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "Toetscombinatie voor dictee"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "toetsen starten control tweemaal microfoon"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "Dicteertaal"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "van spraakherkenning"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "Spraakherkenning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "dicteren engine live streaming online openai server whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "Herkenningsmodel voor dictee"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "nauwkeurigheid whisper snel nauwkeurig gebalanceerd"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "Stem voor voorgelezen tekst"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "voorlezen tekst uitspreken tekst naar spraak"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Spreeksnelheid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "snelheid van de stem sneller langzamer voorlezen"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "Toon regelaars tijdens het voorlezen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "voorlezen pauzeren stoppen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "draadloos wlan wifi internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "Verbind met een verborgen netwerk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "ander wifi draadloos wachtwoord"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "Voeg een VPN toe"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "importeren wireguard openvpn bestand"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "afdrukken printen wachtrij documenten"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "Stel datum en tijd automatisch in"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp-server internet klok"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "Tijdzone"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "stad tijdzone klok"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "Toon dag van de week in menubalk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "klok maandag"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "Toon datum in menubalk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "klok dag"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "Toon seconden in menubalk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "klok tijd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12-uurs klok notatie am pm 24-uurs"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "landinstelling vertaling vertalen"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "Taal van het systeem"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "landinstelling vertaling"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "Korte datums"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "notatie jaar"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "Getallen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "decimaal scheidingsteken komma punt duizendtallen"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "Valuta"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "geld euro dollar valuta"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "land notatie landinstelling"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "Datumnotatie"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "dag maand eerst volgorde"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "Temperatuureenheid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "celsius fahrenheit weer"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "Maateenheden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "metrisch imperiaal mijlen kilometers"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "Je naam"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "volledige account gebruiker"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "Bekijk wat ruimte inneemt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "schijf gebruik vrij vol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "microfoon hard luid test"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "Appvolume"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "audiomixer verbindingen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "draadloze apparaten"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "Uitvoerapparaat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "luidsprekers en koptelefoon geluid"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "Invoerapparaat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "microfoon geluid"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "Schaal van beeldscherm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "grootte van alles groter kleiner meer ruimte schaling zoomen resolutie procent aanbevolen retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "Hoofdbeeldscherm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "schermen monitoren met het dock rangschikking identificeren nummer werkruimten apart gedeeld samen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "muis trackpad delen bedienen laptop computer naast rand rangschikking"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "gebruik als telefoon bureaublad automatische modus tablet mobiel aanraken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "tussenliggende grootten scherp gelijkmatig wazig"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "Resolutie"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "beeldscherm scherm monitor grootte pixels verversingsfrequentie hz modus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "beeldscherm scherm kleurdiepte bits 16 256 palet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "gpu grafische processor kaart videokaart software hardwareversnelling compositing direct eenvoudig langzaam snel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "beeldscherm scherm kleurdiepte 16 256 duizenden miljoenen grijstinten zwart wit monochroom palet retro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "beeldscherm scherm grote pixels dubbel driedubbel retro lage resolutie schalen"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "Groot dynamisch bereik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr helderder dan wit xdr edr breed kleurengamma kleuren video’s"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "opladen lading accu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "snelheid laag besparing hoge prestaties gebalanceerd snel batterij"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "scherm beeldscherm licht"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "Zet het beeldscherm uit"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "scherm zwart inactief minuten tijd energie stroom"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "Sluimerstand op batterijstroom"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "sluimerstand slaapstand inactief minuten tijd stand-by accu"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "Automatisch in sluimerstand"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "sluimerstand slaapstand netstroom stekker inactief minuten tijd stand-by"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "Start schermbeveiliging"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "schermbeveiliging screensaver inactief minuten tijd nooit"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "Standaardwebbrowser"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "websites internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "Standaardapp voor e-mail"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "voor mail"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "kopiëren plakken andere apparaten"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "telefoon laptop toestaan"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "Pauzeer delen met dit apparaat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "stoppen alle andere apparaten offline"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "muziek video afspelen pauzeren andere apparaten"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "doorgaan dock apps vensters"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "synchroniseren zelfde achtergrond uiterlijk andere apparaten"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "delen afdrukken printen andere apparaten"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "een archief zip uitpakken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "in bestanden kijken inhoud index"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "bestanden op laptop telefoon"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "stoppen index batterij"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "opnieuw opbouwen zoeken ontbrekende resultaten"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "Bewaar schermafbeeldingen in"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "waar schermafbeeldingen screenshots naartoe gaan map klembord"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "Toon aanwijzer in schermafbeeldingen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "op muis cursor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "kleine afbeelding na een schermafbeelding voorvertoning miniatuur"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "Neem vensterschaduwen mee in schermafbeeldingen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "schaduwen van vensters aan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "geluid van het in video’s systeem"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "Beeldsnelheid van opname"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "beelden per seconde in video’s fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "wat is gekopieerd"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "Plak direct uit klembordgeschiedenis"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "wat is gekozen meteen"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "Grootte van klembordgeschiedenis"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "hoeveel er van wordt bewaard aantal onderdelen"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "Bewaar klembordgeschiedenis"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "hoe lang bewaard dagen"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "Afbeeldingen in klembordgeschiedenis"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "afbeeldingen foto’s plaatjes"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "Bewaar klembordgeschiedenis op schijf"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "bewaren behouden opslaan onthouden"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "Deel klembord met hostsysteem"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "buiten mac venster kopiëren plakken"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "Aanbieder voor Schrijfhulp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ai taalmodel wie lokaal ollama agent claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "Talen in menu ‘Vertaal’"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "vertalen toevoegen taal"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "Ontvang van iedereen in de buurt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "bestanden sturen onbekenden vreemden localsend onbekend"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "Ontgrendel met pincode"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "toegangscode cijfers code pin"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "Ontgrendel met patroon"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "punten tekenen gebaar"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "Ontgrendel met vingerafdruk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "vinger lezer aanraken biometrisch touch"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "Ontgrendel met beveiligingssleutel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "yubikey fido u2f usb passkey nitrokey security key"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "Ontgrendel met je gezicht"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "gezichtsherkenning camera biometrisch"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "Vergrendel het scherm automatisch"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "vanzelf minuten inactief tijd"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "Vergrendel het scherm voor de sluimerstand"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "slaapstand slapen pauzestand"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "Vergrendel wachtwoorden automatisch"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "vanzelf minuten sleutelhanger tijd"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "wat zit er in deze computer apparaatinfo hardware processor geheugen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "open source vermeldingen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "alle configuratie-editor standaardwaarden expert"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "Muisaanwijzer"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "Beweeg de aanwijzer snel heen en weer om deze groter te maken"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "Schud om te vinden"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "De grootte en kleur ervan kunnen niet worden gewijzigd"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "Zojuist gebruikt"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "{count} minuut geleden gebruikt"
+msgstr[1] "{count} minuten geleden gebruikt"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "{count} uur geleden gebruikt"
+msgstr[1] "{count} uur geleden gebruikt"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "{count} dag geleden gebruikt"
+msgstr[1] "{count} dagen geleden gebruikt"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "bestanden"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "netwerken"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "andere programma’s"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "Apps vragen hierom als ze dit voor het eerst nodig hebben."
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "Toestemmingen"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} app"
+msgstr[1] "{count} apps"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "Geen enkele app heeft hierom gevraagd"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "Sandbox"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "Apps in een sandbox hebben alleen toegang tot hun eigen bestanden, en verder tot niets tenzij je het toestaat."
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "Vraagt het telkens als de app wordt geopend"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "Vraagt het de volgende keer"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "Vraag opnieuw"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "Heeft toegang tot alles waar jij toegang toe hebt"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "Actief in een sandbox"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "Deze computer kan de toegang tot {things} niet beperken"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "Deze computer ondersteunt geen sandboxen, dus de app heeft overal toegang toe"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "Gaat in wanneer de app de volgende keer wordt geopend"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "Stop de app om deze wijziging toe te passen."
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "Stop app"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Navigatie"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "Waar apps hun secties tonen"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "Zijbalken"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "Op basis van app"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "Tabbladen onderaan"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "Aparte pagina"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "Badges"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "Zoals het aantal ongelezen berichten, ook als de app gesloten is"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "Vernieuw op achtergrond"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "Apps controleren op nieuwe inhoud terwijl ze gesloten zijn, maar niet als de batterij bijna leeg is of het netwerk een datalimiet heeft"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "Zoek apps"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "Na {count} uur"
+msgstr[1] "Na {count} uur"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "Als de computer niet wordt gebruikt. Video’s en presentaties houden hem wakker."
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "Beeldscherm en sluimerstand"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "Sluimerstand op netstroom"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "Sluimerstand"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "Willekeurig"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "Elke keer een andere."
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "Start nu"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "Bericht"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "Kies map…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "Start"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "Kies map"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "Toont meerdere woorden tegelijk als die waarschijnlijk volgen"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "Suggesties"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "Toont woorden boven de toetsen. Houd er een ingedrukt om het te verwijderen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "Stel emoji voor"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "Combineer talen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "Stelt woorden voor in alle talen die je hebt toegevoegd"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "Veeg van letter naar letter om een woord te schrijven"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "Leer nieuwe woorden"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "Woorden blijven op dit apparaat"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "Druk tweemaal op de spatiebalk om een punt in te voegen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "Gebruikt typografische aanhalingstekens en streepjes"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "Pijltoetsen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "Dicteertoets"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Trilling"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "Op apparaten die kunnen trillen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "Volledige breedte"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "Linkerhand"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "Rechterhand"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Gesplitst"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Zwevend"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "Engels (VS)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "Engels (VK)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "Bulgaars (fonetisch)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "Servisch (Latijns)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "Chinees, vereenvoudigd"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "Chinees, traditioneel"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "Japans"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "Koreaans"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "Romaji"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "Dubeolsik"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "Volledig toetsenbord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 toetsen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "Toetsenborden"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "Altijd aanwezig voor adressen en wachtwoorden"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "Voeg toetsenbord toe"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "Met woordenboek"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "Herhaaldelijk drukken"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "Typen met 9 toetsen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "Druk op de wereldboltoets om tussen toetsenborden te wisselen."
+
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Voor telefoons en touchscreens"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "Op telefoons, en elders als je een tekstveld selecteert"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "Blijft op het scherm, ook als er nergens tekst wordt ingevoerd"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Toon"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "In tekstvelden"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "Toetsgrootte"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "Terwijl een telefoon op zijn kant ligt"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "Positie in liggende stand"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "Typen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "Download de meestgebruikte woorden van ongeveer 40 talen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "Woordenlijsten"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "Haal op…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "Download een taalmodel dat woorden voorstelt die bij de zin passen. Niets wat je typt verlaat dit apparaat"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "Slimmere suggesties"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "Geleerde woorden"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "Verwijderde suggesties"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "Herstel"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "Toetsen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "In terminals en code-editors"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "Speciale toetsen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 bovenaan"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 bovenaan"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "Cijfertoetsenbord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "Beweegt een aanwijzer met je vinger"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "Op grote schermen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "Navigatietoetsen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "Navigatietoetsen en numeriek toetsenblok"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "Extra toetsen"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "Feedback"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "Een computertoetsenbord voor de muis of een aanraakscherm"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Desktopcomputer"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Aan de schermrand"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "Hele scherm"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "Positie van paneel"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "Extra toetsen van paneel"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "Trackpad onder de toetsen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "Als het paneel aan de schermrand staat of een scherm vult"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "Rangschikking"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "Sleep beeldschermen om ze te rangschikken"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "Beeldschermen"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "Werkruimten"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "Gedeelde werkruimten wisselen op alle beeldschermen tegelijk"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "Apart"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "Gedeeld"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "Toont op elk beeldscherm het nummer en de naam ervan"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "Nummers van beeldschermen"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "Identificeer"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "Elk beeldscherm is een venster. Sluit het om het beeldscherm te verwijderen."
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "Beeldschermvensters"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "Voeg beeldscherm toe"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "Telefoons hebben een beginscherm en apps die het scherm vullen"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "Gebruik als"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "Telefoons hebben een beginscherm en apps die het scherm vullen. Ze worden niet naast andere beeldschermen gerangschikt."
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "Staand"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "Liggend"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "Stand"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "Stand van {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "Heldere delen van video’s en afbeeldingen zijn helderder dan wit"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "Wordt gebruikt zolang er een video of afbeelding is die dit heeft"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "Heldere delen van video’s en afbeeldingen zijn niet helderder dan wit"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "Groot dynamisch bereik op {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "De vorige resolutie wordt over {count} seconde hersteld, tenzij je de nieuwe behoudt."
+msgstr[1] "De vorige resolutie wordt over {count} seconden hersteld, tenzij je de nieuwe behoudt."
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "Deze resolutie behouden?"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "Behoud"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "Herstel"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "Versleuteld, zonder wachtwoord"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (onveilig)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "Zwak"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "Redelijk"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "Goed"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "Uitstekend"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "Het IP-adres is ongeldig"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "Het subnetmasker is ongeldig"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "Het routeradres is ongeldig"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "DNS-servers moeten IP-adressen zijn"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "Een zoekdomein is ongeldig"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "De proxyconfiguratie moet met http:// of https:// beginnen"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "De netwerknaam moet uit 1 tot 32 tekens bestaan"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "Voer je gebruikersnaam in"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "Controleer de gebruikersnaam en het wachtwoord"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "Voer het domein van de server in of zet ‘Controleer server’ uit"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "Je hebt geen toestemming om dit netwerk te wijzigen"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "Met deze instellingen kon geen verbinding worden gemaakt. De vorige zijn hersteld."
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "Bevestig eerst de vorige wijziging"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "Kan de wijzigingen niet toepassen"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "Automatisch (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "Handmatig"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "Configureer IPv4"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "IP-adres"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "Subnetmasker"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "Router"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "Configureer IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS en proxy"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "DNS-servers"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "Zoekdomeinen"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "URL voor proxyconfiguratie"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "Netwerknaam"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "Beveiliging"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "Authenticatie"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "Anonieme identiteit"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "Optioneel"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "Anderen kunnen zich als dit netwerk voordoen en je wachtwoord achterhalen"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "Controleer server"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "Serverdomein"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "Dichtstbijzijnde stad"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "Kies"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "Verbind automatisch"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "Apps kunnen op netwerken met een datalimiet minder data gebruiken"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "Netwerk met datalimiet"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "Verbinding"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "Signaal"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "Kanaal"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "Snelheid"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "IPv6-adres"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "Hardwareadres"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "Interface"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "Verwijder VPN…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "Vergeet dit netwerk…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "Ontkoppel…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "Verbind"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "Stel in"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "Verbind met ‘{name}’"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "Verbind met ander netwerk"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "Tijdzone"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "Stel datum en tijd in"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "De vorige instellingen worden over {seconds} seconden hersteld, tenzij je de nieuwe behoudt."
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "Nieuwe netwerkinstellingen behouden?"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "Kan geen verbinding maken met het netwerk"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "De datum of tijd is ongeldig"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "Ontkoppel"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "Om het weer te gebruiken, moet je het opnieuw koppelen."
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "De instellingen worden verwijderd."
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "Vergeet"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "Je hebt het wachtwoord nodig om weer verbinding te maken met dit netwerk."
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "Headset"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "Koptelefoon"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "Luidspreker"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "Muis"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "Gamecontroller"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "Tekentablet"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "Printer"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "Camera"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "Vorige pagina"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "Volgende pagina"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "Pa’s wijze lynx bezag vroom het fikse aquaduct. Daarna rustte het dier een poosje uit in de schaduw van een oude boom en dacht het na over de weg naar huis."
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Druk tweemaal op Control"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Druk tweemaal op Alt"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "Live"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "Onlineservice"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "Snel"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Gebalanceerd"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "Nauwkeurig"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "Wat je zegt, wordt naar {server} gestuurd"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "Wat je zegt, wordt op deze computer in tekst omgezet en nergens naartoe gestuurd"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "Gebruik de microfoon voor dictee"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "Toetscombinatie"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "Systeemtaal"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "Detecteer automatisch"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "Tekst verschijnt terwijl je spreekt"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "Hiervoor is een account bij de service nodig"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "Tekst verschijnt terwijl je spreekt als je computer snel genoeg is, en anders na elke zin"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Model"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "‘Snel’ is alleen voor Engels, Duits en Spaans. Voor andere talen wordt altijd ‘Nauwkeurig’ gebruikt."
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "Server"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "Stel in…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "Voor ‘Nauwkeurig’ is een snelle computer nodig"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "Stem"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "Niet geïnstalleerd"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "Geluidsvoorbeeld"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "Er zijn geen woordenboeken geïnstalleerd. Download er hieronder een."
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "Woorden die niet in een woordenboek staan, worden onderstreept"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "Talen"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "Je systeemtalen worden gebruikt totdat je andere toevoegt"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "Voeg taal toe"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "Datum en tijd"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "Stel in…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "Klok in menubalk"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "Toon dag van de week"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "Toon datum"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "Toon seconden"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "Notaties"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "Op basis van regio"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24-uurs"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12-uurs"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "Tijdnotatie"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "Zaterdag"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "Voor BYO/OS en apps die dit volgen. Ze veranderen direct"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "Zelfde als systeem ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Wijzigingen gaan in als je de volgende keer inlogt"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "Op basis van taal"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "Dag eerst"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "Maand eerst"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "Cijfers"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "Celsius"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "Temperatuur"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "Metrisch"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "Amerikaans"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "Brits"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "Printers op je netwerk verschijnen automatisch"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "Geen printers gevonden"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "Drukt af"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "Gereed"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "Document van {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "Annuleer afdrukken"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "Mijn account"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "Wijzig foto…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "Volledige naam"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "Andere gebruikers"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "Open Schijfgebruik"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "Beheer schijven en volumes"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "Open Schijfhulpprogramma"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "Open Systeeminstellingen"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "VPN-bestanden"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "Invoer"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "Modern"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "Werkstations"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "Overige"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}. Delen van het bestand van dit thema zijn ongeldig en zijn genegeerd. {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "Pas instellingen aan thema aan…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "Als er onvoldoende ruimte is, worden de bovenste pictogrammen het eerst verborgen"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "Volgorde"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "Zichtbaar"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "Verborgen"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "In ‘{name}’"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "Stel woorden voor tijdens het typen"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "Voor Japans"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "Spaties van volle breedte"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "Voor Japans. Houd Shift ingedrukt om een gewone spatie te typen."
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Schakel met Shift over naar Engels"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "Druk op alleen Shift tijdens het typen van Chinees"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "Chinese leestekens"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr "，。？ in plaats van ,.?"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "Tolerante pinyin"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "Behandelt vergelijkbare klanken als gelijk, zoals z en zh, of n en ng"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "Woorden die je eerder hebt gekozen, worden het eerst voorgesteld"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Spatie schakelt naar de vorige taal en ⌃⌥Spatie naar de volgende."
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "Japans en Chinees"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "Nodig om {languages} te typen"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "Accentkleur"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "Tekstgrootte"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "Vloeiende tekst"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "App- en bestandspictogrammen"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "Werkbalkpictogrammen"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "Vorm van apppictogram"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "Achtergrond van apppictogram"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "Schaduwwerking van apppictogram"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "Live apppictogrammen"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "Kleuren van werkbalkpictogrammen"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "Accentkleuren van apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "Contrast"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "Verminderde beweging"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "Grootte van aanwijzer"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "Kleur van aanwijzer"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "Schud om te vinden"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "Aanwijzers"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "Schuifbalken"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "Positie van schuifbalk"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "Titelbalken"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "Werkbalkstijl"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "Vensteranimaties"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "Vensters verplaatsen"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "Maximaliseerknop"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "Positie van knoppen"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "Appmenu’s"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "Stijl van appmenu"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "Positie van klok"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Dockstijl"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "Stijl van ‘Alle apps’"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Positie van dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "Bureaubladachtergrond"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "Schaling van achtergrond"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "Bureaubladkleur"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "Bestanden op het bureaublad"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "Pictogramgrootte"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "Sorteervolgorde"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "Stapels"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "Bron van achtergrond"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "Onderwerp van achtergrond"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "Interval van achtergrond"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "Schaling met tussenstappen"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "Kleuren beperken"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "Pixelgrootte"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "Groot dynamisch bereik"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Dock verbergen"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "Minimaliseren"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Achtergrond van dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "Apps in taakbalk"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "Venstergroepen"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "Voorvertoningen van vensters"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "Apps op het bureaublad"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "Vastgezette apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Apps in dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "Menubalkpictogrammen"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "Menubalk verbergen"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "Kleur van logo"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "Klok"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "Korte datums"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "Tijdnotatie"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "Datumnotatie"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "Temperatuureenheid"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "Maateenheden"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "Eerste dag van de week"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "Tabbladen"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "Toetsenbordindelingen"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "Toetsgrootte"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "Automatisch hoofdletters"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "Snel een punt typen"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "Voorvertoning van tekens"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "Toetsenbordpaneel"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "Autocorrectie"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "Woorden leren"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "Verwijderde suggesties"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "Emojisuggesties"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "Talen combineren"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "Vegen om te typen"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "Woordgroepen voorstellen"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "Slimme leestekens"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "Cijferrij"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "Speciale toetsen"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "Pijltoetsen"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "Cijfertoetsenbord"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "Dicteertoets"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "Toets voor Schrijfhulp"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "Typen met 9 toetsen"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "Positie van toetsenbord"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "Toetskliks"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "Extra toetsen"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "Positie van paneel"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "Extra toetsen van paneel"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "Trackpad van paneel"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "Functietoetsen"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "Toetscombinaties"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "Tekst wijzigen"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "Toetsenbordnavigatie"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "Plank"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "Positie van plank"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "Gebarenbalk"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "Interactieve hoeken"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "Toetscombinatie voor dictee"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "Dicteertaal"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "Spraakherkenning"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "Herkenningsmodel"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "Dicteerserver"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Spreeksnelheid"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "Spraakregelaars"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "Archieven openen"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "Op je andere apparaten zoeken"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "Pauzeer indexering"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "Tijd tot schermbeveiliging"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "Bericht van schermbeveiliging"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "Map van schermbeveiliging"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "Tijd tot beeldscherm uitgaat"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "Tijd tot sluimerstand"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "Vergrendeltijd"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "Vergrendelen voor sluimerstand"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "Vergrendeltijd van wachtwoorden"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "Locatie van schermafbeeldingen"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "Aanwijzer in schermafbeeldingen"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "Zwevende miniatuur"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "Vensterschaduwen"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "Geluid van computer"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "Beeldsnelheid"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "Klembordgeschiedenis"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "Klembord delen"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "Meldingen op mijn andere apparaten tonen"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "Mediaregelaars"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "Spaties van volle breedte"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Overschakelen met Shift"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "Chinese leestekens"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "Leren"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "Aanbieder"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "Inspanning"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "Pincode"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4 tot 16 cijfers"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "Patroon"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "Minder veilig dan een pincode"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "Vingerafdruk"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "Beveiligingssleutel"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "Zoals een YubiKey, aangesloten via USB"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "Gezichtsherkenning"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "Minder veilig dan een pincode. Een goede foto van je kan al genoeg zijn."
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "Je wachtwoord werkt ook altijd en is nodig om een van deze toe te voegen. Na 5 onjuiste pogingen werkt alleen het wachtwoord."
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "Ontgrendel met"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "Geen vingerafdruklezer gevonden"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "Geen camera gevonden"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Wachtwoorden kunnen op deze computer niet worden gecontroleerd"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "Elk uur"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "Elke dag"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "Elke week"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "Handmatig"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "Onlineachtergronden zijn niet beschikbaar omdat byo-wallpapers niet actief is"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "Onlinebronnen kunnen je IP-adres zien"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "Bron"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "Onderwerp"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "Er wordt niets gedownload voordat je op deze knop drukt"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "Afbeeldingen van {source}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "Toon afbeeldingen"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "Downloaden…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "Geen afbeeldingen passen bij dit beeldscherm"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "Kies een afbeelding om die als achtergrond te gebruiken"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "Laad meer"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "Webpagina"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "Afbeeldingen komen van {server}, die je IP-adres kan zien"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "Je keuze"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "Wijzig afbeelding"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "Donkere afbeeldingen in donkere modus"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "Verschillende afbeelding op elk beeldscherm"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "Volgende afbeelding"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "Volgende afbeelding"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "Licentie"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "Alle vensters"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "Appvensters"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "Toon bureaublad"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "Zet beeldscherm uit"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "Veeg in schermvullende weergave omhoog om alle vensters te tonen, of opzij om van werkruimte te wisselen"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "Op touchscreens"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "Wat er gebeurt als je de aanwijzer naar een hoek van het scherm beweegt"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "Zet iets op de plank neer om het daar te bewaren en sleep het later verder"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "Aan de rand, of als je schudt wat je sleept"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "Bij slepen naar de rand"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "Telkens als je sleept"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "Minimaal"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "Laag"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "Gemiddeld"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "Hoog"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "Maximaal"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "Om modellen op deze computer te gebruiken, installeer en open je een app zoals Ollama (ollama.com) of LM Studio (lmstudio.ai)."
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "Proeflees, herschrijf, vertaal tekst of vat deze samen vanuit het contextmenu van een tekstveld"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "Serveradres"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "Elke server met een API zoals die van OpenAI"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "Modellen zoeken…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "Deze aanbieder heeft geen modellen om uit te kiezen"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "Om een model te kiezen, sta je eerst toe dat deze aanbieder tekst ontvangt"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "Sta toe…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "Hogere niveaus duren langer en zijn voor korte teksten zelden beter"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "Laagste"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "Tekst wordt alleen verstuurd als je een hulpmiddel van Schrijfhulp kiest"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "Mag tekst ontvangen"
+
+#~ msgid "Power"
+#~ msgstr "Energie"
+
+#~ msgid "Sleep"
+#~ msgstr "Sluimerstand"
+
+#~ msgid "Start"
+#~ msgstr "Start"
+
+#~ msgid "Join"
+#~ msgstr "Neem deel"
+
+#~ msgid "Tablet"
+#~ msgstr "Tablet"
+
+#~ msgid "Model"
+#~ msgstr "Model"
+
+#~ msgid "Sample"
+#~ msgstr "Voorbeeld"
+
+#~ msgid "Image"
+#~ msgstr "Afbeelding"
+
+#~ msgid "Layout"
+#~ msgstr "Indeling"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "‘Automatisch’ volgt het toetsenbord en de taal van het systeem"
+
+#~ msgid "Add layout"
+#~ msgstr "Voeg indeling toe"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "Een toetsenbord voor de muis, in een paneel dat je kunt verplaatsen en vergroten of verkleinen"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "vergrendelen wachtwoorden beveiliging privacy"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "Indeling van schermtoetsenbord"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "taal qwerty azerty qwertz toevoegen"
+
+#~ msgid "Your Own Image"
+#~ msgstr "Je eigen afbeelding"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "van het hun dock programma"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "bewaren de op"
+
+#~ msgid "Shared"
+#~ msgstr "Gedeeld"
+
+#~ msgid "Set"
+#~ msgstr "Ingesteld"

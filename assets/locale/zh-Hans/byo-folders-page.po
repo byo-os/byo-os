@@ -1,0 +1,405 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "可以查看"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "可以添加"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "可以更改"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "你可以打开和添加文件"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "你可以打开和更改"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "你可以打开"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "你的设备"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "与{names}共享"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "在“{device}”上"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} 个冲突"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "正在准备…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "正在等待连接"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "失败"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "任何拥有链接的人都可以发送文件"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "任何拥有链接的人都可以下载"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "已接收 {count} 个文件"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "复制链接"
+
+#. Ends a link that others can use to get or send files
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "停止…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "共享文件夹服务未运行"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "在此设备上"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "其他人、群组和你的其他设备可以打开它，或保留始终最新的副本。"
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "共享文件夹"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "在其他设备上"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "你无法读取其中的内容。"
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "为他人储存"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "适用于没有已连接设备的人。链接可以在任何浏览器中打开。"
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "链接"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "从他人处获取文件"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "索取文件…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "附近"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "此网络中装有 LocalSend 应用的手机和电脑可以发送文件。始终会先询问你。"
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "从 LocalSend 接收"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "与你连接的所有人都已拥有此文件夹。"
+
+#: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr "共享"
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "尚未共享"
+
+#. A label for the people and devices that a folder is shared with
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "共享对象"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "所有共享文件夹"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "共享对象"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "没有连接时也可以使用这些文件，但会占用此设备的空间。"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "保留在此设备上"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "保留在此设备上"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "停止共享…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "停止更新…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "暂停更新"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "两台设备同时使用一个仓库可能会将其损坏。"
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "包含 Git 仓库"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "这些文件在两台设备上同时更改。请保留你想要的版本，并删除另一个。"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "{count} 个文件有两个版本"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "在使用过程中复制仓库、数据库和虚拟机会将其损坏。"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} 个项目未更新"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "更新包含大量文件的文件夹速度较慢。"
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "文件较多"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "有两个版本的文件"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "未更新"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "无文件"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "你认识的人可以储存只有你能读取的副本。请保存恢复页，因为如果你丢失设备，没有它就无法打开副本。"
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "加密副本（测试版）"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "恢复页…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "请求储存"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "无法共享文件夹"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "无法在此设备上保留该文件夹"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "无法显示文件"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "无法显示恢复页"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "共享文件夹服务未运行。"
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "“{name}”的恢复页"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "文件夹仍在共享"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "文件夹仍保留在此设备上"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "无法移除加密副本"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "{name} 的恢复页.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "保存恢复页"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "无法保存恢复页"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "无法暂停文件夹"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "无法更改"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "停止通过链接共享 {name}？"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "链接将失效，已拥有链接的人也无法再使用。"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "停止共享"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "共享文件夹"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "选择"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "无法添加加密副本"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "移除“{device}”上的加密副本？"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "之后将无法再从该处恢复此文件夹。你的设备上的文件会保留。"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "停止共享“{name}”？"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "文件夹会保留在此设备上。其他设备上的副本会保留，但不再更新。"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "停止在此设备上更新“{name}”？"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "文件会保留在此设备上，但不再更新。"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "停止更新"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "删除为“{name}”保存的加密副本？"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "如果所有者没有其他副本，文件将会丢失。此操作无法撤销。"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "无法打开文件夹"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "已移除的设备"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "你的设备"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "已不再连接"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group}（儿童）"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group}（成人）"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group}（组织者）"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group}（管理员）"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group}（成员）"

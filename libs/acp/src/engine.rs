@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
+use byo_kit::tr;
 use serde_json::Value;
 
 use crate::agents::{self, Agent};
@@ -127,7 +128,7 @@ impl Chat {
 
     fn name(&self) -> &str {
         match self.title.is_empty() {
-            true => "New Session",
+            true => tr!("New Session"),
             false => &self.title,
         }
     }
@@ -254,11 +255,16 @@ impl Engine {
     fn were_stopped(&mut self, keys: &[u64]) {
         for key in keys {
             if let Some(chat) = self.chats.get_mut(key) {
-                let why = "The agent was interrupted because the service it ran in ended.";
+                let why = tr!("The agent was interrupted because the service it ran in ended.");
                 chat.state = State::Broken(why.to_owned());
                 chat.is_unread = true;
             }
-            self.announce("done", *key, "was interrupted", "");
+            self.announce(
+                "done",
+                *key,
+                |agent| tr!("{agent} was interrupted", agent),
+                "",
+            );
         }
         self.is_unsaved |= !keys.is_empty();
     }
@@ -423,7 +429,7 @@ impl Engine {
         all.extend(own);
         self.agents = all;
         if let Err(e) = self.store.save_agents(&self.agents) {
-            self.say("The list of agents can’t be saved", &e.to_string());
+            self.say(tr!("The list of agents can’t be saved"), &e.to_string());
         }
     }
 
@@ -482,18 +488,25 @@ impl Engine {
 
     /// Say something about a session, if nobody looks at it. There are no buttons to allow anything: it only
     /// leads there.
-    pub(crate) fn announce(&mut self, kind: &'static str, key: u64, what: &str, more: &str) {
+    /// `title` gets the name of the agent.
+    pub(crate) fn announce(
+        &mut self,
+        kind: &'static str,
+        key: u64,
+        title: fn(&str) -> String,
+        more: &str,
+    ) {
         if !self.notifies || self.is_seen(key) {
             return;
         }
         let Some(chat) = self.chats.get(&key) else {
             return;
         };
-        let title = format!("{} {what}", self.agent_name(&chat.agent));
+        let title = title(self.agent_name(&chat.agent));
         let body = [words::reveal(chat.name()), more.to_owned()];
         let body: Vec<_> = body.into_iter().filter(|l| !l.is_empty()).collect();
         let note = [
-            val("app", "Agents"),
+            val("app", tr!("Agents")),
             val("app-id", APP),
             val("summary", title),
             val("body", body.join("\n")),

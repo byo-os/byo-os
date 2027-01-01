@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "רשימת השמעה"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "מדיה"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "הגרסה הזו של libmpv אינה נתמכת: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "לא ניתן היה להפעיל את libmpv."
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "הגרסה הזו של libmpv לא יכולה לצייר אל הזיכרון."
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "רצועה {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "זה אינו קובץ או כתובת תקינה."
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "לא ניתן לנגן את הקובץ הזה: {error}"

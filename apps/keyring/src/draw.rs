@@ -10,6 +10,7 @@ use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, Details, Entry, Form, Keyring, Vault};
 
@@ -19,49 +20,53 @@ pub const NARROW: f64 = 620.0;
 /// The menu bar, as in Files: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 /// Only that is shared.
-pub const SHARE: &str = "Share Website…";
+pub const SHARE: &str = tr_later!("Share Website…");
 const NEW: &str = "sf:plus fd:list-add";
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Password", "Ctrl+N"),
+            ("new", tr_later!("New Password"), "Ctrl+N"),
             LINE,
-            ("vault", "New Vault…", ""),
-            ("add", "Open KeePass File…", "Ctrl+O"),
-            ("import", "Import Passwords…", ""),
+            ("vault", tr_later!("New Vault…"), ""),
+            ("add", tr_later!("Open KeePass File…"), "Ctrl+O"),
+            ("import", tr_later!("Import Passwords…"), ""),
             LINE,
             ("share", SHARE, ""),
             LINE,
-            ("password", "Change Vault Password…", ""),
-            ("lock", "Lock", "Ctrl+L"),
+            ("password", tr_later!("Change Vault Password…"), ""),
+            // Translators: The verb, such as on a button
+            ("lock", tr_later!("Lock"), "Ctrl+L"),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("edit", "Edit", "Ctrl+E"),
-            ("save", "Save", "Ctrl+S"),
+            ("edit", tr_later!("Edit"), "Ctrl+E"),
+            ("save", tr_later!("Save"), "Ctrl+S"),
             LINE,
-            ("copy-username", "Copy User Name", "Ctrl+B"),
-            ("copy-password", "Copy Password", "Ctrl+C"),
-            ("copy-code", "Copy Code", "Ctrl+T"),
-            ("open", "Open Website", "Ctrl+U"),
+            ("copy-username", tr_later!("Copy User Name"), "Ctrl+B"),
+            ("copy-password", tr_later!("Copy Password"), "Ctrl+C"),
+            ("copy-code", tr_later!("Copy Code"), "Ctrl+T"),
+            ("open", tr_later!("Open Website"), "Ctrl+U"),
             LINE,
-            ("delete", "Delete", ""),
+            ("delete", tr_later!("Delete"), ""),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
         ],
     ),
-    ("View", &[("toolbar", "Customize Toolbar…", "")]),
+    (
+        trc_later!("menu", "View"),
+        &[("toolbar", tr_later!("Customize Toolbar…"), "")],
+    ),
 ];
 
 const COLORS: [&str; 8] = [
@@ -75,7 +80,7 @@ const VALUE: &str = "text-sm text-fg";
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Passwords"),
+        val("title", tr!("Passwords")),
         val("app-id", APP),
         val("width", "900"),
         val("height", "600"),
@@ -88,8 +93,8 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let new = ["do-new-bar", NEW, "New Password"];
-                split::phone_bar_and(page, "w", "Passwords", new);
+                let new = ["do-new-bar", NEW, tr!("New Password")];
+                split::phone_bar_and(page, "w", tr!("Passwords"), new);
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
@@ -178,15 +183,15 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
         all.push(icon(
             "back",
             "sf:chevron.left fd:go-previous",
-            "Back",
+            tr!("Back"),
             false,
         ));
     }
     all.push(title);
     if keyring.form.is_some() {
         // They are below, too, but not everyone wants to scroll there.
-        all.push(button("cancel", "Cancel", "default", false));
-        all.push(button("save", "Save", "primary", false));
+        all.push(button("cancel", tr!("Cancel"), "default", false));
+        all.push(button("save", tr!("Save"), "primary", false));
         return all;
     }
     let is_removed = keyring.details.as_ref().is_some_and(|d| d.is_removed);
@@ -194,23 +199,24 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
     all.push(icon(
         "edit",
         "sf:pencil fd:document-edit",
-        "Edit",
+        tr!("Edit"),
         !has_one || is_removed,
     ));
     all.push(icon(
         "delete",
         "sf:trash fd:edit-delete",
-        "Delete",
+        tr!("Delete"),
         !has_one,
     ));
     all.push(share::button("do-share", keyring.website().is_some()));
     all.push(icon(
         "lock",
         "sf:lock fd:system-lock-screen",
-        "Lock",
+        // Translators: The verb, such as on a button
+        tr!("Lock"),
         is_locked,
     ));
-    all.push(icon("new", NEW, "New Password", is_locked));
+    all.push(icon("new", NEW, tr!("New Password"), is_locked));
     all
 }
 
@@ -226,7 +232,7 @@ fn select(id: &str, options: &str, value: &str, page: &mut Page) {
 fn side(keyring: &Keyring) -> Vec<Part> {
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input"),
@@ -235,7 +241,14 @@ fn side(keyring: &Keyring) -> Vec<Part> {
         ];
         page.put("text-field", id, &props);
     });
-    let mut options = String::from("all=All\ncodes=With codes\nissues=Weak or reused");
+    let mut options = [
+        // Translators: All passwords
+        ("all", tr!("All")),
+        ("\ncodes", tr!("With codes")),
+        ("\nissues", tr!("Weak or reused")),
+    ]
+    .map(|(name, label)| format!("{name}={label}"))
+    .concat();
     for group in &keyring.groups {
         // A line for each, and what is before the first = is the value.
         let label = group.replace('/', " › ");
@@ -243,7 +256,7 @@ fn side(keyring: &Keyring) -> Vec<Part> {
             options += &format!("\nin {group}={label}");
         }
     }
-    options += "\nremoved=Deleted";
+    options += &format!("\nremoved={}", tr!("Deleted"));
     let filter = Part::new("select", "filter", |id, page| {
         select(id, &options, &keyring.filter, page);
     });
@@ -252,7 +265,10 @@ fn side(keyring: &Keyring) -> Vec<Part> {
         all.insert(1, vaults(keyring));
     }
     if keyring.is_narrow() {
-        let props = [val("label", "New Password"), val("class", "phone:hidden")];
+        let props = [
+            val("label", tr!("New Password")),
+            val("class", "phone:hidden"),
+        ];
         all.push(Part::new("button", "do-new-too", |id, page| {
             page.put("button", id, &props);
         }));
@@ -295,7 +311,7 @@ fn badge(id: &str, title: &str, size: &str, page: &mut Page) {
 
 fn title_of(entry: &Entry) -> &str {
     match (&*entry.title, &*entry.url, &*entry.username) {
-        ("", "", "") => "Untitled",
+        ("", "", "") => tr!("Untitled"),
         ("", "", name) => name,
         ("", url, _) => url,
         (title, ..) => title,
@@ -362,24 +378,24 @@ fn empty(keyring: &Keyring) -> Vec<Part> {
     }
     let key = "sf:key.fill fd:dialog-password";
     let empty = match keyring.current() {
-        None => Empty::new("Keep your passwords in one place")
+        None => Empty::new(tr!("Keep your passwords in one place"))
             .icon(key)
-            .note(
+            .note(tr!(
                 "Your passwords are kept in an encrypted file on this computer that only you can \
-                 unlock. Other apps that support KeePass files can use it, too.",
-            )
-            .button("do-vault", "Create Vault", "primary")
-            .button("do-add", "Open Existing File…", ""),
-        Some(vault) if vault.is_locked => Empty::new(format!("“{}” is locked", vault.label))
+                 unlock. Other apps that support KeePass files can use it, too."
+            ))
+            .button("do-vault", tr!("Create Vault"), "primary")
+            .button("do-add", tr!("Open Existing File…"), ""),
+        Some(vault) if vault.is_locked => Empty::new(tr!("“{name}” is locked", name = vault.label))
             .icon("sf:lock.fill fd:dialog-password")
-            .button("do-unlock", "Unlock", "primary"),
+            .button("do-unlock", tr!("Unlock"), "primary"),
         Some(_) if keyring.entries.is_empty() && keyring.text.is_empty() => {
-            Empty::new("No Passwords")
+            Empty::new(tr!("No Passwords"))
                 .icon(key)
-                .button("page-new", "New Password", "primary")
-                .button("do-import", "Import Passwords…", "ghost")
+                .button("page-new", tr!("New Password"), "primary")
+                .button("do-import", tr!("Import Passwords…"), "ghost")
         }
-        Some(_) => Empty::new("No Password Selected"),
+        Some(_) => Empty::new(tr!("No Password Selected")),
     };
     vec![empty.part("nothing")]
 }
@@ -442,7 +458,7 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
                 page.text("head-title", title_of(entry), class);
                 let group = entry.group.replace('/', " › ");
                 let note = match details.is_removed {
-                    true => "Deleted",
+                    true => tr!("Deleted"),
                     false => &group,
                 };
                 if !note.is_empty() {
@@ -454,10 +470,14 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
     let mut all = vec![head];
     let issue = match &*entry.issue {
         "weak" => {
-            "This password is easy to guess. Change it on the website or in the app, then update it here."
+            tr!(
+                "This password is easy to guess. Change it on the website or in the app, then update it here."
+            )
         }
         "reused" => {
-            "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+            tr!(
+                "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+            )
         }
         _ => "",
     };
@@ -477,14 +497,23 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
     }
     let is_copied = |field: &str| keyring.copied.as_ref().is_some_and(|c| c.0 == field);
     let copy = |name: &str, field: &str| {
-        let label = if is_copied(field) { "Copied" } else { "Copy" };
+        let label = if is_copied(field) {
+            tr!("Copied")
+        } else {
+            tr!("Copy")
+        };
         (format!("copy-{name}"), label)
     };
     // The name in the ID, that of the field, its label, and what it is if it isn't secret
     let secret = |name: &str, field: &str, label: &str| {
         let seen = keyring.seen.get(field);
         let look = seen.map_or(String::new(), |s| spans(s));
-        let show = if seen.is_some() { "Hide" } else { "Show" };
+        let show = if seen.is_some() {
+            // Translators: The button that hides a password that is shown
+            tr!("Hide")
+        } else {
+            tr!("Show")
+        };
         let value = seen.map_or("••••••••••", |s| s.as_str());
         let buttons = [(format!("show-{name}"), show), copy(name, field)];
         row(format!("row-{name}"), label, value, &look, &buttons)
@@ -495,17 +524,28 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
     };
     let mut rows = Vec::new();
     if !entry.username.is_empty() {
-        rows.push(open("username", "username", "User name", &entry.username));
+        rows.push(open(
+            "username",
+            "username",
+            tr!("User name"),
+            &entry.username,
+        ));
     }
     if details.has_password {
-        rows.push(secret("password", "password", "Password"));
+        rows.push(secret("password", "password", tr!("Password")));
     }
     if entry.has_code {
         rows.push(code_row(keyring, copy("code", "code")));
     }
     if !entry.url.is_empty() {
-        let buttons = [("do-open".to_owned(), "Open"), copy("url", "url")];
-        rows.push(row("row-url".into(), "Website", &entry.url, "", &buttons));
+        let buttons = [("do-open".to_owned(), tr!("Open")), copy("url", "url")];
+        rows.push(row(
+            "row-url".into(),
+            tr!("Website"),
+            &entry.url,
+            "",
+            &buttons,
+        ));
     }
     for (i, (name, value)) in details.fields.iter().enumerate() {
         rows.push(match value {
@@ -514,22 +554,29 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
         });
     }
     if !details.notes.is_empty() {
-        rows.push(row("row-notes".into(), "Notes", &details.notes, "", &[]));
+        rows.push(row(
+            "row-notes".into(),
+            trc!("remarks", "Notes"),
+            &details.notes,
+            "",
+            &[],
+        ));
     }
     if !rows.is_empty() {
         all.push(card("card", rows));
     }
     if keyring.copied.is_some() {
-        let note = "You can paste it for 30 seconds.";
+        let note = tr!("You can paste it for 30 seconds.");
         all.push(Part::new("text", "hint", |id, page| {
             page.text(id, note, "text-xs text-fg-muted px-4");
         }));
     }
     let time = details.modified.parse::<jiff::civil::DateTime>();
     if let Ok(time) = time {
-        let text = time
-            .strftime(&byo_kit::formats::shown("Changed on %-d %B %Y at %H:%M"))
-            .to_string();
+        let text = tr!(
+            "Changed on {time}",
+            time = byo_kit::formats::time(time, "%-d %B %Y at %H:%M")
+        );
         all.push(Part::new("text", "changed", |id, page| {
             page.text(id, &text, "text-xs text-fg-faint px-4");
         }));
@@ -570,7 +617,8 @@ fn code_row(keyring: &Keyring, copy: (String, &str)) -> Part {
     Part::new("view", "row-code", |id, page| {
         page.view(id, ROW, |page| {
             page.view("code-box", "flex-1 min-w-0 flex-col gap-0.5", |page| {
-                page.text("code-label", "Code", LABEL);
+                // Translators: A one-time code to sign in
+                page.text("code-label", trc!("one-time code", "Code"), LABEL);
                 page.text("code-value", &text, "text-xl font-medium text-fg");
             });
             page.view("code-time", "w-20 flex-col items-end gap-1", |page| {
@@ -581,7 +629,8 @@ fn code_row(keyring: &Keyring, copy: (String, &str)) -> Part {
                 };
                 page.text(
                     "code-left",
-                    &format!("{left} s"),
+                    // Translators: Seconds that are left
+                    &tr!("{count} s", count = left),
                     &format!("text-xs {class}"),
                 );
                 let class = "w-full h-1 rounded-full bg-control overflow-clip";
@@ -605,8 +654,8 @@ fn code_row(keyring: &Keyring, copy: (String, &str)) -> Part {
 
 fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
     let title = match form.id {
-        Some(_) => "Edit Password",
-        None => "New Password",
+        Some(_) => tr!("Edit Password"),
+        None => tr!("New Password"),
     };
     let head = Part::new("text", "form-head", |id, page| {
         page.text(id, title, "text-xl font-semibold text-fg py-2");
@@ -631,36 +680,37 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
                 );
                 page.put("text-field", &format!("in-{name}"), &props);
                 if name == "password" {
-                    let props = [val("label", "Generate"), val("variant", "default")];
+                    // Translators: The button that makes a random password
+                    let props = [val("label", tr!("Generate")), val("variant", "default")];
                     page.put("button", "do-generate", &props);
                 }
             });
         })
     };
     let groups = match keyring.groups.first() {
-        Some(group) => format!("For example, {group}"),
-        None => "For example, Work".to_owned(),
+        Some(group) => tr!("For example, {group}", group),
+        None => tr!("For example, Work").to_owned(),
     };
     let long = [flag("multiline"), flag("grow"), val("rows", "3")];
     let mut all = vec![
         head,
-        field("title", "Title", "Website or app", &[]),
-        field("username", "User name", "Or email address", &[]),
-        field("password", "Password", "", &[]),
-        field("url", "Website", "https://", &[]),
+        field("title", tr!("Title"), tr!("Website or app"), &[]),
+        field("username", tr!("User name"), tr!("Or email address"), &[]),
+        field("password", tr!("Password"), "", &[]),
+        field("url", tr!("Website"), "https://", &[]),
         field(
             "otp",
-            "Setup key",
-            "Shown by the website with its QR code",
+            tr!("Setup key"),
+            tr!("Shown by the website with its QR code"),
             &[],
         ),
-        field("group", "Group", &groups, &[]),
-        field("notes", "Notes", "", &long),
+        field("group", tr!("Group"), &groups, &[]),
+        field("notes", trc!("remarks", "Notes"), "", &long),
     ];
     for (i, extra) in form.extras.iter().enumerate().filter(|(_, e)| !e.is_gone) {
         let name = [
             val("value", extra.old.as_deref().unwrap_or_default()),
-            val("placeholder", "Name"),
+            val("placeholder", tr!("Name")),
             val("spelling", "off"),
             val("events", "input,change"),
             val("class", "w-36 shrink-0"),
@@ -669,7 +719,12 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
             val("value", extra.shown.as_str()),
             val(
                 "placeholder",
-                if extra.is_secret { "Secret" } else { "Value" },
+                if extra.is_secret {
+                    // Translators: A placeholder in a field for a value that is hidden, such as a PIN
+                    tr!("Secret")
+                } else {
+                    tr!("Value")
+                },
             ),
             val("spelling", "off"),
             val("events", "input,change"),
@@ -680,14 +735,17 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
             page.view(id, "w-full flex-row items-center gap-3", |page| {
                 page.put("text-field", &format!("xname-{i}"), &name);
                 page.put("text-field", &format!("xval-{i}"), &value);
-                let props = [val("label", "Remove"), val("variant", "ghost")];
+                let props = [val("label", tr!("Remove")), val("variant", "ghost")];
                 page.put("button", &format!("xdel-{i}"), &props);
             });
         }));
     }
     all.push(Part::new("view", "form-more", |id, page| {
         page.view(id, "w-full flex-row gap-2 pt-1", |page| {
-            for (name, label) in [("field", "Add Field"), ("secret-field", "Add Secret Field")] {
+            for (name, label) in [
+                ("field", tr!("Add Field")),
+                ("secret-field", tr!("Add Secret Field")),
+            ] {
                 let props = [
                     val("label", label),
                     val("size", "sm"),
@@ -717,11 +775,11 @@ fn menus(keyring: &Keyring) -> Vec<Part> {
         "open" => details.is_some_and(|d| !d.entry.url.is_empty()),
         _ => true,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = match (name, is_possible(name)) {
-            ("undo", true) => "Undo Delete",
-            ("redo", true) => "Redo Delete",
+            ("undo", true) => tr!("Undo Delete"),
+            ("redo", true) => tr!("Redo Delete"),
             _ => item.label,
         };
         item.standard = match name {

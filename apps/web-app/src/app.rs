@@ -8,6 +8,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::share;
+use byo_kit::tr;
 use byo_webview::address;
 use byo_webview::url::Url;
 
@@ -181,6 +182,7 @@ impl WebApp {
         start: Start,
         work: Box<dyn Fn(Work)>,
     ) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe("opener")?;
             em.observe("appearance")?;
@@ -409,7 +411,7 @@ impl WebApp {
                 self.request("launch", &page, &props, Asked::Launched(contents));
             }
             Done::Read(_, launch, Err(why)) => {
-                self.fail(&format!("Can’t open {}", launch.title()), &why);
+                self.fail(&launch.failure(), &why);
             }
             Done::Checked(Ok(found)) => self.update(&found),
             // It is asked again tomorrow.
@@ -455,7 +457,7 @@ impl WebApp {
         }
         match self.store.accept(&self.app, &wish) {
             Ok(app) => self.replace(app),
-            Err(error) => self.fail("Can’t update the app", &error.to_string()),
+            Err(error) => self.fail(tr!("Can’t update the app"), &error.to_string()),
         }
     }
 
@@ -885,13 +887,13 @@ impl WebApp {
                 match (asked, get(&props, "error")) {
                     (Some(Asked::Forgotten), None) => self.finish_removal(),
                     (Some(Asked::Forgotten), Some(error)) => {
-                        self.complain(format!("The app’s data can’t be deleted: {error}"));
+                        self.complain(tr!("The app’s data can’t be deleted: {error}", error));
                     }
                     (Some(Asked::Launched(_)), Some(error)) => {
                         tracing::warn!("the page can't get files: {error}");
                         self.fail(
-                            "Can’t open this in the app",
-                            "There is too much text in it.",
+                            tr!("Can’t open this in the app"),
+                            tr!("There is too much text in it."),
                         );
                     }
                     // The page has it, so the memory can go.
@@ -912,6 +914,11 @@ impl WebApp {
                     self.is_dark = is_dark;
                     self.draw_all();
                 }
+            }
+            Command::Upsert { kind, .. } | Command::Patch { kind, .. }
+                if &*kind == byo_kit::formats::OBSERVED =>
+            {
+                self.draw_all();
             }
             _ => {}
         }

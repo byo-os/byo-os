@@ -17,6 +17,7 @@ use super::wire::{BASE, LONGEST_WISH, Wanted, Wish};
 use crate::door::{lock, new_id};
 use crate::landing::Landing;
 use crate::outside::{HIDDEN, RESERVE};
+use byo_kit::tr;
 
 /// How long someone has to answer
 const PATIENCE: Duration = Duration::from_secs(120);
@@ -202,7 +203,7 @@ impl Inbox {
             return;
         };
         session.view.phase = Phase::Failed;
-        session.view.problem = "The other device stopped sending.".into();
+        session.view.problem = tr!("The other device stopped sending.").into();
         session.landing = None;
         drop(state);
         (self.tell)();
@@ -481,8 +482,8 @@ enum Trouble {
 
 fn problem(e: &io::Error) -> String {
     match e.kind() {
-        io::ErrorKind::StorageFull => "There isn’t enough space on this computer.".into(),
-        _ => format!("The files couldn’t be saved: {e}"),
+        io::ErrorKind::StorageFull => tr!("There isn’t enough space on this computer.").into(),
+        _ => tr!("The files couldn’t be saved: {error}", error = e),
     }
 }
 

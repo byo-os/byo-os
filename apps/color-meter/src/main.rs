@@ -16,6 +16,7 @@ use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, base64, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 
 use crate::notation::Color;
 use crate::pixels::{APERTURES, SIZE, Square};
@@ -115,6 +116,7 @@ fn seat_prop(seat: &str) -> Option<Prop> {
 
 impl Meter {
     fn new(out: SharedOut, client: String) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["clipboard", "capture-tool"])?;
             em.upsert("app", "main", &[val("app-id", APP)])?;
@@ -241,9 +243,9 @@ impl Meter {
         self.time.clear();
         self.next = now + LATER;
         let problem = match get(props, "error") {
-            Some("locked") => "The screen is locked",
-            Some("not-allowed" | "unhandled") => "No permission to view the screen",
-            _ => "The screen can’t be read",
+            Some("locked") => tr!("The screen is locked"),
+            Some("not-allowed" | "unhandled") => tr!("No permission to view the screen"),
+            _ => tr!("The screen can’t be read"),
         };
         if self.problem.replace(problem) != Some(problem) {
             self.draw();
@@ -276,14 +278,14 @@ impl Meter {
             return problem.to_owned();
         }
         let Some(square) = &self.square else {
-            return "Screen colors aren’t available".to_owned();
+            return tr!("Screen colors aren’t available").to_owned();
         };
         let (x, y) = square.at;
         match self.lock {
             (None, None) => format!("{x}, {y}"),
-            (Some(_), Some(_)) => format!("{x}, {y} (locked)"),
-            (Some(_), None) => format!("{x} (locked), {y}"),
-            (None, Some(_)) => format!("{x}, {y} (locked)"),
+            (Some(_), Some(_)) => tr!("{x}, {y} (locked)", x, y),
+            (Some(_), None) => tr!("{x} (locked), {y}", x, y),
+            (None, Some(_)) => tr!("{x}, {y} (locked)", x, y),
         }
     }
 
@@ -455,7 +457,7 @@ impl Meter {
         let color = self.color.unwrap_or([0x33, 0x66, 0xcc, 255]);
         let props = [
             val("parent", "w"),
-            val("title", "Colors"),
+            val("title", tr!("Colors")),
             val("value", notation::hex(color)),
         ];
         self.page(|page| page.put("color-dialog", "colors", &props));
@@ -711,6 +713,10 @@ fn main() {
             Err(RecvTimeoutError::Disconnected) => break,
         };
         let now = Instant::now();
+        if byo_kit::formats::is_new(&commands) && meter.is_open {
+            meter.page(|page| page.patch("app-window", "w", &[val("title", tr!("Color Meter"))]));
+            meter.draw();
+        }
         if !commands.into_iter().all(|c| meter.update(c, now)) {
             break;
         }

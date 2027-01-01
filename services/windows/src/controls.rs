@@ -11,6 +11,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use byo_kit::objects::{Object, is, text};
+use byo_kit::{tr, trc};
 
 use crate::signs::{Reach, STRIP_ASIDE, Signs};
 use crate::window::{BAR, Decorations, Mode, Window};
@@ -240,6 +241,9 @@ pub struct Look {
     pub zoom: Zoom,
     /// The title is on the left, after the icon of the app.
     pub title_left: bool,
+    /// People read from right to left, so all in a title bar is at the other side: its parts are `dir-auto`, and left and right
+    /// are where lines begin and end here.
+    pub is_mirrored: bool,
     pub shape: BarShape,
     pub menus: Menus,
     /// Also windows with our buttons on top of their content have a title bar instead.
@@ -531,6 +535,7 @@ impl Look {
             },
             plain_toolbars,
             title_left: value("window-title") == "left",
+            is_mirrored: byo_kit::localized::is_mirrored(),
             // Menus are below one.
             has_titlebars: value("titlebars") == "always" || menus == Menus::Rows,
             ..Self::default()
@@ -619,7 +624,7 @@ impl Look {
                 look.signs,
                 look.sheets,
                 look.corners,
-                look.title_left,
+                (look.title_left, look.is_mirrored),
                 look.has_titlebars,
                 (split, look.has_menu_button(), look.shape, look.menus),
                 (look.sizes, look.says_device),
@@ -635,7 +640,7 @@ pub struct Group {
     pub name: &'static str,
     tray: &'static str,
     pub is_right: bool,
-    /// From left to right
+    /// From left to right, or from right to left if [`Look::is_mirrored`]
     pub buttons: Vec<&'static str>,
 }
 
@@ -671,6 +676,7 @@ pub struct Covered {
 }
 
 impl Covered {
+    /// The corners are where they are on the screen, as the content isn't always turned around.
     pub fn props(&self) -> [Prop; 2] {
         let Self {
             top,
@@ -947,6 +953,10 @@ impl Window {
             true => (size * part).round(),
             false => size,
         };
+        let (left, right) = match self.look.is_mirrored {
+            true => (right, left),
+            false => (left, right),
+        };
         Covered {
             top: shown(top),
             bottom: if self.has_handle() { HANDLE } else { 0.0 },
@@ -1009,7 +1019,7 @@ impl Window {
         // How much space there is around them
         let (inset, aside) = (self.inset(), self.side_inset());
         let (_, height) = self.look.button();
-        let side = if group.is_right { "right" } else { "left" };
+        let side = if group.is_right { "end" } else { "start" };
         let place = self.place.filter(|_| self.has_place());
         let (x, y) = match place {
             Some([x, y, w, h]) => (
@@ -1030,7 +1040,10 @@ impl Window {
             _ => ("", inset.min(aside).min(REACH)),
         };
         let props = [
-            Prop::val("class", format!("absolute flex-row {ends} {hidden}{fades}")),
+            Prop::val(
+                "class",
+                format!("absolute dir-auto flex-row {ends} {hidden}{fades}"),
+            ),
             Prop::val("events", "pointerenter,pointerleave"),
             Prop::val("top", (y - reach).to_string()),
             Prop::val(
@@ -1080,7 +1093,7 @@ impl Window {
             if i > 0 {
                 let props = [
                     Prop::val("class", line("-line")),
-                    Prop::val("left", x.to_string()),
+                    Prop::val("start", x.to_string()),
                     Prop::val("top", "0"),
                     Prop::val("width", "1"),
                     Prop::val("height", (height - 1.0).to_string()),
@@ -1116,7 +1129,7 @@ impl Window {
                 "class",
                 format!("absolute top-0 h-full rounded-full {color} pointer-events-none"),
             ),
-            Prop::val(if group.is_right { "right" } else { "left" }, "0"),
+            Prop::val(if group.is_right { "end" } else { "start" }, "0"),
             Prop::val("width", open_width.to_string()),
             Prop::val("transition", TRAY_MOVES),
         ];
@@ -1184,7 +1197,7 @@ impl Window {
                     "class",
                     format!("absolute left-[7px] top-2 w-2 h-2 rounded-full {look} {moves}"),
                 ),
-                Prop::val("translate-x", shift.to_string()),
+                Prop::val("translate-start", shift.to_string()),
             ];
             em.upsert("view", &part("dot"), &dot)?;
             let turned = match action {
@@ -1209,7 +1222,7 @@ impl Window {
                 Prop::val("class", "relative w-3 h-3 shrink-0 pointer-events-none"),
                 Prop::val("scale", scale.to_string()),
                 Prop::val("transition", moves),
-                Prop::val("translate-x", shift.to_string()),
+                Prop::val("translate-start", shift.to_string()),
                 Prop::val("rotate", format!("{turned}deg")),
             ];
             em.upsert_with("view", &part("shape"), &shape, |em| {
@@ -1331,9 +1344,9 @@ fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
 /// What a button is called for those who don't see it
 fn spoken(action: &str) -> &str {
     match action {
-        "close" => "Close",
-        "minimize" => "Minimize",
-        "maximize" => "Zoom",
+        "close" => tr!("Close"),
+        "minimize" => tr!("Minimize"),
+        "maximize" => trc!("window", "Zoom"),
         _ => action,
     }
 }

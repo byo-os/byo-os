@@ -1,0 +1,1034 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Disk Kalıbı Aç…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Seçimden Yeni Kalıp…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Disk"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Bağla"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Kilidini Aç…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Çıkar"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "İlk Yardım"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Bölüntüle"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Sil…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Kalıptan Geri Yükle…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Disk İzlencesi"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Kilidini Aç"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Bağlantısını Kes"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Sil"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Bu disk arızalanmak üzere. Dosyalarınızı başka bir diske kopyalayın, sonra bu diski değiştirin."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "Diskler okunamadı"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Disk Yok"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "{disk} diskinde"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "Sistem tarafından kullanılıyor. Silinemez."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "Kullanan: {by, select, swap {takas alanı olarak sistem} pool {bir ZFS havuzu} group {bir disk bölümü grubu} raid {bir RAID} btrfs {birkaç diskteki bir Btrfs dosya sistemi} other {başka bir aygıt}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Şifreli"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, şifreli"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "Bu diskte bölüntüler için yer yok."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Bu disk boş veya biçimi bilinmiyor. Kullanmak için diski silin."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Boş alan"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Kullanılan"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Kullanılabilir"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "Katı hâl sürücüsü"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Sabit disk sürücüsü"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Kullanılamıyor"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "Doğrulandı"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Arızalanıyor"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Kapasite"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Bölüntü haritası"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Bölüntüler"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "Bağlantı"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "SMART durumu"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Seri numarası"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Bağlı değil"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Bağlama noktası"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "Biçim"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Değiştirmek için bir bölüntü veya boş alan seçin."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "Uygula’yı seçene kadar hiçbir şey değiştirilmez."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Planlanan değişiklikler"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Son Değişikliği Geri Al"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Bölüntü Ekle…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Yeniden Boyutlandır…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Diski Sil"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Disk Bölümünü Sil"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Bölüntü Ekle"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "“{name}” Ögesini Sil"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "Adsız"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "En fazla {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "“{name}” Kilidini Aç"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Bu disk bölümünün parolasını girin."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "“{name}” ögesini yeniden adlandırın"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "{least} ile {most} arasında bir boyut girin."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "“{name}” Ögesini Yeniden Boyutlandır"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Yeniden Boyutlandır"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "Bu arada diskin bağlantısı kesildi veya disk değişti. Hiçbir şey değiştirilmedi. Diski denetleyip yeniden deneyin."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Bilgisayarınız bu diskten çalışıyor."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Bu disk bölümü sistem için gerekli."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Bu disk salt okunur."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Önce bir disk bölümü seçin."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Bu, bu disk bölümü için desteklenmiyor."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Bu disk çıkarılamaz."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "Bu diskin bölüntü haritası yok. Oluşturmak için diski silin."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Önce bu disk bölümünün kilidini açın."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "Bu disk bölümünde bağlanabilecek bir dosya sistemi yok."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Bu disk bölümü zaten bağlı."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Bu disk bölümü bağlı değil."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Bu disk bölümü kilitli değil."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Önce bir disk veya bölüntü seçin."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "Disk kalıbı “{disk}” diskinin kendisinde olamaz. Başka bir diskte bir dosya seçin."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}” artık yok."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "“{name}” dosyasını açma izniniz yok."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "“{name}” okunamadı: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "“{name}” bir dosya değil."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "“{name}” boş."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "“{name}” sıkıştırılmış. Önce arşivi açın, sonra kalıbı geri yükleyin."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” bir {program} sanal diski. Yalnızca .iso ve .img dosyaları gibi ham kalıplar geri yüklenebilir."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” bir Apple disk kalıbı. Yalnızca .iso ve .img dosyaları gibi ham kalıplar geri yüklenebilir."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Okuma, toplam {total} içinden {done} okunduktan sonra sona erdi."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "{done} okunduktan sonra okuma başarısız oldu: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Disk kalıbı için yeterli boş alan yok."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Yazma başarısız oldu: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFI Sistem Bölüntüsü"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOS Açılış Bölüntüsü"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Microsoft Ayrılmış Bölüntüsü"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Windows Kurtarma Bölüntüsü"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Önyükleyici Bölüntüsü"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Takas"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD kart"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Disk kalıbı"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Şifreli Disk Bölümü"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVM Disk Bölümü"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAID Disk Bölümü"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Bozuk sektörler"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Sıcaklık"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} saat"
+msgstr[1] "{count} saat"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Çalışma süresi"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "Disk servisi çalışmıyor."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Parola girilmedi."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "Bunu yapma izniniz yok."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "Kullanılıyor. Üzerinde açık dosyası olan uygulamalardan çıkıp yeniden deneyin."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "Zaten bağlı."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "Bağlı değil."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "Disk yanıt vermiyor."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "Disk servisi diski açmadı: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "Diskin bağlantısı kesildi."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Parola yanlış olabilir."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "Bu diskin bölüntü haritası yok."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "Dosya sisteminde onarılamayan hatalar var. Hiçbir şey yeniden boyutlandırılmadı."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "Dosya okunamadı: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFS Kapsayıcısı"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBoot Sistem Kapsayıcısı"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Kurtarma Kapsayıcısı"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Açılış Bölüntüsü"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Bölüntü Haritası"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "“{name}” başlatılamadı: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "“{name}” beklenmedik şekilde kapandı."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "“{name}” programının yanıtı okunamadı."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "“authopen” programının çıkışı yok."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "“authopen” programının girişi yok."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "Bu kalıpta açılabilecek bir şey yok."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS her şeyi diske yazmadı."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Vazgeçiliyor…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Önce planlanan değişiklikleri uygulayın veya onlardan vazgeçin."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "Disk değiştiği için planlanan değişiklikler atıldı."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "İlk Yardım “{name}” üzerinde hatalar buldu."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "Disk kalıbı açılamadı. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Bu diskteki şu anki işlemin bitmesini bekleyin."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "“{name}” açılıyor"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "Dosya sistemi oluşturma programları yüklü değil."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "20 GB gibi bir boyut girin."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "Bu bir boyut değil."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Bu boyut kullanılamaz."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Disk kalıpları"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Disk Kalıbı Aç"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Kalıptan Geri Yükle"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Disk Kalıbı Oluştur"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Yeni Kalıp…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID Bölüntü Haritası"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Ana Önyükleme Kaydı"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "{format} biçiminde adlar en fazla {count} karakter olabilir."
+msgstr[1] "{format} biçiminde adlar en fazla {count} karakter olabilir."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "{format} biçiminde adlar “{character}” içeremez."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Adlar “-” veya “%” ile başlayamaz."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "“{name}” kullanımda. Kullanan: {by, select, swap {takas alanı olarak sistem} pool {bir ZFS havuzu} group {bir disk bölümü grubu} raid {bir RAID} btrfs {birkaç diskteki bir Btrfs dosya sistemi} other {başka bir aygıt}}."
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Dahili"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Harici"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Disk Kalıpları"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Sanal"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Bu bölüntü artık yok."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Bu yeni bölüntüyü silin, sonra başka boyutta bir tane ekleyin."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Yalnızca dosya sistemi olan bölüntüler yeniden boyutlandırılabilir."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "{format} bölüntülerini yeniden boyutlandırma bu bilgisayarda desteklenmiyor."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Ne kadar küçülebileceğini öğrenmek için önce bu disk bölümünü bağlayın."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Bu bölüntüyü yeniden boyutlandırmak için boş alan yok."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Yalnızca bölüntüler silinebilir."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "Boyut {least} ile {most} arasında olmalıdır."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Ana Önyükleme Kaydı olan bir diskte en fazla 4 bölüntü olabilir."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Bu bölüntü için yeterli boş alan yok."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "Bu diskte henüz desteklenmeyen bir genişletilmiş bölüntü var."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} için GUID Bölüntü Haritası gerekir."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} için en az {size} gerekir."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} en fazla {size} olabilir."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "“{name}” sistem için gerekli."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "seri numarası {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "şifreli"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} kullanılıyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "ve {count} disk bölümü daha"
+msgstr[1] "ve {count} disk bölümü daha"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "Bulunduğu disk: {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Önce bağlı disk bölümlerinin bağlantısı kesilir."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Üzerindeki her şey silinir."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "Bu, üzerindeki tüm dosyalarla birlikte silinir:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "“{title}” silinsin mi?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "“{title}” üzerindeki her şey “{image}” ile değiştirilsin mi?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Silinen bölüntülerdeki tüm dosyalar kaybolur."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Önce dosyalarınızı yedekleyin. Bu işlem bitene kadar diskin bağlantısını kesmeyin ve bilgisayarı kapatmayın."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "Değişiklikler “{title}” üzerine uygulansın mı?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "İlk Yardım, dosya sisteminde hata olup olmadığını denetler. Bu işlem bitene kadar disk bölümü kullanılamayabilir."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "İlk Yardım, dosya sisteminde hata olup olmadığını denetler."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "“{title}” üzerinde İlk Yardım çalıştırılsın mı?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Çalıştır"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "İlk Yardım dosya sisteminde hatalar buldu. Onarmak, hasarlı dosyaları silebilir. Bu disk bölümündeki dosyalara ihtiyacınız varsa önce onları başka bir diske kopyalayın."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "“{title}” onarılsın mı?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Onar"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "“{name}” ögesini sil ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Bölüntü ekle ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "“{name}” ekle ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "“{name}” ögesini yeniden boyutlandır: {old} → {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "“{name}” siliniyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Bölüntü ekleniyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "“{name}” ekleniyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "“{name}” yeniden boyutlandırılıyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "“{title}” bağlanıyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "“{title}” bağlantısı kesiliyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "“{title}” kilidi açılıyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "“{title}” çıkarılıyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "“{title}” denetleniyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "“{title}” onarılıyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "“{title}” yeniden adlandırılıyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "“{title}” siliniyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "“{title}” bölüntüleniyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "“{title}” kalıbı oluşturuluyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "“{title}” geri yükleniyor"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "“{title}” için geri yüklemeden vazgeçildi. Diskin kullanılabilmesi için önce silinmesi gerekir."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "“{title}” onarıldı."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "“{title}” sorunsuz görünüyor."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "“{title}” onarılamadı. Dosyalarınızı başka bir diske kopyalayın, sonra disk bölümünü silin."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "“{title}” kalıbı oluşturuldu."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "“{title}” geri yüklendi."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "“{title}” bağlanamadı."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "“{title}” bağlantısı kesilemedi."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "“{title}” kilidi açılamadı."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "“{title}” çıkarılamadı."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "“{title}” denetlenemedi."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "“{title}” onarılamadı."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "“{title}” yeniden adlandırılamadı."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "“{title}” silinemedi."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "“{title}” bölüntülenemedi."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "“{title}” kalıbı oluşturulamadı."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "“{title}” geri yüklenemedi."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "Diskleri yöneten servis yüklü değil."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "“{name}” bağlantısı kesiliyor"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "“{name}” hâlâ kullanılıyor. Onu kullanan uygulamalardan çıkıp yeniden deneyin."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Dosya sistemi denetleniyor"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Dosya sistemi onarılıyor"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Siliniyor"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "Okunuyor"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "Kalıbın boyutu {size}. Bu, “{name}” ögesinden ({space}) daha büyük."
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "Yazılıyor"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Bitiriliyor"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "Yalnızca {done}/{count} değişiklik yapıldı."
+msgstr[1] "Yalnızca {done}/{count} değişiklik yapıldı."
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Açılıyor"
+
+#~ msgid "Verified"
+#~ msgstr "Doğrulandı"
+
+#~ msgid "External"
+#~ msgstr "Harici"
+
+#~ msgid "Reading"
+#~ msgstr "Okunuyor"
+
+#~ msgid "Writing"
+#~ msgstr "Yazılıyor"
+
+#~ msgid "Format"
+#~ msgstr "Biçim"

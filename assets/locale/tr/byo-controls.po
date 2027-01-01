@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "Boşluk"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "Esnek Boşluk"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "Ayırıcı"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "Daha Fazla"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "Simge ve Metin"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "Yalnızca Simge"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "Araç Çubuğunu Özelleştir"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "Eklemek için ögeleri araç çubuğuna, çıkarmak için dışına sürükleyin."
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "Araç çubuğu çok dar olduğu için gizli"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "Bölüm dizini"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "Yeniden sırala: {name}"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "Sekmelerde ara"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "Alttaki Sekmeleri Kapat"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "Sağdaki Sekmeleri Kapat"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "Sekmeyi Sabitlemeyi Kaldır"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "Sekmeyi Sabitle"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "Sekmenin Sesini Aç"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "Sekmenin Sesini Kapat"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "Sekmeyi Yeni Pencereye Taşı"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "Tüm Sekmeleri Göster"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "Diğer Sekmeleri Kapat"

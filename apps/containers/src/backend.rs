@@ -10,6 +10,7 @@ use byo::pty::Size;
 
 use crate::form::New;
 use crate::model::{Container, Details, Image, Info, Network, Sample, Sizes, Volume};
+use byo_kit::tr;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Error {
@@ -37,9 +38,12 @@ impl From<io::Error> for Error {
             io::ErrorKind::NotFound | io::ErrorKind::ConnectionRefused => Self::Gone,
             io::ErrorKind::PermissionDenied => Self::Forbidden,
             io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut => {
-                Self::new("The engine isn’t responding.")
+                Self::new(tr!("The engine isn’t responding."))
             }
-            _ => Self::new(format!("The connection to the engine was lost: {e}")),
+            _ => Self::new(tr!(
+                "The connection to the engine was lost: {error}",
+                error = e
+            )),
         }
     }
 }
@@ -47,10 +51,10 @@ impl From<io::Error> for Error {
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Gone => write!(f, "The engine isn’t running."),
-            Self::Forbidden => write!(f, "You don’t have permission to use the engine."),
+            Self::Gone => f.write_str(tr!("The engine isn’t running.")),
+            Self::Forbidden => f.write_str(tr!("You don’t have permission to use the engine.")),
             Self::Refused(why) => write!(f, "{why}"),
-            Self::Stopped => write!(f, "Stopped"),
+            Self::Stopped => f.write_str(tr!("Stopped")),
         }
     }
 }

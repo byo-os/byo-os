@@ -12,6 +12,7 @@ use super::{
 use crate::item::{Item, Kind, Point, Quote, Range, Unit, When, since};
 use crate::store::Store;
 use crate::words;
+use byo_kit::{tr, trc};
 
 const API: &str = "https://www.alphavantage.co/query";
 
@@ -104,12 +105,19 @@ impl Source for AlphaVantage {
         "www.alphavantage.co"
     }
 
-    fn hears(&self) -> &'static str {
-        "The symbols you follow or search for, your key and your IP address are"
+    fn hears(&self) -> String {
+        tr!(
+            "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of \
+             Alpha Vantage. Nothing is sent until you agree.",
+            host = self.host()
+        )
     }
 
     fn credit(&self) -> [&'static str; 2] {
-        ["Data from Alpha Vantage", "https://www.alphavantage.co"]
+        [
+            tr!("Data from Alpha Vantage"),
+            "https://www.alphavantage.co",
+        ]
     }
 
     fn pace(&self) -> Pace {
@@ -188,23 +196,24 @@ impl Source for AlphaVantage {
         let before = bars.len().checked_sub(2).map(|at| bars[at].clone());
         let unit = Unit::money(&item.currency);
         let mut rows = vec![
-            ("Open", unit.show(last.open)),
-            ("High", unit.show(last.high)),
-            ("Low", unit.show(last.low)),
+            (trc!("price", "Open"), unit.show(last.open)),
+            (trc!("price", "High"), unit.show(last.high)),
+            (trc!("price", "Low"), unit.show(last.low)),
         ];
         rows.extend(
             before
                 .as_ref()
-                .map(|b| ("Previous close", unit.show(b.close))),
+                .map(|b| (tr!("Previous close"), unit.show(b.close))),
         );
-        rows.push(("Volume", words::large(last.volume)));
+        rows.push((trc!("shares", "Volume"), words::large(last.volume)));
         let line = since(&closes(&bars), Range::Month);
         Some(Quote {
             unit,
             price: last.close,
-            since: before
-                .as_ref()
-                .map_or(String::new(), |b| format!("since {}", words::day(b.at))),
+            since: before.as_ref().map_or(String::new(), |b| {
+                // Translators: How much the price has changed since {day}, such as “Wed, 23 Dec”
+                tr!("since {day}", day = words::day(b.at))
+            }),
             before: before.map(|b| b.close),
             when: When::Close(last.at),
             rows,
@@ -296,7 +305,7 @@ mod tests {
         let quote = AlphaVantage.quote(&ibm(), "eur", &store).unwrap();
         assert_eq!(quote.unit.show(quote.price), "$284.53");
         assert_eq!(quote.change_text().unwrap(), "+4.45 (+1.59%)");
-        assert_eq!(quote.since, "since Wed, Dec 23");
+        assert_eq!(quote.since, "since Wed, 23 Dec");
         assert!(quote.rows.contains(&("Volume", "1.72M".into())));
         assert!(
             AlphaVantage

@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 
 use byo::Prop;
 use byo_kit::props::get;
+use byo_kit::{tr, trn};
 use byo_kit::{types, uri};
 use byo_webview::launch::{FILES, MOST};
 use serde_json::{Value, json};
@@ -116,11 +117,28 @@ impl Launch {
         self.post.is_none() && self.files.is_empty()
     }
 
-    /// What to call the files
-    pub fn title(&self) -> String {
+    /// Whether the app may have the files
+    pub fn question(&self, app: &str) -> String {
         match &self.files[..] {
-            [(path, _)] => format!("“{}”", name_of(path)),
-            files => byo_kit::formats::count(files.len(), "item"),
+            [(path, _)] => tr!("Open “{file}” in “{app}”?", file = name_of(path), app),
+            files => trn!(
+                "Open {count} item in “{app}”?",
+                "Open {count} items in “{app}”?",
+                files.len(),
+                app
+            ),
+        }
+    }
+
+    /// That the files can’t be opened
+    pub fn failure(&self) -> String {
+        match &self.files[..] {
+            [(path, _)] => tr!("Can’t open “{file}”", file = name_of(path)),
+            files => trn!(
+                "Can’t open {count} item",
+                "Can’t open {count} items",
+                files.len()
+            ),
         }
     }
 
@@ -141,7 +159,11 @@ pub fn read(files: &[(PathBuf, String)]) -> Result<Contents, String> {
         return Ok(Contents::default());
     }
     if files.len() > FILES {
-        return Err(format!("You can open up to {FILES} files at once."));
+        return Err(trn!(
+            "You can open up to {count} file at once.",
+            "You can open up to {count} files at once.",
+            FILES
+        ));
     }
     let mut memory = byo::memory::anonymous().map_err(|e| e.to_string())?;
     let (mut left, mut about) = (MOST, Vec::new());
@@ -153,10 +175,10 @@ pub fn read(files: &[(PathBuf, String)]) -> Result<Contents, String> {
                 true => Ok(None),
                 false => byo::memory::read(&path.to_string_lossy(), left).map(Some),
             });
-        let data = data.map_err(|e| format!("“{name}” can’t be read: {e}"))?;
+        let data = data.map_err(|e| tr!("“{name}” can’t be read: {error}", name, error = e))?;
         let Some(data) = data else {
             let most = MOST >> 20;
-            return Err(format!("Web apps can open up to {most} MB at once."));
+            return Err(tr!("Web apps can open up to {most} MB at once.", most));
         };
         memory.write_all(&data).map_err(|e| e.to_string())?;
         left -= data.len() as u64;
@@ -193,7 +215,7 @@ mod tests {
         let app = app();
         let launch = files(&app, paths).unwrap();
         assert_eq!(launch.url, "https://www.a.org/notes/open");
-        assert_eq!(launch.title(), "2 items");
+        assert_eq!(launch.question("App"), "Open 2 items in “App”?");
         assert!(!launch.is_plain() && files(&app, Vec::new()).is_none());
         assert_eq!(
             super::address(&app, "web+note:1").as_deref(),

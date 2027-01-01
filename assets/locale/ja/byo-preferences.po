@@ -1,0 +1,6165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "このコンピューター"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "ハードウェアの詳細"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "デバイス情報"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "ソフトウェアのライセンス"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "ライセンス"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "詳細設定"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "設定エディター"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "その他"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "このデバイスに接続できません。時間をおいてもう一度試してください。"
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "現在、設定を共有できません。もう一度試してください。"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "アカウント"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "アカウントを設定"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "デバイスを接続"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "ファイルの受信"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "直近2分以内に別のデバイスでコピーした内容をペーストできます"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "共有クリップボード"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "別のデバイスで行っている作業がDockの端に表示されます"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "ほかのデバイスで続ける"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "メディアコントロール"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "プリンター"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "自分のほかのデバイスに通知を表示"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "このデバイスのみ"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "すべてのデバイスで同じ"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "「{name}」と同じ"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "このデバイスの現在の設定は30日間保管されます。"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "設定とテーマ"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "「{setting}」の変更を取り消す"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "「{setting}」の変更をやり直す"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "ウィンドウとボタン"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "入力欄とリスト"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "タイトルバー"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "非アクティブなタイトルバー"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "非アクティブなタイトル"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "選択範囲"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "選択したテキスト"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "ヒント"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "配色"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "カスタマイズ…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "非アクティブ"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "アクティブ"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "選択済み"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "ボタン"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "ヒント"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color}（右）"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "配色"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "「{name}」を削除しますか？"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "この操作は取り消せません。"
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "配色を保存"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "コンポーネントを管理…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count}個インストール済み"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "利用できる辞書"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "利用できる声"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "利用できる音声認識モデル"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "利用できるフォント"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "利用できるプログラム"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "コンポーネント"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "インストールされていません"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "コンポーネントを確認中…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "フォントの表示、追加、削除ができます"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "フォント"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "フォントブックを開く"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "アプリが使うプログラム、辞書、声"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "古いバージョン"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}。インストールするには、ターミナルで次のコマンドを実行してください：{command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "表示を減らす"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "すべてを表示"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count}個利用可能"
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "ウェブブラウザ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "画像"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "PDFドキュメント"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "テキストファイル"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "フォルダー"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "アーカイブ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "デフォルトのアプリにする種類"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "デフォルトに設定"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "デフォルトのアプリを変更できませんでした"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "byo-appsが動作していないため、アプリを一覧表示できません"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "画面いっぱいに表示"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "画面に合わせる"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "並べて表示"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "極小"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "特大"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "特大"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "変更日"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "最後に開いた日"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "追加日"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "作成日"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "タグ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "アプリケーション"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "ブラック"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "ホワイト"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "グレイ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "ブルー"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "グリーン"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "レッド"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "グラファイト"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "シルバー"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "ティール"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "ネイビー"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "パープル"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "プラム"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "オレンジ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "イエロー"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "ブラウン"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "このコンピューター内"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "ダークモードに合わせて変化"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "ディスプレイに合わせて描画"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "自分の画像"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "ファイルを選択…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "デフォルトを使用"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "同じ画像"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "ダークモードの画像"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "同じ画像を使用"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "拡大/縮小"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "背景色"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "壁紙"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "{theme}に合うもの"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "カラー"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "デスクトップにファイルを表示"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "アイコンのサイズ"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "並べ替え"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "逆順"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "スタックを押すと展開されます"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "スタックのグループ分け"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "壁紙を選択"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "辞書"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "LibreOfficeプロジェクト提供"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "その他の言語"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale}（推奨）"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale}（{own}を推奨）"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "疑似解像度：{width} × {height}"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "スペースを拡大"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "大きく"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "拡大率"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "必要なピクセル数が多すぎるため、この拡大率では使えません"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "この拡大率では効果がありません"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "すべてを大きく描画してから縮小するため、線の太さが均一になります"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "テキストとコントロールがくっきり表示されます。縮小されるのは、アプリが独自に描画する部分だけです。"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "小数の拡大率"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "くっきり"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "均一"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "グラフィックプロセッサ"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "ソフトウェア"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "ソフトウェア（透明効果なし）"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "ソフトウェア（合成なし）"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "ソフトウェア（簡易）"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "約1,677万色"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "約6万色"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "グレー16階調"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "グレー4階調"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "白黒"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "標準"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "レンダリング"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "画面全体を少ない色で表示します"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "色数を制限"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "昔のディスプレイのように、少ない数の大きなピクセルで描画します"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "ピクセルサイズ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "スタイル"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "タスクバー"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "デスクトップのアイコン"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "再生位置"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "タスクバーを自動的に隠す"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "タスクバーを表示するには、タスクバーがある画面の端にポインタを移動します"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Dockを自動的に隠す"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Dockを表示するには、Dockがある画面の端にポインタを移動します"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "ウィンドウをアプリのアイコンにしまう"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "背景を表示"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "ウィンドウのプレビューを表示"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "アプリにポインタを合わせると、そのウィンドウが表示されます"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "メニューバー"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "アプリのメニュー"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "画面の上部"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "ウィンドウ内"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "フローティング"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "アプリのメニューをボタンで表示"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "メニューバーを表示するには、画面の上端にポインタを移動します"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "メニューバーを自動的に隠す"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "フルスクリーン時"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "ロゴをカラーで表示"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "カレンダーと、メニューバーのカレンダーで使われます"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "メニュー"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "2列"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "すべてのアプリ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "固定したアプリをデスクトップに表示"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "デスクトップのファイルは非表示です"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "固定したアプリ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "週の最初の曜日"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "月曜日"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "日曜日"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "ウィンドウをアプリごとにまとめる"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "タスクバーがいっぱいのとき"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "タスクバーに残したアプリを表示"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "ディスクの空きが残り少ないため一時停止中"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "このシステムではファイルを安全に開けないため、名前だけを検索します"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "索引がいっぱいのため、新しいファイルは名前だけを検索します"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count}個のファイル"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "コンピューターの負荷が下がると再開します"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "コンピューターの充電が始まると再開します"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "ファイルを探しています…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "残り{count}個のファイル"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "簡易表示"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "すべて表示（{count, number}）"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "パスワードが正しくありません"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "このセキュリティの種類には対応していません"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "応答なし"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "ペアリングが拒否されました"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "接続できませんでした"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes}分"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours}時間"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours}時間{minutes}分"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "デバイスを検索"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "自分のデバイス"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "近くのデバイス"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "バッテリー{level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "詳細…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "ミュート中"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "音量"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "ミュートを解除"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "出力"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "入力"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "入力レベル"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "アプリごとの音量と接続"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "オーディオミキサーを開く"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "アプリ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "充電中、完了まで{time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "充電中"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "充電完了"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "電源に接続済み、充電していません"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "残り{time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "バッテリーで動作中"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "速度を抑えてバッテリーを長持ちさせます"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "消費電力が増えます"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "電力モード"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "低電力"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "バランス"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "高パフォーマンス"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "明るさ"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "Dockに残したアプリのうち、先頭のものが表示されます"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Dockのアプリ"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "すべてのアプリを元の位置に戻し、フォルダーを取り除きます"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "デフォルトのレイアウト"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "ホーム画面をリセット"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "ホーム画面をリセットしますか？"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "すべてのアプリが最初の位置に戻り、フォルダーが取り除かれます。アプリはインストールされたままです。"
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "ハードウェアキーボード"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘Cでコピー、⌘Qで終了、⌘Tabでアプリを切り替え"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+Cでコピー、Alt+F4で終了、Alt+Tabでアプリを切り替え"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Cupertinoスタイル"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Redmondスタイル"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tabキーですべてのコントロールを移動します。オフにするには⌃F7を押します。"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tabキーでテキスト入力欄とリストだけを移動します。オンにするには⌃F7を押します。"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "キーボードナビゲーション"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃Kで切り取り、⌃Yでヤンク、⌃Spaceでマークを設定"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "1行の入力欄は挿入モードで始まります"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "テキスト編集"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "標準"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "マルチカラー"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "ピンク"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "スクロールバー"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "スクロール時"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "端を越えたスクロール"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "バウンス"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "伸縮"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "光彩"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "タイトルバー"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "必要なときのみ"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "ツールバー"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "アイコンのみ"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "アイコンとテキスト"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "ウィンドウのアニメーション"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "フェードとズーム"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "フェード"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "フェードと傾き"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "輪郭"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "しまうときだけ輪郭"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "動くタイトルバー"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "ウィンドウの移動"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "内容を表示"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "輪郭を表示"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "枠を表示"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "最大化ボタン"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "最大化"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "内容に合わせる"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name}の外観はライトだけです"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name}の外観はダークだけです"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "{name}による設定"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "アプリのアクセントカラー"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "新しいアイコンを表示するには、アプリを開き直してください"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "アプリとファイルのアイコン"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "日付の入ったカレンダーなど"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "変化するアプリアイコン"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "ツールバーのアイコン"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "ツールバーのアイコンをカラーにする"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "アプリアイコンの形"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "アプリアイコンの背景"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "アイコンに基づく"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "光と影を加えます"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "アプリアイコンの陰影"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "液晶でよりくっきり"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "大きい文字のみ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "テキストのサイズ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "文字を滑らかにする"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "{value}ピクセル以上"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "コントラストを上げる"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "動きを減らす"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "byo-settingsが動作していないため、設定を利用できません"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Flat"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "オリジナル"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "角丸"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "スクワークル"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "円"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Monochrome"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Dockのスタイル"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "「すべてのアプリ」のスタイル"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "2列"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "フルスクリーン"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Dockの位置"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "アプリのメニューのスタイル"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "タイトル"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "時計とメニューバーのアイコン"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "メニューバー"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "画面の隅"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "タスクバー"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "デスクトップの背景"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "デフォルトの壁紙"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "テーマの壁紙"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "すべて同じ"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "別々"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "ボタンの位置"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "ダイアログ"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "ウィンドウに固定"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "独立したウィンドウ"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "画面の中央"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "スクロールバーの位置"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "両側"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "しまう、閉じる"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "閉じる、最大化"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "メニューボタン"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "メニューのみ"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "カラーとアイコン"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "デスクトップとDock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "メニュー"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "ウィンドウ"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "スクロール"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "ほかの設定も「{theme}」に合わせますか？"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "設定を「{theme}」に合わせる"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "すべて合わせる"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "現在の設定を維持"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "テーマに合わせる"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "このテーマは、{a}、{b}、ほか{count}項目に別の設定を推奨しています。"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "このテーマは、{settings}に別の設定を推奨しています。"
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "テーマに合わせる"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "推奨：{value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "メモ"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "受信"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "写真"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "ホーム"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "請求書"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "レシピ"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "旅行"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "すべてのメモ"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "買い物"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "りんご"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "パン"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "コーヒー"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "オリーブオイル"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "トマト"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "隣に置かない"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "上"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "下"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "同じネットワークにありません"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "ロック中"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "操作を許可していません"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "ディスプレイの端にポインタを押し付けると、隣のデバイスに移動します"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "キーボードとポインタ"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "すべてのデバイスを1組のキーボードとポインタで"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "ネットワークを検索"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "既知のネットワーク"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "圏外のネットワーク"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "ほかのネットワーク"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "非公開ネットワーク"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "ほかのネットワークに接続…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuardまたはOpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "ファイルから追加"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "圏外"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "ケーブル未接続"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "保護なし：暗号化されていないデータはほかの人に見られる可能性があります"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "WireGuardまたはOpenVPNのファイルではありません"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "先にファイルの名称を変更してください：半角の英字、数字、ハイフンを15文字まで使い、末尾を.confにします"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "この種類のVPNのサポートがインストールされていません"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "このコンピューターではVPNファイルを読み込めません"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "ファイルを読み込めませんでした"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "アーカイブを開くとき"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "展開"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "内容を表示"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "検索"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "オフの場合、ファイル名だけを検索します"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "ファイルの内容を検索"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "ほかのデバイスも検索"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "オンラインのときだけ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "索引の作成を一時停止"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "索引"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "索引を再作成"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "スクリーンショットと収録"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "収録はデスクトップに保存されます"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "保存先"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "クリップボード"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "ポインタを表示"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "フローティングサムネイルを表示"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "画面の隅に数秒間表示されます。押して開くか、ほかの場所へドラッグできます。"
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "ウィンドウの影を含める"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "収録"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "コンピューターの音声を収録"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "フレームレート"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "1分後"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "5分後"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "10分後"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "30分後"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "1時間後"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "{count}分後"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "ロック画面"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "コンピューターを使っていないとき"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "自動的にロック"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "スリープの前にロック"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "パスワード"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "保管庫を使っていないとき"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "緊急の通知だけがポップアップ表示されます。それ以外は一覧に入ります。"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "おやすみモード"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "ホストシステムと共有"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "BYO/OSがウィンドウで動作している場合、その外側のシステムとの間でコピーとペーストができます"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "履歴"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "オフにすると、固定した項目も含めて履歴が削除されます"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "クリップボード履歴を保存"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "オフの場合、選択した項目はコピーだけされます"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "選択した項目をすぐにペースト"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "その他のオプション"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "項目"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "固定した項目は数に含まれません"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "最大数"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "保存期間"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1日"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7日"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30日"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1年"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "無期限"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count}日"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "画像を含める"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "ファイルは暗号化されません。オフの場合、ログアウトすると履歴が削除されます。"
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "履歴をディスクに保存"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "ハードウェア"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "システム"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "設定 サインイン サインアウト デバイス 家族 友だち 人 グループ 同期 共有 共有フォルダー 復旧 パスワード 忘れた 紛失 ペアリング 接続 アカウント"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "サインインと復旧"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "復旧 紛失 忘れた パスワード メール パスフレーズ キット 信頼できる人 サーバー デバイス 取り戻す"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "自分のデバイス間で共有"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "同期 共有 クリップボード 通知 続ける 設定 テーマ プリンター メディア スマートフォン スマホ ノートパソコン ほかのデバイス 一時停止"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "共有フォルダー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "同期 共有 ファイル リンク 人 デバイス"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "家族"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "子ども 子供 ペアレンタルコントロール 保護者 大人 メンバー 管理者"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "人とグループ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "友だち 友達 連絡先 リスト チーム 家族 世帯 ブロック ゲスト 権限"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "テーマ 見た目 ダーク ライト"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "壁紙 ウィンドウ メニューバー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "壁紙 ファイル 背景"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "オンラインの壁紙"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "写真 絵画 commons 美術館 博物館 ブラウズ 探す ダウンロード 背景 壁紙"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "スクリーンセーバー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "スクリーンセーバー screensaver 放置 アニメーション パイプ 飛ぶ"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dockとメニューバー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "パネル タスクバー ドック"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "ホットコーナー"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "ホーム画面"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "アプリ フォルダー Dock リセット"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "おやすみモード 警告 メッセージ 権限"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "無線 無線LAN WLAN インターネット ネットワーク パスワード 非公開 ワイファイ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "インターネット 有線 イーサネット ethernet ケーブル LAN vpn wireguard openvpn ip アドレス dhcp dns ルーター プロキシ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "デバイス ヘッドフォン イヤホン ブルートゥース"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "オーディオ 音 音量"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "画面 モニター 解像度 配置 スクリーン"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "電源"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "エネルギー 電源 省エネ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "入力 言語 ショートカット"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "画面キーボード"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "タッチ 仮想 ソフトウェアキーボード スマートフォン スマホ タブレット"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "入力ソース"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "入力方式 IME 言語 配列 入力 日本語 中国語 韓国語 かな漢字変換"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "スペル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "辞書 誤字 間違い テキスト つづり"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "音声入力"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "声 話す 音声認識 マイク whisper アクセシビリティ"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "マウスポインタ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "カーソル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "印刷 プリント キュー ジョブ スキャナー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "システム コンピューター"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "情報"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "バージョン コンピューター プロセッサ メモリ ライセンス"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "言語と地域"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "国 フォーマット 形式 単位 摂氏 華氏 メートル法 ロケール"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "日付と時刻"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "時計 タイムゾーン 時間帯 24時間 カレンダー 自動 ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "ディスク 容量 空き 満杯 ボリューム"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "ユーザー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "アカウント 名前 写真 アバター"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "ファイルと検索"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "アーカイブ 圧縮"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "コピー ペースト 貼り付け 履歴"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "スクリーンショット"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "収録 録画 ビデオ 画面 取り込み キャプチャ スクショ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "作文ツール"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ai 人工知能 言語モデル アシスタント 校正 書き直し 要約 翻訳 ollama lm studio エージェント"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "ヘルプと管理"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "ヘルプ サポート 遠隔 リモート 管理者 管理 設定 コード チーム"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "プログラム 設定 権限 地図 プレーヤー ビューア リマインダー 連絡先 トレント 仮想マシン エージェント リモートデスクトップ 画面共有"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "デフォルトのアプリ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "開く ブラウザ メール 音楽 画像 ビデオ 動画 テキスト PDF フォルダー アーカイブ カレンダー 既定 関連付け"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "インストール アンインストール 削除 依存 パッケージ ダウンロード ストレージ 容量 サイズ オプション 拡張 エンジン 辞書 声 モデル 音声 音声入力 スペル フォント ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "プライバシーとセキュリティ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "権限 アプリ サンドボックス 連絡先 カレンダー 通知 収録 録画"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "サンドボックス"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "サンドボックス 制限 ファイル ネットワーク アクセス アプリ"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "ロック画面"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "ロック ロック解除 パスワード pin 暗証番号 パターン 指紋 セキュリティキー yubikey 顔認証 顔認識 プライバシー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "テキスト 文字 サイズ コントラスト 動き ズーム ポインタ 大きく キーボード 音声入力"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "読み上げテキスト"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "声 音声 話す 読み上げ 合成 piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "テーマ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "スタイル スキン レトロ クラシック redmond cupertino paper"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "色 カラー テーマ 組み合わせ カスタマイズ ボタン 砂漠 レンガ ハイコントラスト"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "ダーク ライト カラー モード テーマ 夜 暗い"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "強調 ハイライト"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "アイコンテーマ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "アイコン"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "アイコン タイル 角丸 スクワークル 円 丸 ios android 四角 角"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "アイコン タイル 色 カラー 白 黒"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "ウィジェット 動的 カレンダー 日付 天気 時計 変化 ライブ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "アイコン タイル 光 影 奥行き グラデーション フラット"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "常に表示 表示 非表示 隠す スクロール オーバーレイ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "端 スクロール バウンス ラバーバンド ばね 伸縮 光彩 光 停止 なし"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "ウィンドウ 常に タイトル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "開く 閉じる しまう 最小化 エフェクト ズーム フェード ガラス 輪郭 タイトルバー なし"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "移動 サイズ変更 ドラッグ 輪郭 内容 ライブ ワイヤーフレーム 枠"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "ズーム 緑 フルスクリーン 全画面 内容に合わせる サイズ option ウィンドウ ダブルクリック タイトルバー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "フォント 文字 大きく 小さく 拡大 縮小 ズーム"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "フォント アンチエイリアス スムージング 滑らか ピクセル くっきり ぼやける cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "高 見やすく アクセシビリティ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "減らす アニメーション アクセシビリティ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "背景 画像 写真"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "壁紙の提供元"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "オンライン ウェブ インターネット 写真 絵画 美術館 wikimedia 今日の一枚"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "壁紙のトピック"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "風景 動物 都市 街 オンライン 画像"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "壁紙を自動的に変更"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "毎時 毎日 毎週 次 切り替え スライドショー"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "ダークモードの壁紙"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "ダーク 暗い 背景 画像 写真"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "単色を壁紙にする"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "無地 単色 背景 壁紙"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "壁紙の表示サイズ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "背景 サイズ いっぱい 合わせる 中央 並べる 引き伸ばす"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "壁紙の背景色"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "周り 余白"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "アイコン 非表示 隠す"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "デスクトップアイコンのサイズ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "デスクトップ アイコン サイズ 大きく 小さく"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "デスクトップのファイルを並べ替え"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "順序 整理 並び"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "ファイルを逆順に並べ替え"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "逆 反対 降順 デスクトップ"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "ファイルをスタックにまとめる"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "スタック デスクトップ 種類"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "ホーム画面 数"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "デフォルト レイアウト 順序 フォルダー 配置"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Dockの位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "横 左 右 下 ドック"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "表示 自動的に隠す"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Dockのスタイル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "タスクバー バー ボタン ウィンドウ スタート 見た目"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "サムネイル 小さな画像 アプリ Dock タスクバー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "Dock ドック アプリケーション プログラム 最小化 しまう"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Dockの背景を表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "透明 アイコン"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "ランチャー メニュー リスト 2列 フルスクリーン スタート"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "ランチャー ホーム画面 アイコン ファイル 壁紙"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "固定したアプリをリセット"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "ランチャー デフォルト フォルダー 順序 すべて"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "メニューバー 位置 グローバル ウィンドウ フローティング 縦 パネル 切り離す"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "メニューバー ハンバーガー 隠す 非表示 タイトル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "表示 フルスクリーン パネル 自動的に隠す"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "色 カラー メニューバー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "カレンダー 月曜日 日曜日"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Dockのアプリの順序"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "移動 整理 並べ替え アイコン"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "メニューバーのアイコン"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "トレイ 表示 非表示 順序 移動 クリップボード 天気 タスク 音 バッテリー"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "ウィンドウボタンの位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "ウィンドウ ボタン 横 左 右 閉じる しまう 最小化 タイトルバー"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "ジェスチャーバー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "ウィンドウ 下 タッチ ハンドル 指 スワイプ ホーム"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "ホットコーナー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "画面 隅 一覧 デスクトップを表示 すべて ウィンドウ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "シェルフを表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "ドラッグ ドロップ 一時的 置く 端 シェイク"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "シェルフの位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "ドラッグ ドロップ 横 左 右 画面 端"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "通知 静か サイレント 集中"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "バックグラウンドでアプリを更新"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "バックグラウンド 更新 取得 ニュース バッテリー データ 終了 閉じた"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "アプリアイコンにバッジを表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "バッジ 数 件数 未読 dock タスクバー 赤 点 丸"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "キー mac pc command control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab フォーカス ボタン コントロール アクセシビリティ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "編集 emacs vim キー"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "スペルをチェック"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "誤字 間違い 辞書 つづり"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "スペルチェックの言語"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "辞書"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "スペルチェック用辞書"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "ダウンロード インストール 言語 hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "画面キーボード"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "表示 タッチ 仮想 スマートフォン スマホ タブレット"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "画面キーボードを追加"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "配列 言語 qwerty azerty qwertz dvorak 日本語 中国語 韓国語 ローマ字 かな フリック"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "画面キーボードのキーのサイズ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "キーボード 大きく 小さく"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "自動大文字入力"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "大文字 文頭 画面キーボード shift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "ピリオドの簡易入力"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "ピリオド 句点 ダブルタップ スペース 2回 画面キーボード"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "文字のプレビュー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "ポップアップ 文字 キー 画面キーボード"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "画面キーボードの位置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "片手 左 右 分割 フローティング 横向き"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "入力中の候補"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "単語 予測変換 予測 補完 候補 画面キーボード"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "自動修正"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "自動修正 オートコレクト 誤字 タイプミス 入力ミス 画面キーボード"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "なぞり入力"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "スワイプ なぞる スライド ジェスチャー 画面キーボード"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "フレーズを候補に表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "予測 文 単語 ai 言語モデル 画面キーボード"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "スマート句読点"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "引用符 ダッシュ 句読点 画面キーボード"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "数字の行"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "数字 画面キーボード"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "画面キーボードの修飾キー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "control option command escape tab ターミナル コード 修飾キー"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "キーのクリック音"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "音 キー音 タップ音 画面キーボード"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "画面キーボードの振動"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "触覚 ハプティクス バイブ 振動 フィードバック タッチ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "ステッカー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "画面キーボード 画像 スタンプ 絵"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "キーボードパネルを表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "画面 仮想 デスクトップ マウス ウィンドウ アクセシビリティ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "ファンクションキー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape 画面キーボード パネル"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "入力言語"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "入力 入力方式 配列 日本語 中国語 韓国語"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "選択内容から学習"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "記憶 変換 履歴 候補 日本語 中国語 入力"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "ポインタのサイズ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "マウス カーソル 大きく アクセシビリティ"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "ポインタの色"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "マウス カーソル"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "ポインタを振って見つける"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "探す 見つける マウス カーソル 大きく シェイク"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "システムのポインタを使用"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "カーソル テーマ マウス"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "話す 声 音声認識 テキスト マイク 入力 whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "音声入力のショートカット"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "キー 開始 control 2回 マイク"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "音声入力の言語"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "音声認識"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "音声認識"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "音声入力 エンジン リアルタイム ストリーミング オンライン openai サーバー whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "音声入力の認識モデル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "精度 whisper 高速 高精度 標準"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "読み上げテキストの声"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "読み上げ 話す 音声合成"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "読み上げ速度"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "声 速度 速く 遅く 読み上げ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "読み上げ中にコントロールを表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "読み上げ 一時停止 停止"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "無線 無線LAN wlan インターネット"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "非公開ネットワークに接続"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "ほかの wi-fi 無線 パスワード"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "VPNを追加"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "読み込み wireguard openvpn ファイル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "印刷 プリント キュー ドキュメント"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "日付と時刻を自動的に設定"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp サーバー インターネット 時計"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "タイムゾーン"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "都市 時間帯 時計"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "メニューバーに曜日を表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "時計 月曜日"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "メニューバーに日付を表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "時計 日"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "メニューバーに秒を表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "時計 時刻"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12時間 時計 形式 午前 午後 am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "ロケール 翻訳"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "システムの言語"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "ロケール 翻訳"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "短い日付"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "形式 年"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "数字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "小数点 区切り カンマ ピリオド 桁区切り 千"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "通貨"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "お金 円 ユーロ ドル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "国 形式 ロケール"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "日付の形式"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "日 月 順序"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "温度の単位"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "摂氏 華氏 天気 気温"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "計測単位"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "メートル法 ヤードポンド法 マイル キロメートル"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "名前"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "フルネーム 氏名 アカウント ユーザー"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "容量を使っているものを表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "ディスク 使用量 空き 満杯"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "マイク 音量 テスト"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "アプリの音量"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "オーディオ ミキサー 接続"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "無線 デバイス"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "出力デバイス"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "スピーカー ヘッドフォン イヤホン 音"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "入力デバイス"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "マイク 音"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "ディスプレイの拡大率"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "全体 サイズ 大きく 小さく スペース 拡大 ズーム 解像度 パーセント 推奨 retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "メインディスプレイ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "画面 モニター Dock 配置 識別 番号 ワークスペース 別々 共有 同時"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "マウス トラックパッド 共有 操作 ノートパソコン コンピューター 隣 端 配置"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "スマートフォン スマホ デスクトップ 自動 モード タブレット モバイル タッチ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "中間 サイズ くっきり 均一 ぼやける"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "解像度"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "ディスプレイ 画面 サイズ ピクセル 解像度 リフレッシュレート hz モード"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "ディスプレイ 画面 色深度 色数 ビット 16 256 パレット"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "gpu グラフィックス プロセッサ グラボ ソフトウェア ハードウェアアクセラレーション 合成 ダイレクト 簡易 遅い 速い"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "ディスプレイ 画面 色深度 色数 16 256 数万色 グレースケール 白黒 モノクロ パレット レトロ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "ディスプレイ 画面 大きい ピクセル 2倍 3倍 レトロ 低解像度 整数倍 拡大"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "ハイダイナミックレンジ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr 白より明るい xdr edr 広色域 カラー ビデオ 動画"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "充電 残量"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "速度 低電力 節約 省電力 高パフォーマンス バランス 高速 バッテリー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "画面 ディスプレイ 光 輝度"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "ディスプレイをオフにする"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "画面 黒 消す 消灯 放置 分 時間 省エネ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "バッテリー使用時のスリープ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "サスペンド 放置 分 時間 スタンバイ 待機"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "自動的にスリープ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "サスペンド 電源接続時 放置 分 時間 スタンバイ 待機"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "スクリーンセーバーを開始"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "スクリーンセーバー screensaver 放置 分 時間 なし しない"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "デフォルトのウェブブラウザ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "ウェブサイト インターネット 既定"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "デフォルトのメールアプリ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "メール 既定"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "コピー ペースト 貼り付け ほかのデバイス"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "スマートフォン スマホ ノートパソコン 許可"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "このデバイスとの共有を一時停止"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "停止 すべて ほかのデバイス オフライン"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "音楽 ビデオ 動画 再生 一時停止 ほかのデバイス"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "続き Dock アプリ ウィンドウ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "同期 同じ 壁紙 見た目 ほかのデバイス"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "共有 印刷 プリント ほかのデバイス"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "アーカイブ zip 展開 解凍"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "ファイル 中身 内容 索引"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "ファイル ノートパソコン スマートフォン スマホ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "停止 索引 インデックス バッテリー"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "再作成 検索 見つからない 結果 インデックス"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "スクリーンショットの保存先"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "スクリーンショット 場所 フォルダー クリップボード"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "スクリーンショットにポインタを表示"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "マウス カーソル"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "サムネイル スクリーンショット 小さな画像 プレビュー"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "スクリーンショットにウィンドウの影を含める"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "影 ウィンドウ シャドウ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "音 サウンド ビデオ 動画 システム"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "収録のフレームレート"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "毎秒 コマ数 ビデオ 動画 fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "コピーしたもの"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "クリップボード履歴からすぐにペースト"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "選択 すぐに 貼り付け"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "クリップボード履歴のサイズ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "保存 件数 項目数 量"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "クリップボード履歴の保存期間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "期間 保存 日数"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "クリップボード履歴の画像"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "画像 写真"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "クリップボード履歴をディスクに保存"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "保存 保持 残す 記憶 記録"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "クリップボードをホストシステムと共有"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "外側 mac ウィンドウ コピー ペースト"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "作文ツールのプロバイダー"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ai 言語モデル ローカル ollama エージェント claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "「翻訳」メニューの言語"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "翻訳 追加 言語"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "近くの全員から受信"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "ファイル 送信 知らない人 localsend 不明"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "PINでロック解除"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "パスコード 暗証番号 数字 コード"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "パターンでロック解除"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "点 描く なぞる ジェスチャー"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "指紋でロック解除"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "指 指紋認証 リーダー タッチ 生体認証"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "セキュリティキーでロック解除"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "yubikey fido u2f usb パスキー nitrokey"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "顔でロック解除"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "顔認識 顔認証 カメラ 生体認証"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "画面を自動的にロック"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "自動 分 アイドル 時間"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "スリープの前に画面をロック"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "スリープ サスペンド"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "パスワードを自動的にロック"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "自動 分 キーチェーン 時間"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "このコンピューター デバイス情報 ハードウェア プロセッサ メモリ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "オープンソース クレジット"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "すべて 設定エディター デフォルト 上級者"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "マウスポインタ"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "ポインタをすばやく左右に動かすと大きく表示されます"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "シェイクして見つける"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "サイズと色は変更できません"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "たった今使用"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "{count}分前に使用"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "{count}時間前に使用"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "{count}日前に使用"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "ファイル"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "ネットワーク"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "ほかのプログラム"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "アプリが初めて必要としたときに、許可を求めます。"
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "権限"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count}個のアプリ"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "これを要求したアプリはありません"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "サンドボックス"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "サンドボックス内のアプリは、許可しない限り、自分のファイル以外にはアクセスできません。"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "アプリを開くたびに確認"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "次回確認"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "もう一度確認"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "自分がアクセスできるすべてのものにアクセスできます"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "サンドボックスで実行中"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "このコンピューターでは{things}へのアクセスを制限できません"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "このコンピューターはサンドボックスに対応していないため、アプリはすべてにアクセスできます"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "次回アプリを開いたときに有効になります"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "この変更を適用するには、アプリを終了してください。"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "アプリを終了"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "アプリのセクションの表示場所"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "サイドバー"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "アプリに合わせる"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "下部のタブ"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "別のページ"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "バッジ"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "未読メッセージの数など。アプリを閉じていても表示します"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "バックグラウンド更新"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "閉じているアプリも新しい内容を確認します。バッテリー残量が少ないときや従量制ネットワークでは確認しません"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "アプリを検索"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "{count}時間後"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "コンピューターを使用していないとき。ビデオやプレゼンテーションの再生中はスリープしません。"
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "ディスプレイとスリープ"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "電源接続時のスリープ"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "スリープまでの時間"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "ランダム"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "毎回変わります。"
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "今すぐ開始"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "メッセージ"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "フォルダーを選択…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "開始までの時間"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "フォルダーを選択"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "続きそうな単語が複数あれば、まとめて表示します"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "候補"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "キーの上に単語を表示します。取り除くには長押しします"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "絵文字を候補に表示"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "複数の言語を併用"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "追加したすべての言語の単語を候補に表示します"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "文字から文字へ指を滑らせて単語を入力します"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "新しい単語を学習"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "単語はこのデバイスに保管されます"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "スペースバーを2回押すとピリオドを入力します"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "組版用の引用符とダッシュを使います"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "矢印キー"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "音声入力キー"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "振動"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "振動機能のあるデバイスで"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "全幅"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "左手"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "右手"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "分割"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "フローティング"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "英語（アメリカ）"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "英語（イギリス）"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "ブルガリア語（音声式）"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "セルビア語（ラテン文字）"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "中国語（簡体字）"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "中国語（繁体字）"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "日本語"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "韓国語"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "ローマ字"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "2ボル式"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "フルキーボード"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9キー"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "キーボード"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "アドレスとパスワード用に常に含まれます"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "キーボードを追加"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "予測入力"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "キーを繰り返し押す"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "9キーでの入力方法"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "キーボードを切り替えるには、地球儀キーを押します。"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "スマートフォンとタッチスクリーン向け"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "スマートフォンのほか、テキスト入力欄を選択したときに表示"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "テキストを入力する場所がなくても、画面に表示したままにします"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "表示"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "テキスト欄で"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "キーのサイズ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "スマートフォンを横向きにしているとき"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "横向きでの位置"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "入力"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "約40言語のよく使われる単語をダウンロードします"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "単語リスト"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "入手…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "文に合う単語を候補に表示する言語モデルをダウンロードします。入力した内容がこのデバイスの外に出ることはありません"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "より賢い候補"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "学習した語"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "取り除いた候補"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "復元"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "キー"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "ターミナルとコードエディターで"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "修飾キー"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3が上"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9が上"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "数字キーボード"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "指でポインタを動かします"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "トラックパッド"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "大きな画面で"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "ナビゲーションキー"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "ナビゲーションキーとテンキー"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "追加のキー"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "フィードバック"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "マウスやタッチスクリーンで使うコンピューターのキーボード"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "デスクトップパソコン"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "画面端に固定"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "画面全体"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "パネルの位置"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "パネルの追加キー"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "キーの下のトラックパッド"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "パネルが画面端に固定されているとき、または画面全体のとき"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "配置"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "ディスプレイをドラッグして配置します"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "ディスプレイ"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "ワークスペース"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "共有の場合、すべてのディスプレイが同時に切り替わります"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "個別"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "共通"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "各ディスプレイに番号と名前を表示します"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "ディスプレイの番号"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "識別"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "各ディスプレイはウィンドウです。閉じるとディスプレイが取り除かれます。"
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "ディスプレイのウィンドウ"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "ディスプレイを追加"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "スマートフォンでは、ホーム画面が表示され、アプリは画面いっぱいに表示されます"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "用途"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "スマートフォンでは、ホーム画面が表示され、アプリは画面いっぱいに表示されます。ほかのディスプレイとは並べられません。"
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "縦"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "横向き"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "方向"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "{display}の向き"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "ビデオや画像の明るい部分が白より明るく表示されます"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "対応するビデオや画像が表示されている間だけ使われます"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "ビデオや画像の明るい部分は白より明るくなりません"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "{display}のハイダイナミックレンジ"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "新しい解像度を維持しない場合、{count}秒後に以前の解像度に戻ります。"
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "この解像度を維持しますか？"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "維持"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "元に戻す"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "暗号化済み、パスワードなし"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP（安全ではありません）"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPAエンタープライズ"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "弱い"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "普通"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "良好"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "非常に良好"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "IPアドレスが正しくありません"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "サブネットマスクが正しくありません"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "ルーターのアドレスが正しくありません"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "DNSサーバーにはIPアドレスを入力してください"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "正しくない検索ドメインがあります"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "プロキシ設定はhttp://またはhttps://で始まる必要があります"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "ネットワーク名は1〜32文字にしてください"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "ユーザー名を入力してください"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "ユーザー名とパスワードを確認してください"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "サーバーのドメインを入力するか、「サーバーを検証」をオフにしてください"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "このネットワークを変更する権限がありません"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "この設定では接続できませんでした。前の設定に戻しました。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "先に前の変更を確定してください"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "変更を適用できませんでした"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "自動（DHCP）"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "手動"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "IPv4の構成"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "IPアドレス"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "サブネットマスク"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "ルーター"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "IPv6の構成"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNSとプロキシ"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "DNSサーバー"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "検索ドメイン"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "プロキシ設定のURL"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "ネットワーク名"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2パーソナル"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3パーソナル"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3エンタープライズ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "セキュリティ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "認証"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "ユーザー名"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "匿名ID"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "任意"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "ほかの人がこのネットワークになりすまし、パスワードを入手する可能性があります"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "サーバーを検証"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "サーバーのドメイン"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "最も近い都市"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "選択"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "自動的に接続"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "従量制のネットワークでは、アプリがデータ使用量を抑えることができます"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "従量制ネットワーク"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "接続"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "信号"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel}（{band} GHz）"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "チャンネル"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "IPv6アドレス"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "ハードウェアアドレス"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "インターフェイス"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "VPNを取り除く…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "このネットワークの設定を削除…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "ペアリングを解除…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "接続"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "設定"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "「{name}」に接続"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "ほかのネットワークに接続"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "タイムゾーン"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "日付と時刻を設定"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "新しい設定を維持しない場合、{seconds}秒後に前の設定に戻ります。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "新しいネットワーク設定を維持しますか？"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "ネットワークに接続できませんでした"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "日付または時刻が正しくありません"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "ペアリングを解除"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "もう一度使うには、ペアリングし直す必要があります。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "設定は削除されます。"
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "設定を削除"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "このネットワークにもう一度接続するには、パスワードが必要です。"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "ヘッドセット"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "ヘッドフォン"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "スピーカー"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "マウス"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "ゲームコントローラー"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "ペンタブレット"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "プリンター"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "カメラ"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "前のページ"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "次のページ"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "素早い茶色のキツネが、のんびりした犬を飛び越えます。それから古い木の陰でしばらく休み、家へ帰る道のことを考えます。"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Controlキーを2回押す"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Altキーを2回押す"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "リアルタイム"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "オンラインサービス"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "高速"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "バランス"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "高精度"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "話した内容は{server}に送信されます"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "話した内容はこのコンピューター上でテキストに変換され、どこにも送信されません"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "音声入力にマイクを使用"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "ショートカット"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "システムの言語"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "自動的に検出"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "話している間にテキストが表示されます"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "サービスのアカウントが必要です"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "十分に高速なコンピューターでは話している間に、それ以外では1文ごとにテキストが表示されます"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "モデル"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "「高速」は英語、ドイツ語、スペイン語専用です。ほかの言語では常に「高精度」が使われます。"
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "サーバー"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "設定…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "「高精度」には高速なコンピューターが必要です"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "声"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "未インストール"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "サンプル"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "辞書がインストールされていません。下からダウンロードしてください。"
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "辞書にない単語に下線が付きます"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "言語"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "ほかの言語を追加するまでは、システムの言語が使われます"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "言語を追加"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "日付と時刻"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "設定…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "メニューバーの時計"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "曜日を表示"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "日付を表示"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "秒を表示"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "形式"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "地域に合わせる"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24時間"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12時間"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "時刻の形式"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "土曜日"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "BYO/OSと、その設定に従うアプリに適用されます。すぐに切り替わります"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "システムと同じ（{language}）"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "変更内容は次回ログインしたときに有効になります"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "言語に合わせる"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "日が先"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "月が先"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "数字"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "摂氏"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "華氏"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "温度"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "メートル法"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "アメリカ式"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "イギリス式"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "ネットワーク上のプリンターは自動的に表示されます"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "プリンターが見つかりません"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "印刷中"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "準備完了"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "{name}からのドキュメント"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "印刷をキャンセル"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "マイアカウント"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "画像を変更…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "フルネーム"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "ほかのユーザー"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "ディスク使用量を開く"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "ディスクとボリュームを管理"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "ディスクユーティリティを開く"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "システム設定を開く"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "VPNファイル"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "入力"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "モダン"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "ワークステーション"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "その他"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}。このテーマのファイルには正しくない部分があり、無視されました。{reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "設定をテーマに合わせる…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "スペースが足りない場合、上にあるアイコンから非表示になります"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "順序"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "表示"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "非表示"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "「{name}」内"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "入力中に候補を表示"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "日本語用"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "全角スペース"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "日本語用。Shiftキーを押しながら入力すると半角スペースになります。"
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Shiftキーで英語に切り替え"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "中国語の入力中にShiftキーだけを押します"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "中国語の句読点"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr ",.?の代わりに，。？を入力"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "あいまいピンイン"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "zとzh、nとngなど、似た音を同じものとして扱います"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "以前に選択した語を最初に表示します"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Spaceで前の言語、⌃⌥Spaceで次の言語に切り替えます。"
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "日本語と中国語"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "{languages}の入力に必要です"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "アクセントカラー"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "テキストのサイズ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "文字のスムージング"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "アプリとファイルのアイコン"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "ツールバーのアイコン"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "アプリアイコンの形"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "アプリアイコンの背景"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "アプリアイコンの陰影"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "変化するアプリアイコン"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "ツールバーのアイコンの色"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "アプリのアクセントカラー"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "コントラスト"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "動きを減らす"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "ポインタのサイズ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "ポインタの色"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "シェイクして見つける"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "ポインタ"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "スクロールバー"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "スクロールバーの位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "タイトルバー"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "ツールバーのスタイル"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "ウィンドウのアニメーション"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "ウィンドウの移動"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "最大化ボタン"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "ボタンの位置"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "アプリのメニュー"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "アプリのメニューのスタイル"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "時計の位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Dockのスタイル"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "「すべてのアプリ」のスタイル"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Dockの位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "デスクトップの背景"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "壁紙の表示サイズ"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "デスクトップの色"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "デスクトップのファイル"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "アイコンのサイズ"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "並べ替え順序"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "スタック"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "壁紙の提供元"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "壁紙のトピック"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "壁紙の変更間隔"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "小数の拡大率"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "色数を制限"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "ピクセルサイズ"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "ハイダイナミックレンジ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Dockの自動非表示"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "しまうときの動作"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Dockの背景"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "タスクバーのアプリ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "ウィンドウのグループ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "ウィンドウのプレビュー"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "デスクトップのアプリ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "固定したアプリ"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Dockのアプリ"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "メニューバーのアイコン"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "メニューバーの自動非表示"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "ロゴの色"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "時計"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "短い日付"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "時刻の形式"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "日付の形式"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "温度の単位"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "計測単位"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "週の最初の曜日"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "タブ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "キーボード配列"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "キーのサイズ"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "自動大文字入力"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "ピリオドの簡易入力"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "文字のプレビュー"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "キーボードパネル"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "自動修正"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "単語の学習"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "取り除いた候補"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "絵文字の候補"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "複数の言語の併用"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "なぞり入力"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "フレーズの候補"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "スマート句読点"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "数字の行"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "修飾キー"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "矢印キー"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "数字キーボード"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "音声入力キー"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "作文ツールキー"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "9キーでの入力方法"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "キーボードの位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "キーのクリック音"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "追加のキー"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "パネルの位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "パネルの追加キー"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "パネルのトラックパッド"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "ファンクションキー"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "キーボードショートカット"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "テキスト編集"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "キーボードナビゲーション"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "シェルフ"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "シェルフの位置"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "ジェスチャーバー"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "ホットコーナー"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "音声入力のショートカット"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "音声入力の言語"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "音声認識"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "認識モデル"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "音声入力のサーバー"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "読み上げ速度"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "読み上げコントロール"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "アーカイブを開くとき"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "ほかのデバイスも検索"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "索引の作成を一時停止"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "スクリーンセーバーまでの時間"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "スクリーンセーバーのメッセージ"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "スクリーンセーバーのフォルダー"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "ディスプレイをオフにするまでの時間"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "スリープまでの時間"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "ロックまでの時間"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "スリープの前にロック"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "パスワードのロックまでの時間"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "スクリーンショットの保存先"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "スクリーンショットのポインタ"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "フローティングサムネイル"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "ウィンドウの影"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "コンピューターの音声"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "フレームレート"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "クリップボード履歴"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "クリップボードの共有"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "自分のほかのデバイスに通知を表示"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "メディアコントロール"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "全角スペース"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Shiftキーでの切り替え"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "中国語の句読点"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "学習"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "プロバイダー"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "思考レベル"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4〜16桁の数字"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "パターン"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "PINほど安全ではありません"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "指紋"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "セキュリティキー"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "USBで接続したYubiKeyなど"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "顔認識"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "PINほど安全ではありません。鮮明な顔写真があれば解除されることがあります。"
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "パスワードはいつでも使えます。また、これらを追加するときに必要です。5回間違えると、パスワードしか使えなくなります。"
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "ロック解除の方法"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "指紋リーダーが見つかりませんでした"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "カメラが見つかりませんでした"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "このコンピューターではパスワードを確認できません"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "1時間ごと"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "毎日"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "毎週"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "手動"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "byo-wallpapersが動作していないため、オンラインの壁紙を利用できません"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "オンラインの提供元にはIPアドレスがわかります"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "入手元"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "トピック"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "このボタンを押すまで何もダウンロードされません"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "{source}の画像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "画像を表示"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "ダウンロード中…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "このディスプレイに合う画像がありません"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "壁紙にする画像を選択してください"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "さらに読み込む"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "ウェブページ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "画像の提供元は{server}です。このサーバーにはIPアドレスがわかります"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "自分で選択"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "画像を変更"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "ダークモードでは暗い画像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "ディスプレイごとに別の画像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "次の画像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "次の画像"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "ライセンス"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "すべてのウィンドウ"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "アプリのウィンドウ"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "デスクトップを表示"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "ディスプレイをオフ"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "フルスクリーンでは、上にスワイプするとすべてのウィンドウが表示され、左右にスワイプするとワークスペースが切り替わります"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "タッチスクリーンのみ"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "画面の隅にポインタを移動したときの動作"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "シェルフに項目をドロップして置いておき、後で別の場所へドラッグできます"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "端、またはドラッグ中にシェイクしたとき"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "端までドラッグしたとき"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "ドラッグ中は常に"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "最小"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "低"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "中"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "高"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "最大"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "このコンピューターのモデルを使うには、Ollama（ollama.com）やLM Studio（lmstudio.ai）などのアプリをインストールして開いてください。"
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "テキスト入力欄のショートカットメニューから、テキストの校正、書き直し、要約、翻訳ができます"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "サーバーアドレス"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "OpenAI互換のAPIを持つ任意のサーバー"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "モデルを探しています…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "このプロバイダーには選択できるモデルがありません"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "モデルを選択するには、先にこのプロバイダーへのテキストの送信を許可してください"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "許可…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "レベルを上げると時間がかかりますが、短いテキストで結果が良くなることはほとんどありません"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "最低"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "テキストは作文ツールを選択したときだけ送信されます"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "テキストの送信を許可済み"
+
+#~ msgid "Power"
+#~ msgstr "電源"
+
+#~ msgid "Sleep"
+#~ msgstr "スリープ"
+
+#~ msgid "Start"
+#~ msgstr "開始"
+
+#~ msgid "Join"
+#~ msgstr "参加"
+
+#~ msgid "Tablet"
+#~ msgstr "タブレット"
+
+#~ msgid "Model"
+#~ msgstr "モデル"
+
+#~ msgid "Sample"
+#~ msgstr "サンプル"
+
+#~ msgid "Image"
+#~ msgstr "画像"
+
+#~ msgid "Layout"
+#~ msgstr "配列"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "「自動」では、システムのキーボードと言語に合わせます"
+
+#~ msgid "Add layout"
+#~ msgstr "配列を追加"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "マウスで使うキーボードを、移動とサイズ変更ができるパネルに表示します"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "ロック パスワード セキュリティ プライバシー"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "画面キーボードの配列"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "言語 qwerty azerty qwertz 追加"
+
+#~ msgid "Your Own Image"
+#~ msgstr "自分の画像"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "Dock アプリケーション ドック"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "保存 残す"
+
+#~ msgid "Shared"
+#~ msgstr "共有"
+
+#~ msgid "Set"
+#~ msgstr "設定済み"

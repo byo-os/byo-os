@@ -1,0 +1,65 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "الرف"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "إخفاء الرف"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "أفلت العناصر هنا"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "إزالة \"{name}\""
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "سحب الكل"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "صورة"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "نص"
+
+#. Something on the shelf, if nobody knows what kind of thing it is
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "عنصر"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "لا توجد عناصر"
+msgstr[1] "عنصر واحد"
+msgstr[2] "عنصران"
+msgstr[3] "{count} عناصر"
+msgstr[4] "{count} عنصرًا"
+msgstr[5] "{count} عنصر"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "لا توجد ملفات"
+msgstr[1] "ملف واحد"
+msgstr[2] "ملفان"
+msgstr[3] "{count} ملفات"
+msgstr[4] "{count} ملفًا"
+msgstr[5] "{count} ملف"

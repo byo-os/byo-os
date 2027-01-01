@@ -4,6 +4,7 @@
 
 use byo::tree::ObjectTree;
 use byo_kit::objects::{Object, is, text};
+use byo_kit::tr;
 
 /// What we look at of others
 pub const TYPES: [&str; 17] = [
@@ -345,7 +346,7 @@ fn time(object: &Object, name: &str) -> Option<i64> {
 fn device(object: &Object) -> Device {
     Device {
         id: local(&object.id),
-        name: named(object, "name", "Unnamed Device"),
+        name: named(object, "name", tr!("Unnamed Device")),
         kind: text(object, "kind").to_owned(),
         system: clean(text(object, "system")),
         is_own: is_on(object, "own"),
@@ -384,7 +385,7 @@ fn words(list: &str) -> Vec<String> {
 fn person(object: &Object) -> Person {
     Person {
         id: local(&object.id),
-        name: named(object, "name", "Unnamed Person"),
+        name: named(object, "name", tr!("Unnamed Person")),
         groups: words(text(object, "groups")),
         contact: text(object, "contact").to_owned(),
         is_verified: is_on(object, "verified"),
@@ -401,7 +402,7 @@ fn person(object: &Object) -> Person {
 fn group(object: &Object) -> Group {
     Group {
         id: local(&object.id),
-        name: named(object, "name", "Unnamed Group"),
+        name: named(object, "name", tr!("Unnamed Group")),
         kind: text(object, "kind").to_owned(),
         is_shared: is_on(object, "shared"),
         role: text(object, "role").to_owned(),
@@ -422,7 +423,7 @@ fn member(object: &Object) -> Option<Member> {
     Some(Member {
         group: local(text(object, "group")),
         person,
-        name: named(object, "name", "Unnamed Person"),
+        name: named(object, "name", tr!("Unnamed Person")),
         role: text(object, "role").to_owned(),
         state: text(object, "state").to_owned(),
         by: local(text(object, "by")),
@@ -434,7 +435,7 @@ fn question(object: &Object) -> Question {
         id: local(&object.id),
         child: local(text(object, "child")),
         what: text(object, "what").to_owned(),
-        about: named(object, "about", "someone without a name"),
+        about: named(object, "about", tr!("someone without a name")),
     }
 }
 
@@ -442,7 +443,7 @@ fn decision(object: &Object) -> Option<Decision> {
     Some(Decision {
         child: local(text(object, "child")),
         what: text(object, "what").to_owned(),
-        about: named(object, "about", "someone without a name"),
+        about: named(object, "about", tr!("someone without a name")),
         is_allowed: is_on(object, "allow"),
         by: local(text(object, "by")),
         time: time(object, "time")?,
@@ -521,7 +522,7 @@ impl Model {
         if groups.iter().all(|g| g.id != FRIENDS) {
             groups.push(Group {
                 id: FRIENDS.to_owned(),
-                name: "Friends".to_owned(),
+                name: tr!("Friends").to_owned(),
                 kind: "list".to_owned(),
                 ..Group::default()
             });
@@ -550,7 +551,7 @@ impl Model {
         let mut managers: Vec<_> = all("link-manager")
             .map(|m| Manager {
                 to: clean(text(m, "to")),
-                name: named(m, "name", "Unnamed Administrator"),
+                name: named(m, "name", tr!("Unnamed Administrator")),
             })
             .collect();
         managers.sort_by(|a, b| a.to.cmp(&b.to));
@@ -598,7 +599,7 @@ impl Model {
         uses.truncate(MOST_USES);
         let mut nearby: Vec<_> = all("nearby-device")
             .map(|d| {
-                let name = named(d, "name", "Unnamed Device");
+                let name = named(d, "name", tr!("Unnamed Device"));
                 (local(&d.id), name, text(d, "kind").to_owned())
             })
             .collect();

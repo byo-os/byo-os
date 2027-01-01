@@ -6,44 +6,53 @@ use byo::tree::ObjectTree;
 use byo_kit::bar::{own_titles, whole};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, shorten};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::{Does, Making, Object, has_action, is, text};
 
 /// Names, labels and keys of what is always in Edit. There is a line for each empty one.
 const EDIT: [(&str, &str, &str); 9] = [
-    ("undo", "Undo", "Ctrl+Z"),
-    ("redo", "Redo", "Ctrl+Shift+Z"),
+    ("undo", tr_later!("Undo"), "Ctrl+Z"),
+    ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
     ("", "", ""),
-    ("cut", "Cut", "Ctrl+X"),
-    ("copy", "Copy", "Ctrl+C"),
-    ("paste", "Paste", "Ctrl+V"),
-    ("paste-plain", "Paste and Match Style", "Ctrl+Shift+V"),
-    ("delete", "Delete", ""),
-    ("select-all", "Select All", "Ctrl+A"),
+    ("cut", tr_later!("Cut"), "Ctrl+X"),
+    ("copy", tr_later!("Copy"), "Ctrl+C"),
+    ("paste", tr_later!("Paste"), "Ctrl+V"),
+    (
+        "paste-plain",
+        tr_later!("Paste and Match Style"),
+        "Ctrl+Shift+V",
+    ),
+    ("delete", tr_later!("Delete"), ""),
+    ("select-all", tr_later!("Select All"), "Ctrl+A"),
 ];
 
 /// Those that are only there if the app or the focus knows them
 const FIND: [(&str, &str, &str); 4] = [
-    ("find", "Find…", "Ctrl+F"),
-    ("find-next", "Find Next", "Ctrl+G"),
-    ("find-previous", "Find Previous", "Ctrl+Shift+G"),
-    ("replace", "Find and Replace…", "Ctrl+Alt+F"),
+    ("find", tr_later!("Find…"), "Ctrl+F"),
+    ("find-next", tr_later!("Find Next"), "Ctrl+G"),
+    ("find-previous", tr_later!("Find Previous"), "Ctrl+Shift+G"),
+    ("replace", tr_later!("Find and Replace…"), "Ctrl+Alt+F"),
 ];
 
 /// The same, below those
 const SPEECH: [(&str, &str, &str); 3] = [
-    ("speak", "Start Speaking", ""),
-    ("stop-speaking", "Stop Speaking", ""),
-    ("dictate", "Start Dictation", ""),
+    ("speak", tr_later!("Start Speaking"), ""),
+    ("stop-speaking", tr_later!("Stop Speaking"), ""),
+    ("dictate", tr_later!("Start Dictation"), ""),
 ];
 
 /// The same in Window, for apps with tabs
 const TABS: [(&str, &str, &str); 5] = [
-    ("previous-tab", "Show Previous Tab", "Control+Shift+Tab"),
-    ("next-tab", "Show Next Tab", "Control+Tab"),
-    ("all-tabs", "Show All Tabs", "Ctrl+Shift+\\"),
-    ("detach-tab", "Move Tab to New Window", ""),
-    ("merge-windows", "Merge All Windows", ""),
+    (
+        "previous-tab",
+        tr_later!("Show Previous Tab"),
+        "Control+Shift+Tab",
+    ),
+    ("next-tab", tr_later!("Show Next Tab"), "Control+Tab"),
+    ("all-tabs", tr_later!("Show All Tabs"), "Ctrl+Shift+\\"),
+    ("detach-tab", tr_later!("Move Tab to New Window"), ""),
+    ("merge-windows", tr_later!("Merge All Windows"), ""),
 ];
 
 /// How long the title of a window can be in the menu
@@ -133,8 +142,8 @@ impl<'a> Standard<'a> {
             edit,
             window: bar_window,
             help,
-            has_other_edit: edit.is_none() && titles.iter().any(|t| text(t, "label") == "Edit"),
-            has_other_help: help.is_none() && titles.iter().any(|t| text(t, "label") == "Help"),
+            has_other_edit: edit.is_none() && titles.iter().any(|t| is_edit(text(t, "label"))),
+            has_other_help: help.is_none() && titles.iter().any(|t| is_help(text(t, "label"))),
         }
     }
 
@@ -191,12 +200,21 @@ fn rest(page: &mut Page, id: &str, title: Option<&Object>) {
     page.put("menu-item", id, &props);
 }
 
+/// Apps that weren't made for us may only know English.
+pub fn is_edit(label: &str) -> bool {
+    label == "Edit" || label == trc!("menu", "Edit")
+}
+
+fn is_help(label: &str) -> bool {
+    label == "Help" || label == trc!("menu", "Help")
+}
+
 impl Making<'_> {
     fn standard(
         &mut self,
         page: &mut Page,
         id: &str,
-        (name, label, keys): (&str, &str, &str),
+        (name, label, keys): (&str, &'static str, &str),
         standard: &Standard,
     ) {
         let does = standard.does(name);
@@ -212,8 +230,8 @@ impl Making<'_> {
                 });
                 (text(own, SHOWN[0]), more.collect())
             }
-            None if keys.is_empty() => (label, Vec::new()),
-            None => (label, vec![val("shortcut", keys)]),
+            None if keys.is_empty() => (tr_now!(label), Vec::new()),
+            None => (tr_now!(label), vec![val("shortcut", keys)]),
         };
         self.item(page, id, label, &more, does);
     }
@@ -238,7 +256,7 @@ impl Making<'_> {
             Self::line(page, "edit-line-characters");
             let keys = [val("shortcut", "Control+Meta+Space")];
             let does = Does::Characters(characters.id.clone());
-            let label = "Emoji & Symbols";
+            let label = tr!("Emoji & Symbols");
             self.item(page, "edit-characters", label, &keys, Some(does));
         }
     }
@@ -257,7 +275,9 @@ impl Making<'_> {
 
     /// The page about an app, or about all of it, and what the app has there itself
     pub fn help(&mut self, page: &mut Page, standard: &Standard, name: &str, does: Does) {
-        self.item(page, "help-app", &format!("{name} Help"), &[], Some(does));
+        // Translators: {app} is the name of an app, whose page of help this opens
+        let label = tr!("{app} Help", app = name);
+        self.item(page, "help-app", &label, &[], Some(does));
         rest(page, "help-more", standard.help);
     }
 
@@ -291,7 +311,7 @@ impl Making<'_> {
         page.put_with(
             "menu-item",
             "window-space",
-            &[val("label", "Move to Space")],
+            &[val("label", tr!("Move to Space"))],
             |page| {
                 for space in desktops {
                     let number = text(space, "number");
@@ -301,7 +321,7 @@ impl Making<'_> {
                     self.item(page, &id, text(space, "name"), &props, to(number));
                 }
                 Self::line(page, "window-space-line");
-                self.item(page, "window-space-new", "New Space", &[], to("new"));
+                self.item(page, "window-space-new", tr!("New Space"), &[], to("new"));
             },
         );
     }
@@ -318,7 +338,7 @@ impl Making<'_> {
             let message = format!("to-screen to={}", screen.id);
             let does = Does::Window(vec![target.clone()], message);
             let key = screen.id.rsplit(':').next().unwrap_or_default();
-            let label = format!("Move to {}", text(screen, "name"));
+            let label = tr!("Move to {screen}", screen = text(screen, "name"));
             self.item(
                 page,
                 &format!("window-screen-{key}"),
@@ -339,14 +359,15 @@ impl Making<'_> {
         let near: Vec<_> = near.iter().map(|w| text(w, "window").to_owned()).collect();
         let does = (!near.is_empty()).then(|| Does::Window(near, "activate".into()));
         Self::line(page, "window-line-front");
-        self.item(page, "window-front", "Bring All to Front", &[], does);
+        self.item(page, "window-front", tr!("Bring All to Front"), &[], does);
         Self::line(page, "window-line");
         for (i, other) in all.iter().enumerate() {
             let mut props: Vec<Prop> = vec![val("type", "radio")];
             props.extend((other.id == self.window.id).then(|| flag("checked")));
             let title = shorten(text(other, "title"), TITLE);
             let title = if title.is_empty() {
-                "Window".to_owned()
+                // Translators: Stands in for the title of a window without one
+                tr!("Window").to_owned()
             } else {
                 title
             };
@@ -355,7 +376,7 @@ impl Making<'_> {
                 .iter()
                 .find(|s| space != here && !is(s, "shown") && text(s, "number") == space);
             let label = match elsewhere {
-                _ if is(other, "minimized") => format!("{title} (minimized)"),
+                _ if is(other, "minimized") => tr!("{title} (minimized)", title),
                 Some(space) => format!("{title} ({})", text(space, "name")),
                 None => title,
             };

@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — 来自 {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — 来自手机"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "所有应用"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "互联网"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "办公"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "图形"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "音频与视频"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "开发"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "游戏"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "教育"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "实用工具"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "已固定"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "个人文件夹"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "在“文件”中打开"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "“{app}”已打开的窗口"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "取消群组"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "从程序坞中移除"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "添加到程序坞"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "显示所有窗口"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "显示控制台"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "保留在程序坞或任务栏中"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "保留在程序坞中"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "保留在任务栏中"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "显示桌面"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "位于左侧"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "位于底部"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "位于右侧"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "位于顶部"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "自动隐藏"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "显示背景"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "最小化到应用图标"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "从任务栏中移除"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "在桌面上显示文件"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "图标"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "文件夹"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "没有固定的应用"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "最小化"
+
+#~ msgid "Graphics"
+#~ msgstr "图形"
+
+#~ msgid "Pinned"
+#~ msgstr "已固定"

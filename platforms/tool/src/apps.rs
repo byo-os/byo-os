@@ -169,6 +169,46 @@ impl App {
         text
     }
 
+    /// The same with its names in other languages, for desktops that don't know our translations
+    pub fn translated_entry(&self, root: &Path) -> String {
+        let mut entry = self.entry();
+        let all = crate::data::matching(root, "assets/locale/*/apps.po", "*");
+        for (path, language) in all {
+            let Some(catalog) = byo_kit::localized::read(&path) else {
+                continue;
+            };
+            let common = byo_kit::localized::read(&path.with_file_name("common.po"));
+            let find = |text: &str| {
+                let common = common.as_ref().and_then(|c| c.find(None, text, None));
+                catalog.find(None, text, None).or(common)
+            };
+            // These files have countries instead of scripts.
+            let language = match &*language {
+                "zh-Hans" => "zh_CN".to_owned(),
+                "zh-Hant" => "zh_TW".to_owned(),
+                "es-419" => "es_MX".to_owned(),
+                other => other.replace('-', "_"),
+            };
+            let mut new = String::new();
+            for line in entry.lines() {
+                let _ = writeln!(new, "{line}");
+                let Some((key, text)) = line.split_once('=') else {
+                    continue;
+                };
+                let translated = match key {
+                    "Name" | "GenericName" | "Comment" => find(text).map(str::to_owned),
+                    "Keywords" => find(text.trim_end_matches(';')).map(|t| format!("{t};")),
+                    _ => None,
+                };
+                if let Some(text) = translated.filter(|t| !t.contains(char::is_control)) {
+                    let _ = writeln!(new, "{key}[{language}]={text}");
+                }
+            }
+            entry = new;
+        }
+        entry
+    }
+
     /// What is wrong with what it says about itself
     pub fn mistakes(&self) -> Vec<String> {
         let mut found = Vec::new();

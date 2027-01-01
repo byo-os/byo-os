@@ -8,6 +8,7 @@ use byo_peers::Error;
 
 use crate::hosts::Computer;
 use crate::keys::{Files, SHELL, host_of};
+use byo_kit::tr;
 
 /// Where people often put programs that a shell without a terminal doesn't find. We put the helper into the first one, and it
 /// has to count more than an older one elsewhere. Linked devices say in `BYO_PROGRAMS` where theirs are (`shell.rs`).
@@ -343,36 +344,42 @@ impl Why {
     /// For people. `name` is what they call the computer.
     pub fn text(self, name: &str, address: &str) -> String {
         match self {
-            Self::NoSsh => "OpenSSH isn’t installed on this computer".into(),
-            Self::Unknown => format!("Can’t find a computer named “{address}”"),
+            Self::NoSsh => tr!("OpenSSH isn’t installed on this computer").into(),
+            Self::Unknown => tr!("Can’t find a computer named “{address}”", address),
             Self::Refused => {
-                format!(
-                    "“{name}” refused the connection. Make sure that an SSH server is running there."
+                tr!(
+                    "“{name}” refused the connection. Make sure that an SSH server is running there.",
+                    name
                 )
             }
-            Self::Silent => format!("“{name}” isn’t responding"),
-            Self::Unreachable => format!("“{name}” can’t be reached from this network"),
-            Self::OtherKey => format!(
+            Self::Silent => tr!("“{name}” isn’t responding", name),
+            Self::Unreachable => tr!("“{name}” can’t be reached from this network", name),
+            Self::OtherKey => tr!(
                 "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was \
-                 set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+                 set up again. If you expected this, remove its old key from ~/.ssh/known_hosts.",
+                name
             ),
-            Self::NotTrusted => format!("The identity of “{name}” wasn’t confirmed"),
-            Self::Rejected => format!("“{name}” rejected the user name, password or key"),
-            Self::Away => format!("“{name}” is offline or asleep"),
-            Self::Denied => format!(
-                "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+            Self::NotTrusted => tr!("The identity of “{name}” wasn’t confirmed", name),
+            Self::Rejected => tr!("“{name}” rejected the user name, password or key", name),
+            Self::Away => tr!("“{name}” is offline or asleep", name),
+            Self::Denied => tr!(
+                "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”.",
+                name
             ),
-            Self::Unanswered => format!("Nobody answered on “{name}”"),
+            Self::Unanswered => tr!("Nobody answered on “{name}”", name),
             Self::Unconfirmed => Error::Unconfirmed.text(name),
             Self::ReportedLost => Error::ReportedLost.text(name),
-            Self::Locked => format!("“{name}” is locked"),
-            Self::NoService => format!("Remote Apps isn’t available on “{name}”"),
-            Self::NoServer => format!(
-                "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+            Self::Locked => tr!("“{name}” is locked", name),
+            Self::NoService => tr!("Remote Apps isn’t available on “{name}”", name),
+            Self::NoServer => tr!(
+                "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components.",
+                name
             ),
-            Self::Broken => format!("The SSH server of “{name}” can’t start"),
-            Self::NotLinked => "Devices aren’t available on this computer at the moment".into(),
-            Self::Other => format!("Can’t connect to “{name}”"),
+            Self::Broken => tr!("The SSH server of “{name}” can’t start", name),
+            Self::NotLinked => {
+                tr!("Devices aren’t available on this computer at the moment").into()
+            }
+            Self::Other => tr!("Can’t connect to “{name}”", name),
         }
     }
 }

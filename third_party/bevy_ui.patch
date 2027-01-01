@@ -1,3 +1,27 @@
+--- a/src/layout/mod.rs
++++ b/src/layout/mod.rs
+@@ -501,6 +501,12 @@
+                 node.scroll_position = physical_scroll_position;
+             }
+ 
++            // BYO/OS: what begins at the right is scrolled from there. Taffy's overflow is measured from it, too.
++            let from_left = match style.direction {
++                crate::InlineDirection::Ltr => physical_scroll_position,
++                crate::InlineDirection::Rtl => physical_scroll_position * Vec2::new(-1.0, 1.0),
++            };
++
+             for child_uinode in ui_children.iter_ui_children(entity) {
+                 update_uinode_geometry_recursive(
+                     root,
+@@ -513,7 +519,7 @@
+                     ui_children,
+                     inverse_target_scale_factor,
+                     layout_size,
+-                    physical_scroll_position,
++                    from_left,
+                     rem_size,
+                 );
+             }
 --- a/src/layout/ui_surface.rs
 +++ b/src/layout/ui_surface.rs
 @@ -264,8 +264,15 @@

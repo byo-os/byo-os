@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "앱을 업데이트할 수 없습니다"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "앱의 데이터를 삭제할 수 없습니다: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "앱에서 열 수 없습니다"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "텍스트가 너무 많습니다."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "브라우저에서 열기"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "앱 제거…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "홈"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "페이지 새로 고침"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "탐색 버튼 보기"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "제목 막대 가리기"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "다른 웹 사이트를 여기에서 열기"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "뒤로 및 앞으로"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "페이지에서 찾기"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "찾을 수 없음"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{total}개 중 {number}번째"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} 사이트는 {name} 앱의 일부가 아니므로 브라우저에서 열렸습니다."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} 앱이 {site} 사이트에서 계속됩니다. 로그인하기 위한 것일 수 있습니다."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "여기에서 열기"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "이 앱으로 여는 항목의 사본이 {site}에 전송됩니다."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "다시 묻지 않기"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "‘{name}’ 앱의 이름을 다음으로 변경하겠습니까? ‘{new}’"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "‘{name}’ 앱의 아이콘을 변경하겠습니까?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host}에서 이 앱의 이름과 아이콘을 변경하려고 합니다."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host}에서 이 앱의 이름을 변경하려고 합니다."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host}에 이 앱의 새 아이콘이 있습니다."
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "변경"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "변경 안 함"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "웹 사이트는 영향을 받지 않으며 브라우저에서 앱을 다시 설치할 수 있습니다. 앱의 데이터에는 로그인 상태 등이 포함됩니다."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "‘{name}’ 항목을 제거하겠습니까?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "앱의 데이터도 삭제"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "웹 사이트와의 연결이 암호화되지 않습니다."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "웹 사이트에 연결할 수 없습니다."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "웹 사이트 응답 시간이 초과되었습니다."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "웹 사이트에서 요청한 데이터를 보내지 않았습니다."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "웹 사이트에서 잘못된 응답을 보냈습니다."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "웹 사이트만 앱으로 설치할 수 있습니다."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "암호화된 웹 사이트(https)만 앱으로 설치할 수 있습니다."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "‘{app}’ 앱에서 ‘{file}’ 파일을 열겠습니까?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "‘{app}’ 앱에서 항목 {count}개를 열겠습니까?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "‘{file}’ 파일을 열 수 없습니다"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "항목 {count}개를 열 수 없습니다"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "한 번에 파일을 {count}개까지 열 수 있습니다."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "‘{name}’ 파일을 읽을 수 없습니다: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "웹 앱은 한 번에 {most} MB까지 열 수 있습니다."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "출처: {site}"
+
+#~ msgid "Home"
+#~ msgstr "홈"

@@ -5,6 +5,7 @@ use byo::Prop;
 
 use crate::out::val;
 use crate::page::Page;
+use crate::tr;
 
 /// The object that is asked, and told to `.look-up` something
 pub const SERVICE: &str = "dictionary:all";
@@ -82,13 +83,13 @@ impl Relation {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Synonyms => "Synonyms",
-            Self::Antonyms => "Antonyms",
-            Self::Similar => "Similar",
-            Self::Broader => "More general",
-            Self::Narrower => "More specific",
-            Self::Related => "Related",
-            Self::SeeAlso => "See also",
+            Self::Synonyms => tr!("Synonyms"),
+            Self::Antonyms => tr!("Antonyms"),
+            Self::Similar => tr!("Similar"),
+            Self::Broader => tr!("More general"),
+            Self::Narrower => tr!("More specific"),
+            Self::Related => tr!("Related"),
+            Self::SeeAlso => tr!("See also"),
         }
     }
 }
@@ -467,7 +468,7 @@ impl Drawing<'_> {
         let (_, examples, _) = self.size.most();
         self.inside("w-full flex-row items-start gap-2", |this| {
             if let Some(number) = number {
-                let class = "text-sm text-fg-muted w-5 shrink-0 text-right";
+                let class = "text-sm text-fg-muted w-5 shrink-0 text-end";
                 this.text(&number.to_string(), class);
             }
             this.inside("flex-1 min-w-0 flex-col gap-0.5", |this| {
@@ -494,7 +495,7 @@ impl Drawing<'_> {
         self.inside(
             "w-full flex-row flex-wrap items-baseline gap-x-0.5",
             |this| {
-                this.text(relation.label(), "text-xs text-fg-muted pr-1");
+                this.text(relation.label(), "text-xs text-fg-muted pe-1");
                 for word in words.iter().take(most) {
                     let id = format!("{}-go{}", this.start, this.links.len());
                     this.links.push(word.clone());
@@ -513,8 +514,8 @@ pub fn draw_near(start: &str, near: &[String], page: &mut Page) {
     }
     let class = "w-full flex-row flex-wrap items-baseline gap-x-0.5";
     page.view(&format!("{start}-near"), class, |page| {
-        let class = "text-xs text-fg-muted pr-1";
-        page.text(&format!("{start}-near-label"), "Did you mean", class);
+        let class = "text-xs text-fg-muted pe-1";
+        page.text(&format!("{start}-near-label"), tr!("Did you mean"), class);
         for (i, word) in near.iter().enumerate() {
             link(&format!("{start}-go{i}"), word, page);
         }

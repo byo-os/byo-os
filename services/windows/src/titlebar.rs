@@ -101,8 +101,8 @@ impl Window {
             // The title is in the middle, unless there is hardly any space next to the buttons.
             let class = match (is_narrow, look.buttons) {
                 (false, _) => "px-24",
-                (_, Buttons::Right) => "pl-3 pr-24",
-                _ => "pl-24 pr-3",
+                (_, Buttons::Right) => "ps-3 pe-24",
+                _ => "ps-24 pe-3",
             };
             return Paddings {
                 class: class.into(),
@@ -123,7 +123,7 @@ impl Window {
         let (left, right) = (left.max(around), right.max(around));
         if is_narrow || look.title_left {
             return Paddings {
-                class: format!("pl-[{left}px] pr-[{right}px]"),
+                class: format!("ps-[{left}px] pe-[{right}px]"),
                 reach: (0.0, 0.0),
             };
         }
@@ -199,13 +199,17 @@ impl Window {
         let paddings = self.paddings().class;
         if self.has_tab() {
             let place = self.tab_place();
-            return format!("{place} flex-row items-center justify-start {paddings} {look}");
+            return format!(
+                "{place} dir-auto flex-row items-center justify-start {paddings} {look}"
+            );
         }
         let below = match 2.0 * self.moved().1 {
             0.0 => String::new(),
             below => format!(" pb-[{below}px]"),
         };
-        format!("relative flex-row items-center {place} w-full {paddings}{below} {corners} {look}")
+        format!(
+            "relative dir-auto flex-row items-center {place} w-full {paddings}{below} {corners} {look}"
+        )
     }
 
     fn title_class(&self) -> &'static str {
@@ -247,16 +251,16 @@ impl Window {
             let class = format!("flex-1 h-[{height}px] pointer-events-none {margins} {look}");
             Prop::val("class", class)
         };
-        let (mr, ml) = if self.is_over {
+        let (me, ms) = if self.is_over {
             ("", "")
         } else {
-            ("mr-1", "ml-1")
+            ("me-1", "ms-1")
         };
         let mut stripes = Vec::new();
         if !self.look.title_left {
-            stripes.push(("lineleft", class(format!("ml-[-{left}px] {mr}"))));
+            stripes.push(("lineleft", class(format!("ms-[-{left}px] {me}"))));
         }
-        stripes.push(("lineright", class(format!("{ml} mr-[-{right}px]"))));
+        stripes.push(("lineright", class(format!("{ms} me-[-{right}px]"))));
         stripes
     }
 
@@ -266,8 +270,8 @@ impl Window {
             return None;
         }
         let (size, sides) = match self.look.signs {
-            Signs::Flat => ("20", "w-5 h-5 mr-2"),
-            _ => ("16", "w-4 h-4 mr-1.5"),
+            Signs::Flat => ("20", "w-5 h-5 me-2"),
+            _ => ("16", "w-4 h-4 me-1.5"),
         };
         let class = |shown| {
             let class = format!("{sides} shrink-0 pointer-events-none {shown}");
@@ -394,7 +398,7 @@ impl Window {
         }
         if !self.shown_path().is_empty() {
             let props = [
-                Prop::val("class", "shrink-0 mr-1.5"),
+                Prop::val("class", "shrink-0 me-1.5"),
                 Prop::val("events", "pointerdown,pointermove,pointerup"),
                 Prop::flag("draggable"),
             ];
@@ -423,7 +427,7 @@ impl Window {
         let around = [
             Prop::val(
                 "class",
-                "w-6 h-6 ml-1 shrink-0 items-center justify-center skin-titlebar-menu",
+                "w-6 h-6 ms-1 shrink-0 items-center justify-center skin-titlebar-menu",
             ),
             Prop::val("events", "pointerdown"),
         ];
@@ -475,7 +479,7 @@ impl Window {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let (height, below) = (self.look.bar(), self.below.unwrap_or(0.0));
         let class = format!(
-            "absolute left-0 w-full flex-row items-center justify-center translate-y-0 \
+            "absolute dir-auto start-0 w-full flex-row items-center justify-center translate-y-0 \
              transition-transform duration-200 ease-out {} skin-titlebar skin-titlebar-active",
             self.paddings().class
         );

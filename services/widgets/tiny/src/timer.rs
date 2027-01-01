@@ -1,5 +1,6 @@
 //! A timer. While it runs, it is a `task` with an interface of its own: a live activity.
 
+use byo_kit::{tr, trc, trn};
 use std::time::{Duration, Instant};
 
 use byo::Command;
@@ -149,7 +150,8 @@ impl Provider {
             let leading = drawn(|page| page.symbol("icon", ICON, 16, "text-[#ff9a2e]"));
             let trailing = drawn(|page| left(page, "left", running, "text-xs font-semibold text-[#ff9a2e]"));
             let props = [
-                val("title", "Timer"),
+                // Translators: Counts down a time and then rings
+                val("title", tr!("Timer")),
                 val("icon", ICON),
                 val("state", if running.paused.is_some() { "paused" } else { "running" }),
                 val("ui", ui),
@@ -172,17 +174,21 @@ impl Provider {
         };
         self.tell(out);
         out.page(|page| {
-            let minutes = byo_kit::formats::count((running.seconds / 60) as usize, "minute");
+            let text = trn!(
+                "The timer for {count} minute has ended.",
+                "The timer for {count} minutes has ended.",
+                running.seconds / 60
+            );
             let props = [
-                val("app", "Timer"),
+                val("app", tr!("Timer")),
                 val("icon", ICON),
-                val("summary", "Time’s Up"),
-                val("body", format!("The timer for {minutes} has ended.")),
+                val("summary", tr!("Time’s Up")),
+                val("body", text),
                 val("timeout", "0"),
                 val("urgency", "critical"),
             ];
             page.put_with("notification", NOTE, &props, |page| {
-                page.put("action", "again", &[val("label", "Start Again")]);
+                page.put("action", "again", &[val("label", tr!("Start Again"))]);
             });
         });
         self.again = running.seconds;
@@ -253,7 +259,7 @@ impl widgets::Provider for Provider {
         };
         let running_one = |page: &mut Page| {
             page.view("all", "w-full h-full flex-col justify-between", |page| {
-                page.text("title", "Timer", "text-xs font-semibold text-white/70");
+                page.text("title", tr!("Timer"), "text-xs font-semibold text-white/70");
                 left(
                     page,
                     "left",
@@ -282,14 +288,14 @@ impl widgets::Provider for Provider {
         byo_kit::form::card("card", "", page, |page| {
             for (i, usual) in USUAL.iter().enumerate() {
                 let id = format!("time{i}");
-                let label = format!("Button {}", i + 1);
+                let label = tr!("Button {number, number}", number = i + 1);
                 byo_kit::form::row(&format!("{id}-row"), &label, "", page, |page| {
                     let usual = usual.to_string();
                     let props = [
                         val("value", ask.config.or(&id, &usual)),
                         val("min", "1"),
                         val("max", "1440"),
-                        val("unit", " min"),
+                        val("unit", format!(" {}", trc!("minutes", "min"))),
                     ];
                     page.put("stepper", &id, &props);
                 });
@@ -305,7 +311,7 @@ impl Provider {
             page.view("all", "w-full h-full flex-col justify-between gap-2", |page| {
                 page.view("head", "w-full flex-row items-center gap-1.5", |page| {
                     page.symbol("head-icon", ICON, 14, "text-[#ff9a2e]");
-                    page.text("head-title", "Timer", "text-xs font-semibold text-white/80");
+                    page.text("head-title", tr!("Timer"), "text-xs font-semibold text-white/80");
                 });
                 for row in 0..4 / columns {
                     page.view(&format!("row-{row}"), "w-full flex-1 min-h-0 flex-row gap-2", |page| {

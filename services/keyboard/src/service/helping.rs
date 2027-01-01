@@ -1,5 +1,7 @@
 //! What others do for someone who types: writing what they say, changing text, and pictures instead of words.
 
+use byo_kit::{tr, tr_later};
+
 use super::*;
 
 const DICTATION: &str = "dictation:main";
@@ -7,11 +9,12 @@ const WRITING: &str = "assistant:writing";
 
 /// What can be done with a text, as Writing Tools call it
 pub(super) const TOOLS: [(&str, &str); 5] = [
-    ("proofread", "Proofread"),
-    ("rewrite", "Rewrite"),
-    ("shorten", "Make Concise"),
-    ("friendly", "Make Friendly"),
-    ("professional", "Make Professional"),
+    // Translators: The verb: has mistakes in a text corrected
+    ("proofread", tr_later!("Proofread")),
+    ("rewrite", tr_later!("Rewrite")),
+    ("shorten", tr_later!("Make Concise")),
+    ("friendly", tr_later!("Make Friendly")),
+    ("professional", tr_later!("Make Professional")),
 ];
 
 /// A text that someone wants to have changed
@@ -157,7 +160,7 @@ impl Service {
         let clip = [
             seat.clone(),
             val("types", stickers::type_of(&path)),
-            val("name", "Sticker"),
+            val("name", tr!("Sticker")),
             flag("sticker"),
         ];
         self.stuck = Some(path);

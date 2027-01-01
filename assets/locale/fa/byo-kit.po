@@ -1,0 +1,577 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "برنامه‌ها"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "واژه‌نامه‌ها"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "صداها"
+
+#. Language and speech models
+#: libs/kit/src/component/list.rs
+msgid "Models"
+msgstr "مدل‌ها"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "قلم‌ها"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "«{name}» به نشانی https، یک SHA-256 و نام نیاز دارد"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "{name} را برای {to} با اجرای {command} در پایانه نصب کنید."
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "{name} را برای {to} نصب کنید. از {website} در دسترس است."
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "این فرمان به Homebrew نیاز دارد که نصب نیست. می‌توانید آن را از brew.sh دریافت کنید."
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "این تغییر تأیید نشد."
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "سامانهٔ شما راهی برای پرسیدن گذرواژه در اینجا ندارد."
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "خطای ناشناخته"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "ممکن است سامانهٔ شما ابتدا گذرواژه بخواهد."
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "در حال توقف…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "دیگر نمی‌توان نصب را متوقف کرد."
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew این فرمان را اجرا می‌کند:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "بستهٔ «{name}» را از Nixpkgs فقط برای حساب شما نصب می‌کند. همچنین می‌توانید این فرمان را در پایانه اجرا و سپس دوباره تلاش کنید:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "بستهٔ «{name}» و وابستگی‌هایش را از منبع‌های بستهٔ سامانهٔ شما نصب می‌کند."
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "همچنین می‌توانید این فرمان را در پایانه اجرا و سپس دوباره تلاش کنید:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "این فرمان را در پایانه اجرا و سپس دوباره تلاش کنید."
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} نسخه‌ای از {name} برای این رایانه ارائه نمی‌کند."
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "{name} را با مدیر بستهٔ سامانهٔ خود نصب کنید و سپس دوباره تلاش کنید."
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "در حال بارگیری {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "در حال نصب {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "نصب {name} برای {to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "اطلاعات کمتر"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "پنهان کردن دستورالعمل"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "نمایش دستورالعمل"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "مدیریت مؤلفه‌ها…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "در حال بارگیری…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "در حال نصب…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "{name} بارگیری نشد: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "{name} نصب نشد: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "فقط یک بار از شما پرسیده می‌شود. می‌توانید این را در تنظیمات تغییر دهید."
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "پنهان کردن جزئیات"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "نمایش جزئیات"
+
+#. How often something repeats before it ends. People can also type it
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} بار"
+msgstr[1] "{count} بار"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr "دیروز ساعت {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr "امروز ساعت {clock}"
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr "فردا ساعت {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "مترادف‌ها"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "متضادها"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "مشابه"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "عام‌تر"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "خاص‌تر"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "مرتبط"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "همچنین ببینید"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "آیا منظورتان این بود"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "پرونده نیست"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "نام‌ها نمی‌توانند این نویسه‌ها را داشته باشند: < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "نام‌ها نمی‌توانند به نقطه یا فاصله ختم شوند"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "این نام برای Windows رزرو شده است"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "نام‌ها نمی‌توانند «/» داشته باشند"
+
+#. The name of the folder for files that others may see
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "عمومی"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "برداشتن {what}"
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr "همین حالا"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] "{count} دقیقه پیش"
+msgstr[1] "{count} دقیقه پیش"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] "{count} ساعت پیش"
+msgstr[1] "{count} ساعت پیش"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] "{count} روز پیش"
+msgstr[1] "{count} روز پیش"
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] "{count} ماه پیش"
+msgstr[1] "{count} ماه پیش"
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] "{count} سال پیش"
+msgstr[1] "{count} سال پیش"
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} مورد دیگر"
+msgstr[1] "{count} مورد دیگر"
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr "{start}، {next}"
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr "{start} و {last}"
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} بایت"
+msgstr[1] "{count} بایت"
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr "{done} از {total}"
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr "چند ثانیه باقی مانده"
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] "{count} ثانیه باقی مانده"
+msgstr[1] "{count} ثانیه باقی مانده"
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] "{count} دقیقه باقی مانده"
+msgstr[1] "{count} دقیقه باقی مانده"
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] "{count} ساعت باقی مانده"
+msgstr[1] "{count} ساعت باقی مانده"
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr "{hours} ساعت و {minutes} دقیقه باقی مانده"
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] "{count} روز باقی مانده"
+msgstr[1] "{count} روز باقی مانده"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "مخاطبان"
+
+#. Events in a calendar
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "رویدادها"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "یادآورها"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "ایمیل"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "پیام‌ها"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "نشانک‌ها"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "تاریخچه"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "دستگاه‌های دیگر"
+
+#. The state of a device
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "در خواب"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "آفلاین"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "لپ‌تاپ"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "رایانهٔ رومیزی"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "رایانهٔ لوحی"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "سرور"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "دستگاه بی‌نام"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "خدمت اتصال از راه دور در حال اجرا نیست."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "«{name}» دیگر به این دستگاه پیوند ندارد."
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "اتصال به «{name}» برقرار نشد."
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "«{name}» اجازهٔ دسترسی از راه دور نمی‌دهد."
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "تنظیمات {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "انتخاب پوشه"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "نوار کناری"
+
+#. The verb: has mistakes in a text corrected
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "ویراستاری"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "بازنویسی"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "کوتاه‌تر کردن"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "دوستانه کردن"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "رسمی کردن"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "متن تغییر کرده است"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "متن اصلی از آن زمان تغییر کرده است، بنابراین جایگزین نشد."
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "متن بیش از حد طولانی است"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "بخش کوتاه‌تری از آن را انتخاب کنید."
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "ابزارهای نگارش در دسترس نیستند"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "تنظیمات ابزارهای نگارش را بررسی کنید."
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "جستجوی معنی «{text}»"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "توضیح تغییر دلخواه…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "خلاصه کردن"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "باز کردن در ترجمه"
+
+#. A submenu with languages, which translates the text
+#: libs/kit/src/text_tools.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "ترجمه"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "ابزارهای نگارش"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "توقف خواندن"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "خواندن متن انتخاب‌شده"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "خواندن متن"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "شروع دیکته"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "این حجم را نمی‌توان به زباله‌دان منتقل کرد"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "این حجم زباله‌دان ندارد"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "اجازهٔ استفاده از زباله‌دان این حجم را ندارید"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "اجازه ندارید."
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "این مورد دیگر وجود ندارد."
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "این حجم فقط‌خواندنی است."
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "موردی با این نام از قبل وجود دارد."
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "این مورد در حال استفاده است."
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "زباله‌دان روی حجم دیگری است."
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "چیزی برای واگرد وجود ندارد."
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "برنامهٔ دیگری از آن زمان این را تغییر داده است، بنابراین نمی‌توان آن را واگرد کرد."
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr "خیلی کوچک"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr "کوچک"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr "متوسط"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr "بزرگ"
+
+#~ msgid "Translate"
+#~ msgstr "ترجمه"
+
+#~ msgid "Speech Models"
+#~ msgstr "مدل‌های گفتار"

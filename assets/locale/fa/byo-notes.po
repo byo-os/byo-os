@@ -1,0 +1,346 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "یادداشت جدید"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "صدور به صورت Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "صدور به صورت متن…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "واگرد حذف"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "عنوان"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "سرعنوان"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "زیرعنوان"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "متن اصلی"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "نقل‌قول"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "بلوک کد"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "فهرست نقطه‌ای"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "فهرست شماره‌دار"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "پررنگ"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "کج"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "زیرخط"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "خط‌خورده"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "کد"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "افزودن پیوند…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "یادداشت"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "سنجاق‌شده"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "انتقال به"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "برگرداندن"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "مرتب‌سازی بر اساس تاریخ ویرایش"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "مرتب‌سازی بر اساس عنوان"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "حذف دائمی"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "یادداشت‌ها"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "پوشه‌ها"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "یادداشتی نیست"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "سبک"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "سبک متن"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "فهرست‌ها"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "افزودن پیوند"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "اخیراً حذف‌شده"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "نتایج"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "همهٔ یادداشت‌ها"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "حذف همه"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "قابل نمایش نیست"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "متن دیگری ندارد"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "یادداشتی انتخاب نشده است"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "این پرونده متنی نیست یا برای باز کردن بیش از حد بزرگ است"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "این یادداشت ۳۰ روز پس از انتقال به اینجا برای همیشه حذف می‌شود."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "شروع به نوشتن کنید"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "نشانی پیوند"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "برداشتن پیوند"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "این کار قابل واگرد نیست."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "یادداشت باز نشد"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "یادداشت ذخیره نشد"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "این یادداشت در جای دیگری هم تغییر کرده است"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "هر دو نسخه به صورت یادداشت‌های جداگانه نگه داشته شدند."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "یادداشت ایجاد نشد"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "این کار کامل نشد"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "این یادداشت برای همیشه حذف شود؟"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "برخی یادداشت‌ها حذف نشدند"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "یک یادداشت برگردانده نشد"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "پوشه ایجاد نشد"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "نام پوشه تغییر نکرد"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "پوشه حذف نشد"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "«{name}» باز نشد"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "این یک پروندهٔ متنی نیست."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "صدور یادداشت"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "صدور"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "یادداشت صادر نشد"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "درون‌برد یادداشت‌ها"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "متن"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "همهٔ یادداشت‌های «اخیراً حذف‌شده» برای همیشه حذف شوند؟"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "تاریخ ویرایش"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "مرتب‌سازی بر اساس"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "یادداشت‌های جدید"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "پوشهٔ پیش‌فرض"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "اگر پوشه‌ای انتخاب نشده باشد"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "آغاز با"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "این یک یادداشت نیست."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "فقط یادداشت‌های حذف‌شده را می‌توان برای همیشه حذف کرد."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "نمی‌توان این پوشه را حذف کرد."
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "جدیدترین یادداشت"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "یادداشت"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "یادداشتی نیست"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} یادداشت"
+msgstr[1] "{count} یادداشت"
+
+#~ msgid "Code"
+#~ msgstr "کد"

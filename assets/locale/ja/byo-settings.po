@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "キーがありません"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "「{name}」はテーブルではありません"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "「{new}」はすでにあります"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "「{domain}」はドメインの名前として使えません"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "設定用のフォルダーがありません"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "ファイルに誤りがあります：{mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "「{name}」は「{domain}」のキーの名前として使えません"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "「{key}」は「{domain}」のキーの名前として使えません"

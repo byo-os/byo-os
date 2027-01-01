@@ -48,7 +48,10 @@ pub struct TooMuch;
 
 fn name(prop: &Prop) -> &str {
     match prop {
-        Prop::Value { key, .. } | Prop::Boolean { key } | Prop::Remove { key } => key,
+        Prop::Value { key, .. }
+        | Prop::Boolean { key }
+        | Prop::Remove { key }
+        | Prop::Refer { key, .. } => key,
     }
 }
 

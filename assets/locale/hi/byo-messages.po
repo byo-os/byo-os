@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "संदेश इस डिवाइस पर सेव नहीं किया जा सका।"
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "यह डिवाइस अभी किसी खाते से कनेक्टेड नहीं है।"
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "इस समूह में अभी कोई और नहीं है।"
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "आप अब इस समूह में नहीं हैं।"
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "आपने {person} को ब्लॉक किया है।"
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} आपके संपर्कों में नहीं हैं।"
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "यह बातचीत मौजूद नहीं है।"
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "संदेश ख़ाली है।"
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "एक संदेश में {count} तक फ़ाइल हो सकती है।"
+msgstr[1] "एक संदेश में {count} तक फ़ाइलें हो सकती हैं।"
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "सिर्फ़ अपने संदेश बदले जा सकते हैं।"
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "यह संदेश अब मौजूद नहीं है।"
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "यह रिऐक्शन नहीं हो सकता।"
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "पुरानी बातचीत"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "उन्हें ब्लॉक किया गया है।"
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "वे अब आपके संपर्कों में नहीं हैं।"
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "“{device}” ने इसे स्वीकार नहीं किया।"
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "दूसरे डिवाइस ने इसे स्वीकार नहीं किया।"
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "इसे 30 दिन के अंदर नहीं पहुँचाया जा सका।"
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "संदेश बहुत लंबा है। इसके बजाय इसे फ़ाइल के रूप में भेजें।"
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "संदेश डिलीट किया गया"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} फ़ाइल"
+msgstr[1] "{count} फ़ाइलें"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "बातचीत नहीं बदली जा सकी: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "संदेशों में नहीं खोजा जा सका।"
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "“{device}” पर यह फ़ाइल अब उपलब्ध नहीं है।"
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "दूसरे डिवाइस पर यह फ़ाइल अब उपलब्ध नहीं है।"
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "{count} और पुराना संदेश"
+msgstr[1] "{count} और पुराने संदेश"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "चैट"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "जवाब दें"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "पढ़ा हुआ चिह्नित करें"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "“{name}” को नहीं पढ़ा जा सकता।"
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "“{name}” फ़ाइल नहीं है। फ़ोल्डर भेजने के लिए उन्हें कंप्रेस करें।"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "बिना नाम का डिवाइस"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "बिना नाम का व्यक्ति"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "बिना नाम का समूह"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "पूर्व सदस्य"

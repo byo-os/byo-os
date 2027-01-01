@@ -1,0 +1,473 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "포트는 숫자여야 합니다."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "메일"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "계정이 존재하지 않습니다."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "유효한 이메일 주소가 아닙니다."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "이 주소에 대한 서버를 찾을 수 없습니다."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "이 계정은 이미 추가되었습니다."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "암호를 입력하세요."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "디스크에 쓸 수 없습니다: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "계정의 일부 데이터를 삭제할 수 없습니다: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "전달된 메시지"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "보낸 사람"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "제목"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "받는 사람"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "참조"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} 작성:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{date}, {who} 작성:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "다른 앱을 연결하려면 먼저 제공업체 웹 사이트의 설정에서 IMAP을 켜야 합니다."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google에서는 일반 암호 대신 앱 비밀번호가 필요합니다. 생성하려면 2단계 인증이 필요합니다."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple에서는 일반 암호 대신 앱 암호가 필요합니다."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft는 등록된 앱만 허용하며 다른 앱의 암호는 허용하지 않습니다. 메일 앱은 등록되어 있지 않습니다."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo에서는 일반 암호 대신 앱 암호가 필요합니다. 계정 설정에서 생성하세요."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL에서는 일반 암호 대신 앱 암호가 필요합니다. 계정 설정에서 생성하세요."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail에서는 일반 암호 대신 앱 암호가 필요합니다. Fastmail 설정에서 생성하세요."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online에서는 이메일 앱용 별도 암호가 필요하며, 고객 센터에서 설정할 수 있습니다."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "다른 앱은 Proton Mail Bridge를 통해서만 연결할 수 있습니다. 이 컴퓨터에서 실행 중이면 표시되는 서버와 암호를 입력하세요."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "이 제공업체에서는 암호 로그인을 허용하지 않을 수 있습니다."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "‘{address}’ 주소는 유효한 이메일 주소가 아닙니다."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "받는 사람을 한 명 이상 입력하세요."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "첨부 파일은 총 50 MB를 초과할 수 없습니다."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "초안이 존재하지 않습니다."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "‘{file}’ 파일을 읽을 수 없습니다: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "서버에서 이 메시지를 확인하기 전에 연결이 끊어져 이미 전송되었을 수 있습니다. 다시 보내기 전에 보낸 편지함을 확인하거나 받는 사람에게 문의하세요."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "파일만 첨부할 수 있습니다."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} 서버는 포트 {port}에서 암호화를 제공하지 않습니다."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "서버에서 연결을 닫았습니다."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "암호 로그인을 허용하지 않습니다"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "폴더가 존재하지 않습니다."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "이 메시지가 더 이상 존재하지 않습니다."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "지정된 파일이 없습니다."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "파일이 존재하지 않습니다."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "경로는 슬래시로 시작해야 합니다."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "이 파일은 프로그램으로 실행될 수 있으므로 저장만 가능하며 열 수 없습니다."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "파일을 저장할 수 없습니다: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "읽음으로 표시"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "읽지 않음으로 표시"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "깃발 표시"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "깃발 제거"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "표시는 ‘seen’ 또는 ‘flagged’여야 합니다."
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "보관"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "정크로 이동"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "이동"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "계정 간에는 메시지를 이동할 수 없습니다."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "이 메시지는 이미 휴지통에 있습니다."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "휴지통과 정크만 비울 수 있습니다."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "실행 취소할 항목이 없습니다."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "검색할 텍스트가 지정되지 않았습니다."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "계정이 없습니다."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "이 메시지는 너무 커서 표시할 수 없습니다."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "지금은 서버에 연결할 수 없습니다."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "사용자 이름 또는 암호가 올바르지 않습니다."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "서버의 인증서를 신뢰할 수 없습니다."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "암호가 잠겨 있습니다."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "이 계정에 저장된 암호가 없습니다."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "이 메시지는 이동하는 중입니다."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "이 메시지가 더 이상 서버에 없습니다."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "서버에 ‘{name}’ 폴더를 생성할 수 없습니다: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(제목 없음)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "‘{subject}’ 다운로드 중"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "서버에서 변경할 수 없습니다"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "새 메시지 {count}개"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "답장"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "메시지를 보관할 수 없습니다"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "‘{subject}’ 보내는 중"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "서버 이름이 유효하지 않습니다."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "포트가 유효하지 않습니다."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "암호화하지 않으면 이 컴퓨터에 있는 서버만 사용할 수 있습니다."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "서버에서 사용자 이름 또는 암호를 거부했습니다: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "{server} 서버의 인증서를 신뢰할 수 없습니다: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "서버 응답: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "서버에서 예기치 않은 응답을 보냈습니다: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "서버가 응답하지 않습니다."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "서버에서 연결을 거부했습니다."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "인증서가 만료되었거나 이 컴퓨터의 시계가 잘못되었습니다"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "인증서가 아직 유효하지 않거나 이 컴퓨터의 시계가 잘못되었습니다"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "다른 서버의 인증서입니다"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "인증서가 해지되었습니다"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "이 컴퓨터에서 신뢰하는 기관이 서명하지 않았습니다. 누군가 연결을 가로채고 있을 수 있습니다"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "인증서가 유효하지 않습니다"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} 서버를 찾을 수 없습니다."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} 서버는 포트 {port}에서 암호화된 연결을 제공하지 않습니다."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "이 메시지는 너무 큽니다. 서버에서는 최대 {limit} MB의 메시지를 허용합니다."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "서버에서 주소의 특수 문자를 지원하지 않습니다."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "주소 중 하나가 유효하지 않습니다."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "받은 편지함"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "임시 보관함"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "보낸 편지함"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "보관함"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "정크"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "모든 메일"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "서버에서 폴더가 변경되었습니다."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "이 초안이 더 이상 존재하지 않습니다."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "보낼 때 사용할 계정이 없습니다."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "이 메시지를 이미 보내는 중입니다."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "이 메시지를 보내는 중입니다."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "‘{name}’ 파일을 첨부할 수 없습니다: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "이 메시지는 이미 전송되었습니다."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "‘{subject}’ 메시지를 보낼 수 없습니다"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "이 메시지를 작성한 계정이 더 이상 존재하지 않습니다."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "메시지를 보냈지만 보낸 편지함에 추가할 수 없습니다: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "이동"
+
+#~ msgid "Sent"
+#~ msgstr "보냄"

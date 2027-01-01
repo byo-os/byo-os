@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use byo::Prop;
 use byo_kit::out::{clean, flag, val};
 use byo_kit::props::get;
+use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 
 use crate::cx::{Cx, Device, Feature, Work, line};
@@ -154,9 +155,9 @@ impl Notifications {
                 .iter()
                 .any(|c| category.starts_with(c));
             let what = if is_message {
-                "New message"
+                tr!("New message")
             } else {
-                "New notification"
+                tr!("New notification")
             };
             let app = if app.is_empty() { cx.name(device) } else { app };
             props.extend([val("summary", app), val("body", what)]);

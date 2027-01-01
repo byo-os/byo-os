@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "Це не файл."
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "невідомий автор"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} — версії"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "Версії"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "Переглянути версії"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "Відновити копію"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "Відновити"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "Показано лише останню {count} версію."
+msgstr[1] "Показано лише останні {count} версії."
+msgstr[2] "Показано лише останні {count} версій."
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "Поточна версія"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "Не закомічено"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "Немає опису"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "Перейменовано з «{name}»"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state} (раніше «{name}»)"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "Вміст не змінено"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "Не вдалося показати зміни в цьому файлі."
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "У цій версії файл видалено."
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "Усі елементи в цій папці нові."
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "Зміни від останнього коміту"
+
+#. A noun: what was changed in a file
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "Зміни"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "Рядок {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "Ще {count} рядок не показано"
+msgstr[1] "Ще {count} рядки не показано"
+msgstr[2] "Ще {count} рядків не показано"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "Нічого не вибрано"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "Немає змін"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "Усі зміни в «{name}» закомічено."
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "Немає версій"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "«{name}» ще не закомічено."
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "Версії недоступні"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "За цей час файл змінився. Спробуйте ще раз."
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "У вас немає дозволу змінювати цю папку."
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "Цей диск лише для читання."
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "На диску недостатньо місця."
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "Папки більше не існує."
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Не вдалося зберегти файл: {error}"
+
+#. The state of a file that differs from the last version
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "Змінено"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "Не відстежується"
+
+#. The state of a file
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "Перейменовано"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Deleted"
+msgstr "Видалено"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Added"
+msgstr "Додано"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "Конфлікт"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "Цей елемент не перебуває під керуванням версіями."
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} не встановлено."
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "Потрібна версія {app} {version} або новіша."
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "Ця папка належить іншому користувачеві, тому Git їй не довіряє."
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "Історія версій завантажується задовго."
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "Ця версія завелика для показу."
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "Вміст цієї версії зберігається на сервері, а не на цьому комп’ютері."
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "Не вдалося прочитати історію версій."
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "Замінити «{name}» попередньою версією?"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "Поточну версію буде замінено: автор — {author}, дата — {day}. Незакомічені зміни поточної версії буде втрачено. Цю дію не можна відмінити."
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "Поточну версію буде замінено: автор — {author}, дата — {day}. Поточна залишиться в історії версій."
+
+#. The file is as it was in an older version
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "Відновлено"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "Збережено як «{name}»"
+
+#~ msgid "Deleted"
+#~ msgstr "Видалені"
+
+#~ msgid "Added"
+#~ msgstr "Додано"

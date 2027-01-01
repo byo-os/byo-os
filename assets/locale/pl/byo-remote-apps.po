@@ -1,0 +1,275 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "Dodaj komputer…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "Uruchom polecenie…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "Usuń komputer…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Komputer"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "Odśwież aplikacje"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "Zainstaluj program pomocniczy…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "Używaj powiązanych urządzeń w terminalach"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "Pełny ekran"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "Zdalne aplikacje"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "Dodaj komputer"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "Uruchom polecenie"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "Nie odpowiada"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Ponowne łączenie…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "Połączenie utracone"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "Nie można połączyć"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "Usługa zdalnych aplikacji nie jest uruchomiona"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "Brak komputerów"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "Dodaj komputer, aby używać jego aplikacji i plików przez SSH."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "Brak aplikacji"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "Widoczne są tylko aplikacje zgodne z BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "Powiązane urządzenie"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} ms"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "Połącz ponownie"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "Instalowanie programu pomocniczego…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "Program pomocniczy nie jest zainstalowany na tym komputerze"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "Program pomocniczy na tym komputerze ma inną wersję"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "Uaktualnij…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "Wyświetla listę tamtejszych aplikacji i utrzymuje je uruchomione, gdy połączenie jest utracone."
+
+#. A small program that runs on the other computer
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "Program pomocniczy"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "Otwarte aplikacje"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "Otwieranie…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "Połączenie utracone. Aplikacja nadal działa na drugim komputerze."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "Już nie działa"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "Otwórz ponownie"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "{count} inna aplikacja nie jest zgodna z BYO/OS."
+msgstr[1] "{count} inne aplikacje nie są zgodne z BYO/OS."
+msgstr[2] "{count} innych aplikacji nie jest zgodnych z BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "Aplikacje"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "Usuń z launchera"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "Dodaj do launchera"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "Opcjonalnie"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "Port"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "Urządzenia innych osób"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "Instalowanie programu pomocniczego"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "Brak połączenia z tym komputerem."
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "Już nie istnieje."
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "Żadna aplikacja nie otwiera tego elementu."
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "Usługa zdalnych aplikacji nie odpowiada."
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "Nie można zmienić launchera"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Nie można zainstalować programu pomocniczego na „{name}”"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "Nie można usunąć tego komputera"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "Nie można uruchomić polecenia"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "Nie można zmienić konfiguracji SSH"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "Nie można się rozłączyć"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "Nie można odświeżyć listy"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "Nie można pokazać plików"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "Uruchom polecenie na „{name}”"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "Poleceniem musi być aplikacja zgodna z BYO/OS. Kończy działanie, gdy połączenie zostanie utracone."
+
+#. A button that starts a program
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "Uruchom"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Usunąć „{name}”?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "Jego aplikacje zostaną też usunięte z launchera i Docka tego komputera. Na drugim komputerze nic się nie zmieni."
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "Zainstalować program pomocniczy na „{name}”?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper zostanie skopiowany do ~/.local/bin na tamtym komputerze. Wyświetla listę tamtejszych aplikacji i utrzymuje je uruchomione, gdy połączenie jest utracone. Jeśli dla jego systemu nie ma jeszcze programu, zostanie najpierw zbudowany."
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "Do ~/.ssh/config zostanie dodany jeden wiersz, aby polecenia takie jak „ssh laptop” działały w każdym terminalu. Urządzenia są uwzględniane, gdy raz się z nimi stąd połączysz."
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "Używać powiązanych urządzeń w terminalach?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "Nie można tego zatrzymać"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "Nie można otworzyć aplikacji"

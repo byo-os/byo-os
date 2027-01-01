@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
 
 use crate::engine::{self, Stop};
+use byo_kit::tr_later;
 
 /// A kind of files that is left out
 #[derive(Debug, PartialEq)]
@@ -41,7 +42,7 @@ const fn rule(
 pub static RULES: [Rule; 7] = [
     rule(
         "caches",
-        "Caches",
+        tr_later!("Caches"),
         false,
         &[
             ".cache",
@@ -55,25 +56,30 @@ pub static RULES: [Rule; 7] = [
             "**/.byo-restore-*",
         ],
     ),
-    rule("trash", "Trash", false, &[".local/share/Trash", ".Trash"]),
+    rule(
+        "trash",
+        tr_later!("Trash"),
+        false,
+        &[".local/share/Trash", ".Trash"],
+    ),
     Rule {
         has_tag: true,
         ..rule(
             "development",
-            "Build Files and Packages",
+            tr_later!("Build Files and Packages"),
             false,
             &["**/node_modules", "**/.venv", "**/__pycache__"],
         )
     },
     rule(
         "components",
-        "Downloaded Components",
+        tr_later!("Downloaded Components"),
         false,
         &[".local/share/byo"],
     ),
     rule(
         "games",
-        "Games From Steam",
+        tr_later!("Games From Steam"),
         true,
         &[
             ".local/share/Steam/steamapps",
@@ -83,7 +89,7 @@ pub static RULES: [Rule; 7] = [
     ),
     rule(
         "containers",
-        "Containers",
+        tr_later!("Containers"),
         true,
         &[
             ".local/share/containers",
@@ -94,7 +100,7 @@ pub static RULES: [Rule; 7] = [
     ),
     rule(
         "machines",
-        "Virtual Machines",
+        tr_later!("Virtual Machines"),
         true,
         &[
             ".local/share/byo-os/machines",

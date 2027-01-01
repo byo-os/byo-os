@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "Bidang Teks"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "Tombol"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "Penunjuk Lambat"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "Penunjuk Normal"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "Penunjuk Cepat"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "Pilih Perangkat"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "Tidak Ada Perangkat"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "Tambahkan perangkat untuk mengendalikannya dari sini."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Menyambungkan lagi…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "Sambungan lambat"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "Ketik atau dikte teks"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "Kiri"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "Bawah"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "Atas"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "Kanan"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "Sebelumnya"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "Putar atau Jeda"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "Berikutnya"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "Bisukan"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "Turunkan Volume"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "Naikkan Volume"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "Pilih Perangkat"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "Menunggu Izin dari “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "“{device}” Terkunci"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "Buka kuncinya untuk melanjutkan."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "“{device}” Tidak Mengizinkan Ini"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "Izinkan perangkat ini mengendalikannya di pengaturan di sana."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "Dihentikan di “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "Perangkat Lain Sedang Mengendalikan “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "Menunggu “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "Tidak Dapat Menyambung ke “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "Menyambungkan ke “{device}”…"

@@ -1,6 +1,7 @@
 //! What is seldom needed: lost and replaced devices, refusals, guest passes.
 
 use super::*;
+use byo_kit::{tr, tr_now};
 
 impl Pages {
     pub(crate) fn lose(&mut self, device: &str, what: &str) {
@@ -30,15 +31,17 @@ impl Pages {
         let Some((id, name)) = old else {
             return false;
         };
-        let title = format!("Replace “{name}” with this device?");
-        let text =
-            format!("“{name}” is no longer one of your devices. Files that are on it stay there.");
-        self.ask_first(Question::Replace(id), &title, &text, "Replace");
+        let title = tr!("Replace “{name}” with this device?", name);
+        let text = tr!(
+            "“{name}” is no longer one of your devices. Files that are on it stay there.",
+            name
+        );
+        self.ask_first(Question::Replace(id), &title, &text, tr!("Replace"));
         true
     }
 
     pub(crate) fn forget_refusal(&mut self, id: &str) {
-        let title = "Can’t change this";
+        let title = tr!("Can’t change this");
         self.ask(
             LINK,
             "forget-refusal",
@@ -54,16 +57,24 @@ impl Pages {
         };
         let name = self.model.device(&refusal.device).map(|d| &*d.name);
         let feature = features::find(&refusal.feature);
-        let title = format!("Allow “{}” to do this?", name.unwrap_or("Removed Device"));
-        let what = feature.map_or("This version doesn’t know what it wanted", |f| f.label);
-        let text = format!("“{what}”. If you’re asked again, you can decide each time.");
+        let title = tr!(
+            "Allow “{name}” to do this?",
+            name = name.unwrap_or(tr!("Removed Device"))
+        );
+        let what = feature.map_or(tr!("This version doesn’t know what it wanted"), |f| {
+            tr_now!(f.label)
+        });
+        let text = tr!(
+            "“{what}”. If you’re asked again, you can decide each time.",
+            what
+        );
         let mut alert = Alert::new(&title)
             .text(&text)
-            .button("again", "Ask Me Again");
+            .button("again", tr!("Ask Me Again"));
         // Nobody should allow for good what this version can't explain, or that isn't there any more.
         let is_known = name.is_some() && feature.is_some();
         if is_known {
-            alert = alert.button("yes", "Always Allow");
+            alert = alert.button("yes", tr!("Always Allow"));
         }
         let question = Question::Refused(
             refusal.id.clone(),
@@ -78,9 +89,11 @@ impl Pages {
         let Some(change) = self.model.changes.get(at) else {
             return false;
         };
-        let text = "Everything stays as it was before. If you didn’t change this yourself, someone else may be using one of your devices.";
+        let text = tr!(
+            "Everything stays as it was before. If you didn’t change this yourself, someone else may be using one of your devices."
+        );
         let question = Question::RefuseChange(change.id.clone());
-        self.ask_first(question, "Refuse this change?", text, "Refuse");
+        self.ask_first(question, tr!("Refuse this change?"), text, tr!("Refuse"));
         true
     }
 
@@ -118,7 +131,7 @@ impl Pages {
             LINK,
             "group-devices",
             &props,
-            Asked::Other("Can’t change what this group knows"),
+            Asked::Other(tr!("Can’t change what this group knows")),
         );
         true
     }

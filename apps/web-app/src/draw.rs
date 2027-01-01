@@ -5,6 +5,7 @@ use byo_kit::alert::Alert;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{device, share};
+use byo_kit::{tr, tr_later, trc_later};
 use byo_webview::address;
 
 use crate::app::{MAIN, WebApp, Window};
@@ -21,43 +22,44 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("browser", "Open in Browser", "Ctrl+Shift+O"),
-            ("share", share::LABEL, ""),
+            ("browser", tr_later!("Open in Browser"), "Ctrl+Shift+O"),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("remove", "Remove App…", ""),
+            ("remove", tr_later!("Remove App…"), ""),
             LINE,
-            ("close", "Close Window", "Ctrl+W"),
+            ("close", tr_later!("Close Window"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
             // What can be done with the text of a page is what `web-view` says, see `DESKTOP.md`.
-            ("find", "Find…", "Ctrl+F"),
-            ("find-next", "Find Next", "Ctrl+G"),
-            ("find-previous", "Find Previous", "Ctrl+Shift+G"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
+            ("find-next", tr_later!("Find Next"), "Ctrl+G"),
+            ("find-previous", tr_later!("Find Previous"), "Ctrl+Shift+G"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("start", "Home", "Alt+Home"),
-            ("back", "Back", "Alt+Left"),
-            ("forward", "Forward", "Alt+Right"),
-            ("reload", "Reload Page", "Ctrl+R"),
+            // Translators: The page that an app starts with
+            ("start", trc_later!("page", "Home"), "Alt+Home"),
+            ("back", tr_later!("Back"), "Alt+Left"),
+            ("forward", tr_later!("Forward"), "Alt+Right"),
+            ("reload", tr_later!("Reload Page"), "Ctrl+R"),
             LINE,
-            ("zoom-in", "Zoom In", "Ctrl++"),
-            ("zoom-out", "Zoom Out", "Ctrl+-"),
-            ("zoom-none", "Actual Size", "Ctrl+0"),
+            ("zoom-in", tr_later!("Zoom In"), "Ctrl++"),
+            ("zoom-out", tr_later!("Zoom Out"), "Ctrl+-"),
+            ("zoom-none", tr_later!("Actual Size"), "Ctrl+0"),
             LINE,
-            ("navigation", "Show Navigation Buttons", ""),
-            ("hide-title", "Hide Title Bar", ""),
+            ("navigation", tr_later!("Show Navigation Buttons"), ""),
+            ("hide-title", tr_later!("Hide Title Bar"), ""),
             LINE,
-            ("follow", "Open Other Websites Here", ""),
-            ("mute", "Mute", ""),
-            ("full", "Full Screen", "F11"),
+            ("follow", tr_later!("Open Other Websites Here"), ""),
+            ("mute", tr_later!("Mute"), ""),
+            ("full", tr_later!("Full Screen"), "F11"),
         ],
     ),
 ];
@@ -110,8 +112,7 @@ pub fn window(n: u64, app: &WebApp, new: &Window, size: (f64, f64), page: &mut P
     ];
     // What belongs to the main one is above it.
     window.extend((n != MAIN).then(|| val("parent", format!("w-{MAIN}"))));
-    let class =
-        "relative w-full h-full flex-col skin-window-content rounded-concentric overflow-clip";
+    let class = "relative w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip";
     let body = [val("class", class), val("events", "keydown")];
     page.put_with("app-window", &format!("w-{n}"), &window, |page| {
         page.put("view", &format!("body-{n}"), &body);
@@ -241,12 +242,17 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
             if has_row && !is_phone {
                 let (back, forward) = (window.can_back, window.can_forward);
                 let steps = [
-                    ("back", "Back", "sf:chevron.left fd:go-previous", back),
-                    ("forward", "Forward", "sf:chevron.right fd:go-next", forward),
+                    ("back", tr!("Back"), "sf:chevron.left fd:go-previous", back),
+                    (
+                        "forward",
+                        tr!("Forward"),
+                        "sf:chevron.right fd:go-next",
+                        forward,
+                    ),
                 ];
                 // Icons can't be seen on every color.
                 let is_solid = color.is_some();
-                let mut props = vec![val("label", "Back and Forward"), flag("separators")];
+                let mut props = vec![val("label", tr!("Back and Forward")), flag("separators")];
                 flag_if(&mut props, "solid", is_solid);
                 page.put_with("button-group", &format!("steps-{n}"), &props, |page| {
                     for (name, label, icon, is_on) in steps {
@@ -256,7 +262,7 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
                     }
                 });
                 let mut props = vec![
-                    val("label", "Reload"),
+                    val("label", tr!("Reload")),
                     val("icon", "sf:arrow.clockwise fd:view-refresh"),
                     val("variant", "bubble"),
                 ];
@@ -306,17 +312,17 @@ fn foot(n: u64, window: &Window) -> Part {
                 for (name, label, icon, is_on) in [
                     (
                         "back",
-                        "Back",
+                        tr!("Back"),
                         "sf:chevron.left fd:go-previous",
                         window.can_back,
                     ),
                     (
                         "forward",
-                        "Forward",
+                        tr!("Forward"),
                         "sf:chevron.right fd:go-next",
                         window.can_forward,
                     ),
-                    ("reload", "Reload", reload, true),
+                    ("reload", tr!("Reload"), reload, true),
                 ] {
                     let mut props = vec![val("label", label), val("icon", icon), flag("always")];
                     flag_if(&mut props, "disabled", !is_on);
@@ -335,7 +341,7 @@ fn find(n: u64, window: &Window, text: &str) -> Part {
             "w-full h-10 shrink-0 flex-row items-center gap-2 px-3 border-b border-line-faint";
         page.view(id, class, |page| {
             let props = [
-                val("placeholder", "Find in page"),
+                val("placeholder", tr!("Find in page")),
                 val("default-value", text),
                 val("spelling", "off"),
                 val("events", "input,change"),
@@ -343,15 +349,18 @@ fn find(n: u64, window: &Window, text: &str) -> Part {
             ];
             page.put("text-field", &format!("find-{n}"), &props);
             let count = match window.matches {
-                Some((_, 0)) => "Not found".to_owned(),
-                Some((at, total)) => format!("{} of {total}", at + 1),
+                Some((_, 0)) => tr!("Not found").to_owned(),
+                Some((at, total)) => tr!("{number} of {total}", number = at + 1, total),
                 None => String::new(),
             };
             page.text(&format!("found-{n}"), &count, "text-xs text-fg-muted");
-            for (name, label) in [("find-previous", "Previous"), ("find-next", "Next")] {
+            for (name, label) in [
+                ("find-previous", tr!("Previous")),
+                ("find-next", tr!("Next")),
+            ] {
                 page.put("button", &format!("do-{name}-{n}"), &[val("label", label)]);
             }
-            let props = [val("label", "Done"), val("variant", "ghost")];
+            let props = [val("label", tr!("Done")), val("variant", "ghost")];
             page.put("button", &format!("do-find-end-{n}"), &props);
         });
     })
@@ -365,14 +374,22 @@ fn outside(n: u64, app: &WebApp, url: &str, is_opened: bool) -> Part {
             let site = shorten(address::site(url), 40);
             let name = &app.app.name;
             let text = match is_opened {
-                true => format!("{site} isn’t part of {name}, so it was opened in the browser."),
-                false => format!("{name} continues at {site}, possibly to sign in."),
+                true => tr!(
+                    "{site} isn’t part of {name}, so it was opened in the browser.",
+                    site,
+                    name
+                ),
+                false => tr!(
+                    "{name} continues at {site}, possibly to sign in.",
+                    name,
+                    site
+                ),
             };
             let class = "flex-1 min-w-[160px] text-sm text-fg-muted";
             page.text(&format!("outside-text-{n}"), &text, class);
-            let props = [val("label", "Open Here")];
+            let props = [val("label", tr!("Open Here"))];
             page.put("button", &format!("do-here-{n}"), &props);
-            let props = [val("label", "Close"), val("variant", "ghost")];
+            let props = [val("label", tr!("Close")), val("variant", "ghost")];
             page.put("button", &format!("do-fine-{n}"), &props);
         });
     })
@@ -435,32 +452,37 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
     };
     let all = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}-{n}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}-{n}"), &line);
-                        continue;
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        if *name == "-" {
+                            let line = [val("type", "separator")];
+                            page.put("menu-item", &format!("line-{title}-{i}-{n}"), &line);
+                            continue;
+                        }
+                        let mut props = vec![val("label", *label)];
+                        let is_on = match *name {
+                            "navigation" => Some(app.wants_navigation()),
+                            "hide-title" => Some(app.wants_no_title()),
+                            "follow" => Some(app.follows),
+                            "mute" => Some(window.is_muted),
+                            "full" => Some(window.is_full),
+                            _ => None,
+                        };
+                        if let Some(is_on) = is_on {
+                            props.push(val("type", "checkbox"));
+                            flag_if(&mut props, "checked", is_on);
+                        }
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend(byo_kit::bar::standard(title, name));
+                        flag_if(&mut props, "disabled", !is_possible(name));
+                        page.put("menu-item", &format!("menu-{name}-{n}"), &props);
                     }
-                    let mut props = vec![val("label", *label)];
-                    let is_on = match *name {
-                        "navigation" => Some(app.wants_navigation()),
-                        "hide-title" => Some(app.wants_no_title()),
-                        "follow" => Some(app.follows),
-                        "mute" => Some(window.is_muted),
-                        "full" => Some(window.is_full),
-                        _ => None,
-                    };
-                    if let Some(is_on) = is_on {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    flag_if(&mut props, "disabled", !is_possible(name));
-                    page.put("menu-item", &format!("menu-{name}-{n}"), &props);
-                }
-            });
+                },
+            );
         })
     });
     all.collect()
@@ -469,14 +491,14 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
 /// Whether the website gets what is in files
 pub fn opening(app: &WebApp, launch: &Launch, page: &mut Page) {
     let name = &app.app.name;
-    let text = format!(
-        "{} gets a copy of what you open with this app.",
-        app.app.start.host()
+    let text = tr!(
+        "{site} gets a copy of what you open with this app.",
+        site = app.app.start.host()
     );
-    Alert::new(&format!("Open {} in “{name}”?", launch.title()))
+    Alert::new(&launch.question(name))
         .text(&text)
-        .check("Don’t ask again")
-        .button("open", "Open")
+        .check(tr!("Don’t ask again"))
+        .button("open", tr!("Open"))
         .cancel()
         .parent(&format!("w-{MAIN}"))
         .put("opening", page);
@@ -486,19 +508,23 @@ pub fn opening(app: &WebApp, launch: &Launch, page: &mut Page) {
 pub fn update(app: &WebApp, wish: &Wish, page: &mut Page) {
     let (name, host) = (&app.app.name, app.app.start.host());
     let title = match &wish.name {
-        Some(new) => format!("Rename “{name}” to “{new}”?"),
-        None => format!("Change the icon of “{name}”?"),
+        Some(new) => tr!("Rename “{name}” to “{new}”?", name, new),
+        None => tr!("Change the icon of “{name}”?", name),
     };
     let text = match (&wish.name, &wish.icon) {
-        (Some(_), Some(_)) => format!("{host} wants to change the name and icon of this app."),
-        (Some(_), None) => format!("{host} wants to change the name of this app."),
-        _ => format!("{host} has a new icon for this app."),
+        (Some(_), Some(_)) => tr!(
+            "{host} wants to change the name and icon of this app.",
+            host
+        ),
+        (Some(_), None) => tr!("{host} wants to change the name of this app.", host),
+        _ => tr!("{host} has a new icon for this app.", host),
     };
     Alert::new(&title)
         .text(&text)
-        .button("update", "Change")
+        // Translators: The verb, on a button
+        .button("update", tr!("Change"))
         // Enter shouldn't agree to it by accident.
-        .button("keep", "Don’t Change")
+        .button("keep", tr!("Don’t Change"))
         .with("default", "keep")
         .with("cancel", "keep")
         .parent(&format!("w-{MAIN}"))
@@ -514,14 +540,14 @@ pub fn failure(what: &str, why: &str, page: &mut Page) {
 
 /// The question whether it should be removed, and why that didn’t work before
 pub fn removal(app: &WebApp, error: Option<&str>, page: &mut Page) {
-    let text = error.unwrap_or(
+    let text = error.unwrap_or(tr!(
         "The website isn’t affected, and you can install the app again from the browser. Its data \
-         includes, for example, that you are signed in.",
-    );
-    Alert::new(&format!("Remove “{}”?", app.app.name))
+         includes, for example, that you are signed in."
+    ));
+    Alert::new(&tr!("Remove “{name}”?", name = app.app.name))
         .text(text)
-        .check("Also delete the app’s data")
-        .danger("remove", "Remove")
+        .check(tr!("Also delete the app’s data"))
+        .danger("remove", tr!("Remove"))
         .cancel()
         .parent(&format!("w-{MAIN}"))
         .put("removal", page);

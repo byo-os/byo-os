@@ -1,0 +1,471 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "قلم‌مو"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "قلم خوشنویسی"
+
+#. A thick pen to draw with
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "ماژیک"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "مداد شمعی"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "پاک کردن منو"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "تغییر اندازه…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "بزرگ‌نمایی"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "برش به اندازهٔ انتخاب"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "جابه‌جایی همه‌چیز"
+
+#. When moving a selection, its background is moved, too
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "مات"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "کنار گذاشتن رنگ ۲"
+
+#. Color 2 is left out when drawing
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "شفاف"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "پر کردن فقط این رنگ"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "رنگ‌های مشابه هم پر شوند"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "قلم…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} پیکسل"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "رنگ {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "جابه‌جایی رنگ‌ها"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} پیکسل"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "تغییرات «{name}» ذخیره شود؟"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "اگر تغییراتتان را ذخیره نکنید، از دست می‌روند."
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "برنامهٔ دیگری «{name}» را تغییر داده است"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "اگر نسخهٔ جدید را بارگذاری کنید، تغییراتتان از دست می‌روند."
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "می‌توانید نسخهٔ جدید را بارگذاری کنید یا نسخهٔ خود را نگه دارید."
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "می‌خواهید پرونده را با نسخهٔ خودتان جایگزین کنید؟"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "می‌خواهید آن را جایگزین کنید؟"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "«{name}» به نسخهٔ ذخیره‌شده برگردد؟"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "تغییراتی که پس از آخرین ذخیره داده‌اید از دست می‌روند."
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "نگه داشتن نسخهٔ من"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "بارگذاری نسخهٔ جدید"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "برگشت به نسخهٔ ذخیره‌شده"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "اندازهٔ بوم"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "تغییر اندازهٔ تصویر"
+
+#. The verb, on a button: change the size of the canvas
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "تغییر"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "تغییر اندازه"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "پهنا"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "ارتفاع"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "پیکسل"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "درصد"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "حفظ تناسب"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "پرونده دیگر وجود ندارد."
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "اجازهٔ دسترسی به این پرونده را ندارید."
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "دیسک پر است."
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "دیسک فقط‌خواندنی است."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "تصویری نیست که برنامهٔ نقاشی بتواند باز کند."
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "تصویر بیش از حد بزرگ است: {width} × {height} پیکسل."
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "تصویر آسیب دیده است."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "پرونده نیست."
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "پرونده بیش از حد بزرگ است."
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "تصویر به {format} تبدیل نشد: {error}."
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "تصویرها"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "جدید از بریده‌دان"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "باز کردن موارد اخیر"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "برگشت به نسخهٔ ذخیره‌شده"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "لغو انتخاب"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "تصویر"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "اندازهٔ بوم…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "چرخاندن ۱۸۰ درجه"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "قرینه کردن افقی"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "قرینه کردن عمودی"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "معکوس کردن رنگ‌ها"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "پس‌زمینهٔ شفاف"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "شبکهٔ پیکسلی"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "تصویری در بریده‌دان نیست."
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "نقاشی"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "بدون عنوان {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "در حال باز کردن «{name}»"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "«{name}» باز نشد"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "در حال ذخیرهٔ «{name}»"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "«{name}» ذخیره نشد"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "ذخیره با نام"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "در حال آماده‌سازی تصویر"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "تصویر هم‌رسانی نشد"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "تصویر"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "در حال رونوشت تصویر"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "در حال چسباندن تصویر"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "تصویر چسبانده نشد"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "پرونده باز نشد"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr "متوسط"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "High"
+msgstr "بالا"
+
+#. The best quality of a saved image
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "حداکثر"
+
+#. The activity, not a picture
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "ترسیم"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "صاف کردن لبه‌ها"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "وقتی خاموش باشد، هر پیکسل دقیقاً رنگ انتخابی شما را دارد"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "نمایش شبکهٔ پیکسلی"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "در ۶۰۰٪ و بالاتر"
+
+#. A heading above settings for how images are saved
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "ذخیره کردن"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "کیفیت JPEG"
+
+#. Only the edge of a shape is drawn. A noun
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "خط دور"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "توپر با خط دور"
+
+#. Shapes are filled and have no outline
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "توپر"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "انتخاب آزاد"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "انتخاب مستطیلی"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "پاک‌کن"
+
+#. The verb: a tool that fills an area with a color
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "پر کردن"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "برداشتن رنگ"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "ذره‌بین"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "مداد"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "ایربراش"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "متن"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "خط"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "منحنی"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "مستطیل"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "چندضلعی"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "بیضی"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "مستطیل گرد"
+
+#. Only areas of exactly the same color are filled
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "دقیق"
+
+#: apps/paint/src/tools.rs
+msgctxt "colors"
+msgid "Similar"
+msgstr "مشابه"
+
+#~ msgid "High"
+#~ msgstr "بالا"
+
+#~ msgid "Similar"
+#~ msgstr "مشابه"

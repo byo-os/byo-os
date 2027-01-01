@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/preview/src/lib.rs
+msgid "This file no longer exists"
+msgstr "यह फ़ाइल अब मौजूद नहीं है"
+
+#: services/preview/src/lib.rs
+msgid "You don’t have permission to open this file"
+msgstr "आपको यह फ़ाइल खोलने की अनुमति नहीं है"
+
+#: services/preview/src/lib.rs
+msgid "This file can’t be opened"
+msgstr "यह फ़ाइल नहीं खोली जा सकती"
+
+#: services/preview/src/lib.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} आइटम"
+msgstr[1] "{count} आइटम"
+
+#: services/preview/src/lib.rs
+msgid "Stored in the cloud. Open to download."
+msgstr "क्लाउड में रखी है। डाउनलोड करने के लिए खोलें।"
+
+#: services/preview/src/lib.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} बाइट"
+msgstr[1] "{count} बाइट"

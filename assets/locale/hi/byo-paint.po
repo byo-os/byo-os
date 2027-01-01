@@ -1,0 +1,471 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "ब्रश"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "कैलीग्राफ़ी पेन"
+
+#. A thick pen to draw with
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "मार्कर"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "क्रेयॉन"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "मेन्यू साफ़ करें"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "आकार बदलें…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "ज़ूम करें"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "चुने गए हिस्से तक क्रॉप करें"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "सब कुछ खिसकाएँ"
+
+#. When moving a selection, its background is moved, too
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "अपारदर्शी"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "रंग 2 छोड़ें"
+
+#. Color 2 is left out when drawing
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "पारदर्शी"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "सिर्फ़ यही रंग भरें"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "मिलते-जुलते रंग भी भरें"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "फ़ॉन्ट…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} px"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "रंग {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "रंग अदल-बदल करें"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} पिक्सेल"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "“{name}” में किए गए बदलाव सेव करें?"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "सेव न करने पर आपके बदलाव खो जाएँगे।"
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” को किसी दूसरे ऐप ने बदल दिया"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "नया संस्करण लोड करने पर आपके बदलाव खो जाएँगे।"
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "आप नया संस्करण लोड कर सकते हैं या अपना रख सकते हैं।"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "क्या आप फ़ाइल को अपने संस्करण से बदलना चाहते हैं?"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "क्या आप इसे बदलना चाहते हैं?"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "“{name}” को सेव किए गए संस्करण पर लौटाएँ?"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "पिछली बार सेव करने के बाद किए गए बदलाव खो जाएँगे।"
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "मेरा संस्करण रखें"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "नया संस्करण लोड करें"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "मूल रूप में लौटाएँ"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "कैनवस का आकार"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "इमेज का आकार बदलें"
+
+#. The verb, on a button: change the size of the canvas
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "बदलें"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "आकार बदलें"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "चौड़ाई"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "ऊँचाई"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "पिक्सेल"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "प्रतिशत"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "अनुपात बनाए रखें"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "फ़ाइल अब मौजूद नहीं है।"
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "आपको इस फ़ाइल को ऐक्सेस करने की अनुमति नहीं है।"
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "डिस्क भर गई है।"
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "डिस्क केवल पढ़ने योग्य है।"
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "यह ऐसी इमेज नहीं है जिसे “पेंट” ऐप खोल सके।"
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "इमेज बहुत बड़ी है: {width} × {height} पिक्सेल।"
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "इमेज ख़राब है।"
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "यह फ़ाइल नहीं है।"
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "फ़ाइल बहुत बड़ी है।"
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "इमेज को {format} में कन्वर्ट नहीं किया जा सका: {error}।"
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "क्लिपबोर्ड से नई"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "हालिया खोलें"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "सेव किए गए संस्करण पर लौटाएँ"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "चयन हटाएँ"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "इमेज"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "कैनवस का आकार…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "180° घुमाएँ"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "हॉरिज़ॉन्टल फ़्लिप करें"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "वर्टिकल फ़्लिप करें"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "रंग उलटें"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "पारदर्शी बैकग्राउंड"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "पिक्सेल ग्रिड"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "क्लिपबोर्ड में कोई इमेज नहीं है।"
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "पेंट"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "बिना शीर्षक {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "“{name}” खुल रहा है"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” को नहीं खोला जा सका"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "“{name}” को सेव किया जा रहा है"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” को सेव नहीं किया जा सका"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "इस रूप में सेव करें"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "इमेज तैयार हो रही है"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "इमेज शेयर नहीं की जा सकी"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "इमेज"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "इमेज कॉपी हो रही है"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "इमेज पेस्ट हो रही है"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "इमेज पेस्ट नहीं की जा सकी"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "फ़ाइल नहीं खोली जा सकी"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "High"
+msgstr "उच्च"
+
+#. The best quality of a saved image
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "अधिकतम"
+
+#. The activity, not a picture
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "ड्रॉइंग"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "चिकने किनारे"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "बंद होने पर हर पिक्सेल का रंग ठीक वही होता है जो आपने चुना"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "पिक्सेल ग्रिड दिखाएँ"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "600% और उससे ऊपर"
+
+#. A heading above settings for how images are saved
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "सेव करना"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "JPEG क्वालिटी"
+
+#. Only the edge of a shape is drawn. A noun
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "आउटलाइन"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "आउटलाइन के साथ भरा हुआ"
+
+#. Shapes are filled and have no outline
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "भरा हुआ"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "मुक्त आकार का चयन"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "आयताकार चयन"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "इरेज़र"
+
+#. The verb: a tool that fills an area with a color
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "भरें"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "रंग चुनें"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "मैग्निफ़ायर"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "पेंसिल"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "एयरब्रश"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "रेखा"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "वक्र"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "आयत"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "बहुभुज"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "दीर्घवृत्त"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "गोल कोनों वाला आयत"
+
+#. Only areas of exactly the same color are filled
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "सटीक"
+
+#: apps/paint/src/tools.rs
+msgctxt "colors"
+msgid "Similar"
+msgstr "मिलते-जुलते"
+
+#~ msgid "High"
+#~ msgstr "उच्च"
+
+#~ msgid "Similar"
+#~ msgstr "मिलते-जुलते शब्द"

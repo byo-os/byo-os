@@ -10,15 +10,17 @@ use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::objects::text;
+use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, has};
-use byo_kit::{formats, opening};
+use byo_kit::{tr, trn};
 
 use crate::links::{Got, Links, MOST_DAYS, MOST_USES, Phase, View, Wanted};
 use crate::names::line;
 use crate::outside::is_metered;
 use crate::send::{LONGEST_TEXT, LONGEST_URL};
 use crate::service::{After, DOMAIN, Extra, MAIN, id_of};
+use crate::words::What;
 
 const DAYS: u64 = 7;
 const USES: u32 = 20;
@@ -73,12 +75,10 @@ pub struct Desk<W: Work> {
 }
 
 /// What a link is about, such as `“Plan.pdf”`
-fn what(view: &View) -> String {
+fn what(view: &View) -> What {
     match &view.names[..] {
-        _ if view.ask => "Files for you".into(),
-        [] => "Text".into(),
-        [one] => format!("“{one}”"),
-        _ => formats::count(view.files, "item"),
+        [] => What::Text,
+        names => What::of(names, view.files as u64),
     }
 }
 
@@ -156,49 +156,59 @@ impl<W: Work> Desk<W> {
         if wanted.ask {
             (wanted.paths, wanted.text, wanted.url) = (Vec::new(), None, None);
         } else if wanted.paths.is_empty() && wanted.text.is_none() && wanted.url.is_none() {
-            return Err(("nothing", "There is nothing to send."));
+            return Err(("nothing", tr!("There is nothing to send.")));
         }
         if wanted.paths.iter().any(|p| !p.is_absolute()) {
-            return Err(("files", "These files aren’t on this computer."));
+            return Err(("files", tr!("These files aren’t on this computer.")));
         }
         let is_long = |text: &Option<String>, most| text.as_ref().is_some_and(|t| t.len() > most);
         if is_long(&wanted.text, LONGEST_TEXT) || is_long(&wanted.url, LONGEST_URL) {
-            return Err(("too-long", "The text is too long. Save it as a file first."));
+            return Err((
+                "too-long",
+                tr!("The text is too long. Save it as a file first."),
+            ));
         }
         if self.asked.len() >= QUESTIONS {
-            return Err(("busy", "Answer the other question first."));
+            return Err(("busy", tr!("Answer the other question first.")));
         }
         self.next += 1;
-        let days = formats::count(self.days as usize, "day");
         let alert = if wanted.ask {
-            let text = format!(
-                "Anyone with the link can send you files for {days}. They go to your folder for received files."
+            let text = trn!(
+                "Anyone with the link can send you files for {count} day. They go to your folder for received files.",
+                "Anyone with the link can send you files for {count} days. They go to your folder for received files.",
+                self.days
             );
-            Alert::new("Create a link for sending you files?")
+            Alert::new(tr!("Create a link for sending you files?"))
                 .text(&text)
                 .with("field", &wanted.note)
-                .with("placeholder", "What do you need?")
+                .with("placeholder", tr!("What do you need?"))
         } else {
             let name = |p: &PathBuf| line(&p.file_name().unwrap_or_default().to_string_lossy(), 60);
             let what = match &wanted.paths[..] {
-                [] => "this text".to_owned(),
-                [one] => format!("“{}”", name(one)),
-                some => formats::count(some.len(), "item"),
+                [] => What::Text,
+                [one] => What::One(name(one)),
+                some => What::Many(some.len() as u64),
             };
-            let times = formats::count(self.uses as usize, "time");
-            let mut text = format!("Anyone with the link can get it for {days}, up to {times}.");
+            let times = trn!("up to {count} time", "up to {count} times", self.uses);
+            // Translators: {times} is such as “up to 3 times”.
+            let mut text = trn!(
+                "Anyone with the link can get it for {count} day, {times}.",
+                "Anyone with the link can get it for {count} days, {times}.",
+                self.days,
+                times
+            );
             let size = |p: &PathBuf| {
                 std::fs::metadata(p).map_or(0, |m| if m.is_dir() { LARGE } else { m.len() })
             };
             if is_metered(tree) && wanted.paths.iter().map(size).sum::<u64>() >= LARGE {
-                text.push_str(" You’re using mobile data.");
+                text = format!("{text} {}", tr!("You’re using mobile data."));
             }
-            Alert::new(&format!("Create a link to {what}?")).text(&text)
+            Alert::new(&what.link()).text(&text)
         };
         let id = self.next.to_string();
         let alert = alert
-            .check("Only in this network")
-            .button("create", "Create Link")
+            .check(tr!("Only in this network"))
+            .button("create", tr!("Create Link"))
             .cancel()
             .with("only-people", "true");
         self.put(&format!("make-{id}"), alert);
@@ -223,8 +233,9 @@ impl<W: Work> Desk<W> {
         match self.work.create(wanted) {
             Some(id) => drop(self.made.insert(id)),
             None => {
-                let alert = Alert::new("The link couldn’t be created")
-                    .text("There are too many links. Stop sharing one of them first.");
+                let alert = Alert::new(tr!("The link couldn’t be created")).text(tr!(
+                    "There are too many links. Stop sharing one of them first."
+                ));
                 self.put("full", alert);
             }
         }
@@ -297,7 +308,14 @@ impl<W: Work> Desk<W> {
             &view.problem
         };
         let mut props = vec![
-            val("name", what(view)),
+            val(
+                "name",
+                match &view.names[..] {
+                    _ if view.ask => tr!("Files for you").to_owned(),
+                    [] => tr!("Text").to_owned(),
+                    _ => what(view).name(),
+                },
+            ),
             val("kind", if view.ask { "ask" } else { "send" }),
             val("state", state),
             val("until", view.until.to_string()),
@@ -327,10 +345,10 @@ impl<W: Work> Desk<W> {
         let status = if is_waiting {
             &*view.waits
         } else {
-            "Uploading for a link"
+            tr!("Uploading for a link")
         };
         let props = [
-            val("title", format!("Sending {}", what(view))),
+            val("title", what(view).sending()),
             val("status", status),
             val("state", if is_waiting { "waiting" } else { "running" }),
             val("icon", "sf:link fd:insert-link"),
@@ -347,54 +365,54 @@ impl<W: Work> Desk<W> {
         let id = format!("link-{}", view.id);
         if view.link.is_none() {
             let why = if view.problem.is_empty() {
-                "The link isn’t ready yet."
+                tr!("The link isn’t ready yet.")
             } else {
                 &view.problem
             };
             let title = match view.phase {
-                Phase::Failed => "The link couldn’t be created",
-                _ => "The link can’t be used right now",
+                Phase::Failed => tr!("The link couldn’t be created"),
+                _ => tr!("The link can’t be used right now"),
             };
             return self.put(&id, Alert::new(title).text(why));
         }
         let title = match view.ask {
-            true => "The link for sending you files is ready".to_owned(),
-            false if view.names.is_empty() => "The link to your text is ready".to_owned(),
-            false => format!("The link to {} is ready", what(view)),
+            true => tr!("The link for sending you files is ready").to_owned(),
+            false => what(view).link_is_ready(),
         };
         let mut text = match view.ask {
-            true => "Whoever has it can send you files with a browser.",
-            false => "Whoever has it can open it with a browser.",
+            true => tr!("Whoever has it can send you files with a browser."),
+            false => tr!("Whoever has it can open it with a browser."),
         }
         .to_owned();
         if view.is_near {
-            text.push_str(" It only works in this network, while this computer is on.");
+            let more = tr!("It only works in this network, while this computer is on.");
+            text = format!("{text} {more}");
         }
         let alert = Alert::new(&title)
             .text(&text)
-            .button("copy", "Copy Link")
-            .danger("stop", "Stop Sharing")
-            .button("cancel", "Close");
+            .button("copy", tr!("Copy Link"))
+            .danger("stop", tr!("Stop Sharing"))
+            .button("cancel", tr!("Close"));
         self.put(&id, alert);
     }
 
     fn arrived(&mut self, got: &Got) {
         let who = if got.from.is_empty() {
-            "Someone"
+            tr!("Someone")
         } else {
             &got.from
         };
         let id = format!("webnote-{}", got.id);
         let mut props = vec![
-            val("app", "File Transfer"),
+            val("app", tr!("File Transfer")),
             val("icon", "sf:arrow.down.circle fd:document-save"),
-            val("summary", "Files from your link"),
+            val("summary", tr!("Files from your link")),
             val("category", "transfer.complete"),
         ];
         if got.paths.is_empty() {
             props.push(val(
                 "body",
-                format!("{who} sent something that couldn’t be read."),
+                tr!("{name} sent something that couldn’t be read.", name = who),
             ));
         } else {
             let place = got.paths[0]
@@ -402,16 +420,13 @@ impl<W: Work> Desk<W> {
                 .and_then(|p| p.file_name())
                 .unwrap_or_default();
             let what = match &got.paths[..] {
-                [one] => format!(
-                    "“{}”",
-                    line(&one.file_name().unwrap_or_default().to_string_lossy(), 60)
-                ),
-                some => formats::count(some.len(), "item"),
+                [one] => What::One(line(
+                    &one.file_name().unwrap_or_default().to_string_lossy(),
+                    60,
+                )),
+                some => What::Many(some.len() as u64),
             };
-            props.push(val(
-                "body",
-                format!("{who} sent {what} to “{}”.", place.to_string_lossy()),
-            ));
+            props.push(val("body", what.came(who, &place.to_string_lossy())));
             props.push(flag("default"));
         }
         self.out.batch(|em| em.upsert("notification", &id, &props));
@@ -547,7 +562,7 @@ impl<W: Work> Extra for Desk<W> {
                 match (kind.as_str(), link) {
                     ("web-link", _) => {
                         if let Err((_, why)) = self.wanted(props, tree) {
-                            let alert = Alert::new("The link couldn’t be created").text(why);
+                            let alert = Alert::new(tr!("The link couldn’t be created")).text(why);
                             self.put("full", alert);
                         }
                     }
@@ -571,6 +586,13 @@ impl<W: Work> Extra for Desk<W> {
 
     fn look(&mut self, _: &ObjectTree, _: Instant) {
         self.show();
+    }
+
+    fn speak(&mut self) {
+        for known in self.known.values() {
+            self.show_one(&known.view);
+            self.show_task(&known.view, known.has_task);
+        }
     }
 }
 

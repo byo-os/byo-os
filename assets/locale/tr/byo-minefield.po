@@ -1,0 +1,131 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "Başlangıç"
+
+#. How difficult a game is, between Beginner and Expert
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "Orta"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "Uzman"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Oyun"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "Yeni Oyun"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "Soru İşaretleri"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "En İyi Süreler…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "Nasıl Oynanır"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "Mayın Tarlası"
+
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Level"
+msgstr "Düzey"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "En İyi Süreler"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "Özel Alan"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count} saniye. Adınızı girin."
+msgstr[1] "{level}: {count} saniye. Adınızı girin."
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "Yeni En İyi Süre"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "Adsız"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "Yükseklik"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "Genişlik"
+
+#. How many mines there are in the game
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "Mayınlar"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} saniye"
+msgstr[1] "{count} saniye"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "Mayın olmayan tüm hücreleri açın. Sayı, çevresindeki sekiz hücrede kaç mayın olduğunu gösterir. İlk hücre her zaman güvenlidir."
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "Açmak için bir hücreye basın. Mayın olduğunu düşündüğünüz bir hücreye bayrak koymak için sağ tıklayın, soru işareti veya boş için yeniden sağ tıklayın. İzleme dörtgeninde Ctrl veya ⌘ tuşunu basılı tutup tıklayın."
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "Bir sayının çevresinde o sayı kadar bayrak varsa çevresindeki diğer tüm hücreleri açmak için üzerinde iki fare düğmesine birden basın, orta tıklayın, Shift ile tıklayın veya çift tıklayın. Bayraklardan biri yanlışsa kaybedersiniz."
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "Dokunmatik ekranda bir hücreyi açmak için ona, çevresindeki hücreleri açmak için bir sayıya basın, bayrak koymak için hücreyi basılı tutun."
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "Soldaki sayaç henüz bayrak konmamış mayın sayısını, sağdaki ise geçen saniyeleri gösterir. Yeni bir oyun başlatmak için yüze basın."
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "Klavye: hareket etmek için ok tuşlarını kullanın. Bir hücreyi veya bir sayının çevresindeki tüm hücreleri açmak için Boşluk tuşuna veya Enter’a, bayrak koymak için F’ye, yeni bir oyun başlatmak için F2’ye basın."
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "Soru işaretleri"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "Emin olmadığınız hücreler için"
+
+#~ msgid "Level"
+#~ msgstr "Düzey"

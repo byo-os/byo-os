@@ -1,0 +1,808 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "添加位置…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "提供存储空间…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "保存备份密钥…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "选择密码…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "备份"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "立即备份"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "暂停一天"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "移除位置…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "历史记录"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "显示文件"
+
+#. Goes to the backup before this one
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "更早"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "更晚"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "恢复"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "恢复到…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "恢复所有文件…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "备份"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "添加位置"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "已备份的文件"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "来自其他人的备份"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "移除位置"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "正在备份…{progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "正在备份…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "备份失败"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "尚无备份"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "备份服务未运行"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "仍然备份"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "备份"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "查看文件以前的样子，并将其恢复。"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "较早的版本"
+
+#. There has been no backup yet
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "尚无"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "上次备份"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "已暂停至{time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "仅在你启动时"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "尽快"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "下次备份"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "最早的备份"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "你的文件"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free}/{total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "可用"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "你的设备可以打开备份。密钥也可以打开。"
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "只有这台电脑可以打开备份。如果丢失这台电脑，你需要使用密钥。"
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "备份密钥"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "其他用户或程序不允许访问这些文件。"
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "未备份的文件"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "它们是在那里被删除的，并非由这台电脑删除。"
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "消失的备份"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "必须由他人确认"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "立即允许"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "1 天后允许"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "3 天后允许"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "7 天后允许"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "14 天后允许"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "账户恢复之后"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "如果你丢失所有设备，用于恢复账户的新设备可以恢复这些备份。"
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "“{device}”想要读取这些备份"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "你的账户已在该设备上恢复。"
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "备份这台电脑"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "选择文件加密副本的保存位置。之后会自动进行。"
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "正在设置…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "磁盘"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "{free} 可用，共 {total}"
+
+#. A button that chooses this disk or device for backups
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "使用"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "不在这台电脑内的磁盘更安全。"
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "其他文件夹"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "离线"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "可用空间不足"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} 可用"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "正在检查…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}，{state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "安装 0.17 或更高版本。"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "备份到设备需要更新版本的 restic"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "从另一台电脑恢复"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "磁盘或文件夹"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "未知电脑"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "在“{device}”上，{size}，{time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "你可以请求在那里恢复备份。"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "你可以请求在那里恢复备份。这需要 {count} 天。"
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "从{time}起可用"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "你的一台设备已拒绝此操作。"
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "必须先有人在那里确认这台电脑。"
+
+#: apps/backup/src/draw.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "请求"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{size}，{count} 个文件"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "正在计算…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "已备份"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "个人文件夹"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "例如另一个磁盘上的文件夹"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "其他文件夹"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "同时备份"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "缓存、回收站以及可以重新下载或构建的内容绝不会备份。"
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "未备份"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "排除…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "你的其他设备或你信任的人可以将备份保存在这台电脑上。备份已加密，因此你无法读取。"
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "供他人使用的存储空间"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}”未连接。"
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "已使用 {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "更改大小…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "停止提供…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "尚无备份"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "未知设备"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}，上次在线：{time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "恢复已删除的项目…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "正在查找更早的版本…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "此文件夹没有其他版本"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "备份到“{name}”"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "备份"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "自定密码"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "会为你创建一个强密码。"
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "如果丢失这台电脑，可使用此密码打开备份。请将其保存在其他地方，不要向任何人展示。"
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "二维码"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "备份密钥"
+
+#. Label: the person who may store backups here
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "提供给"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "上限"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "这台电脑"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name}（{size} 可用）"
+
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr "位于"
+
+#. The verb: the button that lets others store backups here
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "提供"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "提供存储空间"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "密码："
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "仅包含在下方的代码中"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "如果你丢失电脑，可使用此页面打开其备份。"
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "在新电脑上，打开“备份”，选择“添加位置”，然后选择包含备份的磁盘或设备。接着输入此密码，或扫描代码。"
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "任何持有此页面和你的备份的人都可以读取你的文件。请妥善保管。"
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "我的设备"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "备份服务无响应。"
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "密码错误"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "此备份有密码"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "输入另一台电脑的备份密钥中的密码。"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "无法打开备份"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "无法设置备份"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "无法恢复文件"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "无法显示备份密钥"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "从现在起，它会用于你设置的所有备份。没有它，任何人都无法打开备份，因此请妥善保管。"
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "密码已设定"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "无法使用此密码"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "设备已离线。"
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "只能在该设备本机上更改。"
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "另一台设备的 BYO/OS 版本较旧。"
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "已连接设备的服务未运行。"
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "出现问题。请重试。"
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "{count} 个文件无需恢复。"
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "{count} 个文件已改用其他名称，因为存在同名但内容不同的文件。"
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "如需使用恢复的设置，请退出登录，然后重新登录。"
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "{count} 个文件无法恢复。"
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "已恢复 {count} 个文件"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "无法更改大小"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "输入至少 1 GB 的整数。"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "选取用于备份的文件夹"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "选取包含备份的磁盘或文件夹"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "排除文件夹"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "排除"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "添加文件夹"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "恢复到"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "无法使用此文件夹"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "选取这台电脑上的文件夹。"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "无法更改账户恢复之后的操作"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "保存备份密钥"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "无法打印备份密钥"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "无法保存备份密钥"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "已使用 {size}。输入新的大小（GB）。"
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "更改“{name}”的大小"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "大小（GB）"
+
+#. The verb, on a button
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "更改"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "停止储存你的设备的备份？"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "停止向“{name}”提供存储空间？"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "对方在这台电脑上的所有备份都会永久删除。"
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "删除备份"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "恢复“{name}”已删除的备份？"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "自{time}起删除的全部 {count} 个项目会恢复。这会占用更多空间，但没有其他影响。"
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "删除“{name}”的备份？"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "备份会永久删除。该设备可以重新开始新的备份。"
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "通常会为你生成一个强密码。如果你自行选择密码后忘记，任何人都无法打开备份。密码至少需要 12 个字符。"
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "为备份选择密码"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "选择"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "移除“{name}”？"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "不会删除任何内容。你可以稍后重新添加。"
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "之后不会再备份到此位置。已有的备份不会删除，但需要其密码才能打开。"
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "恢复“{name}”中的所有文件？"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "最新的备份会复制到个人文件夹。现有文件会保留，但设置会被备份中的设置替换。"
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "无法请求备份"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "无法拒绝"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "无法打开文件"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "自动备份"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "使用电池供电时备份"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "仅在电量高于 50% 时"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "使用可能产生费用的网络"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "上传速度"
+
+#. How fast backups may be uploaded
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "不限制"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"
+
+#~ msgid "Ask"
+#~ msgstr "询问"
