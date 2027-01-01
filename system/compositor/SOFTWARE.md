@@ -17,6 +17,8 @@ or `/dev/dxg`. On other systems, there always is one.
 
 They work with `--headless`, screenshots, `virtual-screen` and `screen-copy`, too.
 
+The compositor can also be built without any support for GPUs, and needs about half of the memory then, see [`MEMORY.md`](MEMORY.md).
+
 ## Composited or direct
 
 Usually, a view with opacity, a layer and so on has a picture of its own, which is then put into that of the screen. So it can have

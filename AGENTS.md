@@ -725,7 +725,9 @@ what is above 1. See [`system/compositor/COLOR.md`](system/compositor/COLOR.md).
 blur and reflections, `--software=direct` draws right into the picture of the screen without compositing, as desktops once did, and `--eink` is for
 paper with few colors. Reverse video is `backdrop-invert`
 for areas and `edges="inverted"` for lines. A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
-[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md).
+[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md). It can be built without the feature
+`gpu`, so types of Bevy's renderer come from `crate::gpu` there, and only what draws with a GPU may use it directly. How to keep components small is in
+[`MEMORY.md`](system/compositor/MEMORY.md).
 
 ### Several screens
 
