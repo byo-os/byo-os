@@ -3,3 +3,8 @@ name = "compositor"
 command = "byo-compositor"
 profile = "compositor"
 args = []
+
+[[process]]
+name = "app"
+command = "/app.sh"
+rules = ["allow make screen-settings", "allow observe screen"]

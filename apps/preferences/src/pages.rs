@@ -408,6 +408,8 @@ pub static SETTINGS: [Setting; 148] = [
     ("display", "neighbors-r", "One Keyboard and Pointer for All Devices", "mouse trackpad share control laptop computer next to edge arrangement"),
     ("display", "device-r", "Device", "use as phone desktop automatic mode tablet mobile touch"),
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
+    ("display", "display-mode-r", "Resolution", "display screen size pixels refresh rate hz mode"),
+    ("display", "display-depth-r", "Colors", "display screen color depth bits 16 256 palette"),
     ("display", "display-hdr-r", "High dynamic range", "hdr brighter than white xdr edr wide gamut colors videos"),
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Power mode", "speed low saving high performance balanced fast battery"),

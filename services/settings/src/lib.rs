@@ -522,6 +522,8 @@ impl Settings {
             props.extend(screen.cutout.map(|c| val("cutout", c.to_prop())));
             props.extend(screen.orientation.map(|o| val("orientation", o)));
             props.extend(screen.hdr.map(|h| val("hdr", h)));
+            props.extend(screen.mode.map(|m| val("mode", m)));
+            props.extend(screen.depth.map(|d| val("depth", d.to_string())));
             new.insert(format!("screen-{}", screen.name), props);
         }
         for id in self

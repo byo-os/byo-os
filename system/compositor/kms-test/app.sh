@@ -19,6 +19,7 @@ send '
   }
 '
 
+send '#observe screen'
 typed=
 tab=$(printf '\t')
 IFS=
@@ -32,6 +33,13 @@ while read -r line; do
       echo "key $key" >&2
       case $key in
         ?) typed=$typed$key && send "@text typed content=\"$typed\"" ;;
+        # What settings would say. The screen is the last one that was heard of.
+        F5) send "+screen-settings s name=$screen mode=640x480" ;;
+        F6) send "+screen-settings s name=$screen depth=16" ;;
+        F7) send "+screen-settings s name=$screen mode=800x600 depth=8" ;;
+        F8) send "+screen-settings s name=$screen mode=1x1 depth=3" ;;
+        F9) send "+screen-settings s name=$screen" ;;
+        F10) send "+screen-settings s name=$screen orientation=portrait" ;;
         Enter) send '@view area class="flex-1 w-full bg-amber-200 rounded-lg p-4"' ;;
       esac
       ;;
@@ -44,7 +52,11 @@ while read -r line; do
       ;;
   esac
   case $line in
-    *'+screen '*) echo "screen ${line#*'+screen '}" >&2 ;;
+    *'+screen '*)
+      screen=${line#*'+screen compositor:'}
+      screen=${screen%% *}
+      echo "screen ${line#*'+screen '}" >&2
+      ;;
   esac
 done
 echo "end$tab" >&2

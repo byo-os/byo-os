@@ -343,6 +343,26 @@ def everything(machine, by=12):
     crash(machine)
 
 
+def modes(machine):
+    """Other sizes while it runs, and back. What isn't possible changes nothing."""
+    machine.wait_for("byo-test:")
+    first = machine.until("app", shows_app)
+    at = machine.length()
+    machine.keys("f5")
+    machine.until("small", lambda p: p.width == 640 and shows_app(p))
+    machine.wait_for(r"screen .* width=640 height=480 .*mode=640x480", 20, at)
+    machine.keys("a")
+    machine.wait_for("key a", 20, at)
+    at = machine.length()
+    machine.keys("f8")
+    machine.wait_for("stays as it is", 20, at)
+    machine.until("the-same", lambda p: p.width == 640 and shows_app(p))
+    machine.keys("f9")
+    machine.until("large-again", lambda p: p.width == first.width and shows_app(p))
+    machine.keys("f10")
+    machine.until("turned", lambda p: close(p.mean(1 - 110 / p.width, 0.1), (239, 68, 68)) or close(p.mean(110 / p.width, 0.9), (239, 68, 68)))
+
+
 def seatd(machine):
     machine.wait_for("seatd started")
     everything(machine)
@@ -355,6 +375,10 @@ TESTS = {
     "cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrus psmouse", everything),
     "virtio": (["-device", "virtio-vga", *USB], ["--kms"], "virtio-gpu hid-generic usbhid xhci-pci", everything),
     "fbdev-vesa": (["-device", "VGA"], ["--kms=/dev/fb0"], "bochs psmouse", everything),
+    "modes": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes),
+    "modes-virtio": (["-device", "virtio-vga"], ["--kms"], "virtio-gpu psmouse", modes),
+    "modes-flips": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes, "byo.env=BYO_KMS_COPIES=0"),
+    "flips": (["-device", "VGA"], ["--kms"], "bochs psmouse", everything, "byo.env=BYO_KMS_COPIES=0"),
     "seatd": (["-device", "VGA"], ["--kms"], "bochs psmouse", seatd, "byo.seatd=1"),
 }
 
