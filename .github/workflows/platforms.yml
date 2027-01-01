@@ -172,7 +172,7 @@ jobs:
           path: shots
 
   android:
-    if: ${{ inputs.only == 'android' }}
+    if: ${{ !inputs.only || inputs.only == 'android' }}
     runs-on: ubuntu-24.04
     env:
       # Those for tests (`atd`) are smaller, but draw nothing that one could take pictures of.
