@@ -11,6 +11,7 @@ mod select;
 mod slider;
 mod source_item;
 mod stepper;
+mod text_frame;
 mod tool;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -323,13 +324,17 @@ fn kind(name: &str) -> Option<Kind> {
         "slider" => kind!(slider),
         "source-item" => kind!(source_item),
         "stepper" => kind!(stepper),
+        "text-frame" => kind!(text_frame),
         _ => None,
     }
 }
 
 /// Whether the app can have anything in it. Pointers go to the engine then, as if we had drawn it.
 pub fn is_container(name: &str) -> bool {
-    matches!(name, "toolbar" | "button-group" | "source-item")
+    matches!(
+        name,
+        "toolbar" | "button-group" | "source-item" | "text-frame"
+    )
 }
 
 /// For those with only one part
@@ -362,6 +367,7 @@ const NEEDED: &[(&str, &Needed)] = &[
         "source-item",
         &[(Class::TreeView, 1, 3), (Class::TreeView, 2, 2)],
     ),
+    ("text-frame", &[(Class::Edit, 6, 1)]),
 ];
 
 /// The names of those that Windows can draw here

@@ -12,7 +12,7 @@
 #include <cmath>
 
 const char *const Widget::TYPES = "window button checkbox radio-group segmented select slider stepper progress-bar "
-                                  "toolbar button-group source-item";
+                                  "toolbar button-group source-item text-frame";
 
 namespace {
 
@@ -42,6 +42,7 @@ std::unique_ptr<Widget> Widget::make(const WidgetLook &look, NodeId id, WidgetHo
         {QStringLiteral("slider"), makeSlider},
         {QStringLiteral("stepper"), makeStepper},
         {QStringLiteral("progress-bar"), makeProgressBar},
+        {QStringLiteral("text-frame"), makeTextFrame},
     };
     const Make make = all.value(kindOf(look), nullptr);
     if (!make) {

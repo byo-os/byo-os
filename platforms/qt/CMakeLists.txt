@@ -36,6 +36,7 @@ add_executable(byo-qt
     src/window.cpp
     src/widgets/button.cpp
     src/widgets/checkbox.cpp
+    src/widgets/frame.cpp
     src/widgets/options.cpp
     src/widgets/progress.cpp
     src/widgets/select.cpp

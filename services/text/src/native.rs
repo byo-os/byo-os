@@ -12,6 +12,9 @@
 //! - Messages for the field, such as `.focus` and `.select`, go on to it.
 //!
 //! Fields with `rich` text are always drawn here.
+//!
+//! Without that, there can still be a `text-frame` in `types`: what the platform has around its fields, as the first child of the
+//! field, behind the text. All else is as in our look.
 
 use std::io::{self, Write};
 
@@ -23,6 +26,9 @@ use crate::{flag, prop};
 
 /// The type of the element, and what it is called in `types` of `native-widgets`
 pub const PART: &str = "text-edit";
+
+/// The widget that is what a field of the platform looks like without its text
+pub const FRAME: &str = "text-frame";
 
 /// What the element was last told, or has told us
 #[derive(Default)]
@@ -57,6 +63,49 @@ impl Field {
             _ => em.destroy("view", &part("line"))?,
         }
         self.expand(em)
+    }
+
+    /// Whether what is around the text is from the platform. A document that fills a window has nothing around it.
+    pub fn is_framed(&self) -> bool {
+        self.has_frame && prop(&self.props, "variant") != Some("plain")
+    }
+
+    /// The classes of a field with such a frame, which has all colors and edges
+    pub fn framed_class(&self, class: &str) -> String {
+        let space = self.space();
+        let own = match prop(&self.props, "variant") {
+            _ if self.editor.is_multiline => "flex-col shrink-0 w-full overflow-clip".to_owned(),
+            Some("inline") => "flex items-center w-full h-6 px-1".to_owned(),
+            Some("bubble") => format!("flex items-center w-full h-tool px-field {space}"),
+            _ => format!("flex items-center w-full h-control px-field {space}"),
+        };
+        format!("relative {own} inside-fg-normal {class}")
+    }
+
+    pub fn draw_frame<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if !self.is_framed() {
+            return Ok(());
+        }
+        let flags = [
+            ("focused", !self.seats().is_empty()),
+            ("disabled", self.is_disabled()),
+            ("read-only", flag(&self.props, "read-only")),
+            ("multiline", self.editor.is_multiline),
+            ("search", self.is_search()),
+        ];
+        let mut props = vec![
+            Prop::val("widget", FRAME),
+            Prop::val("class", "absolute inset-0 pointer-events-none"),
+        ];
+        let variant = prop(&self.props, "variant");
+        props.extend(variant.map(|v| Prop::val("variant", v)));
+        props.extend(
+            flags
+                .iter()
+                .filter(|(_, is)| *is)
+                .map(|(name, _)| Prop::flag(*name)),
+        );
+        em.upsert("native", &format!("{}-frame", self.prefix), &props)
     }
 
     pub fn is_native(&self) -> bool {

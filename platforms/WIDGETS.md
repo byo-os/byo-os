@@ -46,7 +46,7 @@ The props say what is on it. After an event, the daemon changes them, or it asks
 1. The widget may show what someone has chosen at once.
 2. The next `+` or `@` for it counts, whatever it says.
 3. If none comes within a second after the `!ack`, it shows again what the props say.
-4. While someone drags or types, `value` waits until they let go. In text, see [there](#text-fields).
+4. While someone drags, `value` waits until they let go.
 
 A change of props never causes an event.
 
@@ -192,19 +192,23 @@ Each direct child of one of the following is an *island*, with `slot=<name>` tha
 | `list-view` | `count`, `selected` (ranges such as `0-2 5`), `multiple`, `item-size` | the items that there are, with their number as `slot` | `!range from= to=`: which ones are needed. `!select selected=`, `!open item=` |
 | `scroll-view` | `direction`, `scroll-x`, `scroll-y`, `refreshing` | `content` | `!scroll scroll-x= scroll-y=`, `!refresh` |
 
-### Text fields
+### The frame of a text field
 
-`text-field` is planned, too, and will be from the text daemon. It has no islands.
+If `text-frame` is in `types`, the text daemon draws the text of its fields, and the platform what is around it:
 
-| Props | Events |
-|---|---|
-| `value`, `placeholder`, `purpose` (`password`: nobody can read it, and it is neither copied nor kept. `search`), `selection="3-6"` in characters, `read-only`, `enter`, `capitals`, `spelling`. With `multiline`: `rows`, `submit`, `tabs` | `!input value=` with every change, `!change value=` when someone is done, with the flag `entered` if that was with Enter, `!selection from= to= caret=` |
+```
++view app_-name-root class="relative flex items-center w-full h-control px-field …" focusable … {
+  +native app_-name-frame widget=text-frame class="absolute inset-0 pointer-events-none" focused
+  +view app_-name-line … { … }
+}
+```
 
-Only here, the widget knows more than the props: a `value` that it has sent itself since the last `!ack` is old, and doesn't change what is in it. Any other one does. Unfinished text of an input method isn't sent.
+Its flags are `focused`, `disabled`, `read-only`, `multiline` and `search`, and `variant` is `bubble` in a toolbar, or `inline` if it takes the place of a name while someone changes that. It has no events, gets no pointers, and
+says nothing to screen readers. How high fields are, and how far their text is from the edge, is in `look.toml` (`field-padding`). A field with `variant=plain` has no frame.
 
 ### Text without its frame
 
-`text-edit` can be in `types`, too, but isn't a `widget`: it is an object of its own, for browsers, where only an `<input>` gets the keyboard of a phone, autofill and input methods.
+The opposite is `text-edit`. It can be in `types`, too, but isn't a `widget`: it is an object of its own, for browsers, where only an `<input>` gets the keyboard of a phone, autofill and input methods.
 The text daemon still draws the frame of a `text-field`, its label and its buttons, and there is one of these where the text would be. Those with `rich` are drawn as always.
 
 ```

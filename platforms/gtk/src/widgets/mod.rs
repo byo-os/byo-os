@@ -9,6 +9,7 @@ mod select;
 mod slider;
 mod source_item;
 mod stepper;
+mod text_frame;
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -25,7 +26,7 @@ use crate::inbox;
 pub use bars::{note, settle};
 
 /// All that this host has, for `types`
-pub const TYPES: [&str; 14] = [
+pub const TYPES: [&str; 15] = [
     "window",
     "menu-button",
     "button",
@@ -40,6 +41,7 @@ pub const TYPES: [&str; 14] = [
     "toolbar",
     "button-group",
     "source-item",
+    "text-frame",
 ];
 
 /// Sizes that Adwaita has no classes for, and what it only does for its own containers
@@ -63,6 +65,7 @@ button.osd.byo-tool { min-width: 24px; min-height: 24px; }
 .linked button.byo-first:dir(ltr), .linked button.byo-last:dir(rtl) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .byo-row, .byo-row > row { min-height: 0; margin: 0; padding: 0; }
 .byo-row > row.byo-over { box-shadow: inset 0 0 0 2px @accent_bg_color; }
+entry.byo-frame { min-width: 0; min-height: 0; padding: 0; }
 .byo-badge { min-width: 8px; padding: 1px 5px; border-radius: 9999px; background-color: @accent_bg_color; color: @accent_fg_color; }
 ";
 
@@ -225,6 +228,7 @@ fn make(node: NodeId, name: &str) -> Option<Native> {
         "progress-bar" => Box::new(progress::Progress::new()),
         "button-group" => Box::new(bars::Group::new()),
         "source-item" => Box::new(source_item::SourceItem::new()),
+        "text-frame" => Box::new(text_frame::TextFrame::new()),
         _ => {
             eprintln!("byo-host-gtk: there is no widget {name}");
             return None;
@@ -286,6 +290,22 @@ pub fn show_rings() {
     let all: Vec<_> = NATIVES.with_borrow(|all| all.values().cloned().collect());
     for native in all {
         native.show_ring();
+    }
+    // It gives the focus to the first button of a new window, and to whatever is pressed.
+    for window in gtk::Window::list_toplevels() {
+        let window = window.downcast::<gtk::Window>().ok();
+        let focus = window.as_ref().and_then(gtk::prelude::GtkWindowExt::focus);
+        let is_ours = |f: &gtk::Widget| {
+            let has_ring = |n: &Rc<Native>| n.has_focus.get() && f.is_ancestor(&n.widget);
+            f.ancestor(gtk::Popover::static_type()).is_some()
+                || NATIVES.with_borrow(|all| {
+                    all.values()
+                        .any(|n| has_ring(n) || n.has_focus.get() && *f == n.widget)
+                })
+        };
+        if let Some(window) = window.filter(|_| focus.is_some_and(|f| !is_ours(&f))) {
+            gtk::prelude::GtkWindowExt::set_focus(&window, None::<&gtk::Widget>);
+        }
     }
 }
 

@@ -1053,6 +1053,37 @@ fn long_texts_with_styles() {
 }
 
 #[test]
+fn the_platform_can_draw_the_frame() {
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+    t.send("+native-widgets c:w types=text-frame");
+    let out = t.send("?expand 0 app:f kind=text-field value=ab purpose=search disabled");
+    has(
+        &out,
+        "+native app_-f-frame widget=text-frame class=\"absolute inset-0 pointer-events-none\" disabled search",
+    );
+    has(&out, "+view app_-f-line");
+    has_not(&out, "skin-field ");
+    t.send("?expand 1 app:f kind=text-field value=ab");
+    has(&t.send("!focus 0 app_-f-root seat=c:s"), "focused");
+    has_not(&t.send("!blur 0 app_-f-root seat=c:s"), "focused");
+    // A document has none.
+    let out = t.send("?expand 2 app:g kind=text-field multiline variant=plain");
+    has_not(&out, "text-frame");
+    let out = t.send("-native-widgets c:w");
+    has(&out, "-native app_-f-frame");
+    has(&out, "skin-field");
+    has_not(&out, "app_-g-frame");
+    // It is behind the text, also if it comes later.
+    let out = t.send("+native-widgets c:w types=text-frame");
+    let (frame, line) = (
+        out.find("+native app_-f-frame"),
+        out.find("+view app_-f-line"),
+    );
+    assert!(frame.is_some() && frame < line, "{out}");
+}
+
+#[test]
 fn whoever_shows_a_field_can_edit_its_text() {
     let output = Output::default();
     let mut t = Test(Daemon::new(output.clone(), "text".into()), output);

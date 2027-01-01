@@ -48,6 +48,7 @@ impl Is {
         Some(match widget.name.as_str() {
             "toolbar" => Self::Toolbar,
             "button-group" if !has_name => return None,
+            "text-frame" => return None,
             "source-item" if props.has("heading") && !can_close(props) => {
                 return has_name.then_some(Self::Heading);
             }

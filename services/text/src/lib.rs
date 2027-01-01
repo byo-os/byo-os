@@ -615,8 +615,18 @@ impl Daemon {
     /// Fields are drawn in another way if there is a compositor that edits text now, or none any more.
     fn set_native(&mut self) -> io::Result<()> {
         let is_native = self.platform.has(native::PART);
+        let has_frame = self.platform.has(native::FRAME);
         for field in self.fields.values_mut() {
-            Emitter::new(&mut self.out).frame(|em| field.set_native(em, is_native))?;
+            Emitter::new(&mut self.out).frame(|em| {
+                if field.has_frame != has_frame {
+                    if field.is_framed() {
+                        em.destroy("native", &format!("{}-frame", field.prefix))?;
+                    }
+                    field.has_frame = has_frame;
+                    field.expand(em)?;
+                }
+                field.set_native(em, is_native)
+            })?;
         }
         Ok(())
     }
@@ -656,6 +666,7 @@ impl Daemon {
         if self.platform.has(native::PART) && field.native.is_none() {
             field.native = Some(Default::default());
         }
+        field.has_frame = self.platform.has(native::FRAME);
         field.set_props(props);
         field.set_keys(self.keys);
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))?;

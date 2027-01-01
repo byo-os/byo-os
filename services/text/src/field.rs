@@ -129,6 +129,8 @@ pub struct Field {
     has_sign: bool,
     /// Whoever shows it edits the text, see `native.rs`.
     pub native: Option<Shown>,
+    /// The platform draws what is around the text, see `native.rs`.
+    pub has_frame: bool,
     pub prefix: String,
     pub editor: Editor,
     pub props: Vec<Prop>,
@@ -191,6 +193,7 @@ impl Field {
             search: None,
             has_sign: false,
             native: None,
+            has_frame: false,
             prefix: id_prefix(id),
             committed: editor.snapshot(),
             value: prop(props, "value").map(str::to_owned),
@@ -852,6 +855,11 @@ impl Field {
 
     fn root_class(&self) -> String {
         let has_focus = !self.seats.is_empty();
+        let class = prop(&self.props, "class").unwrap_or_default();
+        let variant = prop(&self.props, "variant");
+        if self.is_framed() {
+            return self.framed_class(class);
+        }
         let focus = if has_focus { "skin-field-focus" } else { "" };
         // Themes can have others for searching, on top of the usual ones.
         let search = match (self.is_search(), has_focus) {
@@ -863,8 +871,6 @@ impl Field {
             true => "skin-field-disabled",
             false => "",
         };
-        let class = prop(&self.props, "class").unwrap_or_default();
-        let variant = prop(&self.props, "variant");
         if self.editor.is_multiline {
             // For one that is all that there is in a window, or a part of it
             return match variant {
@@ -900,7 +906,7 @@ impl Field {
     }
 
     /// The space for the sign, if there is one
-    fn space(&self) -> &'static str {
+    pub fn space(&self) -> &'static str {
         match self.search.filter(|_| self.is_search()) {
             Some(SearchSign::Left) => "pl-6.5",
             Some(SearchSign::Right) => "pr-6.5",
@@ -926,8 +932,13 @@ impl Field {
     }
 
     fn line_class(&self) -> String {
+        // The frame has its own way to say that.
+        let faint = match self.is_framed() && self.is_disabled() {
+            true => "skin-field-disabled",
+            false => "",
+        };
         if !self.editor.is_multiline {
-            return "flex items-center w-full h-full overflow-x-scroll".into();
+            return format!("flex items-center w-full h-full overflow-x-scroll {faint}");
         }
         let around = match prop(&self.props, "variant") {
             // One that grows with what is in it is in a box with other things. Others fill a window.
@@ -940,7 +951,7 @@ impl Field {
             true => "items-start min-w-full",
             false => "w-full",
         };
-        format!("flex-col self-start shrink-0 min-h-full {shape} {around}")
+        format!("flex-col self-start shrink-0 min-h-full {shape} {around} {faint}")
     }
 
     /// What several lines are in, which scrolls them, with the scroll bars that people have
@@ -980,7 +991,7 @@ impl Field {
         )
     }
 
-    fn is_disabled(&self) -> bool {
+    pub fn is_disabled(&self) -> bool {
         flag(&self.props, "disabled")
     }
 
@@ -1019,6 +1030,7 @@ impl Field {
             .flatten()
             .collect::<Vec<_>>(),
             |em| {
+                self.draw_frame(em)?;
                 let class = [Prop::val("class", self.line_class())];
                 if is_native {
                     self.draw_native(em, true)?;
@@ -1047,12 +1059,14 @@ impl Field {
         let class = Prop::val("class", self.root_class());
         if self.is_native() {
             return em.patch_with("view", &root, &[class], |em| {
+                self.draw_frame(em)?;
                 self.draw_search_sign(em)?;
                 self.draw_native(em, false)
             });
         }
         let autofocus = self.autofocus().unwrap_or(Prop::remove("autofocus"));
         em.patch_with("view", &root, &[class, autofocus], |em| {
+            self.draw_frame(em)?;
             self.draw_search_sign(em)?;
             self.status(em)
         })?;
