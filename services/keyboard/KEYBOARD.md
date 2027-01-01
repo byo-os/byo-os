@@ -86,7 +86,7 @@ focus. While a field for passwords has it, the keys here don't look pressed eith
 
 Holding a letter or a sign offers what is similar, those of the language first. The one that was held is right below the finger, so lifting it types that.
 
-Sentences begin with a capital letter in fields for text (`capitals`). To know where that is, it asks for 200 characters around the caret
+Sentences begin with a capital letter in fields for text (`capitals`), or all words or letters if the field says that. To know where that is, it asks for 200 characters around the caret
 (`?text-context`), after someone has typed and each second, as nobody tells when the caret moves. Fields that don't answer, such as terminals, get exactly
 what is pressed.
 

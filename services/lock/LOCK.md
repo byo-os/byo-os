@@ -27,7 +27,7 @@ code, a key to touch and so on, or for several of these. If there is no PAM, it 
 
 One sees a large clock until someone swipes up, or taps. Then there are keys, which `byo-lock` draws itself
 ([`phone.rs`](src/phone.rs)), as nothing else can be in front of a lock, not even [`byo-keyboard`](../keyboard/KEYBOARD.md). It has the same
-layouts, from the setting `layouts` in the domain `keyboard`, and 🌐 for the next one. What is typed there never leaves this program, but for PAM.
+layouts, from the setting `layouts` in the domain `keyboard`, and 🌐 for the next one. Holding a letter shows what is similar above the keys, such as ß, which then takes its place. What is typed there never leaves this program, but for PAM.
 Others only see how long it is.
 
 “123” is for large keys with only digits, and “ABC” for the others. The setting `keys` in the domain `lock`, `letters` or `digits`, has which

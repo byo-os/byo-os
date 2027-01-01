@@ -373,7 +373,7 @@ history in it.
 | `submit`        | With several lines, Enter is for the app, and Shift and Enter breaks the line       |
 | `tabs`          | With several lines, Tab is text, and doesn't go to the next field                   |
 | `enter`         | What Enter does, for the key of a keyboard on the screen: `return`, `search`, `go`, `send`, `next` or `done` |
-| `capitals`      | With `none`, a keyboard on the screen doesn't begin sentences with a capital letter |
+| `capitals`      | What a keyboard on the screen begins with a capital letter: `sentences`, as without it, `words`, such as for names, `all` for every letter, or `none` |
 | `spelling`      | With `off`, words that are wrong aren't underlined, such as for names. Passwords and those with another `purpose` never are |
 | `menu`          | With `none`, the app shows a menu for the right button itself                       |
 | `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor. `bubble` is for toolbars, next to buttons that are bubbles. One can drag the window there until it has the focus, which it gets with a click |

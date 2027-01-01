@@ -323,6 +323,54 @@ fn a_phone_has_its_own_keys() {
 }
 
 /// A phone next to a monitor, either of them the main one
+#[test]
+fn letters_without_a_key_when_held() {
+    let mut t = Test::new();
+    t.send("+appearance s:look device=phone");
+    t.send("!change 0 layouts value=de");
+    t.send(".lock screen");
+    t.hear();
+    t.send("!resize 0 screen-1 width=390 height=844 scale=1");
+    let keys = t.send("!keydown 0 screen-1 key=Shift");
+    let id = |label: &str, out: &str| {
+        let at = out.rfind(&format!("content={label} ")).unwrap();
+        let id = out[..at].rsplit("+text ").next().unwrap();
+        id.trim().trim_end_matches("-text").to_owned()
+    };
+    let s = id("s", &keys);
+    let wait = |t: &mut Test, millis| {
+        let wait = t
+            .screen
+            .tick(Instant::now() + Duration::from_millis(millis));
+        ((t.take)(), wait)
+    };
+    let out = t.send(&format!("!pointerdown 0 {s} button=0"));
+    assert!(
+        out.contains("!ack pointerdown 0 handled=true capture"),
+        "{out}"
+    );
+    assert_eq!(*t.screen.keys.typed, "s");
+    let (out, next) = wait(&mut t, 0);
+    assert!(!out.contains("others") && next <= Duration::from_millis(400));
+    let (out, _) = wait(&mut t, 500);
+    assert!(out.contains("+view others"), "{out}");
+    // They stay without the finger, until one is chosen.
+    t.send(&format!("!pointerup 0 {s}"));
+    let sharp = id("ß", &out);
+    let out = t.send(&format!("!pointerdown 1 {sharp} button=0"));
+    assert_eq!(*t.screen.keys.typed, "ß");
+    assert!(!out.contains('ß'), "{out}");
+
+    // A short press is only the letter, and so is another key after it.
+    t.send(&format!("!pointerdown 2 {s} button=0 !pointerup 1 {s}"));
+    assert!(!wait(&mut t, 500).0.contains("others"));
+    t.send(&format!("!pointerdown 3 {s} button=0"));
+    assert!(wait(&mut t, 500).0.contains("others"));
+    press(&mut t, "x", &keys);
+    assert_eq!(*t.screen.keys.typed, "ßssx");
+    assert_eq!(t.screen.keys.find("key-other-0"), None);
+}
+
 fn docked(is_phone_main: bool) -> Test {
     let mut t = Test::new();
     let (phone, monitor, device) = match is_phone_main {

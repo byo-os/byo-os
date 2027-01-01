@@ -17,7 +17,7 @@ use byo_kit::props::{get, has, number};
 use crate::board::{Act, Board, CANDIDATES, Key, Page, Purpose, Sign, Wants};
 use crate::desk::{self, Around, Desk};
 use crate::draw::{self, Look, Popup, ShiftLook};
-use crate::field::Field;
+use crate::field::{Capitals, Field};
 use crate::layouts::{self, LAYOUTS, Layout};
 
 /// The settings, in the domain `keyboard`, and what they are by default
@@ -876,7 +876,7 @@ impl Service {
         field.has_text = true;
         field.has_lines = has(props, "multiline");
         field.enter = get(props, "enter").and_then(crate::board::Enter::parse);
-        field.is_small = get(props, "capitals") == Some("none");
+        field.capitals = Capitals::parse(get(props, "capitals").unwrap_or_default());
         field.hear(get(props, "before").unwrap_or_default());
         if !is_plain {
             field.before = None;

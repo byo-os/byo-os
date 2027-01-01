@@ -361,6 +361,24 @@ fn sentences() {
 }
 
 #[test]
+fn names_and_codes_have_other_capitals() {
+    let mut t = start();
+    let asks = |t: &mut Test<_>, capitals: &str| {
+        t.focus("");
+        let asked = t.wait(1100);
+        let (_, rest) = asked.rsplit_once("?text-context ").expect("it asks");
+        let seq = rest.split(' ').next().unwrap();
+        t.send(&format!(
+            ".text-context {seq} before='' selected='' after='' capitals={capitals}"
+        ));
+    };
+    asks(&mut t, "words");
+    assert_eq!(typed(&t.type_in("Ana Le")), "Ana Le");
+    asks(&mut t, "characters");
+    assert_eq!(typed(&t.type_in("AB")), "AB");
+}
+
+#[test]
 fn nothing_is_corrected_in_other_fields() {
     let mut t = start();
     // One that doesn't say what is in it, such as a terminal

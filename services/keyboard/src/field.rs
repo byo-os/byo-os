@@ -18,8 +18,32 @@ pub struct Field {
     pub has_lines: bool,
     /// What it has said about its return key
     pub enter: Option<Enter>,
-    /// It wants no capital letters by itself.
-    pub is_small: bool,
+    /// What begins with a capital letter by itself
+    pub capitals: Capitals,
+}
+
+/// What begins with a capital letter, as the field says it with `capitals`
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Capitals {
+    None,
+    #[default]
+    Sentences,
+    /// Such as in names
+    Words,
+    /// All letters are, such as in a code
+    All,
+}
+
+impl Capitals {
+    /// Also with the names that `autocapitalize` has in HTML
+    pub fn parse(name: &str) -> Self {
+        match name {
+            "none" | "off" => Self::None,
+            "words" => Self::Words,
+            "all" | "characters" => Self::All,
+            _ => Self::Sentences,
+        }
+    }
 }
 
 impl Field {
@@ -69,9 +93,17 @@ impl Field {
         }
     }
 
-    /// Whether the next letter begins a sentence
+    /// Whether the next letter is a capital one
     pub fn is_at_start(&self) -> bool {
-        self.has_sentences() && !self.is_small && self.before.as_deref().is_some_and(is_start)
+        let Some(before) = self.before.as_deref().filter(|_| self.has_sentences()) else {
+            return false;
+        };
+        match self.capitals {
+            Capitals::None => false,
+            Capitals::Sentences => is_start(before),
+            Capitals::Words => before.chars().next_back().is_none_or(is_between_words),
+            Capitals::All => true,
+        }
     }
 
     /// Whether another space means the end of the sentence
@@ -84,6 +116,11 @@ impl Field {
                 c.is_alphanumeric() || matches!(c, ')' | '"' | '”' | '’' | '\'' | '»')
             })
     }
+}
+
+/// Whether another word begins after it, also within a name, such as Anne-Marie
+fn is_between_words(last: char) -> bool {
+    last.is_whitespace() || matches!(last, '-' | '–' | '(' | '"' | '“' | '„' | '«' | '/')
 }
 
 fn is_start(before: &str) -> bool {
@@ -141,6 +178,22 @@ mod tests {
         other.purpose = Purpose::Email;
         assert!(!other.is_at_start());
         assert!(!Field::new("a:f", "c:s", Purpose::Text).is_at_start());
+    }
+
+    #[test]
+    fn other_capitals() {
+        let starts = |capitals: &str, before: &str| {
+            let mut field = field(before);
+            field.capitals = Capitals::parse(capitals);
+            field.is_at_start()
+        };
+        assert!(!starts("none", ""));
+        for before in ["", "Ana ", "Ana-", "Ana ("] {
+            assert!(starts("words", before), "{before:?}");
+        }
+        assert!(!starts("words", "Ana") && !starts("words", "Ana’"));
+        assert!(starts("characters", "AB") && starts("all", ""));
+        assert!(!starts("sentences", "Ana ") && starts("whatever", ""));
     }
 
     #[test]
