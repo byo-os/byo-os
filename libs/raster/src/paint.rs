@@ -11,7 +11,7 @@ use crate::color::{Light, inverted};
 use crate::item::{Clip, Item, Look};
 use crate::pixmap::Pixmap;
 use crate::region::{IRect, Region};
-use crate::shape::{Glyphs, Hard, Mask, Picture, Shade, nearest};
+use crate::shape::{Around, Glyphs, Hard, Mask, Picture, Shade, nearest};
 use crate::stamp::{self, Row, Stamp};
 
 /// Pictures that groups and glass use, by their number
@@ -288,13 +288,7 @@ fn draw_item(
         stamp,
     };
     if let Some(size) = item.dots {
-        let (start, end) = item.area();
-        // Along a line, so that they are as even around a corner as anywhere else
-        let along = |p: Vec2| {
-            let away = (p - start).min(end - p);
-            let way = if away.y < away.x { away.x } else { away.y };
-            (way / size).floor() as i32 % 2 == 0
-        };
+        let (start, _) = item.area();
         let checks = |p: Vec2| {
             let cell = ((p - start) / size).floor().as_ivec2();
             (cell.x + cell.y) % 2 == 0
@@ -302,7 +296,16 @@ fn draw_item(
         let only = |is_dot: bool, color: Vec4| if is_dot { color } else { Vec4::ZERO };
         match &item.look {
             Look::Fill(l) => to.each(|p| only(checks(p), Hard(l).at(p)), true),
-            Look::Border(l) => to.each(|p| only(along(p), Hard(l).at(p)), true),
+            Look::Border(l) if l.widths.min_element() == l.widths.max_element() => {
+                // Once around it, so that they are as even at corners as anywhere else. There have to be as many dots as gaps, or
+                // two would meet where it ends.
+                let around = Around::new(l.shape, item.place.translation);
+                let parts = ((around.count as f32 / size / 2.0).round() as i32 * 2).max(2);
+                let is_dot = |p| around.index(p) * parts / around.count.max(1) % 2 == 0;
+                to.each(|p| only(is_dot(p), Hard(l).at(p)), true);
+            }
+            // Only some sides, which are straight
+            Look::Border(l) => to.each(|p| only(checks(p), Hard(l).at(p)), true),
             Look::Picture(l) => {
                 // On the same pixels as the dots of `Paper`, or both together would be stripes
                 let place = item.place;

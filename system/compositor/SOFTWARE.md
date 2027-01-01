@@ -61,7 +61,7 @@ Only some patterns of dots look even. So everything with only one color gets the
 without any, and what is different from what it is on stays so. With four grays or less, or inks, also:
 
 - Lines are too thin for a pattern. They have one of the colors that there are. One that is hardly different from what it is on is made of
-  dots, which are counted along the line, so they are as even in round corners.
+  dots, which are counted once around all of it, so they are as even in round corners and where it ends as anywhere else.
 - Edges aren't smooth, as what is between two colors would only be rough. Round lines have one pixel in each column where they are rather flat, and
   in each row where they are steep, like the circles of Bresenham, so there are never two next to each other.
 - Symbols that are pale, as they are disabled, are every other pixel, as on the first screens with windows. With four grays, they are gray.

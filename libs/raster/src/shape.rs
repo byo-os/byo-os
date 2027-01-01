@@ -6,7 +6,7 @@
 use std::ops::Range;
 use std::sync::{Arc, OnceLock};
 
-use glam::{Vec2, Vec3, Vec4, vec2};
+use glam::{Vec2, Vec2Swizzles, Vec3, Vec4, vec2};
 
 use crate::color::{from_srgb, to_srgb};
 use crate::pixmap::Pixmap;
@@ -135,6 +135,20 @@ impl RoundBox {
         g / (2.0 * scaled).length().max(1e-9)
     }
 
+    /// Whether the edge that is the closest to a point is rather flat there than steep
+    fn is_flat(&self, p: Vec2) -> bool {
+        let to_edge = (p - self.min).min(self.max - p);
+        let radius = self.corners.of(p - (self.min + self.max) * 0.5);
+        let q = radius - to_edge;
+        if radius.min_element() <= 0.0 || q.min_element() <= 0.0 {
+            return to_edge.y <= to_edge.x;
+        }
+        // Where it is as steep as it is flat, both are equal.
+        let line = (radius - 0.5).max(Vec2::splat(1e-3));
+        let slope = q / (line * line);
+        slope.y >= slope.x - 1e-5
+    }
+
     /// How many pixels a point is from the edge, going straight up, down or sideways, whichever gets there first. That is less
     /// than 0 outside.
     ///
@@ -151,10 +165,7 @@ impl RoundBox {
         }
         // The line goes through the middle of its pixels. Corners may be ellipses, which are circles if they are stretched.
         let line = (radius - 0.5).max(Vec2::splat(1e-3));
-        // Where it is as steep as it is flat, both are equal.
-        let slope = q / (line * line);
-        let is_flat = slope.y >= slope.x;
-        let (along, across, a, b) = match is_flat {
+        let (along, across, a, b) = match self.is_flat(p) {
             true => (q.x, q.y, line.x, line.y),
             false => (q.y, q.x, line.y, line.x),
         };
@@ -742,6 +753,110 @@ impl Shade for Hard<'_, Border> {
 
     fn same_down(&self) -> Range<f32> {
         self.0.same_down()
+    }
+}
+
+/// The pixels of a thin line around a box, counted once around it, clockwise from the upper left. Each column has one where the
+/// line is flat, and each row where it is steep, see [`RoundBox::steps_in`], so a side is only a range of these.
+pub(crate) struct Around {
+    shape: RoundBox,
+    /// The middle of the first pixel
+    first: Vec2,
+    /// Columns at the top, rows at the right, columns at the bottom, and rows at the left
+    sides: [Range<i32>; 4],
+    pub count: i32,
+}
+
+impl Around {
+    /// `place` is how far the box is from whole pixels.
+    pub fn new(shape: RoundBox, place: Vec2) -> Self {
+        let phase = (Vec2::splat(0.5) - place - shape.min).rem_euclid(Vec2::ONE);
+        // Right at an edge, it is the next one.
+        let phase = Vec2::select(phase.cmplt(Vec2::splat(1e-3)), phase + 1.0, phase);
+        let mut new = Self {
+            shape,
+            first: shape.min + phase,
+            sides: [0..0, 0..0, 0..0, 0..0],
+            count: 0,
+        };
+        let size = (shape.size() - phase).ceil().max(Vec2::ZERO).as_ivec2();
+        for side in 0..4 {
+            let all = if side % 2 == 0 { size.x } else { size.y };
+            let start = (0..all).find(|i| new.has(side, *i));
+            let end = (0..all).rev().find(|i| new.has(side, *i));
+            new.sides[side] = start.zip(end).map_or(0..0, |(a, b)| a..b + 1);
+        }
+        new.count = new.sides.iter().map(|s| s.end - s.start).sum();
+        new
+    }
+
+    /// The side that a point belongs to
+    fn side(&self, p: Vec2) -> usize {
+        let (from_start, from_end) = (p - self.shape.min, self.shape.max - p);
+        match (self.shape.is_flat(p), from_start.cmple(from_end)) {
+            (true, near) if near.y => 0,
+            (true, _) => 2,
+            (false, near) if near.x => 3,
+            (false, _) => 1,
+        }
+    }
+
+    /// Whether the line has a pixel of this side in a column or row
+    fn has(&self, side: usize, i: i32) -> bool {
+        let is_row = side % 2 == 1;
+        let turned = |v: Vec2| if is_row { v.yx() } else { v };
+        let (min, max) = (turned(self.shape.min), turned(self.shape.max));
+        let first = turned(self.first);
+        let along = first.x + i as f32;
+        let is_end = side == 1 || side == 2;
+        // About where it is, if it isn't straight there
+        let edge = turned(vec2(
+            if is_end {
+                self.shape.max.x
+            } else {
+                self.shape.min.x
+            },
+            if is_end {
+                self.shape.max.y
+            } else {
+                self.shape.min.y
+            },
+        ));
+        let corner = turned(vec2(along, edge.y));
+        let radius = turned(
+            self.shape
+                .corners
+                .of(corner - (self.shape.min + self.shape.max) * 0.5),
+        );
+        let q = radius.x - (along - min.x).min(max.x - along);
+        let depth = match q > 0.0 && radius.min_element() > 0.0 {
+            true => {
+                let line = (radius - 0.5).max(Vec2::splat(1e-3));
+                radius.y - 0.5 - line.y * (1.0 - (q / line.x).powi(2)).max(0.0).sqrt()
+            }
+            false => 0.0,
+        };
+        let across = if is_end { max.y - depth } else { min.y + depth };
+        let near = (across - first.y).round();
+        (-1..=1).any(|by| {
+            let p = turned(vec2(along, first.y + near + by as f32));
+            (0.0..1.0).contains(&self.shape.steps_in(p)) && self.side(p) == side
+        })
+    }
+
+    /// Which one it is at a point. Lines that are thicker have the same ones side by side.
+    pub fn index(&self, p: Vec2) -> i32 {
+        let side = self.side(p);
+        let at = (p - self.first).round().as_ivec2();
+        let range = &self.sides[side];
+        let at = if side % 2 == 0 { at.x } else { at.y };
+        let at = at.clamp(range.start, (range.end - 1).max(range.start));
+        let before: i32 = self.sides[..side].iter().map(|s| s.end - s.start).sum();
+        before
+            + match side < 2 {
+                true => at - range.start,
+                false => range.end - 1 - at,
+            }
     }
 }
 

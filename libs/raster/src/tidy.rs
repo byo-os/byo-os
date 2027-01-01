@@ -164,6 +164,12 @@ impl Paper {
         }
     }
 
+    /// The same for a translucent line on something that has more than one color
+    fn line_on_all(&self, color: Vec4, is_dotted: bool) -> (Vec4, bool) {
+        let pure = self.closest(color.truncate().extend(1.0), true);
+        (pure, is_dotted && color.w < 0.5)
+    }
+
     /// The next darker color, or brighter one if `by` is more than 0
     fn next(&self, from: Vec4, by: f32, is_pure: bool) -> Option<Vec4> {
         let towards = if by < 0.0 { Vec3::ZERO } else { Vec3::ONE };
@@ -239,7 +245,11 @@ impl Paper {
                     let mut is_dotted = true;
                     for color in l.colors.iter_mut().filter(|c| c.w > 0.0) {
                         let Some(seen) = on(*color, below) else {
-                            is_dotted = false;
+                            // It is on several colors, each of which would make another pattern of it.
+                            match width < LINE && !self.is_smooth() {
+                                true => (*color, is_dotted) = self.line_on_all(*color, is_dotted),
+                                false => is_dotted = false,
+                            }
                             continue;
                         };
                         *color = match width < LINE {
@@ -416,6 +426,70 @@ mod tests {
             }
             assert!(count > 2 * size, "{size}: {count}");
         }
+    }
+
+    #[test]
+    fn dots_are_even_all_around() {
+        let mut shapes = Vec::new();
+        for (w, h) in (9..30).flat_map(|w| (9..30).map(move |h| (w, h))) {
+            let most = w.min(h) as f32 / 2.0;
+            shapes.extend([4.0, 5.5, 7.0, 8.0, most].map(|r| (w, h, r.min(most))));
+        }
+        for (w, h, radius) in shapes {
+            let drawn = |dots: Option<f32>| {
+                let look = Look::Border(Border {
+                    shape: RoundBox::new(vec2(w as f32, h as f32), Corners::all(radius)),
+                    widths: Vec4::ONE,
+                    colors: [Vec4::new(0.0, 0.0, 0.0, 1.0); 4],
+                });
+                let place = Affine2::from_translation(Vec2::ONE);
+                let mut item = Item::new((1, 0), place, Clip::all(), look);
+                item.dots = dots;
+                let mut drawn = Pixmap::new(SIZE);
+                let options = Options {
+                    clear: u32::MAX,
+                    is_smooth: false,
+                    ..Options::default()
+                };
+                let all = Region::from(drawn.rect());
+                paint(&[item], &all, &mut drawn, &mut Surfaces::new(), &options);
+                drawn
+            };
+            let (line, dots) = (drawn(None), drawn(Some(1.0)));
+            let has =
+                |of: &Pixmap, x: u32, y: u32| of.pixels[(y * SIZE.x + x) as usize] != u32::MAX;
+            for (x, y) in (1..=w).flat_map(|x| (1..=h).map(move |y| (x, y))) {
+                let own = has(&dots, x, y);
+                assert!(has(&line, x, y) || !own);
+                if !has(&line, x, y) {
+                    continue;
+                }
+                let around = (x - 1..=x + 1).flat_map(|a| (y - 1..=y + 1).map(move |b| (a, b)));
+                let next = around.filter(|at| *at != (x, y) && has(&line, at.0, at.1));
+                let next: Vec<bool> = next.map(|(a, b)| has(&dots, a, b)).collect();
+                // Each dot is between two gaps, and each gap between two dots.
+                assert_eq!(next, [!own; 2], "{w} x {h}, {radius}: {x}, {y}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_line_on_several_colors_is_as_even() {
+        let line = |alpha: f32| {
+            let look = Look::Border(Border {
+                shape: RoundBox::new(Vec2::splat(20.0), Corners::all(6.0)),
+                widths: Vec4::ONE,
+                colors: [Vec4::new(0.0, 0.0, 0.0, alpha); 4],
+            });
+            let place = Affine2::from_translation(Vec2::splat(4.0));
+            let all = vec![
+                fill(1, Vec2::ZERO, vec2(32.0, 15.0), 0xff_ffff, 1.0),
+                Item::new((2, 0), place, Clip::all(), look),
+            ];
+            let image = shown(Screen::Mono, all);
+            image.pixels.iter().filter(|p| **p == 0xff00_0000).count()
+        };
+        assert_eq!(line(0.2) * 2, line(0.8));
     }
 
     #[test]
