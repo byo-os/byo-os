@@ -887,6 +887,7 @@ impl StdinHandler {
                 "tab-look" => {
                     self.forms
                         .set_look(&mut self.stdout, "tabs", is("folder"))?;
+                    self.forms.set_wide_tabs(&mut self.stdout, is("wide"))?;
                     self.tabs.set_folders(&mut self.stdout, is("folder"))?;
                 }
                 "stepper-look" => {
