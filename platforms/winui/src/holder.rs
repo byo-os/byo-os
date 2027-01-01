@@ -6,7 +6,7 @@ use windows_core::{Interface, Result};
 
 use crate::title::Title;
 use crate::writer::Writer;
-use crate::xaml::{Xaml, edges};
+use crate::xaml::{Xaml, brush, edges};
 
 /// The height of a `MenuBar`, as its own style has it
 pub const BAR: f32 = 40.0;
@@ -19,7 +19,17 @@ pub struct Holder {
     /// What takes text from Windows
     pub writer: Writer,
     bar: Option<MenuBar>,
+    /// On top of the title and the menu bar while a dialog in the content has to be answered first
+    shade: Border,
 }
+
+/// As much as `window-scrim` in `look.toml`, which is on the content
+const SHADE: Color = Color {
+    a: 0x4d,
+    r: 0,
+    g: 0,
+    b: 0,
+};
 
 impl Holder {
     pub fn new(root: &Canvas, window: NodeId) -> Result<Self> {
@@ -46,12 +56,19 @@ impl Holder {
         }
         let title = Title::new()?;
         children.Append(&title.row.element()?)?;
+        let shade = Border::new()?;
+        shade.SetBackground(&brush(SHADE)?)?;
+        Grid::SetRowSpan(&shade.cast::<FrameworkElement>()?, 2)?;
+        // Also above the menu bar, which comes later
+        Canvas::SetZIndex(&shade.element()?, 1)?;
+        children.Append(&shade.element()?)?;
         Ok(Self {
             grid,
             title,
             anchor,
             writer,
             bar: None,
+            shade,
         })
     }
 
@@ -78,13 +95,14 @@ impl Holder {
     }
 
     /// Show what there is above the content. Windows that fill the screen have none of it.
-    pub fn show(&self, has_title: bool, has_bar: bool) -> Result<()> {
+    pub fn show(&self, has_title: bool, has_bar: bool, is_waiting: bool) -> Result<()> {
         let visibility = |is_shown: bool| match is_shown {
             true => Visibility::Visible,
             false => Visibility::Collapsed,
         };
         let title = self.title.row.ui()?;
         title.SetVisibility(visibility(has_title))?;
+        self.shade.ui()?.SetVisibility(visibility(is_waiting))?;
         match &self.bar {
             Some(bar) => bar.ui()?.SetVisibility(visibility(has_bar)),
             None => Ok(()),

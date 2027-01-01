@@ -488,6 +488,7 @@ impl Engine {
                 is_modal: new.is_modal,
                 decorations: new.decorations.clone(),
                 has_menu_button: new.has_menu_button,
+                is_waiting: new.is_waiting,
                 is_new_size: known.is_none_or(|known| known.size != new.size),
             });
             self.told.insert(entity, new);

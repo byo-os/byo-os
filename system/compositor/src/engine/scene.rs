@@ -139,6 +139,8 @@ pub struct WindowState {
     /// There is a button with the menus of the app next to those of the window, if the platform has `menu-button`. Pressing it
     /// is an [`Input::Menu`](super::Input::Menu).
     pub has_menu_button: bool,
+    /// A dialog in it has to be answered first, so what the platform has around the content is darker, and can't be used.
+    pub is_waiting: bool,
     /// It was made after all others, or its size has changed.
     pub is_new_size: bool,
 }

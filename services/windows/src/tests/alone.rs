@@ -226,6 +226,18 @@ fn dialogs_are_windows_if_the_theme_wants_that() {
 }
 
 #[test]
+fn windows_wait_for_the_boxes_in_them() {
+    let mut t = alone();
+    t.send("+appearance s:look sheet-look=box");
+    t.open("a", "width=600 height=400");
+    let out = t.open("s", "width=300 height=200 parent=a sheet modal");
+    has(&out, "@native-window app_-a-native waiting");
+    assert!(!out.contains("app_-s-native"));
+    let out = t.send("-app-window app:s");
+    has(&out, "@native-window app_-a-native for=app:a ~waiting");
+}
+
+#[test]
 fn dialogs_that_are_windows_are_as_high_as_their_content() {
     let mut t = alone();
     t.send("+appearance s:look sheet-look=window");

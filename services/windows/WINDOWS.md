@@ -812,6 +812,8 @@ window with a `screen` of its own for. The code is in `alone.rs`.
   `.raise`. `.unmaximize` and `.unfullscreen` are `.restore`. `.tile`, `.to-space` and `.to-screen` do nothing.
 - Menus are in a row at the top of the window, unless `native-widgets` has `menu-bar`. If it has `menu-button` and the theme wants a button (`menu-bar-style=button`), a window gets
   the flag `menu-button`, and `!menu x= y= width= height=` says that someone has pressed it, and where it is in the content. With a row, `decorations=overlay` gets a title bar.
+- A window has the flag `waiting` while a dialog that is a box in it has to be answered first. Its content is darker and covered then, so the platform does the same with what it has around that, such as
+  a title and a menu bar.
 - Sheets, panels and menus are drawn in the window that they belong to, as always. If `native-widgets` has `sheet`, sheets are windows with that flag, which the platform shows in its own way, as AppKit does. Themes with another `sheet-look` have windows for them anyway.
 - On a phone, there is one `native-window`, `native`, and all windows are in it as [above](#on-a-phone), without a home screen, cards and the bar at the bottom. `!close` of it goes to the
   window that one sees, and `.minimize` to it.

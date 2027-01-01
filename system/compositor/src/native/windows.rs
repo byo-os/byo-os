@@ -38,6 +38,7 @@ pub struct WindowProps {
     pub has_no_minimize: bool,
     /// The title bar has a button with the menus of the app.
     pub has_menu_button: bool,
+    pub is_waiting: bool,
 }
 
 /// Of windows that don't say how large they want to be
@@ -66,6 +67,7 @@ impl WindowProps {
             decorations: props.get("decorations").map(str::to_owned),
             has_no_minimize: props.get("minimizable") == Some("false"),
             has_menu_button: props.has("menu-button"),
+            is_waiting: props.has("waiting"),
         }
     }
 

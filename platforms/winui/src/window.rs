@@ -233,7 +233,7 @@ impl Window {
 
     fn show_above(&self) {
         let [has_title, has_bar] = self.has_above();
-        let shown = self.holder.show(has_title, has_bar);
+        let shown = self.holder.show(has_title, has_bar, self.state.is_waiting);
         shown.or_say("show the title and the menus of a window");
     }
 
@@ -377,6 +377,8 @@ impl Window {
             self.set_frame();
             self.show_above();
             self.look = None;
+        } else if before.is_waiting != now.is_waiting {
+            self.show_above();
         } else if before.is_resizable != now.is_resizable
             || before.can_minimize != now.can_minimize
             || before.parent != now.parent

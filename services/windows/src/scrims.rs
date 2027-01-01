@@ -23,6 +23,11 @@ impl Scrims {
         self.0.remove(window);
         self.1.remove(window);
     }
+
+    /// Whether it is darker, as a dialog in it has to be answered first
+    pub fn has(&self, window: &str) -> bool {
+        self.0.contains(window)
+    }
 }
 
 impl Daemon {
