@@ -6,7 +6,7 @@
 
 #[cfg(target_os = "macos")]
 mod mac;
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", feature = "windows"))]
 mod wayland;
 
 use std::sync::{Arc, Mutex};
@@ -141,6 +141,35 @@ impl Feed {
         self.0
             .lock()
             .map_or_else(|_| Vec::new(), |mut i| std::mem::take(&mut *i))
+    }
+}
+
+/// What two fingers on a touchpad do, for whoever reads the device itself
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(not(all(target_os = "linux", feature = "kms")), allow(dead_code))]
+pub enum Pinched {
+    Start,
+    Move {
+        /// How much larger since the last time
+        scale: f64,
+        /// To the right, in degrees
+        turned: f64,
+        by: Vec2,
+    },
+    End {
+        is_cancelled: bool,
+    },
+}
+
+#[cfg_attr(not(all(target_os = "linux", feature = "kms")), allow(dead_code))]
+impl Gestures {
+    pub fn pinch(&self, step: Pinched) {
+        self.feed.push(match step {
+            Pinched::Start => Step::Start(None),
+            Pinched::Move { scale, turned, by } => Step::Move(scale, turned, by),
+            Pinched::End { is_cancelled: true } => Step::Cancel,
+            Pinched::End { .. } => Step::End,
+        });
     }
 }
 
@@ -290,9 +319,9 @@ pub fn build_touchpads(app: &mut App) {
             mac::watch(gestures.feed.clone());
         },
     );
-    #[cfg(target_os = "linux")]
+    #[cfg(all(target_os = "linux", feature = "windows"))]
     app.add_systems(Update, wayland::watch_window);
-    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
+    #[cfg(not(any(target_os = "macos", all(target_os = "linux", feature = "windows"))))]
     let _ = app;
 }
 

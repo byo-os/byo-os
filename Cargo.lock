@@ -2469,12 +2469,15 @@ dependencies = [
  "ash",
  "base64 0.22.1",
  "bevy",
+ "bevy_window",
  "block2 0.6.2",
  "byo",
  "byo-orchestrator",
  "byo-pointers",
  "byo-raster",
  "bytes",
+ "drm",
+ "drm-ffi",
  "futures-util",
  "half",
  "image",
@@ -2498,6 +2501,7 @@ dependencies = [
  "wgpu-types",
  "x11rb",
  "xcursor",
+ "xkbcommon-dl",
 ]
 
 [[package]]

@@ -24,6 +24,8 @@ use byo::Prop;
 use byo::protocol::MessageKind;
 
 pub use input::{Input, Phase};
+#[cfg(all(target_os = "linux", feature = "kms"))]
+pub(crate) use input::{send, write};
 pub use scene::{
     BoxLook, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId, ImageLook,
     KeyLeft, Look, Mark, NodeId, OutlineLook, Picture, Rgba, Shadow, Text, Typing, Widget,

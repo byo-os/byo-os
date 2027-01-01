@@ -29,7 +29,8 @@ use byo::{FromProps, Prop};
 
 pub use edge::EdgeProps;
 pub use monitors::{
-    FollowsMonitors, StartScreens, first_window, has_focus, wanted_windows, window_of_mouse,
+    FollowsMonitors, ForMonitor, StartScreens, first_window, full_window, has_focus,
+    wanted_windows, window_of_mouse,
 };
 pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
@@ -38,6 +39,8 @@ pub use remote::{RemoteHand, RemoteInput, RemoteStep};
 pub use turn::Going;
 #[cfg(all(test, feature = "gpu"))]
 pub use turn::Old;
+#[cfg(all(target_os = "linux", feature = "kms"))]
+pub use turn::way_to_content;
 pub use turn::{OrientationProps, Turned, Turns, to_content, turned_size};
 
 use crate::gpu::{self, RenderDevice};
@@ -67,6 +70,32 @@ pub struct ScreenSettingsProps {
     pub orientation: Option<String>,
     /// Instead of that for all, see [`crate::hdr`]
     pub hdr: Option<String>,
+    /// How many pixels it shows, and how often, such as `1024x768@60`. Only on KMS, as are the colors: see `KMS.md`.
+    pub mode: Option<String>,
+    /// How many bits each of them has
+    pub depth: Option<String>,
+}
+
+/// What a screen of our own shows, and what else it could
+#[derive(Component, Clone, Debug, Default, PartialEq)]
+pub struct Abilities {
+    pub mode: String,
+    /// The best one first
+    pub modes: Vec<String>,
+    pub depth: u32,
+    pub depths: Vec<u32>,
+}
+
+impl Abilities {
+    fn to_props(&self) -> Vec<Prop> {
+        let depths: Vec<_> = self.depths.iter().map(u32::to_string).collect();
+        vec![
+            Prop::val("mode", self.mode.as_str()),
+            Prop::val("modes", self.modes.join(" ")),
+            Prop::val("depth", self.depth.to_string()),
+            Prop::val("depths", depths.join(" ")),
+        ]
+    }
 }
 
 /// A `virtual-screen`, which is only a picture for whoever has made it
@@ -258,6 +287,52 @@ impl Screens {
     /// Whether a mouse has to stay away from phones: there is something else for it.
     fn is_mouse_apart(&self) -> bool {
         self.is_apart() && !self.all.iter().all(Screen::is_phone)
+    }
+
+    /// Where a mouse can be that is closest to a place
+    #[cfg_attr(not(all(target_os = "linux", feature = "kms")), allow(dead_code))]
+    pub fn mouse_onto(&self, at: Vec2) -> Vec2 {
+        let is_apart = self.is_mouse_apart();
+        self.onto(at, |s| !(is_apart && s.is_phone()))
+    }
+
+    /// Something on the plane in physical pixels of the window that shows it, and how that is turned there
+    #[cfg_attr(not(all(target_os = "linux", feature = "kms")), allow(dead_code))]
+    pub fn to_window(&self, at: Vec2) -> Option<(Entity, Vec2, u8)> {
+        let is_shown = |s: &Screen| matches!(s.source, Source::Window(..));
+        let screen = self.at_among(at, is_shown)?;
+        let Source::Window(window, part) = screen.source else {
+            return None;
+        };
+        let min = Vec2::new(screen.place.x as f32, screen.place.y as f32);
+        let back = (4 - screen.turn % 4) % 4;
+        let content = turned_size(part.size().as_vec2(), screen.turn);
+        let at = to_content((at - min) * screen.shown, content, back);
+        Some((window, part.min.as_vec2() + at, screen.turn))
+    }
+
+    /// Only one, which is all of a window
+    #[cfg(test)]
+    pub fn of_window(window: Entity, pixels: UVec2, shown: f32) -> Self {
+        let part = URect::from_corners(UVec2::ZERO, pixels);
+        let only = Screen {
+            id: "a".into(),
+            name: "a".into(),
+            source: Source::Window(window, part),
+            pixels,
+            base: shown,
+            shown,
+            place: place(None, pixels, shown),
+            device: None,
+            cutout: None,
+            orientation: None,
+            turn: 0,
+            light: Light::default(),
+        };
+        Self {
+            all: vec![only],
+            ..default()
+        }
     }
 
     /// How many pixels a logical one has at a point
@@ -834,7 +909,7 @@ fn number(value: f64) -> String {
 /// PostUpdate system: an object for each screen, for those who put something on them.
 fn tell_screens(
     screens: Res<Screens>,
-    windows: Query<Option<&crate::native::WindowOf>, With<Window>>,
+    windows: Query<(Option<&crate::native::WindowOf>, Option<&Abilities>), With<Window>>,
     follows: Option<Res<FollowsMonitors>>,
     software: Option<Res<crate::software::Software>>,
     nodes: Query<&ByoNode>,
@@ -874,10 +949,13 @@ fn tell_screens(
                 }
                 Source::Window(window, _) if follows.is_none() && windows.contains(window) => {
                     props.push(Prop::flag("window"));
-                    let of = windows.get(window).ok().flatten();
+                    let of = windows.get(window).ok().and_then(|w| w.0);
                     props.extend(of.map(|of| Prop::val("of", of.id.as_str())));
                 }
-                Source::Window(..) => {}
+                Source::Window(window, _) => {
+                    let own = windows.get(window).ok().and_then(|w| w.1);
+                    props.extend(own.map(Abilities::to_props).into_iter().flatten());
+                }
             }
             (screen.id.clone(), props)
         })
@@ -990,6 +1068,18 @@ mod tests {
         assert_eq!(at(880.0, 0.0), Some(Vec2::ZERO));
         assert_eq!(at(100.0, 0.0), Some(Vec2::new(0.0, 390.0)));
         assert_eq!(at(880.0, 1688.0), Some(Vec2::new(844.0, 0.0)));
+        // And the way back
+        for turn in 0..4 {
+            let mut screens = Screens {
+                all: screens.all.clone(),
+                ..default()
+            };
+            screens.all[0].turn = turn;
+            let place = Vec2::new(300.0, 500.0);
+            let on_plane = screens.from_window(window, place, |_| true).unwrap();
+            let (_, back, _) = screens.to_window(on_plane).unwrap();
+            assert!(back.distance(place) < 0.01, "{turn}: {back}");
+        }
     }
 
     #[test]

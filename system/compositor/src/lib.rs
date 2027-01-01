@@ -3,6 +3,7 @@
 
 mod buffer;
 mod capture;
+#[cfg(feature = "windows")]
 mod clipboard;
 mod commands;
 mod components;
@@ -24,6 +25,8 @@ mod idle;
 mod in_order;
 mod io;
 mod kitty_gfx;
+#[cfg(all(target_os = "linux", feature = "kms"))]
+mod kms;
 mod locked;
 mod measure;
 #[cfg(target_os = "macos")]
@@ -59,6 +62,7 @@ use bevy::asset::AssetPlugin;
 use bevy::camera::CameraMainTextureUsages;
 use bevy::prelude::*;
 use bevy::window::ExitCondition;
+#[cfg(feature = "windows")]
 use bevy::winit::{WinitPlugin, WinitSettings};
 #[cfg(feature = "gpu")]
 use bevy::{
@@ -89,6 +93,10 @@ pub fn main() {
     let headless = args.iter().any(|arg| arg == "--headless");
     // There is no desktop, but a real window for each `native-window`.
     let alone = args.iter().any(|arg| arg == "--alone");
+    let kms = start_kms(&args);
+    if kms.is_none() && !headless && cfg!(not(feature = "windows")) {
+        stop("I was built without windows, so there are only --kms and --headless, see KMS.md");
+    }
     if fullscreen {
         // To draw a frame that isn't shown, winit asks D-Bus for the theme. That would start
         // the desktop portals, which need byo-wayland, and that doesn't run yet.
@@ -97,15 +105,15 @@ pub fn main() {
     }
     let software = match software::Software::from_args(&args, software::has_gpu) {
         Ok(software) => software,
-        #[cfg(not(feature = "gpu"))]
-        Err(software::WrongFlag(flag)) if flag == "--gpu" => {
-            eprintln!("byo-compositor: I was built without GPU support, see SOFTWARE.md");
-            std::process::exit(2);
+        Err(software::WrongFlag(flag)) if flag == "--gpu" && cfg!(not(feature = "gpu")) => {
+            stop("I was built without GPU support, see SOFTWARE.md");
         }
-        Err(software::WrongFlag(flag)) => {
-            eprintln!("byo-compositor: I don't know {flag}, see SOFTWARE.md");
-            std::process::exit(2);
-        }
+        Err(software::WrongFlag(flag)) => stop(&format!("I don't know {flag}, see SOFTWARE.md")),
+    };
+    // A GPU can't show anything there yet.
+    let software = match kms {
+        Some(_) => software.or_else(|| Some(software::Software::default())),
+        None => software,
     };
     if software.is_some() {
         software::keep_little_memory();
@@ -116,10 +124,11 @@ pub fn main() {
     #[cfg(target_os = "macos")]
     app.add_systems(Update, menu_mac::free_keys);
     // On its own screen, there is nobody else. On a Mac, there always is.
-    if !headless && (!fullscreen || cfg!(target_os = "macos")) {
+    #[cfg(feature = "windows")]
+    if !headless && kms.is_none() && (!fullscreen || cfg!(target_os = "macos")) {
         app.add_plugins(clipboard::ClipboardPlugin);
     }
-    let windows = match headless || alone {
+    let windows = match headless || alone || kms.is_some() {
         true => WindowPlugin {
             primary_window: None,
             exit_condition: ExitCondition::DontExit,
@@ -145,22 +154,31 @@ pub fn main() {
         None => plugins,
     };
     app.insert_resource(fonts);
-    if headless {
-        app.add_plugins(plugins.disable::<WinitPlugin>());
-        wake::use_headless_loop(&mut app);
-    } else {
-        app.add_plugins(plugins);
-        wake::use_event_loop(&mut app);
-        if fullscreen {
-            app.insert_resource(screens::FollowsMonitors);
-        } else if !alone {
-            app.insert_resource(screens::StartScreens(screens::wanted_windows(&args)));
-            // To see a phone upright that is on its side
-            if args.iter().any(|arg| arg == "--turn-window") {
-                app.insert_resource(screens::Turns::of_windows());
+    #[cfg(feature = "windows")]
+    let plugins = match headless || kms.is_some() {
+        true => plugins.disable::<WinitPlugin>(),
+        false => plugins,
+    };
+    app.add_plugins(plugins);
+    match kms {
+        #[cfg(all(target_os = "linux", feature = "kms"))]
+        Some(kms) => kms.build(&mut app),
+        _ if headless => wake::use_headless_loop(&mut app),
+        _ => {
+            #[cfg(feature = "windows")]
+            wake::use_event_loop(&mut app);
+            if fullscreen {
+                app.insert_resource(screens::FollowsMonitors);
+            } else if !alone {
+                app.insert_resource(screens::StartScreens(screens::wanted_windows(&args)));
+                // To see a phone upright that is on its side
+                if args.iter().any(|arg| arg == "--turn-window") {
+                    app.insert_resource(screens::Turns::of_windows());
+                }
             }
         }
     }
+    #[cfg(feature = "windows")]
     if alone {
         app.insert_resource(native::Types(vec!["window".to_owned()]))
             .add_systems(First, (native::read_shapes, native::read_theme));
@@ -175,11 +193,12 @@ pub fn main() {
     }
     // What an appearance has behind everything
     app.insert_resource(ClearColor(Color::srgb(0.035, 0.035, 0.043)))
-        .insert_resource(WinitSettings::desktop_app())
         .insert_resource(plugin::WorldScale(WORLD_SCALE))
         .add_plugins(plugin::ByoPlugin)
         .add_systems(Startup, setup)
         .add_systems(Update, screens::frame_layers);
+    #[cfg(feature = "windows")]
+    app.insert_resource(WinitSettings::desktop_app());
     #[cfg(feature = "gpu")]
     if software.is_none() {
         app.add_systems(Startup, setup_light)
@@ -190,6 +209,36 @@ pub fn main() {
     }
     in_order::run_in_order(&mut app);
     app.run();
+}
+
+/// Something about how it was started is wrong.
+fn stop(why: &str) -> ! {
+    eprintln!("byo-compositor: {why}");
+    std::process::exit(2);
+}
+
+/// Take the console, if someone wants that.
+#[cfg(all(target_os = "linux", feature = "kms"))]
+fn start_kms(args: &[String]) -> Option<kms::Start> {
+    let options = match kms::Options::from_args(args) {
+        Ok(options) => options?,
+        Err(flag) => stop(&format!("I don't understand {flag}, see KMS.md")),
+    };
+    if args.iter().any(|arg| arg == "--gpu") {
+        stop("--kms only draws without a GPU, see KMS.md");
+    }
+    match kms::Start::new(options) {
+        Ok(start) => Some(start),
+        Err(e) => stop(&e),
+    }
+}
+
+#[cfg(not(all(target_os = "linux", feature = "kms")))]
+fn start_kms(args: &[String]) -> Option<std::convert::Infallible> {
+    if args.iter().any(|arg| arg.starts_with("--kms")) {
+        stop("I was built without --kms, which is only for Linux, see KMS.md");
+    }
+    None
 }
 
 fn setup(mut commands: Commands) {

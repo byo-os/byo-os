@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Runs the compositor with --kms in a virtual machine, without a distribution around it. See KMS.md.
+
+    run.py                      all tests
+    run.py cirrus fbdev-vga16   only these
+    run.py --list
+
+It needs qemu-system-x86_64, busybox-static, and a kernel with its modules (Debian and Ubuntu: linux-image-generic).
+Pictures and logs are in target/kms-test.
+"""
+
+import concurrent.futures
+import gzip
+import json
+import os
+import pathlib
+import re
+import shutil
+import socket
+import struct
+import subprocess
+import sys
+import time
+import zlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent.parent.parent
+OUT = ROOT / "target/kms-test"
+BIN = pathlib.Path(os.environ.get("BYO_BIN", ROOT / "target/debug"))
+# What a test needs for screens and input. Those that are missing are built into the kernel.
+MODULES = """bochs cirrus virtio-gpu virtio_input vkms radeon vga16fb psmouse hid-generic usbhid
+ xhci-pci uhci-hcd hid-multitouch qxl vmwgfx""".split()
+
+
+def kernel():
+    """The newest one with modules"""
+    for path in sorted(pathlib.Path("/boot").glob("vmlinuz-*"), reverse=True):
+        modules = pathlib.Path("/lib/modules") / path.name.removeprefix("vmlinuz-")
+        if modules.is_dir():
+            return path, modules
+    sys.exit("There is no kernel with modules in /boot.")
+
+
+def libraries(program):
+    found = subprocess.run(["ldd", program], capture_output=True, text=True, check=False).stdout
+    return re.findall(r"(/\S+) \(0x", found)
+
+
+def build():
+    """A file system with only what is needed"""
+    image = OUT / "image"
+    shutil.rmtree(image, ignore_errors=True)
+    for folder in ["bin", "lib/modules", "lib64", "usr/share/X11", "etc"]:
+        (image / folder).mkdir(parents=True)
+    shutil.copy(shutil.which("busybox"), image / "bin/busybox")
+    for name in subprocess.run(["busybox", "--list"], capture_output=True, text=True, check=True).stdout.split():
+        if not (image / "bin" / name).exists():
+            (image / "bin" / name).symlink_to("busybox")
+    needed = set()
+    for name in ["byo-compositor", "byo-orchestrator"] + os.environ.get("BYO_MORE", "").split():
+        target = image / "bin" / name
+        subprocess.run(["strip", "-o", target, BIN / name], check=True)
+        needed.update(libraries(BIN / name))
+    # Those are only loaded if they are there.
+    cache = subprocess.run(["ldconfig", "-p"], capture_output=True, text=True, check=True).stdout
+    for name in ["libxkbcommon.so.0", "libseat.so.1"]:
+        for path in re.findall(rf"{re.escape(name)} .*=> (\S+)", cache)[:1]:
+            needed.update([path, *libraries(path)])
+    for path in needed:
+        shutil.copy(path, image / "lib" / pathlib.Path(path).name)
+    for path in image.glob("lib/ld-linux*"):
+        (image / "lib64" / path.name).symlink_to(f"/lib/{path.name}")
+    shutil.copytree("/usr/share/X11/xkb", image / "usr/share/X11/xkb", symlinks=True)
+    shutil.copytree(ROOT / "assets/fonts", image / "assets/fonts")
+    _, modules = kernel()
+    order = []
+    for module in MODULES:
+        lines = subprocess.run(
+            ["modprobe", "-S", modules.name, "--show-depends", module], capture_output=True, text=True, check=False
+        ).stdout.splitlines()
+        for line in lines:
+            path = line.split()[1] if line.startswith("insmod") else None
+            if path and path not in order:
+                order.append(path)
+    names = []
+    for path in map(pathlib.Path, order):
+        name = path.name.removesuffix(".zst").removesuffix(".xz").removesuffix(".gz")
+        to = image / "lib/modules" / name
+        if path.suffix == ".zst":
+            subprocess.run(["zstd", "-qdf", path, "-o", to], check=True)
+        elif path.suffix == ".xz":
+            to.write_bytes(subprocess.run(["xz", "-dc", path], capture_output=True, check=True).stdout)
+        elif path.suffix == ".gz":
+            to.write_bytes(gzip.decompress(path.read_bytes()))
+        else:
+            shutil.copy(path, to)
+        names.append(name)
+    (image / "modules.all").write_text("\n".join(names))
+    for name in ["init.sh", "app.sh", "system.toml"]:
+        shutil.copy(HERE / name, image / name)
+        (image / name).chmod(0o755)
+    (image / "init").symlink_to("init.sh")
+    return image, names
+
+
+def pack(image, modules, to):
+    """Loading all modules would take long, and several drivers would want the same card."""
+    (image / "modules").write_text("\n".join(modules))
+    files = subprocess.run(["find", "."], cwd=image, capture_output=True, check=True).stdout
+    with open(to, "wb") as out:
+        subprocess.run(["cpio", "-o", "-H", "newc", "--quiet"], cwd=image, input=files, stdout=out, check=True)
+
+
+def write_png(path, width, height, pixels):
+    rows = b"".join(b"\0" + pixels[y * width * 3 : (y + 1) * width * 3] for y in range(height))
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    head = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    data = chunk(b"IHDR", head) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + data)
+
+
+class Picture:
+    def __init__(self, path):
+        data = path.read_bytes()
+        head = re.match(rb"P6\s+(\d+)\s+(\d+)\s+255\s", data)
+        self.width, self.height = int(head[1]), int(head[2])
+        self.pixels = data[head.end() :]
+
+    def at(self, x, y):
+        """Where x and y are from 0 to 1"""
+        x, y = int(x * (self.width - 1)), int(y * (self.height - 1))
+        start = (y * self.width + x) * 3
+        return tuple(self.pixels[start : start + 3])
+
+    def mean(self, x, y, around=4):
+        """The average of some pixels, as others may be dots of several colors"""
+        x, y = int(x * (self.width - 1)), int(y * (self.height - 1))
+        found = [0, 0, 0]
+        for dy in range(-around, around):
+            for dx in range(-around, around):
+                start = ((y + dy) * self.width + x + dx) * 3
+                for i in range(3):
+                    found[i] += self.pixels[start + i]
+        return tuple(v / (2 * around) ** 2 for v in found)
+
+
+class Machine:
+    def __init__(self, name, device, args, modules, more=(), command=""):
+        self.name = name
+        self.folder = OUT / name
+        shutil.rmtree(self.folder, ignore_errors=True)
+        self.folder.mkdir(parents=True)
+        initrd = self.folder / "initrd"
+        image = self.folder / "image"
+        subprocess.run(["cp", "-al", OUT / "image", image], check=True)
+        pack(image, modules, initrd)
+        shutil.rmtree(image)
+        self.log = self.folder / "log"
+        self.shell_log = self.folder / "shell"
+        append = f"console=ttyS0 quiet panic=1 mitigations=off byo.args={','.join(args)} {command}"
+        self.qemu = subprocess.Popen(
+            ["qemu-system-x86_64", "-m", "1024", "-smp", "2", "-accel", "kvm", "-accel", "tcg,thread=multi",
+             "-cpu", "max", "-nodefaults", "-no-reboot", "-display", "none",
+             "-kernel", kernel()[0], "-initrd", initrd, "-append", append,
+             "-serial", f"file:{self.log}", "-serial", "unix:shell,server=on,wait=off",
+             "-qmp", "unix:qmp,server=on,wait=off", *device, *more],
+            cwd=self.folder, stdout=open(self.folder / "qemu", "w"), stderr=subprocess.STDOUT,
+        )  # fmt: skip
+        self.qmp = self.connect("qmp")
+        self.replies = self.qmp.makefile("r")
+        self.replies.readline()
+        self.ask("qmp_capabilities")
+        self.shell = self.connect("shell")
+        self.count = 0
+
+    def connect(self, name):
+        for _ in range(100):
+            new = socket.socket(socket.AF_UNIX)
+            # Paths of sockets can't be long.
+            fd = os.open(self.folder, os.O_PATH)
+            try:
+                new.connect(f"/proc/self/fd/{fd}/{name}")
+                return new
+            except OSError:
+                time.sleep(0.05)
+            finally:
+                os.close(fd)
+        raise AssertionError("QEMU didn't start: " + (self.folder / "qemu").read_text())
+
+    def ask(self, command, **arguments):
+        self.qmp.sendall(json.dumps({"execute": command, "arguments": arguments}).encode())
+        while True:
+            reply = json.loads(self.replies.readline())
+            if "error" in reply:
+                raise AssertionError(f"{command}: {reply['error']['desc']}")
+            if "return" in reply:
+                return reply["return"]
+
+    def wait_for(self, pattern, seconds=90, since=0):
+        end = time.time() + seconds
+        while time.time() < end:
+            text = self.log.read_text(errors="replace")[since:] if self.log.exists() else ""
+            if found := re.search(pattern, text):
+                return found
+            if self.qemu.poll() is not None:
+                raise AssertionError("the machine has ended")
+            time.sleep(0.05)
+        raise AssertionError(f"{pattern!r} didn't come, see {self.log}")
+
+    def length(self):
+        return len(self.log.read_text(errors="replace"))
+
+    def run(self, command):
+        """In a shell in the machine"""
+        self.shell.sendall(command.encode() + b"\n")
+
+    def keys(self, *keys):
+        """All at once, such as ctrl, alt, f2"""
+        self.ask("send-key", keys=[{"type": "qcode", "data": key} for key in keys])
+        time.sleep(0.15)
+
+    def point(self, *events):
+        self.ask("input-send-event", events=list(events))
+        time.sleep(0.1)
+
+    def move(self, x, y):
+        rel = lambda axis, value: {"type": "rel", "data": {"axis": axis, "value": value}}  # noqa: E731
+        self.point(rel("x", x), rel("y", y))
+
+    def button(self, name="left"):
+        for down in [True, False]:
+            self.point({"type": "btn", "data": {"button": name, "down": down}})
+
+    def picture(self, name):
+        self.count += 1
+        path = self.folder / f"{self.count}-{name}.ppm"
+        self.ask("screendump", filename=str(path))
+        found = Picture(path)
+        write_png(path.with_suffix(".png"), found.width, found.height, found.pixels)
+        path.unlink()
+        return found
+
+    def until(self, name, is_right, seconds=30):
+        """A picture that is right, which may take a moment"""
+        end = time.time() + seconds
+        while True:
+            found = self.picture(name)
+            if is_right(found):
+                return found
+            if time.time() > end:
+                raise AssertionError(f"{self.folder}/{self.count}-{name}.png isn't right")
+            (self.folder / f"{self.count}-{name}.png").unlink()
+            self.count -= 1
+            time.sleep(0.3)
+
+    def end(self):
+        self.qemu.kill()
+        self.qemu.wait()
+        (self.folder / "initrd").unlink(missing_ok=True)
+
+
+def close(found, wanted, by=12):
+    return all(abs(a - b) <= by for a, b in zip(found, wanted))
+
+
+def shows_app(picture, by=12):
+    """The colors at the top, which are as in the classes of Tailwind"""
+    y = 110 / picture.height
+    return (
+        close(picture.mean(0.1, y), (239, 68, 68), by)
+        and close(picture.mean(0.35, y), (34, 197, 94), by)
+        and close(picture.mean(0.6, y), (59, 130, 246), by)
+    )
+
+
+def basics(machine, by=12):
+    """It comes up, and hears keys and the mouse. The console is there when someone asks for it, and after a crash."""
+    machine.wait_for("byo-test:")
+    machine.until("app", lambda p: shows_app(p, by), 120)
+    at = machine.length()
+    for key in "hello":
+        machine.keys(key)
+    machine.wait_for("key o", 20, at)
+    machine.keys("shift", "a")
+    machine.wait_for("key A", 20, at)
+    at = machine.length()
+    machine.move(20, 40)
+    machine.wait_for("pointermove", 20, at)
+    machine.button()
+    machine.wait_for("click", 20, at)
+    machine.keys("ret")
+    amber = lambda p: close(p.mean(0.5, 0.9), (253, 230, 138), by)  # noqa: E731
+    machine.until("amber", amber)
+
+
+def consoles(machine, by=12):
+    machine.keys("ctrl", "alt", "f2")
+    is_text = lambda p: close(p.mean(0.5, 0.9), (0, 0, 0))  # noqa: E731
+    machine.until("console", is_text)
+    at = machine.length()
+    for key in ["e", "x", "i", "t", "ret"]:
+        machine.keys(key)
+    time.sleep(1)
+    assert "key e" not in machine.log.read_text()[at:], "keys for another console"
+    machine.keys("alt", "f1")
+    machine.until("back", lambda p: shows_app(p, by))
+    at = machine.length()
+    machine.keys("z")
+    machine.wait_for("key z", 20, at)
+
+
+def crash(machine):
+    machine.run("killall -9 byo-orchestrator byo-compositor")
+    machine.until("after-crash", lambda p: close(p.mean(0.5, 0.9), (0, 0, 0)))
+    machine.keys("alt", "f2")
+    machine.keys("alt", "f1")
+
+
+USB = ["-device", "qemu-xhci", "-device", "usb-kbd", "-device", "usb-mouse"]
+
+
+def everything(machine, by=12):
+    basics(machine, by)
+    consoles(machine, by)
+    crash(machine)
+
+
+TESTS = {
+    # name: device, arguments, modules, how
+    "bochs": (["-device", "VGA"], ["--kms"], "bochs psmouse", everything),
+    "cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrus psmouse", everything),
+    "virtio": (["-device", "virtio-vga", *USB], ["--kms"], "virtio-gpu hid-generic usbhid xhci-pci", everything),
+    "fbdev-vesa": (["-device", "VGA"], ["--kms=/dev/fb0"], "bochs psmouse", everything),
+}
+
+
+def run(name, modules):
+    device, args, wanted, how = TESTS[name][:4]
+    more = TESTS[name][4] if len(TESTS[name]) > 4 else ""
+    wanted = [w.replace("-", "_") for w in wanted.split()]
+    needed = []
+    for module in wanted:
+        lines = subprocess.run(
+            ["modprobe", "-S", kernel()[1].name, "--show-depends", module], capture_output=True, text=True, check=False
+        ).stdout.splitlines()
+        files = [pathlib.Path(line.split()[1]).name.split(".ko")[0] + ".ko" for line in lines if line.startswith("insmod")]
+        needed += [f for f in files if f not in needed]
+    started = time.time()
+    machine = Machine(name, device, args, [n for n in needed if n in modules], command=more)
+    try:
+        how(machine)
+        return f"ok      {name} ({time.time() - started:.0f} s)"
+    except AssertionError as e:
+        machine.picture("failed")
+        return f"FAILED  {name}: {e}"
+    finally:
+        machine.end()
+
+
+def main():
+    names = sys.argv[1:]
+    if "--list" in names:
+        print("\n".join(TESTS))
+        return
+    _, modules = build()
+    names = names or list(TESTS)
+    with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("JOBS", "2"))) as pool:
+        results = []
+        for result in pool.map(lambda name: run(name, modules), names):
+            print(result, flush=True)
+            results.append(result)
+    sys.exit(any(r.startswith("FAILED") for r in results))
+
+
+if __name__ == "__main__":
+    main()

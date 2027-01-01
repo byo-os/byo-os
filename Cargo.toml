@@ -164,7 +164,7 @@ byo-remote-frames = { path = "libs/remote-frames" }
 byo-remote-objects = { path = "libs/remote-objects" }
 byo-macros = { path = "libs/byo-macros" }
 # Only what we need, and not its default features: no sound, models, animation, gamepads and so on. What draws with a GPU
-# is in the feature `gpu` of byo-compositor.
+# is in the feature `gpu` of byo-compositor, and what needs another desktop in `windows`.
 bevy = { version = "0.20", default-features = false, features = [
     "async_executor",
     "bevy_asset",
@@ -172,8 +172,6 @@ bevy = { version = "0.20", default-features = false, features = [
     "bevy_log",
     "bevy_picking",
     "bevy_ui",
-    "bevy_winit",
-    "custom_cursor",
     "gestures",
     "keyboard",
     "mouse",
@@ -183,8 +181,6 @@ bevy = { version = "0.20", default-features = false, features = [
     "system_font_discovery",
     "touch",
     "ui_picking",
-    "wayland",
-    "x11",
 ] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }

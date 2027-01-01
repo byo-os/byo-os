@@ -25,6 +25,13 @@ pub struct ForMonitor {
     pub name: String,
 }
 
+impl ForMonitor {
+    #[cfg_attr(not(all(target_os = "linux", feature = "kms")), allow(dead_code))]
+    pub fn new(monitor: Entity, name: String) -> Self {
+        Self { monitor, name }
+    }
+}
+
 /// More windows than this are a mistake.
 const MOST: usize = 8;
 

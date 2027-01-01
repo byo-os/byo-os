@@ -11,6 +11,7 @@ use bevy::window::{
     PrimaryWindow, RawHandleWrapper, ThreadLockedRawWindowHandleWrapper, WindowRef,
 };
 use byo_raster::{IRect, Paper, Pixmap, Region, Screen, reduce};
+#[cfg(feature = "windows")]
 use softbuffer::{Context, Surface};
 
 use super::output::{Fill, Format, Memory, Output, Outputs};
