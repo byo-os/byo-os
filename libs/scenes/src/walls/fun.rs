@@ -146,7 +146,7 @@ fn shadow(sheet: &mut Sheet, path: &tiny_skia::Path, far: f32, much: f32) {
 }
 
 /// A cloud of circles with a flat bottom
-fn puff(sheet: &mut Sheet, x: f32, y: f32, size: f32, top: Color, low: Color, alpha: f32) {
+pub fn puff(sheet: &mut Sheet, x: f32, y: f32, size: f32, top: Color, low: Color, alpha: f32) {
     let parts: [(f32, f32, f32); 5] = [
         (-0.95, 0.05, 0.34),
         (-0.45, -0.22, 0.48),
@@ -172,7 +172,7 @@ fn puff(sheet: &mut Sheet, x: f32, y: f32, size: f32, top: Color, low: Color, al
     sheet.fill(&path, &ink);
 }
 
-fn sheep(sheet: &mut Sheet, x: f32, y: f32, size: f32, wool: Color, is_left: bool) {
+pub fn sheep(sheet: &mut Sheet, x: f32, y: f32, size: f32, wool: Color, is_left: bool) {
     let side = if is_left { -1.0 } else { 1.0 };
     let dark = hex(0x33302f);
     sheet.rect(

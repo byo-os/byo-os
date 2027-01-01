@@ -2,8 +2,8 @@
 //!
 //! In settings, they are `drawn:<id>`, where other wallpapers have a path.
 
-mod art;
-mod fun;
+pub(crate) mod art;
+pub(crate) mod fun;
 mod tiles;
 
 use crate::draw::{Color, Sheet, hex};

@@ -1170,7 +1170,7 @@ fn paint(wall: &Wall) -> Picture {
     let file = wall
         .path
         .as_ref()
-        .and_then(|p| wallpaper::of_file(p, wall.size, Fit::parse(&wall.fit), back));
+        .and_then(|p| wallpaper::of(p, wall.size, Fit::parse(&wall.fit), back, wall.is_light));
     match (file, wall.color) {
         (Some(picture), _) => picture,
         (None, Some([r, g, b])) if wall.path.is_none() => Picture {

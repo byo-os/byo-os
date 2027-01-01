@@ -2,16 +2,18 @@
 //!
 //! ```sh
 //! cargo run -p byo-scenes --example scenes -- <folder> wall 640x400 [light|dark] [id…]
+//! cargo run -p byo-scenes --example scenes -- <folder> saver 640x400 [seconds] [id…]
 //! ```
 
 use std::fs::File;
 use std::io::{BufWriter, Write};
 
-use byo_scenes::walls;
+use byo_scenes::draw::Sheet;
+use byo_scenes::{savers, walls};
 
 fn write(path: String, (width, height): (u32, u32), rgba: &[u8]) {
     let mut file = BufWriter::new(File::create(path).expect("the folder is there"));
-    write!(file, "P6 {width} {height} 255\n").unwrap();
+    writeln!(file, "P6 {width} {height} 255").unwrap();
     let rgb: Vec<u8> = rgba.chunks(4).flat_map(|p| [p[0], p[1], p[2]]).collect();
     file.write_all(&rgb).unwrap();
 }
@@ -19,7 +21,7 @@ fn write(path: String, (width, height): (u32, u32), rgba: &[u8]) {
 fn main() {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [folder, what, size, more @ ..] = &args[..] else {
-        panic!("<folder> wall <size> [light|dark] [id…]");
+        panic!("<folder> wall|saver <size> [light|dark|seconds] [id…]");
     };
     let size = size.split_once('x').expect("a size such as 640x400");
     let size = (size.0.parse().unwrap(), size.1.parse().unwrap());
@@ -30,6 +32,39 @@ fn main() {
             let all = wall.draw(size, is_light);
             eprintln!("{}: {:?}", wall.id, from.elapsed());
             write(format!("{folder}/{}.ppm", wall.id), size, &all);
+        }
+    }
+    if what == "saver" {
+        let long: f32 = more.first().map_or(8.0, |m| m.parse().expect("seconds"));
+        for about in savers::all().filter(|a| more.len() < 2 || more[1..].iter().any(|m| m == a.id))
+        {
+            let ask = savers::Ask::new(size, 7);
+            let mut saver = about.make(&ask);
+            let mut sheet = Sheet::new(size.0, size.1);
+            let frames = (long * 30.0) as usize;
+            let from = std::time::Instant::now();
+            for i in 0..=frames {
+                let now = savers::Now {
+                    time: i as f32 / 30.0,
+                    step: 1.0 / 30.0,
+                    clock: "20:47".to_owned(),
+                    date: "Friday, 1 January".to_owned(),
+                };
+                saver.draw(&mut sheet, &now);
+                if i == frames / 2 {
+                    write(
+                        format!("{folder}/{}-half.ppm", about.id),
+                        size,
+                        sheet.map.data(),
+                    );
+                }
+            }
+            eprintln!(
+                "{}: {:?} each",
+                about.id,
+                from.elapsed() / (frames as u32 + 1)
+            );
+            write(format!("{folder}/{}.ppm", about.id), size, sheet.map.data());
         }
     }
 }

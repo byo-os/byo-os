@@ -9,9 +9,12 @@ license.workspace = true
 watch = ["dep:notify"]
 # QR codes, and pages to print
 paper = ["dep:qrcode"]
+# Wallpapers that are drawn by code
+scenes = ["dep:byo-scenes"]
 
 [dependencies]
 byo.workspace = true
+byo-scenes = { workspace = true, optional = true }
 base64 = "0.22"
 encoding_rs = "0.8"
 getrandom = "0.4"

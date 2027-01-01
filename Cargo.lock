@@ -3309,6 +3309,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "byo",
+ "byo-scenes",
  "encoding_rs",
  "getrandom 0.4.1",
  "image",
