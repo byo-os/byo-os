@@ -292,8 +292,8 @@ that takes text (`dead_keys.rs`):
   `textinput`, and there is no `keydown` for it. Something that takes keys, but no text, gets that with the `text`.
 - Backspace and Escape drop the accent. Any other key that isn't for text inserts it first, and so does losing the focus.
 
-The `input-purpose` prop of the object tells input methods what it is for, e.g. `email`
-or `number`. With `password`, they don't get to see any of it. Only a [keyboard on the screen](../../services/keyboard/KEYBOARD.md), which
+The `input-purpose` prop of the object tells input methods what it is for, e.g. `email`,
+`number`, `social`, `code` or `terminal`. All of them are in [`KEYBOARD.md`](../../services/keyboard/KEYBOARD.md#keys). With `password`, they don't get to see any of it. Only a [keyboard on the screen](../../services/keyboard/KEYBOARD.md), which
 is an `ime` with the flag `on-screen`, is told that such a field has the focus, but not what is typed there.
 
 ## Input methods
@@ -312,6 +312,9 @@ the apps. It makes an `ime`, and gets the events for it:
 - `focus` and `blur` tell it which objects it serves. Only those that take text count.
 - `focus` has the flag `touch` if someone has used a finger last, not a mouse or the keyboard of the window. An `ime` that is
   `on-screen` gets it again if a finger touches what has the focus already.
+- `pull` tells one that is `on-screen` that a finger scrolls something and has got to its keys, so that it can go down with the finger:
+  `!pull 0 k:ime client-y=612 type=start`, then `type=move`, and `type=end` with the `speed` in pixels per second, which is more than 0 if it went down.
+  The keys are all views of the same client. What is below goes on scrolling meanwhile.
 - It gets keys before the app does. `handled=true` keeps them from it, along with
   their releases.
 - `.compose` and `.text` become the events above. They go to the object that they name:
@@ -409,6 +412,11 @@ send those as messages:
 `by` is `character`, `word`, `line`, `paragraph` (up to a line break), `block` (up to an empty line) or `all`, and
 with several lines also `row` (up or down) and `page`. `to` is `forward` or `backward`:
 `.move notes:name by=word to=backward extend seat=compositor:seat`.
+
+`.move` also has `to=left` and `right`, as AppKit has `moveLeft:` next to `moveBackward:`. This is where the caret goes for the eye, and what the arrow keys do.
+In text with Hebrew or Arabic, that isn't the same: a character at a time, it goes through what one sees, and by words or to the end of a line, the direction of
+the paragraph says which way is forward. What is selected is always one part of the text, which can be several places on the screen. ⌃F and ⌃B on a Mac stay
+`forward` and `backward`.
 
 If `events` has `selection`, `!selection 0 name from=3 to=6 caret=6` says where a seat is, in characters.
 
@@ -542,6 +550,9 @@ Remote desktops and so on can use the pointer that people have at the computer. 
 `x` and `y` are on that [screen](SCREENS.md), or in the plane of all of them without one, in logical pixels, as are `dx` and `dy`. Buttons are `left`, which is also what
 is meant without one, `right`, `middle`, `back` and `forward`. `.scroll` is to the right and down, and can have the `phase` `start` or `end`. Whoever has pressed a button has to release it,
 also if whoever wanted that has gone. Keys are for a [seat](#seats), with `.keydown` and `.keyup`.
+
+With the flag `shown`, `.point` has the compositor draw a pointer there until a mouse moves it again, as that of the system stays where it is. The trackpad of the
+[keyboard on the screen](../../services/keyboard/KEYBOARD.md) uses that. Those who show this screen elsewhere draw one themselves.
 
 With the flag `remote`, in these messages or on a `keyboard`, it is a hand at another device, which people here haven't let in completely, such as a
 [trackpad](../../services/reach/REACH.md): it does nothing while the screen is locked, and its events have the flag, too. The orchestrator doesn't pass those on to

@@ -9,6 +9,8 @@ const MOST: usize = 200;
 #[derive(Debug, Clone)]
 pub struct Field {
     pub target: String,
+    /// What the app calls it, if something else draws it
+    pub made_as: Option<String>,
     pub seat: String,
     pub purpose: Purpose,
     /// The text before the caret, as far as we know it. `None` if nobody says what it is.
@@ -53,6 +55,7 @@ impl Field {
     pub fn new(target: &str, seat: &str, purpose: Purpose) -> Self {
         Self {
             target: target.to_owned(),
+            made_as: None,
             seat: seat.to_owned(),
             purpose,
             before: None,

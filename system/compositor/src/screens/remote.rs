@@ -33,12 +33,23 @@ pub struct RemoteInput(pub Vec<RemoteStep>);
 #[derive(Resource, Default)]
 pub struct RemoteHand {
     pub is_last: bool,
-    /// How many buttons we have told Bevy about ourselves
+    /// Whoever moved it last wants it to be seen (`shown`). That of the system stays where it was, so we draw one.
+    pub is_drawn: bool,
+    /// How many buttons and moves we have told Bevy about ourselves
     told: usize,
+    moved: usize,
 }
 
-/// Before [`send`]: a button of a real mouse is that of someone here.
-pub fn notice(mut buttons: MessageReader<MouseButtonInput>, mut hand: ResMut<RemoteHand>) {
+/// Before [`send`]: a button of a real mouse is that of someone here, and if it moves, one sees that of the system.
+pub fn notice(
+    mut buttons: MessageReader<MouseButtonInput>,
+    mut moves: MessageReader<CursorMoved>,
+    mut hand: ResMut<RemoteHand>,
+) {
+    let own = std::mem::take(&mut hand.moved);
+    if moves.read().skip(own).count() > 0 && hand.is_drawn {
+        hand.is_drawn = false;
+    }
     let own = std::mem::take(&mut hand.told);
     if buttons
         .read()
@@ -199,6 +210,7 @@ pub fn send(
                 remote.told += delta;
                 remote.meant += meant.unwrap_or(delta);
                 at = new;
+                hand.moved += 1;
                 moves.write(CursorMoved {
                     window,
                     position: at,

@@ -70,7 +70,7 @@ impl<F: Fn() -> String> Test<F> {
         let (_, rest) = asked.rsplit_once("?text-context ").expect("it asks");
         let seq = rest.split(' ').next().unwrap();
         self.send(&format!(
-            ".text-context {seq} before=\"{before}\" selected='' after='' caret=text:t1 caret-index=0 multiline {more}"
+            ".text-context {seq} before=\"{before}\" selected='' after='' caret=text:t1 caret-index=0 multiline for=app:f1 {more}"
         ))
     }
 
@@ -991,8 +991,27 @@ fn where_it_is() {
 #[test]
 fn what_an_app_offers() {
     let mut t = with_words();
-    t.send("+typing-hints app:h for=text:f1-root words='Mordor'");
+    // Others can't say what someone writes there.
+    t.send("+typing-hints bad:h for=app:f1 words='Morbid'");
+    t.send("+typing-hints app:h for=f1 words='Mordor'");
     has(&t.type_in("mor"), "Mordor");
     t.send("-typing-hints app:h");
     lacks(&t.type_in("n"), "Mordor");
+}
+
+#[test]
+fn pulling_it_down() {
+    let mut t = start();
+    t.focus("");
+    t.say("");
+    let top = t.service.board_top();
+    let pull = |down: f64, more: &str| format!("!pull 0 screen-ime client-y={} {more}", top + down);
+    has(&t.send(&pull(10.0, "type=start")), "translate-y=10");
+    has(&t.send(&pull(60.0, "type=move")), "translate-y=60");
+    // Not far enough, and then quickly
+    has(&t.send(&pull(60.0, "type=end speed=0")), "translate-y=0");
+    t.send(&pull(20.0, "type=start"));
+    let out = t.send(&pull(40.0, "type=end speed=900"));
+    lacks(&out, "translate-y=0");
+    has(&out, "translate-y=");
 }

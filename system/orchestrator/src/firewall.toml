@@ -63,6 +63,12 @@ rules = [
   # Keys that work everywhere, such as for locking the screen, are pressed by people.
   "deny  event   shortcut!*",
   "deny  event   screen-edge!*",
+  "deny  event   ime!*",
+  # What an app expects someone to write, such as names in a conversation, is for the keyboard. That it clicks says when a key
+  # is pressed.
+  "deny  observe typing-hints",
+  "deny  make    key-feedback",
+  "deny  ask     key-feedback?*",
   "allow ask     *?*",
   # A text on the lock screen, where people trust what they read
   "deny  ask     locker?note",
@@ -207,6 +213,10 @@ rules = [
   "deny  ask     *?screenshot,picture",
   "allow ask     *?@focus",
 ]
+
+# Clears the words that the keyboard on the screen has learned
+[profile.learned-words]
+rules = ["allow ask keyboard?forget"]
 
 # Screen readers, recorders and so on
 [profile.screen]

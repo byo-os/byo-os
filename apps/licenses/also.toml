@@ -395,4 +395,22 @@ summary = "Which Chinese words follow each other."
 note = "It was changed: sequences of three words are left out, and numbers are rounded. It is a file of its own, which has to stay under this license."
 downloads = ["byo/input/licences/open-gram.txt"]
 
+[[entry]]
+name = "wordfreq"
+group = "data"
+license = "Apache-2.0 AND CC-BY-SA-4.0"
+in = ["byo-keyboard"]
+homepage = "https://github.com/rspeer/wordfreq"
+summary = "How common words are in many languages."
+note = "By Robyn Speer. The lists are under CC BY-SA 4.0, with data from Wikipedia, OpenSubtitles, Google Books, SUBTLEX and others, which its readme names."
+downloads = ["byo/words/LICENSE", "byo/words/README"]
+
+[[entry]]
+name = "xkeyboard-config"
+group = "data"
+license = "MIT"
+in = ["byo-keyboard"]
+homepage = "https://www.freedesktop.org/wiki/Software/XKeyboardConfig/"
+summary = "What is on the keys of computer keyboards in many countries."
+
 # What our programs work with, but which isn't in the installation, is in services/components/list.

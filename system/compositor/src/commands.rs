@@ -344,6 +344,9 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     if matches!(step, RemoteStep::Press(_)) {
                         world.resource_mut::<RemoteHand>().is_last = is_remote;
                     }
+                    if matches!(step, RemoteStep::Point(..) | RemoteStep::Move(_)) {
+                        world.resource_mut::<RemoteHand>().is_drawn = prop_flag(props, "shown");
+                    }
                     world.resource_mut::<RemoteInput>().0.push(step);
                 }
             }

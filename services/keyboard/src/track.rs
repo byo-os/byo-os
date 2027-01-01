@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::gestures::{Do, Gestures, Phase};
 use byo_kit::motion::Point;
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::{get, number};
 
 /// The pointer that people have here
@@ -15,6 +15,8 @@ const POINTER: &str = "compositor:pointer";
 pub struct Track {
     gestures: Gestures,
     start: Instant,
+    /// The compositor draws a pointer, as that of the system stays where it is.
+    is_drawn: bool,
 }
 
 impl Default for Track {
@@ -22,6 +24,7 @@ impl Default for Track {
         Self {
             gestures: Gestures::default(),
             start: Instant::now(),
+            is_drawn: false,
         }
     }
 }
@@ -62,6 +65,7 @@ impl Track {
             "pointercancel" | "lostpointercapture" => self.gestures.stop(&mut acts),
             _ => {}
         }
+        self.is_drawn |= acts.iter().any(|a| matches!(a, Do::Move(_)));
         send(&acts, out);
         kind == "pointerdown" && is_finger
     }
@@ -71,6 +75,10 @@ impl Track {
         let mut acts = Vec::new();
         self.gestures.stop(&mut acts);
         send(&acts, out);
+        if std::mem::take(&mut self.is_drawn) {
+            let still = [val("dx", "0"), val("dy", "0")];
+            out.batch(|em| em.message("point", POINTER, &still));
+        }
     }
 
     pub fn next(&self) -> Option<Instant> {
@@ -97,7 +105,11 @@ fn send(acts: &[Do], out: &SharedOut) {
     };
     for act in acts {
         let (kind, props) = match act {
-            Do::Move(to) => ("point", by(to)),
+            Do::Move(to) => {
+                let mut props = by(to);
+                props.push(flag("shown"));
+                ("point", props)
+            }
             Do::Press(button) => ("press", vec![val("button", *button)]),
             Do::Release(button) => ("release", vec![val("button", *button)]),
             Do::Scroll(to, phase) => {

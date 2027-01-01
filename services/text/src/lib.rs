@@ -664,7 +664,8 @@ impl Daemon {
 
     /// What an input method may want to know about the text and where it is.
     fn context(&mut self, seq: u64, part: &str, props: &[Prop]) -> io::Result<()> {
-        let field = self.field_of(part).and_then(|f| self.fields.get_mut(&f));
+        let id = self.field_of(part);
+        let field = id.as_ref().and_then(|f| self.fields.get_mut(f));
         let mut em = Emitter::new(&mut self.out);
         let (Some(field), Some(seat)) = (field, prop(props, "seat")) else {
             return em.frame(|em| byo_write!(em, .text-context {seq} error="not-found"));
@@ -695,6 +696,8 @@ impl Daemon {
         for name in ["enter", "capitals", "spelling"] {
             answer.extend(field.said(name).map(|v| Prop::val(name, v)));
         }
+        // What the app calls it, which has made `typing-hints` for it
+        answer.push(Prop::val("for", id.unwrap_or_default()));
         em.frame(|em| em.response("text-context", seq, &answer))
     }
 

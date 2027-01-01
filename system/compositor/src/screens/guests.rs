@@ -16,7 +16,7 @@ use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
 use byo::FromProps;
 use byo::protocol::EventKind;
 
-use super::{RemoteStep, Screens};
+use super::{RemoteHand, RemoteStep, Screens};
 use crate::events::engine::{Button, EngineInput, Modifiers};
 use crate::events::gesture;
 use crate::events::observers::{
@@ -477,6 +477,42 @@ fn place(screens: &Screens, step: &RemoteStep, from: Option<Vec2>) -> Vec2 {
             screens.onto(from + *by, |s| last.is_none_or(|l| s.is_next_to(l)))
         }
         _ => from.unwrap_or_else(middle),
+    }
+}
+
+/// The pointer that people have here, while it is moved by something that isn't a mouse, and wants it to be seen
+#[derive(Component)]
+pub struct Drawn;
+
+pub fn draw_own(
+    hand: Res<RemoteHand>,
+    screens: Res<Screens>,
+    locked: Option<Res<Locked>>,
+    mut drawn: Query<(Entity, &mut Node), With<Drawn>>,
+    mut images: ResMut<Assets<Image>>,
+    mut commands: Commands,
+) {
+    let at = screens.mouse.filter(|_| hand.is_drawn && locked.is_none());
+    match (at, drawn.single_mut()) {
+        (Some(_), Ok((_, mut node))) => {
+            node.set_if_neq(root(at));
+        }
+        (Some(_), Err(_)) => {
+            let density = match screens.plane() {
+                Some(plane) => plane.density,
+                None => screens.main().map_or(1.0, |main| main.shown),
+            };
+            let look = Look {
+                name: String::new(),
+                color: Srgba::rgb(0.09, 0.09, 0.11),
+                density,
+            };
+            let above = (BELOW, Pickable::IGNORE);
+            let parent = commands.spawn((Drawn, root(at), above)).id();
+            draw(&mut commands, &mut images, parent, &look);
+        }
+        (None, Ok((entity, _))) => commands.entity(entity).despawn(),
+        (None, Err(_)) => {}
     }
 }
 

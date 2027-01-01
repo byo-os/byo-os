@@ -1,6 +1,7 @@
 //! The page “On-Screen Keyboard”. What each setting does is in `services/keyboard/KEYBOARD.md`.
 
 use byo::Prop;
+use byo_kit::component::{self, list};
 use byo_kit::out::SharedOut;
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -22,15 +23,35 @@ const PADS: [&str; 6] = ["ru", "uk", "bg", "bg-phonetic", "el", "he"];
 type Switch = (&'static str, &'static str, &'static str);
 
 const WORDS: [Switch; 9] = [
-    ("suggestions", "Suggestions", "Shows words above the keys. Touch and hold one to remove it"),
+    (
+        "suggestions",
+        "Suggestions",
+        "Shows words above the keys. Touch and hold one to remove it",
+    ),
     ("corrections", "Auto-correction", ""),
     ("emoji-suggestions", "Suggest emoji", ""),
-    ("multilingual", "Combine languages", "Suggests words in all languages that you have added"),
-    ("swipe", "Slide to type", "Slide from letter to letter to write a word"),
+    (
+        "multilingual",
+        "Combine languages",
+        "Suggests words in all languages that you have added",
+    ),
+    (
+        "swipe",
+        "Slide to type",
+        "Slide from letter to letter to write a word",
+    ),
     ("learn", "Learn new words", "Words stay on this device"),
     ("capitals", "Auto-capitalization", ""),
-    ("full-stops", "Period shortcut", "Press the space bar twice to insert a period"),
-    ("smart-punctuation", "Smart punctuation", "Uses typographic quotes and dashes"),
+    (
+        "full-stops",
+        "Period shortcut",
+        "Press the space bar twice to insert a period",
+    ),
+    (
+        "smart-punctuation",
+        "Smart punctuation",
+        "Uses typographic quotes and dashes",
+    ),
 ];
 
 const KEYS: [Switch; 5] = [
@@ -47,7 +68,8 @@ const FEEDBACK: [Switch; 3] = [
     ("haptics", "Vibration", "On devices that can vibrate"),
 ];
 
-const PLACES: &str = "full=Full Width\nleft=Left Hand\nright=Right Hand\nsplit=Split\nfloating=Floating";
+const PLACES: &str =
+    "full=Full Width\nleft=Left Hand\nright=Right Hand\nsplit=Split\nfloating=Floating";
 
 /// `full` for a layout without another arrangement, and with it, `dvorak` for `en+dvorak`
 fn parts(layout: &str) -> (&str, &str) {
@@ -66,7 +88,9 @@ fn chosen(settings: &Settings) -> Vec<String> {
 
 /// Input methods that can have a few large keys, too
 fn sources(settings: &Settings) -> Vec<(&str, &'static str)> {
-    let all = settings.get("input-sources").split(|c: char| c == ',' || c.is_whitespace());
+    let all = settings
+        .get("input-sources")
+        .split(|c: char| c == ',' || c.is_whitespace());
     let name = |source: &str| match source {
         "japanese" => Some("Japanese"),
         "korean" => Some("Korean"),
@@ -103,30 +127,49 @@ fn draw_layouts(settings: &Settings, page: &mut Page) {
     for id in &chosen {
         let (language, arrangement) = parts(id);
         let name = name_of(language);
-        row(&format!("screen-layout-{language}"), name, "", page, |page| {
-            let layout = layouts::find(language);
-            let has_pad = layout.is_some_and(|l| l.has_latin()) || PADS.contains(&language);
-            let mut options = vec!["full=Standard".to_owned()];
-            if layout.is_some_and(|l| l.has_latin()) {
-                options.extend(ARRANGEMENTS.iter().map(|(id, name, _)| format!("{id}={name}")));
-            }
-            if has_pad {
-                options.push(format!("{PAD}=9 Keys"));
-            }
-            let value = match arrangement {
-                _ if pads.iter().any(|p| p == id) => PAD,
-                "" => "full",
-                arrangement => arrangement,
-            };
-            if options.len() > 1 {
-                select(&format!("screen-keys-of-{language}"), &options.join("\n"), value, page);
-            }
-            byo_kit::form::remove(&format!("screen-remove-{language}"), name, false, page);
-        });
+        row(
+            &format!("screen-layout-{language}"),
+            name,
+            "",
+            page,
+            |page| {
+                let layout = layouts::find(language);
+                let has_pad = layout.is_some_and(|l| l.has_latin()) || PADS.contains(&language);
+                let mut options = vec!["full=Standard".to_owned()];
+                if layout.is_some_and(|l| l.has_latin()) {
+                    options.extend(
+                        ARRANGEMENTS
+                            .iter()
+                            .map(|(id, name, _)| format!("{id}={name}")),
+                    );
+                }
+                if has_pad {
+                    options.push(format!("{PAD}=9 Keys"));
+                }
+                let value = match arrangement {
+                    _ if pads.iter().any(|p| p == id) => PAD,
+                    "" => "full",
+                    arrangement => arrangement,
+                };
+                if options.len() > 1 {
+                    select(
+                        &format!("screen-keys-of-{language}"),
+                        &options.join("\n"),
+                        value,
+                        page,
+                    );
+                }
+                byo_kit::form::remove(&format!("screen-remove-{language}"), name, false, page);
+            },
+        );
     }
     for (source, name) in sources(settings) {
         row(&format!("screen-source-{source}"), name, "", page, |page| {
-            let value = if pads.iter().any(|p| p == source) { PAD } else { "full" };
+            let value = if pads.iter().any(|p| p == source) {
+                PAD
+            } else {
+                "full"
+            };
             let options = format!("full=Standard\n{PAD}=9 Keys");
             select(&format!("screen-keys-of-{source}"), &options, value, page);
         });
@@ -145,7 +188,10 @@ fn draw_layouts(settings: &Settings, page: &mut Page) {
             .map(|l| (l.english, l.id))
             .collect();
         rest.sort_unstable();
-        let mut options: Vec<_> = rest.iter().map(|(name, id)| format!("{id}={name}")).collect();
+        let mut options: Vec<_> = rest
+            .iter()
+            .map(|(name, id)| format!("{id}={name}"))
+            .collect();
         let value = match chosen.is_empty() {
             true => {
                 options.insert(0, "auto=Automatic".to_owned());
@@ -157,7 +203,14 @@ fn draw_layouts(settings: &Settings, page: &mut Page) {
     });
     if !pads.is_empty() {
         let options = "predictive=Predictive\nmultitap=Press Repeatedly";
-        choice("pad-typing", "Typing with 9 keys", "", options, settings, page);
+        choice(
+            "pad-typing",
+            "Typing with 9 keys",
+            "",
+            options,
+            settings,
+            page,
+        );
     }
 }
 
@@ -171,28 +224,59 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         };
         row("screen-keys-show-r", "Show", note, page, |page| {
             let options = "auto=Automatic\nalways=In Text Fields\npinned=Always\nnever=Never";
-            select("opt-keyboard-show", options, settings.get("keyboard-show"), page);
+            select(
+                "opt-keyboard-show",
+                options,
+                settings.get("keyboard-show"),
+                page,
+            );
         });
         row("screen-keys-size-r", "Key size", "", page, |page| {
             let options = "small=Small\nnormal=Default\nlarge=Large";
-            select("opt-keyboard-size", options, settings.get("keyboard-size"), page);
+            select(
+                "opt-keyboard-size",
+                options,
+                settings.get("keyboard-size"),
+                page,
+            );
         });
         choice("place", "Position", "", PLACES, settings, page);
         let note = "While a phone is on its side";
-        choice("place-sideways", "Position in landscape", note, PLACES, settings, page);
+        choice(
+            "place-sideways",
+            "Position in landscape",
+            note,
+            PLACES,
+            settings,
+            page,
+        );
     });
-    card("screen-layouts", "Layouts", page, |page| draw_layouts(settings, page));
+    card("screen-layouts", "Layouts", page, |page| {
+        draw_layouts(settings, page)
+    });
     card("screen-words", "Typing", page, |page| {
         switches(&WORDS, settings, page);
+        if list::find("words").is_some_and(|words| !words.is_there()) {
+            let note = "Download the most common words of about 40 languages";
+            row("screen-list-r", "Word lists", note, page, |page| {
+                button("screen-get-words", "Get…", "", page);
+            });
+        }
         row("screen-forget-r", "Learned words", "", page, |page| {
             button("screen-forget", "Clear", "", page);
         });
         let removed = settings.get("keyboard-never");
         if !removed.is_empty() {
             let note = removed.lines().collect::<Vec<_>>().join(", ");
-            row("screen-never-r", "Removed suggestions", &note, page, |page| {
-                button("screen-suggest-again", "Restore", "", page);
-            });
+            row(
+                "screen-never-r",
+                "Removed suggestions",
+                &note,
+                page,
+                |page| {
+                    button("screen-suggest-again", "Restore", "", page);
+                },
+            );
         }
     });
     card("screen-more", "Keys", page, |page| {
@@ -209,9 +293,18 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         switches(&[("trackpad", "Trackpad", note)], settings, page);
         let note = "On large screens";
         let options = "=None\nnavigation=Navigation Keys\nnumbers=Navigation Keys and Number Pad";
-        choice("large-keys", "Additional keys", note, options, settings, page);
+        choice(
+            "large-keys",
+            "Additional keys",
+            note,
+            options,
+            settings,
+            page,
+        );
     });
-    card("screen-feedback", "Feedback", page, |page| switches(&FEEDBACK, settings, page));
+    card("screen-feedback", "Feedback", page, |page| {
+        switches(&FEEDBACK, settings, page)
+    });
     if devices::on_phone() {
         return;
     }
@@ -221,10 +314,21 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         let options = "floating=Floating\ndocked=Docked\nscreen=Entire Screen";
         choice("panel-place", "Panel position", "", options, settings, page);
         let options = "=None\nnavigation=Navigation Keys\nnumbers=Navigation Keys and Number Pad";
-        choice("panel-keys", "Additional panel keys", "", options, settings, page);
+        choice(
+            "panel-keys",
+            "Additional panel keys",
+            "",
+            options,
+            settings,
+            page,
+        );
         let more = [
             ("function-keys", "Function keys", ""),
-            ("panel-trackpad", "Trackpad below the keys", "When the panel is docked or fills a screen"),
+            (
+                "panel-trackpad",
+                "Trackpad below the keys",
+                "When the panel is docked or fills a screen",
+            ),
         ];
         switches(&more, settings, page);
     });
@@ -279,6 +383,7 @@ pub fn event(
                 save_layouts(&all, settings, out);
             }
         }
+        ("press", "screen-get-words") => component::show("words", out),
         ("press", "screen-forget") => {
             out.batch(|em| em.message("forget", "keyboard:screen-keys", &[]));
         }
@@ -287,7 +392,12 @@ pub fn event(
             let Some(language) = id.strip_prefix("screen-keys-of-") else {
                 return false;
             };
-            arrange(language, get(props, "value").unwrap_or_default(), settings, out);
+            arrange(
+                language,
+                get(props, "value").unwrap_or_default(),
+                settings,
+                out,
+            );
         }
         ("press", id) => {
             let Some(gone) = id.strip_prefix("screen-remove-") else {

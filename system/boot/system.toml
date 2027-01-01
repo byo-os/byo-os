@@ -220,6 +220,8 @@ rules = [
   "allow ask    pointer?point,press,release,scroll to compositor",
   "allow ask    writing-tools?write",
   "allow ask    dictation?start,stop",
+  "allow observe typing-hints",
+  "allow ask    key-feedback?tap",
 ]
 
 # Reads text aloud
@@ -341,7 +343,7 @@ command = "byo-passwords"
 [[process]]
 name = "hardware"
 command = "byo-hardware"
-rules = ["allow make orientation-sensor"]
+rules = ["allow make orientation-sensor,key-feedback"]
 
 # Shows them, and the time
 [[process]]
@@ -385,7 +387,7 @@ profile = ["console", "linked-shells"]
 # Settings has pages for that.
 [[match]]
 process = "app-byo-preferences*"
-profile = ["hardware", "search-source", "search-settings"]
+profile = ["hardware", "search-source", "search-settings", "learned-words"]
 
 # The app for calendars
 [[match]]

@@ -80,6 +80,13 @@ into the view) or `edge`, for the start or end of a line. `to` is `forward` or `
 Give it that `x` the next time, so that the caret stays in its column when it goes through short lines. With the flag
 `end`, there was nothing further.
 
+With `by=character`, `to` is `left` or `right`: where the next place for a caret is for the eye, which only the compositor knows in text with
+Hebrew or Arabic. Where text changes its direction, one index is at two places: next to the character before it, and next to the one after it. The flag `upstream`
+means the first one. `.text-move` and `.text-hit` have it in their answers, `?text-move` and `?measure` with `index` take it, and a mark with the class
+`upstream` is drawn there. Without it, it is the second one.
+
+Lines begin where the direction of their paragraph does with `text-start`, and at the left otherwise.
+
 Text with the class `select-none`, such as numbers of lines, is left out of all this.
 
 What people type into is a `text-field`, see [`INPUT.md`](INPUT.md#text-fields).

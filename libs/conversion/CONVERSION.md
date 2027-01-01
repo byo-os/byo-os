@@ -64,6 +64,9 @@ there (`nh`, `zgrm`), and the beginning of one at the end. Tones can be typed as
 makes a word less likely, as tones aren't the same everywhere. Zhuyin works in the same way. Similar sounds (`z` and `zh`, `n`
 and `ng`) are the same for those who want that, see `Fuzzy`.
 
+Each of the keys with several letters that phones have is a letter from `②` (a, b, c) to `⑨`: `⑥④④②⑥` is `nihao`, and everything else that these keys
+can be. All of the syllables are looked at, and the words decide.
+
 The cost of a word is how rare it is, or how rarely it follows the one before it, if that is known.
 
 ## What it can't do

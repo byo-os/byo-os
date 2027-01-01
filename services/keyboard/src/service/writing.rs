@@ -276,7 +276,10 @@ impl Service {
 
     /// What the app itself offers for this field
     fn hints_for(&self, word: &str, is_start: bool) -> Vec<Offer> {
-        let Some(hints) = self.field().and_then(|f| self.hints.get(&f.target)) else {
+        let Some(hints) = self.field().and_then(|f| {
+            let own = f.made_as.as_ref().and_then(|id| self.hints.get(id));
+            own.or_else(|| self.hints.get(&f.target))
+        }) else {
             return Vec::new();
         };
         let key = fold(word);

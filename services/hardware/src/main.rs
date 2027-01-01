@@ -6,9 +6,9 @@ mod bus;
 mod clock;
 #[cfg(target_os = "macos")]
 mod core_audio;
+mod feel;
 #[cfg(any(test, target_os = "macos"))]
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-mod feel;
 mod host;
 #[cfg(not(target_os = "macos"))]
 mod meter;

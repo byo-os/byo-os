@@ -422,6 +422,7 @@ pub fn update_cursor(
         Has<PrimaryWindow>,
     )>,
     mut shown: Option<ResMut<Shown>>,
+    hand: Option<Res<crate::screens::RemoteHand>>,
 ) {
     let all = windows
         .iter()
@@ -466,7 +467,8 @@ pub fn update_cursor(
     let Some((in_window, window, icon, mut options, _)) = found else {
         return;
     };
-    let visible = cursor != Cursor::Hidden;
+    let is_ours = hand.is_some_and(|h| h.is_drawn);
+    let visible = cursor != Cursor::Hidden && !is_ours;
     if options.visible != visible {
         options.visible = visible;
     }

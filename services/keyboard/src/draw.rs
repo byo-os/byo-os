@@ -78,10 +78,11 @@ pub fn frame(page: &mut Out) {
     page.put_with("view", "all", &props, |_| ());
 }
 
-/// Where everything is on the screen. While it isn't shown, it is right below that.
-pub fn place(board: &Board, screen: f64, is_shown: bool, moves: bool) -> Vec<Prop> {
+/// Where everything is on the screen. `shown` is how far down someone has pulled it. While it isn't shown, it is right below
+/// the screen.
+pub fn place(board: &Board, screen: f64, shown: Option<f64>, moves: bool) -> Vec<Prop> {
     let (top, height) = (board.y, board.height);
-    let y = if is_shown { 0.0 } else { screen - top };
+    let y = shown.unwrap_or(screen - top);
     // Fingers can only be on its parts, as there can be something else between them.
     let class =
         format!("absolute left-0 top-[{top:.0}px] w-full h-[{height:.0}px] pointer-events-none");

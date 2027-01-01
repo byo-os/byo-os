@@ -94,9 +94,15 @@ field with a mouse. It disappears when you use a real keyboard.
 | Type one number or symbol | Slide from 123 to it |
 | Insert a full stop and a space | Press the space bar twice |
 | Move the cursor | Hold the space bar, and slide |
+| Select text | While you hold the space bar, tap with another finger to select a word. Tap twice for the line |
+| Delete what is after the cursor | Hold Shift, and press Backspace |
+| Write a word without lifting your finger | Slide from letter to letter |
+| Keep what you typed instead of the correction | Press the first word above the keys, or Backspace right after the correction |
+| Stop a word from being suggested | Hold the word above the keys |
+| Use it with one hand, split it or have it float | Hold the button at the bottom right |
 | Insert an emoji | Press the smiley at the bottom |
 | Switch to another language | Press the globe, or hold it to see all of them |
-| Hide the keyboard | Press the button at the bottom right |
+| Hide the keyboard | Press the button at the bottom right, or scroll down to the keys with your finger |
 
 To change its layout, its size or when it appears, open [On-Screen Keyboard](byo-settings:screen-keys) in Settings.
 

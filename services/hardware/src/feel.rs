@@ -12,8 +12,9 @@ use byo_kit::folders;
 use byo_kit::out::flag;
 use byo_kit::page::flag_if;
 use tokio::sync::mpsc::UnboundedSender;
+use zbus::Connection;
+use zbus::Variant;
 use zbus::fdo::DBusProxy;
-use zbus::{Connection, Value};
 
 use crate::{Input, Shown};
 
@@ -161,7 +162,7 @@ async fn find_motor() -> Option<Connection> {
 
 async fn vibrate(motor: &Connection) -> zbus::Result<()> {
     // The sound is ours, and has a setting of its own.
-    let hints = HashMap::from([("profile", Value::from("quiet"))]);
+    let hints = HashMap::from([("profile", Variant::from("quiet"))]);
     let arguments = ("byo-keyboard", "button-pressed", hints, -1i32);
     let path = "/org/sigxcpu/Feedback";
     motor

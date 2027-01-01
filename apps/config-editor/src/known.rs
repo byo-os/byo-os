@@ -101,7 +101,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 399] = [
+static KEYS: [Known; 427] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],

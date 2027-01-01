@@ -11,6 +11,7 @@ use byo::protocol::Command;
 use byo::screens::{Place, Screen, Screens};
 use byo_kit::device;
 use byo_kit::keys::KeyStyle;
+use byo_kit::objects;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page as Out, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
@@ -196,6 +197,8 @@ pub struct Service {
     layouts: Option<Vec<&'static Layout>>,
     /// Words that someone doesn't want to see again, one per line
     never: String,
+    /// How far someone has pulled it down
+    pull: Option<f64>,
     /// Who makes a sound or has the phone vibrate
     feedback: Option<String>,
     // What someone does
@@ -345,6 +348,7 @@ impl Service {
             options: Options::default(),
             layouts: None,
             never: String::new(),
+            pull: None,
             feedback: None,
             fields: Vec::new(),
             was_touched: false,
@@ -743,6 +747,27 @@ impl Service {
         }
     }
 
+    /// A finger that scrolls what is above takes the keyboard along. If it goes on downwards, that closes it.
+    fn pull(&mut self, props: &[Prop]) {
+        /// As fast as this, in pixels per second, it doesn't matter how far it was pulled.
+        const FAST: f64 = 300.0;
+        let y = number(props, "client-y").unwrap_or(0.0) - self.board.y;
+        let is_floating = self.board.y + self.board.height < self.screen.1 - 1.0;
+        if !self.is_shown || is_floating {
+            self.pull = None;
+            return;
+        }
+        if get(props, "type") != Some("end") {
+            self.pull = Some(y.clamp(0.0, self.board.height));
+            return;
+        }
+        let speed = number(props, "speed").unwrap_or(0.0);
+        let is_far = y > self.board.height / 2.0;
+        if self.pull.take().is_some() && (speed > FAST || is_far && speed > -FAST) {
+            self.act_hide();
+        }
+    }
+
     fn hide(&mut self) {
         self.drop_fingers();
         self.is_shown = false;
@@ -885,6 +910,7 @@ impl Service {
             return;
         }
         field.has_text = true;
+        field.made_as = get(props, "for").map(str::to_owned);
         field.has_lines = has(props, "multiline");
         field.enter = get(props, "enter").and_then(crate::board::Enter::parse);
         field.capitals = Capitals::parse(get(props, "capitals").unwrap_or_default());
@@ -1012,6 +1038,7 @@ impl Service {
                 }
             }
             (TRAY, "activate") => self.show_desk(!self.desk.is_open),
+            (IME, "pull") => self.pull(props),
             (IME, _) => {}
             ("screen", "resize") => {
                 let side = |name| number(props, name).unwrap_or(0.0);
@@ -1096,7 +1123,10 @@ impl Service {
                 let of =
                     |name| get(props, name).map(|all| all.lines().map(str::to_owned).collect());
                 if let Some(target) = get(props, "for") {
-                    self.hints_of.insert(id.to_owned(), target.to_owned());
+                    // Only for one's own fields
+                    let client = objects::owner(id);
+                    let target = format!("{client}:{}", objects::local(target));
+                    self.hints_of.insert(id.to_owned(), target);
                 }
                 let Some(target) = self.hints_of.get(id).cloned() else {
                     return;
@@ -1474,7 +1504,7 @@ impl Service {
         if !self.has_board {
             self.has_board = true;
             // Below the screen, so it can come from there. It has no keys before someone needs them.
-            let start = draw::place(&self.board, self.screen.1, false, false);
+            let start = draw::place(&self.board, self.screen.1, None, false);
             page.patch_with("view", "all", |page| {
                 page.put("view", "board", &start);
                 let class = "absolute inset-0 pointer-events-none";
@@ -1486,7 +1516,13 @@ impl Service {
         }
         // One that isn't needed on another screen doesn't leave there either, it never was there.
         self.has_jumped &= !self.is_shown;
-        let place = draw::place(&self.board, self.screen.1, self.is_shown, !self.has_jumped);
+        let shown = self.is_shown.then(|| self.pull.unwrap_or(0.0));
+        let place = draw::place(
+            &self.board,
+            self.screen.1,
+            shown,
+            !self.has_jumped && self.pull.is_none(),
+        );
         if place != self.placed {
             page.patch("view", "board", &place);
             self.placed = place;
@@ -1530,6 +1566,11 @@ impl Service {
             Act::Pad(pad) => pad.label(false) == name || k.id == name,
             _ => k.id == name,
         })
+    }
+
+    #[cfg(test)]
+    pub fn board_top(&self) -> f64 {
+        self.board.y
     }
 
     pub fn has_key(&self, name: &str) -> bool {

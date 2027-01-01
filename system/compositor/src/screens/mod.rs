@@ -352,7 +352,12 @@ pub fn build(app: &mut App) {
         .init_resource::<plane::Shifts>()
         .add_systems(
             First,
-            (remote::notice, remote::send, pointer::to_plane)
+            (
+                remote::notice,
+                remote::send,
+                pointer::to_plane,
+                guests::draw_own,
+            )
                 .chain()
                 .after(PickingSystems::Input),
         )

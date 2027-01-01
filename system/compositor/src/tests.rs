@@ -4540,6 +4540,47 @@ fn list_for_fingers() -> (App, Output) {
     (app, output)
 }
 
+#[test]
+fn a_finger_pulls_the_keyboard_away() {
+    use bevy::input::touch::TouchPhase::{Ended, Moved, Started};
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view list width=200 height=100 class=\"overflow-y-scroll\" {
+            +view row width=200 height=300 flex-shrink=0
+         }
+         +ime k:ime on-screen
+         +view k:keys class=\"absolute left-0 top-[60px] w-[200px] h-[40px] overflow-y-scroll\" {
+            +view k:tall width=200 height=90 flex-shrink=0
+         }",
+    );
+    output.take_now();
+    let pulls = |app: &mut App, phase, y| {
+        finger(app, 1, phase, 100.0, y);
+        app.update();
+        app.update();
+        let out = output.take();
+        let all = out.lines().filter(|l| l.contains("!pull"));
+        all.map(|l| l.trim().to_owned())
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    for y in [20.0, 35.0, 50.0] {
+        let phase = if y == 20.0 { Started } else { Moved };
+        assert_eq!(pulls(&mut app, phase, y), "");
+    }
+    let out = pulls(&mut app, Moved, 70.0);
+    assert!(out.contains("k:ime client-y=70 type=start"), "{out}");
+    let out = pulls(&mut app, Moved, 90.0);
+    assert!(out.contains("client-y=90 type=move"), "{out}");
+    let out = pulls(&mut app, Ended, 90.0);
+    assert!(out.contains("type=end speed="), "{out}");
+    // What is in the keyboard itself only scrolls.
+    for (phase, y) in [(Started, 95.0), (Moved, 80.0), (Moved, 70.0), (Ended, 70.0)] {
+        assert_eq!(pulls(&mut app, phase, y), "");
+    }
+}
+
 /// Move a finger, and return which events there were.
 fn touch(
     app: &mut App,
@@ -5393,6 +5434,37 @@ fn a_mouse_from_somewhere_else() {
     send(&mut app, ".release compositor:pointer");
     app.update();
     assert!(output.take_now().contains("!pointerup 0 a"));
+}
+
+#[test]
+fn a_trackpad_on_the_screen_has_a_pointer() {
+    let mut app = app();
+    send(&mut app, ".point compositor:pointer x=20 y=30");
+    app.update();
+    assert_eq!(count::<screens::guests::Drawn>(&mut app), 0);
+    send(&mut app, ".point compositor:pointer dx=5 dy=0 shown");
+    app.update();
+    let world = app.world_mut();
+    let mut all = world.query_filtered::<&Node, With<screens::guests::Drawn>>();
+    assert_eq!(all.single(world).unwrap().left, Val::Px(25.0));
+    app.update();
+    assert_eq!(count::<screens::guests::Drawn>(&mut app), 1);
+    // A mouse
+    let window = world_window(&mut app);
+    app.world_mut().write_message(bevy::window::CursorMoved {
+        window,
+        position: Vec2::new(4.0, 4.0),
+        delta: None,
+    });
+    app.update();
+    app.update();
+    assert_eq!(count::<screens::guests::Drawn>(&mut app), 0);
+}
+
+fn world_window(app: &mut App) -> Entity {
+    let world = app.world_mut();
+    let mut windows = world.query_filtered::<Entity, With<PrimaryWindow>>();
+    windows.single(world).unwrap()
 }
 
 /// Bevy only draws what has changed. The camera of a view at the top changes twice in each frame if it is in a

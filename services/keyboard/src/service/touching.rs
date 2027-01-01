@@ -114,6 +114,16 @@ impl Service {
         }
     }
 
+    /// Someone wants it to go away.
+    pub(super) fn act_hide(&mut self) {
+        if self.options.show == Show::Pinned && self.fields.is_empty() {
+            self.choose_setting("show", "auto");
+            self.options.show = Show::Auto;
+        } else {
+            self.is_dismissed = true;
+        }
+    }
+
     /// Do what a key is for, once it is released.
     fn act(&mut self, act: &Act) {
         match act {
@@ -139,11 +149,7 @@ impl Service {
                 self.page = *page;
             }
             Act::Globe => self.choose((self.choice + 1) % self.choices.len().max(1)),
-            Act::Hide if self.options.show == Show::Pinned && self.fields.is_empty() => {
-                self.choose_setting("show", "auto");
-                self.options.show = Show::Auto;
-            }
-            Act::Hide => self.is_dismissed = true,
+            Act::Hide => self.act_hide(),
             Act::Category(index) => {
                 self.category = *index;
                 if let (Page::Emoji, Some((name, _))) =

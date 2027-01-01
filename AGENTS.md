@@ -1131,7 +1131,8 @@ words for what was typed. Its dictionaries are a download of their own. See
 ### The keyboard on the screen
 
 `byo-keyboard` is for phones and touchscreens. It is an ordinary client with a `keyboard` and an `ime`, comes when something that takes text has the
-focus, and is a safe area, so what someone types into moves out of its way. On a desktop, it can be a panel with all keys of a computer keyboard. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
+focus, and is a safe area, so what someone types into moves out of its way. On a desktop, it can be a panel with all keys of a computer keyboard.
+It suggests and corrects words with `libs/words`. An app that knows what someone may write, such as answers or names, says so with `+typing-hints h for=<field> words=… phrases=…`. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
 
 ### Dictionaries
 

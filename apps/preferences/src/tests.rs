@@ -1772,7 +1772,10 @@ fn the_keyboard_on_the_screen() {
     has(&out, ".set set-keyboard-layouts value=en");
     has(&out, ".set set-keyboard-pads value=en");
     has(&out, "opt-keyboard-pad-typing");
-    has(&t.send("!press 0 screen-forget"), ".forget keyboard:screen-keys");
+    has(
+        &t.send("!press 0 screen-forget"),
+        ".forget keyboard:screen-keys",
+    );
     has(&t.send("!press 0 screen-remove-en"), "value=auto");
     let out = t.send("!change 0 opt-keyboard-previews checked=false");
     has(&out, ".set set-keyboard-previews value=false");
