@@ -17,6 +17,9 @@ env:
   # One with nothing but buttons, and one with a toolbar, a sidebar, menus and fields
   APPS: gallery calculator reminders notes
 
+permissions:
+  contents: read
+
 jobs:
   linux:
     strategy:
@@ -162,7 +165,11 @@ jobs:
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       - run: sudo apt-get update && sudo apt-get install -y lld
-      - run: cargo install cargo-wasix --locked && cargo wasix download-toolchain
+      - name: Get the toolchain
+        run: cargo install cargo-wasix --locked && cargo wasix download-toolchain
+        env:
+          # GitHub only says what the newest one is to so many without one.
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm ci --prefix platforms/web && npm run check --prefix platforms/web
       - run: cargo run -p byo-native -- build web calculator notes
       - name: Test it
