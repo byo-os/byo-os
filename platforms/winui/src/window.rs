@@ -99,18 +99,21 @@ impl Window {
     /// Make one, which isn't shown yet.
     pub fn new(state: WindowState, owner: Option<HWND>) -> Result<Self> {
         let id = state.id;
-        let object = byo_winui_bindings::Window::new()?;
+        let object = byo_winui_bindings::Window::new().part("make a window")?;
         let window: IWindow = object.cast()?;
         let mut handle = HWND::default();
         // SAFETY: the pointer is to a value of ours.
-        unsafe { object.cast::<IWindowNative>()?.window_handle(&mut handle)? };
+        let native = object
+            .cast::<IWindowNative>()
+            .and_then(|o| unsafe { o.window_handle(&mut handle) });
+        native.part("get the handle of a window")?;
         let more: IWindow2 = object.cast()?;
         more.SetSystemBackdrop(&MicaBackdrop::new()?.cast::<SystemBackdrop>()?)
             .or_say("have Mica behind a window");
         let app_window: IAppWindow = more.AppWindow()?.cast()?;
         let presenter: OverlappedPresenter = app_window.Presenter()?.cast()?;
-        let view = View::new()?;
-        let holder = Holder::new(&view.root, id)?;
+        let view = View::new().part("make the content of a window")?;
+        let holder = Holder::new(&view.root, id).part("make what the content is in")?;
         window.SetContent(&holder.grid.element()?)?;
         let mut events = vec![
             window.Activated(move |_, args| {
@@ -146,8 +149,8 @@ impl Window {
                 }
             })?,
         ];
-        events.extend(crate::input::listen(&view.root, id)?);
-        events.extend(crate::keyboard::listen(&view.root, id)?);
+        events.extend(crate::input::listen(&view.root, id).part("hear about pointers")?);
+        events.extend(crate::keyboard::listen(&view.root, id).part("hear about keys")?);
         let new = Self {
             window,
             handle,

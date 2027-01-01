@@ -639,7 +639,9 @@ windows_core::imp::define_interface!(
 );
 impl windows_core::RuntimeType for ApplicationInitializationCallback {
     const SIGNATURE: windows_core::imp::ConstBuffer =
-        windows_core::imp::ConstBuffer::for_interface::<Self>();
+        windows_core::imp::ConstBuffer::from_slice(b"delegate(")
+            .push_other(windows_core::imp::ConstBuffer::for_interface::<Self>())
+            .push_slice(b")");
 }
 impl ApplicationInitializationCallback {
     pub fn new<
@@ -7270,7 +7272,9 @@ windows_core::imp::define_interface!(
 );
 impl windows_core::RuntimeType for DependencyPropertyChangedCallback {
     const SIGNATURE: windows_core::imp::ConstBuffer =
-        windows_core::imp::ConstBuffer::for_interface::<Self>();
+        windows_core::imp::ConstBuffer::from_slice(b"delegate(")
+            .push_other(windows_core::imp::ConstBuffer::for_interface::<Self>())
+            .push_slice(b")");
 }
 impl DependencyPropertyChangedCallback {
     pub fn new<
@@ -47652,7 +47656,9 @@ windows_core::imp::define_interface!(
 );
 impl windows_core::RuntimeType for PointerEventHandler {
     const SIGNATURE: windows_core::imp::ConstBuffer =
-        windows_core::imp::ConstBuffer::for_interface::<Self>();
+        windows_core::imp::ConstBuffer::from_slice(b"delegate(")
+            .push_other(windows_core::imp::ConstBuffer::for_interface::<Self>())
+            .push_slice(b")");
 }
 impl PointerEventHandler {
     pub fn new<
@@ -49153,7 +49159,9 @@ windows_core::imp::define_interface!(
 );
 impl windows_core::RuntimeType for RangeBaseValueChangedEventHandler {
     const SIGNATURE: windows_core::imp::ConstBuffer =
-        windows_core::imp::ConstBuffer::for_interface::<Self>();
+        windows_core::imp::ConstBuffer::from_slice(b"delegate(")
+            .push_other(windows_core::imp::ConstBuffer::for_interface::<Self>())
+            .push_slice(b")");
 }
 impl RangeBaseValueChangedEventHandler {
     pub fn new<
@@ -49792,7 +49800,9 @@ windows_core::imp::define_interface!(
 );
 impl windows_core::RuntimeType for RoutedEventHandler {
     const SIGNATURE: windows_core::imp::ConstBuffer =
-        windows_core::imp::ConstBuffer::for_interface::<Self>();
+        windows_core::imp::ConstBuffer::from_slice(b"delegate(")
+            .push_other(windows_core::imp::ConstBuffer::for_interface::<Self>())
+            .push_slice(b")");
 }
 impl RoutedEventHandler {
     pub fn new<
@@ -50143,7 +50153,9 @@ windows_core::imp::define_interface!(
 );
 impl windows_core::RuntimeType for SelectionChangedEventHandler {
     const SIGNATURE: windows_core::imp::ConstBuffer =
-        windows_core::imp::ConstBuffer::for_interface::<Self>();
+        windows_core::imp::ConstBuffer::from_slice(b"delegate(")
+            .push_other(windows_core::imp::ConstBuffer::for_interface::<Self>())
+            .push_slice(b")");
 }
 impl SelectionChangedEventHandler {
     pub fn new<
@@ -50717,7 +50729,9 @@ windows_core::imp::define_interface!(
 );
 impl windows_core::RuntimeType for SizeChangedEventHandler {
     const SIGNATURE: windows_core::imp::ConstBuffer =
-        windows_core::imp::ConstBuffer::for_interface::<Self>();
+        windows_core::imp::ConstBuffer::from_slice(b"delegate(")
+            .push_other(windows_core::imp::ConstBuffer::for_interface::<Self>())
+            .push_slice(b")");
 }
 impl SizeChangedEventHandler {
     pub fn new<

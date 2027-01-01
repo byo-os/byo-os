@@ -87,10 +87,17 @@ pub fn corners(radius: f64) -> CornerRadius {
 /// Say what didn't work, and go on.
 pub trait OrSay<T> {
     fn or_say(self, what: &str) -> Option<T>;
+
+    /// Say which part of something didn’t work, as errors of Windows don’t know that, and leave the rest to the caller.
+    fn part(self, what: &str) -> Result<T>;
 }
 
 impl<T> OrSay<T> for Result<T> {
     fn or_say(self, what: &str) -> Option<T> {
-        self.inspect_err(|e| eprintln!("can’t {what}: {e}")).ok()
+        self.part(what).ok()
+    }
+
+    fn part(self, what: &str) -> Result<T> {
+        self.inspect_err(|e| eprintln!("can’t {what}: {e}"))
     }
 }

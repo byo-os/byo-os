@@ -16,6 +16,29 @@ const OURS: [&str; 2] = [
     "Microsoft.UI.Xaml.Markup.IXamlMetadataProvider",
 ];
 
+/// The signature that windows-bindgen gives to delegates, which is that of other interfaces
+const WRONG: &str = "windows_core::imp::ConstBuffer::for_interface::<Self>();\n}\n";
+const RIGHT: &str = r#"windows_core::imp::ConstBuffer::from_slice(b"delegate(")
+            .push_other(windows_core::imp::ConstBuffer::for_interface::<Self>())
+            .push_slice(b")");
+}
+"#;
+
+/// Give delegates their own signature. The ID of an `IReference` of one depends on it, so XAML wouldn't know ours otherwise.
+fn with_signatures(bindings: &str) -> String {
+    let mut parts = bindings.split(WRONG);
+    let mut all = parts.next().unwrap_or_default().to_owned();
+    for part in parts {
+        // Only they can be made from a closure.
+        let mut lines = part.lines();
+        let is_delegate = lines.next().is_some_and(|l| l.starts_with("impl "))
+            && lines.next() == Some("    pub fn new<");
+        all.push_str(if is_delegate { RIGHT } else { WRONG });
+        all.push_str(part);
+    }
+    all
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let packages = std::env::args_os().nth(1);
     let packages = packages.ok_or("say where the packages are, or use generate.sh")?;
@@ -25,12 +48,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for folder in METADATA {
         builder.input(Path::new(&packages).join(folder));
     }
+    let to = here.join("bindings/src/bindings.rs");
     builder
         .input_default()
         .filters(types.split_whitespace())
         .compose("Microsoft.UI.Xaml.Application")
         .implements(OURS)
-        .output(here.join("bindings/src/bindings.rs"))
+        .output(&to)
         .write();
+    let bindings = std::fs::read_to_string(&to)?;
+    std::fs::write(&to, with_signatures(&bindings))?;
     Ok(())
 }
