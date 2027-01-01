@@ -519,6 +519,10 @@ msgstr "Zwykły tekst"
 msgid "Wrap lines"
 msgstr "Zawijaj wiersze"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Kierunek tekstu"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

@@ -16,17 +16,23 @@ type Names = HashMap<(Kind, &'static str), &'static str>;
 /// The name of something in the language of whoever reads it, if it is known
 pub fn of(kind: Kind, code: &str) -> Option<&'static str> {
     let find = |language: &str| names(language).get(&(kind, code)).copied();
-    find(&super::code()).or_else(|| find("en"))
+    let found = super::codes().iter().find_map(|l| find(known(l)?));
+    found.or_else(|| find("en"))
 }
 
 /// The codes of all languages, countries or currencies, in the order of their names
 pub fn all(kind: Kind) -> Vec<(&'static str, &'static str)> {
-    let known = names(&super::code());
-    let known = if known.is_empty() { names("en") } else { known };
+    let all = super::codes();
+    let known = names(all.iter().find_map(|l| known(l)).unwrap_or("en"));
     let found = known.iter().filter(|((k, _), _)| *k == kind);
     let mut all: Vec<_> = found.map(|((_, code), name)| (*code, *name)).collect();
     all.sort_by_cached_key(|(_, name)| crate::find::simplify(name));
     all
+}
+
+/// The language that there are names in, such as `de` for `de-AT`
+fn known(code: &str) -> Option<&'static str> {
+    super::closest(code, super::cldr::LANGUAGES.iter().map(|l| l.code))
 }
 
 /// Those of one language, which stay in memory once they were read
@@ -83,5 +89,7 @@ mod tests {
         let german = within("de", german);
         assert_eq!(german, ["Portugiesisch", "Brasilien", "Japanischer Yen"]);
         assert!(all(Kind::Country).len() > 200);
+        let brazil = || of(Kind::Country, "BR");
+        assert_eq!(within("de-AT", brazil), Some("Brasilien"));
     }
 }

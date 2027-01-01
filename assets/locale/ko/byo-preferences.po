@@ -3573,6 +3573,26 @@ msgstr "로캘 번역"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "번역되지 않은 텍스트"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "언어 번역 미완성 대체"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "세로 레이아웃(베타)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "몽골어 세로쓰기 방향"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "시스템 언어"
 
@@ -5280,6 +5300,14 @@ msgid "Add language"
 msgstr "언어 추가"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language}(베타)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "자동({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "날짜 및 시간"
 
@@ -5337,12 +5365,20 @@ msgid "Same as system ({language})"
 msgstr "시스템과 동일({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "변경 사항은 다음에 로그인할 때 적용됩니다"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "번역이 완전하지 않으며 이 언어를 읽는 사람이 확인하지 않았습니다. 나머지는 이 언어로 표시됩니다"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "몽골어와 같이 위에서 아래로 쓰는 언어를 위한 레이아웃입니다. 일부 앱은 아직 준비되지 않았습니다"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "언어에 따라"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "변경 사항은 다음에 로그인할 때 적용됩니다"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5797,6 +5833,10 @@ msgstr "로고 색상"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "시계"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "세로 레이아웃"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

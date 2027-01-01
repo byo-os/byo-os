@@ -1,0 +1,35 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/preview/src/lib.rs
+msgid "This file no longer exists"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/preview/src/lib.rs
+msgid "You don’t have permission to open this file"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ"
+
+#: services/preview/src/lib.rs
+msgid "This file can’t be opened"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/preview/src/lib.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ"
+msgstr[1] "{count} ᠵᠦᠢᠯ"
+
+#: services/preview/src/lib.rs
+msgid "Stored in the cloud. Open to download."
+msgstr "ᠡᠭᠦᠯᠡᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ᠎ᠳᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/preview/src/lib.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} byte"
+msgstr[1] "{count} byte"

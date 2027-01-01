@@ -3580,6 +3580,26 @@ msgstr "लोकेल अनुवाद language"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "छूटे हुए टेक्स्ट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "भाषा अनुवाद अधूरा विकल्प"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "वर्टिकल लेआउट (बीटा)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "मंगोलियाई कॉलम दिशा"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "सिस्टम की भाषा"
 
@@ -5293,6 +5313,14 @@ msgid "Add language"
 msgstr "भाषा जोड़ें"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (बीटा)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "स्वचालित ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "तारीख़ और समय"
 
@@ -5350,12 +5378,20 @@ msgid "Same as system ({language})"
 msgstr "सिस्टम जैसी ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "बदलाव अगली बार लॉग इन करने पर लागू होंगे"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "अनुवाद पूरा नहीं है और इसे पढ़ने वाले लोगों ने इसकी जाँच नहीं की है। बाकी सब कुछ इस भाषा में दिखता है"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "ऊपर से नीचे लिखी जाने वाली भाषाओं के लिए, जैसे मंगोलियाई। कुछ ऐप अभी इसके लिए तैयार नहीं हैं"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "भाषा के आधार पर"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "बदलाव अगली बार लॉग इन करने पर लागू होंगे"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5810,6 +5846,10 @@ msgstr "लोगो का रंग"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "घड़ी"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "वर्टिकल लेआउट"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

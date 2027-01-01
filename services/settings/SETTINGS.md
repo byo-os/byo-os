@@ -134,7 +134,12 @@ nobody else has to know what is usual where. In Rust, call `byo_kit::formats::ob
 `clock-weekday`, `clock-date` and `clock-seconds` in the domain `panel`.
 
 `language` there is a list, with the best first: `byo-settings write region language "pt-BR en"`. Without it, it is that of the system. Apps that use
-[`t`](../localization/LOCALIZATION.md) change at once. If the first one is written from right to left, `appearance` has `direction=rtl`.
+[`t`](../localization/LOCALIZATION.md) change at once. If the first one is written from right to left, `appearance` has `direction=rtl`, and `direction=vertical` for Mongolian in its own script (`mn-Mong`).
+The latter is a beta, so `vertical` in `region` can be `always`, to try it with any language, or `never`.
+
+Each text that the first language doesn't have is taken from the next one, until one is English. A language that isn't complete yet (`byo_kit::language::BETA`) gets one by itself, unless the list says
+which: `mn-Mong` is followed by Cyrillic Mongolian (`mn`) in Mongolia, and by Simplified Chinese otherwise. `mn-Mong-MN` and `mn-Mong-CN` say that without the region. In Settings, that is
+*Missing texts*.
 
 The logo at the start of the menu bar has the color of text. `byo-settings write panel logo color`
 gives it its own colors. `windows` has the

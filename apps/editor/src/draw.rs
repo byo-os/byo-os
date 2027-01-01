@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::activity;
 use byo_kit::alert::Alert;
 use byo_kit::formats;
+use byo_kit::mirror::{CHOICES, Writing};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
@@ -162,7 +163,7 @@ fn menus(n: u64, tab: &Tab, settings: &Settings, recent: &[String]) -> Vec<Part>
         "share" => !document.content.text.is_empty(),
         "revert" => document.path.is_some() && !document.is_gone,
         "find-next" | "find-previous" => !tab.find.text.is_empty(),
-        "fonts" => !is_large,
+        "fonts" | "writing" => !is_large,
         "wrap" | "mono" | "larger" | "smaller" | "usual" => is_plain,
         _ => true,
     };
@@ -207,13 +208,39 @@ fn menus(n: u64, tab: &Tab, settings: &Settings, recent: &[String]) -> Vec<Part>
                             props.push(val("type", "checkbox"));
                             flag_if(&mut props, "checked", is_on);
                         }
-                        page.put("menu-item", &format!("do{n}-{name}-m"), &props);
+                        let id = format!("do{n}-{name}-m");
+                        if *name != "writing" {
+                            page.put("menu-item", &id, &props);
+                            continue;
+                        }
+                        page.put_with("menu-item", &id, &props, |page| {
+                            directions(n, document, page);
+                        });
                     }
                 },
             );
         })
     });
     menus.collect()
+}
+
+/// Where the lines of this document can go
+fn directions(n: u64, document: &Document, page: &mut Page) {
+    let own = document.writing.map_or("auto", Writing::name);
+    for (name, label) in CHOICES {
+        let mut props = vec![val("label", tr_now!(label)), val("type", "radio")];
+        flag_if(&mut props, "checked", name == own);
+        page.put("menu-item", &format!("do{n}-writing-{name}-m"), &props);
+    }
+}
+
+/// Where its lines go: as someone wants it for this one, or for all plain ones, or as its letters need it. Otherwise, as the interface.
+fn writing_of(document: &Document, settings: &Settings) -> &'static str {
+    let all =
+        Some(&*settings.writing).filter(|w| !document.is_rich() && !matches!(*w, "auto" | ""));
+    let own = document.writing.or(all.map(Writing::named));
+    let own = own.or_else(|| Writing::of_text(&document.content.text));
+    own.map_or("", Writing::class)
 }
 
 fn recents(n: u64, label: &str, recent: &[String], page: &mut Page) {
@@ -506,6 +533,7 @@ fn stage(n: u64, tab: &mut Tab, settings: &Settings, page: &mut Page) {
                 val("spelling", if is_prose { "on" } else { "off" }),
                 val("text-class", class),
                 val("font-family", family_of(family)),
+                val("class", writing_of(document, settings)),
             ];
             if is_new {
                 let mut props = vec![

@@ -1,5 +1,6 @@
 //! What can be set, in the domain `reader`. `READER.md` has a list, too.
 
+use byo_kit::mirror::{CHOICES, Writing};
 use byo_kit::settings::{Card, Control, Settings, setting};
 use byo_kit::tr_later;
 
@@ -69,6 +70,13 @@ pub static CARDS: [Card; 3] = [
                 "",
                 Control::Switch,
             ),
+            setting(
+                "writing",
+                "auto",
+                tr_later!("Text direction"),
+                tr_later!("Automatic shows a text as it was published"),
+                Control::Select(&CHOICES),
+            ),
         ],
     },
     Card {
@@ -123,6 +131,21 @@ pub static CARDS: [Card; 3] = [
     },
 ];
 
+/// Where the lines of a book or an article go: as its pages say, or as someone has chosen. Any text can be read in any way.
+pub fn writing(chosen: &str, own: Option<Writing>, language: &str) -> Writing {
+    match chosen {
+        "auto" | "" => own.unwrap_or_else(|| {
+            // Mongolian in this script has no other direction.
+            let mut parts = language.split('-');
+            match parts.any(|p| p.eq_ignore_ascii_case("Mong")) {
+                true => Writing::VerticalLr,
+                false => Writing::Horizontal,
+            }
+        }),
+        chosen => Writing::named(chosen),
+    }
+}
+
 /// What texts look like. The width and height are up to where they are.
 pub fn style(settings: &Settings) -> Style {
     Style {
@@ -153,4 +176,30 @@ pub fn resized(settings: &Settings, is_larger: bool) -> Option<f64> {
     let step = if now >= 24.0 { 2.0 } else { 1.0 };
     let new = if is_larger { now + step } else { now - step };
     (SMALLEST..=LARGEST).contains(&new).then_some(new)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn directions_of_books() {
+        use Writing::{Horizontal, VerticalLr, VerticalRl};
+        for (chosen, own, language, writing) in [
+            ("auto", None, "ja", Horizontal),
+            ("auto", Some(VerticalRl), "ja", VerticalRl),
+            ("auto", None, "mn-Mong", VerticalLr),
+            ("horizontal", Some(VerticalRl), "ja", Horizontal),
+            ("horizontal", None, "mn-Mong", Horizontal),
+            ("vertical-rl", None, "ja-JP", VerticalRl),
+            ("vertical-rl", Some(Horizontal), "en", VerticalRl),
+            ("vertical-lr", Some(VerticalRl), "ja", VerticalLr),
+        ] {
+            assert_eq!(
+                super::writing(chosen, own, language),
+                writing,
+                "{chosen} {language}"
+            );
+        }
+    }
 }

@@ -1051,9 +1051,11 @@ impl Run<'_> {
     /// of those.
     fn move_in_group(&mut self, seat: &str, key: &KeyInput) -> bool {
         let m = key.modifiers;
-        let by = match key.key.as_str() {
-            "ArrowLeft" => -1,
-            "ArrowRight" => 1,
+        let (by, is_sideways) = match key.key.as_str() {
+            "ArrowLeft" => (-1, true),
+            "ArrowRight" => (1, true),
+            "ArrowUp" => (-1, false),
+            "ArrowDown" => (1, false),
             _ => return false,
         };
         if !key.down || key.is_directional || m.shift || m.ctrl || m.alt || m.meta {
@@ -1068,8 +1070,12 @@ impl Run<'_> {
         let Some(around) = group else {
             return false;
         };
-        // The next one is at the left there.
+        // The next one is at the left there, or below.
         let is_rtl = self.view(around).is_some_and(|v| v.around.is_rtl());
+        let writing = self.view(around).map_or_default(|v| v.around.writing());
+        if writing.is_vertical() == is_sideways {
+            return false;
+        }
         let by = if is_rtl { -by } else { by };
         let members = all.iter().filter(|(_, g)| *g == group);
         let members: Vec<Entity> = members.map(|(e, _)| *e).collect();
@@ -1118,7 +1124,7 @@ impl Run<'_> {
                 Some(SpineNode {
                     phase: sub.phase,
                     passive: sub.passive,
-                    is_rtl: self.view(e).is_some_and(|v| v.around.is_rtl()),
+                    lines: self.view(e).map_or_default(|v| v.around.lines()),
                     ..SpineNode::direct(self.id(e)?.to_owned(), 0.0, 0.0, 0.0, 0.0)
                 })
             })

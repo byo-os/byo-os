@@ -3573,6 +3573,26 @@ msgstr "ภาษา แปล คำแปล locale"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "ข้อความที่ยังไม่ได้แปล"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "ภาษา คำแปล ไม่ครบ สำรอง"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "เค้าโครงแนวตั้ง (เบต้า)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "มองโกเลีย คอลัมน์ ทิศทาง"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "ภาษาของระบบ"
 
@@ -5280,6 +5300,14 @@ msgid "Add language"
 msgstr "เพิ่มภาษา"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (เบต้า)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "อัตโนมัติ ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "วันที่และเวลา"
 
@@ -5337,12 +5365,20 @@ msgid "Same as system ({language})"
 msgstr "เหมือนกับระบบ ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "การเปลี่ยนแปลงจะมีผลเมื่อคุณเข้าสู่ระบบครั้งถัดไป"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "คำแปลยังไม่ครบถ้วนและยังไม่ได้ตรวจโดยผู้ที่อ่านภาษานี้ ข้อความอื่นๆ จะแสดงเป็นภาษานี้"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "สำหรับภาษาที่เขียนจากบนลงล่าง เช่น ภาษามองโกเลีย แอปบางแอปยังไม่พร้อมใช้งาน"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "ตามภาษา"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "การเปลี่ยนแปลงจะมีผลเมื่อคุณเข้าสู่ระบบครั้งถัดไป"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5797,6 +5833,10 @@ msgstr "สีโลโก้"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "นาฬิกา"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "เค้าโครงแนวตั้ง"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

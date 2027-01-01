@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "ᠵᠣᠴᠢᠨ᠎ᠤ ᠡᠷᠬᠡ᠎ᠶᠢᠨ ᠪᠢᠴᠢᠭ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠳᠤ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "ᠺᠠᠮᠧᠷ"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠲᠠᠲᠠᠬᠤ"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "ᠸᠢᠳᠧᠣ᠋"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠺᠠᠮᠧᠷ"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "ᠤᠷᠢᠳᠴᠢᠯᠠᠵᠤ ᠦᠵᠡᠬᠦ ᠵᠢᠷᠤᠭ᠎ᠢ ᠲᠣᠯᠢ ᠮᠡᠲᠦ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "ᠲᠣᠣᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "ᠴᠠᠭ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "ᠺᠠᠮᠧᠷ"
+
+#. The light of a camera
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr ""
+
+#. Waits some seconds before the photo is taken
+#: apps/camera/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "ᠴᠠᠭ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr "ᠲᠣᠣᠷ"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "ᠺᠠᠮᠧᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠺᠠᠮᠧᠷ᠎ᠢ ᠬᠠᠷᠠᠬᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠲᠠᠲᠠᠬᠤ᠂ ᠸᠢᠳᠧᠣ᠋ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠺᠠᠮᠧᠷ ᠴᠥᠷᠬᠡᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "ᠺᠠᠮᠧᠷ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "ᠴᠠᠭ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ᠎ᠢ ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠵᠦ ᠡᠬᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "《ᠹᠠᠢᠯ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "ᠨᠢᠭᠡ ᠸᠢᠳᠧᠣ᠋ ᠲᠠᠰᠤᠯᠳᠠᠭᠰᠠᠨ᠂ ᠭᠡᠪᠡᠴᠦ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠃"
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠪᠢᠴᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠮᠢᠺᠷᠣᠹᠣᠨ"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "ᠢᠯᠭᠠᠮᠵᠢ"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠦᠵᠡᠬᠦ ᠵᠢᠷᠤᠭ᠎ᠢ ᠲᠣᠯᠢ ᠮᠡᠲᠦ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "ᠠᠷᠤ ᠲᠠᠯ᠎ᠠ᠎ᠶᠢᠨ ᠺᠠᠮᠧᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠶᠡᠷᠦ᠎ᠡᠴᠡ ᠲᠣᠯᠢ ᠮᠡᠲᠦ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠦᠵᠡᠭᠰᠡᠨ᠎ᠢᠶᠡᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠂ ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢ ᠪᠠᠰᠠ ᠲᠣᠯᠢ ᠮᠡᠲᠦ ᠤᠷᠪᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "ᠲᠣᠣᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠡᠷᠲᠡ ᠳᠠᠭᠤᠰᠪᠠ᠃ {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃ {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢ ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠲᠡᠮᠳᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ {error}"

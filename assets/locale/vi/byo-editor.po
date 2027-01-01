@@ -511,6 +511,10 @@ msgstr "Văn bản thuần"
 msgid "Wrap lines"
 msgstr "Ngắt dòng"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Hướng văn bản"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

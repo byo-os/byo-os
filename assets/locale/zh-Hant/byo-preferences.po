@@ -3573,6 +3573,26 @@ msgstr "語系 翻譯 中文"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "未翻譯的文字"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "語言 翻譯 不完整 未翻譯 替代"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "直向佈局（測試版）"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "蒙古文 直排 方向"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "系統語言"
 
@@ -5280,6 +5300,14 @@ msgid "Add language"
 msgstr "加入語言"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language}（測試版）"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "自動（{language}）"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "日期和時間"
 
@@ -5337,12 +5365,20 @@ msgid "Same as system ({language})"
 msgstr "與系統相同（{language}）"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "更動會在下次登入時生效"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "翻譯尚未完成，也沒有經過使用者檢查。其餘內容以此語言顯示"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "適用於由上至下書寫的語言，例如蒙古文。部分 App 尚未支援"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "根據語言"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "更動會在下次登入時生效"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5797,6 +5833,10 @@ msgstr "標誌顏色"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "時鐘"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "直向佈局"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

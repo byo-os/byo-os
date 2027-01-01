@@ -1,0 +1,305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "ᠢᠨᠢᠶᠡᠮᠰᠦᠭᠯᠡᠯ ᠪᠠ ᠰᠡᠳᠬᠢᠯ ᠬᠥᠳᠡᠯᠦᠯ"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "ᠬᠦᠮᠦᠨ ᠪᠠ ᠪᠡᠶ᠎ᠡ"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "ᠠᠮᠢᠲᠠᠨ ᠪᠠ ᠪᠠᠢᠭᠠᠯᠢ"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "ᠬᠣᠭᠣᠯᠠ ᠪᠠ ᠤᠮᠳᠠᠭᠠᠨ"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "ᠠᠶᠠᠯᠠᠯ ᠪᠠ ᠭᠠᠵᠠᠷ"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "ᠦᠢᠯᠡ ᠠᠵᠢᠯᠯᠠᠭ᠎ᠠ"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "ᠡᠳ ᠵᠦᠢᠯ"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "ᠪᠡᠯᠭᠡᠳᠡᠯ ᠪᠠ ᠲᠡᠮᠳᠡᠭ"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "ᠲᠤᠭ"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "ᠰᠤᠮᠤ"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "ᠲᠣᠭᠠᠨ ᠤᠬᠠᠭᠠᠨ"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "ᠴᠡᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "ᠲᠣᠭ᠎ᠠ"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "ᠦᠰᠦᠭ ᠮᠡᠲᠦ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "ᠳᠦᠷᠰᠦ"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "ᠣᠳᠣ ᠪᠠ ᠴᠢᠮᠡᠭᠯᠡᠯ"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "ᠲᠧᠺᠨᠢᠺ"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr ""
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "ᠰᠣᠬᠣᠷ᠎ᠤᠨ ᠦᠰᠦᠭ"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "ᠠᠪᠢᠶ᠎ᠠ ᠵᠦᠢ"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr ""
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "ᠵᠠᠢ ᠪᠠ ᠬᠠᠷᠠᠭᠳᠠᠬᠤ ᠦᠭᠡᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "ᠰᠠᠶᠠᠬᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "ᠨᠢᠭᠲᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "ᠡᠵᠡᠮᠳᠡᠬᠦ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "ᠬᠤᠪᠢ᠎ᠶᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr ""
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠢᠰᠢ"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "ᠬᠤᠪᠢᠶᠠᠷᠢᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "ᠶᠡᠬᠡ ᠦᠰᠦᠭ"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠦᠰᠦᠭ"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr ""
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr ""
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "ᠦᠰᠦᠭ"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "ᠵᠠᠢ ᠡᠵᠡᠯᠡᠬᠦ ᠦᠭᠡᠢ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "ᠵᠠᠢ ᠡᠵᠡᠯᠡᠬᠦ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "ᠬᠦᠷᠢᠶᠡᠯᠡᠬᠦ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠣᠭ᠎ᠠ"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠣᠭ᠎ᠠ"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "ᠬᠣᠯᠪᠣᠬᠤ ᠴᠡᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠠᠭᠠᠯᠲᠠ"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "ᠬᠠᠭᠠᠬᠤ ᠬᠠᠭᠠᠯᠲᠠ"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠠᠰᠢᠯᠲᠠ"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "ᠬᠠᠭᠠᠬᠤ ᠬᠠᠰᠢᠯᠲᠠ"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "ᠲᠣᠭᠠᠨ ᠤᠬᠠᠭᠠᠨ᠎ᠤ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr ""
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "ᠲᠡᠮᠳᠡᠭ"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "ᠵᠠᠢ"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "ᠮᠥᠷ ᠲᠤᠰᠠᠭᠠᠷᠯᠠᠭᠴᠢ"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr ""
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "ᠹᠣᠷᠮᠠᠲ᠋᠎ᠤᠨ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Emoji᠄ {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠦᠨ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "ᠰᠢᠷ᠎ᠠ"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "ᠳᠤᠮᠳᠠ ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "ᠳᠤᠮᠳᠠ ᠥᠩᠭᠡ"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "ᠳᠤᠮᠳᠠ ᠭᠦᠨ ᠥᠩᠭᠡ"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ᠎ᠳᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "ᠠᠷᠠᠰᠤᠨ᠎ᠤ ᠥᠩᠭᠡ"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr ""

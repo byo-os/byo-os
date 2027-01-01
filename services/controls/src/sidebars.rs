@@ -1046,7 +1046,7 @@ impl Sidebars {
             ids: Vec::new(),
             at: Point {
                 x: mirror::across(props).unwrap_or(0.0),
-                y: at("client-y").unwrap_or(0.0),
+                y: mirror::down(props).unwrap_or(0.0),
             },
         });
         finger.ids.push(id.to_owned());
@@ -1092,10 +1092,9 @@ impl Sidebars {
             self.forget_finger(&mut *out)?;
             return self.let_go(out, daemon, &who, kind == "pointerup", props);
         }
-        let at = |name| get(props, name).and_then(number);
         let at = Point {
             x: mirror::across(props).unwrap_or(finger.at.x),
-            y: at("client-y").unwrap_or(finger.at.y),
+            y: mirror::down(props).unwrap_or(finger.at.y),
         };
         let by = Point {
             x: at.x - finger.at.x,

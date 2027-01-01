@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "ᠠᠮᠧᠷᠢᠺᠠ᠎ᠶᠢᠨ ᠣᠯᠠᠨ ᠤᠯᠤᠰ᠎ᠤᠨ"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "ᠾᠢᠷᠠᠭᠠᠨᠠ"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "ᠺᠠᠲᠠᠺᠠᠨᠠ"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "ᠬᠠᠭᠠᠰ ᠥᠷᠭᠡᠨ᠎ᠲᠡᠢ ᠺᠠᠲᠠᠺᠠᠨᠠ"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "ᠪᠦᠲᠦᠨ ᠥᠷᠭᠡᠨ᠎ᠲᠡᠢ ᠯᠠᠲᠢᠨ"
+
+#. The mode of an input method that types Latin letters
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "ᠯᠠᠲᠢᠨ"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "ᠰᠣᠯᠣᠩᠭᠣᠰ ᠦᠰᠦᠭ"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "ᠬᠢᠲᠠᠳ"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "ᠠᠩᠭᠯᠢ"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "{name} ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠄ {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "{name} ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "{name} ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "{name} ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "ᠶᠠᠫᠣᠨ"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr ""
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr ""
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡ᠂ ᠬᠢᠯᠪᠠᠷᠴᠢᠯᠠᠭᠰᠠᠨ (Pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡ᠂ ᠤᠯᠠᠮᠵᠢᠯᠠᠯᠲᠤ (Pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "ᠬᠢᠲᠠᠳ ᠬᠡᠯᠡ᠂ ᠤᠯᠠᠮᠵᠢᠯᠠᠯᠲᠤ (Zhuyin)"

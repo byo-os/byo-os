@@ -72,6 +72,8 @@ pub struct ViewFields {
     pub flex_shrink: Option<f32>,
     pub flex_basis: Option<ByoVal>,
     pub order: Option<i32>,
+    /// Where lines and rows go in it, as in CSS. See `VERTICAL.md`.
+    pub writing_mode: Option<ByoWritingMode>,
     pub hidden: bool,
     pub opacity: Option<f32>,
     // What is seen through it (logical px, except for the factor `saturate`)

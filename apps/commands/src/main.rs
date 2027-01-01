@@ -15,7 +15,7 @@ use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has};
-use byo_kit::{bar, find};
+use byo_kit::{bar, find, mirror};
 
 const OBSERVED: [&str; 8] = [
     "menu",
@@ -367,7 +367,9 @@ impl Commands {
         let last = count.saturating_sub(1);
         // As in lists of terminals and on a Mac
         let ctrl = has(props, "mod-ctrl");
-        self.current = match get(props, "key").unwrap_or_default() {
+        // The next row is at the side if all goes from top to bottom.
+        let keys = mirror::event(props);
+        self.current = match get(&keys, "key").unwrap_or_default() {
             "Escape" => {
                 self.close();
                 return true;
@@ -575,6 +577,8 @@ mod tests {
         let out = send("!activate 0 key seat=c:s");
         assert_eq!(out.matches("Copy it").count(), 1, "{out}");
         assert!(out.contains("Mix colors") && !out.contains("Cut"), "{out}");
+        let out = send("!keydown 0 screen key=ArrowRight writing=vertical-lr turned");
+        assert!(out.contains("!ack keydown 0 handled=true"), "{out}");
         send("!input 0 query value=copy");
         let out = send("!keydown 0 screen key=Enter seat=c:s");
         assert!(

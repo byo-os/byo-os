@@ -1,0 +1,391 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "ᠹᠠᠢᠯ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠬᠤ…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "ᠲᠡᠭᠦᠰᠭᠡᠯ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} ᠭᠡᠰᠢᠭᠦᠨ"
+msgstr[1] "{count} ᠭᠡᠰᠢᠭᠦᠨ"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠢᠭᠰᠠᠨ ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "ᠨᠣᠣᠷᠠᠭ᠄ {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "ᠲᠠ"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠪᠦᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "{person} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ 《ᠰᠠᠢᠨ ᠤᠤ》 ᠭᠡᠵᠦ ᠪᠢᠴᠢᠭᠡᠷᠡᠢ᠃"
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "ᠵᠠᠩᠭᠢ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "ᠬᠦᠮᠦᠨ ᠪᠠ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠵᠠᠩᠭᠢ ᠪᠢᠴᠢᠭᠡᠷᠡᠢ᠃"
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "ᠵᠠᠩᠭᠢ ᠪᠢᠴᠢᠬᠦ ᠪᠣᠯ ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃"
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "ᠰᠢᠨ᠎ᠡ"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#. Shown at a message that was changed after it was sent
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} ᠰᠢᠨ᠎ᠡ ᠵᠠᠩᠭᠢ"
+msgstr[1] "{count} ᠰᠢᠨ᠎ᠡ ᠵᠠᠩᠭᠢ"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "ᠲᠠ ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠭᠡᠰᠢᠭᠦᠨ ᠪᠢᠰᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "{person} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠵᠠᠩᠭᠢ ᠪᠢᠴᠢᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠬᠤ᠄ {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "ᠵᠠᠩᠭᠢ ᠪᠢᠴᠢᠬᠦ᠄ {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "ᠹᠠᠢᠯ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠬᠤ"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠦᠢᠯᠡᠳᠦᠯ"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "ᠬᠡᠨ᠎ᠳᠦ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/draw.rs
+msgctxt "conversation"
+msgid "Start"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠣᠷᠣᠢ᠎ᠳᠤ ᠪᠠᠢᠯᠭᠠᠨ᠎ᠠ"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "ᠡᠭᠦᠨ᠎ᠦ ᠮᠡᠳᠡᠭᠳᠡᠯ᠎ᠢ ᠬᠠᠭᠠᠨ᠎ᠠ"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "ᠭᠡᠰᠢᠭᠦᠨ"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "ᠪᠦᠯᠦᠭ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "ᠵᠢᠷᠤᠭ ᠪᠠ ᠹᠠᠢᠯ"
+
+#: apps/chat/src/draw.rs
+msgctxt "files"
+msgid "None yet"
+msgstr "ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠢᠯᠡᠭᠡᠬᠦ ᠪᠣᠯ ᠤᠷᠢᠳᠠᠪᠠᠷ ᠠᠪᠴᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "ᠨᠢᠭᠡ ᠵᠠᠩᠭᠢ᠎ᠳᠤ 20 ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠹᠠᠢᠯ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠭᠠᠯᠳᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "《ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠦᠢᠯᠡᠳᠦᠯ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "ᠳᠠᠬᠢᠨ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠪᠦᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠪᠠᠰᠠ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠨᠢᠭᠡᠨᠲᠡ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠬᠦᠮᠦᠨ᠎ᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠪᠠᠰᠠ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠨᠢᠭᠡᠨᠲᠡ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "ᠡᠨᠡ ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠨᠡᠮᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "ᠲᠤᠬᠠᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠨᠠᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "ᠲᠠ᠄ {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}᠂ {second} ᠪᠠ ᠪᠤᠰᠤᠳ {count} ᠬᠦᠮᠦᠨ"
+msgstr[1] "{first}᠂ {second} ᠪᠠ ᠪᠤᠰᠤᠳ {count} ᠬᠦᠮᠦᠨ"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠄ {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "ᠬᠦᠷᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠄ {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "ᠬᠦᠷᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgctxt "state"
+msgid "Read"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ᠄ {people}"
+
+#. The state of a message
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "ᠬᠦᠷᠭᠡᠭᠰᠡᠨ"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠲᠤᠬᠠᠢ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠭᠠᠪᠠᠯ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠲᠠ ᠦᠵᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠭᠠᠪᠠᠯ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ᠎ᠦ ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠲᠠ ᠦᠵᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "ᠮᠡᠳᠡᠭᠳᠡᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "ᠲᠤᠰ ᠪᠦᠷᠢ 20 MB ᠬᠦᠷᠲᠡᠯ᠎ᠡ"

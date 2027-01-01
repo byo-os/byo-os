@@ -11,8 +11,8 @@ use bevy::image::ImageSampler;
 use bevy::math::{Affine2, FloatOrd};
 use bevy::prelude::*;
 use bevy::text::{
-    ComputedTextBlock, GlyphFont, Strikethrough, StrikethroughColor, TextLayoutInfo, Underline,
-    UnderlineColor,
+    ComputedTextBlock, GlyphFont, RunGeometry, Strikethrough, StrikethroughColor, TextLayoutInfo,
+    Underline, UnderlineColor,
 };
 use bevy::ui::widget::TextShadow;
 use bevy::ui::{
@@ -1350,13 +1350,12 @@ impl NodeItems<'_, '_, '_> {
                 let color = over.map_or(color.0, |c| c.0);
                 (run.strikethrough_y, run.strikethrough_thickness, color)
             });
-            for (y, width, color) in under.into_iter().chain(through) {
-                let min = Vec2::new(run.bounds.min.x, y);
-                let size = Vec2::new(run.bounds.width(), width.max(1.0));
+            for (across, width, color) in under.into_iter().chain(through) {
+                let (min, max) = line_along(run, across, width.max(1.0));
                 let look = Look::Fill(Fill {
                     shape: RoundBox {
                         min,
-                        max: min + size,
+                        max,
                         corners: Corners::default(),
                     },
                     color: light(color, opacity),
@@ -1366,6 +1365,19 @@ impl NodeItems<'_, '_, '_> {
             }
         }
     }
+}
+
+/// The corners of a line below, next to or through letters. In vertical text, `across` is from the left.
+fn line_along(run: &RunGeometry, across: f32, width: f32) -> (Vec2, Vec2) {
+    let min = match run.is_vertical {
+        true => Vec2::new(across, run.bounds.min.y),
+        false => Vec2::new(run.bounds.min.x, across),
+    };
+    let size = match run.is_vertical {
+        true => Vec2::new(width, run.bounds.height()),
+        false => Vec2::new(run.bounds.width(), width),
+    };
+    (min, min + size)
 }
 
 /// Letters with a part for each strip of a pixel
@@ -1578,4 +1590,23 @@ fn drawn_gradient(
         way,
         ramp: Arc::new(Ramp::new(stops, mix(space))),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn lines_go_along_the_text() {
+        let mut run = RunGeometry {
+            bounds: Rect::new(10.0, 20.0, 110.0, 40.0),
+            ..Default::default()
+        };
+        let (min, max) = line_along(&run, 37.0, 2.0);
+        assert_eq!((min, max), (vec2(10.0, 37.0), vec2(110.0, 39.0)));
+        run.bounds = Rect::new(20.0, 10.0, 40.0, 110.0);
+        run.is_vertical = true;
+        let (min, max) = line_along(&run, 37.0, 2.0);
+        assert_eq!((min, max), (vec2(37.0, 10.0), vec2(39.0, 110.0)));
+    }
 }

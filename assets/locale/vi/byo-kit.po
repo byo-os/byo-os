@@ -350,6 +350,14 @@ msgstr "Lịch sử"
 msgid "Other Devices"
 msgstr "Thiết bị khác"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Tiếng Mông Cổ (Chữ Kirin)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Tiếng Mông Cổ (Chữ truyền thống)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"

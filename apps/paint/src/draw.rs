@@ -93,7 +93,7 @@ fn inside(n: u64, page: &mut Page) {
                 ];
                 page.put_with("view", &format!("hold{n}"), &hold, |page| {
                     let stage = [
-                        val("class", "w-full h-full skin-canvas"),
+                        val("class", "w-full h-full skin-canvas flow-horizontal"),
                         val("direction", "both"),
                         val("events", "scroll,resize"),
                     ];

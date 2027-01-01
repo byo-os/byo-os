@@ -3580,6 +3580,26 @@ msgstr "محلی ترجمه language"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "متن‌های ترجمه‌نشده"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "زبان ترجمه ناقص جایگزین"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "چیدمان عمودی (آزمایشی)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "مغولی ستون جهت"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "زبان سامانه"
 
@@ -5293,6 +5313,14 @@ msgid "Add language"
 msgstr "افزودن زبان"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (آزمایشی)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "خودکار ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "تاریخ و زمان"
 
@@ -5350,12 +5378,20 @@ msgid "Same as system ({language})"
 msgstr "مانند سامانه ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "تغییرات دفعهٔ بعد که وارد حساب شوید اعمال می‌شوند"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "ترجمه کامل نیست و کسانی که این زبان را می‌خوانند آن را بررسی نکرده‌اند. بقیهٔ متن‌ها به این زبان نمایش داده می‌شوند"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "برای زبان‌هایی که از بالا به پایین نوشته می‌شوند، مانند مغولی. بعضی برنامه‌ها هنوز برای آن آماده نیستند"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "بر اساس زبان"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "تغییرات دفعهٔ بعد که وارد حساب شوید اعمال می‌شوند"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5810,6 +5846,10 @@ msgstr "رنگ نشان"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "ساعت"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "چیدمان عمودی"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

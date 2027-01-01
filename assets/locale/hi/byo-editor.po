@@ -515,6 +515,10 @@ msgstr "प्लेन टेक्स्ट"
 msgid "Wrap lines"
 msgstr "पंक्तियाँ रैप करें"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "टेक्स्ट की दिशा"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

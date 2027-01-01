@@ -2,6 +2,7 @@
 
 use crate::formats::capital;
 use crate::localized::names;
+use crate::tr;
 
 /// Those that voices and dictation know, by what they are called
 pub const LANGUAGES: [(&str, &str); 55] = [
@@ -74,6 +75,9 @@ pub fn main_part(code: &str) -> String {
 
 /// Such as `German (AT)`, or the code itself if nobody knows it
 pub fn name(code: &str) -> String {
+    if is_beta(code) {
+        return "Mongolian (Traditional)".to_owned();
+    }
     let main = main_part(code);
     let Some((_, name)) = LANGUAGES.iter().find(|(c, _)| *c == main) else {
         return code.to_owned();
@@ -85,8 +89,17 @@ pub fn name(code: &str) -> String {
 }
 
 /// The name of a language for a list, in the language of whoever reads it: `Alemão (Áustria)` for `de-AT`. What nobody
-/// knows is its code.
+/// knows is its code. Those with several scripts are called by these, never by countries.
 pub fn shown(code: &str) -> String {
+    match plain(code).as_str() {
+        "mn" => tr!("Mongolian (Cyrillic)").to_owned(),
+        code if is_beta(code) => tr!("Mongolian (Traditional)").to_owned(),
+        _ => usual_name(code),
+    }
+}
+
+/// As CLDR has it
+fn usual_name(code: &str) -> String {
     let code = plain(code);
     let of = |code: &str| names::of(names::Kind::Language, code);
     if let Some(name) = of(&code).or_else(|| of(&main_part(&code)).filter(|_| !code.contains('-')))
@@ -104,7 +117,11 @@ pub fn shown(code: &str) -> String {
 
 /// What a language is called by those who speak it, such as `Português (Brasil)`
 pub fn own_name(code: &str) -> String {
-    crate::localized::within(code, || shown(code))
+    if is_beta(code) {
+        // CLDR has no names in it.
+        return "ᠮᠣᠩᠭᠣᠯ".to_owned();
+    }
+    crate::localized::within(code, || usual_name(code))
 }
 
 /// The name of a country such as `BR`, in the language of whoever reads it
@@ -167,6 +184,45 @@ pub fn is_rtl(code: &str) -> bool {
     (of_language.contains(&&*main) && !script(&["Latn", "Deva"])) || script(&["Arab", "Hebr"])
 }
 
+/// Whether it is written from top to bottom, and then to the right, so that an interface for it is turned: Mongolian in
+/// its own script, which has to be said as most of it is written in Cyrillic, and its relatives
+pub fn is_vertical(code: &str) -> bool {
+    code.split('-').any(|part| part == "Mong") || ["mnc", "sjo", "xwo"].contains(&&*main_part(code))
+}
+
+/// Our languages whose translations aren't complete yet, or weren't checked by people who read them
+pub const BETA: [&str; 1] = ["mn-Mong"];
+
+/// Whether it is one of [`BETA`], or a kind of one
+pub fn is_beta(code: &str) -> bool {
+    let is_kind = |rest: &str| rest.is_empty() || rest.starts_with('-');
+    BETA.iter()
+        .any(|b| code.strip_prefix(b).is_some_and(is_kind))
+}
+
+/// The language for texts that one of [`BETA`] doesn't have yet, if nobody has chosen one. Who reads the Mongolian script also reads Chinese in
+/// some countries, and Cyrillic in others, so `country` decides if the code doesn't say one.
+pub fn instead(code: &str, country: &str) -> Option<&'static str> {
+    if !is_beta(code) {
+        return None;
+    }
+    let own = code.split('-').skip(1).find(|p| p.len() == 2);
+    match own.unwrap_or(country) {
+        "MN" | "RU" => Some("mn"),
+        _ => Some("zh-Hans"),
+    }
+}
+
+/// The same languages, with what is missing in the first one said after it, if it is a [beta](is_beta) and nobody has chosen that
+pub fn with_instead(mut all: Vec<String>, country: &str) -> Vec<String> {
+    if let [only] = &all[..]
+        && let Some(other) = instead(only, country)
+    {
+        all.push(other.to_owned());
+    }
+    all
+}
+
 fn of_environment(values: impl Iterator<Item = String>) -> String {
     let mut found = values.map(|v| plain(&v));
     let found = found.find(|v| !matches!(v.as_str(), "" | "C" | "POSIX"));
@@ -196,6 +252,31 @@ mod tests {
         assert!(!wanted("auto").is_empty());
         assert!(is_rtl("he-IL") && is_rtl("ar") && is_rtl("pa-Arab"));
         assert!(!is_rtl("en") && !is_rtl("ar-Latn"));
+    }
+
+    #[test]
+    fn names_by_script() {
+        assert_eq!(shown("mn"), "Mongolian (Cyrillic)");
+        assert_eq!(shown("mn-Mong"), "Mongolian (Traditional)");
+        assert_eq!(own_name("mn-Mong"), "ᠮᠣᠩᠭᠣᠯ");
+        assert_eq!(shown("ja"), "Japanese");
+    }
+
+    #[test]
+    fn what_is_not_complete() {
+        assert!(is_beta("mn-Mong") && is_beta("mn-Mong-CN"));
+        assert!(!is_beta("mn") && !is_beta("mn-Mongx") && !is_beta("ja"));
+        assert_eq!(instead("mn-Mong-MN", "CN"), Some("mn"));
+        assert_eq!(instead("mn-Mong-CN", "MN"), Some("zh-Hans"));
+        assert_eq!(instead("mn-Mong", "MN"), Some("mn"));
+        assert_eq!(instead("mn-Mong", "US"), Some("zh-Hans"));
+        assert_eq!(instead("mn", "MN"), None);
+        let with = |all: &[&str]| {
+            with_instead(all.iter().map(|l| (*l).to_owned()).collect(), "CN").join(" ")
+        };
+        assert_eq!(with(&["mn-Mong"]), "mn-Mong zh-Hans");
+        assert_eq!(with(&["mn-Mong", "ja"]), "mn-Mong ja");
+        assert_eq!(with(&["de"]), "de");
     }
 
     #[test]

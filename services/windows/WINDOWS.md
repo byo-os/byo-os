@@ -59,6 +59,7 @@ the same batch. So the frame never has another size than what is in it.
 ```
 
 - Without `width` and `height`, the size is up to the app.
+- `direction` is `rtl` or `vertical` if the interface is laid out for such a language, as `appearance` says. It comes again if that changes.
 - `max-width` and `max-height` are how large it can be to fit on the screen. A new window
   that is larger is asked to be smaller.
 - `x` and `y` are where its content is on the screen.

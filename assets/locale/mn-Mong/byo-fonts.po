@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "ᠵᠠᠮ ᠨᠢ ᠪᠦᠷᠢᠨ ᠵᠠᠮ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "No font was specified"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "This font isn’t installed"
+msgstr "ᠡᠨᠡ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠤᠭᠰᠠᠷᠠᠭᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "ᠢᠵᠢᠯ ᠥᠷᠭᠡᠨ᠎ᠲᠡᠢ"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "ᠭᠠᠷ ᠪᠢᠴᠢᠮᠡᠯ"
+
+#: services/fonts/src/choice.rs
+msgctxt "font"
+msgid "Display"
+msgstr ""
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "ᠲᠡᠮᠳᠡᠭ"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠢᠵᠢᠯ ᠥᠷᠭᠡᠨ᠎ᠲᠡᠢ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "ᠪᠦᠬᠦ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "ᠰᠠᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} ᠨᠠᠯᠠᠭᠤ"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "ᠡᠩ᠎ᠦᠨ"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "ᠨᠠᠯᠠᠭᠤ"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "ᠪᠦᠳᠦᠭᠦᠨ"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "ᠪᠦᠳᠦᠭᠦᠨ ᠨᠠᠯᠠᠭᠤ"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠦᠭᠡᠢ"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "ᠹᠠᠢᠯ ᠳᠤᠲᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "ᠹᠠᠢᠯ᠎ᠳᠤ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠦᠭᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ (WOFF)᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠡᠨᠡ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠦᠨ TTF ᠪᠤᠶᠤ OTF ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠪᠤᠶᠤ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠳᠦ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠦᠭᠡᠢ"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠳᠦ ᠪᠢᠴᠢᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠦᠭᠡᠢ"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠲᠦ ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠤᠨ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠨᠢᠭᠡ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "ᠹᠠᠢᠯ᠎ᠳᠤ ᠡᠨᠡ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠦᠭᠡᠢ"
+
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠭᠰᠠᠭᠠᠷ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "ᠨᠢᠭᠡ ᠴᠠᠭ᠎ᠲᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠭᠤᠶᠤᠴᠢᠯᠠᠯ ᠢᠷᠡᠪᠡ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "ᠵᠠᠮ ᠨᠢ ᠪᠦᠷᠢᠨ ᠵᠠᠮ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ᠎ᠳᠤ ᠵᠥᠪᠬᠡᠨ {count} ᠹᠠᠢᠯ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ᠎ᠳᠦ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "《{name}》 ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "ᠹᠠᠢᠯ᠎ᠳᠤ ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠨᠢ ᠴᠡᠭ᠎ᠢᠶᠡᠷ ᠡᠬᠢᠯᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "《{font}》 ᠪᠣᠯ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠪᠣᠯᠬᠣᠷ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "《{file}》 ᠨᠢ ᠪᠡᠯᠭᠡᠳᠡᠯ᠎ᠦᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠣᠯᠬᠣᠷ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"

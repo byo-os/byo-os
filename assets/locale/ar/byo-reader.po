@@ -628,6 +628,14 @@ msgid "Justify text"
 msgstr "ضبط النص"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "اتجاه النص"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "يعرض الخيار «تلقائي» النص كما نُشر"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "التحقق من المقالات الجديدة"
 

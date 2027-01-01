@@ -30,6 +30,7 @@ use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind, Response
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 use byo_kit::device;
+use byo_kit::mirror;
 use byo_kit::native::Native;
 use byo_kit::spelling::Spelling;
 use byo_kit::text_tools::{OBSERVED, TextTools};
@@ -154,7 +155,7 @@ struct Daemon {
     client: String,
     fields: HashMap<String, Field>,
     /// What the `appearance` objects say about search fields. There is one, usually.
-    looks: BTreeMap<String, Option<SearchSign>>,
+    looks: BTreeMap<String, Look>,
     /// Fields by the start of the IDs of their expansion.
     prefixes: HashMap<String, String>,
     /// Fields from before a crash that nobody has asked for yet.
@@ -244,13 +245,37 @@ impl Handler for Daemon {
     }
 }
 
+/// What an `appearance` says about fields
+#[derive(Debug, Clone, Copy, Default)]
+struct Look {
+    sign: Option<SearchSign>,
+    is_vertical: bool,
+}
+
+impl Look {
+    fn learn(&mut self, props: &[Prop]) {
+        let is_about = |name: &str| props.iter().any(|p| p.key() == name);
+        if is_about("search-sign") {
+            self.sign = prop(props, "search-sign").and_then(SearchSign::parse);
+        }
+        if is_about("direction") {
+            self.is_vertical = prop(props, "direction") == Some("vertical");
+        }
+    }
+}
+
 impl Daemon {
     /// Where search fields have their sign, as the first `appearance` says
     fn search_sign(&self) -> Option<SearchSign> {
-        self.looks.values().next().copied().flatten()
+        self.looks.values().next().and_then(|l| l.sign)
     }
 
     fn use_look(&mut self) -> io::Result<()> {
+        if mirror::set_vertical(self.looks.values().next().is_some_and(|l| l.is_vertical)) {
+            for field in self.fields.values_mut() {
+                Emitter::new(&mut self.out).frame(|em| field.turn(em))?;
+            }
+        }
         let sign = self.search_sign();
         for field in self.fields.values_mut().filter(|f| f.search != sign) {
             field.search = sign;
@@ -307,8 +332,13 @@ impl Daemon {
                 Ok(())
             }
             Command::Upsert { kind, id, props } if kind == "appearance" => {
-                let sign = prop(&props, "search-sign").and_then(SearchSign::parse);
-                self.looks.insert(id.to_string(), sign);
+                let mut look = Look::default();
+                look.learn(&props);
+                self.looks.insert(id.to_string(), look);
+                self.use_look()
+            }
+            Command::Patch { kind, id, props } if kind == "appearance" => {
+                self.looks.entry(id.to_string()).or_default().learn(&props);
                 self.use_look()
             }
             Command::Destroy { kind, id } if kind == "appearance" => {
@@ -974,6 +1004,10 @@ impl Daemon {
         props: &[Prop],
         seq: Option<u64>,
     ) -> io::Result<Handled> {
+        // If lines go down, ↓ goes to the next letter, and so on.
+        let is_vertical = mirror::Writing::of(props).is_vertical();
+        let along = is_vertical.then(|| mirror::event(props));
+        let props = along.as_deref().unwrap_or(props);
         let field = self.fields.get_mut(id).expect("it was looked up");
         let is_multiline = field.editor.is_multiline;
         if field.has_vim() {

@@ -1,0 +1,372 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The name of a widget
+#: services/widgets/widgets/backup.toml
+msgid "Backup"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#. What a widget shows
+#: services/widgets/widgets/backup.toml
+msgid "When files were backed up the last time."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠰᠡᠨ ᠴᠠᠭ᠃"
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "How full the battery is, and how long it lasts."
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ᠎ᠤᠨ ᠴᠡᠨᠡᠭ ᠪᠠ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/battery.toml
+msgid "Batteries"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ"
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "The batteries of this computer, headphones, mice and keyboards."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠂ ᠴᠢᠬᠢᠪᠴᠢ᠂ ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Month"
+msgstr "ᠰᠠᠷ᠎ᠠ"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "The days of this month. The large one also shows when there are events."
+msgstr "ᠡᠨᠡ ᠰᠠᠷ᠎ᠠ᠎ᠶᠢᠨ ᠡᠳᠦᠷ᠃ ᠲᠣᠮᠣ ᠨᠢ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠎ᠲᠠᠢ ᠡᠳᠦᠷ᠎ᠢ ᠪᠠᠰᠠ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Up Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠴᠢ ᠨᠢ"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "Today, and the next events in your calendars."
+msgstr "ᠥᠨᠥᠳᠥᠷ ᠪᠠ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠎ᠦᠨ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Reminders"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "What is due. Click a circle to complete a reminder."
+msgstr "ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠃ ᠳᠠᠭᠤᠰᠬᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳᠤᠭᠤᠷᠢᠭ᠎ᠢ ᠲᠣᠪᠴᠢᠳᠠᠭᠠᠷᠠᠢ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/capture.toml
+msgid "Screenshot"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ"
+
+#. What a widget shows
+#: services/widgets/widgets/capture.toml
+msgid "Take a picture or a video of the screen."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ ᠪᠤᠶᠤ ᠸᠢᠳᠧᠣ᠋ ᠠᠪᠬᠤ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/clipboard.toml
+msgid "Clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#. What a widget shows
+#: services/widgets/widgets/clipboard.toml
+msgid "What was copied last. Click something to copy it again."
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠃ ᠳᠠᠬᠢᠨ ᠬᠠᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠲᠣᠪᠴᠢᠳᠠᠭᠠᠷᠠᠢ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Clock"
+msgstr "ᠴᠠᠭ"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "A clock with hands, here or in another city."
+msgstr "ᠵᠡᠭᠦᠦ᠎ᠲᠡᠢ ᠴᠠᠭ᠃ ᠡᠨᠳᠡᠬᠢ ᠪᠤᠶᠤ ᠥᠭᠡᠷ᠎ᠡ ᠬᠣᠲᠠ᠎ᠶᠢᠨ ᠴᠠᠭ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Digital Clock"
+msgstr "ᠲᠣᠭᠠᠨ ᠴᠠᠭ"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in large digits, with the date."
+msgstr "ᠲᠣᠮᠣ ᠲᠣᠭ᠎ᠠ᠎ᠪᠠᠷ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠴᠠᠭ ᠪᠠ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "World Clock"
+msgstr "ᠳᠡᠯᠡᠬᠡᠢ᠎ᠶᠢᠨ ᠴᠠᠭ"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in several cities."
+msgstr "ᠬᠡᠳᠦ ᠬᠡᠳᠦᠨ ᠬᠣᠲᠠ᠎ᠶᠢᠨ ᠴᠠᠭ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Year Progress"
+msgstr "ᠵᠢᠯ᠎ᠦᠨ ᠠᠬᠢᠴᠠ"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "How much of the year is over."
+msgstr "ᠡᠨᠡ ᠣᠨ᠎ᠤ ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ ᠬᠡᠰᠡᠭ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Countdown"
+msgstr "ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The days until something that you look forward to."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠤᠢ ᠡᠳᠦᠷ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/controls.toml
+msgid "Quick Controls"
+msgstr "ᠬᠤᠷᠳᠤᠨ ᠡᠵᠡᠮᠰᠢᠯ"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "Wi-Fi, Bluetooth, Do Not Disturb and more."
+msgstr "Wi-Fi᠂ ᠯᠠᠨᠶᠠ᠂ ᠦᠢᠮᠡᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ ᠵᠡᠷᠭᠡ᠃"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "The volume, and the brightness of the display."
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠪᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠭᠡᠷᠡᠯᠲᠦᠴᠡ᠃"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "What this computer is connected to."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠵᠦᠢᠯ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/files.toml
+msgid "Recent Files"
+msgstr "ᠣᠢᠷᠠᠬᠢ ᠹᠠᠢᠯ"
+
+#. What a widget shows
+#: services/widgets/widgets/files.toml
+msgid "The newest files in a folder."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ ᠹᠠᠢᠯ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/mail.toml
+msgid "Inbox"
+msgstr "ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ"
+
+#. What a widget shows
+#: services/widgets/widgets/mail.toml
+msgid "How many emails are unread, or the newest ones."
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠲᠣᠭ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ ᠰᠢᠤᠳᠠᠨ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/media.toml
+msgid "Now Playing"
+msgstr "ᠣᠳᠣ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. What a widget shows
+#: services/widgets/widgets/media.toml
+msgid "What is playing, with buttons to pause and skip."
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠤᠢ ᠵᠦᠢᠯ᠂ ᠪᠠᠰᠠ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠪᠠ ᠠᠯᠭᠠᠰᠠᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/messages.toml
+msgid "Messages"
+msgstr "ᠵᠠᠩᠭᠢ"
+
+#. What a widget shows
+#: services/widgets/widgets/messages.toml
+msgid "How many messages are unread, or the newest conversations."
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠵᠠᠩᠭᠢ᠎ᠶᠢᠨ ᠲᠣᠭ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/moon.toml
+msgid "Moon"
+msgstr "ᠰᠠᠷ᠎ᠠ"
+
+#. What a widget shows
+#: services/widgets/widgets/moon.toml
+msgid "What the moon looks like tonight."
+msgstr "ᠥᠨᠥ ᠰᠥᠨᠢ ᠰᠠᠷ᠎ᠠ ᠶᠠᠮᠠᠷ ᠬᠠᠷᠠᠭᠳᠠᠬᠤ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Recent Notes"
+msgstr "ᠣᠢᠷᠠᠬᠢ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "Pinned notes and the newest ones."
+msgstr "ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠪᠠ ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Note"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "One note, as on paper."
+msgstr "ᠴᠠᠭᠠᠰᠤᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠮᠡᠲᠦ ᠨᠢᠭᠡ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/people.toml
+msgid "Birthdays"
+msgstr "ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ"
+
+#. What a widget shows
+#: services/widgets/widgets/people.toml
+msgid "Who in your contacts has a birthday soon."
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠣᠢᠷᠠᠬᠢ ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/photo.toml
+msgid "Photo"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ"
+
+#. What a widget shows
+#: services/widgets/widgets/photo.toml
+msgid "A photo from a folder, and another one every hour."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠃ ᠴᠠᠭ ᠪᠦᠷᠢ ᠰᠣᠯᠢᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/podcasts.toml
+msgid "Episodes"
+msgstr "ᠠᠩᠭᠢ"
+
+#. What a widget shows
+#: services/widgets/widgets/podcasts.toml
+msgid "New episodes, and those you have started."
+msgstr "ᠰᠢᠨ᠎ᠡ ᠠᠩᠭᠢ ᠪᠠ ᠡᠬᠢᠯᠡᠵᠦ ᠰᠣᠨᠣᠰᠤᠭᠰᠠᠨ ᠠᠩᠭᠢ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/reader.toml
+msgid "Continue Reading"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠵᠦ ᠤᠩᠰᠢᠬᠤ"
+
+#. What a widget shows
+#: services/widgets/widgets/reader.toml
+msgid "The book that you read last, and how far you are."
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠨᠣᠮ᠂ ᠪᠠᠰᠠ ᠬᠠᠮᠢᠭ᠎ᠠ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠨᠢ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/shortcuts.toml
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#. What a widget shows
+#: services/widgets/widgets/shortcuts.toml
+msgid "The apps that you choose."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/stocks.toml
+msgid "Stocks"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ"
+
+#. What a widget shows
+#: services/widgets/widgets/stocks.toml
+msgid "The first prices of your watchlist."
+msgstr "ᠠᠵᠢᠭᠯᠠᠬᠤ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠡᠬᠢᠨ᠎ᠦ ᠬᠡᠳᠦᠨ ᠦᠨ᠎ᠡ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "CPU"
+msgstr "CPU"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How busy the processor is."
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠠᠴᠢᠶᠠᠯᠠᠯ᠃"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much memory is used."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "Network Speed"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much is received and sent."
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠪᠠ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠃"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much space is left on your disks."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/tasks.toml
+msgid "Tasks"
+msgstr "ᠡᠭᠦᠷᠭᠡ"
+
+#. What a widget shows
+#: services/widgets/widgets/tasks.toml
+msgid "What takes a while, such as copying files, and how far it is."
+msgstr "ᠹᠠᠢᠯ ᠬᠠᠭᠤᠯᠬᠤ ᠵᠡᠷᠭᠡ ᠤᠳᠠᠬᠤ ᠠᠵᠢᠯ ᠪᠠ ᠲᠡᠭᠦᠨ᠎ᠦ ᠠᠬᠢᠴᠠ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/timer.toml
+msgid "Timer"
+msgstr "ᠴᠠᠭ ᠬᠡᠮᠵᠢᠭᠦᠷ"
+
+#. What a widget shows
+#: services/widgets/widgets/timer.toml
+msgid "Start a timer. While it runs, it is also in the menu bar and among the tasks."
+msgstr "ᠴᠠᠭ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ᠃ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ ᠪᠠ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠪᠠᠰᠠ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/wallpaper.toml
+msgid "Wallpaper"
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ"
+
+#. What a widget shows
+#: services/widgets/widgets/wallpaper.toml
+msgid "The picture on the desktop, who made it, and a button for another one."
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠂ ᠲᠡᠭᠦᠨ᠎ᠦ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ᠂ ᠪᠠᠰᠠ ᠥᠭᠡᠷ᠎ᠡ ᠵᠢᠷᠤᠭ᠎ᠢᠶᠠᠷ ᠰᠣᠯᠢᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Weather"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "The weather now, and during the next hours and days."
+msgstr "ᠣᠳᠣᠬᠢ᠂ ᠪᠠᠰᠠ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠴᠠᠭ ᠪᠠ ᠡᠳᠦᠷ᠎ᠦᠨ ᠴᠠᠭ ᠠᠭᠤᠷ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Sunrise and Sunset"
+msgstr "ᠨᠠᠷᠠ ᠭᠠᠷᠬᠤ ᠪᠠ ᠵᠢᠷᠭᠠᠬᠤ"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "When the sun rises and sets, and where it is now."
+msgstr "ᠨᠠᠷᠠ ᠭᠠᠷᠬᠤ ᠪᠠ ᠵᠢᠷᠭᠠᠬᠤ ᠴᠠᠭ᠂ ᠪᠠᠰᠠ ᠨᠠᠷᠠ ᠣᠳᠣ ᠬᠠᠮᠢᠭ᠎ᠠ ᠪᠠᠢᠬᠤ᠃"
+
+#. The name of a widget
+#: services/widgets/widgets/word.toml
+msgid "Word of the Day"
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠦᠭᠡ"
+
+#. What a widget shows
+#: services/widgets/widgets/word.toml
+msgid "A word worth knowing, every day."
+msgstr "ᠡᠳᠦᠷ ᠪᠦᠷᠢ ᠮᠡᠳᠡᠬᠦ᠎ᠳᠦ ᠲᠤᠰᠠᠲᠠᠢ ᠨᠢᠭᠡ ᠦᠭᠡ᠃"

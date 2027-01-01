@@ -1,0 +1,918 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#. About the disk or folder that is shown
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠬᠤ"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "ᠵᠠᠳᠠᠯᠬᠤ…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "ᠬᠣᠭᠣᠰᠣᠨ"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠂ {size}"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠂ {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ᠪᠠ ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠ ᠪᠠᠰᠠ {count}"
+
+#. Files in a stack below the one that is shown
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠᠰᠠ {count}"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠢᠭ᠎ᠠ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ\n"
+"ᠹᠠᠢᠯ᠎ᠢ ᠨᠢ ᠬᠠᠷᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ 《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#. Files and folders
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
+msgstr[1] "{count} ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "《{name}》 ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠣᠯᠢᠬᠤ ᠤᠤ?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "ᠡᠨᠡ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "《{name}》 ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠳᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠡᠷᠬᠡ ᠦᠭᠡᠢ"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "ᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "ᠡᠨᠳᠡ ᠵᠠᠳᠠᠯᠬᠤ"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠵᠠᠳᠠᠯᠬᠤ…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "ᠵᠠᠮ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "ᠠᠪᠴᠢᠭᠤᠯᠬᠤ"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "tar.gz ᠪᠣᠯᠭᠠᠨ ᠠᠪᠴᠢᠭᠤᠯᠬᠤ"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "ᠬᠡᠨ᠎ᠳᠦ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "ᠳᠠᠷᠤᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "ᠬᠡᠪᠯᠡᠯ᠎ᠦᠳ᠎ᠢ ᠦᠵᠡᠬᠦ"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "ᠵᠦᠢᠯ᠎ᠢ ᠡᠨᠳᠡ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#. Shows files of the same kind as one pile
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "ᠪᠠᠭᠴᠠᠯᠠᠬᠤ"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "ᠪᠠᠭᠠᠨ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "ᠨᠢᠭᠤᠭᠳᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠭᠤᠯᠬᠤ…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "ᠤᠤᠯ ᠪᠠᠢᠷᠢ᠎ᠳᠤ ᠨᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠶᠢ ᠬᠣᠭᠣᠰᠣᠯᠠᠬᠤ"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "ᠡᠨᠡ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ᠄ 《{name}》"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#. Files are sorted by hand
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "ᠭᠠᠷ᠎ᠢᠶᠠᠷ"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "ᠲᠣᠬᠢᠷᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "ᠡᠨᠡ ᠨᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "ᠡᠩ᠎ᠦᠨ ᠲᠧᠺᠰᠲ"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "PDF ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ ᠹᠠᠢᠯ"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "ᠲᠧᠺᠰᠲ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "ᠬᠦᠰᠦᠨᠦᠭᠲᠦ ᠪᠢᠴᠢᠭ"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "{format} ᠵᠢᠷᠤᠭ"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "{format} ᠸᠢᠳᠧᠣ᠋"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "{format} ᠳᠠᠭᠤ"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "{format} ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "{format} ᠲᠧᠺᠰᠲ ᠹᠠᠢᠯ"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "{format} ᠹᠠᠢᠯ"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "ᠸᠢᠳᠧᠣ᠋"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "ᠳᠠᠭᠤ"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "ᠲᠧᠺᠰᠲ ᠹᠠᠢᠯ"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "ᠥᠨᠥᠳᠦᠷ {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "ᠥᠴᠥᠭᠡᠳᠦᠷ {time}"
+
+#. The folder with all files of a person
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "ᠨᠡᠮᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "ᠵᠢᠷᠤᠭ"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "1 KB ᠬᠦᠷᠲᠡᠯ"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "1 KB – 1 MB"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "1–100 MB"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "100 MB – 1 GB"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "1 GB᠎ᠠᠴᠠ ᠶᠡᠬᠡ"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ 7 ᠬᠣᠨᠣᠭ"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ 30 ᠬᠣᠨᠣᠭ"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠠᠴᠠ ᠬᠠᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "ᠬᠠᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠬᠠᠢᠬᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#. {name} is the folder in which one searches
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠠᠴᠠ ᠬᠠᠢᠬᠤ"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠳᠣᠲᠣᠷᠠᠬᠢ 《{text}》"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "ᠰᠢᠯᠵᠢᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "ᠤᠰᠠᠳᠬᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "ᠵᠠᠳᠠᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "ᠠᠪᠴᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠵᠠᠳᠠᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠠᠪᠴᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠵᠠᠳᠠᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠵᠠᠳᠠᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠠᠪᠴᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠠᠪᠴᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}᠂ ᠣᠳᠣ ᠬᠦᠷᠲᠡᠯ {size}…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠷᠬᠡ ᠦᠭᠡᠢ"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "ᠵᠦᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "ᠡᠢᠮᠦ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠵᠦᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "ᠡᠨᠡ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠨᠢ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠥᠪᠡᠷ᠎ᠦᠨ ᠨᠢ ᠳᠣᠲᠣᠷ᠎ᠠ ᠲᠠᠯᠪᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "ᠡᠨᠡ ᠨᠢ ᠡᠩ᠎ᠦᠨ ᠹᠠᠢᠯ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠲᠤᠯᠠ ᠡᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠪᠡ"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "ᠮᠠᠰᠢ ᠵᠢᠵᠢᠭ"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "ᠮᠠᠰᠢ ᠶᠡᠬᠡ"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "ᠠᠰᠤᠷᠤ ᠶᠡᠬᠡ"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ"
+msgstr[1] "{count} ᠹᠠᠢᠯ"
+
+#. When a file was changed last
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgctxt "date"
+msgid "Modified"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ"
+
+#: services/files/src/panel.rs
+msgctxt "date"
+msgid "Created"
+msgstr "ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgctxt "file"
+msgid "Original"
+msgstr "ᠡᠬᠢ ᠹᠠᠢᠯ"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}᠂ {count} ᠹᠠᠢᠯ"
+msgstr[1] "{size}᠂ {count} ᠹᠠᠢᠯ"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}᠂ {count} ᠹᠠᠢᠯ…"
+msgstr[1] "{size}᠂ {count} ᠹᠠᠢᠯ…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "ᠡᠨᠡ ᠦᠢᠯᠡᠳᠦᠯ ᠠᠶᠤᠯᠲᠠᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "ᠵᠦᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "ᠡᠢᠮᠦ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠵᠦᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "ᠡᠨᠡ ᠪᠠᠢᠷᠢᠰᠢᠯ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "ᠦᠭᠡᠢᠰᠬᠡᠭᠰᠡᠨ"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "ᠹᠠᠢᠯ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠩᠭᠠᠬᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "ᠡᠨᠡ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/system.rs
+msgctxt "file"
+msgid "Locked"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ"
+
+#: services/files/src/system.rs
+msgctxt "state"
+msgid "Executable"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠪᠣᠯᠬᠤ"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "Windows ᠵᠥᠪᠬᠡᠨ ᠬᠥᠭᠵᠢᠭᠦᠯᠦᠭᠴᠢ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ᠎ᠲᠤ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "ᠨᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠠᠯᠭᠠᠰᠠᠪᠠ᠄ ᠲᠤᠰᠬᠠᠢ ᠹᠠᠢᠯ ᠪᠤᠶᠤ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠠᠴᠠ ᠭᠠᠳᠠᠨ᠎ᠠ ᠪᠠᠢᠬᠤ ᠹᠠᠢᠯ"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠠᠯᠭᠠᠰᠠᠪᠠ᠄ ᠲᠤᠰᠬᠠᠢ ᠹᠠᠢᠯ ᠪᠤᠶᠤ ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠠᠴᠠ ᠭᠠᠳᠠᠨ᠎ᠠ ᠪᠠᠢᠬᠤ ᠹᠠᠢᠯ"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "ᠡᠨᠡ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠳᠤ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠥᠪᠡᠷ᠎ᠦᠨ ᠳᠣᠲᠣᠷ᠎ᠠ᠎ᠨᠢ ᠲᠠᠯᠪᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "ᠵᠠᠷᠢᠮ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠡᠬᠢ ᠹᠠᠢᠯ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠪᠡ"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "ᠡᠳᠡᠭᠡᠷ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠤᠨ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠵᠦᠢᠯ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ ᠵᠦᠢᠯ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "ᠡᠨᠡ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠵᠠᠳᠠᠯᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "ᠡᠨᠡ ᠠᠪᠴᠢᠮᠠᠯ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "ᠠᠪᠴᠢᠮᠠᠯ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠡᠳᠡᠭᠡᠷ ᠵᠦᠢᠯ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠬᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "ᠪᠤᠴᠠᠬᠤ ᠪᠠ ᠤᠷᠠᠭᠰᠢᠯᠠᠬᠤ"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "ᠳᠡᠭᠡᠳᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "ᠵᠠᠮ"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "ᠦᠵᠡᠬᠦ"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ"
+
+#. Shows folders in a list that can be opened in place
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "ᠮᠣᠳᠣᠨ ᠪᠦᠲᠦᠴᠡ"
+
+#. A view of files with one column for each folder
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "ᠪᠠᠭᠠᠨ᠎ᠠ"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "ᠬᠠᠢᠬᠤ ᠦᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "ᠲᠣᠬᠢᠷᠠᠬᠤ ᠵᠦᠢᠯ ᠦᠭᠡᠢ"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠃ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ 《{root}》 ᠳᠣᠲᠣᠷ᠎ᠠ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "ᠤᠤᠯ ᠪᠠᠢᠷᠢᠰᠢᠯ ᠨᠢ ᠲᠣᠳᠣᠷᠬᠠᠢ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ᠵᠦᠢᠯ᠎ᠢ ᠨᠢᠭᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "ᠵᠠᠳᠠᠯᠬᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "ᠵᠠᠳᠠᠯᠬᠤ"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "ᠨᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "ᠳᠣᠲᠣᠷ᠎ᠠ ᠨᠢ ᠹᠠᠢᠯ ᠦᠭᠡᠢ"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"

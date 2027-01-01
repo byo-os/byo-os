@@ -3580,6 +3580,26 @@ msgstr "орчуулга орчуулах хэл locale translation translate"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Орчуулаагүй текст"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "хэл орчуулга дутуу орлуулах"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Босоо байрлал (Бета)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "монгол бичиг багана чиглэл босоо"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "Системийн хэл"
 
@@ -5293,6 +5313,14 @@ msgid "Add language"
 msgstr "Хэл нэмэх"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (Бета)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Автомат ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Огноо ба цаг"
 
@@ -5350,12 +5378,20 @@ msgid "Same as system ({language})"
 msgstr "Системтэй ижил ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Өөрчлөлт дараагийн удаа нэвтрэхэд хэрэгжинэ"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "Орчуулга бүрэн биш бөгөөд энэ бичгийг уншдаг хүмүүс шалгаагүй. Бусад бүх зүйл энэ хэлээр харагдана"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Монгол бичиг шиг дээрээс доош бичдэг хэлэнд зориулсан. Зарим апп үүнд бэлэн болоогүй"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "Хэлнээс хамаарах"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Өөрчлөлт дараагийн удаа нэвтрэхэд хэрэгжинэ"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5810,6 +5846,10 @@ msgstr "Логоны өнгө"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Цаг"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Босоо байрлал"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

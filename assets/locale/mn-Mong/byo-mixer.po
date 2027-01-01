@@ -1,0 +1,182 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "ᠭᠠᠷᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠳᠠᠭᠤ"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "ᠳᠠᠭᠤ"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠯᠢᠭᠴᠢ"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠰᠠᠮᠪᠠᠷ᠎ᠠ"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "ᠰᠤᠪᠠᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠯᠢᠭᠴᠢ"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠯᠢᠭᠴᠢ᠎ᠳᠤ PipeWire ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "ᠭᠠᠷᠭᠠᠯᠲᠠ"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "ᠣᠷᠣᠭᠤᠯᠲᠠ"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "ᠭᠠᠷᠤᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠦᠭᠡᠢ"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "ᠣᠷᠣᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠦᠭᠡᠢ"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "ᠠᠶᠠᠳᠠᠯ ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "ᠣᠯᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "macOS ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠪᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢ ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "ᠳᠠᠭᠤ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} ᠳᠠᠭᠤᠨ᠎ᠤ ᠤᠷᠤᠰᠬᠠᠯ"
+msgstr[1] "{count} ᠳᠠᠭᠤᠨ᠎ᠤ ᠤᠷᠤᠰᠬᠠᠯ"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "ᠭᠠᠷᠤᠯᠲᠠ"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "ᠵᠡᠭᠦᠨ"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "ᠮᠣᠨᠣ"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "ᠳᠤᠮᠳᠠ"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr ""
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "ᠠᠷᠤ ᠵᠡᠭᠦᠨ"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "ᠠᠷᠤ ᠪᠠᠷᠠᠭᠤᠨ"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠵᠡᠭᠦᠨ"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠷᠠᠭᠤᠨ"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "ᠰᠤᠪᠠᠭ {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠲᠦᠪᠰᠢᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "ᠣᠷᠣᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠦᠪᠰᠢᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠯᠢᠭᠴᠢ ᠨᠡᠭᠡᠭᠡᠭᠲᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠨ᠎ᠡ"

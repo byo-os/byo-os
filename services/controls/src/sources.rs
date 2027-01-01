@@ -24,6 +24,10 @@ const ITEM: &str = "source-item";
 /// How far something has to be moved until it is dragged
 const FAR: f64 = 6.0;
 
+/// What an item looks like in such a band, if that is how people write: as wide as it is high otherwise, and as high as the longest one
+/// next to it
+const BAND: &str = "flow-auto vertical-ui:w-item vertical-ui:h-auto vertical-ui:max-h-44";
+
 struct List {
     prefix: String,
     props: HashMap<String, String>,
@@ -40,6 +44,8 @@ struct List {
     pressed: Option<(usize, (f64, f64))>,
     /// What a finger is on, which is chosen once that is lifted, as it may only want to scroll
     touched: Option<usize>,
+    /// How wide what scrolls is, once that is known
+    width: f64,
 }
 
 struct Item {
@@ -68,6 +74,8 @@ pub struct Sources {
     /// The list in which someone has just chosen something, for a `navigation-view` around it
     chosen: Option<String>,
     native: Native,
+    /// Items are in bands, so → goes to the next one, and ↓ to the one below.
+    is_vertical: bool,
 }
 
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -84,6 +92,46 @@ fn place(props: &[Prop]) -> (f64, f64) {
 
 fn is_set(props: &HashMap<String, String>, name: &str) -> bool {
     props.get(name).is_some_and(|v| v != "false")
+}
+
+/// The same in bands. Each has `columns` of `stops` next to each other, and begins again with each of `groups`.
+fn step_in_bands(
+    stops: &[usize],
+    groups: &[usize],
+    columns: usize,
+    at: Option<usize>,
+    key: &str,
+) -> Option<usize> {
+    let key = match key {
+        "ArrowRight" => "ArrowDown",
+        "ArrowLeft" => "ArrowUp",
+        "ArrowDown" | "ArrowUp" if at.is_some() => {
+            // The heading of a group is the first one in its band.
+            let group = |at: usize| groups.iter().rfind(|g| **g <= at).copied();
+            let place = |at: usize| {
+                let first = group(at).unwrap_or(0);
+                let before = stops.iter().filter(|s| **s >= first && **s < at).count();
+                let before = before + usize::from(groups.contains(&first));
+                (first, before / columns, before % columns)
+            };
+            let mut bands: Vec<(usize, usize)> =
+                stops.iter().map(|s| (place(*s).0, place(*s).1)).collect();
+            bands.dedup();
+            let (first, band, column) = place(at?);
+            let now = bands.iter().position(|b| *b == (first, band))?;
+            let to = match key {
+                "ArrowDown" => now + 1,
+                _ => now.checked_sub(1).unwrap_or(usize::MAX),
+            };
+            let Some(to) = bands.get(to) else {
+                return at;
+            };
+            let there = stops.iter().filter(|s| (place(**s).0, place(**s).1) == *to);
+            return there.min_by_key(|s| place(**s).2.abs_diff(column)).copied();
+        }
+        key => key,
+    };
+    step(stops, at, key)
 }
 
 /// Where a key goes from `at`, if only `stops` can be chosen
@@ -104,6 +152,11 @@ impl List {
     fn count(&self) -> usize {
         let count = self.props.get("count").and_then(|c| c.parse().ok());
         count.unwrap_or(0)
+    }
+
+    /// Whether things are in others, which can be far in
+    fn is_tree(&self) -> bool {
+        is_set(&self.props, "tree")
     }
 
     fn root(&self) -> String {
@@ -129,9 +182,18 @@ impl List {
         } else {
             "skin-source-list"
         };
+        // Lines that go from top to bottom are next to each other, in bands from left to right. It still scrolls down, as
+        // a sidebar is high and narrow. What is far in a tree has no space in those, so that has one row.
+        let (flow, bands) = match self.is_tree() {
+            true => ("flow-auto", ""),
+            false => (
+                "flow-normal",
+                " vertical-ui:flex-row vertical-ui:flex-wrap vertical-ui:gap-y-2",
+            ),
+        };
         let mut root = vec![
             class(format!(
-                "relative flex flex-col overflow-clip {skin} {look}"
+                "relative flex flex-col overflow-clip {flow} {skin} {look}"
             )),
             Prop::val("events", "keydown"),
         ];
@@ -155,10 +217,15 @@ impl List {
             });
         }
         em.upsert_with("view", &self.root(), &root, |em| {
-            let look = [class("w-full flex-1 min-h-0"), Prop::val("events", "none")];
+            let look = [
+                class(format!("{flow} w-full flex-1 min-h-0")),
+                Prop::val("events", "none"),
+            ];
             em.upsert_with("scroll-view", &part("scroll"), &look, |em| {
                 // The space around them scrolls with them, so that what is selected isn't cut off.
-                let look = "w-full self-start shrink-0 flex flex-col gap-px p-sidebar mb-safe";
+                let look = format!(
+                    "w-full self-start shrink-0 flex flex-col gap-px p-sidebar mb-safe{bands}"
+                );
                 em.upsert_with("view", &part("all"), &[class(look)], |em| {
                     em.slot_push("_")?;
                     em.pop()
@@ -227,7 +294,7 @@ impl Item {
             false => "",
         };
         let look = format!(
-            "{shown} relative w-full shrink-0 flex-row items-center px-side-item gap-group {height} {inside}"
+            "{shown} relative w-full shrink-0 flex-row items-center px-side-item gap-group {height} {inside} {BAND}"
         );
         let mut all = vec![class(look)];
         let is_closed = self.is_closed && self.can_close();
@@ -262,19 +329,27 @@ impl Item {
 
     fn own_look(&self, list: Option<&List>) -> Prop {
         let row = "relative w-full shrink-0 flex-row items-center px-side-item";
+        let is_tree = list.is_some_and(List::is_tree);
+        let band = if is_tree { "" } else { BAND };
         let shown = if self.is_hidden { "hidden" } else { "flex" };
         if self.is("heading") && self.get("label").is_empty() && !self.can_close() {
             // Only space between two groups
-            return class(format!("{shown} {row} h-3"));
+            return class(format!("{shown} {row} h-3 vertical-ui:hidden"));
         }
         if self.is("heading") {
             // There is some space between a group and the one before it.
-            let above = if self.index == 0 { "" } else { "mt-2" };
-            return class(format!("{shown} {row} h-item gap-1.5 {above}"));
+            let above = if self.index == 0 {
+                ""
+            } else {
+                "horizontal-ui:mt-2"
+            };
+            return class(format!("{shown} {row} h-item gap-1.5 {above} {band}"));
         }
         let height = match self.get("detail") {
-            "" => "h-item",
-            _ => "min-h-item py-1",
+            "" if is_tree => "h-item",
+            _ if is_tree => "min-h-item py-1",
+            "" => "horizontal-ui:h-item",
+            _ => "horizontal-ui:min-h-item py-1 vertical-ui:w-11",
         };
         let is_selected = list.is_some_and(|l| !l.is_alone && l.selected.contains(self.index));
         let selected = match is_selected && !self.is("editing") {
@@ -291,7 +366,7 @@ impl Item {
             ""
         };
         class(format!(
-            "{shown} {row} {height} gap-group skin-side-item {selected} {over} {faint}"
+            "{shown} {row} gap-group skin-side-item {selected} {over} {faint} {band} {height}"
         ))
     }
 
@@ -328,6 +403,11 @@ impl Item {
         }
         root.extend((is_draggable && !self.is("heading")).then(|| Prop::flag("draggable")));
         let label = self.get("label");
+        if self.is("heading") && self.index > 0 {
+            // In bands, a group begins with a new one, below a line.
+            let line = class("hidden vertical-ui:flex w-full h-px shrink-0 bg-line");
+            em.upsert("view", &self.part("line"), &[line])?;
+        }
         if !label.is_empty() {
             root.push(Prop::val("aria-label", label.to_owned()));
         }
@@ -412,7 +492,9 @@ impl Item {
         }
         em.pop()?;
         em.slot_push("label")?;
-        let look = [class("flex-1 min-w-0 flex flex-col pointer-events-none")];
+        let look = [class(
+            "flex-1 vertical-ui:flex-auto min-w-0 flex flex-col pointer-events-none",
+        )];
         em.upsert_with("view", &self.part("texts"), &look, |em| {
             text(em, &self.part("label"), label, "text-sm text-fg truncate")?;
             match self.get("detail") {
@@ -497,6 +579,7 @@ impl Sources {
             asked: 0,
             pressed: None,
             touched: None,
+            width: 0.0,
         });
         // The app only decides about it when it says something new.
         let is_new = list.props.get("selected") != props.get("selected");
@@ -638,6 +721,22 @@ impl Sources {
         let mut all: Vec<usize> = all.map(|i| i.index).collect();
         all.sort_unstable();
         all
+    }
+
+    pub fn set_vertical(&mut self, is_vertical: bool) {
+        self.is_vertical = is_vertical;
+    }
+
+    /// A scroll-view has this width, and it may be the one of a list.
+    pub fn resized(&mut self, view: &str, width: f64) {
+        let prefix = view
+            .rsplit(':')
+            .next()
+            .and_then(|v| v.strip_suffix("-scroll"));
+        let list = prefix.and_then(|p| self.prefixes.get(p));
+        if let Some(list) = list.and_then(|id| self.lists.get_mut(id)) {
+            list.width = width;
+        }
     }
 
     fn reveal(&self, out: Out, list: &str, index: usize) -> io::Result<()> {
@@ -883,7 +982,19 @@ impl Sources {
                 None => Ok(false.into()),
             };
         }
-        let Some(index) = step(&self.stops(id), current, key) else {
+        let stops = self.stops(id);
+        let is_tree = self.lists.get(id).is_some_and(List::is_tree);
+        let index = match self.is_vertical && !is_tree {
+            true => {
+                let groups: Vec<usize> = self.headings(id).into_keys().collect();
+                let width = self.lists.get(id).map_or(0.0, |l| l.width);
+                // That is how much an item has without a theme, with the space around all of them.
+                let columns = ((width - 12.0) / 30.0).floor().max(1.0) as usize;
+                step_in_bands(&stops, &groups, columns, current, key)
+            }
+            false => step(&stops, current, key),
+        };
+        let Some(index) = index else {
             return Ok(false.into());
         };
         if current != Some(index) {
@@ -953,6 +1064,26 @@ fn open(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn keys_in_bands() {
+        // Two without a heading, then a group with five in three bands of two, as its heading is the first one
+        let (stops, groups) = ([0, 1, 3, 4, 5, 6, 7], [2]);
+        let go = |at, key| step_in_bands(&stops, &groups, 2, Some(at), key);
+        assert_eq!(go(0, "ArrowRight"), Some(1));
+        assert_eq!(go(1, "ArrowRight"), Some(3));
+        assert_eq!(go(0, "ArrowDown"), Some(3));
+        assert_eq!(go(3, "ArrowDown"), Some(5));
+        assert_eq!(go(5, "ArrowUp"), Some(3));
+        assert_eq!(go(4, "ArrowDown"), Some(6));
+        assert_eq!(go(7, "ArrowDown"), Some(7));
+        assert_eq!(go(1, "ArrowUp"), Some(1));
+        assert_eq!(go(4, "Home"), Some(0));
+        assert_eq!(
+            step_in_bands(&stops, &groups, 2, None, "ArrowDown"),
+            Some(0)
+        );
+    }
 
     #[test]
     fn keys_only_stop_where_something_is() {

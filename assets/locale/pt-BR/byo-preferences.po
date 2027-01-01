@@ -3580,6 +3580,26 @@ msgstr "localidade tradução traduzir"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Textos não traduzidos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "idioma tradução incompleta alternativa"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Layout vertical (beta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "mongol colunas direção"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "Idioma do sistema"
 
@@ -5293,6 +5313,14 @@ msgid "Add language"
 msgstr "Adicionar idioma"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (beta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Automático ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Data e hora"
 
@@ -5350,12 +5378,20 @@ msgid "Same as system ({language})"
 msgstr "O mesmo do sistema ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "As alterações terão efeito na próxima vez que você iniciar sessão"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "A tradução não está completa e não foi revisada por pessoas que leem este idioma. Todo o resto aparece neste idioma"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Para idiomas escritos de cima para baixo, como o mongol. Alguns apps ainda não estão prontos"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "De acordo com o idioma"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "As alterações terão efeito na próxima vez que você iniciar sessão"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5810,6 +5846,10 @@ msgstr "Cor do Logotipo"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Relógio"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Layout Vertical"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

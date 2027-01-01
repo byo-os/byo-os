@@ -29,6 +29,17 @@ impl Default for TextBounds {
 }
 
 impl TextBounds {
+    /// BYO/OS: what there is for the lines, if this is what there is on the page
+    pub(crate) fn exchanged(self, writing: crate::Writing) -> Self {
+        match writing.is_vertical() {
+            true => Self {
+                width: self.height,
+                height: self.width,
+            },
+            false => self,
+        }
+    }
+
     /// Unbounded text will not be truncated or wrapped.
     pub const UNBOUNDED: Self = Self {
         width: None,

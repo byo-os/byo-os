@@ -515,6 +515,10 @@ msgstr "Oformaterad text"
 msgid "Wrap lines"
 msgstr "Radbryt"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Textriktning"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

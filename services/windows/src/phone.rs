@@ -930,6 +930,7 @@ impl Daemon {
         if !self.knows_screen() {
             return Ok(());
         }
+        let direction = self.direction();
         let Some(window) = self.windows.get_mut(id) else {
             return Ok(());
         };
@@ -961,6 +962,7 @@ impl Daemon {
         props.extend(window.active.then(|| flag("active")));
         props.extend(on.is_sheet().then(|| flag("sheet")));
         props.push(val("device", place.device));
+        props.extend(direction);
         if asks.is_none() && on.heard == props {
             return Ok(());
         }

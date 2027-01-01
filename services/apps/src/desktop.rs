@@ -80,7 +80,11 @@ pub fn languages(chosen: &str) -> Vec<String> {
             "zh-Hant" => "zh_TW".to_owned(),
             other => other.replace('-', "_"),
         };
-        let main = name.split('_').next().unwrap_or_default().to_owned();
+        let main = match language.as_str() {
+            // `mn` is in Cyrillic, which not everyone reads who reads this. It is in the list itself if it is wanted.
+            "mn-Mong" => String::new(),
+            _ => name.split('_').next().unwrap_or_default().to_owned(),
+        };
         for part in [name, main] {
             if !matches!(part.as_str(), "" | "C" | "POSIX") && !languages.contains(&part) {
                 languages.push(part);
@@ -358,4 +362,16 @@ pub fn files(folder: &Path) -> Vec<(String, PathBuf)> {
     let mut files_found = Vec::new();
     read(folder, "", &mut files_found);
     files_found
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_right_script() {
+        assert_eq!(languages("mn-Mong zh-Hans"), ["mn_Mong", "zh_CN", "zh"]);
+        assert_eq!(languages("mn-Mong mn"), ["mn_Mong", "mn"]);
+        assert_eq!(languages("pt-BR")[..2], ["pt_BR", "pt"]);
+    }
 }

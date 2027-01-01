@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠦᠷᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ᠂ ᠪᠤᠶᠤ ᠲᠡᠷᠡ ᠵᠦᠢᠯ ᠲᠡᠨᠳᠡ ᠨᠢᠭᠡᠨᠲᠡ ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠪᠤᠰᠤ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠠᠩᠭᠢ"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠮᠡᠳᠡᠭᠳᠡᠯ"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠲᠤᠯᠠ ᠢᠯᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "ᠡᠨᠡ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ PDF ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠡᠨᠡ ᠫᠷᠢᠨᠲ᠋ᠧᠷ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "《{device}》 ᠫᠷᠢᠨᠲ᠋ᠧᠷ᠎ᠢᠶᠡᠨ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "《{device}》 ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠰᠡᠨ᠃ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "《{device}》 ᠡᠭᠦᠨ᠎ᠢ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "ᠫᠷᠢᠨᠲ᠋ᠧᠷ ᠲᠡᠨᠳᠡ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠢᠩᠭᠢᠵᠦ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "《{title}》 ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "《{title}》 ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "《{device}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "《{name}》 ᠳᠣᠲᠣᠷᠠᠬᠢ 《{key}》 ᠪᠠᠢᠩᠭᠤ ᠪᠤᠴᠠᠵᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠢᠮᠦ᠎ᠡᠴᠡ ᠣᠳᠣ ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠳᠠᠯᠢ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "ᠨᠢᠭᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠲᠡᠢᠮᠦ᠎ᠡᠴᠡ ᠶᠠᠭᠤ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠴᠠᠭ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠴᠠᠭ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠡᠴᠡ ᠲᠦᠷᠦᠭᠦᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠴᠠᠭ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠡᠴᠡ ᠬᠣᠴᠣᠷᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "《{from}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "《{from}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "ᠲᠣᠮᠣ ᠵᠢᠷᠤᠭ ᠲᠣᠭ᠎ᠠ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠲᠥᠯᠥᠪᠦᠷᠢ ᠦᠭᠡᠢ ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"

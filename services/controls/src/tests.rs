@@ -1093,6 +1093,55 @@ fn sidebars_can_be_resized_and_closed() {
 }
 
 #[test]
+fn sources_in_bands() {
+    let mut t = Test::new();
+    t.send("+appearance settings:a direction=vertical");
+    t.send("?expand 0 app:l kind=source-list count=5 selected=1");
+    let item = "kind=source-item in=app:l";
+    t.send(&format!(
+        "?expand 1 app:a {item} index=0 label=Places heading"
+    ));
+    for (i, id) in ["b", "c", "d", "e"].iter().enumerate() {
+        let (seq, index) = (i + 2, i + 1);
+        t.send(&format!(
+            "?expand {seq} app:{id} {item} index={index} label={id}"
+        ));
+    }
+    // The next line is at the right.
+    let out = t.send("!keydown 0 app_-l-root key=ArrowRight");
+    has(&out, "!select 0 app:l selected=2");
+    let out = t.send("!keydown 1 app_-l-root key=ArrowLeft");
+    has(&out, "!select 1 app:l selected=1");
+}
+
+#[test]
+fn lists_in_bands() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:l kind=list-view count=1000 item-height=20");
+    t.send("?expand 1 controls:app_-l-scroll kind=scroll-view");
+    t.send("+appearance settings:a direction=vertical");
+    // One row of tall lines, if there is space to the side.
+    let out = t.send("!resize 0 controls_-app_-l-scroll-viewport width=400 height=200 writing=vertical-lr turned");
+    has_not(&out, "flow-normal");
+    has(&out, "!range");
+    // It is high and narrow now.
+    let out = t.send("!resize 1 controls_-app_-l-scroll-viewport width=200 height=600 writing=vertical-lr turned");
+    has(&out, "flow-normal");
+    let out = t.send("!resize 2 controls_-app_-l-scroll-viewport width=400 height=200");
+    has(&out, "flow-auto");
+    // What is around it can be for something else, such as the characters of a Latin font.
+    t.send("?expand 2 app:k kind=list-view count=1000 item-height=20");
+    t.send("?expand 3 controls:app_-k-scroll kind=scroll-view");
+    let out = t.send("!resize 3 controls_-app_-k-scroll-viewport width=200 height=600");
+    has_not(&out, "flow-normal");
+    has(&out, "!range");
+    // Nothing of that is left if the language changes.
+    t.send("!resize 4 controls_-app_-l-scroll-viewport width=200 height=600 writing=vertical-lr turned");
+    let out = t.send("@appearance settings:a ~direction");
+    has_not(&out, "flow-normal");
+}
+
+#[test]
 fn sources() {
     let mut t = Test::new();
     let out = t.send("?expand 0 app:l kind=source-list count=4 selected=1");
@@ -2638,4 +2687,13 @@ fn alerts_say_what_was_typed_and_checked() {
     t.send("?expand 2 controls:app_-ask-al-b1 kind=button label=Cancel");
     let out = t.send("!click 1 controls_-app_-ask-al-b1-root seat=c:s");
     has(&out, "!press 1 app:ask button=cancel");
+}
+
+#[test]
+fn ids_that_begin_like_others() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:fruit kind=toolbar-item label=Fruit");
+    t.send("?expand 1 app:fruit-menu kind=select options=\"a=A\nb=B\" value=a");
+    let out = t.send("!pointerdown 0 app_-fruit-menu-root button=0 seat=c:s");
+    has(&out, "+popup app_-fruit-menu-popup");
 }

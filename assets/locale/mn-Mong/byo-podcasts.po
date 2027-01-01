@@ -1,0 +1,751 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ ᠤᠤ?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "ᠬᠥᠯᠥᠰᠦ ᠦᠭᠡᠢ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ ᠤᠤ?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠬᠤ ᠦᠭᠡ 《{text}》 ᠪᠠ ᠲᠠᠨ᠎ᠤ IP ᠬᠠᠶᠢᠭ᠎ᠢ api.podcastindex.org᠎ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠡᠨᠡ ᠨᠢ Podcast Index LLC᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠥᠭᠥᠭᠡᠳ ᠫᠣᠳᠺᠠᠰᠲ᠎ᠤᠨ ᠬᠥᠯᠥᠰᠦ ᠦᠭᠡᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠲᠠᠢ᠃ ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠬᠤ ᠦᠭᠡ 《{text}》 ᠪᠠ ᠲᠠᠨ᠎ᠤ IP ᠬᠠᠶᠢᠭ᠎ᠢ librivox.org᠎ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠲᠡᠨᠳᠡ ᠰᠠᠢᠨ ᠳᠤᠷ᠎ᠠ᠎ᠶᠢᠨ ᠬᠦᠮᠦᠰ ᠠᠮᠧᠷᠢᠺᠠ᠎ᠳᠤ ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠥᠮᠴᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠨᠣᠮ᠎ᠢ ᠤᠩᠰᠢᠳᠠᠭ᠃ ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ ᠳᠠᠷᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠠᠢᠯᠲᠠ᠎ᠶᠢ ᠴᠤ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠳᠦ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠᠭᠲᠠᠨ᠎ᠠ᠃ ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠲᠠ ᠶᠠᠮᠠᠷ ᠫᠣᠳᠺᠠᠰᠲ ᠳᠠᠭᠠᠵᠤ᠂ ᠶᠠᠭᠤ ᠰᠣᠨᠣᠰᠵᠤ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ ᠳᠠᠷᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠠᠢᠯᠲᠠ᠎ᠶᠢ ᠴᠤ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠳᠦ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠᠭᠲᠠᠨ᠎ᠠ᠃ ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠨᠣᠮ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠹᠠᠢᠯ ᠨᠢ Internet Archive (archive.org)᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠢᠷᠡᠨ᠎ᠡ᠃ ᠲᠡᠷᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠴᠤ ᠲᠠᠨ᠎ᠤ IP ᠬᠠᠶᠢᠭ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/consent.rs
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Search"
+msgstr "ᠬᠠᠢᠬᠤ"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "ᠹᠠᠢᠯ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠳᠠᠪᠠ᠃"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ"
+
+#. The newest episodes
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠰᠢᠨ᠎ᠡ"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠴᠢ ᠨᠢ"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ"
+
+#. Heading of the list of podcasts that someone follows
+#: apps/podcasts/src/draw.rs
+msgid "Following"
+msgstr "ᠳᠠᠭᠠᠵᠤ ᠪᠤᠢ"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ ᠳᠠᠭᠠᠬᠤ"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "30 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠤᠷᠠᠭᠰᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "15 ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋ ᠤᠬᠤᠷᠢᠬᠤ"
+
+#. A button for the timer that stops playing after some time
+#: apps/podcasts/src/draw.rs
+msgctxt "timer"
+msgid "Sleep"
+msgstr "ᠤᠨᠲᠠᠬᠤ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "ᠤᠨᠲᠠᠬᠤ᠄ {minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "ᠤᠨᠲᠠᠬᠤ᠄ ᠲᠡᠭᠦᠰᠬᠡᠯ᠎ᠳᠦ"
+
+#: apps/podcasts/src/draw.rs
+msgctxt "time"
+msgid "Position"
+msgstr "ᠪᠠᠢᠷᠢ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "ᠣᠳᠣ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠢᠭᠰᠠᠨ ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "ᠡᠨᠡ ᠤᠷᠤᠰᠬᠠᠯ᠎ᠳᠤ ᠠᠩᠭᠢ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠳᠦ ᠬᠡᠳᠦᠨ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢᠨ ᠤᠷᠤᠰᠬᠠᠯ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "ᠡᠨᠡ ᠨᠣᠮ᠎ᠳᠤ ᠹᠠᠢᠯ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "《{title}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠳᠤ ᠫᠣᠳᠺᠠᠰᠲ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "{count} ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠤᠪᠠ"
+msgstr[1] "{count} ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠤᠪᠠ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ {limit} GB ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠣᠷᠣᠨ ᠵᠠᠢ ᠡᠵᠡᠯᠡᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "ᠡᠨᠡ ᠪᠠᠭᠤᠯᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "《{podcast}》 ᠭᠡᠬᠦ ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠳᠠᠭᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠬᠤ ᠤᠤ?"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ ᠪᠠ ᠠᠩᠭᠢ ᠪᠦᠷᠢ᠎ᠳᠦ ᠰᠣᠨᠣᠰᠤᠭᠰᠠᠨ ᠪᠠᠢᠷᠢ᠎ᠶᠢ ᠨᠢ ᠬᠠᠰᠤᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "ᠳᠠᠭᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠬᠤ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ ᠳᠠᠭᠠᠬᠤ…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "ᠬᠥᠯᠥᠰᠦ ᠦᠭᠡᠢ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ ᠬᠠᠢᠬᠤ…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠪᠦᠯᠦᠭ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠪᠦᠯᠦᠭ ᠪᠤᠶᠤ ᠠᠩᠭᠢ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠤᠳᠠᠭᠠᠨ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠬᠤᠷᠳᠤᠨ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "ᠤᠨᠲᠠᠬᠤ ᠴᠠᠭ ᠲᠣᠭᠲᠠᠭᠠᠭᠴᠢ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "ᠣᠳᠣ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠤᠢ ᠵᠦᠢᠯ᠎ᠳᠦ ᠣᠴᠢᠬᠤ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠠᠩᠭᠢ᠎ᠶᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} ᠮᠢᠨᠦ᠋ᠲ"
+msgstr[1] "{count} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠲᠡᠭᠦᠰᠬᠡᠯ"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠲᠡᠭᠦᠰᠬᠡᠯ"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "ᠠᠩᠭᠢ᠎ᠶᠢᠨ ᠲᠡᠭᠦᠰᠬᠡᠯ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠴᠢ ᠨᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠴᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠴᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠲᠤ ᠣᠴᠢᠬᠤ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "ᠳᠠᠭᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠬᠤ…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠬᠦᠰᠡᠯᠲᠡ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠪᠠ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} ᠬᠠᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ (ᠪᠤᠷᠤᠭᠤ {number})᠃"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name} ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠳᠠᠪᠠ᠃"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} ᠭᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "Podcast Index᠎ᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "LibriVox᠎ᠤᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "ᠠᠩᠭᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "ᠬᠥᠯᠥᠰᠦ ᠦᠭᠡᠢ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "{duration} ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#. The state of an episode
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number} / {count} ᠹᠠᠢᠯ"
+msgstr[1] "{number} / {count} ᠹᠠᠢᠯ"
+
+#. The state of a download that hasn’t begun yet
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Up Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠴᠢ ᠨᠢ"
+
+#. Marks an episode as played
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Played"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "{count} ᠰᠢᠨ᠎ᠡ"
+msgstr[1] "{count} ᠰᠢᠨ᠎ᠡ"
+
+#. Someone has listened to all of it
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "ᠠᠩᠭᠢ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ᠎ᠢ 《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠢᠭᠡᠷᠡᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ᠎ᠠᠴᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠵᠦᠢᠯ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠭᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠫᠣᠳᠺᠠᠰᠲ᠎ᠤᠨ ᠰᠢᠨ᠎ᠡ ᠠᠩᠭᠢ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "ᠬᠥᠯᠥᠰᠦ ᠦᠭᠡᠢ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ ᠬᠠᠢᠬᠤ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "ᠠᠩᠭᠢ᠎ᠶᠢ ᠲᠣᠪᠶᠣᠭ᠎ᠠᠴᠠ ᠨᠢ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ᠃ ᠲᠡᠳᠡ ᠳᠠᠷᠠᠭᠠᠯᠠᠨ ᠨᠡᠪᠲᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠴᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠵᠦᠢᠯ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "ᠡᠨᠡ ᠠᠩᠭᠢ᠎ᠶᠢ ᠣᠳᠣ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠪᠠ"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "episode"
+msgid "Notes"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "ᠪᠦᠯᠦᠭ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Transcript"
+msgstr "ᠪᠢᠴᠢᠮᠡᠯ ᠲᠧᠺᠰᠲ"
+
+#. A label for what is shown about an episode, such as its chapters
+#: apps/podcasts/src/pages.rs
+msgctxt "label"
+msgid "Show"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "ᠪᠦᠯᠦᠭ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "ᠪᠦᠯᠦᠭ {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "ᠪᠢᠴᠢᠮᠡᠯ ᠲᠧᠺᠰᠲ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "ᠡᠨᠡ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ᠎ᠢ ᠣᠳᠣ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠪᠠ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ"
+msgstr[1] "{count} ᠹᠠᠢᠯ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "ᠭᠠᠷᠴᠠᠭ ᠪᠤᠶᠤ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "LibriVox ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox᠎ᠳᠤ ᠰᠠᠢᠨ ᠳᠤᠷ᠎ᠠ᠎ᠶᠢᠨ ᠬᠦᠮᠦᠰ ᠤᠩᠰᠢᠭᠰᠠᠨ ᠬᠥᠯᠥᠰᠦ ᠦᠭᠡᠢ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠣᠮ᠎ᠢ ᠭᠠᠷᠴᠠᠭ᠎ᠤᠨ ᠡᠬᠢᠨ᠎ᠦ ᠦᠭᠡ᠎ᠪᠡᠷ᠂ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ᠎ᠶᠢ ᠣᠪᠣᠭ᠎ᠢᠶᠠᠷ ᠨᠢ ᠬᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "ᠬᠠᠶᠢᠭ ᠪᠤᠶᠤ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠤᠨ ᠬᠠᠶᠢᠭ ᠪᠤᠶᠤ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠤᠨ ᠬᠠᠶᠢᠭ᠂ ᠲᠡᠭᠦᠨ᠎ᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡᠨ᠎ᠦ ᠬᠠᠶᠢᠭ᠂ ᠡᠰᠡᠪᠡᠯ Podcast Index ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "state"
+msgid "Following"
+msgstr "ᠳᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. The verb, on a button: follow a podcast
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "ᠳᠠᠭᠠᠬᠤ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠨᠢ LibriVox ᠪᠠ Internet Archive᠎ᠠᠴᠠ ᠢᠷᠡᠭᠰᠡᠨ᠃"
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "30 ᠮᠢᠨᠦ᠋ᠲ ᠲᠤᠲᠤᠮ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "ᠴᠠᠭ ᠲᠤᠲᠤᠮ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "6 ᠴᠠᠭ ᠲᠤᠲᠤᠮ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "ᠡᠳᠦᠷ ᠪᠦᠷᠢ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "ᠭᠠᠷ᠎ᠢᠶᠠᠷ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠰᠢᠨ᠎ᠡ ᠠᠩᠭᠢ"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠰᠢᠨ᠎ᠡ 3 ᠠᠩᠭᠢ"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠰᠢᠨ᠎ᠡ 5 ᠠᠩᠭᠢ"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠠᠩᠭᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠴᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠠᠩᠭᠢ᠎ᠶᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠠᠩᠭᠢ᠎ᠶᠢ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠬᠠᠰᠤᠨ᠎ᠠ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠠᠬᠢ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠬᠤ ᠦᠭᠡ᠎ᠶᠢ Podcast Index᠎ᠳᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "ᠬᠥᠯᠥᠰᠦ ᠦᠭᠡᠢ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠬᠤ ᠦᠭᠡ᠎ᠶᠢ LibriVox᠎ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠠᠩᠭᠢ ᠦᠭᠡᠢ"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} ᠴᠠᠭ"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} ᠴᠠᠭ {minutes} ᠮᠢᠨᠦ᠋ᠲ"

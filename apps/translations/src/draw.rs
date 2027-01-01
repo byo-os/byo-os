@@ -360,7 +360,7 @@ fn welcome(app: &App) -> Part {
         })
         .collect();
     Part::new("view", "welcome", |id, page| {
-        let class = "w-full h-full flex-col items-center justify-center gap-6 p-6 pb-safe-offset-6";
+        let class = "w-full h-full flex-col items-center justify-center gap-6 p-6 pb-safe-offset-6 flow-auto";
         page.view(id, class, |page| {
             let class = "w-full shrink-0 flex-col items-center gap-3";
             page.view("welcome-top", class, |page| {
@@ -395,7 +395,7 @@ fn frame() -> Part {
         ];
         page.put_with("navigation-view", id, &props, |page| {
             page.slot("sidebar", |page| {
-                let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
+                let class = split::SIDE_AREA;
                 page.view("side", class, |page| {
                     page.view("side-top", split::ABOVE_LIST, |_| ());
                     let list = [

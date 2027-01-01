@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠪᠠᠲᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠪᠠᠲᠤᠯᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠪᠠᠲᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠪᠠᠲᠤᠯᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠨᠢᠰᠤᠯᠠᠭᠠᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠨᠢᠰᠤᠯᠠᠭᠠᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠤᠨᠲᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠤᠨᠲᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠭᠡᠭᠡᠭᠳᠡᠭᠰᠡᠨ ᠭᠡᠵᠦ ᠮᠡᠳᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠪᠣᠯᠬᠣᠷ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠭᠡᠭᠡᠭᠳᠡᠭᠰᠡᠨ ᠭᠡᠵᠦ ᠮᠡᠳᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠪᠣᠯᠬᠣᠷ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠨᠢᠰᠤᠯᠠᠭᠠᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠨᠢ ᠲᠠᠢᠯᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠨᠢᠰᠤᠯᠠᠭᠠᠲᠠᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠨᠢ ᠲᠠᠢᠯᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠡᠰᠡᠬᠦᠢ᠎ᠶᠢ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠡᠰᠡᠬᠦᠢ᠎ᠶᠢ ᠰᠢᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "ᠡᠭᠦᠨ᠎ᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠠᠷᠠᠬᠠᠨ ᠪᠡᠯᠡᠳᠬᠡᠭᠳᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠣᠳᠣ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠪᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠭᠡᠷ ᠪᠦᠯᠢ ᠪᠤᠶᠤ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠳᠦᠷᠢᠮ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠨ᠎ᠡ ᠺᠣᠳ᠋ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠨ᠎ᠡ ᠺᠣᠳ᠋ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠨ᠎ᠡ ᠺᠣᠳ᠋ ᠪᠠᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "ᠡᠨᠡ ᠺᠣᠳ᠋ ᠥᠭᠡᠷ᠎ᠡ ᠵᠦᠢᠯ᠎ᠳᠦ ᠵᠣᠷᠢᠭᠤᠯᠤᠳᠠᠭᠰᠠᠨ᠃ ᠥᠪᠡᠷ᠎ᠦᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠺᠣᠳ᠋ ᠪᠠ ᠬᠦᠮᠦᠰ᠎ᠦᠨ ᠺᠣᠳ᠋ ᠠᠳᠠᠯᠢ ᠪᠤᠰᠤ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "ᠲᠣᠭ᠎ᠠ ᠲᠣᠬᠢᠷᠠᠯᠴᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠶᠠᠭᠤ ᠴᠤ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠰᠠᠭᠠᠳ ᠬᠢᠵᠦ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡᠢᠰᠬᠡᠭᠰᠡᠨ᠃"
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "ᠲᠠ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠲᠡᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "ᠡᠨᠡ ᠪᠣᠯ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠺᠣᠳ᠋᠃ ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠣᠶᠠᠭᠤᠯᠠ᠎ᠶᠢ ᠨᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠢᠭᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ 《ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ…》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "ᠬᠣᠶᠠᠷ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠠᠯᠢ ᠠᠯᠢ᠎ᠶᠢ ᠨᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠢᠭᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ 《ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ…》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "ᠣᠬᠣᠷ ᠺᠣᠳ᠋᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ᠂ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠦᠭᠡᠢ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ QR ᠺᠣᠳ᠋ ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠦ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠳᠦ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "ᠡᠨᠡ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "ᠡᠨᠡ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠨᠡᠷ᠎ᠡ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠤᠷᠢᠯᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠠᠰᠠᠭᠤᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "ᠡᠢᠮᠦ ᠬᠠᠶᠢᠭ᠎ᠲᠠᠢ ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ᠃ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "ᠡᠨᠡ ᠬᠠᠶᠢᠭ ᠡᠮᠦᠨᠡᠬᠢ᠎ᠡᠴᠡ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠬᠠᠷᠢᠶᠠᠯᠠᠭᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠵᠥᠪ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠲᠡᠷᠡ ᠬᠦᠮᠦᠨ᠎ᠡᠴᠡ ᠠᠰᠠᠭᠤᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠢ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ᠎ᠢᠶᠡᠷ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠠᠯᠤᠰ᠎ᠤᠨ ᠠᠢᠯᠴᠢᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "ᠲᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠬᠦᠮᠦᠨ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠪᠤᠰᠤ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠲᠠᠨ᠎ᠳᠤ ᠥᠪᠡᠷ᠎ᠢᠶᠡᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠨᠠᠰᠤᠨ᠎ᠳᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠭᠤᠶᠤᠴᠢᠯᠠᠯ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠲᠠᠭᠠᠮᠠᠬᠤ᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠬᠢᠯᠪᠠᠷ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠡᠩ ᠤᠷᠲᠤ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "ᠬᠠᠶᠢᠭ ᠪᠤᠶᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠣᠶᠠᠭᠤᠯᠠ᠎ᠶᠢ ᠨᠢ ᠰᠢᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "ᠲᠠ ᠭᠠᠭᠴᠠ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠵᠣᠬᠢᠶᠠᠨ ᠪᠠᠢᠭᠤᠯᠤᠭᠴᠢ ᠪᠣᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ BYO/OS ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠪᠯᠡᠯ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠣᠶᠠᠭᠤᠯᠠ᠎ᠶᠢ ᠨᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ ᠭᠠᠷᠪᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"

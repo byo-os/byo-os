@@ -10,7 +10,9 @@ use byo::protocol::{EventKind, Prop};
 use crate::events::config::EventSubscriptions;
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
+use crate::props::view::ViewProps;
 use crate::scale;
+use crate::style::breakpoint::Lines;
 
 /// Tracks the last-emitted dimensions for an entity, to detect changes.
 #[derive(Component)]
@@ -21,6 +23,7 @@ pub struct PreviousSize {
     content_width: f64,
     content_height: f64,
     scale: f64,
+    lines: Lines,
 }
 
 /// Monotonic sequence counter for `!resize` events.
@@ -66,20 +69,29 @@ pub fn emit_resize_events(
     emitter: Res<StdoutEmitter>,
     id_map: Res<IdMap>,
     // Entities with resize subscription but no PreviousSize yet (first detection)
-    new_query: Query<(Entity, &EventSubscriptions, &ComputedNode), Without<PreviousSize>>,
+    new_query: Query<
+        (
+            Entity,
+            &EventSubscriptions,
+            &ComputedNode,
+            Option<&ViewProps>,
+        ),
+        Without<PreviousSize>,
+    >,
     // Entities with resize subscription AND PreviousSize (change detection)
     mut existing_query: Query<(
         Entity,
         &EventSubscriptions,
         &ComputedNode,
         &mut PreviousSize,
+        Option<&ViewProps>,
     )>,
 ) {
     // Collect events to emit (avoid holding borrows during emission)
-    let mut events: Vec<(String, [f64; 5])> = Vec::new();
+    let mut events: Vec<(String, [f64; 5], Lines)> = Vec::new();
 
     // --- First-time detection: insert PreviousSize and fire initial event ---
-    for (entity, subs, computed) in &new_query {
+    for (entity, subs, computed, props) in &new_query {
         if subs.get(&EventKind::Resize).is_none() {
             continue;
         }
@@ -89,6 +101,7 @@ pub fn emit_resize_events(
 
         let (w, h, cw, ch) = compute_dimensions(computed);
         let scale = told_scale(computed);
+        let lines = props.map_or_default(|p| p.around.lines());
 
         commands.entity(entity).insert(PreviousSize {
             width: w,
@@ -96,16 +109,17 @@ pub fn emit_resize_events(
             content_width: cw,
             content_height: ch,
             scale,
+            lines,
         });
 
         // Fire initial event if dimensions are non-zero
         if w > 0.0 || h > 0.0 {
-            events.push((byo_id.to_string(), [w, h, cw, ch, scale]));
+            events.push((byo_id.to_string(), [w, h, cw, ch, scale], lines));
         }
     }
 
     // --- Change detection: compare and fire if changed ---
-    for (entity, subs, computed, mut prev) in &mut existing_query {
+    for (entity, subs, computed, mut prev, props) in &mut existing_query {
         if subs.get(&EventKind::Resize).is_none() {
             continue;
         }
@@ -115,12 +129,14 @@ pub fn emit_resize_events(
 
         let (w, h, cw, ch) = compute_dimensions(computed);
         let scale = told_scale(computed);
+        let lines = props.map_or_default(|p| p.around.lines());
 
         let changed = (w - prev.width).abs() > MIN_CHANGE
             || (h - prev.height).abs() > MIN_CHANGE
             || (cw - prev.content_width).abs() > MIN_CHANGE
             || (ch - prev.content_height).abs() > MIN_CHANGE
-            || (scale - prev.scale).abs() > 0.001;
+            || (scale - prev.scale).abs() > 0.001
+            || lines != prev.lines;
 
         if changed {
             prev.width = w;
@@ -128,24 +144,26 @@ pub fn emit_resize_events(
             prev.content_width = cw;
             prev.content_height = ch;
             prev.scale = scale;
-            events.push((byo_id.to_string(), [w, h, cw, ch, scale]));
+            prev.lines = lines;
+            events.push((byo_id.to_string(), [w, h, cw, ch, scale], lines));
         }
     }
 
     // --- Emit all resize events ---
     if !events.is_empty() {
-        for (byo_id, [w, h, cw, ch, _]) in &events {
+        for (byo_id, [w, h, cw, ch, _], _) in &events {
             debug!("resize event: {byo_id} {w:.1}x{h:.1} content={cw:.1}x{ch:.1}");
         }
-        for (byo_id, [w, h, cw, ch, scale]) in events {
+        for (byo_id, [w, h, cw, ch, scale], lines) in events {
             let seq = seq_counter.next();
-            let props = [
+            let size = [
                 Prop::val("width", format!("{w:.1}")),
                 Prop::val("height", format!("{h:.1}")),
                 Prop::val("content-width", format!("{cw:.1}")),
                 Prop::val("content-height", format!("{ch:.1}")),
                 Prop::val("scale", format!("{scale}")),
             ];
+            let props: Vec<_> = size.into_iter().chain(lines.props()).collect();
             emitter.frame(|em| em.event("resize", seq, &byo_id, &props));
         }
     }

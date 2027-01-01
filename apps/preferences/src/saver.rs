@@ -163,7 +163,7 @@ fn draw_group(
                 let class = format!("flex flex-col items-center gap-1 mb-3 {}", gallery::TILE);
                 page.press(id, &class, |page| {
                     let class = format!(
-                        "{} shrink-0 {} bg-control/40 flex items-center \
+                        "flow-horizontal {} shrink-0 {} bg-control/40 flex items-center \
                          justify-center overflow-clip pointer-events-none",
                         gallery::SIZE,
                         crate::parts::ring(chosen == RANDOM)

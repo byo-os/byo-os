@@ -620,6 +620,14 @@ msgid "Justify text"
 msgstr "هم‌تراز کردن متن از دو سو"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "جهت متن"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "«خودکار» متن را همان‌طور که منتشر شده نشان می‌دهد"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "بررسی مقاله‌های جدید"
 

@@ -1,0 +1,669 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "ᠲᠡᠮᠳᠡᠭ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Alpha Vantage ᠲᠦᠯᠬᠢᠭᠦᠷ…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠳᠡᠭᠡᠭᠰᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠳᠣᠷᠣᠭᠰᠢ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠦᠵᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ Alpha Vantage ᠲᠦᠯᠬᠢᠭᠦᠷ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ ᠣᠷᠣᠭᠤᠯᠬᠤ…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠠᠪᠤᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "ᠦᠨ᠎ᠡ ᠠᠪᠬᠤ…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠰᠣᠯᠢᠬᠤ…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "ᠦᠨ᠎ᠡ᠎ᠶᠢᠨ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ᠎ᠳᠦ Alpha Vantage ᠲᠦᠯᠬᠢᠭᠦᠷ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}᠂ ᠰᠡᠭᠦᠯ᠎ᠦᠨ 24 ᠴᠠᠭ"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}᠂ ᠰᠡᠭᠦᠯ᠎ᠦᠨ 7 ᠬᠣᠨᠣᠭ"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}᠂ ᠰᠡᠭᠦᠯ᠎ᠦᠨ 1 ᠰᠠᠷ᠎ᠠ"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}᠂ ᠰᠡᠭᠦᠯ᠎ᠦᠨ 3 ᠰᠠᠷ᠎ᠠ"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}᠂ ᠰᠡᠭᠦᠯ᠎ᠦᠨ 1 ᠵᠢᠯ"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}᠂ ᠰᠡᠭᠦᠯ᠎ᠦᠨ 5 ᠵᠢᠯ"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}᠂ ᠡᠬᠢᠯᠡᠭᠰᠡᠨ ᠡᠳᠦᠷ᠄ {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "ᠬᠤᠭᠤᠴᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠪᠴᠢᠶ᠎ᠡ"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "ᠦᠨ᠎ᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "ᠡᠨᠡ ᠵᠢᠷᠤᠭ᠎ᠲᠤ ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠤᠪᠢᠶᠠᠯᠲᠠ ᠪᠠ ᠠᠰᠢᠭ᠎ᠢ ᠲᠣᠣᠴᠠᠭᠰᠠᠨ᠃"
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠮᠡᠳᠡᠭᠡ ᠪᠣᠯᠤᠨ᠎ᠠ᠂ ᠬᠤᠳᠠᠯᠳᠤᠬᠤ᠂ ᠬᠤᠳᠠᠯᠳᠤᠨ ᠠᠪᠬᠤ᠎ᠳᠤ ᠵᠣᠷᠢᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠤᠰᠤ᠃"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠨᠢ ᠦᠵᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠲᠡᠮᠳᠡᠭ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "ᠲᠡᠮᠳᠡᠭ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "ᠨᠢᠭᠡ ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠲᠡᠮᠳᠡᠭ᠂ ᠪᠤᠶᠤ USD/EUR ᠮᠡᠲᠦ ᠬᠣᠣᠰ ᠲᠡᠮᠳᠡᠭ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "ᠨᠡᠷ᠎ᠡ ᠪᠤᠶᠤ ᠲᠡᠮᠳᠡᠭ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ Enter ᠳᠠᠷᠤᠲᠠᠯ᠎ᠠ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠪᠤᠶᠤ ᠲᠡᠮᠳᠡᠭ"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "ᠬᠠᠢᠬᠤ"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "ᠦᠷ᠎ᠡ ᠳᠦᠩ"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "ᠨᠡᠮᠡᠭᠰᠡᠨ"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ ᠪᠠ ᠹᠣᠨᠳ᠋"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "ᠵᠣᠭᠣᠰᠤᠨ ᠲᠡᠮᠳᠡᠭᠲᠦ"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠵᠣᠭᠣᠰ"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1 ᠡᠳᠦᠷ"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1 ᠭᠠᠷᠠᠭ"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1 ᠰᠠᠷ᠎ᠠ"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3 ᠰᠠᠷ᠎ᠠ"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1 ᠵᠢᠯ"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5 ᠵᠢᠯ"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "ᠠᠵᠢᠭᠯᠠᠬᠤ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠲᠤᠷᠰᠢᠯᠲᠠ᠄ {time}᠃"
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "ᠦᠨ᠎ᠡ ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠢᠭᠰᠠᠨ ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠦᠭᠡᠢ"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠠᠪᠤᠭᠰᠠᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠦᠨ ᠦᠰᠦᠭ ᠪᠠ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ {count} ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"
+msgstr[1] "ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ {count} ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "ᠠᠮᠧᠷᠢᠺᠠ ᠳ᠋ᠣᠯᠯᠠᠷ"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "ᠧᠦ᠋ᠷᠣ᠋"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "ᠠᠩᠭᠯᠢ᠎ᠶᠢᠨ ᠫᠤᠨᠳ᠋"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "ᠶᠠᠫᠣᠨ᠎ᠤ ᠢᠶᠧᠨ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "ᠰᠸᠢᠰ᠎ᠦᠨ ᠹᠷᠠᠨᠺ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "ᠠᠦ᠋ᠰᠲ᠋ᠷᠠᠯᠢ᠎ᠶᠢᠨ ᠳ᠋ᠣᠯᠯᠠᠷ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "ᠪᠷᠠᠽᠢᠯ᠎ᠤᠨ ᠷᠧᠠᠯ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "ᠺᠠᠨᠠᠳᠠ᠎ᠶᠢᠨ ᠳ᠋ᠣᠯᠯᠠᠷ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "ᠳᠤᠮᠳᠠᠳᠤ ᠤᠯᠤᠰ᠎ᠤᠨ ᠶᠤᠸᠠᠨ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "ᠴᠧᠺ᠎ᠦᠨ ᠺᠷᠣᠨᠠ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "ᠳ᠋ᠠᠨᠢ᠎ᠶᠢᠨ ᠺᠷᠣᠨᠠ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "ᠡᠨᠡᠳᠬᠡᠭ᠎ᠦᠨ ᠷᠦᠫᠢ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "ᠡᠮᠦᠨᠡᠲᠦ ᠰᠣᠯᠣᠩᠭᠣᠰ᠎ᠤᠨ ᠸᠣᠨ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "ᠮᠧᠺᠰᠢᠺ᠎ᠦᠨ ᠫᠧᠰᠣ᠋"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "ᠨᠣᠷᠸᠧᠭᠢ᠎ᠶᠢᠨ ᠺᠷᠣᠨᠠ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "ᠫᠣᠯᠠᠨᠳ᠋᠎ᠤᠨ ᠽᠯᠣᠲᠢ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "ᠱᠸᠧᠳ᠋᠎ᠦᠨ ᠺᠷᠣᠨᠠ"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "ᠤᠯᠠᠭᠠᠨ"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "ᠵᠣᠭᠣᠰᠤᠨ ᠲᠡᠮᠳᠡᠭᠲᠦ"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠵᠣᠭᠣᠰ ᠪᠠ ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠬᠠᠨᠰᠢ᠎ᠳᠤ"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "ᠥᠰᠥᠯᠲᠡ᠎ᠶᠢᠨ ᠥᠩᠭᠡ"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠠᠪᠬᠤ"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠭᠠᠳᠠᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠢ Alpha Vantage᠎ᠳᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠬᠠᠨᠰᠢ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠠᠪᠬᠤ"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "ᠲᠠ ᠶᠠᠮᠠᠷ ᠵᠣᠭᠣᠰ ᠳᠠᠭᠠᠳᠠᠭ᠎ᠢ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠠᠪᠬᠤ"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠭᠠᠳᠠᠭ ᠵᠣᠭᠣᠰ᠎ᠢ CoinGecko᠎ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Alpha Vantage ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢᠶᠡᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantage ᠬᠤᠪᠢ᠎ᠶᠢᠨ᠂ ᠬᠤᠳᠠᠯᠳᠤᠭᠠᠨ᠎ᠤ ᠪᠤᠰᠤ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ᠎ᠳᠦ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠰᠢᠭᠠᠷᠳᠠᠳᠠᠭ᠃ ᠲᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠡᠳᠦᠷ᠎ᠲᠦ 25 ᠬᠦᠰᠡᠯᠲᠡ ᠢᠯᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ᠂ ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠹᠠᠢᠯ᠎ᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ 《ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ》 ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃ ᠲᠡᠮᠳᠡᠭ ᠪᠦᠷᠢ᠎ᠶᠢ ᠡᠳᠦᠷ᠎ᠲᠦ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ᠎ᠪᠡᠷ ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠳᠦ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠣᠷᠣᠨ᠎ᠠ᠃ ᠲᠠ ᠬᠡᠳᠦᠢ ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ᠎ᠲᠠᠢ᠎ᠶᠢ ᠬᠡᠵᠢᠶᠡ ᠴᠤ ᠠᠰᠠᠭᠤᠬᠤ ᠦᠭᠡᠢ᠂ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "ᠦᠨ᠎ᠡ ᠠᠪᠬᠤ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠬᠠᠨᠰᠢ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ 《ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ》 ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠦᠬᠦ ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠬᠠᠨᠰᠢ᠎ᠲᠠᠢ ᠹᠠᠢᠯ᠎ᠢ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠶᠡᠷᠦ᠎ᠳᠦ᠎ᠪᠡᠨ ᠡᠳᠦᠷ᠎ᠲᠦ ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ ᠪᠠᠭᠤᠯᠭᠠᠨ᠎ᠠ᠃ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠳᠦ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠣᠷᠣᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "ᠬᠠᠩᠰᠢ ᠠᠪᠬᠤ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ 《ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠪᠤᠶᠤ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠦᠨ᠎ᠡ᠎ᠶᠢ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃ ᠬᠡᠳᠦᠨ ᠮᠢᠨᠦ᠋ᠲ ᠲᠤᠲᠤᠮ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ᠎ᠪᠡᠷ ᠨᠢᠭᠡ ᠤᠳᠠᠭ᠎ᠠ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠳᠦ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠵᠣᠭᠣᠰ᠎ᠤᠨ ᠲᠡᠮᠳᠡᠭ ᠣᠷᠣᠨ᠎ᠠ᠃"
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Alpha Vantage ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠠᠪᠬᠤ"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠭᠠᠳᠠᠭ ᠪᠤᠶᠤ ᠬᠠᠢᠭᠰᠠᠨ ᠲᠡᠮᠳᠡᠭ᠂ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠪᠠ IP ᠬᠠᠶᠢᠭ᠎ᠢ Alpha Vantage᠎ᠶᠢᠨ {host} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠲᠠᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠲᠡᠯ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ Alpha Vantage ᠬᠠᠩᠭᠠᠨ᠎ᠠ"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "ᠨᠡᠭᠡᠭᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠦᠨ᠎ᠡ"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "ᠬᠠᠮᠤᠭ ᠥᠨᠳᠥᠷ"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "ᠬᠠᠮᠤᠭ ᠳᠣᠣᠷ᠎ᠠ"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠬᠠᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠦᠨ᠎ᠡ"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "ᠠᠷᠢᠯᠵᠢᠶ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "{day} ᠡᠳᠦᠷ᠎ᠡᠴᠡ ᠬᠣᠢᠰᠢ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠭᠠᠳᠠᠭ ᠪᠤᠶᠤ ᠬᠠᠢᠭᠰᠠᠨ ᠵᠣᠭᠣᠰ ᠪᠠ IP ᠬᠠᠶᠢᠭ᠎ᠢ CoinGecko᠎ᠶᠢᠨ {host} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠲᠠᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠲᠡᠯ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ CoinGecko ᠬᠠᠩᠭᠠᠨ᠎ᠠ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "24 ᠴᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠤᠭ ᠥᠨᠳᠥᠷ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "24 ᠴᠠᠭ᠎ᠤᠨ ᠬᠠᠮᠤᠭ ᠳᠣᠣᠷ᠎ᠠ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "24 ᠴᠠᠭ᠎ᠤᠨ ᠠᠷᠢᠯᠵᠢᠶ᠎ᠠ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "ᠵᠠᠬ᠎ᠠ ᠵᠡᠭᠡᠯᠢ᠎ᠶᠢᠨ ᠦᠨᠡᠯᠡᠯᠲᠡ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "ᠲᠡᠦᠬᠡᠨ ᠳᠡᠭᠡᠳᠦ ᠦᠨ᠎ᠡ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "ᠧᠦ᠋ᠷᠣ᠋"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "Hong Kong ᠳ᠋ᠣᠯᠯᠠᠷ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr ""
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "ᠢᠨᠳ᠋ᠣᠨᠧᠽᠢ᠎ᠶᠢᠨ ᠷᠦᠫᠢ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "ᠢᠽᠷᠠᠧᠯ᠎ᠤᠨ ᠱᠧᠺᠧᠯ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "ᠢᠰᠯᠠᠨᠳ᠋᠎ᠤᠨ ᠺᠷᠣᠨᠠ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "ᠮᠠᠯᠠᠢᠽᠢ᠎ᠶᠢᠨ ᠷᠢᠩᠭᠢᠲ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠧᠯᠠᠨᠳᠢᠶ᠎ᠠ᠎ᠶᠢᠨ ᠳ᠋ᠣᠯᠯᠠᠷ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "ᠹᠢᠯᠢᠫᠢᠨ᠎ᠦ ᠫᠧᠰᠣ᠋"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "ᠷᠣᠮᠠᠨᠢᠶ᠎ᠠ᠎ᠶᠢᠨ ᠯᠧᠢ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "ᠰᠢᠩᠭᠠᠫᠦᠷ᠎ᠦᠨ ᠳ᠋ᠣᠯᠯᠠᠷ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "ᠲᠠᠢᠯᠠᠨᠳ᠋᠎ᠤᠨ ᠪᠠᠲ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "ᠲᠦᠷᠺ᠎ᠦᠨ ᠯᠢᠷᠠ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "ᠡᠮᠦᠨᠡᠲᠦ ᠠᠹᠷᠢᠺᠠ᠎ᠶᠢᠨ ᠷᠠᠨᠳ᠋"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} → {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "ᠧᠦ᠋ᠷᠣᠫᠠ᠎ᠶᠢᠨ ᠲᠥᠪ ᠪᠠᠩᠺ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "ᠲᠠᠨ᠎ᠤ IP ᠬᠠᠶᠢᠭ᠎ᠢ ᠧᠦ᠋ᠷᠣᠫᠠ᠎ᠶᠢᠨ ᠲᠥᠪ ᠪᠠᠩᠺ᠎ᠤᠨ {host} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠲᠠ ᠶᠠᠮᠠᠷ ᠵᠣᠭᠣᠰ ᠳᠠᠭᠠᠳᠠᠭ᠎ᠢ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠲᠠᠨ᠎ᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠲᠡᠯ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "ᠡᠬᠢ ᠰᠤᠷᠪᠤᠯᠵᠢ᠄ ᠧᠦ᠋ᠷᠣᠫᠠ᠎ᠶᠢᠨ ᠲᠥᠪ ᠪᠠᠩᠺ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "ᠤᠷᠪᠠᠭᠤ ᠬᠠᠩᠰᠢ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "90 ᠡᠳᠦᠷ᠎ᠦᠨ ᠬᠠᠮᠤᠭ ᠥᠨᠳᠥᠷ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "90 ᠡᠳᠦᠷ᠎ᠦᠨ ᠬᠠᠮᠤᠭ ᠳᠣᠣᠷ᠎ᠠ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠬᠠᠩᠰᠢ"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "《ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠲᠡᠮᠳᠡᠭ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr ""
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr ""
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number} ᠰᠠᠶ᠎ᠠ"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "ᠰᠢᠨᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠄ {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "{day} ᠡᠳᠦᠷ᠎ᠦᠨ ᠬᠠᠭᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠦᠨ᠎ᠡ"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "{day} ᠡᠳᠦᠷ᠎ᠦᠨ ᠬᠠᠨᠰᠢ"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "{label} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} ᠣᠳᠣ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "ᠲᠠ {label} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠥᠨᠥᠳᠥᠷ᠎ᠦᠨ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷ᠎ᠲᠤ ᠬᠦᠷᠦᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} ᠲᠠᠨ᠎ᠤ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} ᠬᠦᠰᠡᠯᠲᠡ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠡᠨᠡ ᠲᠡᠮᠳᠡᠭ᠎ᠦᠨ ᠦᠨ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label} ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠢᠯᠡᠭᠡᠪᠡ᠃"

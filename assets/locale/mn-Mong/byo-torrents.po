@@ -1,0 +1,520 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "ᠣᠳᠣ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "Tracker᠎ᠡᠴᠡ ᠨᠡᠩ ᠣᠯᠠᠨ ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯ"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "ᠬᠠᠮᠤᠭ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "ᠬᠠᠮᠤᠭ ᠳᠣᠣᠷ᠎ᠠ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ"
+
+#. Computers of others that share the same torrent
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "Tracker"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ {down} · ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠹᠠᠢᠯ ᠪᠤᠶᠤ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠹᠠᠢᠯ ᠪᠤᠶᠤ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃ ᠡᠰᠡᠪᠡᠯ ᠹᠠᠢᠯ᠎ᠢ ᠡᠨᠳᠡ ᠴᠢᠷᠴᠦ ᠲᠠᠯᠪᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠦᠭᠡᠢ"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "Transmission ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠹᠠᠢᠯ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "{count} ᠹᠠᠢᠯ᠎ᠠᠴᠠ {number}᠂ {size}"
+msgstr[1] "{count} ᠹᠠᠢᠯ᠎ᠠᠴᠠ {number}᠂ {size}"
+
+#: apps/torrents/src/draw.rs
+msgctxt "bytes"
+msgid "Downloaded"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ"
+
+#. A label before how much was sent to others
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}᠂ ᠬᠠᠷᠢᠴᠠᠭ᠎ᠠ {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ {down}᠂ ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "{connected} ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ᠂ {sending} ᠢᠯᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠂ {receiving} ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{size} / {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "ᠲᠡᠢᠮᠦ᠂ ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠡᠭᠦᠨ᠎ᠦ Tracker᠎ᠢᠶᠡᠷ ᠣᠯᠤᠨ᠎ᠠ"
+
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
+#: apps/torrents/src/draw.rs
+msgctxt "torrent"
+msgid "Private"
+msgstr "ᠬᠤᠪᠢ᠎ᠶᠢᠨ"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "ᠲᠠᠢᠯᠪᠤᠷᠢ"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "{count} ᠬᠡᠰᠡᠭ᠂ ᠲᠤᠰ ᠪᠦᠷᠢ {size}"
+msgstr[1] "{count} ᠬᠡᠰᠡᠭ᠂ ᠲᠤᠰ ᠪᠦᠷᠢ {size}"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠫᠷᠣᠭᠷᠠᠮ"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠬᠤᠪᠢ"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "ᠡᠨᠡ ᠲᠣᠷᠷᠧᠨᠲ᠎ᠳᠦ Tracker ᠦᠭᠡᠢ᠃ ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠢ ᠪᠤᠰᠤᠳ ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠢᠶᠡᠷ ᠳᠠᠮᠵᠢᠭᠤᠯᠤᠨ ᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "ᠣᠳᠣ ᠪᠣᠯᠠᠲᠠᠯ᠎ᠠ ᠮᠡᠳᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "ᠪᠦᠷᠢᠨ᠄ {seeds} · ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠄ {others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{progress} / {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "Tracker᠄ {names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "ᠬᠡᠮᠵᠢᠶ᠎ᠡ ᠪᠠ ᠹᠠᠢᠯ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠪᠤᠰᠤᠳ ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠦᠵᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠠ ᠹᠠᠢᠯ ᠰᠣᠩᠭᠣᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠪᠤᠶᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ IP ᠬᠠᠶᠢᠭ᠎ᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠪᠤᠶᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ IP ᠬᠠᠶᠢᠭ᠎ᠢ ᠦᠵᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "ᠳᠠᠷᠤᠢ ᠡᠬᠢᠯᠡᠬᠦ"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission ᠬᠠᠷᠠᠬᠠᠨ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠬᠢᠯᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠲᠣᠷᠷᠧᠨᠲ᠎ᠢ ᠨᠡᠮᠡᠨ᠎ᠡ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "ᠡᠨᠡ ᠲᠣᠷᠷᠧᠨᠲ᠎ᠢ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "ᠡᠨᠡ ᠨᠢ Magnet ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠢᠰᠢ᠃ Magnet ᠬᠣᠯᠪᠣᠭᠠᠰᠤ 《magnet:》 ᠭᠡᠵᠦ ᠡᠬᠢᠯᠡᠳᠡᠭ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "《magnet:》 ᠭᠡᠵᠦ ᠡᠬᠢᠯᠡᠭᠰᠡᠨ ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃ ᠲᠣᠷᠷᠧᠨᠲ ᠹᠠᠢᠯ ᠨᠡᠮᠡᠬᠦ ᠪᠣᠯ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠪᠠᠭᠤᠯᠭᠠᠭᠠᠷᠠᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠡᠨᠳᠡ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ᠎ᠢ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠬᠦ"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "ᠰᠢᠯᠲᠠᠭᠠᠨ᠎ᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "Transmission᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "《{name}》 ᠵᠣᠭᠰᠣᠭᠠᠭᠳᠠᠪᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠭᠠᠳᠠᠨ᠎ᠠ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "《{path}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠎ᠳᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "《{name}》 ᠨᠢᠭᠡᠨᠲᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ᠎ᠦᠨ ᠪᠤᠷᠤᠭᠤ"
+
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "{count} ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠡᠴᠡ"
+msgstr[1] "{count} ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠡᠴᠡ"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "ᠨᠢᠭᠡ ᠳᠣᠷ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠲᠣᠷᠷᠧᠨᠲ ᠨᠡᠮᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "ᠡᠨᠡ ᠨᠢ Magnet ᠬᠣᠯᠪᠣᠭᠠᠰᠤ ᠪᠢᠰᠢ᠃"
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "ᠪᠠᠢᠴᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠂ {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ᠂ {size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ᠂ {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "ᠦᠷ᠎ᠡ ᠲᠠᠷᠬᠠᠭᠠᠬᠤ᠎ᠶᠢ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯ᠎ᠳᠤ ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "ᠦᠷ᠎ᠡ ᠲᠠᠷᠬᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠬᠠᠷᠢᠴᠠᠭ᠎ᠠ {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "{count} ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠦᠷ᠎ᠡ ᠲᠠᠷᠬᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠂ {speed}"
+msgstr[1] "{count} ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠦᠷ᠎ᠡ ᠲᠠᠷᠬᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠂ {speed}"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "{count} ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠡᠴᠡ ᠹᠠᠢᠯ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+msgstr[1] "{count} ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠡᠴᠡ ᠹᠠᠢᠯ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ ᠦᠭᠡᠢ"
+
+#: apps/torrents/src/model.rs
+msgctxt "state"
+msgid "Downloading"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. The state of a torrent that is complete and uploaded to others
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "ᠦᠷ᠎ᠡ ᠲᠠᠷᠬᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/torrents/src/model.rs
+msgctxt "torrent"
+msgid "Completed"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#. Torrents that have failed
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "ᠪᠤᠷᠤᠭᠤ᠎ᠲᠠᠢ"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size}/ᠰ"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠄ {error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission ᠪᠤᠷᠤᠭᠤ ᠮᠡᠳᠡᠭᠳᠡᠪᠡ᠄ {number}᠃"
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ ᠦᠭᠡᠢ"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 KB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠬᠠᠭᠠᠰ"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "ᠠᠳᠠᠯᠢ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "2 ᠳᠠᠬᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "5 ᠳᠠᠬᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠯᠲᠠ ᠳᠠᠭᠤᠰᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠮᠡᠳᠡᠭᠳᠡᠬᠦ"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠳᠡᠭᠡᠳᠦ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ ᠳᠡᠭᠡᠳᠦ ᠬᠤᠷᠳᠤᠴᠠ"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠦᠷ᠎ᠡ ᠲᠠᠷᠬᠠᠭᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠲᠡᠢ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠪᠠᠯ"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "ᠵᠡᠷᠭᠡ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "ᠵᠡᠷᠭᠡ ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "ᠦᠵᠦᠭᠦᠷ᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "ᠳᠠᠮᠵᠢᠭᠤᠯᠤᠯᠲᠠ᠎ᠶᠢ ᠬᠤᠷᠳᠤᠳᠬᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠠᠮ ᠴᠢᠭᠯᠡᠭᠦᠯᠦᠭᠴᠢ᠎ᠡᠴᠡ ᠢᠷᠡᠵᠦ ᠪᠤᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢ ᠬᠦᠰᠡᠨ᠎ᠡ"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "Tracker ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ ᠬᠠᠢᠬᠤ"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "DHT ᠵᠡᠷᠭᠡ ᠠᠷᠭ᠎ᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃ ᠣᠯᠠᠩᠬᠢ Magnet ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠯ ᠱᠠᠭᠠᠷᠳᠠᠬᠤ"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠎ᠶᠢᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ BitTorrent᠎ᠢ ᠤᠳᠠᠭᠠᠰᠢᠷᠠᠭᠤᠯᠳᠠᠭ ᠪᠣᠯ ᠲᠤᠰᠠᠯᠠᠨ᠎ᠠ᠃ ᠪᠤᠰᠤᠳ ᠬᠠᠨᠢ ᠦᠵᠦᠭᠦᠷ᠎ᠡᠴᠡ ᠶᠠᠭᠤ ᠴᠤ ᠨᠢᠭᠤᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "《{name}》 ᠪᠣᠯ ᠲᠣᠷᠷᠧᠨᠲ ᠪᠢᠰᠢ᠃"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "《{name}》 ᠪᠣᠯ ᠲᠣᠷᠷᠧᠨᠲ ᠪᠢᠰᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠣᠷᠷᠧᠨᠲ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠭᠠᠳᠠᠨ᠎ᠠ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "《{name}》 ᠵᠥᠪᠬᠡᠨ BitTorrent v2 ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ᠃ Transmission ᠡᠭᠦᠨ᠎ᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ {number}"

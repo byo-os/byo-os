@@ -65,6 +65,18 @@ impl Test {
     }
 }
 
+#[test]
+fn apps_hear_how_people_write() {
+    let mut t = Test::new();
+    let out = t.open("a", "width=400 height=300");
+    assert!(!out.contains("direction="), "{out}");
+    let out = t.send("+appearance settings:a direction=vertical");
+    has(&out, "!configure");
+    has(&out, "direction=vertical");
+    let out = t.send("@appearance settings:a color-scheme=dark");
+    assert!(!out.contains("direction="), "{out}");
+}
+
 #[track_caller]
 fn has(out: &str, part: &str) {
     assert!(out.contains(part), "no {part:?} in {out}");

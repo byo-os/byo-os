@@ -11,9 +11,12 @@
 use std::collections::HashMap;
 
 use bevy::prelude::*;
+use bevy::text::Writing;
 use bevy::window::RequestRedraw;
+use byo::protocol::Prop;
 use byo::screens;
 
+use super::vertical::Part;
 use crate::id_map::IdMap;
 use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
@@ -58,6 +61,10 @@ pub struct Around {
     /// The accent color of those that have one of their own
     pub accent: Option<[u8; 3]>,
     direction: Direction,
+    flow: Flow,
+    /// What is in it is turned, but not what it is in, or the other way around. Where it is and how large is about what is
+    /// around it.
+    is_edge: bool,
 }
 
 /// Where lines and rows begin. Only what has `dir-auto` is turned around with the language, as whoever draws it has to
@@ -69,6 +76,73 @@ enum Direction {
     Rtl,
     /// That of the language
     Auto,
+}
+
+/// How what is in something is written. Either all is turned, as in an interface for Mongolian, or only what CSS turns with
+/// `writing-mode`: lines, rows, and the sides that are called after where lines begin. Only what has `flow-auto` is turned with the
+/// language. See `vertical.rs`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+enum Flow {
+    #[default]
+    Usual,
+    /// The same, and what has `flow-auto` in it stays so, too: code, maps, a calculator
+    Horizontal,
+    Turned,
+    /// That of the language
+    Auto,
+    /// `writing-mode`
+    Written(Writing),
+    /// As it was without `writing-mode`, for what isn't part of the text, such as a scroll bar
+    Unwritten,
+}
+
+/// What events say about the lines of what they are about, as places in it are read along those
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Lines {
+    /// They begin at the right.
+    pub is_rtl: bool,
+    pub writing: Writing,
+    /// Everything is turned, not only what is written.
+    pub is_turned: bool,
+}
+
+impl Lines {
+    /// `rtl`, or `writing`, and `turned` with that
+    pub fn props(self) -> impl Iterator<Item = Prop> {
+        let writing = match self.writing {
+            Writing::Horizontal => self.is_rtl.then(|| Prop::flag("rtl")),
+            Writing::VerticalRl => Some(Prop::val("writing", "vertical-rl")),
+            Writing::VerticalLr => Some(Prop::val("writing", "vertical-lr")),
+        };
+        let turned = self.is_turned.then(|| Prop::flag("turned"));
+        writing.into_iter().chain(turned)
+    }
+}
+
+/// What a view says about that
+fn flow(props: &ViewProps) -> Option<Flow> {
+    if let Some(mode) = &props.writing_mode {
+        return Some(written(mode.to_bevy()));
+    }
+    let mut classes = props.class.as_deref()?.split_whitespace().rev();
+    // The last one counts.
+    classes.find_map(|class| match class {
+        "flow-horizontal" => Some(Flow::Horizontal),
+        "flow-normal" | "writing-horizontal" => Some(Flow::Usual),
+        "flow-vertical" => Some(Flow::Turned),
+        "flow-auto" => Some(Flow::Auto),
+        "writing-none" => Some(Flow::Unwritten),
+        "writing-vertical-rl" => Some(Flow::Written(Writing::VerticalRl)),
+        "writing-vertical-lr" => Some(Flow::Written(Writing::VerticalLr)),
+        _ => None,
+    })
+}
+
+fn written(writing: Writing) -> Flow {
+    match writing {
+        Writing::Horizontal => Flow::Usual,
+        vertical => Flow::Written(vertical),
+    }
 }
 
 /// What the classes of a view say about it
@@ -96,6 +170,8 @@ impl Around {
         is_phone: None,
         accent: None,
         direction: Direction::Ltr,
+        flow: Flow::Usual,
+        is_edge: false,
     };
 
     fn of(width: f32) -> Self {
@@ -105,11 +181,57 @@ impl Around {
             is_phone: None,
             accent: None,
             direction: Direction::Ltr,
+            flow: Flow::Usual,
+            is_edge: false,
         }
+    }
+
+    /// Whether everything is turned, as with `flow-vertical`
+    pub fn is_turned(self) -> bool {
+        match self.flow {
+            Flow::Usual | Flow::Horizontal | Flow::Unwritten | Flow::Written(_) => false,
+            Flow::Turned => true,
+            Flow::Auto => super::theme::current().is_vertical,
+        }
+    }
+
+    /// What of the view itself is turned
+    pub fn turned(self) -> Option<Part> {
+        match (self.is_turned(), self.is_edge) {
+            (true, false) => Some(Part::All),
+            (true, true) => Some(Part::Inside),
+            (false, true) => Some(Part::Outside),
+            (false, false) => None,
+        }
+    }
+
+    /// Where lines go, and where the next one is
+    pub fn writing(self) -> Writing {
+        match self.flow {
+            Flow::Written(writing) => writing,
+            _ if self.is_turned() => Writing::VerticalLr,
+            _ => Writing::Horizontal,
+        }
+    }
+
+    pub fn lines(self) -> Lines {
+        Lines {
+            is_rtl: self.is_rtl(),
+            writing: self.writing(),
+            is_turned: self.is_turned(),
+        }
+    }
+
+    /// Whether the first thing is at the right, and what is scrolled begins there: either lines begin there, or the first one is there
+    pub fn is_from_right(self) -> bool {
+        self.is_rtl() || self.writing() == Writing::VerticalRl
     }
 
     /// Whether rows begin at the right
     pub fn is_rtl(self) -> bool {
+        if self.writing().is_vertical() {
+            return false;
+        }
         match self.direction {
             Direction::Ltr => false,
             Direction::Rtl => true,
@@ -215,6 +337,26 @@ impl Breakpoints {
             });
         }
         around.direction = direction(props).unwrap_or(around.direction);
+        let was_turned = around.is_turned();
+        around.flow = match flow(props) {
+            // What someone has written in another way stays so.
+            Some(Flow::Auto) if matches!(around.flow, Flow::Horizontal | Flow::Written(_)) => {
+                around.flow
+            }
+            Some(Flow::Unwritten) => match around.flow {
+                Flow::Written(writing) => {
+                    // What is scrolled still begins at the right.
+                    if writing == Writing::VerticalRl {
+                        around.direction = Direction::Rtl;
+                    }
+                    Flow::Usual
+                }
+                flow => flow,
+            },
+            Some(flow) => flow,
+            None => around.flow,
+        };
+        around.is_edge = around.is_turned() != was_turned;
         let Some(device) = props.device.as_deref().filter(|d| screens::is_device(d)) else {
             return around;
         };
@@ -226,6 +368,10 @@ impl Breakpoints {
     }
 
     fn inside(&self, entity: Entity, props: &ViewProps, around: Around) -> Around {
+        let around = Around {
+            is_edge: false,
+            ..around
+        };
         let kind = kind(props);
         let own = self.measured.get(&entity).copied();
         let mut inside = around;
@@ -235,6 +381,7 @@ impl Breakpoints {
             inside.is_phone = around.is_phone;
             inside.accent = around.accent;
             inside.direction = around.direction;
+            inside.flow = around.flow;
         } else if kind.is_container {
             inside.container = own.unwrap_or(around).container;
         }
@@ -269,7 +416,12 @@ pub fn measure(
         if node.size.x <= 0.0 {
             continue;
         }
-        let new = Around::of(node.size.x * node.inverse_scale_factor);
+        // Rows need height if they go from top to bottom.
+        let size = match props.around.writing().is_vertical() {
+            true => node.size.y,
+            false => node.size.x,
+        };
+        let new = Around::of(size * node.inverse_scale_factor);
         if breakpoints.measured.insert(entity, new) != Some(new) {
             breakpoints.changed.push(entity);
             redraw.write(RequestRedraw);
@@ -343,6 +495,7 @@ pub fn inherit(
                     around.is_phone = found.is_phone;
                     around.accent = found.accent;
                     around.direction = found.direction;
+                    around.flow = found.flow;
                 }
                 around
             })
@@ -385,6 +538,26 @@ fn children_of<'a>(
 ) -> impl Iterator<Item = Entity> + 'a {
     children.get(entity).into_iter().flat_map(|c| c.iter())
 }
+
+#[cfg(test)]
+pub const VERTICAL: Around = Around {
+    flow: Flow::Turned,
+    ..Around::NOTHING
+};
+
+/// Horizontal in something that is turned
+#[cfg(test)]
+pub const HORIZONTAL: Around = Around {
+    flow: Flow::Horizontal,
+    is_edge: true,
+    ..Around::NOTHING
+};
+
+#[cfg(test)]
+pub const EDGE: Around = Around {
+    is_edge: true,
+    ..VERTICAL
+};
 
 #[cfg(test)]
 pub const RTL: Around = Around {

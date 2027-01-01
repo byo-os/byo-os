@@ -1,0 +1,207 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "ᠲᠠ {name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ 《ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ {name} ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠳᠦ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} ᠭᠡᠷ᠎ᠡ᠎ᠶᠢᠨ ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ᠃"
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} ᠡᠭᠦᠨ᠎ᠢ ᠬᠢᠬᠦ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} ᠳᠠᠭᠤᠰᠬᠤ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠵᠣᠭᠰᠣᠪᠠ᠃"
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠵᠣᠭᠰᠣᠪᠠ᠃"
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name} ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠳᠠᠭᠠᠨ ᠴᠠᠭ ᠬᠡᠷᠡᠭᠯᠡᠪᠡ᠃"
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "ᠬᠣᠢᠨ᠎ᠠ᠎ᠨᠢ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠪᠡᠨ ᠲᠠᠢᠯᠪᠤᠷᠢᠯᠠᠭᠠᠷᠠᠢ"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. The verb: has mistakes in a text corrected
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ᠎ᠶᠢ ᠵᠠᠰᠠᠬᠤ"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "ᠳᠠᠬᠢᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "ᠲᠣᠪᠴᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "ᠨᠠᠢᠷᠰᠠᠭ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "ᠠᠯᠪᠠᠨ ᠶᠣᠰᠣᠲᠠᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "ᠬᠤᠷᠢᠶᠠᠩᠭᠤᠢᠯᠠᠬᠤ"
+
+#: services/assistant/src/prompts.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠪᠡᠨ ᠲᠠᠢᠯᠪᠤᠷᠢᠯᠠᠬᠤ"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "ᠡᠨᠡ ᠵᠠᠭᠪᠤᠷ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠢᠰᠢ᠂ Ollama᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ (ollama.com) ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ {name} ᠢᠯᠡᠭᠡᠳᠡᠭ᠃ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠳᠠᠩᠰᠠ ᠨᠢ {company} ᠳᠠᠬᠢ ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠂ ᠪᠤᠶᠤ ᠲᠡᠨᠳᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠳᠠᠩᠰᠠ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ {name} ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠳᠤ ᠢᠯᠡᠭᠡᠳᠡᠭ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ᠃ ᠭᠡᠪᠡᠴᠦ ᠵᠠᠭᠪᠤᠷ ᠪᠠ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠠᠴᠠ ᠪᠣᠯᠵᠤ ᠲᠧᠺᠰᠲ᠎ᠢ ᠪᠤᠰᠤᠳ ᠺᠣᠮᠫᠠᠨᠢ᠎ᠳᠤ ᠢᠯᠡᠭᠡᠵᠦ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠴᠥᠷᠬᠡᠯᠡᠯᠲᠡ᠎ᠪᠡᠷ ᠢᠯᠡᠭᠡᠳᠡᠭ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠢᠯᠡᠭᠡᠳᠡᠭ ᠲᠤᠯᠠ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠬᠢ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠂ ᠪᠤᠶᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠨᠢ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ {name} ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠵᠠᠭᠪᠤᠷ ᠦᠭᠡᠢ᠃ ᠤᠷᠢᠳᠠᠪᠠᠷ {name} ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠨᠢᠭᠡ ᠵᠠᠭᠪᠤᠷ ᠪᠠᠭᠤᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "《{wanted}》 ᠭᠡᠬᠦ ᠵᠠᠭᠪᠤᠷ {name} ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠳᠤ ᠥᠭᠡᠷ᠎ᠡ ᠵᠠᠭᠪᠤᠷ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠠᠴᠠ ᠨᠢ ᠪᠣᠯᠵᠤ ᠲᠧᠺᠰᠲ᠎ᠢ ᠪᠤᠰᠤᠳ ᠺᠣᠮᠫᠠᠨᠢ᠎ᠳᠤ ᠢᠯᠡᠭᠡᠵᠦ ᠮᠠᠭᠠᠳ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠳᠠᠭ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠵᠠᠭᠪᠤᠷ ᠦᠭᠡᠢ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ {name} ᠳᠡᠭᠡᠷ᠎ᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠳᠤ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ ᠨᠢ᠄ {name}᠃"
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠱᠠᠭᠠᠷᠳᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠷᠠᠬᠠᠨ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠬᠠᠷᠢᠭᠤᠯᠪᠠ᠂ ᠪᠠᠢᠳᠠᠯ᠄ {status}᠃"
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "ᠡᠭᠦᠨ᠎ᠳᠦ curl ᠬᠡᠷᠡᠭᠲᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠲᠧᠺᠰᠲ᠎ᠢ {name} ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠨ᠎ᠠ᠃"
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "ᠢᠩᠭᠢᠪᠡᠯ ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢᠨ ᠠᠯᠢ ᠨᠢᠭᠡ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠠᠰᠠ ᠲᠧᠺᠰᠲ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ ᠲᠠᠨ᠎ᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠲᠧᠺᠰᠲ᠎ᠢ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠶᠠᠭᠤ ᠴᠤ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠣᠯ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠪᠦᠬᠦ ᠲᠧᠺᠰᠲ᠎ᠢ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠴᠢ᠄ {name}᠃"
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠪᠤᠶᠤ ᠶᠠᠮᠠᠷ ᠨᠢᠭᠡ ᠵᠦᠢᠯ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠧᠺᠰᠲ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ ᠪᠣᠯ Ollama, LM Studio ᠵᠡᠷᠭᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠵᠠᠭᠪᠤᠷ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "{name} ᠬᠠᠩᠭᠠᠭᠴᠢ᠎ᠳᠤ ᠲᠧᠺᠰᠲ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠦ?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "ᠲᠧᠺᠰᠲ ᠢᠯᠡᠭᠡᠬᠦ"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ {name} ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"

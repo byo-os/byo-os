@@ -249,12 +249,15 @@ fn process_scroll_messages(
     mut messages: MessageReader<ScrollMessage>,
     id_map: Res<IdMap>,
     mut scroll_query: Query<(&mut ScrollPosition, &Node)>,
+    views: Query<&ViewProps>,
     mut physics: ResMut<ScrollPhysics>,
     subs_query: Query<&EventSubscriptions>,
     mut pending: ResMut<PendingScrollEvents>,
     mut redraw: MessageWriter<bevy::window::RequestRedraw>,
 ) {
     let mut any = false;
+    // Whoever scrolls something that is turned needn't know about it. Another compositor says what it has on its screen.
+    let is_turned = |entity| views.get(entity).is_ok_and(|v| v.around.is_turned());
 
     for msg in messages.read() {
         let (entity, sx, sy, external, overflow_x, overflow_y) = match msg {
@@ -273,6 +276,10 @@ fn process_scroll_messages(
                 let Ok((sp, _)) = scroll_query.get(entity) else {
                     continue;
                 };
+                let (x, y) = match is_turned(entity) && !external {
+                    true => (y, x),
+                    false => (x, y),
+                };
                 (
                     entity,
                     x.unwrap_or(sp.x),
@@ -289,6 +296,10 @@ fn process_scroll_messages(
                 let entity = resolve_scroll_entity(entity, target, &id_map, &subs_query);
                 let Ok((sp, _)) = scroll_query.get(entity) else {
                     continue;
+                };
+                let (dx, dy) = match is_turned(entity) {
+                    true => (dy, dx),
+                    false => (dx, dy),
                 };
                 (entity, sp.x + dx, sp.y + dy, false, None, None)
             }
@@ -367,7 +378,7 @@ fn finish_scroll_messages(
             continue;
         };
         if scroll.notify {
-            let props = [
+            let all = [
                 ("scroll-x", wanted.x as f64),
                 ("scroll-y", wanted.y as f64),
                 ("content-width", cw),
@@ -375,10 +386,12 @@ fn finish_scroll_messages(
                 ("viewport-width", vw),
                 ("viewport-height", vh),
             ];
+            let mut said: Vec<_> = all.map(|(k, v)| Prop::val(k, format!("{v:.1}"))).into();
+            said.extend(props.map_or_default(|p| p.around.lines()).props());
             engine.send(EngineInput::Direct {
                 kind: EventKind::Scroll,
                 id: byo_id.to_owned(),
-                props: props.map(|(k, v)| Prop::val(k, format!("{v:.1}"))).into(),
+                props: said,
             });
         }
     }

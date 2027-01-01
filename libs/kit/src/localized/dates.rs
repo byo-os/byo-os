@@ -5,7 +5,7 @@ use std::fmt::Write;
 use jiff::fmt::strtime::BrokenDownTime;
 
 use super::cldr::{LANGUAGES, USUAL};
-use super::closest;
+use super::{closest, mongolian};
 
 /// What CLDR says about a language. Everything about months begins with January, and about days with Monday.
 pub struct Language {
@@ -39,11 +39,14 @@ pub struct Language {
     pub signs: &'static [(&'static str, &'static str)],
 }
 
+fn all() -> impl Iterator<Item = &'static Language> + Clone {
+    LANGUAGES.iter().chain(&mongolian::LANGUAGES)
+}
+
 /// The one that fits best, or that of English
 pub fn language(code: &str) -> &'static Language {
-    let found = closest(code, LANGUAGES.iter().map(|l| l.code)).unwrap_or("en");
-    let is = |l: &&Language| l.code == found;
-    LANGUAGES.iter().find(is).expect("English is there")
+    let found = closest(code, all().map(|l| l.code)).unwrap_or("en");
+    all().find(|l| l.code == found).expect("English is there")
 }
 
 impl Language {
@@ -182,12 +185,19 @@ mod tests {
         assert_eq!(of("he", "%A, %-d %B"), "יום ראשון, 27 בדצמבר");
         assert_eq!(of("fr", "%a, %-d %b"), "dim. 27 déc.");
         // As in the menu bar
-        let usual = "%a %-d %b  %H:%M";
-        assert_eq!(of("ja", usual), "12月27日(日)  14:05");
-        assert_eq!(of("zh-Hans", usual), "12月27日周日  14:05");
-        assert_eq!(of("ko", usual), "12월 27일 (일)  14:05");
-        assert_eq!(of("de", usual), "So., 27. Dez.  14:05");
+        let bar = "%a %-d %b  %H:%M";
+        assert_eq!(of("ja", bar), "12月27日(日)  14:05");
+        assert_eq!(of("zh-Hans", bar), "12月27日周日  14:05");
+        assert_eq!(of("ko", bar), "12월 27일 (일)  14:05");
+        assert_eq!(of("de", bar), "So., 27. Dez.  14:05");
         assert_eq!(of("nl-BE", "%A"), "zondag");
+        // Not those in Cyrillic
+        let day = "2026 ᠣᠨ\u{180e}ᠤ 12 ᠰᠠᠷ\u{180e}ᠠ\u{180e}ᠶᠢᠨ 27";
+        assert_eq!(of("mn-Mong-CN", usual), day);
+        let day = "12 ᠰᠠᠷ\u{180e}ᠠ\u{180e}ᠶᠢᠨ 27᠂ ᠭᠠᠷᠠᠭ\u{180e}ᠤᠨ ᠡᠳᠦᠷ  14:05";
+        assert_eq!(of("mn-Mong", bar), day);
+        assert_eq!(of("mn-Mong", "%A"), "ᠭᠠᠷᠠᠭ\u{180e}ᠤᠨ ᠡᠳᠦᠷ");
+        assert_eq!(of("mn-Mong-MN", "%A"), "ᠨᠢᠮ\u{180e}ᠠ");
         assert_eq!(of("xx", "%-d %b"), "Dec 27");
     }
 
@@ -204,7 +214,7 @@ mod tests {
 
     #[test]
     fn all_are_complete() {
-        for l in &LANGUAGES {
+        for l in all() {
             for months in [l.months, l.short_months, l.lone_months, l.lone_short_months] {
                 assert_eq!(months.len(), 12, "{}", l.code);
             }

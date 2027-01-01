@@ -12,6 +12,9 @@ dir=${1:-$(dirname "$0")/noto}
 fonts=https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl
 # A release, as commits of theirs can be gone later
 emoji=https://raw.githubusercontent.com/googlefonts/noto-emoji/v2.051/fonts
+# The one that Google Fonts has of version 3.100 and later joins letters wrongly, as rules were lost when Latin letters
+# were added to it. This is the same version without those. See VERTICAL.md of the compositor.
+noto=https://raw.githubusercontent.com/notofonts/notofonts.github.io/noto-monthly-release-2027.01.01/fonts
 
 if command -v sha256sum >/dev/null; then sum=sha256sum; else sum="shasum -a 256"; fi
 mkdir -p "$dir"
@@ -25,6 +28,7 @@ while read -r hash name url; do
   echo "$name"
   case $url in
     emoji/*) url=$emoji/${url#emoji/} ;;
+    noto/*) url=$noto/${url#noto/} ;;
     *) url=$fonts/$url ;;
   esac
   # The others don't have to wait until this one can be had again.
@@ -55,6 +59,7 @@ f37a8431a0c5d5ed2f81a767417546aca576a81fb7eff9c924d46aecf828f2ca NotoSansKhmer.t
 9608b94603a82d09a8038946f9775242f99e3b3459b7f1e4d5b335b578cd7ab3 NotoSansLao.ttf notosanslao/NotoSansLao%5Bwdth,wght%5D.ttf
 312e0e7c3cc15fa09eb42a8f749eeb246b593ed420e3c81aafe8d910c3a6fb56 NotoSansMalayalam.ttf notosansmalayalam/NotoSansMalayalam%5Bwdth,wght%5D.ttf
 3f495fe933c06786e4d5f6d86b8ee70b6753a68ee3b9d87528726de0f6e2c47d NotoSansMath.ttf notosansmath/NotoSansMath-Regular.ttf
+2986e50b7c66b7cbc42a0d82cc8143697a25ef56e134fe19adfd685c5f4ea57f NotoSansMongolian.ttf noto/NotoSansMongolian/unhinted/ttf/NotoSansMongolian-Regular.ttf
 7abbbfbe2514105d7ce94937aee3feb2ba89b73a256c8b77b5866bd9b83e32ec NotoSansMyanmar.ttf notosansmyanmar/NotoSansMyanmar%5Bwdth,wght%5D.ttf
 910342275d619081b896b4ed25fd9ad6ff320c25591b810de1fcc4beb153ba82 NotoSansOriya.ttf notosansoriya/NotoSansOriya%5Bwdth,wght%5D.ttf
 a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da NotoSansSC.ttf notosanssc/NotoSansSC%5Bwght%5D.ttf

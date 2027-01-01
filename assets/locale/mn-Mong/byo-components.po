@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠨᠢᠭᠡ ᠬᠡᠰᠡᠭ᠃"
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠮᠡᠳᠡᠬᠦ ᠪᠠᠭᠯᠠᠭ᠎ᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢᠶᠠᠷ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠪᠢᠰᠢ᠃"
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "ᠪᠤᠰᠤᠳ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ᠎ᠲᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠄ {name}᠃"
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "ᠡᠨᠡ ᠵᠠᠷᠯᠢᠭ᠎ᠢ Terminal ᠦᠵᠦᠭᠦᠷ᠎ᠲᠦ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠄ {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠᠰᠠ {count}"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "ᠪᠠᠭᠯᠠᠭ᠎ᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "ᠬᠠᠰᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠬᠡᠪᠯᠡᠯ ᠦᠭᠡᠢ᠃"
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "《{app}》 ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠳᠡᠭ᠃ ᠵᠣᠷᠢᠯᠭ᠎ᠠ᠄ {purpose}᠃ ᠶᠠᠮᠠᠷ ᠴᠤ ᠴᠠᠭ᠎ᠲᠤ ᠳᠠᠬᠢᠨ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "{name} ᠮᠥᠨ ᠬᠠᠮᠲᠤ ᠬᠠᠰᠤᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "ᠬᠠᠮᠲᠤ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "ᠡᠨᠡ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠤᠭᠰᠠᠷᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠬᠠᠰᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠳᠠᠬᠢᠨ ᠠᠪᠴᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠬᠠᠰᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "ᠣᠳᠣ᠎ᠶᠢᠨ ᠤᠭᠰᠠᠷᠠᠯᠲᠠ ᠳᠠᠭᠤᠰᠬᠤ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠬᠦᠯᠢᠶᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "ᠬᠠᠰᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠄ {name}"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "ᠪᠤᠰᠤᠳ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ᠎ᠲᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠡᠰᠡᠬᠦ᠎ᠶᠢ ᠪᠠᠢᠴᠠᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {manager} ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"

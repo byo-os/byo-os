@@ -362,6 +362,14 @@ msgstr "Historik"
 msgid "Other Devices"
 msgstr "Andra enheter"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Mongoliska (kyrillisk)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Mongoliska (traditionell)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"

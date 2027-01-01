@@ -1,0 +1,271 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "《{name}》 ᠹᠠᠢᠯ᠎ᠤᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠤᠤ?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠲᠠᠨ᠎ᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠰᠣᠯᠢᠬᠤ ᠤᠤ?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "ᠲᠠᠭᠠᠷᠢᠯᠲᠠ᠎ᠶᠢᠨ ᠭᠠᠳᠠᠨᠠᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "ᠰᠢᠯᠵᠢᠬᠦ"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ {number, number} / {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} / {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠡ"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "ᠲᠠᠭᠠᠷᠢᠬᠤ…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "ᠵᠢᠷᠤᠭ ᠪᠠ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠲᠣᠣᠷ"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "ᠳᠦᠭᠦᠷᠭᠡᠭᠰᠡᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ…"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "ᠨᠢᠭᠡᠳᠦᠭᠡᠷ"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠦᠨ"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "ᠦᠵᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠢᠷᠤᠭ ᠪᠤᠶᠤ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} ᠬᠠᠭᠤᠯᠪᠤᠷᠢ"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ ᠨᠢ 《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠲᠠᠢ ᠢᠵᠢᠯ ᠲᠥᠷᠥᠯ᠎ᠦᠨ ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ᠃"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "ᠲᠠᠭᠠᠷᠢᠬᠤ"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "ᠪᠣᠳᠠᠲᠠᠢ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "ᠠᠶᠠᠳᠠᠯ ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠠᠷᠤ᠎ᠳᠤ ᠲᠣᠣᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "ᠦᠵᠦᠭ"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "ᠲᠣᠳᠤᠳᠬᠠᠭᠴᠢ ᠦᠵᠦᠭ"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "ᠪᠠᠯᠠᠯᠤᠭᠤᠷ"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "ᠰᠢᠯᠤᠭᠤᠨ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "ᠰᠤᠮᠤ"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "ᠲᠡᠭᠰᠢ ᠥᠨᠴᠥᠭᠲᠦ"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "ᠵᠤᠤᠪᠠᠩ ᠳᠦᠷᠰᠦ"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "ᠳᠤᠭᠠᠷ"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "ᠪᠦᠳᠡᠭᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "ᠫᠢᠺᠰᠧᠯᠴᠢᠯᠡᠬᠦ"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "ᠬᠠᠷ᠎ᠠ᠎ᠪᠠᠷ ᠬᠠᠯᠬᠠᠯᠠᠬᠤ"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠨᠠᠷᠢᠨ"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "ᠨᠠᠷᠢᠨ"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "ᠳᠤᠮᠳᠠ"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "ᠪᠦᠳᠦᠭᠦᠨ"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "ᠮᠠᠰᠢ ᠪᠦᠳᠦᠭᠦᠨ"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "ᠵᠢᠷᠤᠭ ᠵᠢᠷᠤᠬᠤ"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "ᠳᠦᠷᠰᠦ"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "ᠬᠠᠯᠬᠠᠯᠠᠯᠲᠠ"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "ᠵᠢᠷᠤᠭᠠᠰᠤᠨ᠎ᠤ ᠥᠷᠭᠡᠨ"

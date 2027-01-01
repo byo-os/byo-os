@@ -7,12 +7,13 @@
 use std::ops::Range;
 
 use byo::Prop;
+use byo_kit::mirror::Writing;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part};
 use byo_kit::tr;
 use serde::{Deserialize, Serialize};
 
-use crate::content::{Align, BOLD, Block, CODE, ITALIC, Kind, Rich, STRIKE, UNDERLINE};
+use crate::content::{Align, BOLD, Block, CODE, ITALIC, Kind, QUIET, Rich, STRIKE, UNDERLINE};
 use crate::pictures::{Pictures, State};
 
 /// How far each level is to the right, in pixels
@@ -101,9 +102,9 @@ pub struct Style {
     pub family: String,
     pub is_justified: bool,
     pub colors: Colors,
-    /// How wide the column is
+    /// How wide the column is, or how high if lines go down
     pub width: f64,
-    /// How high pictures can be
+    /// How high pictures can be, or how wide
     pub height: f64,
 }
 
@@ -259,6 +260,8 @@ pub struct Paper {
     pub blocks: Vec<Block>,
     /// The language of the text, such as `ja`, or empty. Chinese characters look different in each.
     pub language: String,
+    /// Where lines go. All that is called a height here is from line to line, so it is a width if they go down.
+    pub writing: Writing,
     heights: Vec<Option<f64>>,
     /// Something is higher or lower than before.
     is_moved: bool,
@@ -274,6 +277,7 @@ impl Paper {
             number: 0,
             blocks: Vec::new(),
             language: String::new(),
+            writing: Writing::Horizontal,
             heights: Vec::new(),
             is_moved: false,
             layout: None,
@@ -542,7 +546,7 @@ impl Paper {
             _ => "",
         };
         let class = format!(
-            "text-[{size}px] leading-[{leading}] {color}{weight}{align} w-full break-words"
+            "text-[{size}px] leading-[{leading}] {color}{weight}{align} inline-full break-words"
         );
         let text = |id: &str, rich: &Rich, marks: String, page: &mut Page| {
             let mut props = vec![val("content", &*rich.text), val("class", &*class)];
@@ -558,12 +562,12 @@ impl Paper {
         // What is measured
         let inner = |class: &str| {
             [
-                val("class", format!("flex-1 min-w-0 {class}")),
+                val("class", format!("flex-1 min-inline-0 {class}")),
                 val("events", "resize"),
             ]
         };
         Part::new("view", name("block"), |id, page| {
-            let class = format!("w-full flex-row shrink-0 pt-[{above}px] ps-[{left}px]");
+            let class = format!("inline-full flex-row shrink-0 pbs-[{above}px] ps-[{left}px]");
             page.view(id, &class, |page| match &block.kind {
                 Kind::Text | Kind::Heading(_) | Kind::Caption => {
                     page.put_with("view", &name("in"), &inner("flex-col"), |page| {
@@ -572,7 +576,7 @@ impl Paper {
                 }
                 Kind::Quote => {
                     let class = format!(
-                        "flex-1 min-w-0 flex-row ps-4 border-s-2 border-{}",
+                        "flex-1 min-inline-0 flex-row ps-4 border-s-2 border-{}",
                         colors.line
                     );
                     page.view(&name("quote"), &class, |page| {
@@ -583,7 +587,7 @@ impl Paper {
                 }
                 Kind::Pre => {
                     let class = format!(
-                        "flex-1 min-w-0 flex-row px-3 py-[10px] rounded-card {}",
+                        "flex-1 min-inline-0 flex-row ps-3 pe-3 pbs-[10px] pbe-[10px] rounded-card {}",
                         colors.card
                     );
                     page.view(&name("code"), &class, |page| {
@@ -596,7 +600,7 @@ impl Paper {
                     let digits = sign.chars().count();
                     let width = SIGN.max((digits as f64 * size * 0.62 + 6.0) as usize);
                     let class = format!(
-                        "w-[{width}px] shrink-0 select-none text-[{size}px] leading-[{leading}] {}",
+                        "inline-[{width}px] shrink-0 select-none text-[{size}px] leading-[{leading}] {}",
                         colors.faint
                     );
                     page.text(&name("sign"), sign, &class);
@@ -610,14 +614,14 @@ impl Paper {
                         &name("in"),
                         &inner("flex-row justify-center"),
                         |page| {
-                            let class = format!("w-24 h-px bg-{}", colors.line);
+                            let class = format!("inline-24 block-px bg-{}", colors.line);
                             page.view(&name("line"), &class, |_| ());
                         },
                     );
                 }
                 Kind::Row { cells, .. } => {
                     let class = format!(
-                        "flex-1 min-w-0 flex-row pt-[6px] pb-[6px] border-b border-{}",
+                        "flex-1 min-inline-0 flex-row pbs-[6px] pbe-[6px] border-be border-{}",
                         colors.line
                     );
                     page.view(&name("row"), &class, |page| {
@@ -625,7 +629,7 @@ impl Paper {
                             for (c, cell) in cells.iter().enumerate() {
                                 page.view(
                                     &format!("{}-{c}", name("cell")),
-                                    "flex-1 min-w-0 flex-col",
+                                    "flex-1 min-inline-0 flex-col",
                                     |page| {
                                         text(
                                             &format!("{}-{c}", name("text")),
@@ -645,7 +649,13 @@ impl Paper {
                         &name("in"),
                         &inner("flex-row justify-center"),
                         |page| {
-                            picture(&name("picture"), key, alt, style, pictures, page);
+                            picture(
+                                &name("picture"),
+                                (key, alt),
+                                (style, self.writing),
+                                pictures,
+                                page,
+                            );
                         },
                     );
                 }
@@ -692,6 +702,7 @@ fn spans(rich: &Rich, colors: &Colors) -> String {
         (CODE, "font-mono"),
         (STRIKE, "line-through"),
         (UNDERLINE, "underline"),
+        (QUIET, colors.faint),
     ];
     let one = |(range, style): &(Range<usize>, u8)| {
         let names = names.iter().filter(|(s, _)| s & style != 0);
@@ -712,13 +723,12 @@ fn spans(rich: &Rich, colors: &Colors) -> String {
 
 fn picture(
     id: &str,
-    key: &str,
-    alt: &str,
-    style: &Style,
+    (key, alt): (&str, &str),
+    (style, writing): (&Style, Writing),
     pictures: &mut Pictures,
     page: &mut Page,
 ) {
-    let class = format!("text-sm text-center max-w-full {}", style.colors.faint);
+    let class = format!("text-sm text-center max-inline-full {}", style.colors.faint);
     let (prop, size) = match pictures.get(key) {
         // What is this small only counts who reads it.
         State::Ready {
@@ -733,7 +743,7 @@ fn picture(
         State::Missing => return page.text(id, alt, &class),
         State::Blocked => {
             let around = format!(
-                "w-full px-3 py-4 rounded-card flex-row justify-center {}",
+                "inline-full p-4 rounded-card flex-row justify-center {}",
                 style.colors.card
             );
             return page.view(id, &around, |page| {
@@ -746,7 +756,8 @@ fn picture(
             });
         }
     };
-    let (width, height) = fit(size, style);
+    // Pictures aren't turned, but what is a width for the text is a height for them.
+    let (width, height) = writing.exchanged(fit(writing.exchanged(size), style));
     let mut props: Vec<Prop> = vec![
         val("class", "shrink-0 rounded"),
         val("width", width.to_string()),

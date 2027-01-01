@@ -360,6 +360,14 @@ msgstr ""
 msgid "Other Devices"
 msgstr ""
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr ""
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr ""
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"

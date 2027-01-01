@@ -1272,6 +1272,10 @@ msgid "Recently opened files."
 msgstr "ไฟล์ที่เปิดล่าสุด"
 
 #: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "ข้อความเป็นแนวนอนหรือแนวตั้ง หากใช้ “auto” จะเป็นไปตามข้อความ"
+
+#: apps/config-editor/src/known.rs
 msgid "The view of new windows."
 msgstr "มุมมองของหน้าต่างใหม่"
 
@@ -1814,6 +1818,10 @@ msgstr "สกุลเงินที่แนะนำ เช่น “EUR” 
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "ภาษาของแอป เรียงจากภาษาที่ต้องการที่สุด เช่น “pt-BR en” หากไม่ได้ตั้งไว้ จะใช้ภาษาของระบบ"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "กำหนดว่าจะจัดวางแอปจากบนลงล่างหรือไม่ ซึ่งยังเป็นเบต้า “auto” จะเป็นไปตามภาษา เช่น ภาษามองโกเลีย"
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

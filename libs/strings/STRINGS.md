@@ -83,3 +83,14 @@ offer whatever has a `common.po`.
 **Languages are called by their name and script**, never by a country or a people, and have no flags: “Mongolian (Cyrillic)” and “Mongolian (Traditional)”, “Chinese (Simplified)”. Many are written in several
 countries, and who reads which script isn't ours to say. In their own language, they are what CLDR has (`language::own_name`), as are names of countries and regions, which are only where
 a region is meant, such as for the format of dates. We don't make up any of them.
+
+### Betas
+
+A language in `BETA` of `libs/kit/src/language.rs` isn't finished. That is for those where we can't say that the texts are good, such as `mn-Mong`, Mongolian in its own script. It is different from others in that
+
+- `check` counts what is missing instead of failing. Mistakes in what is there are errors, as always.
+- it has “(Beta)” after its name in the settings, which say that it isn't complete and wasn't checked,
+- each text that it doesn't have comes from another language, which people can choose, see [`SETTINGS.md`](../../services/settings/SETTINGS.md).
+
+Start with what people see all the time: `common.po`, menus, buttons and settings. It is no beta anymore once `check` counts nothing, and someone who reads the language every day has gone through the glossary and used the
+desktop with it. Both are needed.

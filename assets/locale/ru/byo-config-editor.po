@@ -1280,6 +1280,10 @@ msgid "Recently opened files."
 msgstr "Недавно открытые файлы."
 
 #: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "Горизонтальный текст или вертикальный. «auto» — по самому тексту."
+
+#: apps/config-editor/src/known.rs
 msgid "The view of new windows."
 msgstr "Вид новых окон."
 
@@ -1822,6 +1826,10 @@ msgstr "Предлагаемая валюта, например «EUR». «auto�
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "Языки приложений, начиная с предпочтительного, например «pt-BR en». Если не задано, используется язык системы."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "Располагать ли содержимое приложений сверху вниз (бета-версия). «auto» зависит от языка, например монгольского."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

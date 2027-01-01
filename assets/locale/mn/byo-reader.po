@@ -620,6 +620,14 @@ msgid "Justify text"
 msgstr "Текстийг хоёр талд тэгшлэх"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "Текстийн чиглэл"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "“Автомат” нь текстийг хэвлэгдсэн хэвээр нь харуулна"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "Шинэ нийтлэл шалгах"
 

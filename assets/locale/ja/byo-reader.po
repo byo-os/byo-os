@@ -618,6 +618,14 @@ msgid "Justify text"
 msgstr "テキストを両端揃えにする"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "文字の方向"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "「自動」では、公開されたときの向きでテキストを表示します"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "新しい記事を確認"
 

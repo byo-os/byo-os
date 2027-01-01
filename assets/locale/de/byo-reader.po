@@ -620,6 +620,14 @@ msgid "Justify text"
 msgstr "Blocksatz"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "Textrichtung"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "„Automatisch“ zeigt einen Text so, wie er veröffentlicht wurde"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "Nach neuen Artikeln suchen"
 

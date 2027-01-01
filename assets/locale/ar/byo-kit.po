@@ -410,6 +410,14 @@ msgstr "المحفوظات"
 msgid "Other Devices"
 msgstr "الأجهزة الأخرى"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "المنغولية (السيريلية)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "المنغولية (الكتابة التقليدية)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"

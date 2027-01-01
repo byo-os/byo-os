@@ -718,10 +718,9 @@ impl Walk<'_, '_, '_> {
             else {
                 continue;
             };
-            let mut line = |y: f32, width: f32, color: Color| {
-                let min = origin + Vec2::new(run.bounds.min.x, y);
-                let r =
-                    Rect::from_corners(min, min + Vec2::new(run.bounds.width(), width.max(1.0)));
+            let mut line = |middle: Vec2, size: Vec2, color: Color| {
+                let min = origin + middle - size / 2.0;
+                let r = Rect::from_corners(min, min + size.max(Vec2::ONE));
                 new.above.push(Mark {
                     rect: rect(r, scale),
                     color: rgba(color),
@@ -730,15 +729,15 @@ impl Walk<'_, '_, '_> {
             };
             if underlined {
                 line(
-                    run.underline_y,
-                    run.underline_thickness,
+                    run.underline_position(),
+                    run.underline_size(),
                     under.map_or(color.0, |c| c.0),
                 );
             }
             if through {
                 line(
-                    run.strikethrough_y,
-                    run.strikethrough_thickness,
+                    run.strikethrough_position(),
+                    run.strikethrough_size(),
                     over.map_or(color.0, |c| c.0),
                 );
             }

@@ -2851,6 +2851,52 @@ fn carets_do_not_lay_text_out_again() {
 }
 
 #[test]
+fn moving_in_vertical_text() {
+    // The same text in lines that go down: forward is the next line, whichever side that is on.
+    for writing in ["vertical-lr", "vertical-rl"] {
+        let (mut app, output) = app_with_output();
+        send(
+            &mut app,
+            &format!(
+                "+view v width=200 height=120 class=\"flex-col items-stretch writing-{writing}\" {{
+                    +text a class=text-sm content=\"one two three four five six seven\"
+                    +text b class=text-sm content=mm
+                }}"
+            ),
+        );
+        for _ in 0..60 {
+            std::thread::sleep(Duration::from_millis(10));
+            app.update();
+        }
+        let mut ask = |payload: &str| {
+            queue(&mut app, payload);
+            app.update();
+            output.take()
+        };
+        let first = ask("?measure 0 a index=0");
+        let last = ask("?measure 0 a index=33");
+        let is_later = match writing {
+            "vertical-lr" => value(&last, "x") > value(&first, "x"),
+            _ => value(&last, "x") < value(&first, "x"),
+        };
+        assert!(is_later, "{writing}: {first} {last}");
+        let mut go = |text: &str, index: usize, more: &str| {
+            ask(&format!("?text-move 0 v text={text} index={index} {more}"))
+        };
+        let next = go("a", 0, "to=forward");
+        assert!(next.contains("target=a"), "{writing}: {next}");
+        let second = value(&next, "index");
+        assert!(second > 5.0, "{writing}: {next}");
+        let end = go("a", 0, "by=edge to=forward");
+        assert_eq!(value(&end, "index") + 1.0, second, "{writing}: {end}");
+        let back = go("a", second as usize, "to=backward");
+        assert_eq!(value(&back, "index"), 0.0, "{writing}: {back}");
+        let other = go("a", 33, "to=forward");
+        assert!(other.contains("target=b"), "{writing}: {other}");
+    }
+}
+
+#[test]
 fn moving_in_text() {
     let (mut app, output) = app_with_output();
     send(
@@ -2931,6 +2977,67 @@ fn moving_in_text() {
     assert_eq!(app.world().get::<Text>(c).unwrap().0, "m");
     assert!(app.world().get::<Children>(c).is_none_or(|c| c.is_empty()));
     assert!(app.world().get::<text::DrawnMarks>(c).unwrap().0.is_empty());
+}
+
+/// See `VERTICAL.md`. There are only letters that lie on their side here, as all of our fonts have those.
+#[test]
+fn lines_from_top_to_bottom() {
+    let (mut app, out) = app_with_output();
+    let text = "content=\"mm mm mm mm\"";
+    let page =
+        |width, height| format!("absolute left-0 top-0 items-start w-[{width}px] h-[{height}px]");
+    send(
+        &mut app,
+        &format!(
+            "+view a class=\"{}\" {{ +text across {text} class=\"w-full\" }}
+             +view b class=\"{}\" {{ +text rl {text} class=\"writing-vertical-rl h-full\" }}
+             +view c class=\"{}\" {{ +text lr {text} class=\"writing-vertical-lr h-full\" }}
+             +view d class=\"flow-vertical {}\" {{ +text turned {text} class=\"w-full\" }}",
+            page(70, 400),
+            page(400, 70),
+            page(400, 70),
+            // Its own size is as on the screen, as what is around it isn't turned.
+            page(400, 70),
+        ),
+    );
+    // Fonts load in the background.
+    for _ in 0..100 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let across = size(&app, "across");
+    assert!(across.y > 30.0, "it has several lines: {across}");
+    for id in ["rl", "lr", "turned"] {
+        assert_eq!(size(&app, id), Vec2::new(across.y, across.x), "{id}");
+    }
+
+    let glyphs = |app: &App, id: &str| -> Vec<Vec2> {
+        let info = get::<bevy::text::TextLayoutInfo>(app, id);
+        info.glyphs.iter().map(|g| g.position).collect()
+    };
+    let (rl, lr) = (glyphs(&app, "rl"), glyphs(&app, "lr"));
+    let (first, last) = (0, rl.len() - 1);
+    assert!(rl[first].y < rl[first + 1].y, "{rl:?}");
+    assert!(rl[first].x > rl[last].x && lr[first].x < lr[last].x);
+    assert_eq!(rl[first].y, lr[first].y);
+    assert!(rl.iter().all(|p| p.x > 0.0 && p.x < across.y), "{rl:?}");
+
+    // Each place is found again where it is drawn.
+    for index in [0, 1, 4, 10] {
+        for id in ["rl", "lr"] {
+            send(&mut app, &format!("@text {id} marks=\"{index} bg-fg\""));
+            app.update();
+            let rect = get::<text::DrawnMarks>(&app, id).0[0].rect;
+            assert!(rect.width() > rect.height(), "{rect:?}");
+            let at = rect.center();
+            let ask = format!("?text-hit 0 {id} client-x={} client-y={}", at.x, at.y);
+            out.take_now();
+            queue(&mut app, &ask);
+            app.update();
+            let answer = out.take();
+            assert!(answer.contains(&format!("index={index}")), "{id}: {answer}");
+        }
+    }
 }
 
 #[test]

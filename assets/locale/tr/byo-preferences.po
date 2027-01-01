@@ -3580,6 +3580,26 @@ msgstr "yerel çeviri çevir"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Eksik metinler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "dil çeviri eksik yedek"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Dikey yerleşim (Beta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "moğolca sütun yön"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Language of the system"
 msgstr "Sistemin dili"
 
@@ -5293,6 +5313,14 @@ msgid "Add language"
 msgstr "Dil ekle"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (Beta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Otomatik ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Tarih ve saat"
 
@@ -5350,12 +5378,20 @@ msgid "Same as system ({language})"
 msgstr "Sistemle aynı ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Değişiklikler bir sonraki oturum açışınızda geçerli olur"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "Çeviri tamamlanmadı ve bu dili okuyan kişilerce denetlenmedi. Diğer her şey bu dilde gösterilir"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Moğolca gibi yukarıdan aşağıya yazılan diller için. Bazı uygulamalar henüz buna hazır değil"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "Dile göre"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Değişiklikler bir sonraki oturum açışınızda geçerli olur"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5810,6 +5846,10 @@ msgstr "Logo Rengi"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Saat"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Dikey Yerleşim"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"
