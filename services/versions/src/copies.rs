@@ -6,6 +6,7 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 
 use byo_kit::files;
+use byo_kit::tr;
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
@@ -66,7 +67,7 @@ pub fn replace(path: &Path, content: &[u8]) -> Result<()> {
         // Someone could make another one in the meantime.
         Err(e) if e.kind() == ErrorKind::NotFound => write_new(path, content, 0o666),
         // Links aren't followed, as what they lead to is another file.
-        Ok(info) if !info.is_file() => Err(Error::other("It isn’t a file.")),
+        Ok(info) if !info.is_file() => Err(Error::other(tr!("It isn’t a file."))),
         _ => files::write_unlinked(path, content),
     }
 }

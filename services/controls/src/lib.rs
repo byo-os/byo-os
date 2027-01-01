@@ -45,6 +45,7 @@ use byo::pipes::Io;
 use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use byo::{byo_read_props, byo_write};
+use byo_kit::mirror;
 use byo_kit::native::Native;
 use tracing::{debug, info};
 
@@ -106,6 +107,8 @@ struct StdinHandler {
     tabs: Tabs,
     pulls: Pulls,
     menus: Menus,
+    /// The language and so on that everything was drawn in
+    written: byo_kit::formats::Since,
     /// Which controls are widgets of the platform
     native: Native,
     /// Which of those with something in them the platform has
@@ -145,6 +148,12 @@ impl Handler for StdinHandler {
             tracing::warn!("can't write: {e}");
         }
         self.menus.learn(&commands);
+        byo_kit::formats::hear(&commands);
+        if self.written.has_changed()
+            && let Err(e) = self.ask_for_containers()
+        {
+            tracing::warn!("can't write: {e}");
+        }
         for cmd in commands {
             if let Err(e) = self.dispatch(cmd) {
                 tracing::warn!("dispatch error: {e}");
@@ -175,6 +184,7 @@ impl StdinHandler {
             tabs: Tabs::default(),
             pulls: Pulls::default(),
             menus: Menus::default(),
+            written: byo_kit::formats::Since::now(),
             native: Native::default(),
             containers: Vec::new(),
             has_fixed_bars: false,
@@ -215,7 +225,8 @@ impl StdinHandler {
                 id,
                 props,
             } => {
-                self.handle_event(&kind, seq, &id, &props)?;
+                // All controls count from where lines begin.
+                self.handle_event(&kind, seq, &id, &mirror::event(&props))?;
             }
             Command::Ack { kind, seq, .. } if kind.as_str() == "range" => {
                 self.lists.answered(&mut self.stdout, seq)?;
@@ -970,7 +981,7 @@ impl StdinHandler {
                 }
                 "scroll-arrows" => {
                     self.arrows = match prop {
-                        Prop::Remove { .. } => None,
+                        Prop::Remove { .. } | Prop::Refer { .. } => None,
                         _ if is("false") => None,
                         _ if is(expand::TOGETHER) => Some(expand::TOGETHER.to_owned()),
                         _ if is(expand::ON_KNOB) => Some(expand::ON_KNOB.to_owned()),
@@ -1148,7 +1159,7 @@ fn props_to_map(props: &[Prop]) -> HashMap<String, String> {
             Prop::Boolean { key } => {
                 map.insert(key.to_string(), String::new());
             }
-            Prop::Remove { .. } => {}
+            Prop::Remove { .. } | Prop::Refer { .. } => {}
         }
     }
     map
@@ -1157,6 +1168,7 @@ fn props_to_map(props: &[Prop]) -> HashMap<String, String> {
 /// Until the input ends
 pub fn run(mut io: Io, args: Vec<String>) -> i32 {
     info!("controls daemon starting");
+    byo_kit::formats::begin();
     let output = Gathered::default();
 
     // Claim button, checkbox, slider
@@ -1170,7 +1182,7 @@ pub fn run(mut io: Io, args: Vec<String>) -> i32 {
                 #claim source-list, source-item
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
                 #claim tab-view, tab, alert, dialog, form-group, form-row
-                #observe appearance, screen, native-widgets
+                #observe appearance, screen, native-widgets, region
                 #handle tab-view?step, tab-view?overview
                 #handle toolbar?customize, navigation-view?toggle
                 #handle source-list?select, source-list?reveal, source-list?focus

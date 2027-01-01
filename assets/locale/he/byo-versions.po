@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "הפריט אינו קובץ."
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "מחבר לא ידוע"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – גרסאות"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "גרסאות"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "עיון בגרסאות"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "שחזור עותק"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "שחזור"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "מוצגת רק הגרסה האחרונה."
+msgstr[1] "מוצגות רק שתי הגרסאות האחרונות."
+msgstr[2] "מוצגות רק {count} הגרסאות האחרונות."
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "הגרסה הנוכחית"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "ללא קומיט"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "אין תיאור"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "שם קודם: ״{name}״"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state} מ-״{name}״"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "אין שינויים בתוכן"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "לא ניתן להציג את השינויים בקובץ הזה."
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "הקובץ נמחק בגרסה הזו."
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "כל הפריטים בתיקייה הזו חדשים."
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "שינויים מאז הקומיט האחרון"
+
+#. A noun: what was changed in a file
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "שינויים"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "שורה {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "עוד שורה אחת לא מוצגת"
+msgstr[1] "עוד שתי שורות לא מוצגות"
+msgstr[2] "עוד {count} שורות לא מוצגות"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "אין בחירה"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "אין שינויים"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "כל השינויים ב-״{name}״ נמצאים בקומיט."
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "אין גרסאות"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "עדיין לא נוצר קומיט עבור ״{name}״."
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "הגרסאות לא זמינות"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "הקובץ השתנה בינתיים. נסו שוב."
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "אין לכם הרשאה לשנות את התיקייה הזו."
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "הדיסק הזה הוא לקריאה בלבד."
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "אין מספיק מקום בדיסק."
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "התיקייה כבר לא קיימת."
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "לא ניתן לשמור את הקובץ: {error}"
+
+#. The state of a file that differs from the last version
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "השתנה"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "לא במעקב"
+
+#. The state of a file
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "השם השתנה"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Deleted"
+msgstr "נמחק"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Added"
+msgstr "נוסף"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "התנגשות"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "הפריט הזה אינו תחת ניהול גרסאות."
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} אינו מותקן."
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "נדרשת גרסה {version} ואילך של {app}."
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "התיקייה הזו שייכת למשתמש אחר, ולכן Git לא נותן בה אמון."
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "טעינת היסטוריית הגרסאות אורכת יותר מדי זמן."
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "הגרסה הזו גדולה מדי להצגה."
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "התוכן של הגרסה הזו מאוחסן בשרת, לא במחשב הזה."
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "לא ניתן לקרוא את היסטוריית הגרסאות."
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "להחליף את ״{name}״ בגרסה קודמת?"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "הגרסה של {author} ({day}) תחליף את הגרסה הנוכחית, והשינויים שעדיין אינם בקומיט יאבדו. לא ניתן לבטל את הפעולה הזו."
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "הגרסה של {author} ({day}) תחליף את הגרסה הנוכחית, שתישאר בהיסטוריית הגרסאות."
+
+#. The file is as it was in an older version
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "שוחזר"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "נשמר בשם ״{name}״"
+
+#~ msgid "Deleted"
+#~ msgstr "נמחקו"
+
+#~ msgid "Added"
+#~ msgstr "נוסף"

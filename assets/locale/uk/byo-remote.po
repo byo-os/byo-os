@@ -1,0 +1,397 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "Віддалені програми"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "«{name}»: виконано вхід на цьому комп’ютері"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "Звідти доступні термінал і всі ваші файли. Це можна змінити в Параметрах."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "З’єднання втрачено."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "Інший комп’ютер не відповідає."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "Інший комп’ютер не повідомляє, яка на ньому система."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "Допоміжну програму для «{system}» неможливо зібрати тут."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} На іншому комп’ютері її теж неможливо зібрати, бо там не встановлено Rust."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "Допоміжну програму зібрано на іншому комп’ютері, але вона там не працює."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "Не вдалося прочитати допоміжну програму: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "Допоміжна програма для {system} не працює на іншому комп’ютері."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "Не вдалося скопіювати допоміжну програму. Переконайтеся, що на іншому комп’ютері достатньо місця."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "Допоміжну програму скопійовано в ~/.local/bin, але вона там не працює."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "Не вдалося скопіювати вихідний код на інший комп’ютер."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "Не вдалося зібрати допоміжну програму на іншому комп’ютері."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "Інший комп’ютер не дозволяє розміщувати файли в ~/.local/bin."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "надіслано неприпустимий ключ"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "Допоміжну програму для macOS можна зібрати лише на Mac."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "На цьому комп’ютері не встановлено Rust, потрібний, щоб зібрати допоміжну програму для {system}."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "Не вдалося записати вихідний код: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "Rust на цьому комп’ютері не може збирати для {system}, бо цільову платформу {target} не встановлено."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Не вдалося завантажити цільову платформу Rust {target}."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "Не вдалося зібрати допоміжну програму для {system} на цьому комп’ютері."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "Не вдалося зберегти допоміжну програму: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "з’єднання одразу закривається"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "Версія допоміжної програми там відрізняється."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "Допоміжну програму там не встановлено."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "завершено разом зі з’єднанням"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "комп’ютери по-різному визначають, що було надіслано"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "Не вдалося відкрити «{name}»"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "Програму не вдалося вчасно додати на цей комп’ютер."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "Очікування вашої відповіді…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "З’єднайтеся знову, щоб увійти."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "Очікування, доки «{name}» з’явиться онлайн"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "Не вдалося з’єднатися з «{name}»"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "На «{computer}» немає програми, яка працює з BYO/OS і може відкрити цей файл."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "Установлення допоміжної програми на «{name}»"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "Допоміжну програму для «{name}» можна зібрати на цьому комп’ютері. Для цього rustup завантажить цільову платформу Rust {target} із проєкту Rust."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "Завантажити те, що потрібно Rust для збирання під {system}?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} На «{name}» установлено Rust, тому її можна зібрати там. Вихідний код буде скопійовано на той комп’ютер, а потім прибрано."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "Зібрати допоміжну програму на «{name}»?"
+
+#. The verb, on a button: build a program from its source code
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "Зібрати"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Не вдалося встановити допоміжну програму на «{name}»"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "Не вдалося зберегти список комп’ютерів: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "Допоміжна програма вже встановлюється."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "Не вдалося змінити ~/.ssh/config: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "Введіть адресу, наприклад office.example.com або ana@office.example.com."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "Порт має бути числом від 1 до 65535."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "Її комп’ютер прибрано з «Віддалених програм»."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "Не вдалося відкрити «{app}» на «{computer}»"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "Установити допоміжну програму"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "Оновити допоміжну програму"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"Це перше з’єднання із цим комп’ютером. Переконайтеся, що відбиток його ключа {kind} такий самий, як на «{name}», інакше хтось може перехоплювати з’єднання.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "Довіряти «{name}»?"
+
+#. A button that says that the other computer is the right one
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "Довіряти"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "Введіть пароль для «{name}»"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "Цей ключ на вашому комп’ютері використовується для входу на «{name}»."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "Введіть парольну фразу для «{file}»"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "«{name}» потребує додаткової інформації"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "Дозволити це для «{name}»?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "Відкрити посилання з «{app}» на «{computer}»?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"Воно відкриється у програмі на вашому комп’ютері:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "Що було повідомлено"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "Очікування підтвердження…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "Інший комп’ютер надіслав неочікувану відповідь"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "Віддалений комп’ютер"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "Немає з’єднання з «{name}»"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH не встановлено на цьому комп’ютері"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "Не знайдено комп’ютера з назвою «{address}»"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "«{name}» відмовляє у з’єднанні. Переконайтеся, що там працює сервер SSH."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "«{name}» не відповідає"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "«{name}» недосяжний із цієї мережі"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "Ключ хоста «{name}» змінився. Можливо, хтось перехоплює з’єднання або комп’ютер налаштовано заново. Якщо ви цього очікували, приберіть його старий ключ із ~/.ssh/known_hosts."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "Особу «{name}» не підтверджено"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "«{name}» відхиляє ім’я користувача, пароль або ключ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "«{name}» офлайн або спить"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "«{name}» цього не дозволяє. Змінити це можна там, у Параметрах, за допомогою пункту «Термінал, програми та файли»."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "На «{name}» ніхто не відповідає"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "«{name}» замкнено"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "«Віддалені програми» недоступні на «{name}»"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "«{name}» не має сервера SSH. Установіть там OpenSSH Server у Параметри > Компоненти."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "Сервер SSH на «{name}» не запускається"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "Пристрої зараз недоступні на цьому комп’ютері"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "Linux на x86-64"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "Linux на 64-розрядному ARM"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "Linux на 32-розрядному ARM"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "macOS на Intel"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "macOS на Apple silicon"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "Підготовка…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "Копіювання…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "Завантаження цільової платформи Rust для {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "Збирання для {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "Збирання на іншому комп’ютері…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "Не вдалося запустити «{name}»: {error}."

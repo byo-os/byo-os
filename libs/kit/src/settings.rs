@@ -10,9 +10,11 @@ use byo::Prop;
 
 use crate::folders;
 use crate::form::{card, row, select_as_wide, switch, with_own};
+use crate::localized::Domain;
 use crate::out::{SharedOut, flag, val};
 use crate::page::{Page, Part, Parts, shorten};
 use crate::props::{get, has};
+use crate::tr;
 
 /// The window and what is in it
 const WINDOW: &str = "preferences";
@@ -108,6 +110,8 @@ pub enum Heard {
 }
 
 pub struct Settings {
+    /// Whose texts the cards have
+    texts: Domain,
     domain: &'static str,
     app_id: &'static str,
     /// What the app is called
@@ -127,8 +131,10 @@ pub struct Settings {
 }
 
 impl Settings {
-    /// `name` is what the app is called, for the title of the window.
+    /// `name` is what the app is called, for the title of the window. It and all that is in the `cards` is marked with
+    /// [`tr_later!`](crate::tr_later) by the program whose `texts` they are: `here!()`.
     pub fn new(
+        texts: Domain,
         domain: &'static str,
         app_id: &'static str,
         name: &'static str,
@@ -136,6 +142,7 @@ impl Settings {
     ) -> Self {
         let all = cards.iter().flat_map(|c| c.settings);
         Self {
+            texts,
             domain,
             app_id,
             name,
@@ -288,7 +295,10 @@ impl Settings {
         let height = 40 + self.own + self.cards.iter().map(rows).sum::<u32>();
         let width = WIDTH.to_string();
         let window = [
-            val("title", format!("{} Settings", self.name)),
+            val(
+                "title",
+                tr!("{app} Settings", app = self.texts.of(self.name)),
+            ),
             val("app-id", self.app_id),
             val("width", &*width),
             val("min-width", &*width),
@@ -299,7 +309,7 @@ impl Settings {
         let body = [
             val(
                 "class",
-                "w-full h-full flex flex-col skin-window-content rounded-b-concentric overflow-clip",
+                "w-full h-full flex flex-col skin-window-content dir-auto rounded-b-concentric overflow-clip",
             ),
             val("events", "keydown"),
             flag("focusable"),
@@ -331,7 +341,7 @@ impl Settings {
             Part::new("view", format!("preferences-group-{i}"), |id, page| {
                 page.view(id, "w-full shrink-0 flex flex-col gap-stack", |page| {
                     let id = format!("preferences-card-{i}");
-                    card(&id, c.title, page, |page| {
+                    card(&id, self.texts.of(c.title), page, |page| {
                         for s in c.settings.iter().filter(|s| s.is_shown()) {
                             self.row(s, page);
                         }
@@ -346,19 +356,25 @@ impl Settings {
     fn row(&self, s: &Setting, page: &mut Page) {
         let id = format!("preference-in-{}", s.key);
         let value = self.get(s.key);
-        let mut note = s.note.to_owned();
+        let mut note = self.texts.of(s.note).to_owned();
         if let Control::Folder(usual) = s.control {
             note = match value.trim() {
-                "" => usual.to_owned(),
+                "" => self.texts.of(usual).to_owned(),
                 path => shorten(&from_home(path), 60),
             };
         }
-        row(&format!("{id}-r"), s.label, &note, page, |page| {
-            match s.control {
+        row(
+            &format!("{id}-r"),
+            self.texts.of(s.label),
+            &note,
+            page,
+            |page| match s.control {
                 Control::Switch => switch(&id, self.is(s.key), page),
                 Control::Select(options) => {
-                    let mut lines: Vec<_> =
-                        options.iter().map(|(v, l)| format!("{v}={l}")).collect();
+                    let mut lines: Vec<_> = options
+                        .iter()
+                        .map(|(v, l)| format!("{v}={}", self.texts.of(l)))
+                        .collect();
                     let more = self.offers.get(s.key).map_or("", String::as_str);
                     lines.extend(more.lines().filter(|l| !l.is_empty()).map(str::to_owned));
                     let all = with_own(&lines.join("\n"), value, || value.to_owned());
@@ -367,7 +383,7 @@ impl Settings {
                 Control::Field(hint) => {
                     let props = [
                         val("value", value),
-                        val("placeholder", hint),
+                        val("placeholder", self.texts.of(hint)),
                         val("spelling", "off"),
                         val("aria-label", s.label),
                         val("events", "change"),
@@ -378,13 +394,13 @@ impl Settings {
                 Control::Folder(_) => {
                     if !value.trim().is_empty() {
                         let props = [
-                            val("label", "Reset"),
+                            val("label", tr!("Reset")),
                             val("size", "sm"),
                             val("variant", "ghost"),
                         ];
                         page.put("button", &format!("preference-no-{}", s.key), &props);
                     }
-                    let props = [val("label", "Choose…"), val("size", "sm")];
+                    let props = [val("label", tr!("Choose…")), val("size", "sm")];
                     page.put("button", &id, &props);
                 }
                 Control::Font { size, category } => {
@@ -401,15 +417,15 @@ impl Settings {
                     page.put("font-well", &id, &props);
                 }
                 Control::Hidden => {}
-            }
-        });
+            },
+        );
     }
 
     fn ask_folder(&mut self, key: &'static str, out: &SharedOut) {
         self.asks = Some(key);
         let mut props = vec![
             val("mode", "folder"),
-            val("title", "Choose a Folder"),
+            val("title", tr!("Choose a Folder")),
             val("parent", WINDOW),
         ];
         let now = self.folder(key);
@@ -592,7 +608,7 @@ mod tests {
             ],
         }];
         let (out, take) = test_out();
-        let mut s = Settings::new("notes", "org.byo.Notes", "Notes", &CARDS);
+        let mut s = Settings::new(crate::here!(), "notes", "org.byo.Notes", "Notes", &CARDS);
         s.start(&out);
         assert!(take().contains("key=font-size default=14"));
         s.show("", &out);
@@ -626,7 +642,8 @@ mod tests {
     #[test]
     fn a_window() {
         let (out, take) = test_out();
-        let mut s = Settings::new("notes", "org.byo.Notes", "Notes", &CARDS).with_own(50);
+        let mut s =
+            Settings::new(crate::here!(), "notes", "org.byo.Notes", "Notes", &CARDS).with_own(50);
         s.start(&out);
         let said = take();
         assert!(

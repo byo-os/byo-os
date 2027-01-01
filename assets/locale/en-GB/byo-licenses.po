@@ -1,0 +1,36 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "Copy Licence Text"
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "Licence unknown"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "No licence information was found on this computer."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "This package doesn’t include a licence text."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "The licence file can’t be read."
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "Licences"
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "Creating the licence list"

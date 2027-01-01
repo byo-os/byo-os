@@ -1,0 +1,471 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "Fırça"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "Kaligrafi Kalemi"
+
+#. A thick pen to draw with
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "Keçeli Kalem"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "Pastel Boya"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "Menüyü Temizle"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "Yeniden Boyutlandır…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "Büyüt veya küçült"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "Seçime Göre Kırp"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "Her şeyi taşı"
+
+#. When moving a selection, its background is moved, too
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "Opak"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "Renk 2’yi dışarıda bırak"
+
+#. Color 2 is left out when drawing
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "Saydam"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "Yalnızca bu rengi doldur"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "Benzer renkleri de doldur"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "Font…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} px"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "Renk {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "Renkleri Değiş Tokuş Et"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} piksel"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "“{name}” belgesindeki değişiklikler kaydedilsin mi?"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Kaydetmezseniz değişiklikleriniz kaybolur."
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” başka bir uygulama tarafından değiştirildi"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Yeni sürümü yüklerseniz değişiklikleriniz kaybolur."
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Yeni sürümü yükleyebilir veya kendi sürümünüzü tutabilirsiniz."
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "Dosyanın yerine sizin sürümünüz geçsin mi?"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "Değiştirilsin mi?"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "“{name}” kaydedilen sürüme döndürülsün mü?"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Son kaydetmeden sonra yaptığınız değişiklikler kaybolacak."
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "Benim Sürümümü Tut"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "Yeni Sürümü Yükle"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "Eski Hâline Döndür"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "Tuval Boyutu"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "Görüntüyü Yeniden Boyutlandır"
+
+#. The verb, on a button: change the size of the canvas
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "Değiştir"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "Yeniden Boyutlandır"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "Genişlik"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "Yükseklik"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "Piksel"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "Yüzde"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "Oranları koru"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "Dosya artık yok."
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "Bu dosyaya erişim izniniz yok."
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "Disk dolu."
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "Disk salt okunur."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "Çizim’in açabileceği bir görüntü değil."
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "Görüntü çok büyük: {width} × {height} piksel."
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "Görüntü hasarlı."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "Bir dosya değil."
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "Dosya çok büyük."
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "Görüntü {format} biçimine dönüştürülemedi: {error}."
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "Görüntüler"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "Panodan Yeni"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "Son Kullanılanı Aç"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "Kaydedilene Döndür"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "Seçimi Kaldır"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "Görüntü"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "Tuval Boyutu…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "180° Döndür"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "Yatay Çevir"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "Dikey Çevir"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "Renkleri Ters Çevir"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "Saydam Arka Plan"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "Piksel Izgarası"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "Panoda görüntü yok."
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "Çizim"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "Adsız {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "“{name}” açılıyor"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” açılamadı"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "“{name}” kaydediliyor"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” kaydedilemedi"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "Farklı Kaydet"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "Görüntü Hazırlanıyor"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "Görüntü paylaşılamadı"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "Görüntü"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "Görüntü Kopyalanıyor"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "Görüntü Yapıştırılıyor"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "Görüntü yapıştırılamadı"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "Dosya açılamadı"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr "Orta"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "High"
+msgstr "Yüksek"
+
+#. The best quality of a saved image
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "En yüksek"
+
+#. The activity, not a picture
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "Çizim"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "Kenarları yumuşat"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "Kapalıyken her piksel tam olarak seçtiğiniz renktedir"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "Piksel ızgarasını göster"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "%600 ve üzerinde"
+
+#. A heading above settings for how images are saved
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "Kaydetme"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "JPEG kalitesi"
+
+#. Only the edge of a shape is drawn. A noun
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "Ana Hat"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "Dolu ve Ana Hatlı"
+
+#. Shapes are filled and have no outline
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "Dolu"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "Serbest Seçim"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "Dikdörtgen Seçim"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "Silgi"
+
+#. The verb: a tool that fills an area with a color
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "Doldur"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "Renk Al"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "Büyüteç"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "Kurşun Kalem"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "Püskürtme Fırçası"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "Çizgi"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "Eğri"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "Dikdörtgen"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "Çokgen"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "Elips"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "Köşeleri Yuvarlatılmış Dikdörtgen"
+
+#. Only areas of exactly the same color are filled
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "Tam"
+
+#: apps/paint/src/tools.rs
+msgctxt "colors"
+msgid "Similar"
+msgstr "Benzer"
+
+#~ msgid "High"
+#~ msgstr "Yüksek"
+
+#~ msgid "Similar"
+#~ msgstr "Benzer"

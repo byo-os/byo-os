@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "{language}同义词词典"
+
+#: services/dictionary/src/main.rs
+#: services/dictionary/src/panel.rs
+msgid "Dictionary"
+msgstr "词典"
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary doesn’t exist."
+msgstr "该词典不存在。"
+
+#: services/dictionary/src/main.rs
+msgid "This dictionary was installed by your system’s package manager."
+msgstr "此词典由系统的软件包管理器安装。"
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary couldn’t be removed: {error}"
+msgstr "无法移除词典：{error}"
+
+#: services/dictionary/src/panel.rs
+msgid "No dictionaries installed"
+msgstr "未安装词典"
+
+#: services/dictionary/src/panel.rs
+msgid "Get Dictionaries"
+msgstr "获取词典"
+
+#: services/dictionary/src/panel.rs
+msgid "Open in Dictionary"
+msgstr "在“词典”中打开"
+
+#: services/dictionary/src/panel.rs
+msgid "No results for “{text}”"
+msgstr "没有“{text}”的结果"

@@ -1,0 +1,23 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Summarise"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Organise by Conversation"
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "The message couldn’t be summarised"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Organise by conversation"

@@ -1,5 +1,6 @@
 //! Writing a photo: a JPEG that says when it was taken, and with what.
 
+use byo_kit::tr;
 use std::path::{Path, PathBuf};
 
 use byo_cameras::frame::Frame;
@@ -116,8 +117,13 @@ fn encode(frame: &Frame, time: &Zoned, camera: &str) -> Result<Vec<u8>, String> 
 /// Save it in a folder, which is made if it isn't there. Returns where it is.
 pub fn save(frame: &Frame, folder: &Path, time: &Zoned, camera: &str) -> Result<PathBuf, String> {
     let data = encode(frame, time, camera)?;
-    names::save(folder, &names::title("Photo", time), "jpg", &data)
-        .map_err(|e| format!("Can’t write to “{}”: {e}", folder.display()))
+    names::save(folder, &names::title(tr!("Photo"), time), "jpg", &data).map_err(|e| {
+        tr!(
+            "Can’t write to “{folder}”: {error}",
+            folder = folder.display(),
+            error = e
+        )
+    })
 }
 
 #[cfg(test)]

@@ -105,7 +105,7 @@ fn has(props: &[Prop], name: &str) -> bool {
     props.iter().any(|p| match p {
         Prop::Value { key, value } => key == name && value != "false",
         Prop::Boolean { key } => key == name,
-        Prop::Remove { .. } => false,
+        Prop::Remove { .. } | Prop::Refer { .. } => false,
     })
 }
 

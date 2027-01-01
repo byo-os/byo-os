@@ -1,0 +1,93 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr ""
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr ""
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr ""
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr ""
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr ""
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr ""
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr ""
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr ""
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr ""
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr ""
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr ""
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr ""
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr ""

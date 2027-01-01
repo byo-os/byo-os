@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "Dịch vụ “{name}” đã được khởi động lại."
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "Dịch vụ “{name}” không còn chạy."
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "Một phần của môi trường làm việc đã thoát đột ngột"
+
+#. A button that opens a window to report the crash
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "Báo cáo…"
+
+#. A button that opens the app again
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "“{name}” đã thoát đột ngột"
+
+#. A button that opens the app again
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "Mở lại"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Không thể mở “{name}”"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "Hiển thị chi tiết"

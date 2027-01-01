@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Language: he\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+msgid "Notes"
+msgstr "פתקים"
+
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "פתק אחד"
+msgstr[1] "שני פתקים"
+msgstr[2] "{count} פתקים"
+
+msgid "{name} shared a note with you"
+msgstr "{gender, select, female {{name} שיתפה איתך פתק} male {{name} שיתף איתך פתק} other {שותף איתך פתק על ידי {name}}}"
+
+msgid "Delete “{title}”?"
+msgstr "למחוק את „{title}”?"
+
+msgid "{size, bytes} used"
+msgstr "{size, bytes} בשימוש"
+
+msgid "New Note"
+msgstr "פתק חדש"

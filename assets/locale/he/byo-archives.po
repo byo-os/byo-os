@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "לא ניתן ליצור ארכיונים מהסוג הזה"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "תוכנית אחרת שינתה את הארכיון באותו הזמן"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "לא ניתן להציב תיקייה בתוך עצמה"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "הפריט הזה הוא רק קישור לפריט אחר"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "אין מספיק מקום בדיסק. לתכולה נדרשים {size}."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "הגודל של ״{name}״ הוא רק {small}, אבל לתכולה שלו נדרשים {size} או יותר. ייתכן שהוא נוצר כדי למלא את הדיסק."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ארכיון ZIP"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "ארכיון 7z"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "ארכיון tar"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "ארכיון tar, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "דחוס באמצעות {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "ארכיון {format}"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "הקובץ הזה ריק"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "סוג הארכיון הזה אינו נתמך"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "הארכיון הזה מכיל יותר מדי קבצים"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "לסוג הארכיון הזה נדרש libarchive, שאינו מותקן"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "ארכיוני RAR שמוגנים בסיסמה אינם נתמכים"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "לא ניתן לשנות את ״{name}״"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "לא ניתן להשתמש בשם הזה בארכיון"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "הארכיון השתנה. נסו שוב."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "זה אינו ארכיון"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "הארכיון הזה פגום או לא שלם"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "הארכיון הזה דורש סיסמה"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "סיסמה שגויה"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "לא ניתן היה להשלים את הפעולה: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "הארכיון הזה משתמש בתכונות שאינן נתמכות"

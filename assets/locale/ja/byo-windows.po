@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "しまう"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "拡大/縮小"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#. The state of a window, with a check mark
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "最大化"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "左半分"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "右半分"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "上半分"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "下半分"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "前のワークスペースに移動"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "次のワークスペースに移動"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "新規ワークスペースに移動"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "すべてのウィンドウを表示"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "メニューバー"
+
+#: services/windows/src/proxy.rs
+msgctxt "document"
+msgid "Edited"
+msgstr "編集済み"
+
+#. Stands in for the name of another computer
+#: services/windows/src/remote.rs
+msgctxt "computer"
+msgid "Remote"
+msgstr "リモートコンピュータ"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "再接続中…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "アプリはそのコンピューターでまだ実行中です。"
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "再接続"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "「{name}」との接続が切れました"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "もう一度開く"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "アプリは「{name}」で実行されていません"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "{screen}へ移動"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "デスクトップ{number}"
+
+#~ msgid "Edited"
+#~ msgstr "編集済み"
+
+#~ msgid "Remote"
+#~ msgstr "リモート"
+
+#~ msgid "Zoom"
+#~ msgstr "拡大/縮小"

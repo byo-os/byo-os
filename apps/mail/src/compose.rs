@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 
 use super::letter::{self, Drawn};
 use super::{Asked, FILES, Mail, Toast, Wish, dropped_paths, words};
@@ -265,7 +266,7 @@ impl Mail {
         let kept = kept.map(|at| self.kept.remove(at));
         match kept.filter(|p| get(p, "text").is_some()) {
             Some(props) => _ = self.ask("begin", &props, Asked::Begin(Vec::new())),
-            None => self.tell("The draft couldn’t be opened", error),
+            None => self.tell(tr!("The draft couldn’t be opened"), error),
         }
     }
 
@@ -279,8 +280,8 @@ impl Mail {
         if has(props, "is-sent") {
             // Only putting it into the folder has failed. Nobody should send it twice.
             self.tell(
-                "This message was already sent",
-                "Mail is trying again to add it to the Sent folder.",
+                tr!("This message was already sent"),
+                tr!("Mail is trying again to add it to the Sent folder."),
             );
             self.ask("send", &[val("id", &*id)], Asked::Other);
             return;
@@ -407,7 +408,7 @@ impl Mail {
 
     pub fn not_kept(&mut self, number: u64, error: &str) {
         let Some(composer) = self.composers.get_mut(&number) else {
-            return self.tell("The draft couldn’t be saved", error);
+            return self.tell(tr!("The draft couldn’t be saved"), error);
         };
         composer.is_changed = true;
         composer.is_held = true;
@@ -415,10 +416,10 @@ impl Mail {
         composer.due = Some(Instant::now() + AGAIN);
         composer.problem = match error {
             "unhandled" => {
-                "The mail service isn’t running. Changes will be saved when it’s available."
+                tr!("The mail service isn’t running. Changes will be saved when it’s available.")
                     .to_owned()
             }
-            error => format!("Changes couldn’t be saved. {error}"),
+            error => tr!("Changes couldn’t be saved. {error}", error),
         };
         let mut props = vec![val("draft", &*composer.id)];
         props.extend(composer.all());
@@ -472,7 +473,7 @@ impl Mail {
             return;
         };
         if composer.now.fields[..3].iter().all(|f| f.trim().is_empty()) {
-            composer.problem = "Enter at least one recipient.".to_owned();
+            composer.problem = tr!("Enter at least one recipient.").to_owned();
             return self.draw_composer(number);
         }
         composer.is_sending = true;
@@ -487,8 +488,11 @@ impl Mail {
         };
         let id = composer.id.clone();
         let text = match composer.subject().trim() {
-            "" => "Sending…".to_owned(),
-            subject => format!("Sending “{}”…", byo_kit::page::cut(subject, 60)),
+            "" => tr!("Sending…").to_owned(),
+            subject => tr!(
+                "Sending “{subject}”…",
+                subject = byo_kit::page::cut(subject, 60)
+            ),
         };
         self.forget_composer(number);
         // The draft had only to be put into a folder.
@@ -501,14 +505,14 @@ impl Mail {
         // Without the window, the button is in a notification.
         if !self.is_open {
             let note = [
-                val("app", "Mail"),
+                val("app", tr!("Mail")),
                 val("app-id", super::APP),
                 val("summary", &*text),
                 flag("transient"),
             ];
             self.page(|page| {
                 page.put_with("notification", "sending", &note, |page| {
-                    page.put("action", "unsend", &[val("label", "Undo Send")]);
+                    page.put("action", "unsend", &[val("label", tr!("Undo Send"))]);
                 });
             });
         }
@@ -521,7 +525,7 @@ impl Mail {
 
     pub fn not_sent(&mut self, number: u64, error: &str) {
         let Some(composer) = self.composers.get_mut(&number) else {
-            return self.tell("The message couldn’t be sent", error);
+            return self.tell(tr!("The message couldn’t be sent"), error);
         };
         composer.is_sending = false;
         error.clone_into(&mut composer.problem);
@@ -691,7 +695,8 @@ impl Mail {
                 let dialog = [
                     val("mode", "open"),
                     val("parent", composer.name("")),
-                    val("accept", "Attach"),
+                    // Translators: The verb, on a button: attach files to a message
+                    val("accept", tr!("Attach")),
                     flag("multiple"),
                 ];
                 let id = composer.name("open");

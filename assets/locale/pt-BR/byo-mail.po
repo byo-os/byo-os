@@ -1,0 +1,474 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "A porta deve ser um número."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "A conta não existe."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Este não é um endereço de e-mail válido."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Nenhum servidor foi encontrado para este endereço."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Esta conta já foi adicionada."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Digite a senha."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Não foi possível gravar no disco: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "Não foi possível apagar alguns dados da conta: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "Mensagem encaminhada"
+
+#. Who sent an email, in front of the name
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "De"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Assunto"
+
+#. The people who get an email
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Para"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Cc"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} escreveu:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "Em {date}, {who} escreveu:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Antes que outros apps possam se conectar, é preciso ativar o IMAP nos ajustes do site do provedor."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "O Google exige uma senha de app no lugar da sua senha habitual. Para criar uma, você precisa da verificação em duas etapas."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "A Apple exige uma senha específica de app no lugar da sua senha habitual."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "A Microsoft só aceita apps registrados nela e não aceita senhas de outros. O Mail não está registrado."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "O Yahoo exige uma senha de app no lugar da sua senha habitual. Crie uma nos ajustes da sua conta."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "A AOL exige uma senha de app no lugar da sua senha habitual. Crie uma nos ajustes da sua conta."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "O Fastmail exige uma senha de app no lugar da sua senha habitual. Crie uma nos ajustes dele."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "A T-Online exige a senha separada para apps de e-mail, que você pode definir na central do cliente."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Outros apps só podem se conectar pelo Proton Mail Bridge. Se ele estiver em execução neste computador, digite os servidores e a senha que ele mostra."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Este provedor talvez não permita iniciar sessão com senha."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "“{address}” não é um endereço de e-mail válido."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "Digite pelo menos um destinatário."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Os anexos não podem passar de 50 MB no total."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "O rascunho não existe."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "Não é possível ler “{file}”: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "A conexão foi perdida antes que o servidor confirmasse esta mensagem, por isso ela pode ter sido enviada. Verifique a pasta Enviados ou pergunte ao destinatário antes de enviá-la de novo."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Só é possível anexar arquivos."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} não oferece criptografia na porta {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "O servidor fechou a conexão."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "não permite iniciar sessão com senha"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "A pasta não existe."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Esta mensagem não existe mais."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Nenhum arquivo foi especificado."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "O arquivo não existe."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "O caminho deve começar com uma barra."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "Este arquivo pode ser executado como programa, por isso só pode ser salvo, não aberto."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "Não foi possível salvar o arquivo: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Marcar como Lida"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Marcar como Não Lida"
+
+#. The verb: mark a message with a flag
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Sinalizar"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Remover Sinalização"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "O sinalizador deve ser “seen” ou “flagged”."
+
+#. The verb: moves messages to the archive
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+msgid "Archive"
+msgstr "Arquivar"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "Mover para Spam"
+
+#. What was done to messages and can be undone
+#: services/mail/src/lists.rs
+msgctxt "message"
+msgid "Move"
+msgstr "Mover"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "Não é possível mover mensagens entre contas."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Esta mensagem já está no Lixo."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Só é possível esvaziar Lixo e Spam."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Não há nada para desfazer."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Nenhum texto de busca foi especificado."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Não há contas."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Esta mensagem é grande demais para ser exibida."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "Não é possível acessar o servidor no momento."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Nome de usuário ou senha incorretos."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "O certificado do servidor não é confiável."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Suas senhas estão bloqueadas."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Nenhuma senha salva para esta conta."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Esta mensagem está sendo movida."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Esta mensagem não está mais no servidor."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "Não foi possível criar a pasta “{name}” no servidor: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Sem Assunto)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "Baixando “{subject}”"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Não foi possível fazer uma alteração no servidor"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nova mensagem"
+msgstr[1] "{count} novas mensagens"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Responder"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "Não foi possível arquivar a mensagem"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "Enviando “{subject}”"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "O nome do servidor não é válido."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "A porta não é válida."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Sem criptografia, só é possível usar servidores deste computador."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "O servidor recusou o nome de usuário ou a senha: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "O certificado de {server} não é confiável: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "O servidor respondeu: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "O servidor enviou uma resposta inesperada: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "O servidor não está respondendo."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "O servidor recusou a conexão."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "ele expirou ou o relógio deste computador está errado"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "ele ainda não é válido ou o relógio deste computador está errado"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "ele é de outro servidor"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "ele foi revogado"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "ele não é assinado por uma autoridade em que este computador confia. Alguém pode estar interceptando a conexão"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "ele não é válido"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} não foi encontrado."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} não oferece conexão criptografada na porta {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Esta mensagem é grande demais. O servidor aceita mensagens de até {limit} MB."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "O servidor não aceita caracteres especiais em endereços."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "Um dos endereços não é válido."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Entrada"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Rascunhos"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Sent"
+msgstr "Enviados"
+
+#: services/mail/src/store.rs
+msgctxt "folder"
+msgid "Archive"
+msgstr "Arquivados"
+
+#. The folder for unwanted messages
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "Spam"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "Todos os E-mails"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "A pasta foi alterada no servidor."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Este rascunho não existe mais."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "Não há uma conta para enviar."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Esta mensagem já está sendo enviada."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Esta mensagem está sendo enviada."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "Não foi possível anexar “{name}”: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Esta mensagem já foi enviada."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "Não foi possível enviar “{subject}”"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "A conta com que foi escrita não existe mais."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "A mensagem foi enviada, mas não foi possível adicioná-la à pasta Enviados: {reason}"
+
+#~ msgid "Move"
+#~ msgstr "Mover"
+
+#~ msgid "Sent"
+#~ msgstr "Enviada"

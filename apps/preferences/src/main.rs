@@ -66,6 +66,7 @@ use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
 use byo_kit::routes;
 use byo_kit::split::{self, Panes};
+use byo_kit::tr;
 
 use account::Account;
 use components::Components;
@@ -99,7 +100,7 @@ const WINDOW: &str = "settings";
 const MARKED: &str = "2000";
 
 const BODY: &str =
-    "relative w-full h-full flex-row skin-window-content rounded-concentric overflow-clip";
+    "relative w-full h-full flex-row skin-window-content dir-auto rounded-concentric overflow-clip";
 const CONTENT: &str = "flex flex-col p-page pb-safe-offset-4";
 
 /// Narrower windows show either the list of pages or one of them.
@@ -238,7 +239,12 @@ impl App {
         typing.start(&out);
         let writing = Writing::default();
         writing.start(&out);
-        let mut findable = Findable::new(out.clone(), "Settings", "byo-preferences");
+        let mut findable = Findable::new(
+            out.clone(),
+            byo_kit::here!(),
+            byo_kit::tr_later!("Settings"),
+            "byo-preferences",
+        );
         findable.set(pages::findable(false));
         Self {
             out,
@@ -301,7 +307,7 @@ impl App {
             return self.out.batch(|em| em.message("activate", name, &seat));
         }
         let window = [
-            val("title", "Settings"),
+            val("title", tr!("Settings")),
             val("app-id", APP),
             val("width", "800"),
             val("height", "640"),
@@ -332,7 +338,7 @@ impl App {
                 page.put_with("navigation-view", "nav", &nav, |page| {
                     page.slot("sidebar", |page| {
                         page.view("side-all", split::side_class(Panes::Both), |page| {
-                            split::phone_bar(page, name, "Settings");
+                            split::phone_bar(page, name, tr!("Settings"));
                             side::draw_field(page);
                             side::draw_list(page);
                         });
@@ -606,6 +612,13 @@ impl App {
                     page.scroll(&inner, "w-full h-full", CONTENT, |_| ());
                 });
             });
+        } else {
+            // In another language, perhaps
+            page.patch(
+                "navigation-view",
+                &steps,
+                &[val("sidebar-title", root.shown_title())],
+            );
         }
         // Pages of `account.rs` can have the same objects, and only know about one place at a time. So the other of the two is
         // empty, and is so first.
@@ -641,7 +654,7 @@ impl App {
 
     /// What the row that leads to a page says about it
     fn value_of(&self, page: &str) -> String {
-        let on = |is_on: bool| if is_on { "On" } else { "Off" }.to_owned();
+        let on = |is_on: bool| if is_on { tr!("On") } else { tr!("Off") }.to_owned();
         match page {
             pages::SPELLING => {
                 let spelling = self.settings.get("text-spelling");
@@ -687,7 +700,7 @@ impl App {
             || matches!(name, privacy::NAME | programs::NAME | components::NAME)
             || matches!(name, privacy::SANDBOXES | pages::GENERAL | pages::WORKSPACE);
         if self.look.id.is_none() && !is_from_others && name != "about" {
-            let text = "Settings aren’t available because byo-settings isn’t running";
+            let text = tr!("Settings aren’t available because byo-settings isn’t running");
             // The page before is there, too.
             return page.text(&format!("nobody-{name}"), text, "text-sm text-fg-muted");
         }
@@ -1324,10 +1337,30 @@ impl App {
         self.spelling.dictionaries.is_busy()
     }
 
+    /// The language may be another one. This is what isn't drawn again with everything else.
+    fn speak(&mut self) {
+        self.findable.set(pages::findable(self.account.is_ready()));
+        self.account.pages.speak();
+        if !self.is_open {
+            return;
+        }
+        let mut page = Page::new(());
+        page.patch("app-window", WINDOW, &[val("title", tr!("Settings"))]);
+        side::speak(&mut page);
+        side::draw_menus(&mut page);
+        page.send(&self.out);
+        // `draw_menus` has made the menu Edit without what is in it.
+        self.menu.clear();
+        self.edit.clear();
+    }
+
     /// Returns whether to go on.
     fn update(&mut self, commands: Vec<Command>) -> bool {
         let mut has_changed = self.programs.update(&commands);
-        has_changed |= byo_kit::formats::is_new(&commands);
+        if byo_kit::formats::is_new(&commands) {
+            self.speak();
+            has_changed = true;
+        }
         has_changed |= self.neighbors.update(&commands);
         has_changed |= self.controllers.update(&commands);
         let had_account = self.account.is_ready();

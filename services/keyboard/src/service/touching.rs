@@ -1,5 +1,7 @@
 //! What fingers do on the keys.
 
+use byo_kit::{tr, tr_now};
+
 use super::*;
 
 /// A finger that goes that far over the keys, compared with one of them, draws a word.
@@ -432,7 +434,10 @@ impl Service {
                 }
             }
             Some(Act::Tools) => {
-                let names = helping::TOOLS.iter().map(|t| t.1.to_owned()).collect();
+                let names = helping::TOOLS
+                    .iter()
+                    .map(|t| tr_now!(t.1).to_owned())
+                    .collect();
                 let key = key.clone().unwrap_or_else(|| self.board.keys[0].clone());
                 Doing::Choosing {
                     popup: Popup::new(&key, names, true, &self.board, self.screen),
@@ -634,7 +639,7 @@ impl Service {
                     return;
                 };
                 Doing::Choosing {
-                    popup: list(vec!["Don’t Suggest Again".to_owned()]),
+                    popup: list(vec![tr!("Don’t Suggest Again").to_owned()]),
                     choices: Choices::Never(offer.text.clone()),
                     key: key.clone(),
                 }
@@ -806,10 +811,13 @@ impl Service {
 
 fn name_of(spot: Spot) -> &'static str {
     match spot {
-        Spot::Full => "Full Width",
-        Spot::Left => "Left-Handed",
-        Spot::Right => "Right-Handed",
-        Spot::Split => "Split",
-        Spot::Floating => "Floating",
+        // Translators: The keyboard on the screen is as wide as the screen
+        Spot::Full => tr!("Full Width"),
+        Spot::Left => tr!("Left-Handed"),
+        Spot::Right => tr!("Right-Handed"),
+        // Translators: The on-screen keyboard in two halves, one for each hand
+        Spot::Split => tr!("Split"),
+        // Translators: The on-screen keyboard floats above everything else
+        Spot::Floating => tr!("Floating"),
     }
 }

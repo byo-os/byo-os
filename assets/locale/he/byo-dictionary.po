@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "אוצר מילים נרדפות: {language}"
+
+#: services/dictionary/src/main.rs
+#: services/dictionary/src/panel.rs
+msgid "Dictionary"
+msgstr "מילון"
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary doesn’t exist."
+msgstr "המילון לא קיים."
+
+#: services/dictionary/src/main.rs
+msgid "This dictionary was installed by your system’s package manager."
+msgstr "המילון הזה הותקן על ידי מנהל החבילות של המערכת."
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary couldn’t be removed: {error}"
+msgstr "לא ניתן היה להסיר את המילון: {error}"
+
+#: services/dictionary/src/panel.rs
+msgid "No dictionaries installed"
+msgstr "לא מותקנים מילונים"
+
+#: services/dictionary/src/panel.rs
+msgid "Get Dictionaries"
+msgstr "קבלת מילונים"
+
+#: services/dictionary/src/panel.rs
+msgid "Open in Dictionary"
+msgstr "פתיחה ב״מילון״"
+
+#: services/dictionary/src/panel.rs
+msgid "No results for “{text}”"
+msgstr "אין תוצאות עבור ״{text}״"

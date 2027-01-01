@@ -4,16 +4,20 @@
 use std::fmt::Write as _;
 
 use byo_kit::icons::Picture;
+use byo_kit::tr_later;
 
 /// What can be turned up and down, from -100 to 100: its name in files, and what it is called
 pub const VALUES: [(&str, &str); 7] = [
-    ("exposure", "Exposure"),
-    ("contrast", "Contrast"),
-    ("highlights", "Highlights"),
-    ("shadows", "Shadows"),
-    ("saturation", "Saturation"),
-    ("warmth", "Warmth"),
-    ("tint", "Tint"),
+    // Translators: A slider that makes a photo brighter or darker
+    ("exposure", tr_later!("Exposure")),
+    ("contrast", tr_later!("Contrast")),
+    ("highlights", tr_later!("Highlights")),
+    // Translators: A slider that changes how light the dark parts of a photo are
+    ("shadows", tr_later!("Shadows")),
+    ("saturation", tr_later!("Saturation")),
+    ("warmth", tr_later!("Warmth")),
+    // Translators: A slider that makes a photo more green or more purple
+    ("tint", tr_later!("Tint")),
 ];
 const EXPOSURE: usize = 0;
 const CONTRAST: usize = 1;
@@ -76,15 +80,56 @@ const fn filter(
 }
 
 pub static FILTERS: [Filter; 9] = [
-    filter("none", "Original", 1.0, 0.0, 0.0, [1.0, 1.0, 1.0]),
-    filter("vivid", "Vivid", 1.35, 0.35, 0.0, [1.0, 1.0, 1.0]),
-    filter("warm", "Warm", 1.1, 0.1, 0.0, [1.06, 1.0, 0.88]),
-    filter("cool", "Cool", 1.0, 0.1, 0.0, [0.9, 0.99, 1.07]),
-    filter("fade", "Fade", 0.75, -0.2, 0.09, [1.0, 0.99, 0.96]),
-    filter("dramatic", "Dramatic", 0.7, 0.8, 0.0, [1.0, 1.0, 1.0]),
-    filter("mono", "Mono", 0.0, 0.0, 0.0, [1.0, 1.0, 1.0]),
-    filter("noir", "Noir", 0.0, 0.9, 0.0, [1.0, 1.0, 1.0]),
-    filter("sepia", "Sepia", 0.0, 0.05, 0.03, [1.0, 0.86, 0.67]),
+    filter(
+        "none",
+        // Translators: A photo without a filter
+        tr_later!("Original"),
+        1.0,
+        0.0,
+        0.0,
+        [1.0, 1.0, 1.0],
+    ),
+    filter(
+        "vivid",
+        // Translators: A filter that makes the colors of photos stronger
+        tr_later!("Vivid"),
+        1.35,
+        0.35,
+        0.0,
+        [1.0, 1.0, 1.0],
+    ),
+    // Translators: A filter that makes photos more yellow
+    filter("warm", tr_later!("Warm"), 1.1, 0.1, 0.0, [1.06, 1.0, 0.88]),
+    // Translators: A filter that makes colors more blue, the opposite of Warm
+    filter("cool", tr_later!("Cool"), 1.0, 0.1, 0.0, [0.9, 0.99, 1.07]),
+    filter(
+        "fade",
+        tr_later!("photo", "Fade"),
+        0.75,
+        -0.2,
+        0.09,
+        [1.0, 0.99, 0.96],
+    ),
+    filter(
+        "dramatic",
+        // Translators: A filter for photos
+        tr_later!("Dramatic"),
+        0.7,
+        0.8,
+        0.0,
+        [1.0, 1.0, 1.0],
+    ),
+    filter("mono", tr_later!("Mono"), 0.0, 0.0, 0.0, [1.0, 1.0, 1.0]),
+    // Translators: A black and white look with much contrast, as in old films
+    filter("noir", tr_later!("Noir"), 0.0, 0.9, 0.0, [1.0, 1.0, 1.0]),
+    filter(
+        "sepia",
+        tr_later!("Sepia"),
+        0.0,
+        0.05,
+        0.03,
+        [1.0, 0.86, 0.67],
+    ),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq)]

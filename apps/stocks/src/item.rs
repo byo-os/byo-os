@@ -3,6 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::words;
+use byo_kit::tr;
 
 /// Each kind has its own source of prices.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -26,9 +27,9 @@ impl Kind {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Shares => "Shares and funds",
-            Self::Currencies => "Currencies",
-            Self::Crypto => "Crypto",
+            Self::Shares => tr!("Shares and funds"),
+            Self::Currencies => tr!("Currencies"),
+            Self::Crypto => tr!("Crypto"),
         }
     }
 
@@ -54,6 +55,15 @@ pub struct Item {
 pub type Id = (Kind, String);
 
 impl Item {
+    /// Its name as people see it. Those of currencies are in their language, even if it was another one when it was added.
+    pub fn title(&self) -> String {
+        match self.kind {
+            Kind::Currencies => crate::sources::pair_name(&self.symbol),
+            _ => None,
+        }
+        .unwrap_or_else(|| self.name.clone())
+    }
+
     pub fn id(&self) -> Id {
         (self.kind, self.symbol.clone())
     }
@@ -100,13 +110,31 @@ impl Range {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Day => "1D",
-            Self::Week => "1W",
-            Self::Month => "1M",
-            Self::Quarter => "3M",
-            Self::Year => "1Y",
-            Self::Five => "5Y",
-            Self::All => "All",
+            Self::Day => {
+                // Translators: 1 day, as short as possible, for a button
+                tr!("1D")
+            }
+            Self::Week => {
+                // Translators: 1 week, as short as possible, for a button
+                tr!("1W")
+            }
+            Self::Month => {
+                // Translators: 1 month, as short as possible, for a button
+                tr!("1M")
+            }
+            Self::Quarter => {
+                // Translators: 3 months, as short as possible, for a button
+                tr!("3M")
+            }
+            Self::Year => {
+                // Translators: 1 year, as short as possible, for a button
+                tr!("1Y")
+            }
+            Self::Five => {
+                // Translators: 5 years, as short as possible, for a button
+                tr!("5Y")
+            }
+            Self::All => tr!("All"),
         }
     }
 

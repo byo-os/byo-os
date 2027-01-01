@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, Parts, cut};
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use crate::place::{Area, Side};
 use crate::{Does, Launcher, Object, continuing, draw, is, text};
@@ -175,9 +176,17 @@ impl Launcher {
                 self.ask_windows("deactivate", seat);
                 if let Some(window) = window.filter(|_| button == "2") {
                     let all = [
-                        (Some(Does::Show(window.clone())), "Show".to_owned(), false),
+                        (
+                            Some(Does::Show(window.clone())),
+                            tr!("Show").to_owned(),
+                            false,
+                        ),
                         (None, String::new(), false),
-                        (Some(Does::CloseWindow(window)), "Close".to_owned(), false),
+                        (
+                            Some(Does::CloseWindow(window)),
+                            tr!("Close").to_owned(),
+                            false,
+                        ),
                     ];
                     self.show_menu("", &all, &[val("at", view)], seat);
                 }
@@ -253,7 +262,7 @@ impl Launcher {
     }
 
     fn icon_parts(&self) -> Vec<Part> {
-        let all = self.icon_part(ALL, 0, "All Apps", self.is_open, |id, page| {
+        let all = self.icon_part(ALL, 0, tr!("All Apps"), self.is_open, |id, page| {
             let name = "fd:org.byo.Launcher sf:square.grid.3x3.fill";
             page.put("icon", id, &[val("name", name), val("size", "32")]);
         });

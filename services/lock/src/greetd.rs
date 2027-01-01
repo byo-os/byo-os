@@ -8,6 +8,7 @@ use serde_json::{Value, json};
 use zeroize::Zeroize;
 
 use crate::talk::Asker;
+use byo_kit::tr;
 
 /// No answer is that long.
 const MOST: u32 = 1 << 20;
@@ -41,7 +42,7 @@ fn problem(answer: &Value) -> String {
     match text("error_type") {
         "auth_error" => String::new(),
         _ => match text("description") {
-            "" => "Login failed".to_owned(),
+            "" => tr!("Login failed").to_owned(),
             text => text.to_owned(),
         },
     }
@@ -104,7 +105,7 @@ pub fn log_in(
         _ => {
             let _ = say(json!({ "type": "cancel_session" }));
             Err(match problem(&answer) {
-                text if text.is_empty() => "The session couldn’t be started".into(),
+                text if text.is_empty() => tr!("The session couldn’t be started").into(),
                 text => text,
             })
         }

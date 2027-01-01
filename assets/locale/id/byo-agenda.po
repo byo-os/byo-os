@@ -1,0 +1,314 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "Acara Baru"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "Kalender Baru"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "Hapus Acara"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "Hari"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "Minggu"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "Bulan"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "Biru"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "Pirus"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "Hijau"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "Emas"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "Oranye"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "Merah"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "Merah Muda"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "Ungu"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "Kalender"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "Navigasi"
+
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Lihat"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "Kalender"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "Acara"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "Only this"
+msgstr "Hanya ini"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "This and later"
+msgstr "Ini dan setelahnya"
+
+#: apps/agenda/src/draw.rs
+msgctxt "events"
+msgid "All"
+msgstr "Semua"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "Lokasi"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "Sepanjang hari"
+
+#. A label for the date and time when the event begins
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "Mulai"
+
+#. Label of the time when an event ends
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "Berakhir"
+
+#. A label for how often the event repeats
+#: apps/agenda/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "Pengulangan"
+
+#. A label for the date on which an event stops repeating
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "Hingga"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Tanggal atau “{example}”"
+
+#. When to be reminded of an event
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "Peringatan"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "Pada hari acara"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 hari sebelumnya"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 minggu sebelumnya"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "Pada waktu acara"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 menit sebelumnya"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 menit sebelumnya"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 menit sebelumnya"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 jam sebelumnya"
+
+#. A web address. The noun
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "Tautan"
+
+#: apps/agenda/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Catatan"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "Tidak Ada Acara"
+
+#. Events of a day that there is no space for
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} lainnya"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "Layanan kalender tidak berjalan, atau Kalender tidak diizinkan menggunakannya."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "Anda tidak memiliki izin untuk mengubah kalender ini."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Tindakan tidak dapat diselesaikan"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "Senin"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "Sabtu"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "Minggu"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 menit"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 menit"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 menit"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 jam"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ jam"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 jam"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "Tampilan default"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "Hari pertama dalam seminggu"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "Acara baru"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "Durasi"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "Tidak untuk acara sepanjang hari"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "Setiap hari"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "Setiap hari kerja"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "Setiap minggu"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Setiap 2 minggu"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "Setiap bulan"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "Setiap tahun"
+
+#~ msgid "Notes"
+#~ msgstr "Catatan"
+
+#~ msgid "View"
+#~ msgstr "Tampilan"
+
+#~ msgid "Repeat"
+#~ msgstr "Ulangi"
+
+#~ msgid "Only this"
+#~ msgstr "Hanya ini"
+
+#~ msgid "Future"
+#~ msgstr "Mendatang"

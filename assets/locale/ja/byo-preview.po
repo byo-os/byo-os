@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/preview/src/lib.rs
+msgid "This file no longer exists"
+msgstr "このファイルはもうありません"
+
+#: services/preview/src/lib.rs
+msgid "You don’t have permission to open this file"
+msgstr "このファイルを開く権限がありません"
+
+#: services/preview/src/lib.rs
+msgid "This file can’t be opened"
+msgstr "このファイルは開けません"
+
+#: services/preview/src/lib.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count}項目"
+
+#: services/preview/src/lib.rs
+msgid "Stored in the cloud. Open to download."
+msgstr "クラウドに保存されています。開くとダウンロードされます。"
+
+#: services/preview/src/lib.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count}バイト"

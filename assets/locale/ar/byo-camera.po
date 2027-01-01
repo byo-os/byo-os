@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "فتح بطاقة الضيف"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "إضافة هذا الجهاز في الإعدادات"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "نص"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "نسخ النص"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 ثوانٍ"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 ثوانٍ"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "فتح آخر صورة"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "الكاميرا"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "التقاط صورة"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "صورة"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "فيديو"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "الكاميرا التالية"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "عكس المعاينة"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "إظهار الشبكة"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "المؤقت"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "الكاميرا"
+
+#. The light of a camera
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "الفلاش"
+
+#. Waits some seconds before the photo is taken
+#: apps/camera/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "المؤقت"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr "الشبكة"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "التأثير"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "جارٍ البدء…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "الكاميرا غير متوفرة"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "لا يمكن لـ BYO/OS استخدام كاميرا هذا الجهاز بعد."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "وصّل كاميرا لالتقاط الصور والفيديوهات."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "لم يُعثر على كاميرا"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "تسجيل"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "إلغاء المؤقت"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "إيقاف التسجيل"
+
+#. A button that starts recording a video
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "تسجيل فيديو"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "تعذر بدء التسجيل: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "تعذر فتح الرابط: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "تعذر فتح الإعدادات: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "تعذر فتح الملف: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "تعذر فتح الملفات: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "تعذر حفظ الصورة. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "قوطع تسجيل فيديو وجرى استرداده."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "تعذرت الكتابة إلى \"{folder}\": {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "الميكروفون الافتراضي"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "حفظ في"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "الدقة"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "الميكروفون"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "عكس المعاينة"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "لا تُعكس صورة الكاميرات الخلفية أبدًا."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "الحفظ كما في المعاينة"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "تُعكس الصور والفيديوهات أيضًا."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "إظهار الشبكة"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "تعذر حفظ الفيديو: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "انتهى التسجيل مبكرًا. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "لم يعد الصوت يُسجل. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "يُسجل الفيديو بدون صوت. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "المؤقت"

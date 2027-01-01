@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "トラックパッド"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "ゲームコントローラー"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "テキスト入力欄"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "キー"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "遅いポインタ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "標準のポインタ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "速いポインタ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "デバイスを選択"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "デバイスなし"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "デバイスを追加すると、ここから操作できます。"
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "再接続中…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "接続が遅くなっています"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "テキストを入力または音声入力"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "左"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "下"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "上"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "右"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "前へ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "再生/一時停止"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "次へ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "ミュート"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "音量を下げる"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "音量を上げる"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "デバイスを選択"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "「{device}」での許可を待っています"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "「{device}」はロックされています"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "続けるにはロックを解除してください。"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "「{device}」が許可していません"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "そのデバイスの設定で、このデバイスからの操作を許可してください。"
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "「{device}」で停止されました"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "別のデバイスが「{device}」を操作しています"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "「{device}」を待っています"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "「{device}」に接続できません"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "「{device}」に接続中…"

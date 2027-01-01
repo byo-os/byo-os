@@ -1,0 +1,1423 @@
+# Sources used:
+# - Microsoft Persian Style Guide, https://download.microsoft.com/download/3/e/c/3ec58a9a-70ff-4a31-8cfd-d185983111be/fas-irn-StyleGuide.pdf
+# - https://gitlab.gnome.org/GNOME/{nautilus,gtk,gnome-control-center,gnome-text-editor,gnome-software} (po/fa.po)
+
+language = "fa"
+name = "فارسی"
+
+[style]
+address = "Formal and friendly written Persian, not colloquial. Polite plural in sentences (“انتخاب کنید”). Buttons and menu items are nouns or infinitives: “ذخیره”, “بستن”, “افزودن”"
+capitals = "Persian has no capitals; ignore English Title Case"
+quotes = "« », also where the English has “ ”. No single quotes"
+punctuation = "، ؛ ؟ with no space before. Full stop only after whole sentences. “…” without a space before it. Verbs go at the end of a sentence, so don’t leave an ellipsis in the middle"
+numbers = "Persian digits ۰–۹ in text, with ٫ as the decimal and ٬ as the thousands separator (۱٬۲۳۴٫۵), and ٪ after the number (۵۰٪). Keep Latin digits inside Latin names and codes (MP4, IPv6, key names)"
+latin = "Brand, product and protocol names stay in Latin letters (PDF, Git, app names of others); everyday words have Persian spellings (وای‌فای, بلوتوث, ایمیل). Put a Persian noun before a Latin name (“پروندهٔ PDF”). Don’t add direction marks"
+plurals = "Two forms for gettext, but the noun stays singular after a number (“۲ پرونده”), so the forms are often the same"
+gender = "No grammatical gender"
+other = "Use the zero-width non-joiner (U+200C) correctly: می‌شود, پرونده‌ها. Persian ی and ک, never Arabic ي and ك. Ezafe after ه as هٔ. Prefer the common word over new coinages that people don’t know (پوشه, not شاخه)"
+plural_forms = "nplurals=2; plural=(n > 1);"
+
+[[term]]
+en = "File"
+to = "پرونده"
+avoid = ["فایل"]
+note = "“پرونده” is usual in software (GNOME, Windows); “فایل” only where people would not understand otherwise"
+
+[[term]]
+en = "Edit"
+to = "ویرایش"
+
+[[term]]
+en = "View"
+to = "نما"
+
+[[term]]
+en = "Window"
+to = "پنجره"
+
+[[term]]
+en = "Help"
+to = "راهنما"
+
+[[term]]
+en = "Go"
+to = "برو"
+note = "menu title “رفتن” is also seen"
+
+[[term]]
+en = "Folder"
+to = "پوشه"
+avoid = ["شاخه"]
+
+[[term]]
+en = "Document"
+to = "سند"
+
+[[term]]
+en = "Desktop"
+to = "میزکار"
+avoid = ["دسکتاپ", "رومیزی"]
+
+[[term]]
+en = "Dock"
+to = "داک"
+
+[[term]]
+en = "Taskbar"
+to = "نوار وظیفه"
+
+[[term]]
+en = "Menu"
+to = "منو"
+avoid = ["فهرست"]
+note = "“فهرست” is a list"
+
+[[term]]
+en = "Menu bar"
+to = "نوار منو"
+
+[[term]]
+en = "Toolbar"
+to = "نوار ابزار"
+
+[[term]]
+en = "Sidebar"
+to = "نوار کناری"
+avoid = ["نوار جانبی"]
+
+[[term]]
+en = "Tab"
+to = "زبانه"
+avoid = ["تب"]
+
+[[term]]
+en = "Button"
+to = "دکمه"
+
+[[term]]
+en = "Checkbox"
+to = "کادر انتخاب"
+avoid = ["جعبهٔ تیکی"]
+
+[[term]]
+en = "Slider"
+to = "لغزنده"
+avoid = ["سرنده"]
+
+[[term]]
+en = "Field"
+to = "کادر"
+avoid = ["فیلد"]
+note = "where one types: “کادر متن”"
+
+[[term]]
+en = "Dialog"
+to = "کادر گفتگو"
+
+[[term]]
+en = "Notification"
+to = "اعلان"
+
+[[term]]
+en = "Alert"
+to = "هشدار"
+
+[[term]]
+en = "Shortcut"
+to = "میان‌بر"
+
+[[term]]
+en = "Setting"
+to = "تنظیم"
+
+[[term]]
+en = "Settings"
+to = "تنظیمات"
+
+[[term]]
+en = "Defaults"
+to = "پیش‌فرض‌ها"
+note = "Restore Defaults: “بازگردانی پیش‌فرض‌ها”"
+
+[[term]]
+en = "Preferences"
+to = "ترجیحات"
+
+[[term]]
+en = "Appearance"
+to = "ظاهر"
+
+[[term]]
+en = "Theme"
+to = "زمینه"
+avoid = ["تم"]
+
+[[term]]
+en = "Accent color"
+to = "رنگ تأکیدی"
+avoid = ["رنگ لهجه"]
+
+[[term]]
+en = "Wallpaper"
+to = "کاغذدیواری"
+avoid = ["تصویر زمینه"]
+
+[[term]]
+en = "Icon"
+to = "نماد"
+avoid = ["شمایل", "آیکون"]
+
+[[term]]
+en = "Font"
+to = "قلم"
+avoid = ["فونت"]
+
+[[term]]
+en = "Typeface"
+to = "قلم"
+note = "typeface: where both occur, “خانوادهٔ قلم”"
+
+[[term]]
+en = "Bold"
+to = "پررنگ"
+avoid = ["توپر"]
+
+[[term]]
+en = "Italic"
+to = "کج"
+avoid = ["مورب"]
+
+[[term]]
+en = "Underline"
+to = "زیرخط"
+
+[[term]]
+en = "Clipboard"
+to = "بریده‌دان"
+avoid = ["تخته‌گیره", "کلیپ‌بورد"]
+
+[[term]]
+en = "Cut"
+to = "برش"
+
+[[term]]
+en = "Copy"
+to = "رونوشت"
+avoid = ["کپی"]
+note = "verb and noun; on buttons also understood: “رونوشت”"
+
+[[term]]
+en = "Paste"
+to = "چسباندن"
+avoid = ["جای‌گذاری"]
+
+[[term]]
+en = "Undo"
+to = "واگرد"
+avoid = ["برگردان"]
+
+[[term]]
+en = "Redo"
+to = "ازنو"
+avoid = ["انجام دوباره"]
+
+[[term]]
+en = "Select"
+to = "انتخاب"
+avoid = ["گزینش"]
+
+[[term]]
+en = "Select All"
+to = "انتخاب همه"
+
+[[term]]
+en = "Find"
+to = "یافتن"
+
+[[term]]
+en = "Replace"
+to = "جایگزینی"
+
+[[term]]
+en = "Search"
+to = "جستجو"
+avoid = ["جست‌وجو"]
+note = "written “جستجو” throughout"
+
+[[term]]
+en = "Filter"
+to = "پالایه"
+avoid = ["فیلتر"]
+
+[[term]]
+en = "Sort"
+to = "مرتب‌سازی"
+
+[[term]]
+en = "Delete"
+to = "حذف"
+
+[[term]]
+en = "Remove"
+to = "برداشتن"
+note = "from a list; the item stays"
+
+[[term]]
+en = "Move to Trash"
+to = "انتقال به زباله‌دان"
+
+[[term]]
+en = "Trash"
+to = "زباله‌دان"
+avoid = ["سطل بازیافت"]
+
+[[term]]
+en = "Empty Trash"
+to = "خالی کردن زباله‌دان"
+
+[[term]]
+en = "Restore"
+to = "بازیابی"
+
+[[term]]
+en = "Rename"
+to = "تغییر نام"
+
+[[term]]
+en = "Duplicate"
+to = "تکثیر"
+avoid = ["دوتا کردن"]
+
+[[term]]
+en = "New"
+to = "جدید"
+avoid = ["تازه"]
+
+[[term]]
+en = "Open"
+to = "باز کردن"
+avoid = ["گشودن"]
+
+[[term]]
+en = "Open With"
+to = "باز کردن با"
+
+[[term]]
+en = "Close"
+to = "بستن"
+
+[[term]]
+en = "Save"
+to = "ذخیره"
+
+[[term]]
+en = "Save As…"
+to = "ذخیره با نام…"
+avoid = ["ذخیره به شکل…"]
+
+[[term]]
+en = "Don't Save"
+to = "ذخیره نکن"
+
+[[term]]
+en = "Cancel"
+to = "لغو"
+avoid = ["انصراف"]
+
+[[term]]
+en = "OK"
+to = "تأیید"
+avoid = ["باشه"]
+
+[[term]]
+en = "Done"
+to = "تمام"
+avoid = ["انجام شد"]
+
+[[term]]
+en = "Apply"
+to = "اعمال"
+
+[[term]]
+en = "Add"
+to = "افزودن"
+avoid = ["اضافه کردن"]
+
+[[term]]
+en = "Create"
+to = "ایجاد"
+avoid = ["ساختن"]
+
+[[term]]
+en = "Continue"
+to = "ادامه"
+
+[[term]]
+en = "Skip"
+to = "رد کردن"
+avoid = ["پرش"]
+
+[[term]]
+en = "Back"
+to = "بازگشت"
+avoid = ["عقب"]
+
+[[term]]
+en = "Next"
+to = "بعدی"
+
+[[term]]
+en = "Previous"
+to = "قبلی"
+avoid = ["پیشین"]
+
+[[term]]
+en = "Quit"
+to = "خروج"
+
+[[term]]
+en = "Force Quit"
+to = "خروج اجباری"
+
+[[term]]
+en = "Restart"
+to = "راه‌اندازی دوباره"
+avoid = ["ری‌استارت"]
+
+[[term]]
+en = "Shut Down"
+to = "خاموش کردن"
+
+[[term]]
+en = "Sleep"
+to = "خواب"
+
+[[term]]
+en = "Lock Screen"
+to = "قفل کردن صفحه"
+
+[[term]]
+en = "Log In"
+to = "ورود"
+
+[[term]]
+en = "Log Out"
+to = "خروج از حساب"
+
+[[term]]
+en = "User"
+to = "کاربر"
+
+[[term]]
+en = "Account"
+to = "حساب کاربری"
+
+[[term]]
+en = "Administrator"
+to = "مدیر"
+
+[[term]]
+en = "Guest"
+to = "مهمان"
+
+[[term]]
+en = "Password"
+to = "گذرواژه"
+avoid = ["رمز عبور", "پسورد"]
+
+[[term]]
+en = "Passkey"
+to = "کلید عبور"
+
+[[term]]
+en = "Username"
+to = "نام کاربری"
+
+[[term]]
+en = "Email"
+to = "ایمیل"
+avoid = ["رایانامه"]
+
+[[term]]
+en = "Email address"
+to = "نشانی ایمیل"
+avoid = ["آدرس ایمیل"]
+
+[[term]]
+en = "Mailbox"
+to = "صندوق پستی"
+
+[[term]]
+en = "Inbox"
+to = "صندوق ورودی"
+
+[[term]]
+en = "Drafts"
+to = "پیش‌نویس‌ها"
+
+[[term]]
+en = "Sent"
+to = "ارسال‌شده"
+
+[[term]]
+en = "Junk"
+to = "هرزنامه"
+avoid = ["اسپم"]
+
+[[term]]
+en = "Attachment"
+to = "پیوست"
+
+[[term]]
+en = "Reply"
+to = "پاسخ"
+
+[[term]]
+en = "Forward"
+to = "هدایت"
+avoid = ["جلو"]
+note = "forward mail"
+
+[[term]]
+en = "Message"
+to = "پیام"
+
+[[term]]
+en = "Chat"
+to = "گفتگو"
+avoid = ["گپ", "چت"]
+
+[[term]]
+en = "Contact"
+to = "مخاطب"
+avoid = ["تماس"]
+
+[[term]]
+en = "Group"
+to = "گروه"
+
+[[term]]
+en = "Invite"
+to = "دعوت"
+
+[[term]]
+en = "Share"
+to = "هم‌رسانی"
+avoid = ["اشتراک‌گذاری"]
+note = "“اشتراک” alone is a subscription"
+
+[[term]]
+en = "Shared"
+to = "هم‌رسانده"
+
+[[term]]
+en = "Link"
+to = "پیوند"
+avoid = ["لینک"]
+note = "address"
+
+[[term]]
+en = "Link"
+to = "پیوند دادن"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "دستگاه"
+avoid = ["افزاره"]
+
+[[term]]
+en = "Computer"
+to = "رایانه"
+avoid = ["کامپیوتر"]
+
+[[term]]
+en = "Phone"
+to = "تلفن"
+avoid = ["گوشی"]
+
+[[term]]
+en = "Tablet"
+to = "رایانهٔ لوحی"
+avoid = ["رایانک"]
+
+[[term]]
+en = "Display"
+to = "نمایشگر"
+
+[[term]]
+en = "Screen"
+to = "صفحه‌نمایش"
+
+[[term]]
+en = "Resolution"
+to = "وضوح"
+avoid = ["تفکیک‌پذیری"]
+
+[[term]]
+en = "Brightness"
+to = "روشنایی"
+
+[[term]]
+en = "Battery"
+to = "باتری"
+
+[[term]]
+en = "Charging"
+to = "شارژ شدن"
+
+[[term]]
+en = "Power"
+to = "برق"
+avoid = ["نیرو"]
+note = "energy settings: “برق”"
+
+[[term]]
+en = "Network"
+to = "شبکه"
+
+[[term]]
+en = "Wi-Fi"
+to = "وای‌فای"
+avoid = ["Wi-Fi"]
+
+[[term]]
+en = "Bluetooth"
+to = "بلوتوث"
+
+[[term]]
+en = "Connect"
+to = "اتصال"
+
+[[term]]
+en = "Disconnect"
+to = "قطع اتصال"
+
+[[term]]
+en = "Connected"
+to = "متصل"
+avoid = ["وصل شده"]
+
+[[term]]
+en = "Offline"
+to = "آفلاین"
+avoid = ["برون‌خط"]
+
+[[term]]
+en = "Airplane mode"
+to = "حالت هواپیما"
+
+[[term]]
+en = "Hotspot"
+to = "نقطهٔ اتصال"
+avoid = ["نقطهٔ داغ"]
+
+[[term]]
+en = "Router"
+to = "مسیریاب"
+avoid = ["روتر"]
+
+[[term]]
+en = "Server"
+to = "سرور"
+avoid = ["کارساز"]
+
+[[term]]
+en = "Address"
+to = "نشانی"
+avoid = ["آدرس"]
+
+[[term]]
+en = "Port"
+to = "درگاه"
+
+[[term]]
+en = "Proxy"
+to = "پراکسی"
+avoid = ["پیشکار"]
+
+[[term]]
+en = "Firewall"
+to = "دیوار آتش"
+avoid = ["فایروال"]
+
+[[term]]
+en = "Permission"
+to = "اجازه"
+avoid = ["مجوز"]
+note = "“مجوز” is the license here"
+
+[[term]]
+en = "Allow"
+to = "اجازه دادن"
+
+[[term]]
+en = "Don't Allow"
+to = "اجازه ندادن"
+
+[[term]]
+en = "Allow Once"
+to = "یک بار اجازه دادن"
+
+[[term]]
+en = "Block"
+to = "مسدود کردن"
+
+[[term]]
+en = "Privacy"
+to = "حریم خصوصی"
+
+[[term]]
+en = "Security"
+to = "امنیت"
+
+[[term]]
+en = "Encryption"
+to = "رمزنگاری"
+
+[[term]]
+en = "Encrypted"
+to = "رمزنگاری‌شده"
+
+[[term]]
+en = "Certificate"
+to = "گواهی"
+
+[[term]]
+en = "Key"
+to = "کلید"
+
+[[term]]
+en = "Fingerprint"
+to = "اثر انگشت"
+
+[[term]]
+en = "Update"
+to = "به‌روزرسانی"
+avoid = ["آپدیت"]
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "به‌روزرسانی"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "نصب"
+
+[[term]]
+en = "Uninstall"
+to = "حذف نصب"
+
+[[term]]
+en = "Version"
+to = "نسخه"
+
+[[term]]
+en = "Download"
+to = "بارگیری"
+avoid = ["دانلود"]
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "بارگیری"
+avoid = ["دانلود"]
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "بارگذاری"
+avoid = ["آپلود"]
+note = "upload; not for “loading”"
+
+[[term]]
+en = "Downloads"
+to = "بارگیری‌ها"
+
+[[term]]
+en = "Sync"
+to = "همگام‌سازی"
+
+[[term]]
+en = "Backup"
+to = "پشتیبان"
+
+[[term]]
+en = "Back Up"
+to = "پشتیبان‌گیری"
+
+[[term]]
+en = "Disk"
+to = "دیسک"
+
+[[term]]
+en = "Drive"
+to = "درایو"
+
+[[term]]
+en = "Volume"
+to = "حجم"
+note = "on a disk. a volume on a disk"
+
+[[term]]
+en = "Volume"
+to = "بلندی صدا"
+avoid = ["حجم صدا"]
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "پارتیشن"
+
+[[term]]
+en = "Format"
+to = "قالب‌بندی"
+avoid = ["فرمت"]
+
+[[term]]
+en = "Erase"
+to = "پاک کردن"
+
+[[term]]
+en = "Mount"
+to = "سوار کردن"
+
+[[term]]
+en = "Eject"
+to = "بیرون دادن"
+
+[[term]]
+en = "Storage"
+to = "فضای ذخیره‌سازی"
+
+[[term]]
+en = "Memory"
+to = "حافظه"
+
+[[term]]
+en = "Processor"
+to = "پردازنده"
+
+[[term]]
+en = "Graphics"
+to = "گرافیک"
+
+[[term]]
+en = "Process"
+to = "فرایند"
+
+[[term]]
+en = "Task"
+to = "وظیفه"
+avoid = ["کار"]
+
+[[term]]
+en = "App"
+to = "برنامه"
+avoid = ["کاره", "اپلیکیشن"]
+
+[[term]]
+en = "Application"
+to = "برنامه"
+
+[[term]]
+en = "Service"
+to = "خدمت"
+avoid = ["سرویس"]
+
+[[term]]
+en = "Component"
+to = "مؤلفه"
+
+[[term]]
+en = "Extension"
+to = "افزونه"
+
+[[term]]
+en = "Browser"
+to = "مرورگر"
+
+[[term]]
+en = "Website"
+to = "وبگاه"
+avoid = ["وب‌سایت"]
+
+[[term]]
+en = "Web page"
+to = "صفحهٔ وب"
+
+[[term]]
+en = "Bookmark"
+to = "نشانک"
+
+[[term]]
+en = "History"
+to = "تاریخچه"
+avoid = ["تاریخ"]
+
+[[term]]
+en = "Private window"
+to = "پنجرهٔ خصوصی"
+
+[[term]]
+en = "Cookie"
+to = "کوکی"
+
+[[term]]
+en = "Reload"
+to = "بارگذاری دوباره"
+
+[[term]]
+en = "Home page"
+to = "صفحهٔ خانگی"
+
+[[term]]
+en = "Address bar"
+to = "نوار نشانی"
+
+[[term]]
+en = "Terminal"
+to = "پایانه"
+avoid = ["ترمینال"]
+
+[[term]]
+en = "Command"
+to = "فرمان"
+
+[[term]]
+en = "Console"
+to = "کنسول"
+
+[[term]]
+en = "Log"
+to = "گزارش رویداد"
+note = "a log; “گزارش” alone is a report"
+
+[[term]]
+en = "Error"
+to = "خطا"
+
+[[term]]
+en = "Warning"
+to = "هشدار"
+
+[[term]]
+en = "Crash"
+to = "فروپاشی"
+note = "a crash: “از کار افتادن” reads best in sentences"
+
+[[term]]
+en = "Report"
+to = "گزارش"
+
+[[term]]
+en = "Feedback"
+to = "بازخورد"
+
+[[term]]
+en = "License"
+to = "پروانه"
+avoid = ["مجوز"]
+
+[[term]]
+en = "Source code"
+to = "کد منبع"
+
+[[term]]
+en = "Repository"
+to = "مخزن"
+
+[[term]]
+en = "Branch"
+to = "شاخه"
+
+[[term]]
+en = "Commit"
+to = "کامیت"
+avoid = ["ثبت"]
+
+[[term]]
+en = "Merge"
+to = "ادغام"
+
+[[term]]
+en = "Conflict"
+to = "تعارض"
+
+[[term]]
+en = "Container"
+to = "دربردار"
+avoid = ["کانتینر", "بارگنج"]
+note = "container: “کانتینر” is what developers say; use کانتینر if unclear"
+
+[[term]]
+en = "Virtual machine"
+to = "ماشین مجازی"
+
+[[term]]
+en = "Image"
+to = "ایمیج"
+avoid = ["تصویر"]
+note = "of a container or disk. image of a disk or container"
+
+[[term]]
+en = "Snapshot"
+to = "تصویر لحظه‌ای"
+
+[[term]]
+en = "Photo"
+to = "عکس"
+
+[[term]]
+en = "Picture"
+to = "تصویر"
+avoid = ["عکس"]
+
+[[term]]
+en = "Image"
+to = "تصویر"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "ویدیو"
+avoid = ["ویدئو", "فیلم"]
+
+[[term]]
+en = "Album"
+to = "آلبوم"
+
+[[term]]
+en = "Camera"
+to = "دوربین"
+
+[[term]]
+en = "Microphone"
+to = "میکروفون"
+avoid = ["صدابر"]
+
+[[term]]
+en = "Screenshot"
+to = "نماگرفت"
+avoid = ["اسکرین‌شات"]
+
+[[term]]
+en = "Screen recording"
+to = "ضبط صفحه"
+
+[[term]]
+en = "Record"
+to = "ضبط"
+
+[[term]]
+en = "Recording"
+to = "ضبط‌شده"
+
+[[term]]
+en = "Crop"
+to = "برش تصویر"
+note = "crop; “برش” alone is Cut"
+
+[[term]]
+en = "Rotate"
+to = "چرخاندن"
+
+[[term]]
+en = "Flip"
+to = "قرینه کردن"
+
+[[term]]
+en = "Zoom In"
+to = "بزرگ‌نمایی"
+
+[[term]]
+en = "Zoom Out"
+to = "کوچک‌نمایی"
+
+[[term]]
+en = "Full Screen"
+to = "تمام‌صفحه"
+
+[[term]]
+en = "Play"
+to = "پخش"
+
+[[term]]
+en = "Pause"
+to = "مکث"
+
+[[term]]
+en = "Stop"
+to = "توقف"
+
+[[term]]
+en = "Mute"
+to = "بی‌صدا"
+
+[[term]]
+en = "Playlist"
+to = "فهرست پخش"
+
+[[term]]
+en = "Episode"
+to = "قسمت"
+
+[[term]]
+en = "Podcast"
+to = "پادکست"
+
+[[term]]
+en = "Audiobook"
+to = "کتاب صوتی"
+
+[[term]]
+en = "Chapter"
+to = "فصل"
+
+[[term]]
+en = "Feed"
+to = "خوراک"
+
+[[term]]
+en = "Article"
+to = "مقاله"
+
+[[term]]
+en = "Book"
+to = "کتاب"
+
+[[term]]
+en = "Dictionary"
+to = "واژه‌نامه"
+avoid = ["دیکشنری"]
+
+[[term]]
+en = "Translation"
+to = "ترجمه"
+
+[[term]]
+en = "Calendar"
+to = "تقویم"
+
+[[term]]
+en = "Event"
+to = "رویداد"
+
+[[term]]
+en = "Reminder"
+to = "یادآور"
+
+[[term]]
+en = "Due date"
+to = "سررسید"
+
+[[term]]
+en = "List"
+to = "فهرست"
+
+[[term]]
+en = "Note"
+to = "یادداشت"
+
+[[term]]
+en = "Spreadsheet"
+to = "صفحه‌گسترده"
+
+[[term]]
+en = "Table"
+to = "جدول"
+
+[[term]]
+en = "Row"
+to = "سطر"
+avoid = ["ردیف"]
+
+[[term]]
+en = "Column"
+to = "ستون"
+
+[[term]]
+en = "Cell"
+to = "خانه"
+avoid = ["سلول"]
+
+[[term]]
+en = "Page"
+to = "صفحه"
+
+[[term]]
+en = "Print"
+to = "چاپ"
+
+[[term]]
+en = "Printer"
+to = "چاپگر"
+
+[[term]]
+en = "Scanner"
+to = "پویشگر"
+avoid = ["اسکنر"]
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "مکان"
+
+[[term]]
+en = "Map"
+to = "نقشه"
+
+[[term]]
+en = "Directions"
+to = "مسیریابی"
+
+[[term]]
+en = "Weather"
+to = "آب‌وهوا"
+
+[[term]]
+en = "Forecast"
+to = "پیش‌بینی"
+
+[[term]]
+en = "Temperature"
+to = "دما"
+
+[[term]]
+en = "Language"
+to = "زبان"
+
+[[term]]
+en = "Region"
+to = "منطقه"
+avoid = ["ناحیه"]
+
+[[term]]
+en = "Time zone"
+to = "منطقهٔ زمانی"
+
+[[term]]
+en = "Keyboard"
+to = "صفحه‌کلید"
+
+[[term]]
+en = "Keyboard layout"
+to = "چیدمان صفحه‌کلید"
+
+[[term]]
+en = "Input method"
+to = "روش ورودی"
+
+[[term]]
+en = "Mouse"
+to = "موشی"
+avoid = ["ماوس"]
+note = "“ماوس” is also common"
+
+[[term]]
+en = "Trackpad"
+to = "صفحهٔ لمسی"
+avoid = ["ترک‌پد"]
+
+[[term]]
+en = "Pointer"
+to = "اشاره‌گر"
+
+[[term]]
+en = "Scroll"
+to = "پیمایش"
+avoid = ["اسکرول"]
+
+[[term]]
+en = "Scroll bar"
+to = "نوار پیمایش"
+avoid = ["نوار لغزش"]
+
+[[term]]
+en = "Click"
+to = "کلیک"
+
+[[term]]
+en = "Double-click"
+to = "دوبار کلیک"
+
+[[term]]
+en = "Drag"
+to = "کشیدن"
+
+[[term]]
+en = "Drop"
+to = "رها کردن"
+
+[[term]]
+en = "Accessibility"
+to = "دسترس‌پذیری"
+avoid = ["دسترسی‌پذیری"]
+
+[[term]]
+en = "Contrast"
+to = "کنتراست"
+avoid = ["سایه‌روشن"]
+
+[[term]]
+en = "Dark"
+to = "تیره"
+
+[[term]]
+en = "Light"
+to = "روشن"
+note = "appearance “Light”; also the word for On"
+
+[[term]]
+en = "Automatic"
+to = "خودکار"
+
+[[term]]
+en = "On"
+to = "روشن"
+
+[[term]]
+en = "Off"
+to = "خاموش"
+
+[[term]]
+en = "Enabled"
+to = "فعال"
+
+[[term]]
+en = "Disabled"
+to = "غیرفعال"
+
+[[term]]
+en = "None"
+to = "هیچ‌کدام"
+
+[[term]]
+en = "All"
+to = "همه"
+
+[[term]]
+en = "Other"
+to = "دیگر"
+avoid = ["سایر"]
+
+[[term]]
+en = "Unknown"
+to = "ناشناخته"
+
+[[term]]
+en = "Untitled"
+to = "بدون عنوان"
+
+[[term]]
+en = "Loading…"
+to = "در حال بارگیری…"
+note = "loading: “در حال بار شدن…” is also used"
+
+[[term]]
+en = "Waiting…"
+to = "در حال انتظار…"
+
+[[term]]
+en = "Progress"
+to = "پیشرفت"
+
+[[term]]
+en = "Agent"
+to = "عامل"
+note = "AI agent: “عامل هوش مصنوعی” where unclear"
+
+[[term]]
+en = "Assistant"
+to = "دستیار"
+
+[[term]]
+en = "Model"
+to = "مدل"
+
+[[term]]
+en = "Prompt"
+to = "درخواست"
+avoid = ["پرامپت"]
+note = "prompt to an AI"
+
+[[term]]
+en = "Provider"
+to = "ارائه‌دهنده"
+
+[[term]]
+en = "API key"
+to = "کلید API"
+
+[[term]]
+en = "Plug-in"
+to = "افزایه"
+avoid = ["پلاگین"]
+
+[[term]]
+en = "Pin"
+to = "سنجاق کردن"
+
+[[term]]
+en = "Archive"
+to = "بایگانی"
+
+[[term]]
+en = "Extract"
+to = "استخراج"
+
+[[term]]
+en = "Compress"
+to = "فشرده‌سازی"
+
+[[term]]
+en = "Torrent"
+to = "تورنت"
+
+[[term]]
+en = "Seed"
+to = "بذرپاشی"
+note = "seeding; “سیدکردن” is jargon"
+
+[[term]]
+en = "Peer"
+to = "همتا"
+
+[[term]]
+en = "Shelf"
+to = "قفسه"
+
+[[term]]
+en = "Workspace"
+to = "فضای کاری"
+
+[[term]]
+en = "Gallery"
+to = "نگارخانه"
+avoid = ["گالری"]
+
+[[term]]
+en = "Draft"
+to = "پیش‌نویس"
+
+[[term]]
+en = "Template"
+to = "قالب"
+
+[[term]]
+en = "Glossary"
+to = "واژه‌نامهٔ اصطلاحات"
+
+[[term]]
+en = "String"
+to = "رشته"
+
+[[term]]
+en = "Fuzzy"
+to = "نیازمند بازبینی"
+avoid = ["مبهم"]

@@ -2,8 +2,9 @@
 //! like after those before it, and all of them again right before they are done.
 
 use byo_kit::formats;
+use byo_kit::{tr, tr_later, tr_now};
 
-use crate::model::{Disk, Format, MBR_END, Part, Scheme, Volume, align_down, align_up};
+use crate::model::{Disk, Format, MBR_END, Part, Scheme, Taken, Volume, align_down, align_up};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Change {
@@ -76,7 +77,7 @@ impl Plan {
 
     fn volume(&self, id: &str) -> Result<&Volume, String> {
         let volume = self.preview.volume(id);
-        volume.ok_or_else(|| "This partition no longer exists.".to_owned())
+        volume.ok_or_else(|| tr!("This partition no longer exists.").to_owned())
     }
 
     pub fn delete(&mut self, id: &str) -> Result<(), String> {
@@ -136,15 +137,20 @@ impl Plan {
     pub fn sizes(&self, id: &str) -> Result<(u64, u64), String> {
         let volume = self.volume(id)?;
         if id.starts_with(NEW) {
-            return Err("Delete this new partition, then add one with another size.".to_owned());
+            return Err(
+                tr!("Delete this new partition, then add one with another size.").to_owned(),
+            );
         }
         may_change(volume)?;
         if !volume.can_shrink && !volume.can_grow {
             return Err(match &*volume.format {
-                "" => "Only partitions with a file system can be resized.".to_owned(),
+                "" => tr!("Only partitions with a file system can be resized.").to_owned(),
                 format => {
                     let format = crate::model::label_of(format);
-                    format!("Resizing {format} partitions isn’t supported on this computer.")
+                    tr!(
+                        "Resizing {format} partitions isn’t supported on this computer.",
+                        format
+                    )
                 }
             });
         }
@@ -157,10 +163,10 @@ impl Plan {
             false => volume.size,
         };
         if least == most && volume.can_shrink && volume.used.is_none() {
-            return Err("Mount this volume first to find out how small it can be.".to_owned());
+            return Err(tr!("Mount this volume first to find out how small it can be.").to_owned());
         }
         if least == most {
-            return Err("There is no free space to resize this partition.".to_owned());
+            return Err(tr!("There is no free space to resize this partition.").to_owned());
         }
         Ok((least, most))
     }
@@ -208,10 +214,10 @@ impl Plan {
             Change::Delete { id, .. } => {
                 let volume = self.volume(id)?;
                 if !volume.is_partition {
-                    return Err("Only partitions can be deleted.".to_owned());
+                    return Err(tr!("Only partitions can be deleted.").to_owned());
                 }
                 if self.preview.has_extended {
-                    return Err(EXTENDED.to_owned());
+                    return Err(tr_now!(EXTENDED).to_owned());
                 }
                 // What is in a container goes with it.
                 let mut all = self.preview.volumes.iter();
@@ -230,10 +236,10 @@ impl Plan {
                 let (least, most) = self.sizes(id)?;
                 match (least..=most).contains(to) {
                     true => Ok(()),
-                    false => Err(format!(
-                        "The size must be between {} and {}.",
-                        formats::bytes(least),
-                        formats::bytes(most)
+                    false => Err(tr!(
+                        "The size must be between {least} and {most}.",
+                        least = formats::bytes(least),
+                        most = formats::bytes(most)
                     )),
                 }
             }
@@ -243,14 +249,14 @@ impl Plan {
     fn check_new(&self, offset: u64, size: u64, format: &Format) -> Result<(), String> {
         let disk = &self.preview;
         if disk.has_extended {
-            return Err(EXTENDED.to_owned());
+            return Err(tr_now!(EXTENDED).to_owned());
         }
         let Some(end) = offset.checked_add(size) else {
-            return Err(NO_SPACE.to_owned());
+            return Err(tr_now!(NO_SPACE).to_owned());
         };
         let is_free = |part: &Part| matches!(part, Part::Free { offset: o, size: s } if *o <= offset && end <= o + s);
         if !disk.parts().iter().any(is_free) {
-            return Err(NO_SPACE.to_owned());
+            return Err(tr_now!(NO_SPACE).to_owned());
         }
         check_size(size, format)?;
         if disk.scheme == Some(Scheme::Mbr) {
@@ -259,7 +265,7 @@ impl Plan {
             }
             if disk.partitions().len() >= 4 {
                 return Err(
-                    "A disk with a Master Boot Record can have up to 4 partitions.".to_owned(),
+                    tr!("A disk with a Master Boot Record can have up to 4 partitions.").to_owned(),
                 );
             }
         }
@@ -267,23 +273,35 @@ impl Plan {
     }
 }
 
-const NO_SPACE: &str = "There isn’t enough free space for this partition.";
-const EXTENDED: &str = "This disk has an extended partition, which isn’t supported yet.";
+const NO_SPACE: &str = tr_later!("There isn’t enough free space for this partition.");
+const EXTENDED: &str = tr_later!("This disk has an extended partition, which isn’t supported yet.");
 
 pub fn needs_gpt(format: &Format) -> String {
-    format!("{} requires a {}.", format.label, Scheme::Gpt.label())
+    // Translators: {format} is a file system, such as APFS
+    tr!(
+        "{format} requires a GUID Partition Map.",
+        format = format.label
+    )
 }
 
 /// Whether a file system can have this size
 pub fn check_size(size: u64, format: &Format) -> Result<(), String> {
     if size < format.least {
         let least = formats::bytes(format.least);
-        return Err(format!("{} requires at least {least}.", format.label));
+        return Err(tr!(
+            "{format} requires at least {size}.",
+            format = format.label,
+            size = least
+        ));
     }
     // The end of a disk can be a bit before that.
     if size > format.most {
         let most = formats::bytes(MBR_END.min(format.most));
-        return Err(format!("{} can have up to {most}.", format.label));
+        return Err(tr!(
+            "{format} can have up to {size}.",
+            format = format.label,
+            size = most
+        ));
     }
     Ok(())
 }
@@ -291,11 +309,11 @@ pub fn check_size(size: u64, format: &Format) -> Result<(), String> {
 fn may_change(volume: &Volume) -> Result<(), String> {
     let name = volume.title();
     if volume.is_system {
-        return Err(format!("“{name}” is needed by the system."));
+        return Err(tr!("“{name}” is needed by the system.", name));
     }
-    match &*volume.taken {
-        "" => Ok(()),
-        by => Err(format!("“{name}” is in use by {by}.")),
+    match volume.taken {
+        Taken::No => Ok(()),
+        taken => Err(taken.problem(name)),
     }
 }
 
@@ -411,9 +429,9 @@ mod tests {
     fn what_is_in_use_stays() {
         let mut one = disk();
         one.volumes[0].is_system = true;
-        one.volumes[1].taken = "LVM".into();
+        one.volumes[1].taken = Taken::Group;
         let mut plan = Plan::new(one);
-        assert!(plan.delete("b1").unwrap_err().contains("LVM"));
+        assert!(plan.delete("b1").unwrap_err().contains("volume group"));
         assert!(plan.delete("b2").unwrap_err().contains("system"));
         assert!(plan.resize("b2", 11 * GIB).is_err());
         // A container is needed if something in it is.

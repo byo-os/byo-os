@@ -1,0 +1,6506 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "Den här datorn"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "Maskinvarudetaljer"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "Enhetsinformation"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "Programvarulicenser"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "Licenser"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "Avancerade inställningar"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "Konfigurationsredigerare"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "Mer"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "Enheten kan inte nås. Försök igen senare."
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "Inställningar kan inte delas just nu. Försök igen."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "Konto"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "Ställ in konto"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "Anslut enheterna"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "Ta emot filer"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "Klistra in det som har kopierats på en annan enhet de senaste två minuterna"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "Delat urklipp"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "Det du gör på en annan enhet visas i slutet av Dock"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "Fortsätt på andra enheter"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "Uppspelningsreglage"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "Skrivare"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "Visa notiser på mina andra enheter"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Endast för den här enheten"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Samma på alla enheter"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Samma som på ”{name}”"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "Inställningarna som enheten har nu sparas i 30 dagar."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "Inställningar och teman"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "Ångra ändringen av {setting}"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "Gör om ändringen av {setting}"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "Fönster och knappar"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "Fält och listor"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "Namnlist"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "Inaktiv namnlist"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "Inaktiv titel"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "Markering"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "Markerad text"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "Knappbeskrivningar"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "Färgschema"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "Anpassa …"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "Inaktiv"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "Aktiv"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "Markerad"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "Knapp"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "Knappbeskrivning"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (höger)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "Färgschema"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "Vill du radera ”{name}”?"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "Du kan inte ångra den här åtgärden."
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "Spara färgschema"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "Hantera komponenter …"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count} installerad"
+msgstr[1] "{count} installerade"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "Tillgängliga ordböcker"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "Tillgängliga röster"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "Tillgängliga talmodeller"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "Tillgängliga typsnitt"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "Tillgängliga program"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "Komponenter"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "Inga installerade"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "Letar efter komponenter …"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "Visar, lägger till och tar bort typsnitt"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "Typsnitt"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "Öppna Typsnittsbok"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "Program, ordböcker och röster som appar använder"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "Äldre version"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}. Installera genom att köra det här kommandot i en terminal: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "Visa färre"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "Visa alla"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} tillgänglig"
+msgstr[1] "{count} tillgängliga"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "Vänster spak"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Höger spak"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "Styrkors"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Invertera vänster spak"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Invertera höger spak"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Spelkontroll"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Nedre knapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Höger knapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Vänster knapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Övre knapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Vänster axelknapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Höger axelknapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Vänster avtryckare"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Höger avtryckare"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Vänster spakknapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Höger spakknapp"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "Styrkors upp"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "Styrkors ned"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "Styrkors vänster"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "Styrkors höger"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Anslut en med kabel eller i Bluetooth-inställningarna"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Inga spelkontroller"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Spelare {player} · {charge}, laddar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Spelare {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Spelare {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Användning"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "Flytta mellan reglage med styrkorset eller vänster spak och rulla med höger spak"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Navigera med spelkontroller"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Bekräfta med knappen som vanligtvis går tillbaka"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Byt plats på bekräfta och tillbaka"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Rullningshastighet"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Vibration"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Hur långt du måste föra en spak innan den reagerar"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Spakarnas dödzon"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Samma som på spelkontrollen"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Allmän"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Knappetiketter"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "För telefoner och pekskärmar"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Spelkontroll på skärmen"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "I spel som stöder spelkontroller, om ingen är ansluten"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Även utanför spel"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Väljs av spel"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Dockad"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Delat"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Ovanpå spelet"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Position"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Opacitet"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Andra appar"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "För Linux- och Windows-spel som inte känner till spelkontrollen på skärmen"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Tangentbord och mus"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Inget"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Använd som"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Spakar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Knappar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Tryck på en knapp för att se vilken det är och välj vad den gör. Håll ned Start när du är klar."
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "Webbläsare"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "Kalender"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "PDF-dokument"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "Textfiler"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "Mappar"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "Arkiv"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "Förvald app för"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "Ange som förval"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "Det gick inte att ändra den förvalda appen"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "Appar kan inte visas eftersom byo-apps inte körs"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "Fyll skärmen"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "Anpassa till skärmen"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "Sida vid sida"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "Extra liten"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "Extra stor"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "Mycket stor"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "Ändringsdatum"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "Senast öppnad"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "Datum tillagd"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "Datum skapad"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "Taggar"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "Program"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "Svart"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "Vit"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "Grått"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "Blå"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "Grön"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "Röd"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "Grafit"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "Silver"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "Blågrön"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "Marinblå"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "Lila"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "Plommon"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "Orange"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "Gul"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "Brun"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "På den här datorn"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "Ändras med mörkt läge"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "Ritad för din skärm"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "Din bild"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "Välj fil …"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "Använd förval"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "Samma bild"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "Bild i mörkt läge"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "Använd samma bild"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "Skalning"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "Bakgrundsfärg"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "Bakgrundsbild"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "Passar {theme}"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "Färger"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "Visa filer på skrivbordet"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "Symbolstorlek"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "Sortera efter"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "Omvänd ordning"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "Tryck på en trave för att expandera den"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "Gruppera i travar efter"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "Välj bakgrundsbild"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "Ordböcker"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "Från LibreOffice-projektet"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "Fler språk"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (rekommenderas)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} ({own} rekommenderas)"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "Ser ut som {width} × {height}"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "Mer utrymme"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "Större"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "Skala"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "Inte tillgängligt med den här skalan eftersom det kräver för många pixlar"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "Har ingen effekt med den här skalan"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "Allt ritas större och skalas sedan ned, så att linjer blir jämna"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "Text och kontroller är skarpa. Endast det som appar ritar själva skalas ned."
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "Skalning i bråkdelar"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "Skarp"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "Jämn"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "Grafikprocessor"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "Programvara"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "Programvara, utan genomskinlighet"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "Programvara, utan kompositering"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "Programvara, förenklad"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "Miljontals"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "Tusentals"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 gråtoner"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 gråtoner"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "Svartvitt"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "Normalt"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "Rendering"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "Visa allt med färre färger"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "Begränsa färger"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "Rita färre och större pixlar, som på gamla skärmar"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "Pixelstorlek"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "Stil"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "Aktivitetsfält"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "Symboler på skrivbordet"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "Göm aktivitetsfältet automatiskt"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "Flytta pekaren till aktivitetsfältets skärmkant för att visa det"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Göm Dock automatiskt"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Flytta pekaren till den skärmkant där Dock finns för att visa Dock"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "Minimera fönster till appsymbolen"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "Visa bakgrund"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "Visa förhandsvisning av fönster"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "Håll pekaren över en app för att se dess fönster"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "Menyrad"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "Appmenyer"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "Längst upp på skärmen"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "I fönster"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "Flytande"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "Visa appmenyer som en knapp"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "Flytta pekaren längst upp på skärmen för att visa menyraden"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "Göm menyraden automatiskt"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "I helskärm"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "Visa logotypen i färg"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "Används i Kalender och i menyradens kalender"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "Meny"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "Två kolumner"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "Alla appar"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "Visa fästa appar på skrivbordet"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "Filer på skrivbordet göms"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "Fästa appar"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "Veckans första dag"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "Måndag"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "Söndag"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "Gruppera fönster efter app"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "När aktivitetsfältet är fullt"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "Visa appar som behålls i aktivitetsfältet"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "Pausad eftersom skivan nästan är full"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "Endast namn genomsöks eftersom filer inte kan öppnas säkert på det här systemet"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "Indexet är fullt, så endast namn genomsöks för nya filer"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} fil"
+msgstr[1] "{count} filer"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "Fortsätter när datorn är mindre upptagen"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "Fortsätter när datorn laddar"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "Letar efter filer …"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "{count} fil återstår"
+msgstr[1] "{count} filer återstår"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "Visa mindre"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "Visa alla {count, number}"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "Fel lösenord"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "Den här typen av säkerhet stöds inte"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "Svarar inte"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "Parkopplingen nekades"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "Det gick inte att ansluta"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} tim"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} tim {minutes} min"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "Sök efter enheter"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "Mina enheter"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "Enheter i närheten"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "Batteri {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "Detaljer …"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "Ljudet är av"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "Volym"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "Slå på ljudet"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "Utgång"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "Ingång"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "Ingångsnivå"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "Volym och anslutningar för appar"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "Öppna Ljudmixer"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "Appar"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "Laddar, {time} tills fulladdat"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "Laddar"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "Fulladdat"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Inkopplad, laddar inte"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} återstår"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "Batteridrift"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "Långsammare, för längre batteritid"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "Använder mer energi"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "Strömläge"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "Låg strömförbrukning"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Balanserat"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "Hög prestanda"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "Ljusstyrka"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "De första apparna som behålls i Dock visas"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Appar i Dock"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "Flyttar tillbaka alla appar och tar bort mappar"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "Förvald layout"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "Återställ hemskärmen"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "Vill du återställa hemskärmen?"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "Alla appar flyttas tillbaka till sina ursprungliga platser och mappar tas bort. Apparna förblir installerade."
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "Fysiskt tangentbord"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C för att kopiera, ⌘Q för att avsluta, ⌘Tab för att byta app"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C för att kopiera, Alt+F4 för att avsluta, Alt+Tab för att byta app"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "Kortkommandon"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Cupertino-stil"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Redmond-stil"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab flyttar mellan alla kontroller. Tryck på ⌃F7 för att stänga av detta."
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab flyttar bara mellan textfält och listor. Tryck på ⌃F7 för att slå på detta."
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "Tangentbordsnavigering"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K för att klippa till radslut, ⌃Y för att klistra in, ⌃Mellanslag för att sätta märket"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "Enradiga fält börjar i infogningsläge"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "Textredigering"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "Standard"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "Flerfärgad"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "Rosa"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "Rullningslister"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "Vid rullning"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "Rullning förbi kanten"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "Studsa"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "Töj"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "Sken"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "Namnlister"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "Endast vid behov"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "Verktygsfält"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "Endast symboler"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "Symboler och text"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "Fönsteranimeringar"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "Tona och zooma"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "Tona in och ut"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "Tona och luta"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "Konturer"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "Konturer vid minimering"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "Rörlig namnlist"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "Flytta fönster"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "Visa innehåll"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "Visa kontur"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "Visa ram"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "Maximeraknapp"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "Maximera"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "Anpassa till innehållet"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} har bara ett ljust utseende"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} har bara ett mörkt utseende"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "Bestäms av {name}"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "Accentfärg"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "Apparnas accentfärger"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "Öppna appar igen för att se de nya symbolerna"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "App- och filsymboler"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "Till exempel Kalender med dagens datum"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "Levande appsymboler"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "Symboler i verktygsfält"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "Färgglada symboler i verktygsfält"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "Form på appsymboler"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "Bakgrund för appsymboler"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "Baserat på symbolen"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "Lägger till ljus och skuggor"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "Skuggning av appsymboler"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "Skarpare på LCD-skärmar"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "Endast stor text"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "Hjälpmedel"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "Textstorlek"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "Jämna ut text"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "Från {value} pixlar"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "Öka kontrasten"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "Minska rörelser"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "Inställningar är inte tillgängliga eftersom byo-settings inte körs"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Platt"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "Original"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "Rundad"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "Squircle"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "Cirkel"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Monokrom"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Stil på Dock"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "Stil på Alla appar"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "Två kolumner"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "Helskärm"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Placering av Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "Stil på appmeny"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "Titlar"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "Klocka och menyradssymboler"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "I menyraden"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "I hörnet"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "I aktivitetsfältet"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "Skrivbordsbakgrund"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "Förvald bakgrundsbild"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "Temats bakgrundsbild"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "Samma för alla"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "Olika"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "Knapparnas placering"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "Dialogrutor"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "Fäst vid fönstret"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "Separat fönster"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "Mitt på skärmen"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "Rullningslistens placering"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "Båda sidorna"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "Minimera, stäng"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "Stäng, maximera"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "Menyknapp"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "Endast meny"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "Färger och symboler"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "Skrivbord och Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "Menyer"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "Fönster"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "Rullning"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "Vill du matcha andra inställningar till ”{theme}”?"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "Matcha inställningar till ”{theme}”"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "Matcha alla"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "Behåll nuvarande inställningar"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "Matcha temat"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "Temat rekommenderar andra inställningar för {a}, {b} och {count} till."
+msgstr[1] "Temat rekommenderar andra inställningar för {a}, {b} och {count} till."
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "Temat rekommenderar andra inställningar för {settings}."
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "Matcha temat"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "Rekommenderas: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "Anteckningar"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "Inkorg"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "Foton"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "Hem"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "Fakturor"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "Recept"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "Resor"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "Alla anteckningar"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "Inköp"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "Äpplen"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "Bröd"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "Kaffe"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "Olivolja"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "Tomater"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "Inte bredvid"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "Ovanför"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "Nedanför"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "Inte på samma nätverk"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "Låst"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "Tillåter inte styrning"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "Tryck pekaren mot skärmkanten för att komma till en enhet bredvid"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "Tangentbord och pekare"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "Ett tangentbord och en pekare för alla enheter"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "Sök nätverk"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "Kända nätverk"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "Nätverk utom räckhåll"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "Andra nätverk"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "Gömt nätverk"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "Anslut till annat nätverk …"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard eller OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "Lägg till från fil"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "Utom räckhåll"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "Kabeln är urkopplad"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "Osäkert: andra kan se okrypterade data"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "Det här är inte en WireGuard- eller OpenVPN-fil"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "Byt namn på filen först: upp till 15 bokstäver, siffror och streck, följt av .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "Stöd för den här typen av VPN är inte installerat"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "VPN-filer kan inte importeras på den här datorn"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "Det gick inte att importera filen"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "Öppna arkiv"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "Packa upp"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "Visa innehållet"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Sökning"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "När det är avstängt genomsöks bara filnamn"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "Sök i filers innehåll"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "Sök på dina andra enheter"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "Endast när de är online"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "Pausa indexering"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "Index"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "Bygg om indexet"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "Skärmavbilder och inspelningar"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "Inspelningar sparas på skrivbordet"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "Spara i"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "Urklipp"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "Visa pekaren"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "Visa flytande miniatyr"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "Visas i hörnet i några sekunder. Tryck på den för att öppna den eller dra den någonstans."
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "Ta med fönsterskuggor"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "Inspelningar"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "Spela in datorns ljud"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "Bildfrekvens"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 bilder/s"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 bilder/s"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 bilder/s"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} bilder/s"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "Efter 1 minut"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "Efter 5 minuter"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "Efter 10 minuter"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "Efter 30 minuter"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "Efter 1 timme"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "Efter {count} minut"
+msgstr[1] "Efter {count} minuter"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "Låsskärm"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "När datorn inte används"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "Lås automatiskt"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "Lås före vila"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "Lösenord"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "När valvet inte används"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "Endast brådskande notiser visas direkt. Alla andra hamnar i listan."
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "Stör ej"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "Dela med värdsystemet"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "Om BYO/OS körs i ett fönster kan du kopiera och klistra in mellan det och systemet runt det"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "Historik"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Om du stänger av detta raderas historiken, även fästa objekt"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "Behåll urklippshistorik"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "När det är av kopieras bara objektet som du väljer"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "Klistra in valt objekt omedelbart"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "Fler alternativ"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "Objekt"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "Fästa objekt räknas inte"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "Högsta antal"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "Behåll i"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 dag"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 dagar"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 dagar"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 år"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "För alltid"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} dag"
+msgstr[1] "{count} dagar"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "Ta med bilder"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Filerna är inte krypterade. När det är av raderas historiken när du loggar ut."
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "Spara historiken på skivan"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "Maskinvara"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "System"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "ställa in konto logga in logga ut enheter familj vänner personer grupper synkronisera dela delade mappar återställa lösenord glömt borttappad parkoppla ansluta"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "Inloggning och återställning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "återställa glömt lösenord mejl lösenfras återställningskit betrodda personer server enheter få tillbaka"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "Delas mellan mina enheter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "synkronisera dela urklipp notiser fortsätta inställningar teman skrivare media telefon bärbar dator andra enheter pausa"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "Delade mappar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "synkronisera dela filer länk personer enheter"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "Familj"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "barn föräldrakontroll vuxna medlemmar organisatör"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "Personer och grupper"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "vänner kontakter lista listor team hushåll blockerade gäst kort behörigheter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "tema utseende mörkt ljust"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "bakgrundsbild fönster menyrad"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "bakgrundsbild skrivbordsunderlägg filer bakgrund"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "Bakgrundsbilder online"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "foton målningar commons museum bläddra hämta ladda ner bakgrund"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "Skärmsläckare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "skärmsläckare screensaver inaktiv animering rör flygande"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock och menyrad"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "panel aktivitetsfält"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "aktiva hörn"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "Hemskärm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "appar mappar dock återställ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "tyst varningar meddelanden aviseringar behörigheter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "trådlöst wlan internet nätverk lösenord gömt dolt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "internet ethernet kabel vpn wireguard openvpn ip-adress dhcp dns router proxy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "enheter hörlurar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "ljud audio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "skärm skärmar bildskärm bildskärmar upplösning placering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Ström"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "energi ström"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "skriva språk kortkommandon"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "Skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "pekskärm virtuellt telefon surfplatta"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "Inmatningskällor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "inmatningsmetoder språk layout skriva japanska kinesiska koreanska"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "Stavning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "ordböcker ordlista stavfel rättstavning text"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "Diktering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "röst tala tal till text mikrofon whisper hjälpmedel"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "Muspekare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "pekare markör markörer"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Spelkontroller"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "gamepad joystick game pad handkontroll spelkontroll xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "skriva ut utskrift kö jobb skanner"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "system dator"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "Om"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "version dator processor minne licenser"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "Språk och region"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "land format enheter celsius fahrenheit metriskt"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "Datum och tid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "klocka tidszon 24-timmars kalender automatiskt ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "skiva disk utrymme ledigt fullt volymer"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "Användare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "konton namn bild avatar"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "Filer och sökning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "arkiv zip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "kopiera klistra in historik"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "Skärmavbilder"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "skärmdump inspelningar videor skärminspelning"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "Skrivverktyg"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ai språkmodell assistent korrekturläsa skriva om sammanfatta översätta ollama lm studio agenter"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "Hjälp och hantering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "få hjälp support fjärrhjälp administratör hantera installation kod team"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "program inställningar behörigheter kartor spelare visare påminnelser kontakter torrenter virtuella maskiner agenter fjärrskrivbord skärmdelning"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "Förvalda appar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "öppna med standardprogram webbläsare mejl musik bilder videor text PDF mappar arkiv kalender"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "installera installerade avinstallera ta bort beroenden paket hämtningar hämtade lagring utrymme storlek valfria tillägg motor ordbok ordböcker röster modeller tal diktering stavning typsnitt ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "Integritet och säkerhet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "behörigheter sekretess appar sandlåda kontakter kalendrar notiser inspelning"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "Sandlådor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "sandlåda begränsa filer nätverk åtkomst appar"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "Låsskärm"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "låsa låsa upp lösenord pin pinkod mönster fingeravtryck säkerhetsnyckel security key yubikey ansiktsigenkänning integritet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "tillgänglighet text storlek kontrast rörelse zoom pekare större tangentbord diktering"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "Uppläst text"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "röst röster tala läsa upp högläsning text till tal piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "Tema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "stil utseende retro klassiskt redmond cupertino papper matcha"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "färger tema kombination anpassa yta knappar öken tegel hög kontrast"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "mörkt ljust färger läge tema natt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "markering framhävning"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "Symboltema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "symboler ikoner"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "symboler ikoner plattor rundade squircle cirkel ios android fyrkanter hörn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "symboler ikoner plattor färg vit svart"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "widgetar widgets dynamiska kalender dag väder klocka ändras"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "symboler ikoner plattor ljus skuggor djup toning platt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "visa alltid gömma rulla överlägg scroll"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "i slutet vid rullning studsa gummiband fjäder töja sken ljus stopp ingen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "fönster alltid rubrik titel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "öppna stänga minimera effekter zooma tona glas konturer namnlist ingen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "flytta ändra storlek dra kontur innehåll live trådram"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "zooma grön helskärm anpassa innehåll fylla storlek alternativ fönster dubbelklicka namnlist"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "typsnitt större mindre skala zooma"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "typsnitt font kantutjämning antialiasing utjämning mjuk pixlar skarp cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "mer hög hjälpmedel tillgänglighet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "mindre animeringar hjälpmedel tillgänglighet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "bakgrund bild skrivbordsunderlägg"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "Källa för bakgrundsbild"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "online webb internet foton målningar museum wikimedia dagens bild"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "Ämne för bakgrundsbild"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "landskap djur städer onlinebilder"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "Byt bakgrundsbild automatiskt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "varje timme dag vecka nästa rotera växla bildspel"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "Bakgrundsbild i mörkt läge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "när allt är mörkt bakgrund bild"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "Enfärgad bakgrundsbild"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "enfärgad enkel bakgrund"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "Skalning av bakgrundsbild"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "bakgrundens storlek fylla anpassa centrera sida vid sida töja"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "Bakgrundsfärg för bakgrundsbild"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "runt omkring"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "symboler ikoner gömma"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "Symbolstorlek på skrivbordet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "storlek på symboler ikoner på skrivbordet större mindre"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "Sortera filer på skrivbordet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "ordning ordna"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "Sortera filer i omvänd ordning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "tvärtom fallande skrivbord"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "Gruppera filer i travar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "travar på skrivbordet typ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "hemskärm antal"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "förvald layout ordning mappar ordna"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Placering av Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "sida vänster höger nederkant"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "visa göm automatiskt"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Stil på Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "aktivitetsfält fält knappar fönster start utseende"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "små bilder när man pekar på appar dock aktivitetsfält"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "dock app program minimera"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Visa Dock-bakgrund"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "bakom genomskinlig symboler ikoner"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "programstartare meny lista två kolumner helskärm start"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "programstartare hemskärm symboler ikoner i stället för filer bakgrundsbild"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "Återställ fästa appar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "programstartare förvalda mappar ordning alla"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "menyrad placering global i fönster flytande vertikal panel lösgöra"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "menyrad hamburgermeny gömma titlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "visa helskärm panel göm automatiskt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "med sina färger menyrad"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "kalender måndag söndag"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Ordning på appar i Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "flytta ordna ändra ordning symboler ikoner"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "Menyradssymboler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "i fältet visa gömma ordning flytta urklipp väder uppgifter ljud batteri ikoner"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "Placering av fönsterknappar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "fönsterknappar sida vänster höger stäng minimera namnlist"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "Gestfält"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "längst ned i fönster peka handtag finger svep hem"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "Aktiva hörn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "på skärmen översikt visa skrivbord alla fönster"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "Visa hyllan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "dra och släpp hålla dra mellanlagra kant skaka"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "Hyllans placering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "dra och släpp sida vänster höger skärmkant"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "notiser tyst fokus"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "Uppdatera appar i bakgrunden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "bakgrund uppdatera hämta nyheter batteri data stängda"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "Visa brickor på appsymboler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "bricka märke badge antal siffra olästa dock aktivitetsfält röd prick"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "tangenter mac pc kommando kontroll"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab fokus knappar kontroller hjälpmedel tillgänglighet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "redigering emacs vim tangenter"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "Kontrollera stavning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "stavfel rättstavning ordlista"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "Språk för stavning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "i ordlistan"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "Ordlistor för stavning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "för hämta installera språk hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "Skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "visa pekskärm virtuellt telefon surfplatta"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "Lägg till skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "layout språk qwerty azerty qwertz dvorak japanska kinesiska koreanska"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "Tangentstorlek på skärmtangentbordet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "tangentbord större mindre"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "Automatisk versal"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "stora bokstäver versaler meningar skärmtangentbord skift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "Kortkommando för punkt"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "punkt dubbeltryck mellanslag två gånger skärmtangentbord"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "Förhandsvisning av tecken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "visa bokstäver tangenter skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "Skärmtangentbordets placering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "en hand enhands vänster höger delat flytande liggande"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "Förslag medan du skriver"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "ord förutsäga förslag komplettera skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "Autokorrigering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "autokorrigering autokorrekt stavfel skrivfel rätta skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "Svep för att skriva"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "svepa swipe glida gest skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "Föreslå fraser"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "förutsäga meningar ord ai språkmodell skärmtangentbord"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "Smart interpunktion"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "citattecken tankstreck skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "Sifferrad"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "siffror skärmtangentbord"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "Specialtangenter på skärmen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "control option command escape tabb terminal kod"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "Tangentklick"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "ljud från skärmtangentbordet klick"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "Vibration från skärmtangentbordet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "haptik haptisk återkoppling vibrera beröring"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "Klistermärken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "skärmtangentbord bilder stickers"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "Visa tangentbordspanelen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "skärmtangentbord virtuellt skrivbord mus fönster hjälpmedel"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "Funktionstangenter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape skärmtangentbord panel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "gamepad handkontroll styrkors d-pad spak stick konsol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "spelkontroll handkontroll controller knappar a b kryss cirkel"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Spelkontrollers vibration"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "rumble vibrera skaka haptik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "spelkontroll handkontroll controller drift spak driver dödzon deadzone"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Spelkontrollers knappetiketter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Spelkontroll på skärmen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "virtuell gamepad joystick handkontroll touch pekskärm spel"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Placering av spelkontrollen på skärmen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "dockad delad överlägg overlay"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Spelkontroller i andra appar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine tangentbord mus"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "Inmatningsspråk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "för skrivning inmatningsmetod layout japanska kinesiska koreanska"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "Lär av dina val"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "komma ihåg det som väljs japanska kinesiska inmatning"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "Pekarens storlek"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "på muspekaren markör större hjälpmedel"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "Pekarens färg"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "på muspekaren markör"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "Skaka pekaren för att hitta den"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "hitta muspekaren markör större"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "Använd systemets pekare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "från temat för muspekare markör"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "tala röst taligenkänning till text mikrofon skriva whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "Kortkommando för diktering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "tangenter starta kontroll två gånger mikrofon"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "Dikteringsspråk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "för taligenkänning"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "Taligenkänning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "dikteringsmotor live strömning online openai server whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "Igenkänningsmodell för diktering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "noggrannhet whisper snabb noggrann balanserad"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "Röst för uppläst text"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "läsa upp högläsning tala text till tal"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Talhastighet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "röstens hastighet snabbare långsammare läsa upp"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "Visa reglage under uppläsning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "läsa upp pausa stoppa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "trådlöst wlan internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "Anslut till ett gömt nätverk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "annat dolt wi-fi trådlöst lösenord"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "Lägg till ett VPN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "importera wireguard openvpn fil"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "utskrift kö dokument"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "Ställ in datum och tid automatiskt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp server internet klocka"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "Tidszon"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "stad tidszon klocka"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "Visa veckodag i menyraden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "klocka måndag"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "Visa datum i menyraden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "klocka dag"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "Visa sekunder i menyraden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "klocka tid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12-timmarsklocka format fm em am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "språkområde översättning översätta"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "Systemets språk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "språkområde översättning"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "Korta datum"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "format år"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "Siffror"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "decimaltecken komma punkt tusental"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "Valuta"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "pengar krona euro dollar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "land format språkområde"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "Datumformat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "dag månad först ordning"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "Temperaturenhet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "celsius fahrenheit väder"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "Måttenheter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "metriska brittiska mil kilometer"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "Ditt namn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "fullständigt konto användare"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "Se vad som tar plats"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "skivanvändning disk ledigt fullt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "mikrofon hög test"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "Appvolym"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "ljudmixer anslutningar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "trådlösa enheter"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "Utgångsenhet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "högtalare och hörlurar ljud"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "Ingångsenhet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "mikrofon ljud"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "Skärmens skala"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "storlek på allt större mindre mer utrymme skalning zooma upplösning procent rekommenderas retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "Huvudskärm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "skärmar bildskärmar med dock placering identifiera nummer arbetsytor separata delade tillsammans"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "mus styrplatta dela styra bärbar dator bredvid kant placering"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "använd som telefon skrivbord automatiskt läge surfplatta mobil pekskärm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "storlekar mellan skarp jämn enhetlig suddig"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "Upplösning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "skärm bildskärm storlek pixlar uppdateringsfrekvens hz läge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "skärm bildskärm färgdjup bitar 16 256 palett"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "gpu grafikprocessor grafikkort programvara hårdvaruacceleration kompositering direkt enkel långsam snabb"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "skärm bildskärm färgdjup 16 256 tusentals miljontals gråskala svart vit monokrom palett retro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "skärm bildskärm stora pixlar dubbla tredubbla retro låg upplösning heltalsskalning"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "Högt dynamiskt omfång"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr ljusare än vitt xdr edr brett färgomfång färger videor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "laddning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "hastighet låg spara hög prestanda balanserad snabb batteri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "skärm bildskärm ljus"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "Stäng av skärmen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "skärm svart släcka inaktiv minuter tid energi ström"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "Vila vid batteridrift"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "vila viloläge strömsparläge inaktiv minuter tid"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "Gå i vila automatiskt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "vila viloläge ansluten elnät laddare inaktiv minuter tid"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "Starta skärmsläckaren"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "skärmsläckare screensaver inaktiv minuter tid aldrig"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "Förvald webbläsare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "webbplatser internet standard"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "Förvald mejlapp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "för mejl e-post standard"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "kopiera klistra in andra enheter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "telefon bärbar dator tillåt"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "Pausa delning med den här enheten"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "stoppa alla andra enheter offline"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "musik video spela pausa andra enheter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "fortsätta dock appar fönster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "synkronisera samma bakgrundsbild utseende andra enheter"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "dela skriva ut andra enheter"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "ett arkiv zip packa upp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "titta i filer innehåll index"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "filer på bärbar dator telefon"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "stoppa index batteri"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "bygga om sökning resultat saknas"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "Spara skärmavbilder i"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "var skärmavbilder skärmdumpar hamnar mapp urklipp"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "Visa pekaren i skärmavbilder"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "på muspekare markör"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "liten bild efter en skärmavbild förhandsvisning"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "Ta med fönsterskuggor i skärmavbilder"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "skuggor från fönster på"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "ljudet i videor system"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "Bildfrekvens för inspelning"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "bilder per sekund i videor fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "det som kopieras"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "Klistra in från urklippshistoriken omedelbart"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "det som väljs direkt"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "Urklippshistorikens storlek"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "hur mycket som sparas antal objekt"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "Behåll urklippshistorik i"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "hur länge sparas dagar"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "Bilder i urklippshistoriken"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "bilder foton"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "Spara urklippshistoriken på skivan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "behåll spara lagra kom ihåg"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "Dela urklipp med värdsystemet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "utanför mac fönster kopiera klistra in"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "Leverantör för skrivverktyg"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ai språkmodell vem lokal ollama agent claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "Språk i menyn Översätt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "översätta lägga till språk"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "Ta emot från vem som helst i närheten"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "filer skicka främlingar localsend okända"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "Lås upp med PIN-kod"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "lösenkod siffror kod pinkod"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "Lås upp med mönster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "punkter prickar rita gest"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "Lås upp med fingeravtryck"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "finger läsare touch beröring biometrisk"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "Lås upp med säkerhetsnyckel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "yubikey fido u2f usb passkey nitrokey security key"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "Lås upp med ansiktet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "ansiktsigenkänning kamera biometrisk"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "Lås skärmen automatiskt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "av sig själv minuter inaktiv tid"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "Lås skärmen före vila"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "vila viloläge"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "Lås lösenord automatiskt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "av sig själva minuter nyckelring tid"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "vad finns i datorn enhetsinformation maskinvara hårdvara processor minne"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "öppen källkod erkännanden"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "alla konfigurationsredigerare förval expert"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "Muspekare"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "Rör pekaren snabbt fram och tillbaka för att göra den större"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "Skaka för att hitta"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "Det går inte att ändra deras storlek och färg"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "Användes nyss"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "Användes för {count} minut sedan"
+msgstr[1] "Användes för {count} minuter sedan"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "Användes för {count} timme sedan"
+msgstr[1] "Användes för {count} timmar sedan"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "Användes för {count} dag sedan"
+msgstr[1] "Användes för {count} dagar sedan"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "filer"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "nätverk"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "andra program"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "Appar ber om detta när de behöver det för första gången."
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "Behörigheter"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} app"
+msgstr[1] "{count} appar"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "Inga appar har begärt detta"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "Sandlåda"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "Appar i en sandlåda har bara åtkomst till sina egna filer och inget annat om du inte tillåter det."
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "Frågar varje gång appen öppnas"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "Frågar nästa gång"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "Fråga igen"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "Har åtkomst till allt som du har åtkomst till"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "Körs i en sandlåda"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "Den här datorn kan inte begränsa åtkomsten till {things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "Den här datorn stöder inte sandlådor, så appen har åtkomst till allt"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "Börjar gälla nästa gång appen öppnas"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "Avsluta appen för att verkställa ändringen."
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "Avsluta appen"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Navigering"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "Var appar visar sina avsnitt"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "Sidofält"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "Beroende på app"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "Flikar längst ned"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "Separat sida"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "Brickor"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "Till exempel antalet olästa meddelanden, även när appen är stängd"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "Uppdatering i bakgrunden"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "Appar letar efter nytt innehåll medan de är stängda, men inte när batterinivån är låg eller nätverket har datatrafikkostnad"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "Sök appar"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "Efter {count} timme"
+msgstr[1] "Efter {count} timmar"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "När datorn inte används. Videor och presentationer håller den vaken."
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "Skärm och vila"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "Vila vid nätdrift"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "Vila"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "Slumpmässig"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "En ny varje gång."
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "Starta nu"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "Meddelande"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "Välj mapp …"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "Start"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "Välj mapp"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "Visar flera ord på en gång om de troligen kommer härnäst"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "Förslag"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "Visar ord ovanför tangenterna. Håll ett nedtryckt för att ta bort det"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "Föreslå emojier"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "Kombinera språk"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "Föreslår ord på alla språk som du har lagt till"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "Svep från bokstav till bokstav för att skriva ett ord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "Lär in nya ord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "Orden stannar på den här enheten"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "Tryck på mellanslagstangenten två gånger för att infoga en punkt"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "Använder typografiska citattecken och tankstreck"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "Piltangenter"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "Dikteringstangent"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "På enheter som kan vibrera"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "Full bredd"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "Vänster hand"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "Höger hand"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Flytande"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "Engelska (USA)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "Engelska (Storbritannien)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "Bulgariska (fonetisk)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "Serbiska (latinsk)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "Kinesiska, förenklad"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "Kinesiska, traditionell"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "Japanska"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "Koreanska"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "Romaji"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "Dubeolsik"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "Fullständigt tangentbord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 tangenter"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "Tangentbord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "Finns alltid för adresser och lösenord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "Lägg till tangentbord"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "Med ordbok"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "Tryck upprepade gånger"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "Skriva med 9 tangenter"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "Tryck på jordglobstangenten för att växla mellan tangentbord."
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "På telefoner, och annars när du markerar ett textfält"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "Stannar på skärmen även om ingen text kan skrivas in"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Visa"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "I textfält"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "Tangentstorlek"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "Medan en telefon ligger på sidan"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "Placering i liggande läge"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "Skrivning"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "Hämta de vanligaste orden på omkring 40 språk"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "Ordlistor"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "Hämta …"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "Hämta en språkmodell som föreslår ord som passar i meningen. Inget du skriver lämnar den här enheten"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "Smartare förslag"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "Inlärda ord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "Borttagna förslag"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "Återställ"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "Tangenter"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "I terminaler och kodredigerare"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "Specialtangenter"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 överst"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 överst"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "Siffertangentbord"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "Flyttar en pekare med fingret"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "Styrplatta"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "På stora skärmar"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "Navigeringstangenter"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "Navigeringstangenter och numerisk del"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "Extra tangenter"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "Feedback"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "Ett datortangentbord för musen eller en pekskärm"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Stationär dator"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "Hela skärmen"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "Panelens placering"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "Extra paneltangenter"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "Styrplatta under tangenterna"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "När panelen är dockad eller fyller en skärm"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "Placering"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "Dra skärmar för att placera dem"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "Skärmar"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "Arbetsytor"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "Delade byts på alla skärmar samtidigt"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "Separata"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "Delade"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "Visar varje skärms nummer och namn på den"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "Skärmnummer"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "Identifiera"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "Varje skärm är ett fönster. Stäng det för att ta bort skärmen."
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "Skärmfönster"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "Lägg till skärm"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "Telefoner har en hemskärm och appar som fyller skärmen"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "Använd som"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "Telefoner har en hemskärm och appar som fyller skärmen. De placeras inte tillsammans med andra skärmar."
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "Stående"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "Liggande"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "Riktning"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "Riktning för {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "Ljusa delar av videor och bilder är ljusare än vitt"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "Används medan det finns en video eller bild som har det"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "Ljusa delar av videor och bilder är inte ljusare än vitt"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "Högt dynamiskt omfång på {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "Den tidigare upplösningen återställs om {count} sekund om du inte behåller den nya."
+msgstr[1] "Den tidigare upplösningen återställs om {count} sekunder om du inte behåller den nya."
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "Vill du behålla den här upplösningen?"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "Behåll"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "Återställ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "Krypterat, inget lösenord"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (osäkert)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "Svag"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "Okej"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "Bra"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "Utmärkt"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "IP-adressen är inte giltig"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "Nätmasken är inte giltig"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "Routeradressen är inte giltig"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "DNS-servrar måste anges som IP-adresser"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "En sökdomän är inte giltig"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "Proxykonfigurationen måste börja med http:// eller https://"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "Nätverksnamnet måste ha 1 till 32 tecken"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "Ange användarnamnet"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "Kontrollera användarnamnet och lösenordet"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "Ange serverns domän eller stäng av ”Verifiera servern”"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "Du har inte behörighet att ändra nätverket"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "Det gick inte att ansluta med de här inställningarna. De tidigare har återställts."
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "Bekräfta den föregående ändringen först"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "Det gick inte att verkställa ändringarna"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "Automatiskt (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "Manuellt"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "Konfigurera IPv4"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "IP-adress"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "Nätmask"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "Router"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "Konfigurera IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS och proxy"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "DNS-servrar"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "Sökdomäner"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "URL för proxykonfiguration"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "Nätverksnamn"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "Säkerhet"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "Autentisering"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "Användarnamn"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "Anonym identitet"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "Valfritt"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "Andra kan utge sig för att vara det här nätverket och komma åt lösenordet"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "Verifiera servern"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "Serverns domän"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "Närmaste stad"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "Välj"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "Anslut automatiskt"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "Appar kan använda mindre data på nätverk med datatrafikkostnad"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "Nätverk med datatrafikkostnad"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "Anslutning"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "Signal"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "Kanal"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "Hastighet"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "IPv6-adress"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "Maskinvaruadress"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "Gränssnitt"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "Ta bort VPN …"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "Glöm det här nätverket …"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "Ta bort parkoppling …"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "Anslut"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "Ange"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "Anslut till ”{name}”"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "Anslut till annat nätverk"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "Tidszon"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "Ställ in datum och tid"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "De tidigare inställningarna återställs om {seconds} sekunder om du inte behåller de nya."
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "Vill du behålla de nya nätverksinställningarna?"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "Det gick inte att ansluta till nätverket"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "Datumet eller tiden är inte giltig"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "Ta bort parkoppling"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "Du måste parkoppla enheten på nytt för att använda den igen."
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "Inställningarna raderas."
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "Glöm"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "Du behöver lösenordet för att ansluta till nätverket igen."
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "Headset"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "Hörlurar"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "Högtalare"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "Mus"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "Spelkontroll"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "Ritplatta"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "Skrivare"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "Föregående sida"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "Nästa sida"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "Flygande bäckasiner söka hwila på mjuka tuvor. Sedan vilar de en stund i skuggan av ett gammalt träd och tänker på vägen hem."
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Tryck på Control två gånger"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Tryck på Alt två gånger"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "Direkt"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "Onlinetjänst"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "Snabb"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Balanserat"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "Noggrann"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "Det du säger skickas till {server}"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "Det du säger görs om till text på den här datorn och skickas ingenstans"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "Använd mikrofonen för diktering"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "Kortkommando"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "Systemets språk"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "Identifiera automatiskt"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "Texten visas medan du talar"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "Kräver ett konto hos tjänsten"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "Texten visas medan du talar om datorn är tillräckligt snabb, annars efter varje mening"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Modell"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "Snabb finns bara för engelska, tyska och spanska. Andra språk använder alltid Noggrann."
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "Server"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "Ställ in …"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "Noggrann behöver en snabb dator"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "Röst"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "Inte installerad"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "Ljudprov"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "Inga ordlistor är installerade. Hämta en nedan."
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "Ord som inte finns i någon ordlista stryks under"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "Språk"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "Systemets språk används tills du lägger till andra"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "Lägg till språk"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "Datum och tid"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "Ange …"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "Klocka i menyraden"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "Visa veckodag"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "Visa datum"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "Visa sekunder"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "Format"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "Baserat på region"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24-timmars"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12-timmars"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "Tidsformat"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "Lördag"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "För BYO/OS och appar som följer det. De ändras direkt"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "Samma som systemet ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Ändringarna börjar gälla nästa gång du loggar in"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "Baserat på språk"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "Dag först"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "Månad först"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "Siffror"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "Celsius"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "Temperatur"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "Metriska"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "Amerikanska"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "Brittiska"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "Skrivare på nätverket visas automatiskt"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "Inga skrivare hittades"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "Skriver ut"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "Redo"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "Dokument från {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "Avbryt utskriften"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "Mitt konto"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "Byt bild …"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "Fullständigt namn"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "Andra användare"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "Öppna Skivanvändning"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "Hantera skivor och volymer"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "Öppna Skivverktyg"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "Öppna Systeminställningar"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "VPN-filer"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "Inmatning"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "Modernt"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "Arbetsstationer"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "Övriga"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}. Delar av temats fil är ogiltiga och har ignorerats. {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "Matcha inställningar till tema …"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "Om det inte finns tillräckligt med plats göms symbolerna högst upp först"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "Ordning"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "Synlig"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "Dold"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "I ”{name}”"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "Föreslå ord medan du skriver"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "För japanska"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "Mellanslag i full bredd"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "För japanska. Håll ned skift för att skriva ett vanligt mellanslag."
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Växla till engelska med skift"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "Tryck enbart på skift medan du skriver kinesiska"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "Kinesiska skiljetecken"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr "，。？ i stället för ,.?"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "Ungefärlig pinyin"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "Behandlar liknande ljud som samma, till exempel z och zh eller n och ng"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "Ord som du har valt tidigare föreslås först"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Mellanslag växlar till föregående språk och ⌃⌥Mellanslag till nästa."
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "Japanska och kinesiska"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "Krävs för att skriva {languages}"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "Accentfärg"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "Textstorlek"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "Textutjämning"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "App- och filsymboler"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "Symboler i verktygsfält"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "Form på appsymboler"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "Bakgrund för appsymboler"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "Skuggning av appsymboler"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "Levande appsymboler"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "Färger på symboler i verktygsfält"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "Apparnas accentfärger"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "Minskade rörelser"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "Pekarens storlek"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "Pekarens färg"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "Skaka för att hitta"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "Pekare"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "Rullningslister"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "Rullningslistens placering"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "Namnlister"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "Stil på verktygsfält"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "Fönsteranimeringar"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "Flytta fönster"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "Maximeraknapp"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "Knapparnas placering"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "Appmenyer"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "Stil på appmeny"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "Klockans placering"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Stil på Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "Stil på Alla appar"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Placering av Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "Skrivbordsbakgrund"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "Skalning av bakgrundsbild"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "Skrivbordsfärg"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "Filer på skrivbordet"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "Symbolstorlek"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "Sorteringsordning"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "Travar"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "Källa för bakgrundsbild"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "Ämne för bakgrundsbild"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "Intervall för bakgrundsbild"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "Skalning i bråkdelar"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "Begränsa färger"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "Pixelstorlek"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "Högt dynamiskt omfång"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Gömning av Dock"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "Minimering"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Dock-bakgrund"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "Appar i aktivitetsfältet"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "Fönstergrupper"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "Förhandsvisning av fönster"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "Appar på skrivbordet"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "Fästa appar"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Appar i Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "Menyradssymboler"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "Gömning av menyraden"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "Logotypens färg"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "Klocka"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "Korta datum"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "Tidsformat"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "Datumformat"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "Temperaturenhet"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "Måttenheter"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "Veckans första dag"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "Flikar"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Spelkontrollens placering"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Spelkontrollens storlek"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Spelkontrollens opacitet"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Knappetiketter"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Spakarnas dödzon"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Bekräftelseknapp"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Navigering med spelkontroller"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Spelkontrollers vibration"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Rullningshastighet"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Spelkontroller i andra appar"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Spelkontrollers knappar"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "Tangentbordslayouter"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "Tangentstorlek"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "Automatisk versal"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "Kortkommando för punkt"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "Förhandsvisning av tecken"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "Tangentbordspanel"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "Autokorrigering"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "Lära in ord"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "Borttagna förslag"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "Emojiförslag"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "Kombinera språk"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "Svep för att skriva"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "Föreslå fraser"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "Smart interpunktion"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "Sifferrad"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "Specialtangenter"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "Piltangenter"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "Siffertangentbord"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "Dikteringstangent"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "Tangent för skrivverktyg"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "Skriva med 9 tangenter"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "Tangentbordets placering"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "Tangentklick"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "Extra tangenter"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "Panelens placering"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "Extra paneltangenter"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "Panelens styrplatta"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "Funktionstangenter"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "Kortkommandon"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "Textredigering"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "Tangentbordsnavigering"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "Hylla"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "Hyllans placering"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "Gestfält"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "Aktiva hörn"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "Kortkommando för diktering"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "Dikteringsspråk"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "Taligenkänning"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "Igenkänningsmodell"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "Dikteringsserver"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Talhastighet"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "Reglage för uppläsning"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "Öppna arkiv"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "Sökning på dina andra enheter"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "Pausa indexering"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "Tid till skärmsläckare"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "Skärmsläckarens meddelande"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "Skärmsläckarens mapp"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "Tid tills skärmen stängs av"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "Tid till vila"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "Låsningstid"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "Låsning före vila"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "Låsningstid för lösenord"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "Plats för skärmavbilder"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "Pekare i skärmavbilder"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "Flytande miniatyr"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "Fönsterskuggor"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "Datorns ljud"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "Bildfrekvens"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "Urklippshistorik"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "Delning av urklipp"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "Visning av notiser på mina andra enheter"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "Uppspelningsreglage"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "Mellanslag i full bredd"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Växling med skift"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "Kinesiska skiljetecken"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "Inlärning"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "Leverantör"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "Ansträngning"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "PIN-kod"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4 till 16 siffror"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "Mönster"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "Mindre säkert än en PIN-kod"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "Fingeravtryck"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "Säkerhetsnyckel"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "Till exempel en YubiKey, ansluten med USB"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "Ansiktsigenkänning"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "Mindre säkert än en PIN-kod. Ett bra foto av dig kan räcka."
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "Lösenordet fungerar också alltid och behövs för att lägga till något av dessa. Efter 5 felaktiga försök fungerar bara lösenordet."
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "Lås upp med"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "Ingen fingeravtrycksläsare hittades"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "Ingen kamera hittades"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Lösenord kan inte kontrolleras på den här datorn"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "Varje timme"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "Varje dag"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "Varje vecka"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "Manuellt"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "Bakgrundsbilder online är inte tillgängliga eftersom byo-wallpapers inte körs"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "Onlinekällor kan se din IP-adress"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "Källa"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "Ämne"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "Inget hämtas innan du trycker på den här knappen"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "Bilder från {source}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "Visa bilder"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "Hämtar …"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "Inga bilder passar den här skärmen"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "Välj en bild för att använda den som bakgrundsbild"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "Läs in fler"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "Webbsida"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "Bilder hämtas från {server}, som kan se din IP-adress"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "Ditt val"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "Byt bild"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "Mörka bilder i mörkt läge"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "Olika bild på varje skärm"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "Nästa bild"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "Nästa bild"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "Licens"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "Alla fönster"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "Appens fönster"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "Visa skrivbordet"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "Stäng av skärmen"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "I helskärm sveper du uppåt på det för att visa alla fönster eller åt sidan för att byta arbetsyta"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "På pekskärmar"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "Vad som händer när du flyttar pekaren till ett hörn av skärmen"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "Släpp något på hyllan för att lägga det där tillfälligt och dra det vidare senare"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "Vid kanten eller när du skakar det du drar"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "När du drar till kanten"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "Varje gång du drar"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "Minimal"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "Låg"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "Medel"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "Hög"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "Max"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "Om du vill använda modeller på den här datorn installerar och öppnar du en app som Ollama (ollama.com) eller LM Studio (lmstudio.ai)."
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "Korrekturläs, skriv om, sammanfatta och översätt text från snabbmenyn i ett textfält"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "Serveradress"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "Valfri server med ett API som liknar OpenAI:s"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "Letar efter modeller …"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "Leverantören har inga modeller att välja bland"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "Tillåt först att leverantören tar emot text om du vill välja en modell"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "Tillåt …"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "Högre nivåer tar längre tid och är sällan bättre för korta texter"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "Lägst"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "Text skickas bara när du väljer ett skrivverktyg"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "Får ta emot text"
+
+#~ msgid "Power"
+#~ msgstr "Ström"
+
+#~ msgid "Sleep"
+#~ msgstr "Vila"
+
+#~ msgid "Start"
+#~ msgstr "Starta"
+
+#~ msgid "Join"
+#~ msgstr "Gå med"
+
+#~ msgid "Tablet"
+#~ msgstr "Surfplatta"
+
+#~ msgid "Model"
+#~ msgstr "Modell"
+
+#~ msgid "Sample"
+#~ msgstr "Exempel"
+
+#~ msgid "Image"
+#~ msgstr "Bild"
+
+#~ msgid "Layout"
+#~ msgstr "Layout"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "Automatiskt följer systemets tangentbord och språk"
+
+#~ msgid "Add layout"
+#~ msgstr "Lägg till layout"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "Ett tangentbord för musen, i en panel som du kan flytta och ändra storlek på"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "låsa lösenord säkerhet integritet"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "Layout för skärmtangentbordet"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "språk qwerty azerty qwertz lägg till"
+
+#~ msgid "Your Own Image"
+#~ msgstr "Egen bild"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "till appens symbol ikon dock program"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "behålla på disk"
+
+#~ msgid "Shared"
+#~ msgstr "Delat"
+
+#~ msgid "Set"
+#~ msgstr "Angiven"

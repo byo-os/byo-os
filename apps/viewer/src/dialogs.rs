@@ -4,6 +4,7 @@ use std::path::PathBuf;
 
 use byo_kit::alert::Alert;
 use byo_kit::page::Page;
+use byo_kit::tr;
 
 /// What to do once nothing can be lost any more
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -53,18 +54,20 @@ impl Question {
     fn alert(&self, name: &str) -> Alert {
         match self {
             Self::Unsaved(_) => {
-                Alert::new(&format!("Do you want to save the changes to “{name}”?"))
-                    .text("Your annotations will be lost if you don’t save them.")
-                    .danger("discard", "Don’t Save")
-                    .button("save", "Save")
+                Alert::new(&tr!("Do you want to save the changes to “{name}”?", name))
+                    .text(tr!("Your annotations will be lost if you don’t save them."))
+                    .danger("discard", tr!("Don’t Save"))
+                    .button("save", tr!("Save"))
                     .cancel()
             }
-            Self::Crop(_) => Alert::new(&format!("Replace “{name}”?"))
-                .text("Everything outside the crop will be deleted. You can’t undo this action.")
-                .danger("replace", "Replace")
-                .button("copy", "Save a Copy…")
+            Self::Crop(_) => Alert::new(&tr!("Replace “{name}”?", name))
+                .text(tr!(
+                    "Everything outside the crop will be deleted. You can’t undo this action."
+                ))
+                .danger("replace", tr!("Replace"))
+                .button("copy", tr!("Save a Copy…"))
                 .cancel(),
-            Self::Error(title, why) => Alert::new(title).text(why).button("cancel", "OK"),
+            Self::Error(title, why) => Alert::new(title).text(why).button("cancel", tr!("OK")),
         }
     }
 

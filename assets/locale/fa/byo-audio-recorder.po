@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "ضبط جدید"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "کوتاه کردن"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "پخش"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "پخش یا مکث"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "۱۰ ثانیه عقب"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "۱۰ ثانیه جلو"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "رفتن به ابتدا"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "ضبط صدا"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "صدور"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "ضبط"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "میکروفون پیش‌فرض"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "گفتار (تک‌کاناله، ۱۶ بیتی)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "موسیقی (استریو، ۲۴ بیتی)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "ضبطی نیست"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "برای شروع، دکمهٔ قرمز را بزنید. ضبط شما هم‌زمان ذخیره می‌شود."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "برای شروع، «ضبط» را انتخاب کنید. ضبط شما هم‌زمان ذخیره می‌شود."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "ضبطی انتخاب نشده است"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "در حال ذخیره…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "در انتظار میکروفون…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "در حال ضبط"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "صدایی از میکروفون نمی‌آید."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "صدایی از میکروفون نمی‌آید. شاید بی‌صدا باشد، یا میکروفون دیگری انتخاب شده باشد."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "برای انتخاب بخشی که می‌ماند، دستگیره‌ها را بکشید."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "{length} می‌ماند."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "در حال کوتاه کردن…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "توقف ضبط"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (اصلی)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "از قالب «.{kind}» پشتیبانی نمی‌شود."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "پرونده‌های WAV را می‌توانید بدون آن صادر کنید."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg اجرا نشد: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg بدون پیام خطا ناموفق بود."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "این ضبط قطع و بازیابی شده است. همه‌چیز تا لحظهٔ قطع شدن را دارد."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "نام ضبط تغییر نکرد: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "ضبط به زباله‌دان منتقل نشد: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "صدور ضبط"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "«{name}» صادر نشد. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "ضبط {date} ساعت {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "ضبط شروع نشد: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "برنامهٔ پرونده‌ها باز نشد: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "ضبط کوتاه نشد: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "در حال صدور «{name}»"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "گفتار"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "پوشهٔ برنامه"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "میکروفون"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "کیفیت"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "ذخیرهٔ ضبط‌ها در"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "واگرد انتقال به زباله‌دان"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "واگرد کوتاه کردن"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "ازنو انتقال به زباله‌دان"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "ازنو کوتاه کردن"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "دیگر در زباله‌دان نیست."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "«{name}» بازیابی نشد. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "به حداکثر طول پروندهٔ WAV رسید"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "پروندهٔ WAV نیست"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "با این برنامه ضبط نشده است"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "چیزی باقی نمی‌ماند"
+
+#~ msgid "Record"
+#~ msgstr "ضبط"
+
+#~ msgid "Stop Recording"
+#~ msgstr "توقف ضبط"
+
+#~ msgid "Recording"
+#~ msgstr "در حال ضبط"

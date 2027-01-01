@@ -116,7 +116,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 |--------------|-------------------------------|--------------------------------------------|
 | `appearance` | `appearance settings:look`    | see [Appearance](../DESKTOP.md#appearance) |
 | `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
-| `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature` and `units`, see below. It is always there |
+| `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature`, `units` and `language`, see below. It is always there |
 | `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md), `renderer` and `colors`, see [`SOFTWARE.md`](../../system/compositor/SOFTWARE.md#while-it-runs), `pixel-size`, see [`SCALE.md`](../../system/compositor/SCALE.md#larger-pixels), and `hdr`, see [`COLOR.md`](../../system/compositor/COLOR.md). It is only there if one of them is set |
 |              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main` or `dsi-1 device=desktop`, and for each other screen that is a phone, see [`SCREENS.md`](../../system/compositor/SCREENS.md). `.turn` changes its [`orientation`](../../system/compositor/SCREENS.md#orientation) |
 
@@ -126,11 +126,15 @@ Booleans are flags, which aren't there if they are `false`.
 If our apps run on their own in another system, `color-scheme` and `accent` are what that has, as long as nobody has chosen something else here (see [`WIDGETS.md`](../../platforms/WIDGETS.md)).
 A theme has its own accent color.
 
-The domain `region` has `locale`, `clock` (`12` or `24`), `date` (`day-first` or `month-first`), `temperature` (`c` or `f`) and `units`
-(`metric`, `us` or `uk`). What isn't set there is as in the country of `locale`, or as the system says. The object has the result, so
-nobody else has to know what is usual where. In Rust, observe `byo_kit::formats::OBSERVED`, write times with
-`strftime(&formats::shown("%-d %B %Y at %H:%M"))`, and draw again if `formats::is_new(&commands)`. The clock in the menu bar has
+The domain `region` has `locale`, `clock` (`12` or `24`), `date` (`day-first` or `month-first`), `short-date` (what the last day of 2026 looks like, such as
+`31.12.2026` or `2026-12-31`), `first-day`, `temperature` (`c` or `f`), `units` (`metric`, `us` or `uk`), `currency` (such as `BRL`), `numbers` (an example, such as
+`1.234,5` or `1 234.5`) and `digits` (`native` for those of the language, such as ٣ or ३, or `latin`). What isn't set there is as in the country of `locale`, or as the system says. The object has the result, so
+nobody else has to know what is usual where. In Rust, call `byo_kit::formats::observe(&out)`, write times with
+`formats::time(&time, "%-d %B %Y at %H:%M")`, numbers with `formats::number` and money with `formats::money`, and draw again if `formats::is_new(&commands)`. The clock in the menu bar has
 `clock-weekday`, `clock-date` and `clock-seconds` in the domain `panel`.
+
+`language` there is a list, with the best first: `byo-settings write region language "pt-BR en"`. Without it, it is that of the system. Apps that use
+[`t`](../localization/LOCALIZATION.md) change at once. If the first one is written from right to left, `appearance` has `direction=rtl`.
 
 The logo at the start of the menu bar has the color of text. `byo-settings write panel logo color`
 gives it its own colors. `windows` has the

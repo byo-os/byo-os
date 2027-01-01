@@ -1,6 +1,7 @@
 //! Fingerprint readers, with [fprintd](https://fprint.freedesktop.org/). It knows the readers and the fingers, and only says whether
 //! one is right.
 
+use byo_kit::{tr, tr_later};
 use std::collections::HashMap;
 use std::time::Duration;
 
@@ -24,16 +25,16 @@ const FAILURES: u32 = 3;
 
 /// The names of fprintd, and ours
 pub const FINGERS: [(&str, &str); 10] = [
-    ("right-index-finger", "Right Index Finger"),
-    ("right-thumb", "Right Thumb"),
-    ("right-middle-finger", "Right Middle Finger"),
-    ("right-ring-finger", "Right Ring Finger"),
-    ("right-little-finger", "Right Little Finger"),
-    ("left-index-finger", "Left Index Finger"),
-    ("left-thumb", "Left Thumb"),
-    ("left-middle-finger", "Left Middle Finger"),
-    ("left-ring-finger", "Left Ring Finger"),
-    ("left-little-finger", "Left Little Finger"),
+    ("right-index-finger", tr_later!("Right Index Finger")),
+    ("right-thumb", tr_later!("Right Thumb")),
+    ("right-middle-finger", tr_later!("Right Middle Finger")),
+    ("right-ring-finger", tr_later!("Right Ring Finger")),
+    ("right-little-finger", tr_later!("Right Little Finger")),
+    ("left-index-finger", tr_later!("Left Index Finger")),
+    ("left-thumb", tr_later!("Left Thumb")),
+    ("left-middle-finger", tr_later!("Left Middle Finger")),
+    ("left-ring-finger", tr_later!("Left Ring Finger")),
+    ("left-little-finger", tr_later!("Left Little Finger")),
 ];
 
 pub enum Want {
@@ -152,13 +153,13 @@ fn name(e: &zbus::Error) -> String {
 
 fn describe(e: &zbus::Error) -> String {
     let text = match &*name(e) {
-        "NoSuchDevice" | "ServiceUnknown" => "No fingerprint reader was found.",
-        "NoEnrolledPrints" => "The fingerprint reader doesn’t know any fingers.",
-        "PermissionDenied" => "You aren’t allowed to use the fingerprint reader.",
-        "AlreadyInUse" => "Another program is using the fingerprint reader.",
+        "NoSuchDevice" | "ServiceUnknown" => tr!("No fingerprint reader was found."),
+        "NoEnrolledPrints" => tr!("The fingerprint reader doesn’t know any fingers."),
+        "PermissionDenied" => tr!("You aren’t allowed to use the fingerprint reader."),
+        "AlreadyInUse" => tr!("Another program is using the fingerprint reader."),
         _ => {
             tracing::warn!("the fingerprint reader doesn't work: {e}");
-            "The fingerprint reader doesn’t work."
+            tr!("The fingerprint reader doesn’t work.")
         }
     };
     text.to_owned()
@@ -167,10 +168,10 @@ fn describe(e: &zbus::Error) -> String {
 /// What to do with the finger, for people
 fn hint(result: &str) -> Option<&'static str> {
     Some(match result.split_once('-')?.1 {
-        "retry-scan" => "Try again.",
-        "swipe-too-short" => "Swipe your finger a bit longer.",
-        "finger-not-centered" => "Put your finger on the middle of the reader.",
-        "remove-and-retry" => "Lift your finger, then try again.",
+        "retry-scan" => tr!("Try again."),
+        "swipe-too-short" => tr!("Swipe your finger a bit longer."),
+        "finger-not-centered" => tr!("Put your finger on the middle of the reader."),
+        "remove-and-retry" => tr!("Lift your finger, then try again."),
         _ => return None,
     })
 }
@@ -235,18 +236,18 @@ async fn read(connection: &Connection, user: &str, want: &Want, tell: &Tell) -> 
                 tell(Read::Step(percent.min(99) as u8));
             }
             "enroll-duplicate" => {
-                let why = "The fingerprint reader knows this finger already.";
+                let why = tr!("The fingerprint reader knows this finger already.");
                 tell(Read::Ended(why.into()));
                 return Ok(());
             }
             "enroll-data-full" => {
-                let why = "The fingerprint reader has no space for another finger.";
+                let why = tr!("The fingerprint reader has no space for another finger.");
                 tell(Read::Ended(why.into()));
                 return Ok(());
             }
             "verify-disconnected" | "enroll-disconnected" => {
                 tell(Read::Ended(
-                    "The fingerprint reader was disconnected.".into(),
+                    tr!("The fingerprint reader was disconnected.").into(),
                 ));
                 return Ok(());
             }
@@ -257,7 +258,9 @@ async fn read(connection: &Connection, user: &str, want: &Want, tell: &Tell) -> 
                 tracing::warn!("the fingerprint reader says {result}");
                 failures += 1;
                 if is_done && (failures >= FAILURES || matches!(want, Want::Add(_))) {
-                    tell(Read::Ended("The fingerprint reader doesn’t work.".into()));
+                    tell(Read::Ended(
+                        tr!("The fingerprint reader doesn’t work.").into(),
+                    ));
                     return Ok(());
                 }
                 tokio::time::sleep(AGAIN).await;

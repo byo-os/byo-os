@@ -1,5 +1,6 @@
 //! Dates, times and rules as people write them.
 
+use byo_kit::tr_later;
 use jiff::civil::{Date, DateTime, Time};
 
 const MONTHS: [&str; 12] = [
@@ -9,6 +10,9 @@ const MONTHS: [&str; 12] = [
 /// Such as `24 Dec 2026`, `December 24`, `24.12.`, `2026-12-24` or `tomorrow`. Without a year, it is
 /// that of `near`.
 pub fn date(text: &str, near: Date) -> Option<Date> {
+    if let Some(date) = byo_kit::dates::read_day(text, near, jiff::Zoned::now().date()) {
+        return Some(date);
+    }
     let text = text.trim().to_lowercase();
     match text.as_str() {
         "today" => return Some(jiff::Zoned::now().date()),
@@ -82,17 +86,13 @@ pub fn time(text: &str) -> Option<Time> {
 }
 
 pub fn show_date(date: Date) -> String {
-    date.strftime(&byo_kit::formats::shown("%-d %b %Y"))
-        .to_string()
+    byo_kit::formats::time(date, "%-d %b %Y")
 }
 
 /// When something is, for others. The end of what takes whole days is the day after.
 pub fn span(start: DateTime, end: DateTime, is_all_day: bool) -> String {
-    let day = |date: Date| {
-        date.strftime(&byo_kit::formats::shown("%A, %-d %B %Y"))
-            .to_string()
-    };
-    let time = |at: DateTime| at.strftime(&byo_kit::formats::shown("%H:%M")).to_string();
+    let day = |date: Date| byo_kit::formats::time(date, "%A, %-d %B %Y");
+    let time = |at: DateTime| byo_kit::formats::time(at, "%H:%M");
     let last = match is_all_day {
         true => end.date().yesterday().unwrap_or(end.date()),
         false => end.date(),
@@ -108,13 +108,16 @@ pub fn span(start: DateTime, end: DateTime, is_all_day: bool) -> String {
 
 /// How often something can be, in the menu
 pub const RULES: [(&str, &str); 7] = [
-    ("", "Never"),
-    ("FREQ=DAILY", "Every day"),
-    ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "Every weekday"),
-    ("FREQ=WEEKLY", "Every week"),
-    ("FREQ=WEEKLY;INTERVAL=2", "Every 2 weeks"),
-    ("FREQ=MONTHLY", "Every month"),
-    ("FREQ=YEARLY", "Every year"),
+    ("", tr_later!("Never")),
+    ("FREQ=DAILY", tr_later!("Every day")),
+    (
+        "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+        tr_later!("Every weekday"),
+    ),
+    ("FREQ=WEEKLY", tr_later!("Every week")),
+    ("FREQ=WEEKLY;INTERVAL=2", tr_later!("Every 2 weeks")),
+    ("FREQ=MONTHLY", tr_later!("Every month")),
+    ("FREQ=YEARLY", tr_later!("Every year")),
 ];
 
 /// How often it is, and until when
@@ -139,7 +142,9 @@ pub fn split_rule(rule: &str, day: Date) -> (String, String) {
                     .and_then(|d| Date::strptime("%Y%m%d", d).ok());
                 end = date.map(show_date).unwrap_or_default();
             }
-            Some(("COUNT", count)) => end = format!("{count} times"),
+            Some(("COUNT", count)) => {
+                end = count.parse().map(byo_kit::dates::times).unwrap_or_default()
+            }
             Some(("BYMONTH", _)) if !is_yearly => every.push(part),
             _ if is_clear(part) => {}
             _ => every.push(part),
@@ -154,8 +159,7 @@ pub fn with_end(every: &str, end: &str, near: Date) -> Option<String> {
     if every.is_empty() || end.is_empty() {
         return Some(every.to_owned());
     }
-    if let Some(count) = end.strip_suffix("times").or(end.strip_suffix('x')) {
-        let count: u32 = count.trim().parse().ok().filter(|c| *c > 0)?;
+    if let Some(count) = byo_kit::dates::read_times(end) {
         return Some(format!("{every};COUNT={count}"));
     }
     let day = date(

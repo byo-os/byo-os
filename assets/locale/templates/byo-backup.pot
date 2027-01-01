@@ -1,0 +1,252 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr ""
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr ""
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr ""
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr ""
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr ""
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr ""
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr ""
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr ""
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr ""
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr ""
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr ""
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr ""
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr ""
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr ""
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr ""
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr ""
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr ""
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr ""

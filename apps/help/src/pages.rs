@@ -123,6 +123,9 @@ pub fn all() -> Vec<Topic> {
 }
 
 pub fn sorted(mut topics: Vec<Topic>) -> Vec<Topic> {
-    topics.sort_by_cached_key(|t| (!t.app.is_empty(), t.order, t.title.to_lowercase()));
+    topics.sort_by(|a, b| {
+        let place = |t: &Topic| (!t.app.is_empty(), t.order);
+        (place(a).cmp(&place(b))).then_with(|| byo_kit::find::compare_names(&a.title, &b.title))
+    });
     topics
 }

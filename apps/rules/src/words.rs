@@ -1,5 +1,27 @@
 //! What rules mean, for people.
 
+use byo_kit::{formats, tr, tr_later, tr_now};
+use byo_orchestrator::people;
+
+/// What the orchestrator says about rules, which has no translations itself
+const RISKS: [&str; 9] = [
+    tr_later!("Allows everything, including typing in other apps and seeing your screen."),
+    tr_later!("Allows reading your passwords while they’re unlocked."),
+    tr_later!("Allows reading or simulating what you type and click."),
+    tr_later!("Allows seeing what’s on your screen."),
+    tr_later!("Allows reading what you’ve copied."),
+    tr_later!("Allows starting, quitting or changing other programs."),
+    tr_later!("Allows changing what others can connect to on this computer."),
+    tr_later!("Applies to more than one program."),
+    tr_later!("Parts of the desktop may stop working."),
+];
+
+/// What can happen with a rule
+pub fn risk(name: &str) -> &'static str {
+    let text = people::in_words(name);
+    let known = RISKS.iter().find(|r| **r == text);
+    tr_now!(known.copied().unwrap_or(text))
+}
 /// Something that a rule can be about
 pub struct Action {
     pub name: &'static str,
@@ -26,17 +48,64 @@ const fn action(
 }
 
 pub const ACTIONS: [Action; 11] = [
-    action("make", "Create objects", "Object type", ""),
-    action("observe", "See objects", "Object type", ""),
-    action("claim", "Render objects", "Object type", ""),
-    action("event", "Send events", "Object type", "Event"),
-    action("tap", "Read events", "Object type", "Event"),
-    action("ask", "Send requests", "Object type", "Request"),
-    action("handle", "Answer requests", "Object type", "Request"),
-    action("start", "Start programs", "Program", ""),
-    action("end", "Quit programs", "Program", ""),
-    action("set", "Set environment variables", "Variable", ""),
-    action("all", "Everything", "", ""),
+    action(
+        "make",
+        tr_later!("Create objects"),
+        tr_later!("Object type"),
+        "",
+    ),
+    action(
+        "observe",
+        tr_later!("See objects"),
+        tr_later!("Object type"),
+        "",
+    ),
+    action(
+        "claim",
+        tr_later!("Render objects"),
+        tr_later!("Object type"),
+        "",
+    ),
+    action(
+        "event",
+        tr_later!("Send events"),
+        tr_later!("Object type"),
+        tr_later!("program", "Event"),
+    ),
+    action(
+        "tap",
+        tr_later!("Read events"),
+        tr_later!("Object type"),
+        tr_later!("program", "Event"),
+    ),
+    action(
+        "ask",
+        tr_later!("Send requests"),
+        tr_later!("Object type"),
+        // Translators: The kind of request that a program sends to another one
+        tr_later!("Request"),
+    ),
+    action(
+        "handle",
+        tr_later!("Answer requests"),
+        tr_later!("Object type"),
+        tr_later!("Request"),
+    ),
+    action(
+        "start",
+        tr_later!("Start programs"),
+        tr_later!("Program"),
+        "",
+    ),
+    action("end", tr_later!("Quit programs"), tr_later!("Program"), ""),
+    action(
+        "set",
+        tr_later!("Set environment variables"),
+        // Translators: An environment variable of a program
+        tr_later!("Variable"),
+        "",
+    ),
+    action("all", tr_later!("Everything"), "", ""),
 ];
 
 pub fn find(name: &str) -> &'static Action {
@@ -110,34 +179,67 @@ impl<'a> Pieces<'a> {
 
     /// What it is about, such as “Send click events to button in notes”
     pub fn sentence(&self) -> String {
-        let list = |names: &str| names.replace(',', ", ");
-        let what = |any: &str| match self.what {
-            "*" => any.to_owned(),
-            names => list(names),
+        // “all” chooses another form of the sentences.
+        let list = |names: &str| match names {
+            "*" => "all".to_owned(),
+            names => formats::list(&names.split(',').map(str::trim).collect::<Vec<_>>()),
         };
-        let objects = what("all types");
-        let part = |of: &str| match self.part {
-            "*" => format!("all {of}"),
-            names => format!("{} {of}", list(names)),
-        };
-        let mut text = match self.action {
-            "make" => format!("Create objects of {objects}"),
-            "observe" => format!("See objects of {objects}"),
-            "claim" => format!("Render objects of {objects}"),
-            "event" => format!("Send {} to {objects}", part("events")),
-            "tap" => format!("Read {} of {objects}", part("events")),
-            "ask" => format!("Send {} to {objects}", part("requests")),
-            "handle" => format!("Answer {} for {objects}", part("requests")),
-            "start" => format!("Start {}", what("all programs")),
-            "end" => format!("Quit {}", what("all programs")),
-            "set" => format!("Set {}", what("all environment variables")),
-            "all" => "Everything".to_owned(),
+        let (objects, names) = (list(self.what), list(self.part));
+        // Translators: {objects} are names of types, such as “button”, and {names} those of events or requests
+        let text = match self.action {
+            "make" => tr!(
+                "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}",
+                objects
+            ),
+            "observe" => tr!(
+                "{objects, select, all {See objects of all types} other {See objects of {objects}}}",
+                objects
+            ),
+            "claim" => tr!(
+                "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}",
+                objects
+            ),
+            "event" => tr!(
+                "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}",
+                names,
+                objects
+            ),
+            "tap" => tr!(
+                "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}",
+                names,
+                objects
+            ),
+            "ask" => tr!(
+                "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}",
+                names,
+                objects
+            ),
+            "handle" => tr!(
+                "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}",
+                names,
+                objects
+            ),
+            "start" => tr!(
+                "{objects, select, all {Start all programs} other {Start {objects}}}",
+                objects
+            ),
+            "end" => tr!(
+                "{objects, select, all {Quit all programs} other {Quit {objects}}}",
+                objects
+            ),
+            "set" => tr!(
+                "{objects, select, all {Set all environment variables} other {Set {objects}}}",
+                objects
+            ),
+            "all" => tr!("Everything").to_owned(),
             other => other.to_owned(),
         };
-        if !self.of.is_empty() {
-            text += &format!(" in {}", list(self.of));
+        match self.of {
+            "" => text,
+            // Translators: {action} is a whole sentence, such as “Send click events to button”
+            "*" => tr!("{action} in all programs", action = text),
+            of => tr!("{action} in {programs}", action = text, programs = list(of)),
         }
-        text
     }
 }
 
@@ -145,34 +247,45 @@ impl<'a> Pieces<'a> {
 pub fn mistake(why: &str) -> String {
     let rest = why.strip_prefix("rule '");
     let rest = rest.and_then(|r| Some(r.split_once("': ")?.1));
-    format!("This rule isn’t valid: {}.", rest.unwrap_or(why))
+    // Translators: {error} is technical, and in English
+    tr!(
+        "This rule isn’t valid: {error}.",
+        error = rest.unwrap_or(why)
+    )
 }
 
 /// Why nothing was saved
 pub fn not_saved(error: &str) -> (&'static str, String) {
     let text = match error {
-        "not-allowed" => return ("The changes weren’t allowed", String::new()),
-        "busy" => "Another change is waiting for confirmation.",
+        "not-allowed" => return (tr!("The changes weren’t allowed"), String::new()),
+        "busy" => tr!("Another change is waiting for confirmation."),
         "changed" => {
-            "The rules have changed in the meantime. Check your changes, then apply them again."
+            tr!(
+                "The rules have changed in the meantime. Check your changes, then apply them again."
+            )
         }
-        "not-saved" => "The file with your rules can’t be written.",
-        "nobody-to-ask" => "Changes have to be confirmed, but byo-permissions isn’t running.",
-        "unhandled" => "The orchestrator isn’t responding.",
-        other => return ("The changes couldn’t be applied", mistake(other)),
+        "not-saved" => tr!("The file with your rules can’t be written."),
+        "nobody-to-ask" => {
+            tr!("Changes have to be confirmed, but byo-permissions isn’t running.")
+        }
+        "unhandled" => tr!("The orchestrator isn’t responding."),
+        other => return (tr!("The changes couldn’t be applied"), mistake(other)),
     };
-    ("The changes couldn’t be applied", text.to_owned())
+    (tr!("The changes couldn’t be applied"), text.to_owned())
 }
 
 /// Why something is allowed or not, from the answer to `?try-rule`
 pub fn reason(by: &str, rule: &str, name: &str) -> String {
     match by {
-        "own" => "Programs can always send this to their own objects.".to_owned(),
-        "permission" => format!("The permission “{name}” in Settings decides."),
-        "process" => format!("Decided by “{rule}”, which system.toml has for this program."),
-        "profile" => format!("Decided by “{rule}” in the profile “{name}”."),
-        "people" => format!("Decided by your rule “{rule}”."),
-        _ => "No rule covers this.".to_owned(),
+        "own" => tr!("Programs can always send this to their own objects.").to_owned(),
+        "permission" => tr!("The permission “{name}” in Settings decides.", name),
+        "process" => tr!(
+            "Decided by “{rule}”, which system.toml has for this program.",
+            rule
+        ),
+        "profile" => tr!("Decided by “{rule}” in the profile “{name}”.", rule, name),
+        "people" => tr!("Decided by your rule “{rule}”.", rule),
+        _ => tr!("No rule covers this.").to_owned(),
     }
 }
 
@@ -207,7 +320,7 @@ mod tests {
     fn sentences() {
         for (rule, sentence) in [
             ("allow all", "Everything"),
-            ("deny make ime,seat", "Create objects of ime, seat"),
+            ("deny make ime,seat", "Create objects of ime and seat"),
             (
                 "allow event view!* to notes",
                 "Send all events to view in notes",

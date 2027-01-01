@@ -3,6 +3,7 @@
 //! The kernel fills a few pieces of memory by turns, and says which one is ready. The numbers and structures are those of
 //! `linux/videodev2.h`.
 
+use byo_kit::tr;
 use std::fs::File;
 use std::io;
 use std::mem::zeroed;
@@ -448,7 +449,7 @@ impl Backend for V4l2 {
         }
         match cameras.is_empty() && is_forbidden {
             true => Err(
-                "Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”."
+                tr!("Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”.")
                     .to_owned(),
             ),
             false => Ok(cameras),
@@ -460,14 +461,22 @@ impl Backend for V4l2 {
             tracing::warn!("can't use {}: {e}", camera.device);
             match e.raw_os_error() {
                 Some(libc::EBUSY) => {
-                    format!("“{}” is being used by another app.", camera.name)
+                    tr!("“{name}” is being used by another app.", name = camera.name)
                 }
-                _ => format!("“{}” couldn’t be turned on: {e}", camera.name),
+                _ => tr!(
+                    "“{name}” couldn’t be turned on: {error}",
+                    name = camera.name,
+                    error = e
+                ),
             }
         };
         let file = open(&camera.device).map_err(failed)?;
-        let mode = choose(&modes(&file, wish), wish)
-            .ok_or_else(|| format!("“{}” doesn’t have a supported format.", camera.name))?;
+        let mode = choose(&modes(&file, wish), wish).ok_or_else(|| {
+            tr!(
+                "“{name}” doesn’t have a supported format.",
+                name = camera.name
+            )
+        })?;
         Ok(Box::new(Stream::start(file, &mode).map_err(failed)?))
     }
 }
@@ -658,10 +667,10 @@ impl Feed for Stream {
                 Ok(Some(frame))
             }
             Ok(None) if self.last.elapsed() < LONGEST => Ok(None),
-            Ok(None) => Err("The camera isn’t responding.".to_owned()),
+            Ok(None) => Err(tr!("The camera isn’t responding.").to_owned()),
             Err(e) => {
                 tracing::warn!("a camera has ended: {e}");
-                Err("The camera is no longer available.".to_owned())
+                Err(tr!("The camera is no longer available.").to_owned())
             }
         }
     }

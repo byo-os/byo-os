@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use byo::tree::ObjectTree;
 use byo_kit::objects::{Object, is, text};
+use byo_kit::tr;
 
 use crate::id::{is_name, line};
 use crate::wire::Place;
@@ -94,7 +95,7 @@ impl Roster {
                 continue;
             }
             let device = Device {
-                name: named(object, "Unnamed Device"),
+                name: named(object, tr!("Unnamed Device")),
                 person: if is_own { String::new() } else { person },
                 is_own,
                 is_this: is_on(object, "this"),
@@ -104,7 +105,7 @@ impl Roster {
         }
         for (id, object) in all("linked-person") {
             let person = Person {
-                name: named(object, "Unnamed Person"),
+                name: named(object, tr!("Unnamed Person")),
                 is_accepted: text(object, "state") == "accepted",
                 is_blocked: text(object, "state") == "blocked",
             };
@@ -112,7 +113,7 @@ impl Roster {
         }
         for (id, object) in all("linked-group") {
             if is_on(object, "shared") && text(object, "state") == "member" {
-                let name = named(object, "Unnamed Group");
+                let name = named(object, tr!("Unnamed Group"));
                 let members = BTreeMap::new();
                 roster.groups.insert(id, Group { name, members });
             }
@@ -127,7 +128,7 @@ impl Roster {
             {
                 let name = match roster.people.get(&person) {
                     Some(known) => known.name.clone(),
-                    None => named(object, "Unnamed Person"),
+                    None => named(object, tr!("Unnamed Person")),
                 };
                 group.members.insert(person, name);
             }
@@ -189,12 +190,11 @@ impl Roster {
         }
         let groups = self.groups.values();
         let name = groups.filter_map(|g| g.members.get(person)).next();
-        name.map_or_else(|| "Former Member".to_owned(), String::clone)
+        name.map_or_else(|| tr!("Former Member").to_owned(), String::clone)
     }
 
-    pub fn device_name(&self, device: &str) -> String {
-        let device = self.devices.get(device);
-        device.map_or_else(|| "a device".to_owned(), |d| d.name.clone())
+    pub fn device_name(&self, device: &str) -> Option<String> {
+        Some(self.devices.get(device)?.name.clone())
     }
 
     pub fn title(&self, talk: &str) -> Option<String> {

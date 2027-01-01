@@ -37,7 +37,10 @@ pub fn place(event: &[Prop]) -> Option<String> {
         return Some(from.to_owned());
     }
     let of = |name| number(event, name);
-    let (x, y) = (of("client-x")? - of("x")?, of("client-y")? - of("y")?);
+    let (x, y) = (
+        of("client-x")? - crate::mirror::from_left(event)?,
+        of("client-y")? - of("y")?,
+    );
     let (width, height) = (of("width")?, of("height")?);
     let is_seen = width > 0.0 && height > 0.0;
     is_seen.then(|| format!("{x:.1} {y:.1} {width:.1} {height:.1}"))

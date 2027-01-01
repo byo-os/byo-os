@@ -3,6 +3,7 @@
 //! The group says in `order` which rows these are. While one is dragged, the others make space for it. Once it is there, the
 //! order of all changes at once, before the app has heard of it, so nothing jumps.
 
+use byo_kit::tr;
 use std::io;
 
 use byo::protocol::Prop;
@@ -16,7 +17,7 @@ use crate::state::Daemon;
 /// What one drags a row with
 pub const GRIP: &str = "grip";
 const GRIP_LOOK: &str =
-    "absolute right-0 top-0 bottom-0 w-7 flex items-center justify-center rounded";
+    "absolute end-0 top-0 bottom-0 w-7 flex items-center justify-center rounded";
 /// How others go out of the way, and how long what was let go takes to its place, with some more
 const MOVES: &str = "translate-y 160ms ease-out";
 const SETTLES: u64 = 190;
@@ -96,7 +97,7 @@ impl Piece {
             Prop::val("cursor", "grab"),
             Prop::val("focusable", "controls"),
             Prop::val("events", "keydown,focus,blur"),
-            Prop::val("aria-label", format!("Reorder {}", self.name())),
+            Prop::val("aria-label", tr!("Reorder {name}", name = self.name())),
             // A finger on it drags the row, and doesn't scroll what is around that.
             Prop::val("touch-action", "none"),
         ];

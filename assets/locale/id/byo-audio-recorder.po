@@ -1,0 +1,249 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "Rekaman Baru"
+
+#. Cuts off the beginning and end of a recording
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "Pangkas"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Pemutaran"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "Putar atau Jeda"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Mundur 10 Detik"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Maju 10 Detik"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "Ke Awal"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "Perekam Audio"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "Ekspor"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Record"
+msgstr "Rekam"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "Mikrofon default"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "Ucapan (mono, 16 bit)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "Musik (stereo, 24 bit)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "Tidak Ada Rekaman"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "Tekan tombol merah untuk memulai. Rekaman Anda disimpan seiring berjalannya perekaman."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "Pilih Rekam untuk memulai. Rekaman Anda disimpan seiring berjalannya perekaman."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "Tidak Ada Rekaman yang Dipilih"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "Menyimpan…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "Menunggu mikrofon…"
+
+#. A recording is being made
+#: apps/audio-recorder/src/draw.rs
+msgctxt "state"
+msgid "Recording"
+msgstr "Merekam"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "Tidak ada suara dari mikrofon."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "Tidak ada suara dari mikrofon. Mikrofon mungkin dibisukan, atau mikrofon lain yang dipilih."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "Seret pegangan untuk memilih bagian yang disimpan."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "{length} tersisa."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "Memangkas…"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "sound"
+msgid "Stop Recording"
+msgstr "Hentikan Rekaman"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (asli)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "“.{kind}” bukan format yang didukung."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "Anda dapat mengekspor file WAV tanpanya."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg tidak dapat dimulai: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg gagal tanpa pesan kesalahan."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "Rekaman ini terhenti dan telah dipulihkan. Rekaman berisi semuanya hingga saat terhenti."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "Tidak dapat mengganti nama rekaman: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "Tidak dapat memindahkan rekaman ke tong sampah: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "Ekspor Rekaman"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Tidak dapat mengekspor “{name}”. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "Rekaman {date} pukul {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "Tidak dapat mulai merekam: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "Tidak dapat membuka File: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "Tidak dapat memangkas rekaman: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "Mengekspor “{name}”"
+
+#. The quality for recordings of people who talk, next to “Music”
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "Ucapan"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "Folder aplikasi"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "Kualitas"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "Simpan rekaman ke"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "Urungkan Pindahkan ke Tong Sampah"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "Urungkan Pangkas"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "Ulangi Pindahkan ke Tong Sampah"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "Ulangi Pangkas"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "Tidak ada lagi di tong sampah."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "Tidak dapat memulihkan “{name}”. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "panjang maksimum file WAV telah tercapai"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "bukan file WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "tidak direkam dengan aplikasi ini"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "tidak akan ada yang tersisa"
+
+#~ msgid "Record"
+#~ msgstr "Rekam"
+
+#~ msgid "Stop Recording"
+#~ msgstr "Hentikan Rekaman"
+
+#~ msgid "Recording"
+#~ msgstr "Merekam"

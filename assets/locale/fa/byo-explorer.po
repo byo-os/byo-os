@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "باز کردن در زبانهٔ جدید"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "فشرده‌سازی"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "فشرده‌سازی به صورت tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "حذف فوری"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "بستن همهٔ پنجره‌ها"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "باز کردن دوبارهٔ زبانهٔ بسته‌شده"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "رونوشت به صورت مسیر"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "انتقال مورد به اینجا"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "نمادها"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "درختی"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "ستون‌ها"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "افزایش اندازهٔ نمادها"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "کاهش اندازهٔ نمادها"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "دسته‌ها"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "نمایش پرونده‌های پنهان"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "بالا"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "خانه"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "رفتن به پوشه…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "تاریخ آخرین باز شدن"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "تاریخ افزودن"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "تاریخ تغییر"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "تاریخ ایجاد"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "برچسب‌ها"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "برنامه"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "این یک پرونده است، نه پوشه."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "اجازهٔ باز کردن آن را ندارید."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "پوشه‌ای با این مسیر وجود ندارد."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "رفتن به پوشه"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "برنامه‌ای نمی‌تواند این پرونده را باز کند"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "نمی‌توان پرونده را باز کرد"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} یا {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "برو"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "نمی‌توان پرونده را باز کرد، چون byo-apps در حال اجرا نیست"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "استخراج شوند"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "محتوا نمایش داده شود"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "پنجره‌های جدید باز شوند در"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "پوشهٔ خانه"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "هنگام باز کردن بایگانی‌ها"

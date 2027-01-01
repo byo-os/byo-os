@@ -1,0 +1,688 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "Esci…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "Uscita forzata…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "App"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "Processi"
+
+#. A page with charts of how busy the computer is
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "Prestazioni"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "Energia"
+
+#. What takes the computer a while, such as copying files
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "Attività"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "Come elenco"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "Come albero"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "Grafico per ogni core"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "Cancella attività recenti"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "Utente"
+
+#. Electrical power, such as in watts
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "Alimentazione"
+
+#. Column with the average energy use of a program
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "Media"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "Riattivazioni/s"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "Impatto energetico"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "Gestione attività"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "Pagine"
+
+#: apps/task-manager/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Vista"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "Non risponde"
+
+#. Processes
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} elemento selezionato"
+msgstr[1] "{count} elementi selezionati"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} processo"
+msgstr[1] "{count} processi"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "Memoria {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "Forzare l’uscita da “{name}”?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "Uscire da “{name}”?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "Forzare l’uscita da {count} processo?"
+msgstr[1] "Forzare l’uscita da {count} processi?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "Uscire da {count} processo?"
+msgstr[1] "Uscire da {count} processi?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "Potrebbe esserti chiesto prima di salvare le modifiche."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "Le modifiche non salvate andranno perse."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "Fa parte di BYO/OS. La maggior parte dei componenti si riavvia automaticamente, ma uscire da alcuni di essi, come il compositor, chiude tutte le app. Le modifiche non salvate andranno perse."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "Uscita forzata"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "ID processo"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "Processo padre"
+
+#. A label for when the process was started
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "Avviato"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "In esecuzione da"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "Letti dal disco"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "Scritti su disco"
+
+#. A noun: the file of the program
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "Eseguibile"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "Comando"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "Cartella di lavoro"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#. Places for processors on the board of the computer, not network connections
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "Socket"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "Core"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "Processori logici"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "Cache L{level}"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "Core ad alte prestazioni"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "Core ad alta efficienza"
+
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "Core ({name})"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "Cache L1 per core"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "Cache L2"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "Cache L3"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "Nella cache"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "Allocata"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "Disco virtuale"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "Disco rigido"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "Impossibile uscire da “{name}”"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "Non hai il permesso di uscire da questo processo."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "Impossibile trovare il suo processo."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "Disco"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "Utilizzo"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "Velocità"
+
+#. Parts of processes that run at the same time
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "Thread"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "Tempo di attività"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "Utilizzo (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "Utilizzo per core (%)"
+
+#. How much memory is used
+#: apps/task-manager/src/perf.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "In uso"
+
+#. Space on a disk that is used when memory is full
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "Swap"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "Lettura (linea continua), scrittura (tratteggiata)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "Tempo di attività (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "Tempo attivo"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Read"
+msgstr "Letti"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Written"
+msgstr "Scritti"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "Capacità"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "Letti dall’avvio"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "Scritti dall’avvio"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "Ricezione (linea continua), invio (tratteggiata)"
+
+#. A network interface, such as eth0
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "Interfaccia"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "Indirizzi"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "Indirizzo MAC"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "Totale ricevuti"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "Totale inviati"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "Ricevuti"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "Inviati"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "Carica (%)"
+
+#. A noun: how full the battery is
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "Carica"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "Potenza di ricarica"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Alimentazione"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "Complessivo"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "Ogni core"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "Impedisce la sospensione"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "Potenza del sistema"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "Potenza del processore"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "Memoria (condivisa con la CPU)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "Temperatura"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "Misurato da macOS, solo per i tuoi processi."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "Stima basata sull’uso di processore e grafica e sulle riattivazioni. 100 equivale a un core a pieno carico."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "La potenza totale non è disponibile. Su questo computer possono leggerla solo gli amministratori."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "La potenza totale non è disponibile. Al momento questo computer non la comunica."
+
+#. The model of a computer or a part, such as a product name
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "Modello"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "Tensione"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#. How worn a battery is
+#: apps/task-manager/src/power.rs
+msgctxt "battery"
+msgid "Health"
+msgstr "Stato di salute"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "Numero di cicli"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "Alimentazione a batteria"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "Collegata, non in carica"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "In carica"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "Carica al massimo"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, carica completa tra {time}"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} rimanenti"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "Disponibile"
+
+#. How much memory nothing uses
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "Libera"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "Ogni secondo"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "Ogni 2 secondi"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "Ogni 5 secondi"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "Ogni 10 secondi"
+
+#. Which page is shown when the app starts
+#: apps/task-manager/src/settings.rs
+msgctxt "page"
+msgid "Open with"
+msgstr "All’avvio mostra"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "Aggiorna processi"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "Chiedi prima di uscire da app e processi"
+
+#: apps/task-manager/src/table.rs
+msgctxt "processes"
+msgid "Background"
+msgstr "In background"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/s"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} di {total}"
+
+#. The state of a task
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "In attesa"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "Non riuscito"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Completato"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "Annullata"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "Terminata"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "Nessuna attività"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "Download, copie e altre attività lunghe appaiono qui mentre sono in esecuzione."
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr "Recenti"
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state} alle {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} s"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} g {hours} h"
+
+#~ msgid "Health"
+#~ msgstr "Stato di salute"
+
+#~ msgid "View"
+#~ msgstr "Vista"
+
+#~ msgid "In use"
+#~ msgstr "In uso"
+
+#~ msgid "Open with"
+#~ msgstr "Apri con"
+
+#~ msgid "Background"
+#~ msgstr "Sfondo"
+
+#~ msgid "Read"
+#~ msgstr "Letto"
+
+#~ msgid "Written"
+#~ msgstr "Scritti"
+
+#~ msgid "Received"
+#~ msgstr "Ricevuti"
+
+#~ msgid "Sent"
+#~ msgstr "Inviato"

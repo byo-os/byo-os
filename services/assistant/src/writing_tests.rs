@@ -366,6 +366,12 @@ fn an_app_translates() {
     assert_eq!(t.show(), "");
     t.writing.stop_translation("tr:app");
     assert!(t.show().contains(".translate 9 error=cancelled"));
+    translate(&mut t, 10, &[val("notes", "World = Erde")]);
+    let Task::Write { prompt, .. } = t.task() else {
+        panic!("nobody has to be asked");
+    };
+    assert!(prompt.system.ends_with("World = Erde"));
+    t.writing.stop_translation("tr:app");
     assert!(t.writing.translations.is_empty());
 }
 

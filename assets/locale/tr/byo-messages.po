@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "Mesaj bu aygıtta kaydedilemedi."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "Bu aygıt henüz bir hesaba bağlı değil."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "Bu grupta henüz başka kimse yok."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "Artık bu grupta değilsiniz."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "{person} adlı kişiyi engellediniz."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} kişilerinizden biri değil."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "Böyle bir sohbet yok."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "Mesaj boş."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "Bir mesajda en fazla {count} dosya olabilir."
+msgstr[1] "Bir mesajda en fazla {count} dosya olabilir."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "Yalnızca kendi mesajlarınız değiştirilebilir."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "Bu mesaj artık yok."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "Bu, tepki olarak kullanılamaz."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "Eski Sohbet"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "Bu kişi engellendi."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "Artık kişilerinizden biri değil."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "“{device}” bunu kabul etmedi."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "Diğer aygıt bunu kabul etmedi."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "30 gün içinde teslim edilemedi."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "Mesaj çok uzun. Bunun yerine dosya olarak gönderin."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "Mesaj silindi"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} dosya"
+msgstr[1] "{count} dosya"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "Sohbet değiştirilemedi: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "Mesajlarda arama yapılamadı."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "“{device}” bu dosyayı artık sunmuyor."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "Diğer aygıt bu dosyayı artık sunmuyor."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "{count} mesaj önce"
+msgstr[1] "{count} mesaj önce"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "Sohbet"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "Yanıtla"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "Okundu Olarak İşaretle"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "“{name}” okunamıyor."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "“{name}” bir dosya değil. Klasörleri göndermek için sıkıştırın."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "Adsız Aygıt"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "Adsız Kişi"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "Adsız Grup"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "Eski Üye"

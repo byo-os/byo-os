@@ -120,7 +120,7 @@ impl Changes {
         self.removed.extend(later.removed.iter().cloned());
     }
 
-    fn touch(&mut self, id: &QualifiedId, touch: Touch) {
+    pub fn touch(&mut self, id: &QualifiedId, touch: Touch) {
         match (self.touched.get_mut(id), touch) {
             (Some(Touch::Patch(names)), Touch::Patch(more)) => names.extend(more),
             (Some(Touch::Replace), _) => {}
@@ -186,6 +186,8 @@ pub struct ObjectTree {
     /// Those of the type `screen`, and those that say what they are on
     screens: IndexSet<QualifiedId>,
     saying_device: HashSet<QualifiedId>,
+    /// Those with references to texts, see [`crate::texts`]
+    referring: HashSet<QualifiedId>,
 }
 
 /// How many of those are remembered. The next few moments count, so that is plenty.
@@ -231,8 +233,13 @@ impl ObjectTree {
         self.saying_device.iter().filter_map(|id| self.get(id))
     }
 
+    /// Those with a `$t(…)` in their props
+    pub fn referring(&self) -> impl Iterator<Item = &QualifiedId> {
+        self.referring.iter()
+    }
+
     /// Note whether an object whose props have changed is one of these.
-    fn note_device(&mut self, id: &QualifiedId) {
+    fn note_props(&mut self, id: &QualifiedId) {
         let Some(object) = self.objects.get(id) else {
             return;
         };
@@ -243,6 +250,11 @@ impl ObjectTree {
             self.saying_device.insert(id.clone());
         } else {
             self.saying_device.remove(id);
+        }
+        if crate::texts::refers(&object.props) {
+            self.referring.insert(id.clone());
+        } else {
+            self.referring.remove(id);
         }
     }
 
@@ -725,7 +737,7 @@ impl ObjectTree {
             obj.props = props;
             if !changed.is_empty() {
                 changes.touch(id, Touch::Patch(changed));
-                self.note_device(id);
+                self.note_props(id);
             }
             return true;
         }
@@ -910,7 +922,7 @@ impl ObjectTree {
                 self.objects.get_mut(id).unwrap().scope = scope;
                 self.attach(id, parent, usize::MAX, changes);
             }
-            self.note_device(id);
+            self.note_props(id);
             if is_lock {
                 self.replace_locks(id, owner, changes);
             }
@@ -931,7 +943,7 @@ impl ObjectTree {
         );
         // Keeping the order would move thousands of others, for each item of a list that comes back.
         self.drawn.swap_remove(id);
-        self.note_device(id);
+        self.note_props(id);
         changes.created.push(id.clone());
         if is_lock {
             self.replace_locks(id, owner, changes);
@@ -954,7 +966,7 @@ impl ObjectTree {
         if !props.is_empty() {
             let names = props.iter().map(|p| p.key().to_string()).collect();
             changes.touch(id, Touch::Patch(names));
-            self.note_device(id);
+            self.note_props(id);
         }
     }
 
@@ -975,6 +987,7 @@ impl ObjectTree {
             changes.touched.shift_remove(&id);
             self.screens.shift_remove(&id);
             self.saying_device.remove(&id);
+            self.referring.remove(&id);
             if obj.scope.is_some() && matches!(obj.kind, Kind::Type(_)) {
                 self.drawn.insert(id.clone());
             }
@@ -1136,6 +1149,9 @@ pub fn apply_patch(map: &mut Props, props: &[Prop]) {
             }
             Prop::Boolean { key } => {
                 map.insert((**key).to_owned(), PropValue::Flag);
+            }
+            Prop::Refer { key, id } => {
+                map.insert((**key).to_owned(), PropValue::Refer((**id).to_owned()));
             }
             Prop::Remove { key } => {
                 map.shift_remove(&**key);

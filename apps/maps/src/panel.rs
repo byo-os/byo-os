@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::Part;
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 
 use super::Maps;
 
@@ -123,7 +124,7 @@ pub fn grip() -> Part {
         val("events", "pointerdown,pointermove,pointerup,pointercancel"),
         val("touch-action", "none"),
         val("cursor", "ns-resize"),
-        val("aria-label", "Resize Panel"),
+        val("aria-label", tr!("Resize Panel")),
     ];
     Part::new("view", "grip", |id, page| {
         // Fingers need more than what one sees.

@@ -1,5 +1,6 @@
 //! How colors are written elsewhere, and how well one can read them.
 
+use byo_kit::tr;
 /// Red, green, blue and alpha
 pub type Color = [u8; 4];
 
@@ -118,10 +119,10 @@ pub fn contrast(a: Color, b: Color) -> f64 {
 /// What text is readable with that, for most people
 pub fn readable(contrast: f64) -> &'static str {
     match contrast {
-        c if c >= 7.0 => "Excellent for text",
-        c if c >= 4.5 => "Good for text",
-        c if c >= 3.0 => "Large text only",
-        _ => "Too low for text",
+        c if c >= 7.0 => tr!("Excellent for text"),
+        c if c >= 4.5 => tr!("Good for text"),
+        c if c >= 3.0 => tr!("Large text only"),
+        _ => tr!("Too low for text"),
     }
 }
 

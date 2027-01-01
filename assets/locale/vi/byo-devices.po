@@ -1,0 +1,1051 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can’t be checked on this computer"
+msgstr "không thể kiểm tra mật khẩu trên máy tính này"
+
+#: services/devices/src/main.rs
+msgid "there can’t be any connections: {error}"
+msgstr "không thể kết nối: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "hãy chạy lệnh này bằng sudo với tư cách người sở hữu tài khoản"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "dịch vụ thiết bị đã kết nối không phản hồi: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "dịch vụ thiết bị đã kết nối đã kết thúc"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "Không có thiết bị nào với ID hoặc tên đó đang chờ việc này, hoặc có nhiều thiết bị như vậy. Hãy dùng ID của thiết bị."
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "Việc này không được phép. Hãy dùng terminal ngay trên máy tính này, không qua mạng, và kiểm tra mật khẩu."
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "Đã xảy ra lỗi."
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "chưa chỉ định thiết bị"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count} thiết bị không thành công"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "Thiết bị không cho phép bạn làm việc này, hoặc không có thiết bị nào với ID hoặc tên đó, hoặc có nhiều thiết bị như vậy."
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "Không có tác vụ nào như vậy hoặc tác vụ cần ID của một ứng dụng."
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "Thiết bị chưa được kết nối."
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "Trước tiên, hãy chọn cụm mật khẩu cho truy cập từ xa trong Cài đặt."
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "Thiết bị đang bận việc khác."
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "Chưa có ai nhập cụm mật khẩu."
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "Đã mất kết nối."
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "Thiết bị đã được báo thất lạc."
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "Quá trình này mất quá nhiều thời gian."
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "Không thành công."
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "byo-devices không chạy cho người này."
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "Chỉ có thể nhập mật khẩu trong terminal."
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "Một thiết bị khác của bạn đã làm việc đó. Bạn có thể thêm lại thiết bị này."
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "Thiết bị này đã bị đăng xuất"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "Mật khẩu này thuộc về khóa khôi phục cũ. Hãy chọn mật khẩu mới."
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "Khôi phục bằng mật khẩu đã tắt"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "Có người dùng một trong các thiết bị của tài khoản đã từ chối."
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "Bạn không thể lấy lại quyền truy cập tài khoản"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "Các thiết bị khác của bạn phải tham gia lại lần lượt. Cần có người đồng ý trên từng thiết bị."
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "Bạn đã lấy lại được tài khoản"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "“{name}” cần trợ giúp để lấy lại quyền truy cập"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "Hãy gọi cho họ. Nếu đúng là họ, hãy nhập các chữ số họ cho bạn biết."
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "“{name}” không cần trợ giúp"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "Có người dùng một trong các thiết bị của họ đã từ chối, nên thiết bị mới không nhận được gì."
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "“{device}” đang cố lấy lại quyền truy cập tài khoản của bạn"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "Nếu đó không phải là bạn, hãy từ chối."
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "Hãy đăng xuất trên thiết bị đó rồi thêm lại như một thiết bị mới."
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "Thiết bị này không thể tham gia lại tài khoản của bạn"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "Thiết bị này đã tham gia lại tài khoản của bạn"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "Thiết bị đó không nhận được gì từ thiết bị này. Hãy chọn mật khẩu mới cho tài khoản nếu trước đó có mật khẩu, và kiểm tra các thiết bị của bạn."
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "Thiết bị kia đã bị từ chối"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "Nếu bạn mất tất cả thiết bị và khôi phục tài khoản, thiết bị mới có thể đọc ngay các bản sao lưu của bạn ở đây."
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "Nếu bạn mất tất cả thiết bị và khôi phục tài khoản, thiết bị mới có thể đọc các bản sao lưu của bạn ở đây sau {count} ngày."
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "Cần có người xác nhận tài khoản đã khôi phục tại đây trước khi tài khoản đó có thể đọc các bản sao lưu của bạn."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "“{name}” đã thay đổi những gì có thể thực hiện sau khi khôi phục tài khoản"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "Thiết bị đã khôi phục tài khoản của bạn."
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "Thiết bị đã khôi phục tài khoản của bạn và có thể đọc các bản sao lưu của bạn ở đây sau {count} ngày nếu không có thiết bị nào của bạn từ chối."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "“{name}” muốn đọc các bản sao lưu của bạn"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "Tài khoản đã khôi phục không thể đọc các bản sao lưu của bạn"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "Có người đã từ chối việc đó trên “{name}”."
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "Thiết bị này chưa được thiết lập cho trẻ em"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "Gia đình không phản hồi. Hãy thử lại."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "Bạn không còn là trẻ em trong gia đình của mình"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "Từ giờ tài khoản chỉ thuộc về bạn."
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "Ai đó"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "“{by}” muốn thay đổi vai trò của bạn trong “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "“{by}” đã mời bạn vào “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "Chấp nhận hoặc từ chối."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "Bạn không còn trong “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "Một trẻ em"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "“{child}” muốn kết nối với “{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "“{child}” muốn tham gia “{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "“{child}” muốn rời khỏi “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "“{child}” đã gửi một yêu cầu"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "Cho phép hoặc từ chối."
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "Một người lớn đã cho phép yêu cầu của bạn: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "Một người lớn không cho phép yêu cầu của bạn: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "Bạn có thể thử lại ngay."
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "Thay đổi giới hạn cho “{child}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "Giới hạn áp dụng trong mọi gia đình có cả hai người."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "Thay đổi"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "Tham gia “{group}” với vai trò trẻ em?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "Khi đó, người lớn trong nhóm quyết định bạn có thể kết nối với ai và có thể tham gia hoặc rời khỏi nhóm nào. Họ cũng có thể giúp bạn lấy lại quyền truy cập tài khoản."
+
+#. The button to become a member of a group
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "Tham gia"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "Gỡ bỏ “{person}” khỏi “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "Họ sẽ mất quyền dùng những gì nhóm được dùng trên thiết bị của các thành viên."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "Đặt “{person}” làm người tổ chức trong “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "Người tổ chức có thể mời và gỡ bỏ mọi người, đồng thời thay đổi vai trò của họ."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "Đặt “{person}” làm quản trị viên trong “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "Quản trị viên có thể được cấp quyền quản lý thiết bị của những thành viên cho phép việc đó."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "Đặt vai trò của “{person}” là người lớn trong “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "Người lớn quyết định trẻ em có thể làm gì."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "Đặt vai trò của “{person}” là trẻ em trong “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "Người lớn quyết định trẻ em có thể kết nối với ai. Trước tiên, người đó phải đồng ý."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "Đặt vai trò của “{person}” là thành viên trong “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "Họ không thể thay đổi nhóm."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "Thiết bị chưa đặt tên"
+
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr "Không rõ"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "“{name}” hiện không thể trợ giúp"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "Bạn có thể nhờ người khác."
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "“{name}” muốn kết nối với bạn"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "Chấp nhận hoặc từ chối yêu cầu."
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "Bạn đã kết nối với “{name}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "Đã nhận quyền quản trị"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "Đã bị từ chối quyền quản trị"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "Đã xem trạng thái"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "Đã xem nhật ký"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "Đã cài đặt bản cập nhật"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "Đã cài đặt “{about}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "Đã khóa màn hình"
+
+#. What a person has done: restarted the device
+#: services/devices/src/service/manage.rs
+msgctxt "done"
+msgid "Restarted"
+msgstr "Đã khởi động lại thiết bị"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "Đã chạy “{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "Đã nhấn “{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "Các thiết bị khác của bạn"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "Quản trị viên của “{team}”"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {Không cho các thiết bị khác của bạn quản lý thiết bị này nữa?} team {Không cho quản trị viên của “{name}” quản lý thiết bị này nữa?} other {Không cho “{name}” quản lý thiết bị này nữa?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "Không cho một người bạn không còn biết quản lý thiết bị này nữa?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "Họ sẽ không thể làm bất cứ việc gì cần quyền quản trị viên tại đây nữa."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "Kể cả khi không có ai ở đây, họ có thể điều khiển thiết bị, cài đặt ứng dụng, đọc nhật ký và khởi động lại thiết bị. Tập lệnh có thể xem trạng thái và cài đặt bản cập nhật bất cứ lúc nào."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "Kể cả khi không có ai ở đây, họ có thể điều khiển thiết bị, cài đặt ứng dụng và bản cập nhật, đọc nhật ký và khởi động lại thiết bị."
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {Cho phép các thiết bị khác của bạn quản lý thiết bị này?} team {Cho phép quản trị viên của “{name}” quản lý thiết bị này?} other {Cho phép “{name}” quản lý thiết bị này?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "Thiết bị này đang được quản lý"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "Bởi “{name}”. Bạn có thể kết thúc việc này trong Cài đặt > Trợ giúp và quản lý."
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "Dành cho người quản lý thiết bị này"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "Quản lý “{device}”?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "Quản lý {count} thiết bị?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "Cụm mật khẩu không đúng hoặc đã bị nhập sai quá nhiều lần."
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "Nhật ký của “{name}” đã bị thay đổi"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "Nhật ký cho biết ai đã quản lý thiết bị đó. Có thể ai đó tại đó đã xóa bớt nội dung."
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "Nhật ký về những người đã quản lý thiết bị này đã bị thay đổi"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "Có thể ai đó đã xóa bớt nội dung. Một nhật ký mới đã được bắt đầu và nhật ký cũ được giữ lại."
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "Cho phép “{name}” dùng bảng nhớ tạm của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "Cho phép “{name}” gửi nội dung cho bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "Cho phép “{name}” tiếp tục việc bạn đang làm?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "Cho phép “{name}” xem thông báo của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "Cho phép “{name}” dùng cùng cài đặt?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "Cho phép “{name}” in tại đây?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "Cho phép “{name}” dùng các thư mục được chia sẻ của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "Cho phép “{name}” đồng bộ hóa một thư mục với thiết bị này?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "Cho phép “{name}” điều khiển nội dung đang phát?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "Cho phép “{name}” phát nội dung tại đây?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "Cho phép “{name}” xem màn hình của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "Cho phép “{name}” điều khiển thiết bị này?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "Cho phép “{name}” cùng sử dụng một ứng dụng?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "Cho phép “{name}” dùng tệp, ứng dụng và terminal của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "Cho phép “{name}” dùng các tác nhân của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "Cho phép “{name}” tìm kiếm các tệp của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "Cho phép “{name}” lưu bản sao lưu tại đây?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "Cho phép “{name}” gửi tin nhắn cho bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "Cho phép “{name}” xem khi nào bạn trực tuyến?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "Cho phép “{name}” dùng thiết bị này?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "Tính năng chia sẻ màn hình đã dừng để hiển thị câu hỏi này."
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "Đây là một trong các thiết bị của bạn."
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "Từ thiết bị “{device}”."
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "Mạng này có thể tính phí dữ liệu."
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "Người này đã nhập mã của bạn. Chỉ cho phép nếu bạn biết họ."
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "Chỉ cho phép nếu cả hai thiết bị hiển thị cùng một số."
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "Nhập cụm mật khẩu của bạn cho truy cập từ xa. Cụm mật khẩu không được gửi đến thiết bị kia. Bạn cũng có thể cho phép việc này trên thiết bị đó."
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "Sử dụng “{name}” từ đây?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "Cụm mật khẩu"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "Hỏi trên thiết bị kia"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "Bạn được yêu cầu nhập cụm mật khẩu này khi một trong các thiết bị của bạn muốn điều khiển thiết bị khác từ xa. Không dùng mật khẩu của tài khoản."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "Chọn cụm mật khẩu cho truy cập từ xa"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "Nhập lại cụm mật khẩu"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "Đặt cụm mật khẩu"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "Thiết lập “{device}” cho “{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "Thiết lập"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "Thiết lập thiết bị này cho một trẻ em của “{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "Kết nối với “{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "Thêm “{device}” vào các thiết bị của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "Thêm thiết bị"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "Cả hai thiết bị phải hiển thị cùng một số."
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "Thiết bị đó phải hiển thị cùng một số. Nếu bạn không thêm thiết bị nào, có thể người khác đã biết mật khẩu của bạn."
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "Số khớp"
+
+#. A sentence on a button: both devices show the same numbers
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "Số không khớp"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "Nhập cụm mật khẩu của bạn cho truy cập từ xa. Những việc bạn làm được ghi vào nhật ký trên thiết bị đó."
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "Bạn có thể xem màn hình thiết bị của họ cho đến khi một trong hai người kết thúc. Nếu bạn cần cả quyền điều khiển, họ được hỏi trước."
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "Trợ giúp “{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "Cho phép “{name}” thực hiện thay đổi với quyền quản trị viên?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "Khi đó, họ có thể nhấn mọi thứ thường chỉ dành cho người ngồi trước thiết bị này, trừ việc thay đổi ai có thể truy cập thiết bị."
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} Nhập mật khẩu của máy tính này để tiếp tục."
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "Chỉ lần này"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "Trong phiên này"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "Cho phép “{name}” quản lý thiết bị này?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "Kể cả khi không có ai ở đây, các quản trị viên của nhóm có thể cài đặt ứng dụng và bản cập nhật, đọc nhật ký và khởi động lại thiết bị này."
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "Kể cả khi không có ai ở đây, họ có thể điều khiển thiết bị, cài đặt ứng dụng và bản cập nhật, đọc nhật ký và khởi động lại thiết bị. Khuyên dùng cho thiết bị của trẻ em."
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "“{device}” có phải là của bạn không?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "Khi đó, thiết bị có thể dùng mọi thứ ở đây mà các thiết bị của bạn được phép dùng."
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "Tạo bộ khôi phục?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "Bất kỳ ai có bộ này đều có thể truy cập tài khoản của bạn."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "Tham gia lại tài khoản của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "Thiết bị này và thiết bị đã khôi phục tài khoản có thể lại sử dụng lẫn nhau."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "Tham gia lại"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "Tài khoản của {name} đã được khôi phục trên “{device}”"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "Cho đến khi tham gia lại, thiết bị này không cung cấp gì cho thiết bị kia. Nếu bạn không thực hiện việc này, có thể người khác đã truy cập được tài khoản của bạn."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "Tham gia lại…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "Đây không phải là tôi"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "Cho phép “{name}” tham gia lại tài khoản của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "Thiết bị này đã ở trong tài khoản trước khi bạn khôi phục tài khoản. Không cho phép nếu bạn đã mất thiết bị đó."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "Tài khoản của bạn đã được khôi phục trên “{name}”. Thiết bị đó hiện có thể đọc nhưng không thể thay đổi các bản sao lưu của bạn. Nếu không phải do bạn, đừng cho phép."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "Tài khoản của bạn đã được khôi phục trên “{name}”. Sau {count} ngày, thiết bị đó có thể đọc nhưng không thể thay đổi các bản sao lưu của bạn. Nếu không phải do bạn, đừng cho phép."
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "“{name}” muốn đọc các bản sao lưu của bạn trên “{there}”"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "Khóa “{device}” vì bị thất lạc?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "Thiết bị sẽ bị khóa ngay khi trực tuyến và các thiết bị khác của bạn không cung cấp gì cho thiết bị đó cho đến khi bạn báo đã tìm thấy."
+
+#. The verb, such as on a button
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "Khóa"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "Bạn đã tìm thấy “{device}” chưa?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "Thiết bị có thể dùng lại các thiết bị khác của bạn."
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "Đánh dấu là đã tìm thấy"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "Xóa tài khoản của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "Tất cả thiết bị của bạn bị đăng xuất và những gì được đồng bộ hóa vào chúng từ các thiết bị khác của bạn bị xóa. Bạn không thể hoàn tác tác vụ này."
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "Xóa tài khoản"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "Gỡ bỏ “{device}” khỏi tài khoản của bạn?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "Thiết bị sẽ không nhận được gì từ các thiết bị khác của bạn nữa và những gì được đồng bộ hóa vào đó sẽ bị xóa."
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "Cho phép “{name}” giúp bạn lấy lại quyền truy cập?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "Cùng với máy chủ của bạn hoặc một người khác mà bạn tin cậy, họ có thể truy cập tài khoản của bạn."
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "Đặt mật khẩu để lấy lại quyền truy cập?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "Bất kỳ ai biết mật khẩu này và đọc được email của bạn đều có thể truy cập tài khoản của bạn nếu không có thiết bị nào của bạn từ chối."
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "Đặt mật khẩu"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "Cho phép đọc bản sao lưu sau khi khôi phục tài khoản?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "Nếu bạn mất tất cả thiết bị, người truy cập được tài khoản của bạn có thể đọc các bản sao lưu này khi hết thời gian chờ mà không có thiết bị nào của bạn từ chối."
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "Thay đổi thời gian chờ khi khôi phục tài khoản?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "Trong thời gian đó, các thiết bị của bạn có thể từ chối. Thời gian ngắn hơn chỉ có hiệu lực sau khi hết thời gian hiện tại và các thiết bị khác của bạn sẽ được thông báo."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "Chọn cụm mật khẩu cho truy cập từ xa?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "Với cụm mật khẩu này, các thiết bị khác của bạn có thể điều khiển thiết bị này từ xa."
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "Hai cụm mật khẩu không giống nhau."
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "Mật khẩu không đúng."
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "Có người đang tìm thiết bị này"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "Từ “{from}”"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "Đây là thiết bị bạn đang tìm. {from} đang gọi."
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "Thiết bị này đã được báo thất lạc"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "Cụm mật khẩu sai cho “{device}”"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "Các lần nhập này đến từ “{device}”. Nếu đó không phải là bạn, hãy gỡ bỏ thiết bị đó."
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "“{name}” đã được thêm vào tài khoản của bạn"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "Nếu đó không phải là bạn, hãy gỡ bỏ thiết bị."
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "Có người cho biết họ không khôi phục tài khoản của bạn"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "Một thiết bị khác của bạn không muốn tham gia lại. Hãy kiểm tra các thiết bị của bạn trước khi tham gia lại."
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "“{device}” đã dùng một khóa khôi phục cũ"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "Khóa đó đã được thay thế, vì vậy có thể người khác đang giữ. Thiết bị đó không nhận được gì từ thiết bị này."
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "Tài khoản của {name} đã được khôi phục"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "Hãy hỏi {name} xem có đúng là họ không và so sánh lại các số."
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ngày"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "Thời gian này thay đổi từ {old} thành {new} sau {left}."
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "Thời gian này hiện là {count} ngày."
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} Nếu đó không phải là bạn, hãy đổi lại trong Cài đặt và kiểm tra các thiết bị của bạn."
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "Một thiết bị khác"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "“{name}” đã thay đổi thời gian chờ khi khôi phục tài khoản của bạn"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "Đang cài đặt bản cập nhật"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "Đang cài đặt “{app}”"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "Không có nhật ký."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "Không có chương trình để cài đặt bản cập nhật."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "Không có chương trình để cài đặt ứng dụng."
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "Không thể khóa màn hình."
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} không hoạt động: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "Đã bật được {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "Còn trống {free}/{total}"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} giờ"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} phút"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "chưa đến một phút"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "Hệ thống không cho phép: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "Hệ thống không phản hồi."
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "Không thể khởi động lại máy tính này từ nơi khác."
+
+#~ msgid "Restarted"
+#~ msgstr "Đã khởi động lại"
+
+#~ msgid "passwords can't be checked on this computer"
+#~ msgstr "không thể kiểm tra mật khẩu trên máy tính này"
+
+#~ msgid "there can't be any connections: {error}"
+#~ msgstr "không thể có kết nối nào: {error}"

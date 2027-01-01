@@ -2,6 +2,7 @@
 
 use byo::tree::ObjectTree;
 use byo_kit::widgets::{self, Answers, Ask, Draw, Size, Timeline};
+use byo_kit::{tr, tr_later, trn};
 
 /// How many days there are from one new moon to the next
 const MONTH: f64 = 29.530_588_853;
@@ -18,14 +19,14 @@ fn phase(time: i64) -> f64 {
 
 fn name(phase: f64) -> &'static str {
     const ALL: [&str; 8] = [
-        "New Moon",
-        "Waxing Crescent",
-        "First Quarter",
-        "Waxing Gibbous",
-        "Full Moon",
-        "Waning Gibbous",
-        "Last Quarter",
-        "Waning Crescent",
+        tr_later!("New Moon"),
+        tr_later!("Waxing Crescent"),
+        tr_later!("First Quarter"),
+        tr_later!("Waxing Gibbous"),
+        tr_later!("Full Moon"),
+        tr_later!("Waning Gibbous"),
+        tr_later!("Last Quarter"),
+        tr_later!("Waning Crescent"),
     ];
     ALL[(phase * 8.0).round() as usize % 8]
 }
@@ -84,14 +85,20 @@ impl widgets::Provider for Provider {
                             );
                             page.text(
                                 "light",
-                                &format!("{:.0}% illuminated", light * 100.0),
+                                &tr!(
+                                    "{share} illuminated",
+                                    share = byo_kit::formats::percent(light)
+                                ),
                                 "w-full truncate text-xs text-white/75",
                             );
                             if is_wide {
-                                let days = byo_kit::formats::count(next, "day");
                                 page.text(
                                     "next",
-                                    &format!("Full moon in {days}"),
+                                    &trn!(
+                                        "Full moon in {count} day",
+                                        "Full moon in {count} days",
+                                        next
+                                    ),
                                     "w-full mt-2 truncate text-xs text-white/75",
                                 );
                             }

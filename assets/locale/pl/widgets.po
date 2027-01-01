@@ -1,0 +1,372 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. The name of a widget
+#: services/widgets/widgets/backup.toml
+msgid "Backup"
+msgstr "Kopia zapasowa"
+
+#. What a widget shows
+#: services/widgets/widgets/backup.toml
+msgid "When files were backed up the last time."
+msgstr "Kiedy ostatnio utworzono kopię zapasową plików."
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "How full the battery is, and how long it lasts."
+msgstr "Poziom naładowania baterii i czas, na jaki wystarczy."
+
+#. The name of a widget
+#: services/widgets/widgets/battery.toml
+msgid "Batteries"
+msgstr "Baterie"
+
+#. What a widget shows
+#: services/widgets/widgets/battery.toml
+msgid "The batteries of this computer, headphones, mice and keyboards."
+msgstr "Baterie tego komputera, słuchawek, myszy i klawiatur."
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Month"
+msgstr "Miesiąc"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "The days of this month. The large one also shows when there are events."
+msgstr "Dni tego miesiąca. Duży widżet pokazuje też, kiedy są wydarzenia."
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Up Next"
+msgstr "Następne"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "Today, and the next events in your calendars."
+msgstr "Dzisiejszy dzień i najbliższe wydarzenia z Twoich kalendarzy."
+
+#. The name of a widget
+#: services/widgets/widgets/calendar.toml
+msgid "Reminders"
+msgstr "Przypomnienia"
+
+#. What a widget shows
+#: services/widgets/widgets/calendar.toml
+msgid "What is due. Click a circle to complete a reminder."
+msgstr "Przypomnienia, których termin nadszedł. Kliknij kółko, aby ukończyć przypomnienie."
+
+#. The name of a widget
+#: services/widgets/widgets/capture.toml
+msgid "Screenshot"
+msgstr "Zrzut ekranu"
+
+#. What a widget shows
+#: services/widgets/widgets/capture.toml
+msgid "Take a picture or a video of the screen."
+msgstr "Zrób zrzut ekranu lub nagraj ekran."
+
+#. The name of a widget
+#: services/widgets/widgets/clipboard.toml
+msgid "Clipboard"
+msgstr "Schowek"
+
+#. What a widget shows
+#: services/widgets/widgets/clipboard.toml
+msgid "What was copied last. Click something to copy it again."
+msgstr "Ostatnio skopiowane rzeczy. Kliknij którąś, aby skopiować ją ponownie."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Clock"
+msgstr "Zegar"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "A clock with hands, here or in another city."
+msgstr "Zegar ze wskazówkami, tutejszy lub z innego miasta."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Digital Clock"
+msgstr "Zegar cyfrowy"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in large digits, with the date."
+msgstr "Godzina dużymi cyframi, z datą."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "World Clock"
+msgstr "Zegar światowy"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The time in several cities."
+msgstr "Godzina w kilku miastach."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Year Progress"
+msgstr "Postęp roku"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "How much of the year is over."
+msgstr "Ile roku już minęło."
+
+#. The name of a widget
+#: services/widgets/widgets/clock.toml
+msgid "Countdown"
+msgstr "Odliczanie"
+
+#. What a widget shows
+#: services/widgets/widgets/clock.toml
+msgid "The days until something that you look forward to."
+msgstr "Dni do czegoś, na co czekasz."
+
+#. The name of a widget
+#: services/widgets/widgets/controls.toml
+msgid "Quick Controls"
+msgstr "Szybkie przełączniki"
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "Wi-Fi, Bluetooth, Do Not Disturb and more."
+msgstr "Wi-Fi, Bluetooth, Nie przeszkadzać i inne."
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "The volume, and the brightness of the display."
+msgstr "Głośność i jasność monitora."
+
+#. What a widget shows
+#: services/widgets/widgets/controls.toml
+msgid "What this computer is connected to."
+msgstr "Z czym połączony jest ten komputer."
+
+#. The name of a widget
+#: services/widgets/widgets/files.toml
+msgid "Recent Files"
+msgstr "Ostatnie pliki"
+
+#. What a widget shows
+#: services/widgets/widgets/files.toml
+msgid "The newest files in a folder."
+msgstr "Najnowsze pliki z folderu."
+
+#. The name of a widget
+#: services/widgets/widgets/mail.toml
+msgid "Inbox"
+msgstr "Przychodzące"
+
+#. What a widget shows
+#: services/widgets/widgets/mail.toml
+msgid "How many emails are unread, or the newest ones."
+msgstr "Liczba nieprzeczytanych e-maili lub najnowsze z nich."
+
+#. The name of a widget
+#: services/widgets/widgets/media.toml
+msgid "Now Playing"
+msgstr "Teraz odtwarzane"
+
+#. What a widget shows
+#: services/widgets/widgets/media.toml
+msgid "What is playing, with buttons to pause and skip."
+msgstr "Co jest odtwarzane, z przyciskami wstrzymywania i pomijania."
+
+#. The name of a widget
+#: services/widgets/widgets/messages.toml
+msgid "Messages"
+msgstr "Wiadomości"
+
+#. What a widget shows
+#: services/widgets/widgets/messages.toml
+msgid "How many messages are unread, or the newest conversations."
+msgstr "Liczba nieprzeczytanych wiadomości lub najnowsze rozmowy."
+
+#. The name of a widget
+#: services/widgets/widgets/moon.toml
+msgid "Moon"
+msgstr "Księżyc"
+
+#. What a widget shows
+#: services/widgets/widgets/moon.toml
+msgid "What the moon looks like tonight."
+msgstr "Jak dziś w nocy wygląda księżyc."
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Recent Notes"
+msgstr "Ostatnie notatki"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "Pinned notes and the newest ones."
+msgstr "Przypięte i najnowsze notatki."
+
+#. The name of a widget
+#: services/widgets/widgets/notes.toml
+msgid "Note"
+msgstr "Notatka"
+
+#. What a widget shows
+#: services/widgets/widgets/notes.toml
+msgid "One note, as on paper."
+msgstr "Jedna notatka, jak na papierze."
+
+#. The name of a widget
+#: services/widgets/widgets/people.toml
+msgid "Birthdays"
+msgstr "Urodziny"
+
+#. What a widget shows
+#: services/widgets/widgets/people.toml
+msgid "Who in your contacts has a birthday soon."
+msgstr "Kto z Twoich kontaktów ma wkrótce urodziny."
+
+#. The name of a widget
+#: services/widgets/widgets/photo.toml
+msgid "Photo"
+msgstr "Zdjęcie"
+
+#. What a widget shows
+#: services/widgets/widgets/photo.toml
+msgid "A photo from a folder, and another one every hour."
+msgstr "Zdjęcie z folderu, co godzinę inne."
+
+#. The name of a widget
+#: services/widgets/widgets/podcasts.toml
+msgid "Episodes"
+msgstr "Odcinki"
+
+#. What a widget shows
+#: services/widgets/widgets/podcasts.toml
+msgid "New episodes, and those you have started."
+msgstr "Nowe odcinki i te już rozpoczęte."
+
+#. The name of a widget
+#: services/widgets/widgets/reader.toml
+msgid "Continue Reading"
+msgstr "Czytaj dalej"
+
+#. What a widget shows
+#: services/widgets/widgets/reader.toml
+msgid "The book that you read last, and how far you are."
+msgstr "Ostatnio czytana książka i miejsce, w którym ją przerwano."
+
+#. The name of a widget
+#: services/widgets/widgets/shortcuts.toml
+msgid "Apps"
+msgstr "Aplikacje"
+
+#. What a widget shows
+#: services/widgets/widgets/shortcuts.toml
+msgid "The apps that you choose."
+msgstr "Wybrane przez Ciebie aplikacje."
+
+#. The name of a widget
+#: services/widgets/widgets/stocks.toml
+msgid "Stocks"
+msgstr "Giełda"
+
+#. What a widget shows
+#: services/widgets/widgets/stocks.toml
+msgid "The first prices of your watchlist."
+msgstr "Pierwsze kursy z Twojej listy obserwowanych."
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "CPU"
+msgstr "Procesor"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How busy the processor is."
+msgstr "Jak bardzo zajęty jest procesor."
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much memory is used."
+msgstr "Ile pamięci jest używane."
+
+#. The name of a widget
+#: services/widgets/widgets/system.toml
+msgid "Network Speed"
+msgstr "Szybkość sieci"
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much is received and sent."
+msgstr "Ile danych jest odbieranych i wysyłanych."
+
+#. What a widget shows
+#: services/widgets/widgets/system.toml
+msgid "How much space is left on your disks."
+msgstr "Ile miejsca zostało na Twoich dyskach."
+
+#. The name of a widget
+#: services/widgets/widgets/tasks.toml
+msgid "Tasks"
+msgstr "Zadania"
+
+#. What a widget shows
+#: services/widgets/widgets/tasks.toml
+msgid "What takes a while, such as copying files, and how far it is."
+msgstr "To, co trochę trwa, np. kopiowanie plików, i postęp."
+
+#. The name of a widget
+#: services/widgets/widgets/timer.toml
+msgid "Timer"
+msgstr "Minutnik"
+
+#. What a widget shows
+#: services/widgets/widgets/timer.toml
+msgid "Start a timer. While it runs, it is also in the menu bar and among the tasks."
+msgstr "Uruchom minutnik. Gdy odlicza, widać go też na pasku menu i wśród zadań."
+
+#. The name of a widget
+#: services/widgets/widgets/wallpaper.toml
+msgid "Wallpaper"
+msgstr "Tapeta"
+
+#. What a widget shows
+#: services/widgets/widgets/wallpaper.toml
+msgid "The picture on the desktop, who made it, and a button for another one."
+msgstr "Obraz na Biurku, jego autor i przycisk zmiany na inny."
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Weather"
+msgstr "Pogoda"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "The weather now, and during the next hours and days."
+msgstr "Pogoda teraz oraz w najbliższych godzinach i dniach."
+
+#. The name of a widget
+#: services/widgets/widgets/weather.toml
+msgid "Sunrise and Sunset"
+msgstr "Wschód i zachód słońca"
+
+#. What a widget shows
+#: services/widgets/widgets/weather.toml
+msgid "When the sun rises and sets, and where it is now."
+msgstr "Kiedy słońce wschodzi i zachodzi oraz gdzie jest teraz."
+
+#. The name of a widget
+#: services/widgets/widgets/word.toml
+msgid "Word of the Day"
+msgstr "Słowo dnia"
+
+#. What a widget shows
+#: services/widgets/widgets/word.toml
+msgid "A word worth knowing, every day."
+msgstr "Codziennie słowo, które warto znać."

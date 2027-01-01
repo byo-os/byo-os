@@ -1,0 +1,587 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "新建会话…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "在同一文件夹中新建会话"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "显示更早的会话"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "添加文件…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "从列表中移除"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "复制上一个回答"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "复制对话"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "粘贴图像或文件"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "查找会话…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "会话"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "前往等待中的会话"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "下一个会话"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "上一个会话"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "滚动到末尾"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "智能体"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "添加智能体…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "从注册表添加…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "管理智能体"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "显示思考过程"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "智能体"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "新建会话"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{folder} 中的 {agent}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "更早的会话"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "正在等待你"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "正在处理…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "正在启动…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "需要登录"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "已结束"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr "已完成"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "显示更早的内容"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "开始会话"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Claude Code 和 Codex 等智能体可处理文件夹中的文件。"
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "智能体完成后将发送 {count} 条消息。下一条：{first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "给 {name} 发消息。键入 @ 添加文件"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "添加文件"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used}/{total}"
+
+#. Sends the message as soon as the agent has finished what it is doing
+#: apps/agents/src/draw.rs
+msgctxt "button"
+msgid "Queue"
+msgstr "加入队列"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "添加智能体"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "从注册表添加"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "打开链接"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "将下载 {name}。"
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "或 {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "未安装 {name}。"
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "选择智能体"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "智能体可以读取和更改此文件夹中的文件，以及运行程序。"
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "收起信息"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "开始"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "智能体"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} 正在等待。如果已打开浏览器窗口，请在那里继续。"
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} 会自行处理登录，并储存所需的信息。此应用绝不会看到你的密码或密钥。"
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "此智能体未说明如何登录。请在终端中运行一次以登录。"
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "无参数"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "在终端中：{command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "在终端中：{command}，使用 {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "添加任意通过 stdin 和 stdout 支持 Agent Client Protocol 的程序。其网站应会列出该命令。"
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "命令，例如 my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "环境变量，例如 NAME=value，每行一个"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "从注册表…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "来自 Agent Client Protocol 注册表的智能体。它们由第三方制作，BYO/OS 未对其进行审核。启动时会进行下载。"
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "正在载入列表…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "无法载入列表：{error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "启动时下载"
+
+#. The state of an agent, which is a program
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "已安装"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "未安装"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "此链接由智能体撰写。它指向："
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "此链接由智能体撰写。它不是网站，因此只能复制："
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "智能体服务未运行"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "选取文件夹"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "此文件夹不存在"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "无法完成此操作"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "智能体服务未回应。"
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "为智能体选取文件夹"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "上次使用的"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "新会话"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "智能体"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "显示智能体的思考过程"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "智能体完成或等待时通知"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "仅当其会话不可见时"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "还有 {count} 行"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "无法显示此图像（{kind}）"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "新建，{count} 行"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "第 {number} 行"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "另有 {count} 行未在此处显示"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "终端输出已不可用"
+
+#: apps/agents/src/stage.rs
+msgctxt "process"
+msgid "Finished"
+msgstr "已结束"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "已退出，状态码为 {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "因信号 {signal} 结束"
+
+#. The state of a step that hasn’t begun yet
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "正在等待"
+
+#. The state of a command or tool of an agent
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "正在运行"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "失败"
+
+#. Someone has stopped this step
+#: apps/agents/src/stage.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "已停止"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "某项操作"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "使用 {name}"
+
+#. What the agent has thought before it answered
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "思考过程"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "（{seconds} 秒）"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "（{minutes} 分钟）"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "此会话已关闭"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "此会话尚未开始"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "正在启动 {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "如果尚未安装，会先进行下载，这可能需要一段时间。"
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "正在停止 {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} 正在等待你的回答"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} 正在处理…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "登录 {name} 以继续"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "重新启动"
+
+#. The steps that an agent is going to take. A noun
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "计划"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "计划，已完成 {done}/{total}"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "允许 {name} 运行命令？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "允许 {name} 读取内容？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "允许 {name} 进行更改？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "允许 {name} 删除内容？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "允许 {name} 移动内容？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "允许 {name} 搜索内容？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "允许 {name} 运行代码？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "允许 {name} 访问网络？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "允许 {name} 切换到其他模式？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "允许 {name} 使用工具？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "允许 {name} 读取其文件夹之外的文件？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "允许 {name} 更改用于控制程序权限的文件？"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "允许 {name} 更改其文件夹之外的文件？"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} 有问题要问你"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "允许 {name} 打开网站？"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "命令"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "智能体的描述"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "链接"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}，从第 {line} 行开始"
+
+#. Which lines of a file an agent wants to read
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "行"
+
+#. An environment variable of a program
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "变量"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name}（可选）"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "在此会话中允许用于“{folder}”"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "在此会话中允许此文件"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "在此会话中允许此命令"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "拒绝"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "在浏览器中打开"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "不打开"
+
+#. Questions of the agent that come after this one
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "还有 {count} 个"
+
+#~ msgid "Queue"
+#~ msgstr "排队"
+
+#~ msgid "Finished"
+#~ msgstr "已完成"
+
+#~ msgid "Stopped"
+#~ msgstr "已停止"

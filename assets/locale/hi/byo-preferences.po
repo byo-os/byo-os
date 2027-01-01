@@ -1,0 +1,6506 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "यह कंप्यूटर"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "हार्डवेयर विवरण"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "डिवाइस जानकारी"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "सॉफ़्टवेयर लाइसेंस"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "लाइसेंस"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "ऐडवांस सेटिंग्ज़"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "कॉन्फ़िग संपादक"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "अधिक"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "इस डिवाइस से संपर्क नहीं हो सका। बाद में फिर से कोशिश करें।"
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "सेटिंग्ज़ अभी शेयर नहीं की जा सकतीं। फिर से कोशिश करें।"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "खाता"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "खाता सेटअप करें"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "अपने डिवाइस कनेक्ट करें"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "फ़ाइलें प्राप्त करना"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "पिछले दो मिनट में दूसरे डिवाइस पर कॉपी की गई चीज़ पेस्ट करें"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "शेयर किया गया क्लिपबोर्ड"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "आप दूसरे डिवाइस पर जो कर रहे हैं, वह Dock के आख़िर में है"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "दूसरे डिवाइस पर जारी रखें"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "मीडिया कंट्रोल"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "प्रिंटर"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "मेरे दूसरे डिवाइस पर सूचनाएँ दिखाएँ"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "सिर्फ़ इस डिवाइस के लिए"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "सभी डिवाइस पर एक जैसा"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "“{name}” के जैसा"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "इस डिवाइस की मौजूदा सेटिंग्ज़ 30 दिन तक रखी जाती हैं।"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "सेटिंग्ज़ और थीम"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "“{setting}” का बदलाव पूर्ववत करें"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "“{setting}” का बदलाव फिर से करें"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "विंडो और बटन"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "फ़ील्ड और सूचियाँ"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "टाइटल बार"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "निष्क्रिय टाइटल बार"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "निष्क्रिय शीर्षक"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "चयन"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "चुना गया टेक्स्ट"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "टूलटिप"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "रंग योजना"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "कस्टमाइज़ करें…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "निष्क्रिय"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "सक्रिय"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "चुना गया"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "बटन"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "टूलटिप"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (दायाँ)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "रंग योजना"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” को डिलीट करें?"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "रंग योजना सेव करें"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "कॉम्पोनेंट प्रबंधित करें…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count} इंस्टॉल है"
+msgstr[1] "{count} इंस्टॉल हैं"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "उपलब्ध शब्दकोश"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "उपलब्ध आवाज़ें"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "उपलब्ध स्पीच मॉडल"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "उपलब्ध फ़ॉन्ट"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "उपलब्ध प्रोग्राम"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "कॉम्पोनेंट"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "कुछ भी इंस्टॉल नहीं"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "कॉम्पोनेंट की जाँच हो रही है…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "आपके फ़ॉन्ट दिखाता, जोड़ता और हटाता है"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "फ़ॉन्ट"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "फ़ॉन्ट बुक खोलें"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "ऐप के उपयोग के प्रोग्राम, शब्दकोश और आवाज़ें"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "पुराना संस्करण"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}। इसे इंस्टॉल करने के लिए टर्मिनल में यह कमांड चलाएँ: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "कम दिखाएँ"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "सभी दिखाएँ"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} उपलब्ध"
+msgstr[1] "{count} उपलब्ध"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "बाईं स्टिक"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "दाईं स्टिक"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "डी-पैड"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "बाईं स्टिक उलटी करें"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "दाईं स्टिक उलटी करें"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "कंट्रोलर"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "नीचे का बटन"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "दायाँ बटन"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "बायाँ बटन"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "ऊपर का बटन"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "बायाँ बंपर"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "दायाँ बंपर"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "बायाँ ट्रिगर"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "दायाँ ट्रिगर"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "बाईं स्टिक का बटन"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "दाईं स्टिक का बटन"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "डी-पैड ऊपर"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "डी-पैड नीचे"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "डी-पैड बाएँ"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "डी-पैड दाएँ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "केबल से या ब्लूटूथ सेटिंग्ज़ में कोई कंट्रोलर कनेक्ट करें"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "कोई कंट्रोलर नहीं"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "खिलाड़ी {player} · {charge}, चार्ज हो रहा है"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "खिलाड़ी {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "खिलाड़ी {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "इस्तेमाल"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "डी-पैड या बाईं स्टिक से कंट्रोल के बीच जाएँ, और दाईं स्टिक से स्क्रोल करें"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "कंट्रोलर से नेविगेट करें"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "उस बटन से पुष्टि करें जो आम तौर पर वापस ले जाता है"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "पुष्टि और वापस को आपस में बदलें"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "स्क्रोलिंग की गति"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "वाइब्रेशन"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "स्टिक के असर करने से पहले उसे कितना हिलाना पड़ता है"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "स्टिक का डेड ज़ोन"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "कंट्रोलर के जैसा"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "सामान्य"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "बटन के लेबल"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "फ़ोन और टचस्क्रीन के लिए"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "ऑन-स्क्रीन कंट्रोलर"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "कंट्रोलर वाले गेम में, अगर कोई कनेक्टेड न हो"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "गेम के बाहर भी"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "गेम की पसंद से"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "किनारे पर"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "बँटा हुआ"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "गेम के ऊपर"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "स्थिति"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "अपारदर्शिता"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "अन्य ऐप"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Linux और Windows के उन गेम के लिए जो ऑन-स्क्रीन कंट्रोलर को नहीं पहचानते"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "कीबोर्ड और माउस"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "कुछ नहीं"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "इस रूप में काम करे"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "स्टिक"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "बटन"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "कोई बटन दबाकर देखें कि वह कौन-सा है, और चुनें कि वह क्या करे। पूरा होने पर Start दबाए रखें।"
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "वेब ब्राउज़र"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "PDF दस्तावेज़"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "टेक्स्ट फ़ाइलें"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "फ़ोल्डर"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "आर्काइव"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "इनके लिए डिफ़ॉल्ट ऐप"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "डिफ़ॉल्ट बनाएँ"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "डिफ़ॉल्ट ऐप नहीं बदला जा सका"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "ऐप की सूची नहीं दिखाई जा सकती, क्योंकि byo-apps नहीं चल रहा है"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "स्क्रीन भरें"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "स्क्रीन में फ़िट करें"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "टाइल करें"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "बहुत छोटा"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "बहुत बड़ा"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "बहुत बड़ा"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "बदलने की तारीख़"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "पिछली बार खोलने की तारीख़"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "जोड़ने की तारीख़"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "बनाने की तारीख़"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "टैग"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "ऐप्लिकेशन"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "काला"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "सफ़ेद"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "स्लेटी"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "नीला"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "हरा"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "लाल"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "ग्रेफ़ाइट"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "सिल्वर"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "टील"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "नेवी"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "बैंगनी"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "जामुनी"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "नारंगी"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "पीला"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "भूरा"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "इस कंप्यूटर पर"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "गहरे मोड के साथ बदलता है"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "आपके डिस्प्ले के लिए बनाए गए"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "आपकी इमेज"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "फ़ाइल चुनें…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "डिफ़ॉल्ट का उपयोग करें"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "वही इमेज"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "गहरे मोड में इमेज"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "उसी इमेज का उपयोग करें"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "स्केलिंग"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "बैकग्राउंड रंग"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "वॉलपेपर"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "{theme} के अनुसार"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "रंग"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "फ़ाइलें डेस्कटॉप पर दिखाएँ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "आइकन का आकार"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "इससे क्रमबद्ध करें"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "उलटा क्रम"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "स्टैक को फैलाने के लिए उसे दबाएँ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "इस आधार पर स्टैक बनाएँ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "वॉलपेपर चुनें"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "शब्दकोश"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "LibreOffice प्रोजेक्ट से"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "और भाषाएँ"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (सुझाया गया)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} ({own} का सुझाव है)"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "{width} × {height} जैसा दिखता है"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "ज़्यादा जगह"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "और बड़ा"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "स्केल"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "इस स्केल पर उपलब्ध नहीं, क्योंकि इसके लिए बहुत ज़्यादा पिक्सेल चाहिए"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "इस स्केल पर कोई असर नहीं होता"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "सब कुछ बड़ा बनाकर फिर छोटा किया जाता है, इसलिए रेखाएँ एक समान रहती हैं"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "टेक्स्ट और कंट्रोल शार्प रहते हैं। सिर्फ़ वही छोटा किया जाता है जो ऐप ख़ुद ड्रॉ करते हैं।"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "फ़्रैक्शनल स्केलिंग"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "शार्प"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "एक समान"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "ग्राफ़िक्स प्रोसेसर"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "सॉफ़्टवेयर"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "सॉफ़्टवेयर, बिना पारदर्शिता"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "सॉफ़्टवेयर, बिना कंपोज़िटिंग"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "सॉफ़्टवेयर, सरल"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "लाखों"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "हज़ारों"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 स्लेटी शेड"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 स्लेटी शेड"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "काला और सफ़ेद"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "सामान्य"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "रेंडरिंग"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "सब कुछ कम रंगों में दिखाएँ"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "रंग सीमित करें"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "पुराने डिस्प्ले की तरह कम और बड़े पिक्सेल बनाएँ"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "पिक्सेल का आकार"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "शैली"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "टास्कबार"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "डेस्कटॉप पर आइकन"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "टास्कबार अपने-आप छिपाएँ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "टास्कबार दिखाने के लिए पॉइंटर को स्क्रीन के उस किनारे पर ले जाएँ जहाँ वह है"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Dock अपने-आप छिपाएँ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Dock दिखाने के लिए पॉइंटर को स्क्रीन के उस किनारे पर ले जाएँ जहाँ वह है"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "विंडो को ऐप आइकन में मिनिमाइज़ करें"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "बैकग्राउंड दिखाएँ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "विंडो के प्रीव्यू दिखाएँ"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "किसी ऐप की विंडो देखने के लिए पॉइंटर को उस पर रखें"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "मेन्यू बार"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "ऐप मेन्यू"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "स्क्रीन के ऊपर"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "विंडो में"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "फ़्लोटिंग"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "ऐप मेन्यू को बटन के रूप में दिखाएँ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "मेन्यू बार दिखाने के लिए पॉइंटर को स्क्रीन के ऊपरी किनारे पर ले जाएँ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "मेन्यू बार अपने-आप छिपाएँ"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "फ़ुल स्क्रीन में"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "लोगो रंगीन दिखाएँ"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "“कैलेंडर” ऐप और मेन्यू बार के कैलेंडर में उपयोग होता है"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "मेन्यू"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "दो कॉलम"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "सभी ऐप"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "पिन किए गए ऐप डेस्कटॉप पर दिखाएँ"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "डेस्कटॉप की फ़ाइलें छिपी हैं"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "पिन किए गए ऐप"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "सप्ताह का पहला दिन"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "सोमवार"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "रविवार"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "विंडो को ऐप के अनुसार समूहित करें"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "टास्कबार भर जाने पर"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "टास्कबार में रखे गए ऐप दिखाएँ"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "पॉज़ किया गया, क्योंकि डिस्क लगभग भर गई है"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "सिर्फ़ नाम खोजे जाते हैं, क्योंकि इस सिस्टम पर फ़ाइलें सुरक्षित रूप से नहीं खोली जा सकतीं"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "इंडेक्स भर गया है, इसलिए नई फ़ाइलों के सिर्फ़ नाम खोजे जाते हैं"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} फ़ाइल"
+msgstr[1] "{count} फ़ाइलें"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "कंप्यूटर कम व्यस्त होने पर जारी रहेगा"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "कंप्यूटर चार्ज होते समय जारी रहेगा"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "फ़ाइलें ढूँढी जा रही हैं…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "{count} फ़ाइल बाक़ी"
+msgstr[1] "{count} फ़ाइलें बाक़ी"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "कम दिखाएँ"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "सभी {count, number} दिखाएँ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "ग़लत पासवर्ड"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "इस तरह की सुरक्षा सपोर्ट नहीं की जाती"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "जवाब नहीं दे रहा"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "पेयरिंग अस्वीकार कर दी गई"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "कनेक्ट नहीं किया जा सका"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} मिनट"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} घं॰"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} घं॰ {minutes} मि॰"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "डिवाइस खोजें"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "मेरे डिवाइस"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "आस-पास के डिवाइस"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "बैटरी {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "विवरण…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "म्यूट किया गया"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "अनम्यूट करें"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "आउटपुट"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "इनपुट"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "इनपुट स्तर"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "ऐप का वॉल्यूम और कनेक्शन"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "ऑडियो मिक्सर खोलें"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "ऐप"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "चार्ज हो रहा है, पूरा चार्ज होने में {time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "चार्ज हो रही है"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "पूरी तरह चार्ज"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "प्लग इन है, चार्ज नहीं हो रही"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} बाक़ी"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "बैटरी पावर पर"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "धीमा, लेकिन बैटरी ज़्यादा चलती है"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "ज़्यादा ऊर्जा का उपयोग करता है"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "पावर मोड"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "कम पावर"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "संतुलित"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "हाई परफ़ॉर्मेंस"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "ब्राइटनेस"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "Dock में रखे गए पहले कुछ ऐप दिखाए जाते हैं"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Dock में ऐप"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "सभी ऐप वापस अपनी जगह ले जाता है और फ़ोल्डर हटाता है"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "डिफ़ॉल्ट लेआउट"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "होम स्क्रीन रीसेट करें"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "होम स्क्रीन रीसेट करें?"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "सभी ऐप वहीं लौट जाएँगे जहाँ वे शुरू में थे, और फ़ोल्डर हटा दिए जाएँगे। ऐप इंस्टॉल रहेंगे।"
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "हार्डवेयर कीबोर्ड"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "कॉपी के लिए ⌘C, बंद करने के लिए ⌘Q, ऐप बदलने के लिए ⌘Tab"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "कॉपी के लिए Ctrl+C, बंद करने के लिए Alt+F4, ऐप बदलने के लिए Alt+Tab"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Cupertino शैली"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Redmond शैली"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab सभी कंट्रोल के बीच ले जाता है। इसे बंद करने के लिए ⌃F7 दबाएँ।"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab सिर्फ़ टेक्स्ट फ़ील्ड और सूचियों के बीच ले जाता है। इसे चालू करने के लिए ⌃F7 दबाएँ।"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "कीबोर्ड नेविगेशन"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "kill के लिए ⌃K, yank के लिए ⌃Y, mark सेट करने के लिए ⌃Space"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "एक पंक्ति वाले फ़ील्ड इंसर्ट मोड में शुरू होते हैं"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "टेक्स्ट संपादन"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "मानक"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "बहुरंगी"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "गुलाबी"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "स्क्रोल बार"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "स्क्रोल करते समय"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "ओवरस्क्रोल"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "बाउंस"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "स्ट्रेच"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "ग्लो"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "टाइटल बार"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "सिर्फ़ ज़रूरत पड़ने पर"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "टूलबार"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "केवल आइकन"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "आइकन और टेक्स्ट"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "विंडो ऐनिमेशन"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "फ़ेड और ज़ूम"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "फ़ेड"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "फ़ेड और झुकाव"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "आउटलाइन"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "मिनिमाइज़ करते समय आउटलाइन"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "चलता हुआ टाइटल बार"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "विंडो खिसकाना"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "कॉन्टेंट दिखाएँ"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "आउटलाइन दिखाएँ"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "फ़्रेम दिखाएँ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "मैक्सिमाइज़ बटन"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "मैक्सिमाइज़ करें"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "सामग्री के अनुसार फ़िट करें"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} में सिर्फ़ हल्का अपीयरेंस है"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} में सिर्फ़ गहरा अपीयरेंस है"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "{name} द्वारा सेट"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "ऐक्सेंट रंग"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "ऐप के ऐक्सेंट रंग"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "नए आइकन देखने के लिए ऐप फिर से खोलें"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "ऐप और फ़ाइल आइकन"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "जैसे कैलेंडर, जिस पर आज की तारीख़ हो"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "लाइव ऐप आइकन"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "टूलबार आइकन"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "रंगीन टूलबार आइकन"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "ऐप आइकन की आकृति"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "ऐप आइकन का बैकग्राउंड"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "आइकन के आधार पर"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "रोशनी और छाया जोड़ता है"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "ऐप आइकन की शेडिंग"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "LCD पर ज़्यादा स्पष्ट"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "सिर्फ़ बड़ा टेक्स्ट"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "ऐक्सेसिबिलिटी"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "टेक्स्ट का आकार"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "टेक्स्ट स्मूद करें"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "{value} पिक्सेल से"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "कंट्रास्ट बढ़ाएँ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "हलचल कम करें"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "सेटिंग्ज़ उपलब्ध नहीं हैं, क्योंकि byo-settings नहीं चल रहा है"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge फ़्लैट"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "मूल"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "गोल कोने"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "स्क्वर्कल"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "वृत्त"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge मोनोक्रोम"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Dock की शैली"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "“सभी ऐप” की शैली"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "दो कॉलम"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Dock की जगह"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "ऐप मेन्यू की शैली"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "शीर्षक"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "घड़ी और मेन्यू बार आइकन"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "मेन्यू बार में"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "कोने में"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "टास्कबार में"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "डेस्कटॉप बैकग्राउंड"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "डिफ़ॉल्ट वॉलपेपर"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "थीम का वॉलपेपर"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "सबके लिए एक जैसा"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "अलग"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "बटन की जगह"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "डायलॉग"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "विंडो से जुड़ा"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "अलग विंडो"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "स्क्रीन के बीच में"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "स्क्रोल बार की जगह"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "दोनों ओर"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "मिनिमाइज़, बंद"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "बंद, मैक्सिमाइज़"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "मेन्यू बटन"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "केवल मेन्यू"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "रंग और आइकन"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "डेस्कटॉप और Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "मेन्यू"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "विंडो"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "स्क्रोलिंग"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "बाक़ी सेटिंग्ज़ “{theme}” के अनुसार करें?"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "सेटिंग्ज़ “{theme}” के अनुसार करें"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "सभी थीम के अनुसार करें"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "मौजूदा सेटिंग्ज़ रखें"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "थीम के अनुसार करें"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "यह थीम {a}, {b} और {count} अन्य के लिए अलग सेटिंग्ज़ सुझाती है।"
+msgstr[1] "यह थीम {a}, {b} और {count} अन्य के लिए अलग सेटिंग्ज़ सुझाती है।"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "यह थीम इनके लिए अलग सेटिंग्ज़ सुझाती है: {settings}।"
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "थीम के अनुसार करें"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "सुझाव: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "नोट्स"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "इनबॉक्स"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "तस्वीरें"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "होम"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "इनवॉइस"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "रेसिपी"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "यात्रा"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "सभी नोट"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "ख़रीदारी"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "सेब"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "ब्रेड"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "कॉफ़ी"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "जैतून का तेल"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "टमाटर"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "इसके बगल में नहीं"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "ऊपर"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "नीचे"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "उसी नेटवर्क पर नहीं"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "लॉक किया गया"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "नियंत्रण की अनुमति नहीं देता"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "बगल के डिवाइस पर जाने के लिए पॉइंटर को डिस्प्ले के किनारे पर धकेलें"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "कीबोर्ड और पॉइंटर"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "सभी डिवाइस के लिए एक कीबोर्ड और पॉइंटर"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "नेटवर्क खोजें"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "जाने-पहचाने नेटवर्क"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "रेंज से बाहर के नेटवर्क"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "अन्य नेटवर्क"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "छिपा नेटवर्क"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "अन्य नेटवर्क से कनेक्ट करें…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "ईथरनेट"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard या OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "फ़ाइल से जोड़ें"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "रेंज में नहीं"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "केबल निकला हुआ है"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "असुरक्षित: दूसरे लोग एन्क्रिप्ट न किया गया डेटा देख सकते हैं"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "यह WireGuard या OpenVPN फ़ाइल नहीं है"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "पहले फ़ाइल का नाम बदलें: 15 तक अक्षर, अंक और डैश, और उसके बाद .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "इस तरह के VPN का सपोर्ट इंस्टॉल नहीं है"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "इस कंप्यूटर पर VPN फ़ाइलें इंपोर्ट नहीं की जा सकतीं"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "फ़ाइल इंपोर्ट नहीं की जा सकी"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "आर्काइव खोलना"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "एक्स्ट्रैक्ट करें"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "सामग्री दिखाएँ"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "खोज"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "बंद होने पर सिर्फ़ फ़ाइलों के नाम खोजे जाते हैं"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "फ़ाइलों की सामग्री खोजें"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "अपने दूसरे डिवाइस में खोजें"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "सिर्फ़ जब वे ऑनलाइन हों"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "इंडेक्सिंग पॉज़ करें"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "इंडेक्स"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "इंडेक्स फिर से बनाएँ"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "स्क्रीनशॉट और रिकॉर्डिंग"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "रिकॉर्डिंग डेस्कटॉप पर सेव होती हैं"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "यहाँ सेव करें"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "क्लिपबोर्ड"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "पॉइंटर दिखाएँ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "फ़्लोटिंग थंबनेल दिखाएँ"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "कुछ सेकंड के लिए कोने में दिखता है। खोलने के लिए इसे दबाएँ, या ड्रैग करके कहीं ले जाएँ।"
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "विंडो की छाया शामिल करें"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "रिकॉर्डिंग"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "कंप्यूटर का ऑडियो रिकॉर्ड करें"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "फ़्रेम रेट"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "1 मिनट बाद"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "5 मिनट बाद"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "10 मिनट बाद"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "30 मिनट बाद"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "1 घंटे बाद"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "{count} मिनट बाद"
+msgstr[1] "{count} मिनट बाद"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "लॉक स्क्रीन"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "जब कंप्यूटर उपयोग में न हो"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "अपने-आप लॉक करें"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "स्लीप से पहले लॉक करें"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "पासवर्ड"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "जब वॉल्ट उपयोग में न हो"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "सिर्फ़ ज़रूरी सूचनाएँ पॉप अप होती हैं। बाक़ी सभी सूची में जाती हैं।"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "परेशान न करें"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "होस्ट सिस्टम के साथ शेयर करें"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "अगर BYO/OS विंडो में चलता है, तो आप उसके और बाहर के सिस्टम के बीच कॉपी और पेस्ट कर सकते हैं"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "इतिहास"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "इसे बंद करने पर इतिहास डिलीट हो जाता है, पिन किए गए आइटम भी"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "क्लिपबोर्ड इतिहास रखें"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "बंद होने पर आपका चुना गया आइटम सिर्फ़ कॉपी होता है"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "चुना गया आइटम तुरंत पेस्ट करें"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "और विकल्प"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "आइटम"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "पिन किए गए आइटम नहीं गिने जाते"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "अधिकतम संख्या"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "इतने समय रखें"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 दिन"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 दिन"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 दिन"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 साल"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "हमेशा"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} दिन"
+msgstr[1] "{count} दिन"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "इमेज शामिल करें"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "फ़ाइलें एन्क्रिप्ट नहीं होतीं। बंद होने पर लॉग आउट करते ही इतिहास डिलीट हो जाता है।"
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "इतिहास डिस्क पर सेव करें"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "हार्डवेयर"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "सिस्टम"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "सेटअप साइन इन साइन आउट डिवाइस परिवार दोस्त लोग समूह सिंक शेयर फ़ोल्डर रिकवरी पासवर्ड भूल गए खोया पेयर कनेक्ट लॉगिन account login"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "साइन इन और रिकवरी"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "रिकवर खोया भूल गए पासवर्ड ईमेल पासफ़्रेज़ किट भरोसेमंद लोग सर्वर डिवाइस वापस पाना recovery forgot"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "मेरे डिवाइस के बीच शेयर किया गया"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "सिंक शेयर क्लिपबोर्ड सूचनाएँ जारी रखें सेटिंग थीम प्रिंटर मीडिया फ़ोन लैपटॉप दूसरे डिवाइस पॉज़ sync"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "शेयर किए गए फ़ोल्डर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "सिंक शेयर फ़ाइलें लिंक लोग डिवाइस sync share"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "परिवार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "बच्चे बच्चा पैरेंटल कंट्रोल वयस्क सदस्य आयोजक family kids"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "लोग और समूह"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "दोस्त संपर्क सूची टीम घर ब्लॉक मेहमान पास अनुमतियाँ friends"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "थीम रूप डार्क गहरा हल्का theme dark"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "वॉलपेपर विंडो मेन्यू बार wallpaper"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "वॉलपेपर फ़ाइलें बैकग्राउंड wallpaper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "ऑनलाइन वॉलपेपर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "तस्वीरें फ़ोटो पेंटिंग संग्रहालय म्यूज़ियम ब्राउज़ डाउनलोड बैकग्राउंड commons photos download"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "स्क्रीन सेवर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "स्क्रीनसेवर स्क्रीन सेवर निष्क्रिय ऐनिमेशन पाइप उड़ना screensaver"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock और मेन्यू बार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "पैनल टास्कबार डॉक taskbar"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "हॉट कॉर्नर कोने hot corners"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "होम स्क्रीन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "ऐप फ़ोल्डर dock रीसेट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "चुप शांत अलर्ट चेतावनी संदेश अनुमतियाँ notifications"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "वायरलेस वाईफ़ाई इंटरनेट नेटवर्क पासवर्ड छिपा wifi wlan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "इंटरनेट ईथरनेट केबल पता राउटर प्रॉक्सी vpn wireguard openvpn ip dhcp dns"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "डिवाइस हेडफ़ोन ईयरफ़ोन bluetooth"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "ऑडियो आवाज़ audio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "स्क्रीन मॉनिटर रिज़ॉल्यूशन व्यवस्था screen monitor resolution"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "पावर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "ऊर्जा बिजली power"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "टाइपिंग भाषाएँ शॉर्टकट keyboard"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "ऑन-स्क्रीन कीबोर्ड"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "टच वर्चुअल फ़ोन टैबलेट"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "इनपुट स्रोत"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "इनपुट विधि भाषाएँ लेआउट टाइपिंग हिन्दी जापानी चीनी कोरियाई input"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "वर्तनी"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "शब्दकोश ग़लतियाँ स्पेलिंग टेक्स्ट spelling"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "डिक्टेशन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "आवाज़ बोलना बोली से टेक्स्ट माइक्रोफ़ोन ऐक्सेसिबिलिटी dictation whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "माउस पॉइंटर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "कर्सर cursor"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "कंट्रोलर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "गेमपैड जॉयस्टिक गेम पैड कंट्रोलर gamepad joystick controller xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "प्रिंट प्रिंटिंग कतार जॉब स्कैनर printer"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "सिस्टम कंप्यूटर"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "परिचय"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "संस्करण वर्शन कंप्यूटर प्रोसेसर मेमोरी लाइसेंस about version"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "भाषा और क्षेत्र"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "देश फ़ॉर्मैट इकाइयाँ सेल्सियस फ़ारेनहाइट मीट्रिक language region"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "तारीख़ और समय"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "घड़ी समय क्षेत्र टाइमज़ोन 24 घंटे कैलेंडर स्वचालित ntp date time"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "डिस्क जगह ख़ाली भरी वॉल्यूम storage"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "यूज़र"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "खाते नाम तस्वीर अवतार account"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "फ़ाइलें और खोज"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "आर्काइव ज़िप zip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "कॉपी पेस्ट इतिहास"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "स्क्रीनशॉट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "रिकॉर्डिंग वीडियो स्क्रीन कैप्चर screenshot"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "लेखन टूल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "एआई भाषा मॉडल सहायक प्रूफ़रीड दोबारा लिखना सारांश अनुवाद ai ollama lm studio agents"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "सहायता और प्रबंधन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "मदद सहायता सपोर्ट रिमोट ऐडमिनिस्ट्रेटर प्रबंधन सेटअप कोड टीम help support"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "प्रोग्राम सेटिंग अनुमतियाँ मानचित्र प्लेयर व्यूअर रिमाइंडर संपर्क टोरेंट वर्चुअल मशीन एजेंट रिमोट डेस्कटॉप स्क्रीन शेयरिंग apps"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "डिफ़ॉल्ट ऐप"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "इसके साथ खोलें ब्राउज़र मेल संगीत तस्वीरें वीडियो टेक्स्ट PDF फ़ोल्डर आर्काइव कैलेंडर default"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "इंस्टॉल अनइंस्टॉल हटाएँ डिपेंडेंसी पैकेज डाउनलोड स्टोरेज जगह आकार वैकल्पिक एक्सटेंशन इंजन शब्दकोश आवाज़ें मॉडल बोली डिक्टेशन वर्तनी फ़ॉन्ट install ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "गोपनीयता और सुरक्षा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "अनुमतियाँ ऐप सैंडबॉक्स संपर्क कैलेंडर सूचनाएँ रिकॉर्डिंग privacy permissions"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "सैंडबॉक्स"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "सैंडबॉक्स सीमित फ़ाइलें नेटवर्क ऐक्सेस ऐप sandbox"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "लॉक स्क्रीन"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "लॉक अनलॉक पासवर्ड pin पिन पैटर्न फ़िंगरप्रिंट सुरक्षा कुंजी yubikey चेहरा पहचान गोपनीयता face lock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "टेक्स्ट आकार कंट्रास्ट हलचल ज़ूम पॉइंटर बड़ा कीबोर्ड डिक्टेशन accessibility"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "बोला गया टेक्स्ट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "आवाज़ आवाज़ें बोलना पढ़कर सुनाना टेक्स्ट से बोली speech piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "थीम"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "शैली स्किन रेट्रो क्लासिक redmond cupertino paper theme"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "रंग थीम संयोजन कस्टमाइज़ बटन desert brick हाई कंट्रास्ट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "गहरा या हल्का डार्क लाइट मोड रंग थीम रात dark"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "हाइलाइट रंग accent"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "आइकन थीम"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "आइकन icons"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "आइकन टाइल गोल स्क्वर्कल वृत्त चौकोर कोने ios android"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "आइकन टाइल रंग सफ़ेद काला"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "विजेट डायनैमिक लाइव कैलेंडर दिन मौसम घड़ी बदलना widgets"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "आइकन टाइल रोशनी छाया गहराई ग्रेडिएंट फ़्लैट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "हमेशा दिखाएँ छिपाएँ स्क्रोलिंग ओवरले scroll"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "आख़िर में स्क्रोल करते समय बाउंस रबर बैंड स्प्रिंग स्ट्रेच ग्लो रोशनी रोकें कोई नहीं"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "विंडो हमेशा कैप्शन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "खोलना बंद करना मिनिमाइज़ इफ़ेक्ट ज़ूम फ़ेड काँच आउटलाइन टाइटल बार animation"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "खिसकाना आकार बदलना ड्रैग आउटलाइन कॉन्टेंट लाइव फ़्रेम विंडो move resize"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "ज़ूम हरा फ़ुल स्क्रीन फ़िट सामग्री भरें आकार विकल्प विंडो डबल-क्लिक टाइटल बार maximize"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "फ़ॉन्ट बड़ा छोटा स्केल ज़ूम"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "फ़ॉन्ट स्मूद पिक्सेल स्पष्ट शार्प antialiasing anti-aliased cleartype font"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "ज़्यादा हाई ऐक्सेसिबिलिटी contrast"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "कम ऐनिमेशन ऐक्सेसिबिलिटी motion"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "बैकग्राउंड तस्वीर इमेज background"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "वॉलपेपर का स्रोत"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "ऑनलाइन वेब इंटरनेट तस्वीरें पेंटिंग संग्रहालय wikimedia आज की तस्वीर"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "वॉलपेपर का विषय"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "प्राकृतिक दृश्य जानवर शहर ऑनलाइन इमेज"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "वॉलपेपर अपने-आप बदलें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "हर घंटे दिन सप्ताह अगला बदलना स्लाइडशो"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "गहरे मोड में वॉलपेपर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "जब सब कुछ गहरा हो डार्क बैकग्राउंड तस्वीर इमेज"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "वॉलपेपर के रूप में एक रंग"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "सादा बैकग्राउंड एक रंग"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "वॉलपेपर की स्केलिंग"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "बैकग्राउंड का आकार भरें फ़िट बीच टाइल स्ट्रेच"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "वॉलपेपर का बैकग्राउंड रंग"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "आसपास चारों ओर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "आइकन छिपाएँ"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "डेस्कटॉप आइकन का आकार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "डेस्कटॉप पर आइकन का आकार बड़ा छोटा"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "डेस्कटॉप की फ़ाइलें क्रमबद्ध करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "क्रम व्यवस्थित sort"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "फ़ाइलें उलटे क्रम में रखें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "उलटा घटता क्रम डेस्कटॉप"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "फ़ाइलों के स्टैक बनाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "डेस्कटॉप के स्टैक प्रकार stacks"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "होम स्क्रीन की संख्या"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "डिफ़ॉल्ट लेआउट क्रम फ़ोल्डर व्यवस्थित"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Dock की जगह"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "ओर बाएँ दाएँ नीचे डॉक"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "दिखाएँ अपने-आप छिपाएँ autohide"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Dock की शैली"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "टास्कबार बार बटन विंडो स्टार्ट रूप"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "छोटी तस्वीरें ऐप पर पॉइंटर dock टास्कबार प्रीव्यू"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "Dock डॉक ऐप ऐप्लिकेशन प्रोग्राम मिनिमाइज़ minimize"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Dock का बैकग्राउंड दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "पारदर्शी आइकन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "लॉन्चर मेन्यू सूची दो कॉलम फ़ुल स्क्रीन स्टार्ट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "लॉन्चर होम स्क्रीन फ़ाइलों के बजाय आइकन वॉलपेपर"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "पिन किए गए ऐप रीसेट करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "लॉन्चर डिफ़ॉल्ट फ़ोल्डर क्रम सभी"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "मेन्यू बार जगह ग्लोबल विंडो में फ़्लोटिंग वर्टिकल पैनल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "मेन्यू बार हैमबर्गर छिपाएँ शीर्षक"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "दिखाएँ फ़ुल स्क्रीन पैनल अपने-आप छिपाएँ autohide"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "रंगीन मेन्यू बार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "कैलेंडर सोमवार रविवार"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Dock में ऐप का क्रम"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "खिसकाएँ व्यवस्थित आइकन डॉक"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "मेन्यू बार आइकन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "ट्रे दिखाएँ छिपाएँ क्रम खिसकाएँ क्लिपबोर्ड मौसम कार्य ध्वनि बैटरी"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "विंडो बटन की जगह"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "विंडो के बटन ओर बाएँ दाएँ बंद मिनिमाइज़ टाइटल बार"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "जेस्चर बार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "विंडो के नीचे टच हैंडल उँगली स्वाइप होम"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "हॉट कॉर्नर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "स्क्रीन के कोने ओवरव्यू डेस्कटॉप दिखाएँ सभी विंडो hot corners"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "शेल्फ़ दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "ड्रैग और ड्रॉप पकड़ना किनारा हिलाना shelf"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "शेल्फ़ की जगह"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "ड्रैग और ड्रॉप ओर बाएँ दाएँ स्क्रीन का किनारा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "सूचनाएँ चुप शांत साइलेंट फ़ोकस dnd"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "ऐप को बैकग्राउंड में रीफ़्रेश करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "बैकग्राउंड रीफ़्रेश अपडेट समाचार बैटरी डेटा बंद background refresh"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "ऐप आइकन पर बैज दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "बैज संख्या गिनती बिना पढ़े डॉक dock टास्कबार लाल बिंदु badge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "कुंजियाँ मैक पीसी कमांड कंट्रोल mac pc"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "टैब फ़ोकस बटन कंट्रोल ऐक्सेसिबिलिटी"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "संपादन कुंजियाँ emacs vim"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "वर्तनी जाँचें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "ग़लतियाँ शब्दकोश स्पेलिंग spelling"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "वर्तनी की भाषाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "शब्दकोश की"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "वर्तनी के शब्दकोश"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "डाउनलोड इंस्टॉल भाषाएँ स्पेलिंग hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "ऑन-स्क्रीन कीबोर्ड"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "दिखाएँ टच वर्चुअल फ़ोन टैबलेट"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "ऑन-स्क्रीन कीबोर्ड जोड़ें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "लेआउट भाषा हिन्दी इनस्क्रिप्ट qwerty azerty qwertz dvorak जापानी चीनी कोरियाई"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "ऑन-स्क्रीन कुंजियों का आकार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "कीबोर्ड बड़ा छोटा"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "अपने-आप बड़े अक्षर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "बड़े अक्षर वाक्य ऑन-स्क्रीन कीबोर्ड shift capital"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "पूर्ण विराम शॉर्टकट"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "पूर्ण विराम दो बार स्पेस ऑन-स्क्रीन कीबोर्ड"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "वर्ण प्रीव्यू"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "पॉप अप अक्षर कुंजियाँ ऑन-स्क्रीन कीबोर्ड"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "ऑन-स्क्रीन कीबोर्ड की जगह"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "एक हाथ बायाँ दायाँ बँटा हुआ फ़्लोटिंग लैंडस्केप"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "टाइप करते समय सुझाव"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "शब्द अनुमान सुझाव पूरा करना ऑन-स्क्रीन कीबोर्ड predictive"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "अपने-आप सुधार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "ऑटोकरेक्ट वर्तनी ग़लतियाँ टाइपो ऑन-स्क्रीन कीबोर्ड autocorrect"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "सरकाकर टाइप करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "स्वाइप ग्लाइड जेस्चर सरकाना ऑन-स्क्रीन कीबोर्ड swipe"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "वाक्यांश सुझाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "अनुमान वाक्य शब्द एआई ai भाषा मॉडल ऑन-स्क्रीन कीबोर्ड"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "स्मार्ट विराम चिह्न"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "उद्धरण चिह्न डैश ऑन-स्क्रीन कीबोर्ड quotes"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "अंकों की पंक्ति"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "अंक नंबर संख्या ऑन-स्क्रीन कीबोर्ड"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "ऑन-स्क्रीन मॉडिफ़ायर कुंजियाँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "control option command escape tab ctrl alt टर्मिनल कोड"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "कुंजियों की क्लिक ध्वनि"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "ऑन-स्क्रीन कीबोर्ड की आवाज़ ध्वनि"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "ऑन-स्क्रीन कीबोर्ड का वाइब्रेशन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "हैप्टिक वाइब्रेशन कंपन फ़ीडबैक स्पर्श haptic"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "स्टिकर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "ऑन-स्क्रीन कीबोर्ड तस्वीरें stickers"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "कीबोर्ड पैनल दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "ऑन-स्क्रीन वर्चुअल डेस्कटॉप माउस विंडो ऐक्सेसिबिलिटी"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "फ़ंक्शन कुंजियाँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape ऑन-स्क्रीन कीबोर्ड पैनल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "गेमपैड डी-पैड स्टिक कंसोल gamepad d-pad stick console"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "कंट्रोलर बटन क्रॉस सर्कल a b cross circle controller"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "कंट्रोलर का वाइब्रेशन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "वाइब्रेशन कंपन रंबल हैप्टिक rumble haptics"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "कंट्रोलर स्टिक ड्रिफ़्ट controller drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "कंट्रोलर बटन के लेबल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "एक्सबॉक्स प्लेस्टेशन निन्टेंडो xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "ऑन-स्क्रीन कंट्रोलर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "वर्चुअल गेमपैड जॉयस्टिक टच गेम virtual gamepad joystick touch games"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "ऑन-स्क्रीन कंट्रोलर की जगह"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "डॉक स्प्लिट ओवरले गेम के ऊपर docked split overlay"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "अन्य ऐप में कंट्रोलर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "कीबोर्ड माउस wayland x11 wine keyboard mouse"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "इनपुट भाषाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "टाइपिंग इनपुट विधि लेआउट हिन्दी जापानी चीनी कोरियाई"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "आपके चुनावों से सीखें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "याद रखें क्या चुना जापानी चीनी इनपुट"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "पॉइंटर का आकार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "माउस कर्सर बड़ा ऐक्सेसिबिलिटी"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "पॉइंटर का रंग"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "माउस कर्सर"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "पॉइंटर ढूँढने के लिए माउस हिलाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "माउस कर्सर खोजना बड़ा"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "सिस्टम पॉइंटर का उपयोग करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "कर्सर थीम माउस"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "बोलना आवाज़ स्पीच पहचान टेक्स्ट में माइक्रोफ़ोन टाइपिंग whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "डिक्टेशन शॉर्टकट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "कुंजियाँ शुरू कंट्रोल दो बार माइक्रोफ़ोन"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "डिक्टेशन की भाषा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "स्पीच पहचान की"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "स्पीच पहचान"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "डिक्टेशन इंजन लाइव स्ट्रीमिंग ऑनलाइन सर्वर openai whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "डिक्टेशन पहचान मॉडल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "सटीकता तेज़ सटीक संतुलित whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "बोले गए टेक्स्ट की आवाज़"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "पढ़कर सुनाना बोलना टेक्स्ट से बोली"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "बोलने की गति"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "आवाज़ की गति तेज़ धीमी पढ़कर सुनाना"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "बोलते समय कंट्रोल दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "पढ़कर सुनाना पॉज़ रोकें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "वायरलेस वाईफ़ाई इंटरनेट wlan"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "छिपे नेटवर्क से कनेक्ट करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "अन्य वाई-फ़ाई वायरलेस पासवर्ड wifi"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "VPN जोड़ें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "इंपोर्ट फ़ाइल wireguard openvpn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "प्रिंट कतार दस्तावेज़"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "तारीख़ और समय अपने-आप सेट करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp सर्वर इंटरनेट घड़ी"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "समय क्षेत्र"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "शहर टाइमज़ोन घड़ी timezone"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "मेन्यू बार में सप्ताह का दिन दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "घड़ी सोमवार वार"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "मेन्यू बार में तारीख़ दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "घड़ी दिन"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "मेन्यू बार में सेकंड दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "घड़ी समय"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12 घंटे घड़ी फ़ॉर्मैट am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "लोकेल अनुवाद language"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "सिस्टम की भाषा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "लोकेल अनुवाद language"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "छोटी तारीख़ें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "फ़ॉर्मैट साल"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "संख्याएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "दशमलव विभाजक कॉमा बिंदु हज़ार"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "मुद्रा"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "पैसा मुद्रा रुपया यूरो डॉलर currency"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "देश फ़ॉर्मैट लोकेल"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "तारीख़ का फ़ॉर्मैट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "दिन महीना पहले क्रम"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "तापमान की इकाई"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "सेल्सियस फ़ारेनहाइट मौसम"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "माप की इकाइयाँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "मीट्रिक इंपीरियल मील किलोमीटर"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "आपका नाम"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "पूरा खाता यूज़र"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "देखें कि क्या जगह घेर रहा है"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "डिस्क उपयोग ख़ाली भरी"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "माइक्रोफ़ोन तेज़ टेस्ट जाँच"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "ऐप का वॉल्यूम"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "ऑडियो मिक्सर कनेक्शन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "वायरलेस डिवाइस"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "आउटपुट डिवाइस"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "स्पीकर और हेडफ़ोन ध्वनि"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "इनपुट डिवाइस"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "माइक्रोफ़ोन ध्वनि"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "डिस्प्ले का स्केल"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "सब कुछ का आकार बड़ा छोटा ज़्यादा जगह स्केलिंग ज़ूम रिज़ॉल्यूशन प्रतिशत retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "मुख्य डिस्प्ले"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "स्क्रीन मॉनिटर dock व्यवस्था पहचान नंबर स्पेस अलग शेयर साथ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "माउस ट्रैकपैड शेयर कंट्रोल लैपटॉप कंप्यूटर बगल किनारा व्यवस्था"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "फ़ोन डेस्कटॉप स्वचालित मोड टैबलेट मोबाइल टच के रूप में"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "बीच के आकार शार्प एक समान धुंधला"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "रिज़ॉल्यूशन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "डिस्प्ले स्क्रीन आकार रिज़ॉल्यूशन पिक्सेल रीफ़्रेश रेट hz मोड"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "डिस्प्ले स्क्रीन रंग गहराई बिट 16 256 पैलेट color depth"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "gpu ग्राफ़िक्स प्रोसेसर कार्ड सॉफ़्टवेयर हार्डवेयर एक्सेलरेशन सरल धीमा तेज़"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "डिस्प्ले स्क्रीन रंग 16 256 हज़ारों लाखों ग्रेस्केल काला सफ़ेद मोनोक्रोम पैलेट रेट्रो retro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "डिस्प्ले स्क्रीन बड़े पिक्सेल दोगुना तिगुना रेट्रो कम रिज़ॉल्यूशन स्केलिंग retro"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "हाई डायनैमिक रेंज"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr सफ़ेद से ज़्यादा चमकीला xdr edr वाइड गैमट रंग वीडियो"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "चार्ज"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "गति कम बचत हाई परफ़ॉर्मेंस संतुलित तेज़ बैटरी"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "स्क्रीन डिस्प्ले रोशनी चमक brightness"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "डिस्प्ले बंद करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "स्क्रीन काली निष्क्रिय मिनट समय ऊर्जा बिजली"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "बैटरी पावर पर स्लीप"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "सस्पेंड निष्क्रिय मिनट समय स्टैंडबाय"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "अपने-आप स्लीप"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "सस्पेंड पावर से कनेक्टेड प्लग निष्क्रिय मिनट समय स्टैंडबाय"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "स्क्रीन सेवर शुरू करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "स्क्रीनसेवर निष्क्रिय मिनट समय कभी नहीं screensaver"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "डिफ़ॉल्ट वेब ब्राउज़र"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "वेबसाइटें इंटरनेट browser"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "डिफ़ॉल्ट ईमेल ऐप"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "मेल के लिए email"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "कॉपी पेस्ट दूसरे डिवाइस"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "फ़ोन लैपटॉप अनुमति"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "इस डिवाइस के साथ शेयर करना पॉज़ करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "रोकें सभी दूसरे डिवाइस ऑफ़लाइन"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "संगीत वीडियो चलाएँ पॉज़ दूसरे डिवाइस"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "जारी रखें dock ऐप विंडो"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "सिंक वही वॉलपेपर रूप दूसरे डिवाइस"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "शेयर प्रिंट दूसरे डिवाइस"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "आर्काइव ज़िप एक्स्ट्रैक्ट zip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "फ़ाइलों के अंदर देखें सामग्री इंडेक्स"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "लैपटॉप फ़ोन पर फ़ाइलें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "रोकें इंडेक्स बैटरी"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "फिर से बनाएँ खोज नतीजे नहीं मिल रहे rebuild"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "स्क्रीनशॉट यहाँ सेव करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "स्क्रीनशॉट कहाँ जाते हैं फ़ोल्डर क्लिपबोर्ड"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "स्क्रीनशॉट में पॉइंटर दिखाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "माउस कर्सर"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "स्क्रीनशॉट के बाद छोटी तस्वीर प्रीव्यू"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "स्क्रीनशॉट में विंडो की छाया शामिल करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "विंडो की छाया परछाईं"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "वीडियो में सिस्टम की ध्वनि"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "रिकॉर्डिंग का फ़्रेम रेट"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "वीडियो में प्रति सेकंड तस्वीरें fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "क्या कॉपी किया है"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "क्लिपबोर्ड इतिहास से तुरंत पेस्ट करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "जो चुना गया है तुरंत"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "क्लिपबोर्ड इतिहास का आकार"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "कितना रखा जाता है आइटम की संख्या"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "क्लिपबोर्ड इतिहास इतने समय रखें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "कब तक रखा जाता है दिन"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "क्लिपबोर्ड इतिहास में इमेज"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "तस्वीरें"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "क्लिपबोर्ड इतिहास डिस्क पर सेव करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "रखना सेव स्टोर याद रखना save"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "होस्ट सिस्टम के साथ क्लिपबोर्ड शेयर करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "बाहर मैक विंडो कॉपी पेस्ट"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "लेखन टूल का प्रदाता"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "एआई भाषा मॉडल कौन लोकल ollama एजेंट claude codex ai"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "अनुवाद मेन्यू की भाषाएँ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "अनुवाद भाषा जोड़ें translate"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "आस-पास के किसी भी व्यक्ति से प्राप्त करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "फ़ाइलें भेजें अजनबी अज्ञात localsend"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "PIN से अनलॉक करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "पासकोड पिन अंक कोड passcode"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "पैटर्न से अनलॉक करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "बिंदु बनाना जेस्चर pattern"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "फ़िंगरप्रिंट से अनलॉक करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "उँगली रीडर टच बायोमेट्रिक fingerprint"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "सुरक्षा कुंजी से अनलॉक करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "yubikey fido u2f usb पासकी passkey nitrokey"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "अपने चेहरे से अनलॉक करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "चेहरा पहचान फ़ेस कैमरा बायोमेट्रिक face"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "स्क्रीन अपने-आप लॉक करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "अपने-आप मिनट निष्क्रिय समय"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "स्लीप से पहले स्क्रीन लॉक करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "स्लीप सस्पेंड"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "पासवर्ड अपने-आप लॉक करें"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "अपने-आप मिनट समय keyring"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "इस कंप्यूटर में क्या है डिवाइस जानकारी हार्डवेयर प्रोसेसर मेमोरी"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "ओपन सोर्स श्रेय"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "सभी कॉन्फ़िग संपादक डिफ़ॉल्ट विशेषज्ञ config"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "माउस पॉइंटर"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "पॉइंटर को बड़ा करने के लिए उसे तेज़ी से आगे-पीछे हिलाएँ"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "ढूँढने के लिए हिलाएँ"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "उनका आकार और रंग नहीं बदला जा सकता"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "अभी-अभी उपयोग किया गया"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "{count} मिनट पहले उपयोग किया गया"
+msgstr[1] "{count} मिनट पहले उपयोग किया गया"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "{count} घंटा पहले उपयोग किया गया"
+msgstr[1] "{count} घंटे पहले उपयोग किया गया"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "{count} दिन पहले उपयोग किया गया"
+msgstr[1] "{count} दिन पहले उपयोग किया गया"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "फ़ाइलें"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "नेटवर्क"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "दूसरे प्रोग्राम"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "ऐप इन्हें तब माँगते हैं जब उन्हें पहली बार इनकी ज़रूरत होती है।"
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "अनुमतियाँ"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} ऐप"
+msgstr[1] "{count} ऐप"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "किसी ऐप ने यह अनुरोध नहीं किया है"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "सैंडबॉक्स"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "सैंडबॉक्स में चल रहे ऐप सिर्फ़ अपनी फ़ाइलें ऐक्सेस कर सकते हैं, और आपकी अनुमति के बिना कुछ और नहीं।"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "ऐप खुलने पर हर बार पूछता है"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "अगली बार पूछता है"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "फिर से पूछें"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "वह सब ऐक्सेस कर सकता है जो आप कर सकते हैं"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "सैंडबॉक्स में चल रहा है"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "यह कंप्यूटर इनका ऐक्सेस सीमित नहीं कर सकता: {things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "यह कंप्यूटर सैंडबॉक्स को सपोर्ट नहीं करता, इसलिए ऐप सब कुछ ऐक्सेस कर सकता है"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "ऐप के अगली बार खुलने पर लागू होगा"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "यह बदलाव लागू करने के लिए ऐप बंद करें।"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "ऐप बंद करें"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "नेविगेशन"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "ऐप अपने अनुभाग कहाँ दिखाते हैं"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "साइडबार"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "ऐप के आधार पर"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "नीचे टैब"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "अलग पेज"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "बैज"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "जैसे बिना पढ़े संदेशों की संख्या, ऐप बंद होने पर भी"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "बैकग्राउंड रीफ़्रेश"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "ऐप बंद होने पर भी नया कॉन्टेंट देखते रहते हैं, लेकिन बैटरी कम होने या नेटवर्क पर डेटा सीमित होने पर नहीं"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "ऐप खोजें"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "{count} घंटे बाद"
+msgstr[1] "{count} घंटे बाद"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "जब कंप्यूटर उपयोग में न हो। वीडियो और प्रेज़ेंटेशन उसे चालू रखते हैं।"
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "डिस्प्ले और स्लीप"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "पावर से कनेक्ट होने पर स्लीप"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "स्लीप"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "कोई भी"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "हर बार कोई और।"
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "अभी शुरू करें"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "संदेश"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "फ़ोल्डर चुनें…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "शुरुआत"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "फ़ोल्डर चुनें"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "जब कई शब्दों के आगे आने की संभावना हो, तो उन्हें एक साथ दिखाता है"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "सुझाव"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "कुंजियों के ऊपर शब्द दिखाता है। किसी शब्द को हटाने के लिए उसे छूकर रखें"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "इमोजी सुझाएँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "भाषाएँ मिलाएँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "आपकी जोड़ी गई सभी भाषाओं में शब्द सुझाता है"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "शब्द लिखने के लिए एक अक्षर से दूसरे तक उँगली सरकाएँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "नए शब्द सीखें"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "शब्द इसी डिवाइस पर रहते हैं"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "पूर्ण विराम डालने के लिए स्पेस बार दो बार दबाएँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "टाइपोग्राफ़िक उद्धरण चिह्न और डैश का उपयोग करता है"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "तीर कुंजियाँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "डिक्टेशन कुंजी"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "उन डिवाइस पर जो वाइब्रेट कर सकते हैं"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "पूरी चौड़ाई"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "बायाँ हाथ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "दायाँ हाथ"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "फ़्लोटिंग"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "अंग्रेज़ी (US)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "अंग्रेज़ी (UK)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "बल्गेरियाई (ध्वन्यात्मक)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "सर्बियाई (लैटिन)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "चीनी, सरलीकृत"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "चीनी, पारंपरिक"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "जापानी"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "कोरियाई"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "रोमाजी"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "दुबोलसिक"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "पूरा कीबोर्ड"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 कुंजियाँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "कीबोर्ड"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "पतों और पासवर्ड के लिए हमेशा मौजूद"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "कीबोर्ड जोड़ें"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "शब्द का अनुमान"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "बार-बार दबाना"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "9 कुंजियों से टाइप करना"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "कीबोर्ड बदलने के लिए ग्लोब कुंजी दबाएँ।"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "फ़ोन पर, और बाक़ी जगह टेक्स्ट फ़ील्ड चुनने पर"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "स्क्रीन पर बना रहता है, भले ही टेक्स्ट डालने की कोई जगह न हो"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "दिखाएँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "टेक्स्ट फ़ील्ड में"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "कुंजियों का आकार"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "जब फ़ोन आड़ा हो"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "लैंडस्केप में जगह"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "टाइपिंग"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "लगभग 40 भाषाओं के सबसे आम शब्द डाउनलोड करें"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "शब्द सूचियाँ"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "पाएँ…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "एक भाषा मॉडल डाउनलोड करें जो वाक्य के अनुसार शब्द सुझाता है। आपका टाइप किया गया कुछ भी इस डिवाइस से बाहर नहीं जाता"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "बेहतर सुझाव"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "सीखे गए शब्द"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "हटाए गए सुझाव"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "रीस्टोर करें"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "कुंजियाँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "टर्मिनल और कोड एडिटर में"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "मॉडिफ़ायर कुंजियाँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 ऊपर"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 ऊपर"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "संख्या कीबोर्ड"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "आपकी उँगली से पॉइंटर चलाता है"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "ट्रैकपैड"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "बड़ी स्क्रीन पर"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "नेविगेशन कुंजियाँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "नेविगेशन कुंजियाँ और नंबर पैड"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "अतिरिक्त कुंजियाँ"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "फ़ीडबैक"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "माउस या टचस्क्रीन के लिए कंप्यूटर का कीबोर्ड"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "डेस्कटॉप कंप्यूटर"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "पूरी स्क्रीन"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "पैनल की जगह"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "पैनल की अतिरिक्त कुंजियाँ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "कुंजियों के नीचे ट्रैकपैड"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "जब पैनल किनारे पर हो या पूरी स्क्रीन भरता हो"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "व्यवस्था"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "डिस्प्ले को व्यवस्थित करने के लिए उन्हें ड्रैग करें"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "डिस्प्ले"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "वर्कस्पेस"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "शेयर किए गए स्पेस सभी डिस्प्ले पर एक साथ बदलते हैं"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "अलग"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "सबके लिए एक"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "हर डिस्प्ले पर उसका नंबर और नाम दिखाता है"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "डिस्प्ले नंबर"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "पहचानें"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "हर डिस्प्ले एक विंडो है। डिस्प्ले हटाने के लिए उसे बंद करें।"
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "डिस्प्ले विंडो"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "डिस्प्ले जोड़ें"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "फ़ोन में होम स्क्रीन और स्क्रीन भरने वाले ऐप होते हैं"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "इस रूप में उपयोग करें"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "फ़ोन में होम स्क्रीन और स्क्रीन भरने वाले ऐप होते हैं। वे दूसरे डिस्प्ले के साथ व्यवस्थित नहीं होते।"
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "पोर्ट्रेट"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "लैंडस्केप"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "ओरिएंटेशन"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "{display} का ओरिएंटेशन"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "वीडियो और तस्वीरों के चमकीले हिस्से सफ़ेद से भी ज़्यादा चमकीले होते हैं"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "ऐसा वीडियो या तस्वीर दिखने तक उपयोग होता है जिसमें यह हो"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "वीडियो और तस्वीरों के चमकीले हिस्से सफ़ेद से ज़्यादा चमकीले नहीं होते"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "{display} पर हाई डायनैमिक रेंज"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "अगर आप नया रिज़ॉल्यूशन नहीं रखते हैं, तो {count} सेकंड में पिछला रिज़ॉल्यूशन रीस्टोर हो जाएगा।"
+msgstr[1] "अगर आप नया रिज़ॉल्यूशन नहीं रखते हैं, तो {count} सेकंड में पिछला रिज़ॉल्यूशन रीस्टोर हो जाएगा।"
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "यह रिज़ॉल्यूशन रखें?"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "रखें"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "रीस्टोर करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "एन्क्रिप्ट किया गया, पासवर्ड नहीं"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (असुरक्षित)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "कमज़ोर"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "ठीक-ठाक"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "अच्छा"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "बहुत अच्छा"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "IP पता मान्य नहीं है"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "सबनेट मास्क मान्य नहीं है"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "राउटर का पता मान्य नहीं है"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "DNS सर्वर IP पते होने चाहिए"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "कोई खोज डोमेन मान्य नहीं है"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "प्रॉक्सी कॉन्फ़िगरेशन http:// या https:// से शुरू होना चाहिए"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "नेटवर्क का नाम 1 से 32 वर्णों का होना चाहिए"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "अपना यूज़र नाम डालें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "यूज़र नाम और पासवर्ड जाँचें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "सर्वर का डोमेन डालें, या “सर्वर सत्यापित करें” को बंद करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "आपको यह नेटवर्क बदलने की अनुमति नहीं है"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "इन सेटिंग्ज़ से कनेक्ट नहीं किया जा सका। पिछली सेटिंग्ज़ रीस्टोर की गईं।"
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "पहले पिछले बदलाव की पुष्टि करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "बदलाव लागू नहीं किए जा सके"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "स्वचालित (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "मैनुअल"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "IPv4 कॉन्फ़िगर करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "IP पता"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "सबनेट मास्क"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "राउटर"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "IPv6 कॉन्फ़िगर करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS और प्रॉक्सी"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "DNS सर्वर"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "खोज डोमेन"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "प्रॉक्सी कॉन्फ़िगरेशन URL"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "नेटवर्क का नाम"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "सुरक्षा"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "प्रमाणीकरण"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "यूज़र का नाम"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "गुमनाम पहचान"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "वैकल्पिक"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "दूसरे लोग ख़ुद को यह नेटवर्क बताकर आपका पासवर्ड पा सकते हैं"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "सर्वर सत्यापित करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "सर्वर डोमेन"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "सबसे नज़दीकी शहर"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "चुनें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "अपने-आप कनेक्ट करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "सीमित डेटा वाले नेटवर्क पर ऐप कम डेटा का उपयोग कर सकते हैं"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "सीमित डेटा वाला नेटवर्क"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "कनेक्शन"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "सिग्नल"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "चैनल"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "गति"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "IPv6 पता"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "हार्डवेयर पता"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "इंटरफ़ेस"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "VPN हटाएँ…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "यह नेटवर्क भूल जाएँ…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "अनपेयर करें…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "कनेक्ट करें"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "सेट करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "“{name}” से कनेक्ट करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "अन्य नेटवर्क से कनेक्ट करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "समय क्षेत्र"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "तारीख़ और समय सेट करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "अगर आप नई सेटिंग्ज़ नहीं रखते हैं, तो {seconds} सेकंड में पिछली सेटिंग्ज़ रीस्टोर हो जाएँगी।"
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "नई नेटवर्क सेटिंग्ज़ रखें?"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "नेटवर्क से कनेक्ट नहीं किया जा सका"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "तारीख़ या समय मान्य नहीं है"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "अनपेयर करें"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "इसे फिर से उपयोग करने के लिए आपको इसे दोबारा पेयर करना होगा।"
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "इसकी सेटिंग्ज़ डिलीट हो जाएँगी।"
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "भूल जाएँ"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "इस नेटवर्क से फिर कनेक्ट करने के लिए आपको पासवर्ड चाहिए होगा।"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "हेडसेट"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "हेडफ़ोन"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "स्पीकर"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "माउस"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "गेम कंट्रोलर"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "ड्रॉइंग टैबलेट"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "प्रिंटर"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "कैमरा"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "पिछला पेज"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "अगला पेज"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "चालाक भूरी लोमड़ी आलसी कुत्ते के ऊपर से कूद जाती है। फिर वह थोड़ी देर एक पुराने पेड़ की छाँव में आराम करती है और घर के रास्ते के बारे में सोचती है।"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Control दो बार दबाएँ"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Alt दो बार दबाएँ"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "लाइव"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "ऑनलाइन सेवा"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "तेज़"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "संतुलित"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "सटीक"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "आप जो बोलते हैं, वह {server} को भेजा जाता है"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "आप जो बोलते हैं, वह इसी कंप्यूटर पर टेक्स्ट में बदला जाता है और कहीं नहीं भेजा जाता"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "डिक्टेशन के लिए माइक्रोफ़ोन का उपयोग करें"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "शॉर्टकट"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "सिस्टम की भाषा"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "अपने-आप पहचानें"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "आपके बोलते समय टेक्स्ट दिखता है"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "इस सेवा का खाता ज़रूरी है"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "कंप्यूटर पर्याप्त तेज़ होने पर टेक्स्ट बोलते समय दिखता है, नहीं तो हर वाक्य के बाद"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "मॉडल"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "“तेज़” सिर्फ़ अंग्रेज़ी, जर्मन और स्पेनिश के लिए है। बाक़ी भाषाएँ हमेशा “सटीक” का उपयोग करती हैं।"
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "सर्वर"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "सेटअप करें…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "“सटीक” के लिए तेज़ कंप्यूटर चाहिए"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "आवाज़"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "इंस्टॉल नहीं है"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "नमूना"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "कोई शब्दकोश इंस्टॉल नहीं है। नीचे से कोई डाउनलोड करें।"
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "जो शब्द शब्दकोश में नहीं हैं, वे अंडरलाइन किए जाते हैं"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "भाषाएँ"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "जब तक आप दूसरी भाषाएँ नहीं जोड़ते, आपके सिस्टम की भाषाओं का उपयोग होता है"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "भाषा जोड़ें"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "तारीख़ और समय"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "सेट करें…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "मेन्यू बार की घड़ी"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "सप्ताह का दिन दिखाएँ"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "तारीख़ दिखाएँ"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "सेकंड दिखाएँ"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "फ़ॉर्मैट"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "क्षेत्र के आधार पर"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 घंटे"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 घंटे"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "समय का फ़ॉर्मैट"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "शनिवार"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "BYO/OS और उसकी सेटिंग मानने वाले ऐप के लिए। वे तुरंत बदल जाते हैं"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "सिस्टम जैसी ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "बदलाव अगली बार लॉग इन करने पर लागू होंगे"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "भाषा के आधार पर"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "पहले दिन"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "पहले महीना"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "अंक"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "सेल्सियस"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "फ़ारेनहाइट"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "तापमान"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "मीट्रिक"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "US"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "UK"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "आपके नेटवर्क के प्रिंटर अपने-आप दिखते हैं"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "कोई प्रिंटर नहीं मिला"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "प्रिंटिंग"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "तैयार"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "{name} का दस्तावेज़"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "प्रिंटिंग रद्द करें"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "मेरा खाता"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "तस्वीर बदलें…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "पूरा नाम"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "अन्य यूज़र"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "डिस्क उपयोग खोलें"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "डिस्क और वॉल्यूम प्रबंधित करें"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "डिस्क यूटिलिटी खोलें"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "सिस्टम सेटिंग्ज़ खोलें"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "VPN फ़ाइलें"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "इनपुट"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "आधुनिक"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "वर्कस्टेशन"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "अन्य"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}। इस थीम की फ़ाइल के कुछ हिस्से अमान्य हैं और उन्हें अनदेखा किया गया। {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "सेटिंग्ज़ थीम के अनुसार करें…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "पर्याप्त जगह न होने पर सबसे ऊपर के आइकन पहले छिपते हैं"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "क्रम"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "दिखाएँ"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "छिपाएँ"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "“{name}” में"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "टाइप करते समय शब्द सुझाएँ"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "जापानी के लिए"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "पूरी चौड़ाई वाले स्पेस"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "जापानी के लिए। सामान्य स्पेस टाइप करने के लिए Shift दबाए रखें।"
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Shift से अंग्रेज़ी पर जाएँ"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "चीनी टाइप करते समय अकेला Shift दबाएँ"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "चीनी विराम चिह्न"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr ",.? के बजाय ，。？"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "लचीला पिनयिन"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "मिलती-जुलती ध्वनियों को एक जैसा मानता है, जैसे z और zh, या n और ng"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "जो शब्द आपने पहले चुने थे, वे पहले सुझाए जाते हैं"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Space से पिछली भाषा पर और ⌃⌥Space से अगली भाषा पर जाते हैं।"
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "जापानी और चीनी"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "{languages} टाइप करने के लिए ज़रूरी"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "ऐक्सेंट रंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "टेक्स्ट का आकार"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "टेक्स्ट स्मूदिंग"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "ऐप और फ़ाइल आइकन"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "टूलबार आइकन"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "ऐप आइकन की आकृति"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "ऐप आइकन का बैकग्राउंड"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "ऐप आइकन की शेडिंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "लाइव ऐप आइकन"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "टूलबार आइकन के रंग"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "ऐप के ऐक्सेंट रंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "कंट्रास्ट"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "कम हलचल"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "पॉइंटर का आकार"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "पॉइंटर का रंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "ढूँढने के लिए हिलाना"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "पॉइंटर"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "स्क्रोल बार"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "स्क्रोल बार की जगह"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "टाइटल बार"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "टूलबार की शैली"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "विंडो ऐनिमेशन"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "विंडो खिसकाना"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "मैक्सिमाइज़ बटन"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "बटन की जगह"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "ऐप मेन्यू"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "ऐप मेन्यू की शैली"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "घड़ी की जगह"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Dock की शैली"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "“सभी ऐप” की शैली"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Dock की जगह"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "डेस्कटॉप बैकग्राउंड"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "वॉलपेपर की स्केलिंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "डेस्कटॉप का रंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "डेस्कटॉप पर फ़ाइलें"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "आइकन का आकार"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "क्रमबद्ध करने का तरीक़ा"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "स्टैक"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "वॉलपेपर का स्रोत"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "वॉलपेपर का विषय"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "वॉलपेपर बदलने का अंतराल"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "फ़्रैक्शनल स्केलिंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "रंग सीमित करें"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "पिक्सेल का आकार"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "हाई डायनैमिक रेंज"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Dock का छिपना"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "मिनिमाइज़ करना"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Dock का बैकग्राउंड"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "टास्कबार में ऐप"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "विंडो समूह"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "विंडो प्रीव्यू"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "डेस्कटॉप पर ऐप"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "पिन किए गए ऐप"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Dock में ऐप"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "मेन्यू बार आइकन"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "मेन्यू बार का छिपना"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "लोगो का रंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "घड़ी"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "छोटी तारीख़ें"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "समय का फ़ॉर्मैट"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "तारीख़ का फ़ॉर्मैट"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "तापमान की इकाई"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "माप की इकाइयाँ"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "सप्ताह का पहला दिन"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "टैब"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "कंट्रोलर की जगह"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "कंट्रोलर का आकार"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "कंट्रोलर की अपारदर्शिता"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "बटन के लेबल"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "स्टिक का डेड ज़ोन"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "पुष्टि करने का बटन"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "कंट्रोलर नेविगेशन"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "कंट्रोलर का वाइब्रेशन"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "स्क्रोलिंग की गति"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "अन्य ऐप में कंट्रोलर"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "कंट्रोलर के बटन"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "कीबोर्ड लेआउट"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "कुंजियों का आकार"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "अपने-आप बड़े अक्षर"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "पूर्ण विराम शॉर्टकट"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "वर्ण प्रीव्यू"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "कीबोर्ड पैनल"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "अपने-आप सुधार"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "शब्द सीखना"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "हटाए गए सुझाव"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "इमोजी सुझाव"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "भाषाएँ मिलाना"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "सरकाकर टाइप करें"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "वाक्यांश सुझाएँ"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "स्मार्ट विराम चिह्न"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "अंकों की पंक्ति"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "मॉडिफ़ायर कुंजियाँ"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "तीर कुंजियाँ"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "संख्या कीबोर्ड"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "डिक्टेशन कुंजी"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "लेखन टूल कुंजी"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "9 कुंजियों से टाइप करना"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "कीबोर्ड की जगह"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "कुंजियों की क्लिक ध्वनि"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "अतिरिक्त कुंजियाँ"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "पैनल की जगह"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "पैनल की अतिरिक्त कुंजियाँ"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "पैनल का ट्रैकपैड"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "फ़ंक्शन कुंजियाँ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "टेक्स्ट संपादन"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "कीबोर्ड नेविगेशन"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "शेल्फ़"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "शेल्फ़ की जगह"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "जेस्चर बार"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "हॉट कॉर्नर"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "डिक्टेशन शॉर्टकट"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "डिक्टेशन की भाषा"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "स्पीच पहचान"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "पहचान मॉडल"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "डिक्टेशन सर्वर"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "बोलने की गति"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "बोलने के कंट्रोल"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "आर्काइव खोलना"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "अपने दूसरे डिवाइस में खोजना"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "इंडेक्सिंग पॉज़ करना"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "स्क्रीन सेवर का समय"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "स्क्रीन सेवर का संदेश"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "स्क्रीन सेवर का फ़ोल्डर"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "डिस्प्ले बंद होने का समय"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "स्लीप का समय"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "लॉक होने का समय"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "स्लीप से पहले लॉक करना"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "पासवर्ड लॉक होने का समय"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "स्क्रीनशॉट का स्थान"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "स्क्रीनशॉट में पॉइंटर"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "फ़्लोटिंग थंबनेल"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "विंडो की छाया"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "कंप्यूटर का ऑडियो"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "फ़्रेम रेट"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "क्लिपबोर्ड इतिहास"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "क्लिपबोर्ड शेयरिंग"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "मेरे दूसरे डिवाइस पर सूचनाएँ दिखाना"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "मीडिया कंट्रोल"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "पूरी चौड़ाई वाले स्पेस"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Shift से बदलना"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "चीनी विराम चिह्न"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "सीखना"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "प्रदाता"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "प्रयास"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4 से 16 अंक"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "पैटर्न"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "PIN से कम सुरक्षित"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "फ़िंगरप्रिंट"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "सुरक्षा कुंजी"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "जैसे USB से कनेक्ट की गई YubiKey"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "चेहरे की पहचान"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "PIN से कम सुरक्षित। आपकी एक अच्छी तस्वीर काफ़ी हो सकती है।"
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "आपका पासवर्ड भी हमेशा काम करता है, और इनमें से कुछ भी जोड़ने के लिए ज़रूरी है। 5 ग़लत कोशिशों के बाद सिर्फ़ पासवर्ड काम करता है।"
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "इससे अनलॉक करें"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "कोई फ़िंगरप्रिंट रीडर नहीं मिला"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "कोई कैमरा नहीं मिला"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "इस कंप्यूटर पर पासवर्ड जाँचे नहीं जा सकते"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "हर घंटे"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "हर दिन"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "हर सप्ताह"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "मैनुअल रूप से"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "ऑनलाइन वॉलपेपर उपलब्ध नहीं हैं, क्योंकि byo-wallpapers नहीं चल रहा है"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "ऑनलाइन स्रोत आपका IP पता देख सकते हैं"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "स्रोत"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "विषय"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "यह बटन दबाने से पहले कुछ भी डाउनलोड नहीं किया जाता"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "{source} की इमेज"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "इमेज दिखाएँ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "डाउनलोड हो रहा है…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "कोई इमेज इस डिस्प्ले में फ़िट नहीं होती"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "किसी इमेज को अपना वॉलपेपर बनाने के लिए उसे चुनें"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "और लोड करें"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "वेब पेज"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "इमेज {server} से आती हैं, जो आपका IP पता देख सकता है"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "आपकी पसंद"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "इमेज बदलें"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "गहरे मोड में गहरी इमेज"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "हर डिस्प्ले पर अलग इमेज"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "अगली इमेज"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "अगली तस्वीर"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "लाइसेंस"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "सभी विंडो"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "ऐप की विंडो"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "डेस्कटॉप दिखाएँ"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "डिस्प्ले बंद करें"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "फ़ुल स्क्रीन में सभी विंडो दिखाने के लिए इसे ऊपर स्वाइप करें, या स्पेस बदलने के लिए बाएँ-दाएँ"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "टचस्क्रीन पर"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "पॉइंटर को स्क्रीन के कोने में ले जाने पर क्या होता है"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "किसी चीज़ को शेल्फ़ पर रखने के लिए उसे वहाँ ड्रॉप करें, और बाद में आगे ड्रैग करें"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "किनारे पर, या ड्रैग की जा रही चीज़ को हिलाने पर"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "किनारे तक ड्रैग करने पर"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "जब भी आप ड्रैग करें"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "न्यूनतम"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "कम"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "मध्यम"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "ज़्यादा"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "अधिकतम"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "इस कंप्यूटर पर मॉडल का उपयोग करने के लिए Ollama (ollama.com) या LM Studio (lmstudio.ai) जैसा कोई ऐप इंस्टॉल करके खोलें।"
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "टेक्स्ट फ़ील्ड के शॉर्टकट मेन्यू से टेक्स्ट को प्रूफ़रीड करें, दोबारा लिखें, उसका सारांश या अनुवाद करें"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "सर्वर का पता"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "OpenAI जैसे API वाला कोई भी सर्वर"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "मॉडल ढूँढे जा रहे हैं…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "यह प्रदाता चुनने के लिए कोई मॉडल नहीं दिखाता"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "मॉडल चुनने के लिए पहले इस प्रदाता को टेक्स्ट पाने की अनुमति दें"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "अनुमति दें…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "ऊँचे स्तर ज़्यादा समय लेते हैं और छोटे टेक्स्ट के लिए शायद ही बेहतर होते हैं"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "सबसे कम"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "टेक्स्ट सिर्फ़ तभी भेजा जाता है जब आप कोई लेखन टूल चुनते हैं"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "टेक्स्ट पाने की अनुमति है"
+
+#~ msgid "Power"
+#~ msgstr "पावर"
+
+#~ msgid "Sleep"
+#~ msgstr "स्लीप"
+
+#~ msgid "Start"
+#~ msgstr "शुरू करें"
+
+#~ msgid "Join"
+#~ msgstr "शामिल हों"
+
+#~ msgid "Tablet"
+#~ msgstr "टैबलेट"
+
+#~ msgid "Model"
+#~ msgstr "मॉडल"
+
+#~ msgid "Sample"
+#~ msgstr "नमूना"
+
+#~ msgid "Image"
+#~ msgstr "इमेज"
+
+#~ msgid "Layout"
+#~ msgstr "लेआउट"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "“स्वचालित” सिस्टम के कीबोर्ड और भाषा के अनुसार चलता है"
+
+#~ msgid "Add layout"
+#~ msgstr "लेआउट जोड़ें"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "माउस के लिए कीबोर्ड, ऐसे पैनल में जिसे आप खिसका सकते हैं और जिसका आकार बदल सकते हैं"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "लॉक करना पासवर्ड सुरक्षा गोपनीयता lock"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "ऑन-स्क्रीन कीबोर्ड लेआउट"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "भाषा जोड़ें inscript qwerty azerty qwertz"
+
+#~ msgid "Your Own Image"
+#~ msgstr "आपकी अपनी इमेज"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "ऐप्लिकेशन dock डॉक"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "रखें डिस्क"
+
+#~ msgid "Shared"
+#~ msgstr "साझा"
+
+#~ msgid "Set"
+#~ msgstr "सेट है"

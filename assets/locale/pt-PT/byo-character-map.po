@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "Copiar ponto de código"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "Copiar para HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "Copiar nome"
+
+#. Adds this to the favorites, or removes it
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "Favorito"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "Mostrar no bloco"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "Ponto de código"
+
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Block"
+msgstr "Bloco"
+
+#. A writing system, such as Latin or Arabic
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "Sistema de escrita"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "Categoria"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "Versão do emoji"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "Sequência de escape"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "Mapa de caracteres"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "Informações"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "Emojis"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "Símbolos"
+
+#. Writing systems, such as Latin and Arabic
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "Sistemas de escrita"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "Blocos"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} carácter"
+msgstr[1] "{count} caracteres"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "Categorias"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Remover dos favoritos"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Adicionar aos favoritos"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "Nome, código ou carácter"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "Selecione um carácter para ver os respetivos detalhes"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "Também conhecido como"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "Palavras-chave"
+
+#. A heading above characters that are related to this one
+#: apps/character-map/src/draw.rs
+msgctxt "characters"
+msgid "Related"
+msgstr "Relacionados"
+
+#~ msgid "Related"
+#~ msgstr "Relacionados"
+
+#~ msgid "Block"
+#~ msgstr "Bloco"

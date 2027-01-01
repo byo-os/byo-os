@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "连接被拒绝：{error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "连接被拒绝。"
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "无法登录：{error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "密码不正确"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "对方未使用 VNC 协议。"
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "对方要求使用不支持的登录方式。"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "连接已断开：{error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "连接已关闭。"
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "由于数据无效，连接已关闭：{error}"

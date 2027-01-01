@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — Từ {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — Từ điện thoại"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Tất cả ứng dụng"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Internet"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Văn phòng"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "Đồ họa"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Âm thanh và video"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Lập trình"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Trò chơi"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Giáo dục"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Tiện ích"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "Đã ghim"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Thư mục chính"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Mở trong Tệp"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Mở cửa sổ của {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Rã nhóm"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Gỡ bỏ khỏi Dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Thêm vào Dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Hiển thị tất cả cửa sổ"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Hiển thị console"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Giữ trong Dock hoặc thanh tác vụ"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Giữ trong Dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Giữ trên thanh tác vụ"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Hiển thị màn hình nền"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Vị trí bên trái"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Vị trí bên dưới"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Vị trí bên phải"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Vị trí bên trên"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Tự động ẩn"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Hiển thị nền"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Thu nhỏ vào biểu tượng ứng dụng"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Gỡ bỏ khỏi thanh tác vụ"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Hiển thị tệp trên màn hình nền"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Biểu tượng"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Thư mục"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Không có ứng dụng được ghim"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Thu nhỏ"
+
+#~ msgid "Graphics"
+#~ msgstr "Đồ họa"
+
+#~ msgid "Pinned"
+#~ msgstr "Đã ghim"

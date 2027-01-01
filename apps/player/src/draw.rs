@@ -7,6 +7,7 @@ use byo_kit::activity;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::share;
+use byo_kit::{tr, tr_later, tr_now, trc_later};
 
 use super::{APP, Player, SIZE, name_of};
 
@@ -18,40 +19,40 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("open", "Open…", "Ctrl+O"),
+            ("open", tr_later!("Open…"), "Ctrl+O"),
             LINE,
             ("share", share::LABEL, ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Playback",
+        trc_later!("menu", "Playback"),
         &[
-            ("play-pause", "Play or Pause", "Space"),
-            ("next", "Next", "Ctrl+Right"),
-            ("previous", "Previous", "Ctrl+Left"),
+            ("play-pause", tr_later!("Play or Pause"), "Space"),
+            ("next", tr_later!("Next"), "Ctrl+Right"),
+            ("previous", tr_later!("Previous"), "Ctrl+Left"),
             LINE,
-            ("forward", "Skip Forward 10 Seconds", ""),
-            ("back", "Skip Back 10 Seconds", ""),
+            ("forward", tr_later!("Skip Forward 10 Seconds"), ""),
+            ("back", tr_later!("Skip Back 10 Seconds"), ""),
             LINE,
-            ("faster", "Faster", "Ctrl+Shift+Right"),
-            ("slower", "Slower", "Ctrl+Shift+Left"),
-            ("normal", "Normal Speed", ""),
+            ("faster", tr_later!("Faster"), "Ctrl+Shift+Right"),
+            ("slower", tr_later!("Slower"), "Ctrl+Shift+Left"),
+            ("normal", tr_later!("Normal Speed"), ""),
             LINE,
-            ("repeat", "Repeat", "Ctrl+R"),
+            ("repeat", tr_later!("Repeat"), "Ctrl+R"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("full", "Full Screen", "Ctrl+Shift+F"),
-            ("size", "Actual Size", "Ctrl+0"),
-            ("list", "Playlist", "Ctrl+L"),
+            ("full", tr_later!("Full Screen"), "Ctrl+Shift+F"),
+            ("size", tr_later!("Actual Size"), "Ctrl+0"),
+            ("list", tr_later!("Playlist"), "Ctrl+L"),
         ],
     ),
 ];
@@ -132,8 +133,8 @@ fn phone(player: &mut Player, page: &mut Page) {
                 let icon = [val("name", "fd:applications-multimedia sf:play.circle"), val("size", "72")];
                 page.put("icon", "none-icon", &icon);
                 let class = "text-sm text-fg-muted text-center";
-                page.text("none-text", "Open videos or music to play them", class);
-                let open = [val("label", "Open…"), val("variant", "primary")];
+                page.text("none-text", tr!("Open videos or music to play them"), class);
+                let open = [val("label", tr!("Open…")), val("variant", "primary")];
                 page.put("button", "none-open", &open);
             });
         }
@@ -169,7 +170,7 @@ pub fn all(player: &mut Player, page: &mut Page) {
 /// Give the media daemon the props that are different now.
 fn media(player: &mut Player, page: &mut Page) {
     let round = match player.has_side() {
-        true => "rounded-l-concentric",
+        true => "rounded-s-concentric",
         false => "rounded-concentric",
     };
     let buttons = match player.files.len() {
@@ -200,7 +201,7 @@ fn side(player: &mut Player, page: &mut Page) {
                 .to_owned()
         }
         true => format!(
-            "w-[{LIST}px] h-full shrink-0 flex-col bg-surface border-l border-line-faint rounded-r-concentric pt-11"
+            "w-[{LIST}px] h-full shrink-0 flex-col bg-surface border-s border-line-faint rounded-e-concentric pt-11"
         ),
         false => "hidden".to_owned(),
     };
@@ -240,62 +241,75 @@ fn menus(player: &Player) -> Vec<Part> {
             "menu-item",
             format!("title-{title}"),
             |id, page| {
-                page.put_with("menu-item", id, &[val("label", title)], |page| {
-                    for (i, (name, label, keys)) in items.iter().enumerate() {
-                        if *name == "-" {
-                            let line = [val("type", "separator")];
-                            page.put("menu-item", &format!("line-{title}-{i}"), &line);
-                            continue;
+                page.put_with(
+                    "menu-item",
+                    id,
+                    &byo_kit::bar::title(byo_kit::here!(), title),
+                    |page| {
+                        for (i, (name, label, keys)) in items.iter().enumerate() {
+                            if *name == "-" {
+                                let line = [val("type", "separator")];
+                                page.put("menu-item", &format!("line-{title}-{i}"), &line);
+                                continue;
+                            }
+                            let mut props = vec![val("label", tr_now!(label))];
+                            props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                            let checked = match *name {
+                                "repeat" => Some(p.repeats),
+                                "full" => Some(player.is_full),
+                                "list" => Some(player.has_list),
+                                _ => None,
+                            };
+                            props.extend(checked.map(|_| val("type", "checkbox")));
+                            props.extend(checked.filter(|c| *c).map(|_| flag("checked")));
+                            let is_empty = player.files.is_empty();
+                            props.extend((*name == "share" && is_empty).then(|| flag("disabled")));
+                            page.put("menu-item", &format!("menu-{name}"), &props);
                         }
-                        let mut props = vec![val("label", *label)];
-                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                        let checked = match *name {
-                            "repeat" => Some(p.repeats),
-                            "full" => Some(player.is_full),
-                            "list" => Some(player.has_list),
-                            _ => None,
-                        };
-                        props.extend(checked.map(|_| val("type", "checkbox")));
-                        props.extend(checked.filter(|c| *c).map(|_| flag("checked")));
-                        let is_empty = player.files.is_empty();
-                        props.extend((*name == "share" && is_empty).then(|| flag("disabled")));
-                        page.put("menu-item", &format!("menu-{name}"), &props);
-                    }
-                });
+                    },
+                );
             },
         ));
     }
-    for (title, kind) in [("Audio", "audio"), ("Subtitles", "sub")] {
+    for (title, kind) in [
+        (trc_later!("menu", "Audio"), "audio"),
+        (trc_later!("menu", "Subtitles"), "sub"),
+    ] {
         let tracks = p.tracks.iter().filter(|t| t.kind == kind);
         let tracks: Vec<_> = tracks.collect();
         let part = Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", title)], |page| {
-                if kind == "audio" {
-                    for (name, label, keys) in [
-                        ("louder", "Volume Up", "Up"),
-                        ("quieter", "Volume Down", "Down"),
-                        ("mute", "Mute", "M"),
-                    ] {
-                        let mut props = vec![val("label", label), val("shortcut", keys)];
-                        props.extend((name == "mute").then(|| val("type", "checkbox")));
-                        props.extend((name == "mute" && p.is_mute).then(|| flag("checked")));
-                        page.put("menu-item", &format!("menu-{name}"), &props);
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    if kind == "audio" {
+                        for (name, label, keys) in [
+                            ("louder", tr!("Volume Up"), "Up"),
+                            ("quieter", tr!("Volume Down"), "Down"),
+                            ("mute", tr!("Mute"), "M"),
+                        ] {
+                            let mut props = vec![val("label", label), val("shortcut", keys)];
+                            props.extend((name == "mute").then(|| val("type", "checkbox")));
+                            props.extend((name == "mute" && p.is_mute).then(|| flag("checked")));
+                            page.put("menu-item", &format!("menu-{name}"), &props);
+                        }
+                        if !tracks.is_empty() {
+                            page.put("menu-item", "line-tracks", &[val("type", "separator")]);
+                        }
+                    } else {
+                        let mut props = vec![val("label", tr!("None")), val("type", "radio")];
+                        let is_none = !tracks.iter().any(|t| t.is_chosen);
+                        props.extend(is_none.then(|| flag("checked")));
+                        page.put("menu-item", "menu-no-subtitles", &props);
                     }
-                    if !tracks.is_empty() {
-                        page.put("menu-item", "line-tracks", &[val("type", "separator")]);
+                    for track in &tracks {
+                        let mut props = vec![val("label", &*track.label), val("type", "radio")];
+                        props.extend(track.is_chosen.then(|| flag("checked")));
+                        page.put("menu-item", &format!("menu-{kind}-{}", track.id), &props);
                     }
-                } else {
-                    let mut props = vec![val("label", "None"), val("type", "radio")];
-                    let is_none = !tracks.iter().any(|t| t.is_chosen);
-                    props.extend(is_none.then(|| flag("checked")));
-                    page.put("menu-item", "menu-no-subtitles", &props);
-                }
-                for track in &tracks {
-                    let mut props = vec![val("label", &*track.label), val("type", "radio")];
-                    props.extend(track.is_chosen.then(|| flag("checked")));
-                    page.put("menu-item", &format!("menu-{kind}-{}", track.id), &props);
-                }
-            });
+                },
+            );
         });
         all.insert(all.len() - 1, part);
     }

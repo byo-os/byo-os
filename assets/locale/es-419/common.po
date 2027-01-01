@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "Archivo"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "Edición"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "Visualización"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "Insertar"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "Formato"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "Ir"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "Ventana"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "Ayuda"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "Herramientas"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Done"
+msgstr "Listo"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save As…"
+msgstr "Guardar como…"
+
+msgid "Save…"
+msgstr "Guardar…"
+
+msgid "Don’t Save"
+msgstr "No guardar"
+
+msgid "Don't Save"
+msgstr "No guardar"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete…"
+msgstr "Eliminar…"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Remove…"
+msgstr "Quitar…"
+
+msgid "Add"
+msgstr "Agregar"
+
+msgid "Add…"
+msgstr "Agregar…"
+
+msgid "Create"
+msgstr "Crear"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Skip"
+msgstr "Omitir"
+
+msgid "Try Again"
+msgstr "Reintentar"
+
+msgid "Allow"
+msgstr "Permitir"
+
+msgid "Don’t Allow"
+msgstr "No permitir"
+
+msgid "Don't Allow"
+msgstr "No permitir"
+
+msgid "Allow Once"
+msgstr "Permitir una vez"
+
+msgid "More Info"
+msgstr "Más información"
+
+msgid "Restore Defaults"
+msgstr "Restaurar valores predeterminados"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Settings…"
+msgstr "Configuración…"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Print"
+msgstr "Imprimir"
+
+msgid "Print…"
+msgstr "Imprimir…"
+
+msgid "Share"
+msgstr "Compartir"
+
+msgid "Share…"
+msgstr "Compartir…"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Cut"
+msgstr "Cortar"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Paste"
+msgstr "Pegar"
+
+msgid "Select All"
+msgstr "Seleccionar todo"
+
+msgid "Quit"
+msgstr "Salir"
+
+msgid "Find"
+msgstr "Buscar"
+
+msgid "Find…"
+msgstr "Buscar…"
+
+msgid "Find Next"
+msgstr "Buscar siguiente"
+
+msgid "Find Previous"
+msgstr "Buscar anterior"
+
+msgid "Replace"
+msgstr "Reemplazar"
+
+msgid "Replace…"
+msgstr "Reemplazar…"
+
+msgid "Replace All"
+msgstr "Reemplazar todo"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Close Window"
+msgstr "Cerrar ventana"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open…"
+msgstr "Abrir…"
+
+msgid "Open With"
+msgstr "Abrir con"
+
+msgid "Open With…"
+msgstr "Abrir con…"
+
+#. To the page before
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Forward"
+msgstr "Adelante"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Previous"
+msgstr "Anterior"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit…"
+msgstr "Editar…"
+
+msgid "Rename"
+msgstr "Cambiar nombre"
+
+msgid "Rename…"
+msgstr "Cambiar nombre…"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "Nuevo"
+
+msgid "New Window"
+msgstr "Nueva ventana"
+
+msgid "New Tab"
+msgstr "Nueva pestaña"
+
+msgid "New Folder"
+msgstr "Nueva carpeta"
+
+msgid "Close Tab"
+msgstr "Cerrar pestaña"
+
+msgid "Choose…"
+msgstr "Elegir…"
+
+msgid "Change…"
+msgstr "Cambiar…"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Reset"
+msgstr "Restablecer"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "Borrar"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgid "Reload"
+msgstr "Recargar"
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Install…"
+msgstr "Instalar…"
+
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+msgid "Download"
+msgstr "Descargar"
+
+msgid "Export…"
+msgstr "Exportar…"
+
+msgid "Import…"
+msgstr "Importar…"
+
+#. The verb
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Show in Files"
+msgstr "Mostrar en Archivos"
+
+msgid "Show Info"
+msgstr "Mostrar información"
+
+msgid "Move to Trash"
+msgstr "Mover a la papelera"
+
+msgid "Zoom In"
+msgstr "Acercar"
+
+msgid "Zoom Out"
+msgstr "Alejar"
+
+msgid "Actual Size"
+msgstr "Tamaño real"
+
+msgid "Zoom to Fit"
+msgstr "Ajustar a la ventana"
+
+msgid "Enter Full Screen"
+msgstr "Usar pantalla completa"
+
+msgid "Exit Full Screen"
+msgstr "Salir de pantalla completa"
+
+msgid "Customize Toolbar…"
+msgstr "Personalizar barra de herramientas…"
+
+msgid "Hide Sidebar"
+msgstr "Ocultar barra lateral"
+
+msgid "Show Sidebar"
+msgstr "Mostrar barra lateral"
+
+msgid "Play"
+msgstr "Reproducir"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Resume"
+msgstr "Reanudar"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Connect…"
+msgstr "Conectar…"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Not connected"
+msgstr "No conectado"
+
+msgid "Loading…"
+msgstr "Cargando…"
+
+msgid "Waiting…"
+msgstr "Esperando…"
+
+msgid "Searching…"
+msgstr "Buscando…"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "No Results"
+msgstr "No hay resultados"
+
+msgid "No results"
+msgstr "No hay resultados"
+
+msgid "Untitled"
+msgstr "Sin título"
+
+#. No item is chosen
+msgid "None"
+msgstr "Ninguno"
+
+#. Everything of a list
+msgid "All"
+msgstr "Todo"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "Otros"
+
+msgid "Unknown"
+msgstr "Desconocido"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "Personalizado"
+
+msgid "Custom…"
+msgstr "Personalizar…"
+
+#. A state
+msgid "On"
+msgstr "Activado"
+
+#. A state
+msgid "Off"
+msgstr "Desactivado"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "Always"
+msgstr "Siempre"
+
+msgid "Today"
+msgstr "Hoy"
+
+msgid "Yesterday"
+msgstr "Ayer"
+
+msgid "Tomorrow"
+msgstr "Mañana"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Size"
+msgstr "Tamaño"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "Tipo"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Username"
+msgstr "Nombre de usuario"
+
+msgid "Email"
+msgstr "Correo"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "Dirección"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+#. A file, not the menu
+msgid "File"
+msgstr "Archivo"
+
+msgid "Files"
+msgstr "Archivos"
+
+msgid "Device"
+msgstr "Dispositivo"
+
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgid "Computer"
+msgstr "Computadora"
+
+msgid "Phone"
+msgstr "Celular"
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Font"
+msgstr "Fuente"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Region"
+msgstr "Región"
+
+msgid "General"
+msgstr "General"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "Privacy"
+msgstr "Privacidad"
+
+msgid "Notifications"
+msgstr "Notificaciones"
+
+msgid "Keyboard"
+msgstr "Teclado"
+
+#. The hardware
+msgid "Display"
+msgstr "Pantalla"
+
+msgid "Sound"
+msgstr "Sonido"
+
+msgid "Network"
+msgstr "Red"
+
+msgid "Battery"
+msgstr "Batería"
+
+msgid "Storage"
+msgstr "Almacenamiento"
+
+#. RAM
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Help"
+msgstr "Ayuda"
+
+msgid "Learn More"
+msgstr "Más información"
+
+msgid "Get Started"
+msgstr "Empezar"
+
+msgid "Sign In"
+msgstr "Iniciar sesión"
+
+msgid "Sign In…"
+msgstr "Iniciar sesión…"
+
+msgid "Sign Out"
+msgstr "Cerrar sesión"
+
+msgid "Turn On"
+msgstr "Activar"
+
+msgid "Turn Off"
+msgstr "Desactivar"
+
+#. The side
+msgid "Left"
+msgstr "Izquierda"
+
+#. The side
+msgid "Right"
+msgstr "Derecha"
+
+msgid "Center"
+msgstr "Centro"
+
+#. The edge
+msgid "Top"
+msgstr "Arriba"
+
+msgid "Bottom"
+msgstr "Abajo"
+
+msgid "Small"
+msgstr "Pequeño"
+
+msgid "Medium"
+msgstr "Mediano"
+
+msgid "Large"
+msgstr "Grande"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Pictures"
+msgstr "Imágenes"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Videos"
+msgstr "Videos"
+
+#. The place
+msgid "Trash"
+msgstr "Papelera"
+
+msgid "Quick Look"
+msgstr "Vista rápida"
+
+#. The verb
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Send…"
+msgstr "Enviar…"
+
+msgid "Receive"
+msgstr "Recibir"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "Recientes"
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "Sort By"
+msgstr "Ordenar por"
+
+msgid "View As"
+msgstr "Ver como"
+
+#. A way to show items
+msgid "List"
+msgstr "Lista"
+
+msgid "Grid"
+msgstr "Cuadrícula"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Warning"
+msgstr "Advertencia"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Move Up"
+msgstr "Subir"
+
+msgid "Move Down"
+msgstr "Bajar"
+
+msgid "Rotate Left"
+msgstr "Rotar a la izquierda"
+
+msgid "Rotate Right"
+msgstr "Rotar a la derecha"
+
+msgid "Previous Tab"
+msgstr "Pestaña anterior"
+
+msgid "Next Tab"
+msgstr "Pestaña siguiente"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "Fijar"
+
+msgid "Unpin"
+msgstr "Desfijar"
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Options"
+msgstr "Opciones"
+
+msgid "Not Now"
+msgstr "Ahora no"

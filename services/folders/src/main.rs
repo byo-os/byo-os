@@ -63,6 +63,7 @@ fn main() -> ExitCode {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = channel();
     let out = SharedOut::new(io::stdout());
+    byo_kit::formats::observe(&out);
     let asker = asker(out.clone());
     let state = folders::data().join("byo-os/folders");
     if let Err(e) = folders::make_private(&state) {

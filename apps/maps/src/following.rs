@@ -1,6 +1,7 @@
 //! Following a route, and what else is done with places.
 
 use byo_kit::out::val;
+use byo_kit::tr;
 
 use super::{ASTRAY, Asked, CLOSE, Maps, VAGUE, from_here};
 use crate::follow::Position;
@@ -84,9 +85,10 @@ impl Maps {
             }
             Err(why) => {
                 tracing::info!("no position to follow: {why}");
-                self.note =
+                self.note = tr!(
                     "Your location isn’t available. Use Next and Back to go through the steps."
-                        .into();
+                )
+                .into();
             }
         }
         self.draw();
@@ -102,7 +104,7 @@ impl Maps {
     pub(super) fn arrived(&mut self, found: locate::Found) {
         if found.accuracy > VAGUE {
             self.position = None;
-            self.note = "Your location is only approximate".into();
+            self.note = tr!("Your location is only approximate").into();
             return;
         }
         let last = self.position;
@@ -114,7 +116,7 @@ impl Maps {
             return;
         };
         if self.is_astray(&now) {
-            self.note = "You’re off the route".into();
+            self.note = tr!("You’re off the route").into();
             return;
         }
         if last.is_none_or(|l| l.next != now.next) {
@@ -168,7 +170,7 @@ impl Maps {
         let Some((_, asked)) = self.asked.take_if(|(id, _)| *id == answer.id) else {
             return;
         };
-        let broken = "The server sent an invalid response";
+        let broken = tr!("The server sent an invalid response");
         let result = answer.result.and_then(|data| {
             match asked {
                 Asked::Search(end) => {
@@ -255,7 +257,7 @@ impl Maps {
         };
         if let Err(e) = self.saved.store(path) {
             tracing::error!("can't write to {}: {e}", path.display());
-            self.note = "Your places can’t be saved".into();
+            self.note = tr!("Your places can’t be saved").into();
         }
     }
 

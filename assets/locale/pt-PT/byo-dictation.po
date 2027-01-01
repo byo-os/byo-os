@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "Utilizar um servidor neste computador?"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "Enviar o que diz para {name}?"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "Utilizar um serviço online para o ditado?"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "Introduza o endereço de um servidor que suporte a API de transcrição da OpenAI."
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "O que diz é enviado para este servidor. É executado neste computador, mas poderia enviar as gravações a terceiros."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Enquanto dita, são enviadas gravações da sua voz para {name} através de uma ligação encriptada. Aplicam-se os respetivos termos e podem ser-lhe cobrados custos. Nada é enviado quando não está a ditar."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Enquanto dita, são enviadas gravações da sua voz para {name} sem encriptação, pelo que outras pessoas na rede as podem ouvir. Aplicam-se os respetivos termos e podem ser-lhe cobrados custos. Nada é enviado quando não está a ditar."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "Introduza o endereço de um servidor, por exemplo, api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "Introduza o nome de um modelo."
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "A chave só pode ter letras, algarismos e símbolos, sem espaços."
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "Ditado online"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "Servidor"
+
+#: services/dictation/src/consent.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Modelo"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "Chave"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "Está guardada uma chave. Deixe o campo vazio para a manter."
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "A chave é guardada num ficheiro neste computador que só a sua conta pode ler."
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "Deixar de permitir"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "Ditado"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "Enviado para {who}"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "Não é possível iniciar o reconhecimento de fala."
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "O reconhecimento de fala foi encerrado inesperadamente."
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} não responde."
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} não aceitou a chave. Verifique-a nas definições de Ditado."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} não tem o modelo “{model}”."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} não aceita mais pedidos seus de momento."
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} indica: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} respondeu com o estado {status}."
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Isto requer o curl, que não está instalado."
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "A resposta de {name} não é o texto de uma gravação."
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "O que diz é convertido em texto neste computador. Não é gravado nem enviado para lado nenhum."
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "O que diz é enviado para {who}, que o converte em texto."
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "Permitir que o Ditado utilize o microfone?"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "Não é possível encontrar o reconhecimento de fala."
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "Não é possível guardar a chave: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "Não é possível remover a chave: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "O ditado não está disponível"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "O microfone não capta som. Verifique se está ligado e não silenciado."
+
+#. What was said is being written as text
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "A escrever…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "Selecione um campo de texto"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "A iniciar…"
+
+#. The computer hears what someone says, for dictation
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "A ouvir"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "Não é possível abrir o modelo de fala."
+
+#~ msgid "Model"
+#~ msgstr "Modelo"

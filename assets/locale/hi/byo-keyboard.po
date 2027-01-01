@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "कीबोर्ड छिपाएँ"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "कीबोर्ड दिखाएँ"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "ऑन-स्क्रीन कीबोर्ड"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "जाएँ"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "आगे"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "प्रूफ़रीड करें"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "दोबारा लिखें"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "संक्षिप्त बनाएँ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "दोस्ताना बनाएँ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "पेशेवर बनाएँ"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "स्टिकर"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "फिर न सुझाएँ"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "पूरी चौड़ाई"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "बाएँ हाथ के लिए"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "दाएँ हाथ के लिए"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "बँटा हुआ"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "फ़्लोटिंग"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "जाएँ"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "अगला"
+
+#~ msgid "Go"
+#~ msgstr "जाएँ"

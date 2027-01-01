@@ -186,7 +186,8 @@ impl OnScreen {
             return;
         };
         let mut page = Page::new(());
-        let class = "absolute left-0 top-0 w-full h-full overflow-clip pointer-events-none";
+        // Left is left on a controller in all languages.
+        let class = "dir-ltr absolute left-0 top-0 w-full h-full overflow-clip pointer-events-none";
         let props = [
             val("order", ORDER),
             val("class", class),

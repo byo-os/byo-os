@@ -200,7 +200,7 @@ fn flag(props: &[Prop], name: &str) -> bool {
     props.iter().any(|p| match p {
         Prop::Boolean { key } => key == name,
         Prop::Value { key, value } => key == name && value != "false",
-        Prop::Remove { .. } => false,
+        Prop::Remove { .. } | Prop::Refer { .. } => false,
     })
 }
 
@@ -229,6 +229,7 @@ impl Handler for Daemon {
             .and_then(|p| parse(p).map_err(|e| e.to_string()));
         match commands {
             Ok(commands) => {
+                byo_kit::formats::hear(&commands);
                 for command in commands {
                     if let Err(e) = self.command(command) {
                         tracing::warn!("can't write: {e}");
@@ -786,9 +787,9 @@ impl Daemon {
             }
             EventKind::PointerDown => {
                 field.pressed.remove(seat);
-                // A finger from the left edge of a phone may go back to the last page.
-                let from_left = device::from_left(props).filter(|_| field.is_on_phone());
-                let is_at_edge = from_left.is_some_and(|x| x < EDGE);
+                // A finger from the edge of a phone may go back to the last page.
+                let from_edge = device::from_edge(props).filter(|_| field.is_on_phone());
+                let is_at_edge = from_edge.is_some_and(|x| x < EDGE);
                 let waits = is_at_edge || field.waits_for_click() && !field.has(seat);
                 match prop(props, "button") {
                     Some("0") if waits => {
@@ -1671,13 +1672,14 @@ impl Daemon {
 pub fn run(mut io: Io, args: Vec<String>) -> i32 {
     let mut daemon = Daemon::new(io.output, io.client);
     daemon.has_primary = !args.iter().any(|a| a == "--no-primary");
+    byo_kit::formats::begin();
     Emitter::new(&mut daemon.out)
         .frame(|em| {
             byo_write!(em,
                 #claim text-field
                 +setting spelling domain=text key=spelling default=auto
                 +setting learned domain=text key=learned default=""
-                #observe appearance,screen,clipboard,key-bindings,writing-tools,dictionary,speech,dictation,native-widgets
+                #observe appearance,screen,clipboard,key-bindings,writing-tools,dictionary,speech,dictation,native-widgets,region
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
             for name in verb::NAMES {

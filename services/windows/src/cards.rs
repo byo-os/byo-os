@@ -1488,7 +1488,7 @@ impl Daemon {
         let display = self.display(window.space).name.clone();
         let picture = format!("$view({}-root)", window.prefix);
         let part = Part::new("view", self.stages[s].name(OTHER), |id, page| {
-            let class = "absolute flex-row items-center gap-3 px-2 rounded-2xl overflow-hidden \
+            let class = "absolute dir-auto flex-row items-center gap-3 px-2 rounded-2xl overflow-hidden \
                          pointer-events-auto bg-surface text-fg border border-line";
             let mut props = place.props().to_vec();
             props.extend([
@@ -1535,7 +1535,7 @@ impl Daemon {
         let width = screen.size.w * CARD;
         let top = (screen.size.h * (1.0 - CARD)) / 2.0 + LOWER - TITLE;
         Part::new("view", format!("{}-card", window.prefix), |id, page| {
-            let class = "absolute flex-row items-center justify-center gap-2 px-2 pointer-events-none \
+            let class = "absolute dir-auto flex-row items-center justify-center gap-2 px-2 pointer-events-none \
                          overflow-hidden";
             let props = [
                 val("class", class),
@@ -1613,7 +1613,7 @@ pub fn app_icon(id: &str, icon: Option<String>, size: u32, sign: &str, page: &mu
         if let Some(icon) = icon {
             page.any_icon(&format!("{id}-own"), &icon, f64::from(size), "");
         }
-        let class = format!("absolute right-[-7px] bottom-[-3px] w-[{small}px] h-[{small}px]");
+        let class = format!("absolute end-[-7px] bottom-[-3px] w-[{small}px] h-[{small}px]");
         let props = [
             val("name", sign),
             val("size", small.to_string()),

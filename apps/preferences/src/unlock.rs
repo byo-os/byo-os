@@ -6,6 +6,7 @@ use byo_kit::form::{card_with_note, row};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::parts::button;
 
@@ -14,18 +15,23 @@ pub const OBSERVED: &str = "locker";
 
 /// The name of each for `byo-lock`, what people call it, and what there is to know before
 const WAYS: [(&str, &str, &str); 5] = [
-    ("pin", "PIN", "4 to 16 digits"),
-    ("pattern", "Pattern", "Less safe than a PIN"),
-    ("fingerprint", "Fingerprint", ""),
+    ("pin", tr_later!("PIN"), tr_later!("4 to 16 digits")),
+    (
+        "pattern",
+        // Translators: What someone draws with a finger to unlock the screen
+        tr_later!("Pattern"),
+        tr_later!("Less safe than a PIN"),
+    ),
+    ("fingerprint", tr_later!("Fingerprint"), ""),
     (
         "key",
-        "Security key",
-        "Such as a YubiKey, connected with USB",
+        tr_later!("Security key"),
+        tr_later!("Such as a YubiKey, connected with USB"),
     ),
     (
         "face",
-        "Face recognition",
-        "Less safe than a PIN. A good photo of you may be enough.",
+        tr_later!("Face recognition"),
+        tr_later!("Less safe than a PIN. A good photo of you may be enough."),
     ),
 ];
 
@@ -74,34 +80,42 @@ impl Unlock {
         if states.is_empty() {
             return;
         }
-        let note = "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works.";
-        card_with_note("unlocking", "Unlock with", note, page, |page| {
+        let note = tr!(
+            "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+        );
+        card_with_note("unlocking", tr!("Unlock with"), note, page, |page| {
             for (way, label, about) in WAYS {
                 let state = states.iter().find(|s| s.0 == way).map_or("", |s| s.1);
                 let about = match (way, state) {
-                    ("fingerprint", "unavailable") => "No fingerprint reader was found",
-                    ("face", "unavailable") => "No camera was found",
-                    (_, "unavailable") => "Passwords can’t be checked on this computer",
+                    ("fingerprint", "unavailable") => tr!("No fingerprint reader was found"),
+                    ("face", "unavailable") => tr!("No camera was found"),
+                    (_, "unavailable") => tr!("Passwords can’t be checked on this computer"),
                     _ => about,
                 };
+                let (label, about) = (tr_now!(label), tr_now!(about));
                 let is_set = state == "set";
                 row(&format!("unlock-{way}-r"), label, about, page, |page| {
                     let add = match (way, is_set) {
-                        ("fingerprint" | "key", true) => "Add…",
-                        (_, true) => "Change…",
-                        _ => "Set Up…",
+                        ("fingerprint" | "key", true) => tr!("Add…"),
+                        (_, true) => tr!("Change…"),
+                        _ => tr!("Set Up…"),
                     };
                     if state != "unavailable" {
                         button(&format!("unlock-set-{way}"), add, "default", page);
                     }
                     if is_set && way != "key" {
-                        button(&format!("unlock-off-{way}"), "Turn Off", "default", page);
+                        button(
+                            &format!("unlock-off-{way}"),
+                            tr!("Turn Off"),
+                            "default",
+                            page,
+                        );
                     }
                 });
                 if way == "key" {
                     for (id, name) in lines(&self.props, "keys") {
                         row(&format!("unlock-key-{id}"), name, "", page, |page| {
-                            button(&format!("unlock-gone-{id}"), "Remove", "default", page);
+                            button(&format!("unlock-gone-{id}"), tr!("Remove"), "default", page);
                         });
                     }
                 }

@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "Internazionale USA"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "Hiragana"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "Katakana"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "Katakana a mezza larghezza"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "Latino a larghezza intera"
+
+#. The mode of an input method that types Latin letters
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "Latino"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "Hangul"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "Cinese"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "Inglese"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "Download dei dizionari"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "Scarica dizionari"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "Nascondi tastiera"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "Mostra tastiera"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "Download del dizionario ({name}): {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "Download del dizionario ({name})"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "Impossibile scaricare il dizionario ({name}): {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "Il dizionario ({name}) non è installato"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "Giapponese"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "Coreano (2 set)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "Coreano (3 set)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "Cinese semplificato (Pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "Cinese tradizionale (Pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "Cinese tradizionale (Zhuyin)"

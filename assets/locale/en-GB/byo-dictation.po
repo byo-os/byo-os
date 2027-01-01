@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "Don’t Allow Any More"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "The speech recogniser can’t be started."
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "The speech recogniser quit unexpectedly."
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "The speech recogniser can’t be found."

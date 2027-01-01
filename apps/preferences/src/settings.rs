@@ -15,7 +15,7 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 197] = [
+const KEYS: [(&str, &str, &str); 202] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -110,6 +110,11 @@ const KEYS: [(&str, &str, &str); 197] = [
     ("panel", "clock-date", "true"),
     ("panel", "clock-seconds", "false"),
     ("region", "locale", "auto"),
+    ("region", "language", "auto"),
+    ("region", "short-date", "auto"),
+    ("region", "numbers", "auto"),
+    ("region", "digits", "auto"),
+    ("region", "currency", "auto"),
     ("region", "clock", "auto"),
     ("region", "date", "auto"),
     ("region", "temperature", "auto"),
@@ -383,7 +388,7 @@ impl Settings {
             let new = match prop {
                 Prop::Value { value, .. } => Some(Value::of_kind(value, guess(value))),
                 Prop::Boolean { .. } => Some(Value::of_kind("true", "bool")),
-                Prop::Remove { .. } => None,
+                Prop::Remove { .. } | Prop::Refer { .. } => None,
             };
             self.change(&format!("{domain}-{}", prop.key()), new);
         }

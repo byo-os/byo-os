@@ -1,0 +1,746 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "Skivan ”{name}” saknas."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "Det gick inte att öppna skivan ”{name}”: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "”{name}” är inte en skivavbild i formatet QCOW2."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "Skivan ”{name}” är beroende av en annan fil, vilket inte stöds."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "Okänt skivformat"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "Flera ögonblicksbilder har det här namnet. Starta maskinen för att radera en av dem."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "Avbilden är beroende av filer i andra mappar, vilket inte stöds."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "Avbilder i formatet ”{format}” stöds inte."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "Ingen orsak angavs."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "Avbilder av optiska skivor"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "Skivavbilder"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "Ny maskin …"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "Flytta till papperskorgen …"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "Maskin"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "Starta"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "Stäng av"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "Starta om …"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "Tvinga stopp …"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "Välj avbild av optisk skiva …"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "Mata ut avbild av optisk skiva"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "Ta ögonblicksbild …"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Skicka Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "Visa maskinens inställningar"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "Virtuella maskiner"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "Visa skärm"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "Maskinens inställningar"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "Ny maskin"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "Letar efter maskiner …"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "Ingen maskin har markerats"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "Inga maskiner"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "Skapa en maskin eller släpp en skivavbild här."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "Startar …"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "Maskinen kan inte öppnas"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "Tryck på {keys} för att frigöra tangentbordet"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "Markera skärmen för att använda maskinen"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "Maskinen har en annan typ av processor än den här datorn, så den kommer att vara långsam."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "Maskinen kommer att vara långsam. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "Installera QEMU för {arch} för att köra maskinen."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "Ändringar börjar gälla nästa gång den startar."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "Väljer enheter som systemet har drivrutiner för"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "System"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "Maskinvara"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "Arkitektur"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "Processorer"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "Installerade system startar vanligtvis bara med den som de installerades med."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "Fast programvara"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "Skarpare på högupplösta skärmar, men långsammare"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "Full upplösning"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, {used} används"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "Skiva"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "Förstora …"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "Avbild av optisk skiva"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "Mata ut"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "Starta från avbilden"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "Ögonblicksbilder innehåller skivan, men inte det som är öppet i minnet."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "Ögonblicksbilder"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "Återställ …"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "Porten på den här datorn och sedan den i maskinen. Endast den här datorn kan använda dem."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "Vidarebefordrade portar"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "Delning"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "Kräver ”spice-vdagent” i maskinen"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "Den här versionen av QEMU stöder det inte."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "Dela urklipp"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "Delad mapp"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "Tillåt ändringar"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "Kör detta i maskinen för att öppna den i ”/mnt”: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "Kommando"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "Avbild av optisk skiva"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "Skivavbild"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "Tom skiva"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "Installerar ett system från en ISO-fil."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "Kopierar en skiva som redan har ett system. Originalet förblir som det är."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "Skapar en maskin utan system."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "Avbild"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "Tar bara upp utrymme på den här datorn när det används"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "Skivans storlek"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 kräver en TPM, vilket de här maskinerna inte har."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "Ny virtuell maskin"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "Skapar ”{name}” …"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "Ta ögonblicksbild"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "Du kan återställa skivan till det här tillståndet senare. Det är bäst att stänga av maskinen först."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "Vill du återställa ”{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "Allt på skivan i ”{name}” blir som det var då. Senare ändringar går förlorade."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "Återställ"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "Vill du radera ögonblicksbilden ”{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "”{name}” förblir som den är. Du kan inte ångra detta."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "Förstora skiva"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "Ange den nya storleken i GB. Den kan inte minskas senare. Systemet i maskinen måste själv förstora sina partitioner."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "Storlek i GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "Förstora"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "Vill du tvinga ”{name}” att stoppa?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "Det är som att dra ur sladden. Arbete som inte har sparats går förlorat."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "Tvinga stopp"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "Vill du starta om ”{name}” utan att stänga av den?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "Arbete som inte har sparats går förlorat."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Starta om"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "Vill du flytta ”{name}” till papperskorgen?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "Detta omfattar skivan och alla ögonblicksbilder."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "Vill du låta ”{name}” fortsätta köras?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "Vill du låta {count} maskin fortsätta köras?"
+msgstr[1] "Vill du låta {count} maskiner fortsätta köras?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "Maskiner som fortsätter köras finns här när du öppnar Virtuella maskiner igen."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Fråga inte igen"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "Fortsätt köra"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "Det gick inte att flytta ”{name}” till papperskorgen: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "Det gick inte att skapa mappen: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "Den körs redan."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "Det gick inte att ställa in den fasta programvaran: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "Det gick inte att starta QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU svarar inte."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "Det gick inte att ansluta till QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "Port {port} på den här datorn används redan."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "Skivan används av ett annat program."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "Det finns inte tillräckligt med ledigt minne."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "Det gick inte att ta ögonblicksbilden: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "Det gick inte att återställa ögonblicksbilden: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "Det gick inte att radera ögonblicksbilden: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "Det gick inte att förstora skivan: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel eller AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "”{key}” i ”{file}” är inte giltigt. Möjliga värden: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "”{key}” i ”{file}” måste vara namnet på en fil i samma mapp."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "”{key}” i ”{file}” måste vara en lista som {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "Det gick inte att läsa ”{file}”: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "Det gick inte att spara ”{file}”: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "”{key}” i ”{file}” måste vara text."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "”{key}” i ”{file}” måste vara true eller false."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "”{key}” i ”{file}” måste vara ett tal från {least} till {most}."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "”{key}” i ”{file}” måste vara en fullständig sökväg."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "”{file}” är inte giltig: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "Maskin"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "Kan inte öppnas"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "Stängs av …"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "Körs"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "”{name}” har inte stängts av. Om den inte svarar väljer du Maskin > Tvinga stopp."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "Vissa maskiner har inte stängts av än."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Det gick inte att starta ”{name}”: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "”{name}” stoppades oväntat: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "”{name}” kunde inte ändra ögonblicksbilderna: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "”{name}” kunde inte mata in avbilden av den optiska skivan: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "”{name}” kunde inte mata ut avbilden av den optiska skivan: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "”{name}” kunde inte pausas: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "”{name}” kunde inte stängas av: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "Installera QEMU för att skapa en maskin."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "Skapar virtuell maskin"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "Det gick inte att skapa maskinen: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "”{name}” är inte en skivavbild."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "Ögonblicksbild"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "Den nya storleken måste vara större än den nuvarande."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "Välj avbild av optisk skiva"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "Välj delad mapp"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "Varje port på den här datorn kan bara användas en gång."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "”{text}” är inte giltigt. Ange portar som ”2222:22” eller ”5353:53/udp”."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "Det gick inte att visa mappen: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "Den här versionen av QEMU stöder inte maskinvaruvirtualisering."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "”{path}” kan inte användas på grund av namnet."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "Den fasta UEFI-programvaran för arkitekturen är inte installerad."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "Avbilden ”{name}” av en optisk skiva saknas. Mata ut den eller välj en annan."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "Den delade mappen ”{path}” saknas."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "Mapp för maskiner"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "Förvald mapp för nya maskiner"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "När fönstret stängs medan maskiner körs"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "Fråga"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "Fortsätter de köras"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "Stängs de av"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "Skicka ⌘ till maskiner som"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Kommando- eller Windows-tangenten"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "”{path}” kan öppnas av andra personer"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Den här Mac-datorn stöder inte maskinvaruvirtualisering."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "Du har inte behörighet att använda KVM. Lägg till ditt konto i gruppen ”kvm” och logga sedan in igen."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM är inte tillgängligt. Maskinvaruvirtualisering kan vara avstängd i inställningarna för datorns fasta programvara."
+
+#~ msgid "Restart"
+#~ msgstr "Starta om"
+
+#~ msgid "Sharing"
+#~ msgstr "Delning"
+
+#~ msgid "Image"
+#~ msgstr "Bild"
+
+#~ msgid "Choose Image"
+#~ msgstr "Välj avbild"
+
+#~ msgid "Usual folder"
+#~ msgstr "Vanlig mapp"

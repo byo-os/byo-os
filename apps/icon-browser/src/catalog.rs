@@ -2,7 +2,9 @@
 
 use std::collections::{BTreeMap, HashMap};
 
+use byo_kit::localized::source;
 use byo_kit::{find, types};
+use byo_kit::{tr, tr_later, tr_now, trc_later};
 
 use crate::equivalents;
 
@@ -39,11 +41,11 @@ impl Set {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Symbols => "Symbols",
-            Self::Theme => "Icon Theme",
-            Self::Kinds => "File Types",
-            Self::Apps => "Apps",
-            Self::Files => "Folder",
+            Self::Symbols => tr!("Symbols"),
+            Self::Theme => tr!("Icon Theme"),
+            Self::Kinds => tr!("File Types"),
+            Self::Apps => tr!("Apps"),
+            Self::Files => tr!("Folder"),
         }
     }
 }
@@ -92,81 +94,85 @@ impl Icon {
 /// Words that say what a symbol is about. One with several of them is in several groups.
 const TOPICS: &[(&str, &str)] = &[
     (
-        "Arrows",
+        tr_later!("Arrows"),
         "arrow arrows arrowshape arrowtriangle chevron return",
     ),
     (
-        "Communication",
+        tr_later!("Communication"),
         "message bubble phone envelope video mic quote teletype antenna megaphone paperplane",
     ),
     (
-        "Devices",
+        tr_later!("Devices"),
         "desktopcomputer pc laptopcomputer display tv printer scanner keyboard computermouse \
          headphones earbuds hifispeaker externaldrive internaldrive opticaldiscdrive cpu memorychip \
          camera server watch ipad iphone macbook macmini gamecontroller webcam faxmachine sdcard \
          simcard battery cable powerplug",
     ),
     (
-        "Editing",
+        // Translators: A group of symbols, such as a pencil and scissors
+        tr_later!("Editing"),
         "pencil scissors paintbrush paintpalette eraser lasso crop wand eyedropper highlighter \
          slider ruler scribble selection",
     ),
     (
-        "Files and Folders",
+        tr_later!("Files and Folders"),
         "doc document folder tray archivebox book books bookmark clipboard paperclip newspaper note \
          magazine",
     ),
     (
-        "Health",
+        trc_later!("medicine", "Health"),
         "heart cross pills staroflife stethoscope bandage lungs facemask bed syringe medical ivfluid",
     ),
     (
-        "Home",
+        // Translators: A category of symbols: houses, furniture and so on
+        trc_later!("house", "Home"),
         "house lightbulb lamp door window chair sofa sink shower bathtub toilet fan curtains blinds \
          washer dryer oven stove refrigerator spigot key lock",
     ),
     (
-        "Media",
+        tr_later!("Media"),
         "play pause stop record playpause backward forward shuffle repeat speaker music waveform \
          film photo goforward gobackward guitars pianokeys",
     ),
     (
-        "Money and Shopping",
+        tr_later!("Money and Shopping"),
         "cart bag basket creditcard giftcard banknote dollarsign eurosign sterlingsign yensign \
          bitcoinsign tag purchased wallet gift storefront",
     ),
     (
-        "Nature",
+        tr_later!("Nature"),
         "leaf tree mountain bird ant ladybug hare tortoise pawprint fish cat dog lizard carrot flame \
          drop bolt atom globe fossil teddybear",
     ),
     (
-        "People",
+        tr_later!("symbols", "People"),
         "person figure hand eye eyes face mouth nose ear brain eyebrow mustache hands",
     ),
     (
-        "Text",
+        tr_later!("Text"),
         "text textformat list bold italic underline strikethrough character increase decrease \
               paragraphsign textbox abc number",
     ),
     (
-        "Time",
+        // Translators: A category of icons, such as clocks and calendars
+        tr_later!("noun", "Time"),
         "clock timer stopwatch alarm calendar hourglass metronome",
     ),
     (
-        "Transport",
+        // Translators: A category of icons, such as cars and trains
+        tr_later!("Transport"),
         "car bus tram train airplane ferry bicycle scooter sailboat fuelpump truck \
          motorcycle parkingsign road map mappin location signpost",
     ),
     (
-        "Weather",
+        tr_later!("Weather"),
         "sun moon cloud wind snowflake tornado hurricane thermometer humidity umbrella rainbow \
          tropicalstorm sparkles aqi",
     ),
 ];
 
-const LETTERS: &str = "Letters and Numbers";
-const SHAPES: &str = "Shapes";
+const LETTERS: &str = tr_later!("Letters and Numbers");
+const SHAPES: &str = tr_later!("Shapes");
 
 /// What `square.dashed.fill` and the like consist of
 const SHAPE_WORDS: &str = "circle square rectangle triangle diamond hexagon pentagon octagon oval capsule \
@@ -189,24 +195,29 @@ fn topics(name: &str) -> Vec<String> {
     }
     let topics = TOPICS.iter();
     let topics = topics.filter(|(_, words)| parts.iter().any(|p| is_in(words, p)));
-    topics.map(|(topic, _)| (*topic).to_owned()).collect()
+    topics.map(|(topic, _)| source(topic).to_owned()).collect()
 }
 
 /// What a group is called
 fn label_of(set: Set, group: &str) -> String {
     let known = match (set, group) {
-        (Set::Files | Set::Symbols, _) => return group.to_owned(),
-        (_, SYMBOLIC) => "Single Color",
-        (Set::Theme, "mimetypes") => "File Types",
-        (Set::Theme, "ui") => "Interface Elements",
-        (Set::Theme, "emotes") => "Faces",
-        (Set::Kinds, "image") => "Images",
-        (Set::Kinds, "font") => "Fonts",
-        (Set::Kinds, "model") => "3D models",
-        (Set::Kinds, "application") => "App Documents",
-        (Set::Kinds, "inode") => "Folders and Devices",
-        (Set::Kinds, "places") => "Special Folders",
-        (Set::Kinds, "x-content") => "Disks and Cards",
+        (Set::Files, _) => return group.to_owned(),
+        (Set::Symbols, _) => {
+            let topic = TOPICS.iter().find(|(topic, _)| source(topic) == group);
+            tr_now!(topic.map_or(group, |t| t.0))
+        }
+        (_, SYMBOLIC) => tr!("Single Color"),
+        (Set::Theme, "mimetypes") => tr!("File Types"),
+        (Set::Theme, "ui") => tr!("Interface Elements"),
+        // Translators: Icons of faces, such as smileys
+        (Set::Theme, "emotes") => tr!("Faces"),
+        (Set::Kinds, "image") => tr!("Images"),
+        (Set::Kinds, "font") => tr!("Fonts"),
+        (Set::Kinds, "model") => tr!("3D models"),
+        (Set::Kinds, "application") => tr!("App Documents"),
+        (Set::Kinds, "inode") => tr!("Folders and Devices"),
+        (Set::Kinds, "places") => tr!("Special Folders"),
+        (Set::Kinds, "x-content") => tr!("Disks and Cards"),
         _ => {
             let mut chars = group.chars();
             let first = chars.next().map(|c| c.to_uppercase().to_string());
@@ -347,9 +358,14 @@ impl Catalog {
             .collect()
     }
 
+    /// Have them in another language.
+    pub fn translate(&mut self) {
+        self.rows = self.make_rows();
+    }
+
     fn make_rows(&self) -> Vec<Row> {
         let mut rows = vec![Row {
-            label: "All Icons".to_owned(),
+            label: tr!("All Icons").to_owned(),
             choice: Choice::all(),
             count: self.icons.len(),
         }];
@@ -382,7 +398,11 @@ impl Catalog {
             rows.append(&mut all);
             let missing = icons().filter(|i| self.is_missing(i)).count();
             if missing > 0 {
-                rows.push(row(MISSING, format!("Not in {}", self.theme), missing));
+                rows.push(row(
+                    MISSING,
+                    tr!("Not in {theme}", theme = self.theme),
+                    missing,
+                ));
             }
         }
         rows

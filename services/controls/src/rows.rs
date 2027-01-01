@@ -88,7 +88,7 @@ impl Piece {
             // It is drawn after the box, over its line, which must not go through it.
             true => shown(
                 has_title,
-                "absolute order-1 left-2 top-0 h-5 px-1 flex flex-row items-center bg-surface",
+                "absolute order-1 start-2 top-0 h-5 px-1 flex flex-row items-center bg-surface",
             ),
             false => shown(has_title || has_note, "w-full flex flex-col gap-0.5"),
         };
@@ -190,7 +190,7 @@ impl Piece {
         let (mut row, what) = self.looks_beside();
         if self.is("movable") {
             // For the grip
-            row += if self.is_plain { " pr-8" } else { " pr-10" };
+            row += if self.is_plain { " pe-8" } else { " pe-10" };
         }
         (row, what)
     }

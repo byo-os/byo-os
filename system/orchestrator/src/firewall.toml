@@ -401,7 +401,7 @@ rules = [
   "allow ask application?share",
 ]
 
-# Gets translations without anyone accepting each of them, as all it does is show them
+# Gets translations without anyone accepting each of them, as all it does is show them, or mark them as not checked in a file
 [profile.translations]
 rules = ["allow ask writing-tools?translate,stop"]
 
@@ -701,6 +701,8 @@ rules = [
   "allow make    file-view,file-browser,file-dialog,file-icon,thumbnail,file-preview",
   "allow make    color-*,font-well,font-dialog,font-view,character-view",
   "allow make    clipboard,clipboard-item,drag,setting,task,tray-item,media-player,*.*",
+  # Texts that are translated here. A `catalog` would name a file of this computer.
+  "allow make    t",
   # `byo-remote-run` makes these itself, with its own memory. Paths and names of memory that the app says are left out before.
   "allow make    buffer",
   # How large the screen is, and what the toolkits of Wayland and X11 apps should look like
@@ -922,6 +924,11 @@ profile = ["mail", "people", "writing-tools"]
 [[match]]
 process = "app-byo-translate*"
 profile = "translations"
+
+# It also shares a folder with Agents, and has a translation proofread. The order matters, as the first one denies `?translate`.
+[[match]]
+process = "app-byo-translations*"
+profile = ["writing-tools", "translations"]
 
 [[match]]
 process = "app-byo-agents*"

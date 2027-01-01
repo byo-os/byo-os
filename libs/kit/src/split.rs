@@ -8,6 +8,7 @@ use byo::Prop;
 
 use crate::out::{flag, val};
 use crate::page::{Page, Part};
+use crate::tr;
 
 /// The object that both are in
 const SPLIT: &str = "split";
@@ -165,14 +166,14 @@ pub fn go<I>(page: &mut Page<I>, route: &str) {
 /// which has to be patched if the panes change.
 pub fn side_class(panes: Panes) -> &'static str {
     match panes {
-        Panes::Both => "w-full h-full flex-col skin-sidebar-back rounded-l-concentric",
+        Panes::Both => "w-full h-full flex-col skin-sidebar-back rounded-s-concentric",
         _ => "w-full h-full flex-col skin-sidebar-back rounded-concentric",
     }
 }
 
 fn class_below(panes: Panes) -> &'static str {
     match panes {
-        Panes::Both => "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric",
+        Panes::Both => "w-full h-full flex-col skin-sidebar-back rounded-es-concentric",
         _ => "w-full h-full flex-col skin-sidebar-back rounded-b-concentric",
     }
 }
@@ -291,7 +292,7 @@ fn row(field: Part, space: &str) -> Part {
 pub fn toggle(id: &str) -> Part {
     let props: [Prop; 5] = [
         val("name", "sidebar"),
-        val("label", "Sidebar"),
+        val("label", tr!("Sidebar")),
         val("icon", "sf:sidebar.left fd:sidebar-show"),
         val("toggles", id),
         flag("always"),

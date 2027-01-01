@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "The installation was cancelled."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "This package requires you to accept a licence. Install it in a terminal instead."

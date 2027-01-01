@@ -1,0 +1,173 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "Kopieer kleur als tekst"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "Kopieer kleur als afbeelding"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "Wis vastgehouden kleuren"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "Kleur"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "Houd kleur vast"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "Toon kleuren"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "Contrast"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "Vergrendel positie"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "Vergrendel X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "Vergrendel Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "Groter meetgebied"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "Kleiner meetgebied"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "Hex"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "0 tot 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "Kleurenmeter"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "Gebied rond de aanwijzer"
+
+#. The button that keeps the color that is shown, while the pointer moves on
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "Houd vast"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 pixel"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} pixels"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "size"
+msgid "Aperture"
+msgstr "Meetgebied"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "Notatie"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "Kleuren"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "Kies ‘Houd vast’ om een kleur te bewaren"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "Druk op de spatiebalk om een kleur vast te houden"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "Kopieer kleur"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "Houd twee kleuren vast om hun contrast te vergelijken"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "Tekst"
+
+#. The color behind a text
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "Achtergrond"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "Wissel kleuren om"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "Het scherm is vergrendeld"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "Geen toestemming om het scherm te bekijken"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "Het scherm kan niet worden gelezen"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "Schermkleuren zijn niet beschikbaar"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y} (vergrendeld)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (vergrendeld), {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "Uitstekend voor tekst"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "Goed voor tekst"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "Alleen grote tekst"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "Te laag voor tekst"
+
+#~ msgid "Aperture"
+#~ msgstr "Meetgebied"

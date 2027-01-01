@@ -13,6 +13,7 @@ use crate::keys;
 use crate::signs::Sign;
 use crate::state::number;
 use crate::toolbar::{SOLID, bubble_skins};
+use byo_kit::tr;
 
 impl View {
     pub(super) fn root_props(&self) -> [Prop; 2] {
@@ -160,7 +161,7 @@ impl View {
             return vec![hidden(is_hidden, "w-full flex-1 min-h-0 flex-col")];
         }
         let mut props = vec![
-            px("left", 0.0),
+            px("start", 0.0),
             px("top", 0.0),
             px("width", self.size.0),
             px("height", self.size.1),
@@ -177,8 +178,9 @@ impl View {
             false => class("hidden opacity-0"),
         });
         if self.flight.is_on {
-            let moves =
-                format!("translate-x {FLIES}, translate-y {FLIES}, scale {FLIES}, opacity {fades}");
+            let moves = format!(
+                "translate-start {FLIES}, translate-y {FLIES}, scale {FLIES}, opacity {fades}"
+            );
             props.push(Prop::val("transition", moves));
         }
         if self.stays_open() {
@@ -189,7 +191,7 @@ impl View {
 
     pub(super) fn draw_field(&self, em: &mut Em) -> io::Result<()> {
         let props = [
-            Prop::val("placeholder", "Search tabs"),
+            Prop::val("placeholder", tr!("Search tabs")),
             Prop::val("purpose", "search"),
             Prop::val("events", "input,change"),
             class("max-w-80"),
@@ -287,7 +289,7 @@ impl View {
         let mut props = match is_vertical {
             // As far down as it is high, for each tab before it
             true => vec![
-                class(format!("{look} left-0 w-full translate-y-[{}%]", at * 100)),
+                class(format!("{look} start-0 w-full translate-y-[{}%]", at * 100)),
                 px("top", at as f64 * GAP + shift),
             ],
             false => {
@@ -297,7 +299,7 @@ impl View {
                 let before: f64 = tabs[..at].iter().map(|&t| width(t) + GAP).sum();
                 vec![
                     class(format!("{look} top-0")),
-                    px("left", before + shift),
+                    px("start", before + shift),
                     px("width", width(tabs[at])),
                 ]
             }
@@ -305,7 +307,7 @@ impl View {
         if let Some(time) = time {
             let moves = match is_vertical {
                 true => format!("top {time}, translate-y {time}"),
-                false => format!("left {time}, width {time}"),
+                false => format!("start {time}, width {time}"),
             };
             props.push(Prop::val("transition", moves));
         }
@@ -331,7 +333,7 @@ impl View {
         };
         // In the overview, it is at the end of the row with the search field.
         let place = match part {
-            "add" => "absolute right-6 bottom-1",
+            "add" => "absolute end-6 bottom-1",
             _ => "relative",
         };
         let look = format!(
@@ -428,9 +430,9 @@ impl View {
         let held = self.sliding();
         let is_held = held.is_some_and(|h| h.tab == tab.name);
         let size = match (is_vertical, is_small) {
-            (true, _) => "w-full h-document-tab shrink-0 pl-side-item pr-1",
+            (true, _) => "w-full h-document-tab shrink-0 ps-side-item pe-1",
             (_, true) => "w-9 h-document-tab shrink-0 justify-center",
-            _ => "flex-1 min-w-28 max-w-60 h-document-tab pl-document-tab pr-1",
+            _ => "flex-1 min-w-28 max-w-60 h-document-tab ps-document-tab pe-1",
         };
         let skins = match (self.is_bubble(), is_active, is_hovered) {
             (true, true, _) if !self.has_glider() => {
@@ -526,7 +528,7 @@ impl View {
             props
         };
         let mut props = vec![
-            class("absolute left-0 top-0 pointer-events-none"),
+            class("absolute left-0 top-0 pointer-events-none dir-auto"),
             px("translate-x", look.at.0),
             px("translate-y", look.at.1),
             px("width", look.size.0),
@@ -626,7 +628,7 @@ impl View {
     pub(super) fn axis(&self) -> &'static str {
         match self.is_vertical() {
             true => "translate-y",
-            false => "translate-x",
+            false => "translate-start",
         }
     }
 
@@ -666,7 +668,7 @@ impl View {
             );
             cover = vec![
                 class(look),
-                px("left", -COVER),
+                px("start", -COVER),
                 px("top", -COVER),
                 px("width", wide + 2.0 * COVER),
                 px("height", high + 2.0 * COVER),
@@ -750,14 +752,14 @@ impl View {
         }
         let shown = self.shown(self.stays_open() || !self.is_among_others(tab));
         let look = match self.is_found(tab) {
-            true => "absolute left-0 top-0 flex-col gap-2",
+            true => "absolute start-0 top-0 flex-col gap-2",
             false => "hidden",
         };
         let (x, y) = self.place(&tab.name);
         let mut props = vec![
             class(format!("{look} {shown}")),
             px("width", self.picture().0),
-            px("translate-x", x),
+            px("translate-start", x),
             px("translate-y", y),
         ];
         if self.flies(&tab.name) {
@@ -767,7 +769,7 @@ impl View {
         if !self.is_folders {
             let moves = match self.flight.is_on || self.flight.is_still {
                 true => String::new(),
-                false => format!(", translate-x {MOVES}, translate-y {MOVES}"),
+                false => format!(", translate-start {MOVES}, translate-y {MOVES}"),
             };
             let moves = format!("opacity 180ms ease-out{moves}");
             props.push(Prop::val("transition", moves));
@@ -826,12 +828,12 @@ impl View {
             class("absolute flex-col overflow-clip bg-surface pointer-events-none"),
             px("width", width),
             px("height", height),
-            px("left", -x),
+            px("start", -x),
             px("top", base - y),
         ];
         if self.flight.whole.as_ref() == Some(&tab.name) {
             props.extend([
-                px("translate-x", 0.0),
+                px("translate-start", 0.0),
                 px("translate-y", self.scrolled() - base),
                 Prop::val("scale", "1"),
             ]);
@@ -840,17 +842,17 @@ impl View {
         }
         if self.flies(&tab.name) && !self.is_folders {
             let moves = format!(
-                "translate-x {FLIES}, translate-y {FLIES}, scale {FLIES}, opacity 120ms ease-out"
+                "translate-start {FLIES}, translate-y {FLIES}, scale {FLIES}, opacity 120ms ease-out"
             );
             props.push(Prop::val("transition", moves));
         }
-        // It comes out of the button for a new tab, which is at the top right. This only matters the first time.
+        // It comes out of the button for a new tab, which is at the top, at the end. This only matters the first time.
         if self.flight.fresh.as_ref() == Some(&tab.name) && !self.is_folders {
             let x = width / 2.0 - 2.0 * BETWEEN;
             let y = self.flight.search / 2.0 + self.scrolled() - base - height / 2.0;
             props.push(Prop::val(
                 "enter",
-                format!("translate-x-[{x:.0}px] translate-y-[{y:.0}px] scale-[0.04] opacity-0"),
+                format!("translate-start-[{x:.0}px] translate-y-[{y:.0}px] scale-[0.04] opacity-0"),
             ));
         }
         props

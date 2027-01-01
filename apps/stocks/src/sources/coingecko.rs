@@ -10,6 +10,7 @@ use super::{
 };
 use crate::item::{Item, Kind, Point, Quote, Range, Unit, When, since};
 use crate::store::Store;
+use byo_kit::tr;
 
 const API: &str = "https://api.coingecko.com/api/v3";
 
@@ -80,13 +81,17 @@ impl Source for CoinGecko {
         "api.coingecko.com"
     }
 
-    fn hears(&self) -> &'static str {
-        "The coins you follow or search for and your IP address are"
+    fn hears(&self) -> String {
+        tr!(
+            "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. \
+             Nothing is sent until you agree.",
+            host = self.host()
+        )
     }
 
     fn credit(&self) -> [&'static str; 2] {
         // The terms want these words.
-        ["Powered by CoinGecko", "https://www.coingecko.com"]
+        [tr!("Powered by CoinGecko"), "https://www.coingecko.com"]
     }
 
     fn pace(&self) -> Pace {
@@ -172,11 +177,11 @@ impl Source for CoinGecko {
         let price = |value: Option<f64>| value.map(|v| unit.show(v));
         let large = |value: Option<f64>| value.map(|v| unit.show_large(v));
         let rows = [
-            ("24-hour high", price(coin.high)),
-            ("24-hour low", price(coin.low)),
-            ("24-hour volume", large(coin.volume)),
-            ("Market cap", large(coin.cap)),
-            ("All-time high", price(coin.best)),
+            (tr!("24-hour high"), price(coin.high)),
+            (tr!("24-hour low"), price(coin.low)),
+            (tr!("24-hour volume"), large(coin.volume)),
+            (tr!("Market cap"), large(coin.cap)),
+            (tr!("All-time high"), price(coin.best)),
         ];
         let rows = rows.into_iter().filter_map(|(l, v)| Some((l, v?)));
         Some(Quote {

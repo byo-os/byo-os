@@ -9,6 +9,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
+use byo_kit::tr;
 use byo_kit::web::Stop;
 use byo_speech::wav::{self, Sound};
 
@@ -171,7 +172,7 @@ fn recognize(
     tracing::error!("can't recognize speech: {}", errors.trim());
     let last = errors.lines().rfind(|l| !l.trim().is_empty());
     Err(last
-        .unwrap_or("The speech recognizer quit unexpectedly.")
+        .unwrap_or(tr!("The speech recognizer quit unexpectedly."))
         .to_owned())
 }
 

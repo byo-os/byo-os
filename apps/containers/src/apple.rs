@@ -10,6 +10,7 @@ use std::time::{Duration, Instant};
 
 use byo::pty::Size;
 use byo_kit::programs::{self, Done};
+use byo_kit::tr;
 use serde_json::Value;
 
 use crate::backend::{
@@ -319,7 +320,7 @@ impl Apple {
     fn ask(&self, words: &[&str]) -> Result<Value> {
         let output = self.call(words, SHORT)?;
         serde_json::from_slice(&output)
-            .map_err(|_| Error::new("The response of “container” couldn’t be read."))
+            .map_err(|_| Error::new(tr!("The response of “container” couldn’t be read.")))
     }
 
     fn tell(&self, words: &[&str]) -> Result<()> {
@@ -352,7 +353,7 @@ impl Backend for Apple {
             .find(|w| w.starts_with(|c: char| c.is_ascii_digit()));
         Ok(Info {
             version: version.unwrap_or_default().to_owned(),
-            system: "macOS, one virtual machine for each container".to_owned(),
+            system: tr!("macOS, one virtual machine for each container").to_owned(),
             ..Info::default()
         })
     }
@@ -392,7 +393,7 @@ impl Backend for Apple {
         let all = self.ask(&["inspect", "--", id])?;
         match list(&all) {
             [one, ..] => Ok(details(one)),
-            [] => Err(Error::new("This container doesn’t exist anymore.")),
+            [] => Err(Error::new(tr!("This container doesn’t exist anymore."))),
         }
     }
 
@@ -419,7 +420,7 @@ impl Backend for Apple {
             Change::Kill => self.tell(&["kill", "--", id]),
             Change::Delete { .. } => self.tell(&["delete", "--force", "--", id]),
             Change::Pause | Change::Resume => {
-                Err(Error::new("This engine can’t pause containers."))
+                Err(Error::new(tr!("This engine can’t pause containers.")))
             }
         }
     }
@@ -524,7 +525,7 @@ impl Backend for Apple {
             pty::Output::Data(data) => tell(Output::Data(data)),
             pty::Output::Ended(status) => {
                 let is_missing = status.is_some_and(|s| matches!(s.code(), Some(126 | 127)));
-                let why = is_missing.then(|| "This container has no shell.".to_owned());
+                let why = is_missing.then(|| tr!("This container has no shell.").to_owned());
                 tell(Output::Ended(why))
             }
         })?;

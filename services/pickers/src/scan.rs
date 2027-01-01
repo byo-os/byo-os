@@ -15,6 +15,7 @@ use byo_kit::device;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Part;
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 
 use crate::cx::{Answer, Cx, Frame, Item};
 
@@ -131,7 +132,7 @@ impl Scanner {
         }
         self.cameras = Some(cameras);
         if self.chosen.is_none() {
-            let why = trouble.unwrap_or_else(|| "No camera was found.".to_owned());
+            let why = trouble.unwrap_or_else(|| tr!("No camera was found.").to_owned());
             self.fail(why, cx);
         } else if is_new {
             // One that didn't work may do so now.
@@ -294,7 +295,7 @@ impl Scanner {
         };
         let class = format!("relative overflow-clip bg-black {class}");
         let label = match self.label.as_str() {
-            "" => "Code scanner",
+            "" => tr!("Code scanner"),
             label => label,
         };
         vec![
@@ -342,7 +343,7 @@ impl Scanner {
                     // Elsewhere, we hear about new ones.
                     if self.chosen.is_some() || cfg!(target_os = "macos") {
                         page.view(&format!("{id}-more"), "pointer-events-auto", |page| {
-                            let props = [val("label", "Try Again"), val("size", "sm")];
+                            let props = [val("label", tr!("Try Again")), val("size", "sm")];
                             page.put("button", &self.id("again"), &props);
                         });
                     }
@@ -355,7 +356,7 @@ impl Scanner {
                     let icon = "sf:arrow.triangle.2.circlepath fd:camera-switch fd:view-refresh";
                     let props = [
                         val("icon", icon),
-                        val("label", "Next Camera"),
+                        val("label", tr!("Next Camera")),
                         val("variant", "bubble"),
                         flag("solid"),
                     ];
@@ -373,6 +374,10 @@ impl Scanner {
 }
 
 impl Item for Scanner {
+    fn language_changed(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn expand(&mut self, props: &[Prop], _: &mut Cx) -> Vec<u8> {
         let text = |name| get(props, name).unwrap_or_default().to_owned();
         (self.class, self.label) = (text("class"), text("label"));

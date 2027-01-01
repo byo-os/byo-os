@@ -1,0 +1,426 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "Браузер"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "Для {site} нет сохраненных паролей"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "Сначала выберите поле имени пользователя или пароля"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "Открыть сайт"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "Искать в {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "Движок браузера несколько раз аварийно завершил работу."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "Веб-страницы и изображения"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "Все файлы"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "«{name}» теперь установлено как приложение"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "Чтобы удалить его, откройте его и выберите Файл > Удалить приложение…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "Не удалось установить приложение: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "Служба паролей недоступна"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "Новое частное окно"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "Открыть адрес…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "Открыть файл…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "Снова открыть закрытую вкладку"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "Установить как приложение…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "Вставить и согласовать стиль"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "Ввести пароль…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "Обновить страницу"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "Обновить без кэша"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "Остановить загрузку"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "Показывать вкладки на боковой панели"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "Выключить звук вкладки"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "Показать код страницы"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "История"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "Показать всю историю"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "Снова открыть вкладки прошлого сеанса"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "Очистить историю"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "Добавить страницу в закладки"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "Показать предыдущую вкладку"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "Показать следующую вкладку"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "Показать все вкладки"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "Закрепить вкладку"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "Назад и вперед"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "Убрать закладку"
+
+#. The verb, on a button: bookmark this page
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "Добавить закладку"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "Частный доступ: запрос или адрес"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "Введите запрос или адрес"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "Найти на странице"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "Не найдено"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} из {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "Невозможно отображать страницы"
+
+#. The title of an empty tab in a private window
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "Частный доступ"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "История и файлы cookie не сохраняются. Сайты, работодатель и интернет-провайдер все равно могут видеть, какие страницы вы посещаете."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "Здесь появятся закладки и часто посещаемые сайты"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "Часто посещаемые"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "Снова открыть {count} вкладку прошлого сеанса"
+msgstr[1] "Снова открыть {count} вкладки прошлого сеанса"
+msgstr[2] "Снова открыть {count} вкладок прошлого сеанса"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "История"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "В истории ничего не найдено"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "Установка как приложения"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "Проверка {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "Это приложение уже установлено. Его имя, значок и другие сведения будут обновлены."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "У приложения будут собственное окно и значок."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "Этот сайт не предназначен для работы как приложение, но у него все равно могут быть собственное окно и значок."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "Возможно, потребуется войти снова, так как у приложений нет общих данных с браузером."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "Открыть ссылку в новой вкладке"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "Открыть ссылку в новом окне"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "Открыть ссылку в частном окне"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "Скопировать ссылку"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "Сохранить ссылку как…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "Открыть изображение в новой вкладке"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "Сохранить изображение как…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Скопировать изображение"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "Включить звук"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "Не повторять"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "Повтор"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "Скрыть элементы управления"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "Показать элементы управления"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "Открыть в новой вкладке"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "Искать «{words}» в интернете"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "Найти выбранное в словаре"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "Произнести вслух"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Остановить речь"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "Начать диктовку"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "Новая вкладка"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "Вкладки прошлого сеанса"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "Домашняя страница"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "Как на рабочем столе"
+
+#. The ordinary look of the browser, next to “Match the desktop”
+#: apps/browser/src/settings.rs
+msgctxt "look"
+msgid "Standard"
+msgstr "Стандартный"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "Перемещать страницу"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "Показывать стрелку"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "При запуске открывать"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "Показывать вкладки на боковой панели"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "Переход назад и вперед смахиванием"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "Сохранять загрузки в"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "Папка загрузок"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Поиск"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "Поисковая система"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "Показывать поисковые подсказки"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "Вводимый текст отправляется в поисковую систему"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "Сайты"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "Блокировать всплывающие окна"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "Включить JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "Без него многие сайты не работают"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "Кнопки и текстовые поля"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "Позволяет сайтам определять вашу тему, кроме частных окон"
+
+#~ msgid "Standard"
+#~ msgstr "Стандартные"

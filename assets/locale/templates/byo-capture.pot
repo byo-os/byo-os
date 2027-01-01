@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: services/capture/src/draw.rs
+msgid "Capture Entire Screen"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Window"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Portion"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Record Entire Screen"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Record Selected Portion"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Manage Components…"
+msgstr ""
+
+#. A button that starts recording a video of the screen
+#: services/capture/src/draw.rs
+msgid "Record"
+msgstr ""
+
+#. The verb, on a button: take a picture of the screen
+#: services/capture/src/draw.rs
+msgid "Capture"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Capture in {seconds} s"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Save To"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Clipboard"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Other Folder…"
+msgstr ""
+
+#. Waits some seconds before the picture is taken
+#: services/capture/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "5 Seconds"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "10 Seconds"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Microphone"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Default Microphone"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Record Computer Audio"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Show Pointer"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Include Window Shadows"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Show Floating Thumbnail"
+msgstr ""
+
+#: services/capture/src/draw.rs
+#: services/capture/src/main.rs
+msgid "Stop Recording"
+msgstr ""
+
+#: services/capture/src/draw.rs
+msgid "Discard Recording"
+msgstr ""
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr ""
+
+#: services/capture/src/encoder.rs
+msgid "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+msgstr ""
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg doesn’t accept input"
+msgstr ""
+
+#: services/capture/src/encoder.rs
+#: services/capture/src/record.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be saved: {error}"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "Screenshot"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be taken"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be copied"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "The file couldn’t be moved to the Trash"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be copied"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "A recording is already in progress"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "Stop it before you start a new one."
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "Screen recording"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "The screen can’t be recorded"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "The recording was stopped"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be saved"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "Recording Paused"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "A program sees what is on the screen"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "Choose a Folder for Screenshots and Recordings"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "“{name}” contains everything up to the interruption."
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "Screen recording recovered"
+msgstr ""
+
+#: services/capture/src/main.rs
+msgid "Saving screen recording"
+msgstr ""
+
+#: services/capture/src/names.rs
+msgid "{what} {date} at {time}"
+msgstr ""
+
+#: services/capture/src/picture.rs
+msgid "The screen is locked"
+msgstr ""
+
+#: services/capture/src/picture.rs
+msgid "The window is no longer open"
+msgstr ""
+
+#: services/capture/src/picture.rs
+msgid "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+msgstr ""
+
+#: services/capture/src/picture.rs
+#: services/capture/src/record.rs
+msgid "The screen couldn’t be captured: {error}"
+msgstr ""
+
+#: services/capture/src/picture.rs
+msgid "The screen couldn’t be captured: invalid response"
+msgstr ""
+
+#: services/capture/src/picture.rs
+msgid "the image is incomplete"
+msgstr ""
+
+#: services/capture/src/record.rs
+#: services/capture/src/videos.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr ""
+
+#: services/capture/src/record.rs
+msgid "The recording ended early. {error}"
+msgstr ""
+
+#: services/capture/src/record.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr ""
+
+#: services/capture/src/record.rs
+msgid "Computer audio isn’t being recorded."
+msgstr ""
+
+#: services/capture/src/record.rs
+msgid "The microphone isn’t being recorded."
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "macOS asks only once whether the app that started this one, such as Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > Microphone."
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "No microphone found. Connect one and try again."
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "Computer audio"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "The microphone"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "{what} is no longer available"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "{what} can’t be recorded. Sound may not be working on this computer."
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "This input device is no longer available"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "Recording computer audio requires PipeWire"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "This input device can’t be used: {error}"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "The audio format {format} isn’t supported"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "The microphone isn’t responding"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "Sound isn’t available because PipeWire isn’t running"
+msgstr ""
+
+#: services/capture/src/sound.rs
+msgid "PipeWire couldn’t start recording: {error}"
+msgstr ""

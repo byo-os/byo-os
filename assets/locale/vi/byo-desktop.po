@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "Giới thiệu về hình này"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Hình tiếp theo"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Giữ hình này"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "Không hiển thị lại"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "Cửa sổ Tệp mới"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Nén"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Sao chép dưới dạng đường dẫn"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Di chuyển mục vào đây"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Xếp chồng"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Tăng kích cỡ biểu tượng"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Giảm kích cỡ biểu tượng"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Kích cỡ biểu tượng mặc định"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Hiển thị tệp ẩn"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Thủ công"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Ngày sửa đổi"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Ngày mở gần nhất"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Ngày thêm"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Ngày tạo"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Nhãn"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Ứng dụng"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Thay đổi hình nền…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Thư mục chính"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Hiển thị trang web"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Hiển thị giấy phép"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "Không thể mở tệp vì byo-apps không chạy"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Hình ảnh trực tuyến không khả dụng"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "Hình ảnh đã được lưu vào thư mục Hình ảnh của bạn"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Chưa cài đặt ứng dụng nào mở được tệp này"

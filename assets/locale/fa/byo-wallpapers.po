@@ -1,0 +1,171 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr "مجموعهٔ BYO/OS"
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr "جاهای آشنا"
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr "کالیفرنیا"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr "تصویرهای نمونه"
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr "بیابان‌ها"
+
+#: services/wallpapers/src/collection.rs
+msgctxt "sky"
+msgid "Space"
+msgstr "فضا"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr "آسمان و هوا"
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr "منظره‌های آرام"
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr "حیوانات باشخصیت"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "پدیدآور ناشناخته"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "تصویر روز"
+
+#. Pictures of nature
+#. Paintings of nature
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "چشم‌اندازها"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "آب"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "آسمان و فضا"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "پستانداران"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "پرندگان"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "شهرها"
+
+#: services/wallpapers/src/commons.rs
+msgctxt "buildings"
+msgid "Architecture"
+msgstr "معماری"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "شب"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who} در دسترس نیست"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} مشغول است. بعداً دوباره تلاش کنید."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} درخواست را رد کرد. فردا دوباره تلاش کنید."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} پاسخ نامعتبری فرستاد"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} تصویر دیگری که با این صفحه متناسب باشد ندارد"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "منبع آنلاینی انتخاب نشده است"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "این تصویر دیگر کاغذدیواری نیست"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "تصویر ذخیره نشد: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr "منبع ناشناخته است"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr "تصویر دیگر آنجا نیست"
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr "تصویر دیگری انتخاب شد"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "تصویر"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} اثر {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "مالکیت عمومی"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "هنرمند ناشناخته"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "گل‌ها"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "حیوانات"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "امپرسیونیسم"
+
+#~ msgid "Space"
+#~ msgstr "فضا"
+
+#~ msgid "Architecture"
+#~ msgstr "معماری"

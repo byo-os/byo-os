@@ -1,0 +1,262 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Нове сканування"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Сканувати папку…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Сканувати знову"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Зупинити сканування"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Сканувати вибрану папку знову"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Копіювати шлях"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Список і карта"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Лише карта"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Лише список"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Вибрати папку, що містить цю"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Показати або сховати бічну панель"
+
+#. how much of a folder something takes, as a bar
+#: apps/disk-usage/src/draw.rs
+msgctxt "part"
+msgid "Share"
+msgstr "Частка"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Використання диска"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Типи"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Карта файлів"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Вигляд"
+
+#. Disks and their partitions, not loudness
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Томи"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Томів не знайдено"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Папки"
+
+#. The folder with all files of a person
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Домашня папка"
+
+#. A button that finds out what takes space in a folder or on a disk
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Сканувати"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Інша папка"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "Доступно {free} із {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "Сканування «{name}»"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "Не вдалося прочитати «{name}»."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Деякі папки не вдалося прочитати, тому їхнього розміру не враховано."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Сканування зупинено, тому розміри неповні."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Неможливо прочитати"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Інший том"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Ураховано в іншому місці"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "У хмарі"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Не скановано"
+
+#: apps/disk-usage/src/draw.rs
+msgctxt "file"
+msgid "Link"
+msgstr "Посилання"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Малі файли в {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Відмінити переміщення у Смітник"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Повторити переміщення у Смітник"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "Не вдалося відновити «{name}»"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "Не вдалося перемістити «{name}» у Смітник"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Аудіо"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Зображення"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Архіви та образи дисків"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Програми"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Вихідний код"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Дані"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "Не вдалося відкрити «{name}»"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Назва містить непідтримувані символи."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Вибір папки"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "«{name}» переміщено у Смітник. Спорожніть Смітник, щоб звільнити місце."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Немає програми для цього типу файлів."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Не вдалося відкрити елемент"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Розміри"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Розмір на диску"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Розмір файлу"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Ураховувати інші томи"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Застосовується до наступного сканування"
+
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Локальний диск"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файли"
+msgstr[2] "{count} файлів"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number} %"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number} %"
+
+#~ msgid "View"
+#~ msgstr "Вигляд"
+
+#~ msgid "Link"
+#~ msgstr "Посилання"

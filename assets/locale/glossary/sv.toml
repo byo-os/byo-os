@@ -1,0 +1,1550 @@
+# Glossary: Svenska
+# Sources used:
+# - Apple user guides, sv-se: support.apple.com/sv-se/guide/mac-help/ (deleting files, appearance, Desktop & Dock,
+#   windows), support.apple.com/sv-se/102650 (keyboard shortcuts), Passwords guide (passkeys)
+# - GNOME translations (gtk, nautilus, gnome-control-center, epiphany), gitlab.gnome.org/GNOME/*/-/raw/main/po/sv.po
+# Terms follow macOS; where its word is unusual for everyone else, the common one is used (see the notes).
+
+language = "sv"
+name = "Svenska"
+
+[style]
+address = "“du” (lowercase, also never “Du”)"
+buttons = "Imperative: “Spara”, “Avbryt”, “Radera”, “Flytta till papperskorgen”"
+capitals = "Sentence case everywhere, never English Title Case: “Nytt privat fönster”. Days, months and languages are lowercase"
+quotes = "” ” (the same mark at both ends), with ’ ’ inside"
+punctuation = "… with a space before it when it follows a whole word (“Spara som …”, “Läser in …”), as Apple does. No exclamation marks"
+numbers = "1 234,5 (no-break space); 50 % (no-break space); 12 MB; 24-hour times; dates come from the system"
+gender = "Neutral by default; use “hen” or a plural rather than “han/hon”"
+compounds = "Always one word (“skärminspelning”, “användarnamn”), never split (särskrivning); hyphen with abbreviations and names: “API-nyckel”, “PDF-fil”, “Wi-Fi-nätverk”"
+other = "Common mistakes: split compounds, English word order, translating “your” every time (use the definite form: “lösenordet”), “vänligen” for please (leave out). Use “inte”, not “ej”. Apple writes “datorn” for “your Mac”"
+plural_forms = "nplurals=2; plural=(n != 1);"
+
+[[term]]
+en = "File"
+to = "Arkiv"
+avoid = ["Fil"]
+note = "ett-word"
+
+[[term]]
+en = "Edit"
+to = "Redigera"
+
+[[term]]
+en = "View"
+to = "Visa"
+avoid = ["Vy"]
+
+[[term]]
+en = "Window"
+to = "Fönster"
+note = "ett-word"
+
+[[term]]
+en = "Help"
+to = "Hjälp"
+
+[[term]]
+en = "Go"
+to = "Gå"
+
+[[term]]
+en = "Folder"
+to = "Mapp"
+avoid = ["Katalog"]
+note = "en-word"
+
+[[term]]
+en = "Document"
+to = "Dokument"
+note = "ett-word"
+
+[[term]]
+en = "Desktop"
+to = "Skrivbord"
+note = "ett-word"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "en-word; no article needed: “i Dock”"
+
+[[term]]
+en = "Taskbar"
+to = "Aktivitetsfält"
+note = "ett-word"
+
+[[term]]
+en = "Menu"
+to = "Meny"
+note = "en-word"
+
+[[term]]
+en = "Menu bar"
+to = "Menyrad"
+note = "en-word"
+
+[[term]]
+en = "Toolbar"
+to = "Verktygsfält"
+avoid = ["Verktygsrad"]
+note = "ett-word"
+
+[[term]]
+en = "Sidebar"
+to = "Sidofält"
+avoid = ["Sidopanel"]
+note = "ett-word"
+
+[[term]]
+en = "Tab"
+to = "Flik"
+note = "en-word"
+
+[[term]]
+en = "Button"
+to = "Knapp"
+note = "en-word"
+
+[[term]]
+en = "Checkbox"
+to = "Kryssruta"
+avoid = ["Bockruta"]
+note = "en-word"
+
+[[term]]
+en = "Slider"
+to = "Reglage"
+note = "ett-word"
+
+[[term]]
+en = "Field"
+to = "Fält"
+note = "ett-word"
+
+[[term]]
+en = "Dialog"
+to = "Dialogruta"
+note = "en-word"
+
+[[term]]
+en = "Notification"
+to = "Notis"
+avoid = ["Avisering"]
+note = "en-word"
+
+[[term]]
+en = "Alert"
+to = "Varning"
+note = "en-word"
+
+[[term]]
+en = "Shortcut"
+to = "Kortkommando"
+avoid = ["Genväg"]
+note = "ett-word"
+
+[[term]]
+en = "Setting"
+to = "Inställning"
+note = "en-word"
+
+[[term]]
+en = "Settings"
+to = "Inställningar"
+
+[[term]]
+en = "Defaults"
+to = "Förval"
+avoid = ["Standardvärden"]
+
+[[term]]
+en = "Preferences"
+to = "Inställningar"
+avoid = ["Preferenser"]
+
+[[term]]
+en = "Appearance"
+to = "Utseende"
+note = "ett-word"
+
+[[term]]
+en = "Theme"
+to = "Tema"
+note = "ett-word"
+
+[[term]]
+en = "Accent color"
+to = "Accentfärg"
+note = "en-word"
+
+[[term]]
+en = "Wallpaper"
+to = "Bakgrundsbild"
+avoid = ["Skrivbordsunderlägg"]
+note = "en-word"
+
+[[term]]
+en = "Icon"
+to = "Symbol"
+avoid = ["Ikon"]
+note = "en-word"
+
+[[term]]
+en = "Font"
+to = "Typsnitt"
+avoid = ["Font"]
+note = "ett-word"
+
+[[term]]
+en = "Typeface"
+to = "Typsnittsstil"
+note = "en-word"
+
+[[term]]
+en = "Bold"
+to = "Fet"
+
+[[term]]
+en = "Italic"
+to = "Kursiv"
+
+[[term]]
+en = "Underline"
+to = "Understruken"
+
+[[term]]
+en = "Clipboard"
+to = "Urklipp"
+note = "ett-word"
+
+[[term]]
+en = "Cut"
+to = "Klipp ut"
+
+[[term]]
+en = "Copy"
+to = "Kopiera"
+
+[[term]]
+en = "Paste"
+to = "Klistra in"
+
+[[term]]
+en = "Undo"
+to = "Ångra"
+
+[[term]]
+en = "Redo"
+to = "Gör om"
+
+[[term]]
+en = "Select"
+to = "Markera"
+note = "for marking items; “Välj” for choosing an option"
+
+[[term]]
+en = "Select All"
+to = "Markera allt"
+
+[[term]]
+en = "Find"
+to = "Sök"
+
+[[term]]
+en = "Replace"
+to = "Ersätt"
+
+[[term]]
+en = "Search"
+to = "Sök"
+
+[[term]]
+en = "Filter"
+to = "Filter"
+note = "ett-word"
+
+[[term]]
+en = "Sort"
+to = "Sortera"
+
+[[term]]
+en = "Delete"
+to = "Radera"
+avoid = ["Ta bort"]
+note = "gone for good; “Ta bort” is for removing from a list"
+
+[[term]]
+en = "Remove"
+to = "Ta bort"
+
+[[term]]
+en = "Move to Trash"
+to = "Flytta till papperskorgen"
+
+[[term]]
+en = "Trash"
+to = "Papperskorg"
+avoid = ["Skräp"]
+note = "en-word"
+
+[[term]]
+en = "Empty Trash"
+to = "Töm papperskorgen"
+
+[[term]]
+en = "Restore"
+to = "Återställ"
+
+[[term]]
+en = "Rename"
+to = "Byt namn"
+
+[[term]]
+en = "Duplicate"
+to = "Duplicera"
+
+[[term]]
+en = "New"
+to = "Ny"
+
+[[term]]
+en = "Open"
+to = "Öppna"
+
+[[term]]
+en = "Open With"
+to = "Öppna med"
+
+[[term]]
+en = "Close"
+to = "Stäng"
+
+[[term]]
+en = "Save"
+to = "Spara"
+
+[[term]]
+en = "Save As…"
+to = "Spara som …"
+
+[[term]]
+en = "Don't Save"
+to = "Spara inte"
+
+[[term]]
+en = "Cancel"
+to = "Avbryt"
+
+[[term]]
+en = "OK"
+to = "OK"
+
+[[term]]
+en = "Done"
+to = "Klar"
+
+[[term]]
+en = "Apply"
+to = "Verkställ"
+avoid = ["Tillämpa"]
+
+[[term]]
+en = "Add"
+to = "Lägg till"
+
+[[term]]
+en = "Create"
+to = "Skapa"
+
+[[term]]
+en = "Continue"
+to = "Fortsätt"
+
+[[term]]
+en = "Skip"
+to = "Hoppa över"
+
+[[term]]
+en = "Back"
+to = "Tillbaka"
+
+[[term]]
+en = "Next"
+to = "Nästa"
+
+[[term]]
+en = "Previous"
+to = "Föregående"
+
+[[term]]
+en = "Quit"
+to = "Avsluta"
+
+[[term]]
+en = "Force Quit"
+to = "Tvångsavsluta"
+
+[[term]]
+en = "Restart"
+to = "Starta om"
+
+[[term]]
+en = "Shut Down"
+to = "Stäng av"
+note = "also “Stäng av” for turning off a setting"
+
+[[term]]
+en = "Sleep"
+to = "Vila"
+avoid = ["Sömn"]
+
+[[term]]
+en = "Lock Screen"
+to = "Lås skärmen"
+
+[[term]]
+en = "Log In"
+to = "Logga in"
+
+[[term]]
+en = "Log Out"
+to = "Logga ut"
+
+[[term]]
+en = "User"
+to = "Användare"
+note = "en-word"
+
+[[term]]
+en = "Account"
+to = "Konto"
+note = "ett-word"
+
+[[term]]
+en = "Administrator"
+to = "Administratör"
+note = "en-word"
+
+[[term]]
+en = "Guest"
+to = "Gäst"
+note = "en-word"
+
+[[term]]
+en = "Password"
+to = "Lösenord"
+note = "ett-word"
+
+[[term]]
+en = "Passkey"
+to = "Nyckel"
+avoid = ["Lösennyckel"]
+note = "en-word; as Apple"
+
+[[term]]
+en = "Username"
+to = "Användarnamn"
+note = "ett-word"
+
+[[term]]
+en = "Email"
+to = "Mejl"
+note = "ett-word; as Apple; “e-post” is also fine in formal text"
+
+[[term]]
+en = "Email address"
+to = "Mejladress"
+note = "en-word"
+
+[[term]]
+en = "Mailbox"
+to = "Brevlåda"
+note = "en-word"
+
+[[term]]
+en = "Inbox"
+to = "Inkorg"
+note = "en-word"
+
+[[term]]
+en = "Drafts"
+to = "Utkast"
+
+[[term]]
+en = "Sent"
+to = "Skickat"
+
+[[term]]
+en = "Junk"
+to = "Skräppost"
+note = "en-word"
+
+[[term]]
+en = "Attachment"
+to = "Bilaga"
+note = "en-word"
+
+[[term]]
+en = "Reply"
+to = "Svara"
+
+[[term]]
+en = "Forward"
+to = "Vidarebefordra"
+
+[[term]]
+en = "Message"
+to = "Meddelande"
+note = "ett-word"
+
+[[term]]
+en = "Chat"
+to = "Chatt"
+note = "en-word"
+
+[[term]]
+en = "Contact"
+to = "Kontakt"
+note = "en-word"
+
+[[term]]
+en = "Group"
+to = "Grupp"
+note = "en-word"
+
+[[term]]
+en = "Invite"
+to = "Bjud in"
+
+[[term]]
+en = "Share"
+to = "Dela"
+
+[[term]]
+en = "Shared"
+to = "Delat"
+
+[[term]]
+en = "Link"
+to = "Länk"
+note = "address; en-word"
+
+[[term]]
+en = "Link"
+to = "Koppla ihop"
+avoid = ["Länka"]
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Enhet"
+note = "en-word"
+
+[[term]]
+en = "Computer"
+to = "Dator"
+note = "en-word"
+
+[[term]]
+en = "Phone"
+to = "Telefon"
+note = "en-word"
+
+[[term]]
+en = "Tablet"
+to = "Surfplatta"
+note = "en-word"
+
+[[term]]
+en = "Display"
+to = "Skärm"
+note = "en-word"
+
+[[term]]
+en = "Screen"
+to = "Skärm"
+note = "en-word"
+
+[[term]]
+en = "Resolution"
+to = "Upplösning"
+note = "en-word"
+
+[[term]]
+en = "Brightness"
+to = "Ljusstyrka"
+note = "en-word"
+
+[[term]]
+en = "Battery"
+to = "Batteri"
+note = "ett-word"
+
+[[term]]
+en = "Charging"
+to = "Laddar"
+
+[[term]]
+en = "Power"
+to = "Ström"
+note = "en-word; definite “strömmen”"
+
+[[term]]
+en = "Network"
+to = "Nätverk"
+note = "ett-word"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+avoid = ["Trådlöst nätverk"]
+note = "write with no-break hyphen if possible"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Anslut"
+
+[[term]]
+en = "Disconnect"
+to = "Koppla från"
+
+[[term]]
+en = "Connected"
+to = "Ansluten"
+
+[[term]]
+en = "Offline"
+to = "Offline"
+
+[[term]]
+en = "Airplane mode"
+to = "Flygplansläge"
+note = "ett-word"
+
+[[term]]
+en = "Hotspot"
+to = "Internetdelning"
+avoid = ["Surfzon"]
+note = "en-word"
+
+[[term]]
+en = "Router"
+to = "Router"
+note = "en-word"
+
+[[term]]
+en = "Server"
+to = "Server"
+note = "en-word"
+
+[[term]]
+en = "Address"
+to = "Adress"
+note = "en-word"
+
+[[term]]
+en = "Port"
+to = "Port"
+note = "en-word"
+
+[[term]]
+en = "Proxy"
+to = "Proxy"
+note = "en-word"
+
+[[term]]
+en = "Firewall"
+to = "Brandvägg"
+note = "en-word"
+
+[[term]]
+en = "Permission"
+to = "Behörighet"
+note = "en-word"
+
+[[term]]
+en = "Allow"
+to = "Tillåt"
+
+[[term]]
+en = "Don't Allow"
+to = "Tillåt inte"
+
+[[term]]
+en = "Allow Once"
+to = "Tillåt en gång"
+
+[[term]]
+en = "Block"
+to = "Blockera"
+
+[[term]]
+en = "Privacy"
+to = "Integritet"
+avoid = ["Sekretess"]
+note = "en-word"
+
+[[term]]
+en = "Security"
+to = "Säkerhet"
+note = "en-word"
+
+[[term]]
+en = "Encryption"
+to = "Kryptering"
+note = "en-word"
+
+[[term]]
+en = "Encrypted"
+to = "Krypterad"
+
+[[term]]
+en = "Certificate"
+to = "Certifikat"
+note = "ett-word"
+
+[[term]]
+en = "Key"
+to = "Nyckel"
+note = "en-word"
+
+[[term]]
+en = "Fingerprint"
+to = "Fingeravtryck"
+note = "ett-word"
+
+[[term]]
+en = "Update"
+to = "Uppdatering"
+note = "noun; en-word"
+
+[[term]]
+en = "Update"
+to = "Uppdatera"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Installera"
+
+[[term]]
+en = "Uninstall"
+to = "Avinstallera"
+
+[[term]]
+en = "Version"
+to = "Version"
+note = "en-word"
+
+[[term]]
+en = "Download"
+to = "Hämtning"
+avoid = ["Nedladdning"]
+note = "noun; en-word"
+
+[[term]]
+en = "Download"
+to = "Hämta"
+avoid = ["Ladda ner"]
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Skicka upp"
+avoid = ["Ladda upp"]
+
+[[term]]
+en = "Downloads"
+to = "Hämtade filer"
+avoid = ["Nedladdningar"]
+
+[[term]]
+en = "Sync"
+to = "Synkronisera"
+
+[[term]]
+en = "Backup"
+to = "Säkerhetskopia"
+note = "en-word"
+
+[[term]]
+en = "Back Up"
+to = "Säkerhetskopiera"
+
+[[term]]
+en = "Disk"
+to = "Skiva"
+avoid = ["Disk"]
+note = "en-word; physical disk; “disk” alone reads as dishes or counter"
+
+[[term]]
+en = "Drive"
+to = "Enhet"
+note = "en-word"
+
+[[term]]
+en = "Volume"
+to = "Volym"
+note = "on a disk; en-word"
+
+[[term]]
+en = "Volume"
+to = "Volym"
+note = "of sound; en-word"
+
+[[term]]
+en = "Partition"
+to = "Partition"
+note = "en-word"
+
+[[term]]
+en = "Format"
+to = "Formatera"
+
+[[term]]
+en = "Erase"
+to = "Radera"
+
+[[term]]
+en = "Mount"
+to = "Montera"
+
+[[term]]
+en = "Eject"
+to = "Mata ut"
+
+[[term]]
+en = "Storage"
+to = "Lagring"
+note = "en-word"
+
+[[term]]
+en = "Memory"
+to = "Minne"
+note = "ett-word"
+
+[[term]]
+en = "Processor"
+to = "Processor"
+note = "en-word"
+
+[[term]]
+en = "Graphics"
+to = "Grafik"
+note = "en-word"
+
+[[term]]
+en = "Process"
+to = "Process"
+note = "en-word"
+
+[[term]]
+en = "Task"
+to = "Uppgift"
+note = "en-word"
+
+[[term]]
+en = "App"
+to = "App"
+note = "en-word"
+
+[[term]]
+en = "Application"
+to = "Program"
+avoid = ["Applikation"]
+note = "ett-word"
+
+[[term]]
+en = "Service"
+to = "Tjänst"
+note = "en-word"
+
+[[term]]
+en = "Component"
+to = "Komponent"
+note = "en-word"
+
+[[term]]
+en = "Extension"
+to = "Tillägg"
+note = "ett-word"
+
+[[term]]
+en = "Browser"
+to = "Webbläsare"
+note = "en-word"
+
+[[term]]
+en = "Website"
+to = "Webbplats"
+avoid = ["Hemsida"]
+note = "en-word"
+
+[[term]]
+en = "Web page"
+to = "Webbsida"
+note = "en-word"
+
+[[term]]
+en = "Bookmark"
+to = "Bokmärke"
+note = "ett-word"
+
+[[term]]
+en = "History"
+to = "Historik"
+note = "en-word"
+
+[[term]]
+en = "Private window"
+to = "Privat fönster"
+note = "ett-word"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+avoid = ["Kaka"]
+note = "en-word"
+
+[[term]]
+en = "Reload"
+to = "Ladda om"
+avoid = ["Uppdatera"]
+
+[[term]]
+en = "Home page"
+to = "Startsida"
+note = "en-word"
+
+[[term]]
+en = "Address bar"
+to = "Adressfält"
+note = "ett-word"
+
+[[term]]
+en = "Terminal"
+to = "Terminal"
+note = "en-word"
+
+[[term]]
+en = "Command"
+to = "Kommando"
+note = "ett-word"
+
+[[term]]
+en = "Console"
+to = "Konsol"
+note = "en-word"
+
+[[term]]
+en = "Log"
+to = "Logg"
+note = "en-word"
+
+[[term]]
+en = "Error"
+to = "Fel"
+note = "ett-word"
+
+[[term]]
+en = "Warning"
+to = "Varning"
+note = "en-word"
+
+[[term]]
+en = "Crash"
+to = "Krasch"
+note = "en-word"
+
+[[term]]
+en = "Report"
+to = "Rapport"
+note = "en-word"
+
+[[term]]
+en = "Feedback"
+to = "Feedback"
+note = "en-word"
+
+[[term]]
+en = "License"
+to = "Licens"
+note = "en-word"
+
+[[term]]
+en = "Source code"
+to = "Källkod"
+note = "en-word"
+
+[[term]]
+en = "Repository"
+to = "Kodförråd"
+avoid = ["Arkiv"]
+note = "ett-word"
+
+[[term]]
+en = "Branch"
+to = "Gren"
+note = "en-word"
+
+[[term]]
+en = "Commit"
+to = "Incheckning"
+avoid = ["Commit"]
+note = "en-word"
+
+[[term]]
+en = "Merge"
+to = "Sammanfoga"
+
+[[term]]
+en = "Conflict"
+to = "Konflikt"
+note = "en-word"
+
+[[term]]
+en = "Container"
+to = "Container"
+avoid = ["Behållare"]
+note = "en-word"
+
+[[term]]
+en = "Virtual machine"
+to = "Virtuell maskin"
+note = "en-word"
+
+[[term]]
+en = "Image"
+to = "Avbild"
+note = "of a container or disk; en-word"
+
+[[term]]
+en = "Snapshot"
+to = "Ögonblicksbild"
+note = "en-word"
+
+[[term]]
+en = "Photo"
+to = "Foto"
+avoid = ["Fotografi"]
+note = "ett-word"
+
+[[term]]
+en = "Picture"
+to = "Bild"
+note = "en-word"
+
+[[term]]
+en = "Image"
+to = "Bild"
+note = "picture; en-word"
+
+[[term]]
+en = "Video"
+to = "Video"
+avoid = ["Film"]
+note = "en-word"
+
+[[term]]
+en = "Album"
+to = "Album"
+note = "ett-word"
+
+[[term]]
+en = "Camera"
+to = "Kamera"
+note = "en-word"
+
+[[term]]
+en = "Microphone"
+to = "Mikrofon"
+note = "en-word"
+
+[[term]]
+en = "Screenshot"
+to = "Skärmavbild"
+avoid = ["Skärmdump"]
+note = "en-word"
+
+[[term]]
+en = "Screen recording"
+to = "Skärminspelning"
+note = "en-word"
+
+[[term]]
+en = "Record"
+to = "Spela in"
+
+[[term]]
+en = "Recording"
+to = "Inspelning"
+note = "en-word"
+
+[[term]]
+en = "Crop"
+to = "Beskär"
+
+[[term]]
+en = "Rotate"
+to = "Rotera"
+
+[[term]]
+en = "Flip"
+to = "Vänd"
+
+[[term]]
+en = "Zoom In"
+to = "Zooma in"
+
+[[term]]
+en = "Zoom Out"
+to = "Zooma ut"
+
+[[term]]
+en = "Full Screen"
+to = "Helskärm"
+note = "en-word"
+
+[[term]]
+en = "Play"
+to = "Spela upp"
+
+[[term]]
+en = "Pause"
+to = "Pausa"
+
+[[term]]
+en = "Stop"
+to = "Stoppa"
+
+[[term]]
+en = "Mute"
+to = "Stäng av ljudet"
+avoid = ["Tysta"]
+
+[[term]]
+en = "Playlist"
+to = "Spellista"
+note = "en-word"
+
+[[term]]
+en = "Episode"
+to = "Avsnitt"
+avoid = ["Episod"]
+note = "ett-word"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+avoid = ["Podd"]
+note = "en-word"
+
+[[term]]
+en = "Audiobook"
+to = "Ljudbok"
+note = "en-word"
+
+[[term]]
+en = "Chapter"
+to = "Kapitel"
+note = "ett-word"
+
+[[term]]
+en = "Feed"
+to = "Flöde"
+avoid = ["Feed"]
+note = "ett-word"
+
+[[term]]
+en = "Article"
+to = "Artikel"
+note = "en-word"
+
+[[term]]
+en = "Book"
+to = "Bok"
+note = "en-word"
+
+[[term]]
+en = "Dictionary"
+to = "Ordbok"
+note = "en-word"
+
+[[term]]
+en = "Translation"
+to = "Översättning"
+note = "en-word"
+
+[[term]]
+en = "Calendar"
+to = "Kalender"
+note = "en-word"
+
+[[term]]
+en = "Event"
+to = "Händelse"
+note = "en-word"
+
+[[term]]
+en = "Reminder"
+to = "Påminnelse"
+note = "en-word"
+
+[[term]]
+en = "Due date"
+to = "Förfallodatum"
+note = "ett-word"
+
+[[term]]
+en = "List"
+to = "Lista"
+note = "en-word"
+
+[[term]]
+en = "Note"
+to = "Anteckning"
+note = "en-word"
+
+[[term]]
+en = "Spreadsheet"
+to = "Kalkylark"
+avoid = ["Spreadsheet"]
+note = "ett-word"
+
+[[term]]
+en = "Table"
+to = "Tabell"
+note = "en-word"
+
+[[term]]
+en = "Row"
+to = "Rad"
+note = "en-word"
+
+[[term]]
+en = "Column"
+to = "Kolumn"
+avoid = ["Spalt"]
+note = "en-word"
+
+[[term]]
+en = "Cell"
+to = "Cell"
+note = "en-word"
+
+[[term]]
+en = "Page"
+to = "Sida"
+note = "en-word"
+
+[[term]]
+en = "Print"
+to = "Skriv ut"
+
+[[term]]
+en = "Printer"
+to = "Skrivare"
+note = "en-word"
+
+[[term]]
+en = "Scanner"
+to = "Skanner"
+note = "en-word"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+note = "en-word"
+
+[[term]]
+en = "Location"
+to = "Plats"
+note = "en-word"
+
+[[term]]
+en = "Map"
+to = "Karta"
+note = "en-word"
+
+[[term]]
+en = "Directions"
+to = "Vägbeskrivning"
+note = "en-word"
+
+[[term]]
+en = "Weather"
+to = "Väder"
+note = "ett-word"
+
+[[term]]
+en = "Forecast"
+to = "Prognos"
+note = "en-word"
+
+[[term]]
+en = "Temperature"
+to = "Temperatur"
+note = "en-word"
+
+[[term]]
+en = "Language"
+to = "Språk"
+note = "ett-word"
+
+[[term]]
+en = "Region"
+to = "Region"
+note = "en-word"
+
+[[term]]
+en = "Time zone"
+to = "Tidszon"
+note = "en-word"
+
+[[term]]
+en = "Keyboard"
+to = "Tangentbord"
+note = "ett-word"
+
+[[term]]
+en = "Keyboard layout"
+to = "Tangentbordslayout"
+note = "en-word"
+
+[[term]]
+en = "Input method"
+to = "Inmatningsmetod"
+note = "en-word"
+
+[[term]]
+en = "Mouse"
+to = "Mus"
+note = "en-word"
+
+[[term]]
+en = "Trackpad"
+to = "Styrplatta"
+avoid = ["Pekplatta"]
+note = "en-word"
+
+[[term]]
+en = "Pointer"
+to = "Pekare"
+avoid = ["Markör"]
+note = "en-word"
+
+[[term]]
+en = "Scroll"
+to = "Rulla"
+avoid = ["Scrolla"]
+
+[[term]]
+en = "Scroll bar"
+to = "Rullningslist"
+note = "en-word"
+
+[[term]]
+en = "Click"
+to = "Klicka"
+
+[[term]]
+en = "Double-click"
+to = "Dubbelklicka"
+
+[[term]]
+en = "Drag"
+to = "Dra"
+
+[[term]]
+en = "Drop"
+to = "Släpp"
+
+[[term]]
+en = "Accessibility"
+to = "Hjälpmedel"
+avoid = ["Tillgänglighet"]
+
+[[term]]
+en = "Contrast"
+to = "Kontrast"
+note = "en-word"
+
+[[term]]
+en = "Dark"
+to = "Mörk"
+
+[[term]]
+en = "Light"
+to = "Ljus"
+
+[[term]]
+en = "Automatic"
+to = "Automatiskt"
+
+[[term]]
+en = "On"
+to = "På"
+
+[[term]]
+en = "Off"
+to = "Av"
+
+[[term]]
+en = "Enabled"
+to = "Aktiverad"
+
+[[term]]
+en = "Disabled"
+to = "Inaktiverad"
+avoid = ["Avaktiverad"]
+
+[[term]]
+en = "None"
+to = "Ingen"
+
+[[term]]
+en = "All"
+to = "Alla"
+
+[[term]]
+en = "Other"
+to = "Övrigt"
+
+[[term]]
+en = "Unknown"
+to = "Okänd"
+
+[[term]]
+en = "Untitled"
+to = "Namnlös"
+avoid = ["Utan titel"]
+
+[[term]]
+en = "Loading…"
+to = "Läser in …"
+avoid = ["Laddar …"]
+
+[[term]]
+en = "Waiting…"
+to = "Väntar …"
+
+[[term]]
+en = "Progress"
+to = "Förlopp"
+avoid = ["Framsteg"]
+note = "ett-word"
+
+[[term]]
+en = "Agent"
+to = "Agent"
+note = "en-word"
+
+[[term]]
+en = "Assistant"
+to = "Assistent"
+note = "en-word"
+
+[[term]]
+en = "Model"
+to = "Modell"
+note = "en-word"
+
+[[term]]
+en = "Prompt"
+to = "Prompt"
+avoid = ["Uppmaning"]
+note = "en-word"
+
+[[term]]
+en = "Provider"
+to = "Leverantör"
+note = "en-word"
+
+[[term]]
+en = "API key"
+to = "API-nyckel"
+note = "en-word"
+
+[[term]]
+en = "Plug-in"
+to = "Insticksmodul"
+avoid = ["Plugin"]
+note = "en-word"
+
+[[term]]
+en = "Pin"
+to = "Fäst"
+
+[[term]]
+en = "Archive"
+to = "Arkiv"
+note = "ett-word"
+
+[[term]]
+en = "Extract"
+to = "Packa upp"
+avoid = ["Extrahera"]
+
+[[term]]
+en = "Compress"
+to = "Komprimera"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+note = "en-word"
+
+[[term]]
+en = "Seed"
+to = "Seeda"
+
+[[term]]
+en = "Peer"
+to = "Motpart"
+avoid = ["Jämlike"]
+note = "en-word"
+
+[[term]]
+en = "Shelf"
+to = "Hylla"
+note = "en-word"
+
+[[term]]
+en = "Workspace"
+to = "Arbetsyta"
+note = "en-word"
+
+[[term]]
+en = "Gallery"
+to = "Galleri"
+note = "ett-word"
+
+[[term]]
+en = "Draft"
+to = "Utkast"
+note = "ett-word"
+
+[[term]]
+en = "Template"
+to = "Mall"
+note = "en-word"
+
+[[term]]
+en = "Glossary"
+to = "Ordlista"
+note = "en-word"
+
+[[term]]
+en = "String"
+to = "Sträng"
+note = "en-word"
+
+[[term]]
+en = "Fuzzy"
+to = "Oklar"
+avoid = ["Luddig"]

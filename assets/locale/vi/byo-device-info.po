@@ -1,0 +1,1113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "Lưu báo cáo…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "Lưu báo cáo kèm tên, địa chỉ và số sê-ri…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "Sao chép phần này"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "Phần trước"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "Phần tiếp theo"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "Thông tin thiết bị"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "Kết quả tìm kiếm"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} kết quả"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "Các phần"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "Đang thu thập thông tin…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "Không có thông tin"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "Máy tính này"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "Phần mềm hỗ trợ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "Máy ảo"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "Máy tính xách tay"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "Máy tính bảng"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "Máy tính tất cả trong một"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "Máy chủ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Máy tính để bàn"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "Máy tính bo mạch đơn"
+
+#. The model of a computer or a part, such as a product name
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "Kiểu máy"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "Bộ xử lý"
+
+#. The graphics card of the computer
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "Đồ họa"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "Bo mạch chủ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "Firmware"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "Số sê-ri"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "Hệ thống"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "Hệ điều hành"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "Nhân"
+
+#. How long the computer has been running since it was started
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "Thời gian từ khi khởi động"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "Họ {family}, mẫu {model}, phiên bản {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "Nhà sản xuất"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "Kiến trúc"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "Vi mã"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "Bộ xử lý"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "Số nhân"
+
+#. How many things a processor can do at once
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "Luồng"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "Tần số tối đa"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "Tần số tối thiểu"
+
+#. What decides how fast the processor runs (Linux cpufreq)
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "Trình điều tiết"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "Tính năng"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "Được hỗ trợ"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "Dữ liệu L{level}"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "Lệnh L{level}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "Bộ nhớ đệm"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "Tệp trong bộ nhớ đệm"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "Đang chờ ghi"
+
+#. Memory that several programs use together
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "Dùng chung"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "memory"
+msgid "Installed"
+msgstr "Đã lắp"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "Mô-đun {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "Tốc độ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "Mã linh kiện"
+
+#. Software for hardware, not a person
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "Trình điều khiển"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "Phiên bản trình điều khiển"
+
+#. The share that is used, in percent
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgctxt "usage"
+msgid "In use"
+msgstr "Đang sử dụng"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "Bộ nhớ đang dùng"
+
+#. What connects the hardware in a computer
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "Bus"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "Màn hình tích hợp"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} inch ({width} × {height} cm)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "Độ phân giải gốc"
+
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "Ngày sản xuất"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "Kết nối với"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Hệ thống"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "Thư mục chính"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "Khởi động"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "Thẻ nhớ"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "Ổ đĩa quang"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "Đĩa ảo"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "Đĩa tháo lắp được"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "Đĩa cứng"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "Phân vùng {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. A kind of network connection
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "Cầu nối"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN hoặc máy ảo"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "Ảo"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "Địa chỉ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "Bộ định tuyến"
+
+#. How strong the Wi-Fi signal is
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "Tín hiệu"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "Đã nhận"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "Địa chỉ MAC"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "Máy chủ DNS"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "Bộ điều hợp {name}"
+
+#. A network interface, such as eth0
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "Giao diện mạng"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "Chip"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "Thiết bị không xác định"
+
+#. Electrical power, such as in watts
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "Công suất"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "Phiên bản USB"
+
+#. Where a USB device is plugged in
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "Cổng"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "Nhà sản xuất card"
+
+#: apps/device-info/src/linux.rs
+msgctxt "connection"
+msgid "Link"
+msgstr "Liên kết"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "Bàn di chuột"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "Màn hình cảm ứng"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "Tay cầm chơi game"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "Chuột"
+
+#. An input device with a few buttons, such as the power button
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "Nút"
+
+#. How a device is connected
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "Tích hợp"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "Tích hợp (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "Tích hợp (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "Kết nối"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "Nguồn điện ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "Đã cắm điện, không sạc"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "Đang sạc"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "Đang dùng pin"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "Đầy"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "Pin ({name})"
+
+#. How full a battery is
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "Mức pin"
+
+#. Whether a disk works as it should
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "Tình trạng"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "Dung lượng khi sạc đầy"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "Số chu kỳ sạc"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "Điện áp"
+
+#. The chemistry of a battery, such as lithium-ion
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "Công nghệ"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "Nhiệt độ {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} vòng/phút"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "Quạt {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "Công suất {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "Điện áp {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "Dòng điện {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "Nhiệt độ"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "Bản dựng kernel"
+
+#. How many software packages are installed
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "Gói"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "Bộ xử lý ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "Đồ họa ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "Đĩa ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "Bo mạch chủ ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} byte"
+
+#. How busy the processor is
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "Hoạt động"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "Tải trung bình (1, 5, 15 phút)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "Mức sử dụng nhân"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "Nhân {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "Mức sử dụng"
+
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "Đang sử dụng"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "Còn trống"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "Swap đang dùng"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "Tháo lắp được, chỉ đọc"
+
+#. About a disk, such as a USB stick
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "Tháo lắp được"
+
+#. About a disk
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "Chỉ đọc"
+
+#: apps/device-info/src/live.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "Định dạng"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "Điểm gắn kết"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "Mã nhận dạng mẫu máy"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "Số hiệu mẫu máy"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "UUID phần cứng"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "Hiệu năng"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "Tiết kiệm điện"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "Cấp {number}"
+
+#. How fast the processor runs
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "Tần số"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "Nhân {name}"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "Lệnh L1"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "Dữ liệu L1"
+
+#. A memory module
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "Mô-đun"
+
+#. Apple’s software for graphics. Don’t translate it
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "Bật, màn hình chính"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+#. A label before the size that everything looks like, such as 1440 × 900
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "Điều chỉnh tỷ lệ thành"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "Đĩa"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "Gắn trong"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Gắn ngoài"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "Vị trí"
+
+#. The channel of a Wi-Fi network
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "Kênh"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "Tín hiệu và nhiễu"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "Bảo mật"
+
+#. The Bluetooth hardware of the computer
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "Bộ điều hợp"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "Chip"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "trái {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "phải {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "hộp {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "Đầu ra và đầu vào"
+
+#. For sound, such as loudspeakers
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "Đầu ra"
+
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "Đầu vào"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "Mặc định cho"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "Kênh đầu ra"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "Kênh đầu vào"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "Tần số lấy mẫu"
+
+#. Where a card is plugged in
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "Khe cắm"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "Tốc độ liên kết"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "Độ rộng liên kết"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "Chuột hoặc bàn di chuột"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "Cảm ứng hoặc bút"
+
+#. How worn the battery is
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "Tình trạng"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "Bộ nguồn"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "Đĩa khởi động"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "Bảo vệ tính toàn vẹn của hệ thống"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "Người dùng"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, còn {time}"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "Đang thu thập thông tin về máy tính này"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "Lưu báo cáo"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "Không thể lưu báo cáo"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "Tổng quan"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "Màn hình"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "Thiết bị đầu vào"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "Cảm biến"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "Phần mềm"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used}/{total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ngày"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} giờ"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} phút"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "Chưa đến một phút"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "Thông tin thiết bị, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "Phiên bản {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (Khuyên dùng)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "Tỷ lệ"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "Đã tắt tiếng"
+
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Đang dùng"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "Âm lượng"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Kết nối Wi-Fi"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "Kết nối Ethernet"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "Kết nối VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "Kết nối {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "Cường độ tín hiệu"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "Đã mã hóa"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "Trạng thái hiện tại"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "Thời gian đến khi đầy"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "Thời gian còn lại"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "Tiết kiệm điện"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Cân bằng"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "Hiệu năng cao"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "Chế độ nguồn điện"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "Thành phần của môi trường làm việc"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "Không phản hồi"
+
+#. The state of a program
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "Đang chạy"
+
+#~ msgid "Installed"
+#~ msgstr "Đã cài đặt"
+
+#~ msgid "Link"
+#~ msgstr "Liên kết"
+
+#~ msgid "Received"
+#~ msgstr "Đã nhận"
+
+#~ msgid "Sent"
+#~ msgstr "Đã gửi"
+
+#~ msgid "Format"
+#~ msgstr "Định dạng"

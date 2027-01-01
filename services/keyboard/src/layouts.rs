@@ -235,10 +235,10 @@ pub fn others(id: &str) -> Vec<(&'static str, String)> {
             return None;
         }
         let whose = match *other {
-            "qwerty" => "US",
-            "qwertz" => "German",
-            "azerty" => "French",
-            _ => "",
+            "qwerty" => "US".to_owned(),
+            "qwertz" => byo_kit::language::shown("de"),
+            "azerty" => byo_kit::language::shown("fr"),
+            _ => String::new(),
         };
         let is_same = usual_name(id) == Some(*name) && !whose.is_empty();
         let name = match is_same {

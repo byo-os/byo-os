@@ -7,6 +7,7 @@ use tiny_skia::{LineCap, LineJoin, Path, PathBuilder, Stroke};
 use crate::pixels::{Area, Color};
 use crate::raster::{self, Cover};
 use crate::sheet::Sheet;
+use byo_kit::tr_later;
 
 /// How large round corners are, in pixels
 const CORNER: f64 = 12.0;
@@ -37,9 +38,11 @@ pub enum Fill {
 
 impl Fill {
     pub const ALL: [(Self, &'static str, &'static str); 3] = [
-        (Self::Outline, "outline", "Outline"),
-        (Self::Both, "both", "Filled with Outline"),
-        (Self::Inside, "inside", "Filled"),
+        // Translators: Only the edge of a shape is drawn. A noun
+        (Self::Outline, "outline", tr_later!("Outline")),
+        (Self::Both, "both", tr_later!("Filled with Outline")),
+        // Translators: Shapes are filled and have no outline
+        (Self::Inside, "inside", tr_later!("Filled")),
     ];
 }
 

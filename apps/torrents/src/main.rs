@@ -29,6 +29,7 @@ use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::task::Task;
 use byo_kit::{context, folders, routes, share, uri};
+use byo_kit::{tr, trn};
 
 use crate::engine::{Place, Said, Wish};
 use crate::model::{Details, Filter, State, Torrent};
@@ -172,7 +173,14 @@ impl App {
             em.observe_many(&["opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(options::DOMAIN, APP, "Torrents", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            options::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Torrents"),
+            &settings::CARDS,
+        );
+        byo_kit::formats::observe(&out);
         settings.start(&out);
         let mut installer = Installer::new(&engine::COMPONENT, APP);
         installer.can_copy = true;
@@ -421,7 +429,10 @@ impl App {
             Said::Added { hash, name, is_new } => {
                 self.adding = self.adding.saturating_sub(1);
                 if !is_new {
-                    self.problem = format!("“{}” is already in the list.", names::shown(&name));
+                    self.problem = tr!(
+                        "“{name}” is already in the list.",
+                        name = names::shown(&name)
+                    );
                 }
                 self.filter = Filter::All;
                 self.text.clear();
@@ -432,7 +443,7 @@ impl App {
             Said::Error(why) => {
                 self.adding = 0;
                 if !self.is_open {
-                    self.tell("Torrent error", &why);
+                    self.tell(tr!("Torrent error"), &why);
                 }
                 self.problem = why;
             }
@@ -443,7 +454,7 @@ impl App {
 
     fn tell(&self, title: &str, body: &str) {
         let note = [
-            val("app", "Torrents"),
+            val("app", tr!("Torrents")),
             val("app-id", APP),
             val("summary", title),
             val("body", body),
@@ -465,15 +476,15 @@ impl App {
         for torrent in new.iter().filter(|_| self.options.notifies) {
             let hash = &torrent.hash;
             let note = [
-                val("app", "Torrents"),
+                val("app", tr!("Torrents")),
                 val("app-id", APP),
-                val("summary", "Downloaded"),
+                val("summary", tr!("Downloaded")),
                 val("body", names::shown(&torrent.name)),
                 flag("default"),
             ];
             self.page(|page| {
                 page.put_with("notification", &format!("done-{hash}"), &note, |page| {
-                    let label = [val("label", "Show in Files")];
+                    let label = [val("label", tr!("Show in Files"))];
                     page.put("action", &format!("show-{hash}"), &label);
                 });
             });
@@ -505,10 +516,7 @@ impl App {
             };
             let status = match (&*torrent.error, is_paused) {
                 ("", true) => String::new(),
-                ("", false) => match torrent.sending {
-                    1 => "From 1 peer".to_owned(),
-                    count => format!("From {count} peers"),
-                },
+                ("", false) => trn!("From {count} peer", "From {count} peers", torrent.sending),
                 (error, _) => error.to_owned(),
             };
             let mut props = vec![
@@ -545,7 +553,7 @@ impl App {
 
     fn add(&mut self, new: New) {
         if self.asks.len() >= MOST_ASKS {
-            return self.complain("Too many torrents are being added at once.".to_owned());
+            return self.complain(tr!("Too many torrents are being added at once.").to_owned());
         }
         self.asks.push_back(Ask {
             new,
@@ -573,7 +581,7 @@ impl App {
         } else if let Some(new) = source::from_magnet(address) {
             self.add(new);
         } else {
-            self.complain("This isn’t a magnet link.".to_owned());
+            self.complain(tr!("This isn’t a magnet link.").to_owned());
         }
     }
 
@@ -700,8 +708,11 @@ impl App {
     fn ask_for_files(&mut self) {
         let props = [
             val("mode", "open"),
-            val("title", "Open Torrents"),
-            val("filters", "Torrents:*.torrent;All files:*"),
+            val("title", tr!("Open Torrents")),
+            val(
+                "filters",
+                format!("{}:*.torrent;{}:*", tr!("Torrents"), tr!("All files")),
+            ),
             flag("multiple"),
             val("parent", "w"),
         ];
@@ -711,7 +722,7 @@ impl App {
     fn ask_for_folder(&mut self, id: &str, now: &Path) {
         let props = [
             val("mode", "folder"),
-            val("title", "Choose Folder"),
+            val("title", tr!("Choose Folder")),
             val("folder", now.to_string_lossy()),
             val("parent", "sheet"),
         ];
@@ -960,15 +971,19 @@ impl App {
                 let items = [
                     (
                         "toggle",
-                        if one.is_active() { "Pause" } else { "Resume" },
+                        if one.is_active() {
+                            tr!("Pause")
+                        } else {
+                            tr!("Resume")
+                        },
                         true,
                     ),
                     ("-", "", true),
-                    ("open", "Open", one.is_done() && self.opener.is_some()),
-                    ("show", "Show in Files", true),
+                    ("open", tr!("Open"), one.is_done() && self.opener.is_some()),
+                    ("show", tr!("Show in Files"), true),
                     ("share", share::LABEL, true),
                     ("-", "", true),
-                    ("remove", "Remove…", true),
+                    ("remove", tr!("Remove…"), true),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
             }
@@ -1105,7 +1120,7 @@ impl App {
     fn responded(&mut self, seq: u64, props: &[Prop]) {
         let Some(drag) = self.dropping.remove(&seq) else {
             if let Some(error) = get(props, "error") {
-                self.complain(format!("Couldn’t open the file: {error}"));
+                self.complain(tr!("Couldn’t open the file: {error}", error));
             }
             return;
         };
@@ -1172,7 +1187,12 @@ fn main() {
             }
         }
         match inputs.recv_timeout(wait) {
-            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| app.command(c)),
+            Ok(Input::Commands(commands)) => {
+                if byo_kit::formats::is_new(&commands) {
+                    app.draw();
+                }
+                commands.into_iter().for_each(|c| app.command(c));
+            }
             Ok(Input::Said(said)) => app.said(said),
             Ok(Input::Component(news)) => app.heard(news),
             Ok(Input::Gone) => app.end(),

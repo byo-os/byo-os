@@ -1,0 +1,986 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "מותר"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "לא הוגדר לכך שרת בהגדרות"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "בקבלת הוראות הגעה…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "דבר לא נשלח"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, שרת שמופעל על ידי OpenStreetMap Foundation"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, שרת שמופעל על ידי FOSSGIS, עמותת OpenStreetMap גרמנית. השרת מתעד בקשות"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "לחפש באינטרנט?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "לקבל הוראות הגעה מהאינטרנט?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "הטקסט ״{text}״ נשלח אל {server}. דבר לא יישלח עד שתסכימו."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "הטקסט ״{text}״ והאזור המשוער במפה שאתם צופים בו נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "המיקום המדויק הזה נשלח אל {server}. דבר לא יישלח עד שתסכימו."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "נקודת המוצא והיעד המדויקים נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "המיקום המדויק של מקום אחד נשלח אל {server}. דבר לא יישלח עד שתסכימו."
+msgstr[1] "המיקומים המדויקים של שני המקומות נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
+msgstr[2] "המיקומים המדויקים של כל {count} המקומות נשלחים אל {server}. דבר לא יישלח עד שתסכימו."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "אם תסכימו, גם חיפושים הבאים יישלחו לשרת הזה, וכן המיקום המדויק עבור ״מה יש כאן?״. כל בקשה כוללת את השפות שלכם, האזור במפה במעלות שלמות, שם היישום הזה וכתובת ה-IP של המחשב שלכם. דבר לא נשלח בזמן ההקלדה."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "אם תסכימו, גם המקומות של הוראות הגעה הבאות יישלחו לשרת הזה. כל בקשה כוללת את אופן הנסיעה שלכם, שם היישום הזה וכתובת ה-IP של המחשב שלכם. שמות המקומות לא נשלחים."
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "חיפוש"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "קבלת הוראות הגעה"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "הוספה למועדפים"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "ניקוי המקומות האחרונים"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "העתקת הקישור"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "העתקת הקואורדינטות"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "הצגת העולם כולו"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "הטיה רבה יותר"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "הטיה מועטה יותר"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "איפוס הסיבוב וההטיה"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "סגנון המפה"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "נקודות עניין"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "מפה כהה"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "מבנים"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "תוויות"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "היפוך המסלול"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "הוספת עצירה"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "התחלת הניווט"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "השלב הבא"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "השלב הקודם"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "המיקום הנוכחי"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "רגיל"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "מינימלי"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "קלאסי"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "מעטות"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "אוטומטי"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "מפות"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "סרגל הצד"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "מועדף"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "הוראות הגעה"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "חיפוש מקום או כתובת"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "המקומות המועדפים שלכם מופיעים כאן"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "מקומות שחיפשתם מופיעים כאן"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "אחרונים"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "הסרה מהמועדפים"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "מוצא"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "יעד"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "עצירה"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "דרך {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "הוראות הגעה מאת OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "דיווח על בעיה במפה"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "התחלה"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "עכשיו"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "בעוד {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "אחרי {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "הבא: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "שלב {number} מתוך {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "הבא"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "חישוב מסלול חדש מכאן"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "סיום הניווט"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "מצפן"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "מה יש כאן?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "הוראות הגעה מכאן"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "הוספת עצירה כאן"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "הוראות הגעה לכאן"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "המיקום שלכם לא זמין. השתמשו ב״הבא״ וב״חזרה״ כדי לעבור בין השלבים."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "המיקום שלכם משוער בלבד"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "סטיתם מהמסלול"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "השרת שלח תגובה לא תקינה"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "לא ניתן לשמור את המקומות שלכם"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} רגל"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} מ׳"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} מייל"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} ק״מ"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} דק׳"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} שע׳"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} שע׳ ו-{minutes} דק׳"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "לא ניתן ליצור קשר עם שרת המפות"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "שרת המפות עמוס"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "שרת המפות סירב לתת גישה ליישום הזה"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "המיקום שלכם לא זמין ליישום הזה במערכת הזו"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "לא ניתן לקבוע את המיקום שלכם"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "היישום הזה אינו מורשה להשתמש במיקום שלכם"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "לאיתור המיקום שלכם נדרש GeoClue, שאינו מותקן או אינו פועל"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "המפה הרגילה לא זמינה, ולכן מוצגת המפה הקלאסית"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "לאחר מכן {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "באיתור המיקום שלכם…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "שינוי גודל החלונית"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "לא ניתן לשלוח את הבקשה"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "קילומטרים"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "מיילים"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "הזזת המפה"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "הגדלה והקטנה"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "לשאול קודם"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "מפה"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "סגנון המפה"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap יכול לראות באילו מקומות אתם צופים. בסגנון ״קלאסי״, OpenStreetMap Foundation יכולה לראות אותם."
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "מפה כהה"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "נקודות עניין"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "״מעטות״ מציג תחנות, בתי חולים ואתרי תיירות"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "מוצג ברמת הגדלה גבוהה"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "מרחקים"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "גלגל הגלילה"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "גלילה עם Ctrl תמיד מגדילה או מקטינה"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "גודל המטמון"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "מקומות שכבר צפיתם בהם נטענים מהר יותר"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "חיפוש מקוון"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "שולח את החיפושים שלכם לשרת"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "הוראות הגעה מקוונות"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "שולח מיקומים מדויקים לשרת"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "נמל תעופה"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "מנחת"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "תחנה"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "תחנת אוטובוס מרכזית"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "מעבורת"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "בית חולים"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "מוזיאון"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "טירה"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "אנדרטה"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "אתר תיירות"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "נקודת תצפית"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "אצטדיון"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "תיאטרון"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "הר"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "תחנת אוטובוס"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "תחנת רכבת קלה"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "ספרייה"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "מבנה ממשלתי"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "בית תפילה"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "בית ספר"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "משטרה"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "תחנת כיבוי אש"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "בית מרקחת"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "רופא"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "בית קולנוע"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "גלריה לאומנות"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "מלון"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "מסעדה"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "בית קפה"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "בר"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "מכולת"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "חנות"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "סניף דואר"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "בנק"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "תחנת דלק"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "חניה"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "ספורט"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "שחייה"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "גן שעשועים"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "נסיעה ברכב"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "רכיבה על אופניים"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "הליכה"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction} לכיוון {places}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "הגעה לעצירה {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "הגעתם ליעד"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "הגעתם ליעד, הוא בצד שמאל"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "הגעתם ליעד, הוא בצד ימין"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "עלו על המעבורת"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "עלו על המעבורת ״{road}״"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "רדו מהמעבורת"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "רדו מהמעבורת אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "רדו מהאופניים ולכו איתם"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "רדו מהאופניים ולכו איתם ב-{road}"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "בצעו פניית פרסה"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "בצעו פניית פרסה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "המשיכו ישר"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "המשיכו ישר ב-{road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "פנו קלות שמאלה"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "פנו קלות שמאלה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "פנו קלות ימינה"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "פנו קלות ימינה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "פנו בחדות שמאלה"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "פנו בחדות שמאלה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "פנו בחדות ימינה"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "פנו בחדות ימינה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "פנו שמאלה"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "פנו שמאלה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "פנו ימינה"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "פנו ימינה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "התחילו ב-{road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "בכיכר"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "בכיכר {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "בכיכר, צאו ביציאה {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "בכיכר, צאו ביציאה {exit} אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "בכיכר {name}, צאו ביציאה {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "בכיכר {name}, צאו ביציאה {exit} אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "צאו מהכיכר"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "צאו מהכיכר אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "בכיכר, פנו שמאלה"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "בכיכר, פנו שמאלה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "בכיכר, פנו ימינה"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "בכיכר, פנו ימינה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "בכיכר, בצעו פניית פרסה"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "בכיכר, בצעו פניית פרסה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "בכיכר, המשיכו ישר"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "בכיכר, המשיכו ישר אל {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "השתלבו בתנועה"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "השתלבו ב-{road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "עלו על המחלף"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "עלו על המחלף אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "צאו ביציאה"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "צאו ביציאה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "צאו ביציאה {number}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "צאו ביציאה {number} אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "היצמדו לשמאל"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "היצמדו לשמאל אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "היצמדו לימין"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "היצמדו לימין אל {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "המשיכו"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "המשיכו ב-{road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "בסוף הדרך, פנו שמאלה"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "בסוף הדרך, פנו שמאלה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "בסוף הדרך, פנו ימינה"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "בסוף הדרך, פנו ימינה אל {road}"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "לא נמצא מסלול"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "המסלול ארוך מדי עבור השרת"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "כתובת השרת אינה מוצפנת"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "לא ניתן ליצור קשר עם השרת"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "השרת כבר לא נמצא בכתובת הזו"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "השרת סירב לתת גישה ליישום הזה"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "השרת עמוס. נסו שוב מאוחר יותר."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "השרת דיווח על שגיאה ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "רגיל"
+
+#~ msgid "From"
+#~ msgstr "מוצא"
+
+#~ msgid "Zoom"
+#~ msgstr "הגדלה והקטנה"
+
+#~ msgid "Library"
+#~ msgstr "ספרייה"
+
+#~ msgid "Quiet"
+#~ msgstr "שקט"
+
+#~ msgid "To"
+#~ msgstr "אל"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap יכול לראות באילו מקומות אתם צופים. בסגנון ״קלאסי״, OpenStreetMap Foundation יכולה לראות זאת"
+
+#~ msgid "Merge"
+#~ msgstr "מיזוג"

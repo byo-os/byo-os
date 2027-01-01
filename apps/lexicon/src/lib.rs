@@ -15,6 +15,7 @@ use byo_kit::dictionary::{self, Article, Installed, word_of};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 use byo_kit::{component, form, routes, share};
 
 use downloads::{Downloads, Said};
@@ -107,6 +108,7 @@ struct Lexicon {
 
 impl Lexicon {
     fn new(out: SharedOut, languages: Vec<String>) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe("dictionary")?;
             em.upsert("app", "main", &[val("app-id", APP)])
@@ -248,7 +250,8 @@ impl Lexicon {
         let error = get(props, "error");
         match asked {
             Asked::Remove(name) => {
-                self.trouble = error.map(|e| format!("Couldn’t remove “{name}”: {e}"));
+                self.trouble =
+                    error.map(|e| tr!("Couldn’t remove “{name}”: {error}", name, error = e));
                 if error.is_none() {
                     // Settings shows it, too.
                     self.page(|page| page.message("look", component::SERVICE, &[]));
@@ -587,6 +590,10 @@ impl Lexicon {
 
     /// Returns whether to go on.
     fn command(&mut self, command: Command) -> bool {
+        if byo_kit::formats::is_new(std::slice::from_ref(&command)) {
+            self.draw();
+            return true;
+        }
         match command {
             Command::Event {
                 kind,

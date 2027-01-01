@@ -4,6 +4,7 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
+use byo_kit::tr;
 use byo_kit::trash;
 
 use crate::wave::Selection;
@@ -50,12 +51,12 @@ impl History {
 
     pub fn label(&self, name: &str) -> &'static str {
         match (name, self.undo.last(), self.redo.last()) {
-            ("undo", Some(Step::Deleted { .. }), _) => "Undo Move to Trash",
-            ("undo", Some(Step::Trimmed { .. }), _) => "Undo Trim",
-            ("undo", None, _) => "Undo",
-            (_, _, Some(Step::Deleted { .. })) => "Redo Move to Trash",
-            (_, _, Some(Step::Trimmed { .. })) => "Redo Trim",
-            _ => "Redo",
+            ("undo", Some(Step::Deleted { .. }), _) => tr!("Undo Move to Trash"),
+            ("undo", Some(Step::Trimmed { .. }), _) => tr!("Undo Trim"),
+            ("undo", None, _) => tr!("Undo"),
+            (_, _, Some(Step::Deleted { .. })) => tr!("Redo Move to Trash"),
+            (_, _, Some(Step::Trimmed { .. })) => tr!("Redo Trim"),
+            _ => tr!("Redo"),
         }
     }
 
@@ -92,7 +93,7 @@ fn set_date(path: &Path, date: std::time::SystemTime) -> io::Result<()> {
 /// Why something can't be put back, for people
 fn why(e: &io::Error) -> String {
     match e.kind() {
-        io::ErrorKind::NotFound => "It’s no longer in the trash.".to_owned(),
+        io::ErrorKind::NotFound => tr!("It’s no longer in the trash.").to_owned(),
         _ => e.to_string(),
     }
 }
@@ -136,7 +137,11 @@ impl App {
         let folder = to.parent().map_or(Ok(()), std::fs::create_dir_all);
         if let Err(e) = folder.and_then(|()| take_back(&from, &to)) {
             let title = to.file_stem().unwrap_or_default().to_string_lossy();
-            self.problem = format!("Couldn’t restore “{title}”. {}", why(&e));
+            self.problem = tr!(
+                "Couldn’t restore “{name}”. {error}",
+                name = title,
+                error = why(&e)
+            );
             return;
         }
         self.problem.clear();

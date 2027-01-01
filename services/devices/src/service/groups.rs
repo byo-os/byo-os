@@ -9,6 +9,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::get;
+use byo_kit::tr;
 use byo_link::account::{Device, Log};
 use byo_link::channel::Peer;
 use byo_link::grants::{Answer, Kind, Role, Who};
@@ -432,8 +433,8 @@ impl Service {
         if was_agreed {
             self.notify_about(
                 &super::questions::settings("account"),
-                "This device wasn’t set up for a child",
-                "The family didn’t answer. Try it again.",
+                tr!("This device wasn’t set up for a child"),
+                tr!("The family didn’t answer. Try it again."),
             );
         }
     }
@@ -441,8 +442,8 @@ impl Service {
     /// Not a child any more, so the pieces that the adults have shouldn't open anything.
     fn grown_up(&mut self, state: &State) {
         self.notify(
-            "You’re no longer a child in your family",
-            "The account is yours alone now.",
+            tr!("You’re no longer a child in your family"),
+            tr!("The account is yours alone now."),
         );
         if self.is_child() || !self.is_first() {
             return;
@@ -615,20 +616,20 @@ impl Service {
             if old != Some(invited.invite) && !self.kept.declined.contains(&invited.invite) {
                 let by = self
                     .name_of_person(&invited.by)
-                    .unwrap_or_else(|| "Someone".into());
+                    .unwrap_or_else(|| tr!("Someone").into());
                 let title = match (is_there(account), invited.role) {
-                    (true, _) => format!("“{by}” wants to change your role in “{name}”"),
-                    (false, _) => format!("“{by}” has invited you to “{name}”"),
+                    (true, _) => tr!("“{by}” wants to change your role in “{name}”", by, name),
+                    (false, _) => tr!("“{by}” has invited you to “{name}”", by, name),
                 };
                 let place = super::questions::settings("people");
-                self.notify_about(&place, &title, "Accept or decline it.");
+                self.notify_about(&place, &title, tr!("Accept or decline it."));
             }
         }
         let Some(before) = before else {
             return;
         };
         if before.members.contains_key(account) && !is_there(account) && !is_here {
-            self.notify(&format!("You’re no longer in “{name}”"), "");
+            self.notify(&tr!("You’re no longer in “{name}”", name), "");
         }
         if state.is_adult(account) {
             for question in state
@@ -638,18 +639,20 @@ impl Service {
             {
                 let child = self
                     .name_of_person(&question.child)
-                    .unwrap_or_else(|| "A child".into());
+                    .unwrap_or_else(|| tr!("A child").into());
                 let about = plain_name(&question.name);
                 let title = match question.rule {
-                    Rule::Contacts => format!("“{child}” wants to connect with “{about}”"),
-                    Rule::Groups => format!("“{child}” wants to join “{about}”"),
-                    Rule::Leave => format!("“{child}” wants to leave “{name}”"),
+                    Rule::Contacts => {
+                        tr!("“{child}” wants to connect with “{about}”", child, about)
+                    }
+                    Rule::Groups => tr!("“{child}” wants to join “{about}”", child, about),
+                    Rule::Leave => tr!("“{child}” wants to leave “{name}”", child, name),
                     Rule::Screen | Rule::Control | Rule::Send => {
-                        format!("“{child}” has asked for something")
+                        tr!("“{child}” has asked for something", child)
                     }
                 };
                 let place = super::questions::settings("family");
-                self.notify_about(&place, &title, "Allow or refuse it.");
+                self.notify_about(&place, &title, tr!("Allow or refuse it."));
             }
         }
         if state.role(account) == Some(Role::Child) {
@@ -664,10 +667,17 @@ impl Service {
                 let what = about_id(about).and_then(|a| self.kept.child_names.get(&a).cloned());
                 let what = what.unwrap_or_else(|| name.clone());
                 let title = match is_allowed {
-                    true => format!("An adult has allowed what you asked for: “{what}”"),
-                    false => format!("An adult hasn’t allowed what you asked for: “{what}”"),
+                    true => tr!("An adult has allowed what you asked for: “{what}”", what),
+                    false => tr!("An adult hasn’t allowed what you asked for: “{what}”", what),
                 };
-                self.notify(&title, if *is_allowed { "Try it again now." } else { "" });
+                self.notify(
+                    &title,
+                    if *is_allowed {
+                        tr!("Try it again now.")
+                    } else {
+                        ""
+                    },
+                );
             }
         }
     }
@@ -1264,49 +1274,60 @@ impl Service {
         if kind == "limit" {
             let child = self.name_of_person(&self.child(props)?)?;
             return Some((
-                format!("Change the limits for “{child}”?"),
-                "They apply in all families in which you’re both.",
-                "Change",
+                tr!("Change the limits for “{child}”?", child),
+                tr!("They apply in all families in which you’re both."),
+                tr!("Change"),
             ));
         }
         let id = self.group_id(props)?;
         let group = &self.groups.all.get(&id)?.state().name;
         if kind == "join-group" {
             return Some((
-                format!("Join “{group}” as a child?"),
-                "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account.",
-                "Join",
+                tr!("Join “{group}” as a child?", group),
+                tr!(
+                    "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+                ),
+                // Translators: The button to become a member of a group
+                tr!("Join"),
             ));
         }
         let person = self.name_of_person(&self.person(props)?)?;
         if kind == "remove-member" {
             return Some((
-                format!("Remove “{person}” from “{group}”?"),
-                "They lose what the group can use on the devices of its members.",
-                "Remove",
+                tr!("Remove “{person}” from “{group}”?", person, group),
+                tr!("They lose what the group can use on the devices of its members."),
+                tr!("Remove"),
             ));
         }
-        let (role, text) = match get(props, "role").and_then(Role::parse)? {
+        let (title, text) = match get(props, "role").and_then(Role::parse)? {
             Role::Organizer => (
-                "an organizer",
-                "Organizers can invite and remove everyone, and change their roles.",
+                tr!("Make “{person}” an organizer in “{group}”?", person, group),
+                tr!("Organizers can invite and remove everyone, and change their roles."),
             ),
             Role::Administrator => (
-                "an administrator",
-                "Administrators can get access to manage the devices of members who allow it.",
+                tr!(
+                    "Make “{person}” an administrator in “{group}”?",
+                    person,
+                    group
+                ),
+                tr!("Administrators can get access to manage the devices of members who allow it."),
             ),
-            Role::Adult => ("an adult", "Adults decide what children can do."),
+            Role::Adult => (
+                tr!("Make “{person}” an adult in “{group}”?", person, group),
+                tr!("Adults decide what children can do."),
+            ),
             Role::Child => (
-                "a child",
-                "Adults decide whom children can connect with. They have to agree to it first.",
+                tr!("Make “{person}” a child in “{group}”?", person, group),
+                tr!(
+                    "Adults decide whom children can connect with. They have to agree to it first."
+                ),
             ),
-            Role::Member => ("a member", "They can’t change the group."),
+            Role::Member => (
+                tr!("Make “{person}” a member in “{group}”?", person, group),
+                tr!("They can’t change the group."),
+            ),
         };
-        Some((
-            format!("Make “{person}” {role} in “{group}”?"),
-            text,
-            "Continue",
-        ))
+        Some((title, text, tr!("Continue")))
     }
 
     fn create_group(&mut self, props: &[Prop]) -> Answered {
@@ -1615,7 +1636,7 @@ impl Service {
         let about = self.kept.abouts.get(card.transport());
         let name = about.map(|a| a.name.clone()).filter(|n| !n.is_empty());
         let device = Device {
-            name: name.unwrap_or_else(|| "Unnamed Device".into()),
+            name: name.unwrap_or_else(|| tr!("Unnamed Device").into()),
             kind: about.map(|a| a.kind.clone()).unwrap_or_default(),
             system: about.map(|a| a.system.clone()).unwrap_or_default(),
             id: card.proven(),

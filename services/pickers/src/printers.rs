@@ -6,6 +6,7 @@ use std::process::Command;
 use std::time::Duration;
 
 use byo_kit::programs;
+use byo_kit::tr;
 
 use crate::sheets::{PAPERS, Settings, Sides};
 
@@ -150,7 +151,9 @@ pub fn options(settings: &Settings, printer: &str, title: &str) -> Vec<String> {
     all
 }
 
-const SILENT: &str = "The print service isn’t responding";
+fn silent() -> String {
+    tr!("The print service isn’t responding").to_owned()
+}
 
 fn run(program: &str, arguments: &[&str]) -> Result<String, String> {
     let mut command = Command::new(program);
@@ -158,7 +161,7 @@ fn run(program: &str, arguments: &[&str]) -> Result<String, String> {
     // Large documents take a while to be handed over.
     let patience = Duration::from_secs(if program == "lp" { 600 } else { 30 });
     let done = programs::run(&mut command, patience).map_err(|e| match e.kind() {
-        ErrorKind::TimedOut => SILENT.to_owned(),
+        ErrorKind::TimedOut => silent(),
         _ => format!("{program}: {e}"),
     })?;
     if done.is_right() {
@@ -169,7 +172,7 @@ fn run(program: &str, arguments: &[&str]) -> Result<String, String> {
         .trim()
         .trim_start_matches(&format!("{program}: "));
     Err(match error {
-        "" => SILENT.to_owned(),
+        "" => silent(),
         error => error.to_owned(),
     })
 }
@@ -203,7 +206,7 @@ pub fn print(
     // It is a whole path, so it can't be taken for an option.
     arguments.push(&file);
     let answer = run("lp", &arguments)?;
-    parse_request(&answer).ok_or_else(|| "The print service didn’t accept the job".into())
+    parse_request(&answer).ok_or_else(|| tr!("The print service didn’t accept the job").into())
 }
 
 /// Whether it isn't printed yet. If nobody knows, it isn't waited for.

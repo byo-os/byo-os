@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "Schijf"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic is niet geïnstalleerd."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "De geïnstalleerde versie van restic is te oud. Versie 0.17 of nieuwer is nodig."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "Er is geen reservekopie op deze locatie."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "De reservekopie is in gebruik door een ander programma."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "Het wachtwoord hoort niet bij deze reservekopie."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "Er is onvoldoende ruimte."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "Het is gestopt."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "Het zit niet in de reservekopie."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic is mislukt."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic is mislukt: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "het wachtwoord kan niet worden gelezen"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "Reservekopieën"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "Stoppen…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "Wachten op ‘{name}’…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "Voorbereiden…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "Reservekopie maken (stap {number} van {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "Reservekopie maken…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "Oude reservekopieën verwijderen…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "De reservekopie controleren…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "Wachten op ‘{name}’"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "‘{name}’ is niet verbonden."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "Wachten op een netwerk"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "Wachten op een netwerk zonder datalimiet"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "Wachten op de lichtnetadapter"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "Automatische reservekopieën staan uit."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "Reservekopieën zijn gepauzeerd."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "Andere onderdelen"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "Reservekopie maken op ‘{name}’"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "Mijn apparaten"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "Het wachtwoord van de reservekopieën kan niet worden gelezen."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "Al {count} dag geen reservekopie op ‘{name}’"
+msgstr[1] "Al {count} dagen geen reservekopie op ‘{name}’"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "Kan geen reservekopie maken op ‘{name}’"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "{count} eerdere reservekopie op ‘{name}’ is verdwenen"
+msgstr[1] "{count} eerdere reservekopieën op ‘{name}’ zijn verdwenen"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "Ze zijn daar verwijderd. Ze kunnen 30 dagen lang worden hersteld op het apparaat waarop ze zijn opgeslagen."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "Ze zijn door iets anders dan Reservekopieën verwijderd."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "Het apparaat bestaat niet meer."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "Het wachtwoord kan alleen worden gekozen voordat de eerste reservekopie is ingesteld."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "Het wachtwoord kan niet worden bewaard: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "De map bestaat niet."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "Er worden al reservekopieën op ‘{name}’ gemaakt."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "Het onderdeel zit niet in de reservekopie."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "Bestanden terugzetten"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "Je bestanden terugzetten"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "‘{name}’ terugzetten"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "Deze persoon is niet met jou verbonden."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "Er is al opslag voor ‘{name}’."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "De opslag moet minstens 1 GB zijn."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "Reservekopie"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "Caches"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "Bouwbestanden en pakketten"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "Gedownloade onderdelen"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Games van Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "Containers"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "Virtuele machines"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "‘{name}’ biedt dit apparaat geen opslag aan."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "‘{name}’ bevat een andere reservekopie dan verwacht."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "De reservekopie op ‘{name}’ is beschadigd."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "Het wachtwoord moet minstens {least} tekens hebben."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "de opslag antwoordde met {status}"

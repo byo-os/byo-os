@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/reach/src/service.rs
+msgid "Controlling “{name}”"
+msgstr "„{name}“ wird gesteuert"
+
+#. {keys} is a keyboard shortcut
+#: services/reach/src/service.rs
+msgid "{keys} to stop"
+msgstr "{keys} zum Stoppen"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is controlling this device"
+msgstr "„{device}“ steuert dieses Gerät"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is a game controller"
+msgstr "„{device}“ ist ein Gamecontroller"
+
+#: services/reach/src/service.rs
+msgid "Unknown Device"
+msgstr "Unbekanntes Gerät"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is using the pointer and keyboard."
+msgstr "„{device}“ verwendet den Zeiger und die Tastatur."
+
+#: services/reach/src/service.rs
+msgid "{person} is using the pointer and keyboard with “{device}”."
+msgstr "{person} verwendet mit „{device}“ den Zeiger und die Tastatur."
+
+#: services/reach/src/service.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: services/reach/src/service.rs
+msgid "This device is being controlled"
+msgstr "Dieses Gerät wird gesteuert"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is playing sound here"
+msgstr "„{device}“ gibt hier Ton wieder"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is using the microphone"
+msgstr "„{device}“ verwendet das Mikrofon"
+
+#: services/reach/src/sound/mod.rs
+msgid "This device isn’t known."
+msgstr "Dieses Gerät ist nicht bekannt."
+
+#: services/reach/src/sound/mod.rs
+msgid "Too many devices are connected for sound."
+msgstr "Zu viele Geräte sind für Ton verbunden."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound may use a lot of data, and this network is metered."
+msgstr "Ton kann viele Daten verbrauchen, und dieses Netzwerk ist getaktet."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound isn’t playing on “{name}”"
+msgstr "Auf „{name}“ wird kein Ton wiedergegeben"
+
+#: services/reach/src/sound/mod.rs
+msgid "The microphone of “{name}” isn’t available"
+msgstr "Das Mikrofon von „{name}“ ist nicht verfügbar"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire couldn’t be started."
+msgstr "PipeWire konnte nicht gestartet werden."
+
+#: services/reach/src/sound/mod.rs
+msgid "It was stopped there."
+msgstr "Dort gestoppt."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire can’t send sound to other devices, here or there."
+msgstr "PipeWire kann keinen Ton an andere Geräte senden, hier oder dort."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire has ended."
+msgstr "PipeWire wurde beendet."
+
+#: services/reach/src/sound/mod.rs
+msgid "The connection was lost."
+msgstr "Die Verbindung wurde getrennt."
+
+#: services/reach/src/sound/mod.rs
+msgid "Allow “{name}” to use the microphone?"
+msgstr "Darf „{name}“ das Mikrofon verwenden?"
+
+#: services/reach/src/sound/mod.rs
+msgid "It hears everything around this device until you stop it in the menu bar."
+msgstr "Alles um dieses Gerät herum ist dort zu hören, bis du es in der Menüleiste stoppst."
+
+#: services/reach/src/sound/run.rs
+msgid "Sound can only be shared between computers with Linux."
+msgstr "Ton kann nur zwischen Computern mit Linux geteilt werden."
+
+#: services/reach/src/sound/run.rs
+msgid "Sharing sound needs PipeWire, which isn’t installed."
+msgstr "Zum Teilen von Ton ist PipeWire nötig, das nicht installiert ist."

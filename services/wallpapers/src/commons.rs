@@ -2,6 +2,7 @@
 //!
 //! It is asked with `api.php`, see <https://www.mediawiki.org/wiki/API:Imageinfo> and `WALLPAPERS.md`.
 
+use byo_kit::tr_later;
 use byo_kit::uri;
 use jiff::civil::Date;
 use serde_json::Value;
@@ -85,7 +86,7 @@ fn read_page(page: &Value) -> Option<Picture> {
     Some(Picture {
         id: format!("commons-{}", page["pageid"].as_u64()?),
         title: title.unwrap_or_else(|| plain(name, 120)),
-        by: by.unwrap_or_else(|| "Unknown author".into()),
+        by: by.unwrap_or_else(|| tr_later!("Unknown author").into()),
         date: String::new(),
         license,
         license_url: link(fact("LicenseUrl")),
@@ -177,15 +178,16 @@ impl Source for Commons {
 
     fn topics(&self) -> &'static [(&'static str, &'static str)] {
         &[
-            (TODAY, "Picture of the day"),
-            ("landscapes", "Landscapes"),
-            ("water", "Water"),
-            ("sky", "Sky and space"),
-            ("mammals", "Mammals"),
-            ("birds", "Birds"),
-            ("cities", "Cities"),
-            ("buildings", "Architecture"),
-            ("night", "Night"),
+            (TODAY, tr_later!("Picture of the day")),
+            // Translators: Pictures of nature
+            ("landscapes", tr_later!("Landscapes")),
+            ("water", tr_later!("Water")),
+            ("sky", tr_later!("Sky and space")),
+            ("mammals", tr_later!("Mammals")),
+            ("birds", tr_later!("Birds")),
+            ("cities", tr_later!("Cities")),
+            ("buildings", tr_later!("buildings", "Architecture")),
+            ("night", tr_later!("Night")),
         ]
     }
 

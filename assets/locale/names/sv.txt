@@ -1,0 +1,935 @@
+# From Unicode CLDR 49.1 (Unicode License v3), made by cldr.py
+l aa afar
+l ab abchaziska
+l ace acehnesiska
+l ach acholi
+l ada adangme
+l ady adygeiska
+l ae avestiska
+l aeb tunisisk arabiska
+l af afrikaans
+l afh afrihili
+l agq aghem
+l ain ainu
+l ak akan
+l akk akkadiska
+l akz Alabama-muskogee
+l ale aleutiska
+l aln gegiska
+l alt sydaltaiska
+l am amhariska
+l an aragonesiska
+l ang fornengelska
+l ann obolo
+l anp angika
+l ar arabiska
+l arc arameiska
+l arn mapudungun
+l aro araoniska
+l arp arapaho
+l arq algerisk arabiska
+l ars najdiarabiska
+l arw arawakiska
+l ary marockansk arabiska
+l arz egyptisk arabiska
+l as assamesiska
+l asa asu
+l ase amerikanskt teckenspråk
+l ast asturiska
+l atj atikamekw
+l av avariska
+l avk kotava
+l awa awadhi
+l ay aymara
+l az azerbajdzjanska
+l ba basjkiriska
+l bal baluchiska
+l ban balinesiska
+l bar bayerska
+l bas basa
+l bax bamunska
+l bbc batak-toba
+l bbj ghomala
+l be belarusiska
+l bej beja
+l bem bemba
+l bew betawiska
+l bez bena
+l bfd bafut
+l bfq bagada
+l bg bulgariska
+l bgc hariyanvi
+l bgn västbaluchiska
+l bho bhojpuri
+l bi bislama
+l bik bikol
+l bin bini
+l bjn banjariska
+l bkm bamekon
+l bla siksika
+l blo anii
+l bm bambara
+l bn bengali
+l bo tibetanska
+l bpy bishnupriya
+l bqi bakhtiari
+l br bretonska
+l bra braj
+l brh brahuiska
+l brx bodo
+l bs bosniska
+l bss bakossi
+l bua burjätiska
+l bug buginesiska
+l bum boulou
+l byn blin
+l byv bagangte
+l ca katalanska
+l cad caddo
+l car karibiska
+l cay cayuga
+l cch atsam
+l ccp chakma
+l ce tjetjenska
+l ceb cebuano
+l cgg chiga
+l ch chamorro
+l chb chibcha
+l chg chagatai
+l chk chuukesiska
+l chm mariska
+l chn chinook
+l cho choctaw
+l chp chipewyan
+l chr cherokesiska
+l chy cheyenne
+l ckb centralkurdiska
+l clc chilcotin
+l co korsikanska
+l cop koptiska
+l cps kapisnon
+l cr cree
+l crg michif
+l crh krimtatariska
+l crj sydostcree
+l crk slättcree
+l crl nordost-cree
+l crm moose cree
+l crr Carolina-algonkinska
+l crs seychellisk kreol
+l cs tjeckiska
+l csb kasjubiska
+l csw träskcree
+l cu kyrkslaviska
+l cv tjuvasjiska
+l cy walesiska
+l da danska
+l dak dakota
+l dar darginska
+l dav taita
+l de tyska
+l del delaware
+l den slavej
+l dgr dogrib
+l din dinka
+l dje zarma
+l doi dogri
+l dsb lågsorbiska
+l dtp centraldusun
+l dua duala
+l dum medelnederländska
+l dv divehi
+l dyo jola-fonyi
+l dyu dyula
+l dz dzongkha
+l dzg dazaga
+l ebu embu
+l ee ewe
+l efi efik
+l egl emiliska
+l egy fornegyptiska
+l eka ekajuk
+l el grekiska
+l elx elamitiska
+l en engelska
+l en-GB brittisk engelska
+l en-US amerikansk engelska
+l enm medelengelska
+l eo esperanto
+l es spanska
+l es-419 latinamerikansk spanska
+l es-ES europeisk spanska
+l esu centralalaskisk jupiska
+l et estniska
+l eu baskiska
+l ewo ewondo
+l ext extremaduriska
+l fa persiska
+l fan fang
+l fat fanti
+l ff fulani
+l fi finska
+l fil filippinska
+l fit meänkieli
+l fj fijianska
+l fo färöiska
+l fon fonspråket
+l fr franska
+l fr-CA kanadensisk franska
+l frc cajun-franska
+l frm medelfranska
+l fro fornfranska
+l frp frankoprovensalska
+l frr nordfrisiska
+l frs östfrisiska
+l fur friulianska
+l fy västfrisiska
+l ga iriska
+l gaa gã
+l gag gagauziska
+l gan gan
+l gay gayo
+l gba gbaya
+l gbz zoroastrisk dari
+l gd skotsk gaeliska
+l gez etiopiska
+l gil gilbertiska
+l gl galiciska
+l glk gilaki
+l gmh medelhögtyska
+l gn guaraní
+l goh fornhögtyska
+l gon gondi
+l gor gorontalo
+l got gotiska
+l grb grebo
+l grc forngrekiska
+l gsw schweizertyska
+l gu gujarati
+l guc wayuu
+l gur farefare
+l guz gusii
+l gv manx
+l gwi gwichin
+l ha hausa
+l hai haida
+l hak hakka
+l haw hawaiiska
+l hax sydhaida
+l he hebreiska
+l hi hindi
+l hif Fiji-hindi
+l hil hiligaynon
+l hit hettitiska
+l hmn hmongspråk
+l ho hirimotu
+l hr kroatiska
+l hsb högsorbiska
+l hsn xiang
+l ht haitiska
+l hu ungerska
+l hup hupa
+l hur halkomelem
+l hy armeniska
+l hz herero
+l ia interlingua
+l iba ibanska
+l ibb ibibio
+l id indonesiska
+l ie interlingue
+l ig igbo
+l ii szezuan i
+l ik inupiak
+l ikt inuktun
+l ilo iloko
+l inh ingusjiska
+l io ido
+l is isländska
+l it italienska
+l iu inuktitut
+l izh ingriska
+l ja japanska
+l jam jamaikansk engelsk kreol
+l jbo lojban
+l jgo ngomba
+l jmc kimashami
+l jpr judisk persiska
+l jrb judisk arabiska
+l jut jylländska
+l jv javanesiska
+l ka georgiska
+l kaa karakalpakiska
+l kab kabyliska
+l kac kachin
+l kaj jju
+l kam kamba
+l kaw kawi
+l kbd kabardinska
+l kbl kanembu
+l kcg tyap
+l kde makonde
+l kea kapverdiska
+l ken kenjang
+l kfo koro
+l kg kikongo
+l kgp kaingang
+l kha khasi
+l kho khotanesiska
+l khq Timbuktu-songhai
+l khw khowar
+l ki kikuyu
+l kiu kirmanjki
+l kj kuanyama
+l kk kazakiska
+l kkj mkako
+l kl grönländska
+l kln kalenjin
+l km kambodjanska
+l kmb kimbundu
+l kn kannada
+l ko koreanska
+l koi komi-permjakiska
+l kok konkani
+l kos kosreanska
+l kpe kpelle
+l kr kanuri
+l krc karachay-balkar
+l kri krio
+l krj kinaray-a
+l krl karelska
+l kru kurukh
+l ks kashmiriska
+l ksb kisambaa
+l ksf bafia
+l ksh kölniska
+l ku kurdiska
+l kum kumykiska
+l kut kutenaj
+l kv kome
+l kw korniska
+l kwk kwakʼwala
+l kxv kuvi
+l ky kirgiziska
+l la latin
+l lad ladino
+l lag langi
+l lah lahnda
+l lam lamba
+l lb luxemburgiska
+l lez lezghien
+l lfn lingua franca nova
+l lg luganda
+l li limburgiska
+l lij liguriska
+l lil lillooet
+l liv livoniska
+l lkt lakota
+l lmo lombardiska
+l ln lingala
+l lo laotiska
+l lol mongo
+l lou louisiana-kreol
+l loz lozi
+l lrc nordluri
+l lsm saamia
+l lt litauiska
+l ltg lettgalliska
+l lu luba-katanga
+l lua luba-lulua
+l lui luiseño
+l lun lunda
+l lus lushai
+l luy luhya
+l lv lettiska
+l lzh litterär kineiska
+l lzz laziska
+l mad maduresiska
+l maf mafa
+l mag magahi
+l mai maithili
+l mak makasar
+l man mande
+l mas massajiska
+l mde maba
+l mdf moksja
+l mdr mandar
+l men mende
+l mer meru
+l mfe mauritansk kreol
+l mg malagassiska
+l mga medeliriska
+l mgh makhuwa-meetto
+l mgo meta’
+l mh marshalliska
+l mi maori
+l mic mi’kmaq
+l min minangkabau
+l mk makedonska
+l ml malayalam
+l mn mongoliska
+l mnc manchuriska
+l mni manipuri
+l moe innu-aimun
+l moh mohawk
+l mos mossi
+l mr marathi
+l mrj västmariska
+l ms malajiska
+l mt maltesiska
+l mua mundang
+l mus muskogee
+l mwl mirandesiska
+l mwr marwari
+l mwv mentawai
+l my burmesiska
+l mye myene
+l myv erjya
+l mzn mazanderani
+l na nauruanska
+l nan min nan
+l nap napolitanska
+l naq nama
+l nb norskt bokmål
+l nd nordndebele
+l nds lågtyska
+l ne nepalesiska
+l new newariska
+l ng ndonga
+l nia nias
+l niu niueanska
+l njo ao-naga
+l nl nederländska
+l nmg kwasio
+l nn nynorska
+l nnh bamileké-ngiemboon
+l no norska
+l nog nogai
+l non fornnordiska
+l nov novial
+l nqo n-kå
+l nr sydndebele
+l nso nordsotho
+l nus nuer
+l nv navaho
+l nwc klassisk newariska
+l ny nyanja
+l nym nyamwezi
+l nyn nyankole
+l nyo nyoro
+l nzi nzima
+l oc occitanska
+l oj odjibwa
+l ojb nordvästojibwa
+l ojc ojibwa
+l ojs oji-cree
+l ojw västojibwe
+l oka okanagan
+l om oromo
+l or oriya
+l os ossetiska
+l osa osage
+l ota ottomanska
+l pa punjabi
+l pag pangasinan
+l pal medelpersiska
+l pam pampanga
+l pap papiamento
+l pau palau
+l pcd pikardiska
+l pcm nigeriansk pidgin
+l pdc Pennsylvaniatyska
+l pdt mennonitisk lågtyska
+l peo fornpersiska
+l pfl Pfalz-tyska
+l phn feniciska
+l pi pali
+l pis pidginspråk
+l pl polska
+l pms piemontesiska
+l pnt pontiska
+l pon pohnpeiska
+l pqm maliseet-passamaquoddy
+l prg fornpreussiska
+l pro fornprovensalska
+l ps afghanska
+l pt portugisiska
+l pt-BR brasiliansk portugisiska
+l pt-PT europeisk portugisiska
+l qu quechua
+l quc quiché
+l qug Chimborazo-höglandskichwa
+l raj rajasthani
+l rap rapanui
+l rar rarotonganska
+l rgn romagnol
+l rhg ruáingga
+l rif riffianska
+l rm rätoromanska
+l rn rundi
+l ro rumänska
+l rof rombo
+l rom romani
+l rtm rotumänska
+l ru ryska
+l rue rusyn
+l rug rovianska
+l rup arumänska
+l rw kinjarwanda
+l rwk rwa
+l sa sanskrit
+l sad sandawe
+l sah jakutiska
+l sam samaritanska
+l saq samburu
+l sas sasak
+l sat santali
+l saz saurashtra
+l sba ngambay
+l sbp sangu
+l sc sardinska
+l scn sicilianska
+l sco skotska
+l sd sindhi
+l sdc sassaresisk sardiska
+l sdh sydkurdiska
+l se nordsamiska
+l see seneca
+l seh sena
+l sei seri
+l sel selkup
+l ses songhai
+l sg sango
+l sga forniriska
+l sgs samogitiska
+l sh serbokroatiska
+l shi tachelhit
+l shn shan
+l shu Tchad-arabiska
+l si singalesiska
+l sid sidamo
+l sk slovakiska
+l sl slovenska
+l slh sydlushootseed
+l sli lågsilesiska
+l sly selayar
+l sm samoanska
+l sma sydsamiska
+l smj lulesamiska
+l smn enaresamiska
+l sms skoltsamiska
+l sn shona
+l snk soninke
+l so somaliska
+l sog sogdiska
+l sq albanska
+l sr serbiska
+l srn sranan tongo
+l srr serer
+l ss swati
+l ssy saho
+l st sydsotho
+l stq saterfrisiska
+l str sundsalishanska
+l su sundanesiska
+l suk sukuma
+l sus susu
+l sux sumeriska
+l sv svenska
+l sw swahili
+l swb shimaoré
+l syc klassisk syriska
+l syr syriska
+l szl silesiska
+l ta tamil
+l tce sydtutchone
+l tcy tulu
+l te telugu
+l tem temne
+l teo teso
+l ter tereno
+l tet tetum
+l tg tadzjikiska
+l tgx tagish
+l th thailändska
+l tht tahltan
+l ti tigrinja
+l tig tigré
+l tiv tivi
+l tk turkmeniska
+l tkl tokelauiska
+l tkr tsakhur
+l tl tagalog
+l tlh klingonska
+l tli tlingit
+l tly talysh
+l tmh tamashek
+l tn tswana
+l to tonganska
+l tog nyasatonganska
+l tok toki pona
+l tpi tok pisin
+l tr turkiska
+l tru turoyo
+l trv taroko
+l ts tsonga
+l tsd tsakodiska
+l tsi tsimshian
+l tt tatariska
+l ttm nordtutchone
+l ttt muslimsk tatariska
+l tum tumbuka
+l tvl tuvaluanska
+l tw twi
+l twq tasawaq
+l ty tahitiska
+l tyv tuviniska
+l tzm centralmarockansk tamazight
+l udm udmurtiska
+l ug uiguriska
+l uga ugaritiska
+l uk ukrainska
+l umb umbundu
+l ur urdu
+l uz uzbekiska
+l vai vaj
+l ve venda
+l vec venetianska
+l vep veps
+l vi vietnamesiska
+l vls västflamländska
+l vmf Main-frankiska
+l vmw makua
+l vo volapük
+l vot votiska
+l vro võru
+l vun vunjo
+l wa vallonska
+l wae walsertyska
+l wal walamo
+l war waray
+l was washo
+l wbp warlpiri
+l wo wolof
+l wuu wu
+l xal kalmuckiska
+l xh xhosa
+l xmf mingrelianska
+l xnr kangri
+l xog lusoga
+l yao kiyao
+l yap japetiska
+l yav yangben
+l ybb bamileké-jemba
+l yi jiddisch
+l yo yoruba
+l yrl nheengatu
+l yue kantonesiska
+l za zhuang
+l zap zapotek
+l zbl blissymboler
+l zea zeeländska
+l zen zenaga
+l zgh marockansk standard-tamazight
+l zh kinesiska
+l zh-Hans förenklad kinesiska
+l zh-Hant traditionell kinesiska
+l zu zulu
+l zun zuni
+l zza zazaiska
+c AC Ascension
+c AD Andorra
+c AE Förenade Arabemiraten
+c AF Afghanistan
+c AG Antigua och Barbuda
+c AI Anguilla
+c AL Albanien
+c AM Armenien
+c AO Angola
+c AQ Antarktis
+c AR Argentina
+c AS Amerikanska Samoa
+c AT Österrike
+c AU Australien
+c AW Aruba
+c AX Åland
+c AZ Azerbajdzjan
+c BA Bosnien och Hercegovina
+c BB Barbados
+c BD Bangladesh
+c BE Belgien
+c BF Burkina Faso
+c BG Bulgarien
+c BH Bahrain
+c BI Burundi
+c BJ Benin
+c BL S:t Barthélemy
+c BM Bermuda
+c BN Brunei
+c BO Bolivia
+c BQ Karibiska Nederländerna
+c BR Brasilien
+c BS Bahamas
+c BT Bhutan
+c BV Bouvetön
+c BW Botswana
+c BY Belarus
+c BZ Belize
+c CA Kanada
+c CC Kokosöarna
+c CD Kongo-Kinshasa
+c CF Centralafrikanska republiken
+c CG Kongo-Brazzaville
+c CH Schweiz
+c CI Elfenbenskusten
+c CK Cooköarna
+c CL Chile
+c CM Kamerun
+c CN Kina
+c CO Colombia
+c CP Clippertonön
+c CQ Sark
+c CR Costa Rica
+c CU Kuba
+c CV Kap Verde
+c CW Curaçao
+c CX Julön
+c CY Cypern
+c CZ Tjeckien
+c DE Tyskland
+c DG Diego Garcia
+c DJ Djibouti
+c DK Danmark
+c DM Dominica
+c DO Dominikanska republiken
+c DZ Algeriet
+c EA Ceuta och Melilla
+c EC Ecuador
+c EE Estland
+c EG Egypten
+c EH Västsahara
+c ER Eritrea
+c ES Spanien
+c ET Etiopien
+c FI Finland
+c FJ Fiji
+c FK Falklandsöarna
+c FM Mikronesien
+c FO Färöarna
+c FR Frankrike
+c GA Gabon
+c GB Storbritannien
+c GD Grenada
+c GE Georgien
+c GF Franska Guyana
+c GG Guernsey
+c GH Ghana
+c GI Gibraltar
+c GL Grönland
+c GM Gambia
+c GN Guinea
+c GP Guadeloupe
+c GQ Ekvatorialguinea
+c GR Grekland
+c GS Sydgeorgien och Sydsandwichöarna
+c GT Guatemala
+c GU Guam
+c GW Guinea-Bissau
+c GY Guyana
+c HK Hongkong
+c HM Heardön och McDonaldöarna
+c HN Honduras
+c HR Kroatien
+c HT Haiti
+c HU Ungern
+c IC Kanarieöarna
+c ID Indonesien
+c IE Irland
+c IL Israel
+c IM Isle of Man
+c IN Indien
+c IO Brittiska territoriet i Indiska oceanen
+c IQ Irak
+c IR Iran
+c IS Island
+c IT Italien
+c JE Jersey
+c JM Jamaica
+c JO Jordanien
+c JP Japan
+c KE Kenya
+c KG Kirgizistan
+c KH Kambodja
+c KI Kiribati
+c KM Komorerna
+c KN S:t Kitts och Nevis
+c KP Nordkorea
+c KR Sydkorea
+c KW Kuwait
+c KY Caymanöarna
+c KZ Kazakstan
+c LA Laos
+c LB Libanon
+c LC S:t Lucia
+c LI Liechtenstein
+c LK Sri Lanka
+c LR Liberia
+c LS Lesotho
+c LT Litauen
+c LU Luxemburg
+c LV Lettland
+c LY Libyen
+c MA Marocko
+c MC Monaco
+c MD Moldavien
+c ME Montenegro
+c MF Saint-Martin
+c MG Madagaskar
+c MH Marshallöarna
+c MK Nordmakedonien
+c ML Mali
+c MM Myanmar (Burma)
+c MN Mongoliet
+c MO Macao
+c MP Nordmarianerna
+c MQ Martinique
+c MR Mauretanien
+c MS Montserrat
+c MT Malta
+c MU Mauritius
+c MV Maldiverna
+c MW Malawi
+c MX Mexiko
+c MY Malaysia
+c MZ Moçambique
+c NA Namibia
+c NC Nya Kaledonien
+c NE Niger
+c NF Norfolkön
+c NG Nigeria
+c NI Nicaragua
+c NL Nederländerna
+c NO Norge
+c NP Nepal
+c NR Nauru
+c NU Niue
+c NZ Nya Zeeland
+c OM Oman
+c PA Panama
+c PE Peru
+c PF Franska Polynesien
+c PG Papua Nya Guinea
+c PH Filippinerna
+c PK Pakistan
+c PL Polen
+c PM S:t Pierre och Miquelon
+c PN Pitcairnöarna
+c PR Puerto Rico
+c PS Palestina
+c PT Portugal
+c PW Palau
+c PY Paraguay
+c QA Qatar
+c RE Réunion
+c RO Rumänien
+c RS Serbien
+c RU Ryssland
+c RW Rwanda
+c SA Saudiarabien
+c SB Salomonöarna
+c SC Seychellerna
+c SD Sudan
+c SE Sverige
+c SG Singapore
+c SH S:t Helena
+c SI Slovenien
+c SJ Svalbard och Jan Mayen
+c SK Slovakien
+c SL Sierra Leone
+c SM San Marino
+c SN Senegal
+c SO Somalia
+c SR Surinam
+c SS Sydsudan
+c ST São Tomé och Príncipe
+c SV El Salvador
+c SX Sint Maarten
+c SY Syrien
+c SZ Eswatini
+c TA Tristan da Cunha
+c TC Turks- och Caicosöarna
+c TD Tchad
+c TF Franska sydterritorierna
+c TG Togo
+c TH Thailand
+c TJ Tadzjikistan
+c TK Tokelauöarna
+c TL Östtimor
+c TM Turkmenistan
+c TN Tunisien
+c TO Tonga
+c TR Turkiet
+c TT Trinidad och Tobago
+c TV Tuvalu
+c TW Taiwan
+c TZ Tanzania
+c UA Ukraina
+c UG Uganda
+c UM USA:s yttre öar
+c US USA
+c UY Uruguay
+c UZ Uzbekistan
+c VA Vatikanstaten
+c VC S:t Vincent och Grenadinerna
+c VE Venezuela
+c VG Brittiska Jungfruöarna
+c VI Amerikanska Jungfruöarna
+c VN Vietnam
+c VU Vanuatu
+c WF Wallis- och Futunaöarna
+c WS Samoa
+c XK Kosovo
+c YE Jemen
+c YT Mayotte
+c ZA Sydafrika
+c ZM Zambia
+c ZW Zimbabwe
+m AED emiratisk dirham
+m ARS argentinsk peso
+m AUD australisk dollar
+m BRL brasiliansk real
+m CAD kanadensisk dollar
+m CHF schweizisk franc
+m CLP chilensk peso
+m CNY kinesisk yuan
+m COP colombiansk peso
+m CZK tjeckisk koruna
+m DKK dansk krona
+m EGP egyptiskt pund
+m EUR euro
+m GBP brittiskt pund
+m HKD Hongkongdollar
+m HUF ungersk forint
+m IDR indonesisk rupie
+m ILS israelisk ny shekel
+m INR indisk rupie
+m IRR iransk rial
+m JPY japansk yen
+m KRW sydkoreansk won
+m MNT mongolisk tögrög
+m MXN mexikansk peso
+m MYR malaysisk ringgit
+m NOK norsk krona
+m NZD nyzeeländsk dollar
+m PHP filippinsk peso
+m PLN polsk zloty
+m RUB rysk rubel
+m SAR saudisk riyal
+m SEK svensk krona
+m SGD singaporiansk dollar
+m THB thailändsk baht
+m TRY turkisk lira
+m TWD taiwanesisk dollar
+m UAH ukrainsk hryvnia
+m USD amerikansk dollar
+m VND vietnamesisk dong
+m ZAR sydafrikansk rand

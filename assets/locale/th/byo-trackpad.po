@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "แทร็คแพด"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "อุปกรณ์ควบคุมเกม"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "ช่องข้อความ"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "ปุ่ม"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "ตัวชี้ช้า"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "ตัวชี้ปกติ"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "ตัวชี้เร็ว"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "เลือกอุปกรณ์"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "ไม่มีอุปกรณ์"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "เพิ่มอุปกรณ์เพื่อควบคุมจากที่นี่"
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "กำลังเชื่อมต่อใหม่…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "การเชื่อมต่อช้า"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "พิมพ์หรือป้อนข้อความตามคำบอก"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "ซ้าย"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "ลง"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "ขึ้น"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "ขวา"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "ก่อนหน้า"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "เล่นหรือพัก"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "ถัดไป"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "ปิดเสียง"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "ลดระดับเสียง"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "เพิ่มระดับเสียง"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "เลือกอุปกรณ์"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "กำลังรอการอนุญาตจาก “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "“{device}” ล็อกอยู่"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "ปลดล็อกอุปกรณ์เพื่อดำเนินการต่อ"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "“{device}” ไม่อนุญาต"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "อนุญาตให้อุปกรณ์เครื่องนี้ควบคุมได้ในการตั้งค่าที่นั่น"
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "ถูกหยุดบน “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "อุปกรณ์เครื่องอื่นกำลังควบคุม “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "กำลังรอ “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "เชื่อมต่อกับ “{device}” ไม่ได้"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "กำลังเชื่อมต่อกับ “{device}”…"

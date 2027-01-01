@@ -9,6 +9,7 @@ use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
 use byo_kit::objects::{Object, is, text};
 use byo_kit::page::cut;
+use byo_kit::{tr, trc};
 
 use crate::Daemon;
 use crate::window::{Mode, Window, length};
@@ -68,7 +69,8 @@ impl Remote {
 
     fn label(&self) -> String {
         let name = match &*self.computer {
-            "" => "Remote",
+            // Translators: Stands in for the name of another computer
+            "" => trc!("computer", "Remote"),
             name => name,
         };
         cut(name, LETTERS)
@@ -86,17 +88,17 @@ impl Remote {
             State::On => None,
             State::Lost => {
                 let more = match (self.is_trying, self.can_wait) {
-                    (true, _) => "Reconnecting…",
-                    (false, true) => "The app is still running on that computer.",
+                    (true, _) => tr!("Reconnecting…"),
+                    (false, true) => tr!("The app is still running on that computer."),
                     (false, false) => "",
                 };
-                let buttons = vec![("endremote", "Close"), ("reconnect", "Reconnect")];
-                Some((format!("Connection to “{name}” lost"), more, buttons))
+                let buttons = vec![("endremote", tr!("Close")), ("reconnect", tr!("Reconnect"))];
+                Some((tr!("Connection to “{name}” lost", name), more, buttons))
             }
             State::Gone => {
-                let buttons = vec![("endremote", "Close"), ("reopen", "Open Again")];
+                let buttons = vec![("endremote", tr!("Close")), ("reopen", tr!("Open Again"))];
                 Some((
-                    format!("The app is no longer running on “{name}”"),
+                    tr!("The app is no longer running on “{name}”", name),
                     "",
                     buttons,
                 ))
@@ -131,7 +133,7 @@ impl Window {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let hidden = if self.hides_badge() { "hidden" } else { "" };
         let class = format!(
-            "absolute flex-row items-center justify-center rounded-full bg-accent overflow-hidden \
+            "absolute dir-auto flex-row items-center justify-center rounded-full bg-accent overflow-hidden \
              pointer-events-none {hidden}{}",
             self.push_buttons_class()
         );
@@ -139,7 +141,7 @@ impl Window {
             Prop::val("class", class),
             // It is above whatever the app has there.
             Prop::val("order", "1"),
-            length("right", right.max(GAP)),
+            length("end", right.max(GAP)),
             length("top", if height > 0.0 { top.max(0.0) } else { GAP }),
             length("width", remote.width()),
             length("height", HEIGHT),
@@ -169,7 +171,7 @@ impl Window {
         let props = [
             Prop::val(
                 "class",
-                "absolute left-0 right-0 bottom-0 flex-col items-center justify-center gap-2 p-4 bg-surface/90 \
+                "absolute left-0 right-0 bottom-0 dir-auto flex-col items-center justify-center gap-2 p-4 bg-surface/90 \
                  overflow-hidden",
             ),
             Prop::val("order", "1"),

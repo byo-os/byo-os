@@ -1,0 +1,1386 @@
+# Apple Support, macOS and iPhone user guides (support.apple.com/ru-ru): Apple menu, personalizing a Mac, passkeys, keyboard shortcuts (support.apple.com/ru-ru/102650)
+# Microsoft, GNOME and KDE usage as known to the author of this file, not checked again
+
+language = "ru"
+name = "Русский"
+
+[style]
+plural_forms = "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
+address = "Formal “вы”, lowercase (Apple writes “Вы”; Microsoft and GNOME don’t). Buttons and menu commands are infinitives: “Сохранить”, “Отменить”; instructions in text are imperatives: “Выберите”."
+capitals = "Sentence case everywhere, also where English has Title Case: “Новое частное окно”. “Корзина” and names of apps are capitalized."
+quotes = "« », with „ “ inside"
+punctuation = "… as one character; dash “ — ” with a no-break space before it. Write е, not ё, except where the meaning depends on it. No period after labels and buttons."
+numbers = "1 234,5 (no-break space); 50 % with a no-break space; 12 МБ (КБ, ГБ in Cyrillic); 24-hour clock."
+plurals = "Three forms: 1, 21 файл; 2–4, 22 файла; 0, 5–20 файлов. The first form is also for 21 and 101, so always keep the number in it. Verbs and participles agree: “Скопирован 21 файл”, “Скопировано 5 файлов”."
+gender = "Avoid past-tense verbs about the user or a named person (“добавил(а)”). Use a noun or passive: “Добавлено пользователем {name}”, “{name}: новое сообщение”."
+inserted = "A name or number that is put in can’t be declined. Put a noun that takes the case before it and the name in « »: “Не удалось открыть файл «{name}»”, “Отправить на устройство «{device}»”; or after a colon: “Отправитель: {person}”. Never add endings to a placeholder, and don’t let an adjective or verb depend on its gender."
+mistakes = "Calques: “Вы действительно хотите” everywhere (write “Удалить «{name}»?”), “ваш” where it is clear, “является”, English capitals and “ ” quotes, “поддерживает” for every “supports”."
+
+[[term]]
+en = "File"
+to = "Файл"
+
+[[term]]
+en = "Edit"
+to = "Правка"
+note = "menu; the verb is “Изменить” or “Править”"
+
+[[term]]
+en = "View"
+to = "Вид"
+
+[[term]]
+en = "Window"
+to = "Окно"
+
+[[term]]
+en = "Help"
+to = "Справка"
+avoid = ["Помощь"]
+note = "“Помощь” is help from a person"
+
+[[term]]
+en = "Go"
+to = "Переход"
+note = "menu"
+
+[[term]]
+en = "Folder"
+to = "Папка"
+avoid = ["Каталог"]
+note = "feminine"
+
+[[term]]
+en = "Document"
+to = "Документ"
+
+[[term]]
+en = "Desktop"
+to = "Рабочий стол"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "Latin script, masculine; not declined"
+
+[[term]]
+en = "Taskbar"
+to = "Панель задач"
+
+[[term]]
+en = "Menu"
+to = "Меню"
+note = "neuter, not declined"
+
+[[term]]
+en = "Menu bar"
+to = "Строка меню"
+
+[[term]]
+en = "Toolbar"
+to = "Панель инструментов"
+
+[[term]]
+en = "Sidebar"
+to = "Боковая панель"
+note = "Apple also says “боковое меню”"
+
+[[term]]
+en = "Tab"
+to = "Вкладка"
+
+[[term]]
+en = "Button"
+to = "Кнопка"
+
+[[term]]
+en = "Checkbox"
+to = "Флажок"
+avoid = ["Чекбокс"]
+
+[[term]]
+en = "Slider"
+to = "Ползунок"
+avoid = ["Слайдер"]
+
+[[term]]
+en = "Field"
+to = "Поле"
+
+[[term]]
+en = "Dialog"
+to = "Диалоговое окно"
+avoid = ["Диалог"]
+
+[[term]]
+en = "Notification"
+to = "Уведомление"
+
+[[term]]
+en = "Alert"
+to = "Предупреждение"
+
+[[term]]
+en = "Shortcut"
+to = "Сочетание клавиш"
+avoid = ["Горячая клавиша"]
+
+[[term]]
+en = "Setting"
+to = "Настройка"
+
+[[term]]
+en = "Settings"
+to = "Настройки"
+
+[[term]]
+en = "Defaults"
+to = "Настройки по умолчанию"
+
+[[term]]
+en = "Preferences"
+to = "Параметры"
+
+[[term]]
+en = "Appearance"
+to = "Оформление"
+
+[[term]]
+en = "Theme"
+to = "Тема"
+
+[[term]]
+en = "Accent color"
+to = "Акцентный цвет"
+
+[[term]]
+en = "Wallpaper"
+to = "Обои"
+note = "plural only"
+
+[[term]]
+en = "Icon"
+to = "Значок"
+avoid = ["Иконка"]
+
+[[term]]
+en = "Font"
+to = "Шрифт"
+
+[[term]]
+en = "Typeface"
+to = "Гарнитура"
+
+[[term]]
+en = "Bold"
+to = "Жирный"
+note = "agrees with “шрифт”; as a command “Жирный”"
+
+[[term]]
+en = "Italic"
+to = "Курсив"
+
+[[term]]
+en = "Underline"
+to = "Подчеркнутый"
+
+[[term]]
+en = "Clipboard"
+to = "Буфер обмена"
+
+[[term]]
+en = "Cut"
+to = "Вырезать"
+
+[[term]]
+en = "Copy"
+to = "Скопировать"
+note = "as on macOS"
+
+[[term]]
+en = "Paste"
+to = "Вставить"
+
+[[term]]
+en = "Undo"
+to = "Отменить"
+
+[[term]]
+en = "Redo"
+to = "Повторить"
+
+[[term]]
+en = "Select"
+to = "Выбрать"
+
+[[term]]
+en = "Select All"
+to = "Выбрать все"
+
+[[term]]
+en = "Find"
+to = "Найти"
+
+[[term]]
+en = "Replace"
+to = "Заменить"
+
+[[term]]
+en = "Search"
+to = "Поиск"
+note = "the verb is “Искать”"
+
+[[term]]
+en = "Filter"
+to = "Фильтр"
+
+[[term]]
+en = "Sort"
+to = "Сортировать"
+
+[[term]]
+en = "Delete"
+to = "Удалить"
+
+[[term]]
+en = "Remove"
+to = "Убрать"
+
+[[term]]
+en = "Move to Trash"
+to = "Переместить в Корзину"
+
+[[term]]
+en = "Trash"
+to = "Корзина"
+
+[[term]]
+en = "Empty Trash"
+to = "Очистить Корзину"
+
+[[term]]
+en = "Restore"
+to = "Восстановить"
+
+[[term]]
+en = "Rename"
+to = "Переименовать"
+
+[[term]]
+en = "Duplicate"
+to = "Дублировать"
+
+[[term]]
+en = "New"
+to = "Новый"
+note = "agrees in gender: “Новая папка”, “Новое окно”"
+
+[[term]]
+en = "Open"
+to = "Открыть"
+
+[[term]]
+en = "Open With"
+to = "Открыть в приложении"
+
+[[term]]
+en = "Close"
+to = "Закрыть"
+
+[[term]]
+en = "Save"
+to = "Сохранить"
+
+[[term]]
+en = "Save As…"
+to = "Сохранить как…"
+
+[[term]]
+en = "Don't Save"
+to = "Не сохранять"
+
+[[term]]
+en = "Cancel"
+to = "Отменить"
+note = "as on macOS; Windows and GNOME say “Отмена”"
+
+[[term]]
+en = "OK"
+to = "ОК"
+note = "Cyrillic letters"
+
+[[term]]
+en = "Done"
+to = "Готово"
+
+[[term]]
+en = "Apply"
+to = "Применить"
+
+[[term]]
+en = "Add"
+to = "Добавить"
+
+[[term]]
+en = "Create"
+to = "Создать"
+
+[[term]]
+en = "Continue"
+to = "Продолжить"
+
+[[term]]
+en = "Skip"
+to = "Пропустить"
+
+[[term]]
+en = "Back"
+to = "Назад"
+
+[[term]]
+en = "Next"
+to = "Далее"
+note = "for an item, “Следующий”, agreeing with the noun"
+
+[[term]]
+en = "Previous"
+to = "Предыдущий"
+note = "agrees with the noun"
+
+[[term]]
+en = "Quit"
+to = "Завершить"
+avoid = ["Выйти"]
+note = "“Завершить «Заметки»”"
+
+[[term]]
+en = "Force Quit"
+to = "Принудительно завершить"
+
+[[term]]
+en = "Restart"
+to = "Перезагрузить"
+note = "the computer; an app: “Перезапустить”"
+
+[[term]]
+en = "Shut Down"
+to = "Выключить"
+
+[[term]]
+en = "Sleep"
+to = "Режим сна"
+
+[[term]]
+en = "Lock Screen"
+to = "Заблокировать экран"
+note = "noun: “Экран блокировки”"
+
+[[term]]
+en = "Log In"
+to = "Войти"
+
+[[term]]
+en = "Log Out"
+to = "Завершить сеанс"
+
+[[term]]
+en = "User"
+to = "Пользователь"
+
+[[term]]
+en = "Account"
+to = "Учетная запись"
+note = "Apple says “аккаунт”"
+
+[[term]]
+en = "Administrator"
+to = "Администратор"
+
+[[term]]
+en = "Guest"
+to = "Гость"
+
+[[term]]
+en = "Password"
+to = "Пароль"
+note = "masculine"
+
+[[term]]
+en = "Passkey"
+to = "Ключ входа"
+
+[[term]]
+en = "Username"
+to = "Имя пользователя"
+
+[[term]]
+en = "Email"
+to = "Электронная почта"
+note = "“эл. почта” where short"
+
+[[term]]
+en = "Email address"
+to = "Адрес эл. почты"
+
+[[term]]
+en = "Mailbox"
+to = "Почтовый ящик"
+
+[[term]]
+en = "Inbox"
+to = "Входящие"
+
+[[term]]
+en = "Drafts"
+to = "Черновики"
+
+[[term]]
+en = "Sent"
+to = "Отправленные"
+
+[[term]]
+en = "Junk"
+to = "Спам"
+
+[[term]]
+en = "Attachment"
+to = "Вложение"
+
+[[term]]
+en = "Reply"
+to = "Ответить"
+note = "noun: “Ответ”"
+
+[[term]]
+en = "Forward"
+to = "Переслать"
+
+[[term]]
+en = "Message"
+to = "Сообщение"
+
+[[term]]
+en = "Chat"
+to = "Чат"
+
+[[term]]
+en = "Contact"
+to = "Контакт"
+
+[[term]]
+en = "Group"
+to = "Группа"
+
+[[term]]
+en = "Invite"
+to = "Пригласить"
+
+[[term]]
+en = "Share"
+to = "Поделиться"
+note = "sharing files or folders: “Открыть доступ”"
+
+[[term]]
+en = "Shared"
+to = "Общие"
+note = "agrees with the noun; “shared with” is “Общий доступ”"
+
+[[term]]
+en = "Link"
+to = "Ссылка"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "Связать"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Устройство"
+
+[[term]]
+en = "Computer"
+to = "Компьютер"
+
+[[term]]
+en = "Phone"
+to = "Телефон"
+
+[[term]]
+en = "Tablet"
+to = "Планшет"
+
+[[term]]
+en = "Display"
+to = "Монитор"
+note = "“Дисплей” for a built-in one"
+
+[[term]]
+en = "Screen"
+to = "Экран"
+
+[[term]]
+en = "Resolution"
+to = "Разрешение"
+note = "also the word for “Permission”"
+
+[[term]]
+en = "Brightness"
+to = "Яркость"
+
+[[term]]
+en = "Battery"
+to = "Аккумулятор"
+note = "“батарея” is usual for the charge shown"
+
+[[term]]
+en = "Charging"
+to = "Заряжается"
+note = "noun: “Зарядка”"
+
+[[term]]
+en = "Power"
+to = "Питание"
+
+[[term]]
+en = "Network"
+to = "Сеть"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Подключить"
+
+[[term]]
+en = "Disconnect"
+to = "Отключить"
+
+[[term]]
+en = "Connected"
+to = "Подключено"
+
+[[term]]
+en = "Offline"
+to = "Не в сети"
+note = "“Офлайн” also works"
+
+[[term]]
+en = "Airplane mode"
+to = "Авиарежим"
+
+[[term]]
+en = "Hotspot"
+to = "Точка доступа"
+
+[[term]]
+en = "Router"
+to = "Маршрутизатор"
+note = "“роутер” is colloquial"
+
+[[term]]
+en = "Server"
+to = "Сервер"
+
+[[term]]
+en = "Address"
+to = "Адрес"
+
+[[term]]
+en = "Port"
+to = "Порт"
+
+[[term]]
+en = "Proxy"
+to = "Прокси"
+note = "neuter or masculine with “прокси-сервер”"
+
+[[term]]
+en = "Firewall"
+to = "Брандмауэр"
+
+[[term]]
+en = "Permission"
+to = "Разрешение"
+
+[[term]]
+en = "Allow"
+to = "Разрешить"
+
+[[term]]
+en = "Don't Allow"
+to = "Не разрешать"
+
+[[term]]
+en = "Allow Once"
+to = "Разрешить однократно"
+
+[[term]]
+en = "Block"
+to = "Заблокировать"
+
+[[term]]
+en = "Privacy"
+to = "Конфиденциальность"
+
+[[term]]
+en = "Security"
+to = "Безопасность"
+
+[[term]]
+en = "Encryption"
+to = "Шифрование"
+
+[[term]]
+en = "Encrypted"
+to = "Зашифровано"
+note = "agrees with the noun if next to it"
+
+[[term]]
+en = "Certificate"
+to = "Сертификат"
+
+[[term]]
+en = "Key"
+to = "Ключ"
+
+[[term]]
+en = "Fingerprint"
+to = "Отпечаток"
+
+[[term]]
+en = "Update"
+to = "Обновление"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "Обновить"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Установить"
+
+[[term]]
+en = "Uninstall"
+to = "Деинсталлировать"
+note = "“Удалить” is usual for apps"
+
+[[term]]
+en = "Version"
+to = "Версия"
+
+[[term]]
+en = "Download"
+to = "Загрузка"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "Загрузить"
+avoid = ["Скачать"]
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Загрузить на сервер"
+note = "or “Отправить”, so that it isn’t taken for a download"
+
+[[term]]
+en = "Downloads"
+to = "Загрузки"
+
+[[term]]
+en = "Sync"
+to = "Синхронизация"
+note = "verb: “Синхронизировать”"
+
+[[term]]
+en = "Backup"
+to = "Резервная копия"
+
+[[term]]
+en = "Back Up"
+to = "Создать резервную копию"
+
+[[term]]
+en = "Disk"
+to = "Диск"
+
+[[term]]
+en = "Drive"
+to = "Накопитель"
+
+[[term]]
+en = "Volume"
+to = "Том"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "Громкость"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "Раздел"
+
+[[term]]
+en = "Format"
+to = "Форматировать"
+
+[[term]]
+en = "Erase"
+to = "Стереть"
+
+[[term]]
+en = "Mount"
+to = "Смонтировать"
+note = "“Подключить” in GNOME"
+
+[[term]]
+en = "Eject"
+to = "Извлечь"
+
+[[term]]
+en = "Storage"
+to = "Хранилище"
+
+[[term]]
+en = "Memory"
+to = "Память"
+
+[[term]]
+en = "Processor"
+to = "Процессор"
+
+[[term]]
+en = "Graphics"
+to = "Графика"
+
+[[term]]
+en = "Process"
+to = "Процесс"
+
+[[term]]
+en = "Task"
+to = "Задача"
+avoid = ["Задание"]
+
+[[term]]
+en = "App"
+to = "Приложение"
+note = "neuter"
+
+[[term]]
+en = "Application"
+to = "Приложение"
+
+[[term]]
+en = "Service"
+to = "Служба"
+
+[[term]]
+en = "Component"
+to = "Компонент"
+
+[[term]]
+en = "Extension"
+to = "Расширение"
+
+[[term]]
+en = "Browser"
+to = "Браузер"
+
+[[term]]
+en = "Website"
+to = "Сайт"
+note = "“веб-сайт” in formal text"
+
+[[term]]
+en = "Web page"
+to = "Веб-страница"
+
+[[term]]
+en = "Bookmark"
+to = "Закладка"
+
+[[term]]
+en = "History"
+to = "История"
+
+[[term]]
+en = "Private window"
+to = "Частное окно"
+
+[[term]]
+en = "Cookie"
+to = "Файл cookie"
+
+[[term]]
+en = "Reload"
+to = "Обновить"
+note = "a page"
+
+[[term]]
+en = "Home page"
+to = "Домашняя страница"
+
+[[term]]
+en = "Address bar"
+to = "Адресная строка"
+
+[[term]]
+en = "Terminal"
+to = "Терминал"
+
+[[term]]
+en = "Command"
+to = "Команда"
+
+[[term]]
+en = "Console"
+to = "Консоль"
+
+[[term]]
+en = "Log"
+to = "Журнал"
+avoid = ["Лог"]
+
+[[term]]
+en = "Error"
+to = "Ошибка"
+
+[[term]]
+en = "Warning"
+to = "Предупреждение"
+
+[[term]]
+en = "Crash"
+to = "Сбой"
+note = "“Приложение неожиданно завершило работу”"
+
+[[term]]
+en = "Report"
+to = "Отчет"
+
+[[term]]
+en = "Feedback"
+to = "Обратная связь"
+note = "“Отзыв” for one"
+
+[[term]]
+en = "License"
+to = "Лицензия"
+
+[[term]]
+en = "Source code"
+to = "Исходный код"
+
+[[term]]
+en = "Repository"
+to = "Репозиторий"
+
+[[term]]
+en = "Branch"
+to = "Ветка"
+
+[[term]]
+en = "Commit"
+to = "Коммит"
+note = "verb: “Зафиксировать”"
+
+[[term]]
+en = "Merge"
+to = "Слить"
+note = "noun: “Слияние”"
+
+[[term]]
+en = "Conflict"
+to = "Конфликт"
+
+[[term]]
+en = "Container"
+to = "Контейнер"
+
+[[term]]
+en = "Virtual machine"
+to = "Виртуальная машина"
+
+[[term]]
+en = "Image"
+to = "Образ"
+note = "of a container or disk"
+
+[[term]]
+en = "Snapshot"
+to = "Снимок"
+note = "of a state; “снапшот” is jargon"
+
+[[term]]
+en = "Photo"
+to = "Фото"
+note = "“фотография” in sentences"
+
+[[term]]
+en = "Picture"
+to = "Изображение"
+note = "“картинка” is colloquial"
+
+[[term]]
+en = "Image"
+to = "Изображение"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Видео"
+note = "neuter, not declined"
+
+[[term]]
+en = "Album"
+to = "Альбом"
+
+[[term]]
+en = "Camera"
+to = "Камера"
+
+[[term]]
+en = "Microphone"
+to = "Микрофон"
+
+[[term]]
+en = "Screenshot"
+to = "Снимок экрана"
+avoid = ["Скриншот"]
+
+[[term]]
+en = "Screen recording"
+to = "Запись экрана"
+
+[[term]]
+en = "Record"
+to = "Записать"
+
+[[term]]
+en = "Recording"
+to = "Запись"
+
+[[term]]
+en = "Crop"
+to = "Обрезать"
+
+[[term]]
+en = "Rotate"
+to = "Повернуть"
+
+[[term]]
+en = "Flip"
+to = "Отразить"
+
+[[term]]
+en = "Zoom In"
+to = "Увеличить"
+
+[[term]]
+en = "Zoom Out"
+to = "Уменьшить"
+
+[[term]]
+en = "Full Screen"
+to = "Полноэкранный режим"
+note = "“Во весь экран” in a command"
+
+[[term]]
+en = "Play"
+to = "Воспроизвести"
+
+[[term]]
+en = "Pause"
+to = "Пауза"
+note = "verb: “Приостановить”"
+
+[[term]]
+en = "Stop"
+to = "Остановить"
+note = "on a player: “Стоп”"
+
+[[term]]
+en = "Mute"
+to = "Выключить звук"
+
+[[term]]
+en = "Playlist"
+to = "Плейлист"
+
+[[term]]
+en = "Episode"
+to = "Выпуск"
+note = "of a series: “Эпизод”"
+
+[[term]]
+en = "Podcast"
+to = "Подкаст"
+
+[[term]]
+en = "Audiobook"
+to = "Аудиокнига"
+
+[[term]]
+en = "Chapter"
+to = "Глава"
+
+[[term]]
+en = "Feed"
+to = "Лента"
+avoid = ["Фид"]
+
+[[term]]
+en = "Article"
+to = "Статья"
+
+[[term]]
+en = "Book"
+to = "Книга"
+
+[[term]]
+en = "Dictionary"
+to = "Словарь"
+
+[[term]]
+en = "Translation"
+to = "Перевод"
+
+[[term]]
+en = "Calendar"
+to = "Календарь"
+
+[[term]]
+en = "Event"
+to = "Событие"
+
+[[term]]
+en = "Reminder"
+to = "Напоминание"
+
+[[term]]
+en = "Due date"
+to = "Срок"
+note = "“Срок выполнения” in full"
+
+[[term]]
+en = "List"
+to = "Список"
+
+[[term]]
+en = "Note"
+to = "Заметка"
+
+[[term]]
+en = "Spreadsheet"
+to = "Электронная таблица"
+
+[[term]]
+en = "Table"
+to = "Таблица"
+
+[[term]]
+en = "Row"
+to = "Строка"
+
+[[term]]
+en = "Column"
+to = "Столбец"
+
+[[term]]
+en = "Cell"
+to = "Ячейка"
+
+[[term]]
+en = "Page"
+to = "Страница"
+
+[[term]]
+en = "Print"
+to = "Напечатать"
+avoid = ["Распечатать"]
+
+[[term]]
+en = "Printer"
+to = "Принтер"
+
+[[term]]
+en = "Scanner"
+to = "Сканер"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+note = "masculine as a file"
+
+[[term]]
+en = "Location"
+to = "Геопозиция"
+note = "of a file: “Расположение”"
+
+[[term]]
+en = "Map"
+to = "Карта"
+
+[[term]]
+en = "Directions"
+to = "Маршрут"
+
+[[term]]
+en = "Weather"
+to = "Погода"
+
+[[term]]
+en = "Forecast"
+to = "Прогноз"
+
+[[term]]
+en = "Temperature"
+to = "Температура"
+
+[[term]]
+en = "Language"
+to = "Язык"
+
+[[term]]
+en = "Region"
+to = "Регион"
+
+[[term]]
+en = "Time zone"
+to = "Часовой пояс"
+
+[[term]]
+en = "Keyboard"
+to = "Клавиатура"
+
+[[term]]
+en = "Keyboard layout"
+to = "Раскладка клавиатуры"
+
+[[term]]
+en = "Input method"
+to = "Метод ввода"
+
+[[term]]
+en = "Mouse"
+to = "Мышь"
+
+[[term]]
+en = "Trackpad"
+to = "Трекпад"
+
+[[term]]
+en = "Pointer"
+to = "Указатель"
+
+[[term]]
+en = "Scroll"
+to = "Прокрутка"
+note = "verb: “Прокручивать”"
+
+[[term]]
+en = "Scroll bar"
+to = "Полоса прокрутки"
+
+[[term]]
+en = "Click"
+to = "Нажатие"
+note = "“щелчок” is also usual"
+
+[[term]]
+en = "Double-click"
+to = "Двойное нажатие"
+
+[[term]]
+en = "Drag"
+to = "Перетащить"
+
+[[term]]
+en = "Drop"
+to = "Отпустить"
+
+[[term]]
+en = "Accessibility"
+to = "Универсальный доступ"
+note = "“Специальные возможности” on Windows"
+
+[[term]]
+en = "Contrast"
+to = "Контрастность"
+note = "“Контраст” also works"
+
+[[term]]
+en = "Dark"
+to = "Темное"
+note = "neuter for “оформление”; agrees with the noun"
+
+[[term]]
+en = "Light"
+to = "Светлое"
+note = "neuter for “оформление”; agrees with the noun"
+
+[[term]]
+en = "Automatic"
+to = "Автоматически"
+note = "as an adjective: “Автоматический”"
+
+[[term]]
+en = "On"
+to = "Вкл."
+note = "state of a switch; “Включено” in sentences"
+
+[[term]]
+en = "Off"
+to = "Выкл."
+note = "state of a switch"
+
+[[term]]
+en = "Enabled"
+to = "Включено"
+
+[[term]]
+en = "Disabled"
+to = "Выключено"
+note = "“Отключено” also works"
+
+[[term]]
+en = "None"
+to = "Нет"
+
+[[term]]
+en = "All"
+to = "Все"
+
+[[term]]
+en = "Other"
+to = "Другое"
+note = "agrees with the noun"
+
+[[term]]
+en = "Unknown"
+to = "Неизвестно"
+note = "agrees with the noun if next to it"
+
+[[term]]
+en = "Untitled"
+to = "Без названия"
+
+[[term]]
+en = "Loading…"
+to = "Загрузка…"
+
+[[term]]
+en = "Waiting…"
+to = "Ожидание…"
+
+[[term]]
+en = "Progress"
+to = "Ход выполнения"
+
+[[term]]
+en = "Agent"
+to = "Агент"
+
+[[term]]
+en = "Assistant"
+to = "Помощник"
+note = "“ассистент” also works"
+
+[[term]]
+en = "Model"
+to = "Модель"
+note = "feminine"
+
+[[term]]
+en = "Prompt"
+to = "Запрос"
+note = "“промпт” is jargon"
+
+[[term]]
+en = "Provider"
+to = "Поставщик"
+
+[[term]]
+en = "API key"
+to = "Ключ API"
+
+[[term]]
+en = "Plug-in"
+to = "Плагин"
+note = "“подключаемый модуль” in full"
+
+[[term]]
+en = "Pin"
+to = "Закрепить"
+
+[[term]]
+en = "Archive"
+to = "Архив"
+
+[[term]]
+en = "Extract"
+to = "Извлечь"
+note = "“Распаковать” for a whole archive"
+
+[[term]]
+en = "Compress"
+to = "Сжать"
+
+[[term]]
+en = "Torrent"
+to = "Торрент"
+
+[[term]]
+en = "Seed"
+to = "Раздавать"
+
+[[term]]
+en = "Peer"
+to = "Пир"
+note = "“участник” in sentences"
+
+[[term]]
+en = "Shelf"
+to = "Полка"
+
+[[term]]
+en = "Workspace"
+to = "Рабочее пространство"
+
+[[term]]
+en = "Gallery"
+to = "Галерея"
+
+[[term]]
+en = "Draft"
+to = "Черновик"
+
+[[term]]
+en = "Template"
+to = "Шаблон"
+
+[[term]]
+en = "Glossary"
+to = "Глоссарий"
+
+[[term]]
+en = "String"
+to = "Строка"
+
+[[term]]
+en = "Fuzzy"
+to = "Неточный"

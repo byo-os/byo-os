@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "Principiante"
+
+#. How difficult a game is, between Beginner and Expert
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "Intermedio"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "Esperto"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Gioco"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "Nuova partita"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "Punti interrogativi"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "Migliori tempi…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "Come si gioca"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover"
+msgstr "Scopri"
+
+#. What a button does: put a flag on a cell
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Flag"
+msgstr "Segna"
+
+#. What a button does: start a new game. It has to be short.
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "New"
+msgstr "Nuova"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "Campo minato"
+
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Level"
+msgstr "Livello"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "Migliori tempi"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "Campo personalizzato"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count} secondo. Inserisci il tuo nome."
+msgstr[1] "{level}: {count} secondi. Inserisci il tuo nome."
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "Nuovo miglior tempo"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "Anonimo"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "Altezza"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "Larghezza"
+
+#. How many mines there are in the game
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "Mine"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} secondo"
+msgstr[1] "{count} secondi"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "Scopri tutte le caselle senza mine. Un numero indica quante mine ci sono nelle otto caselle circostanti. La prima casella è sempre sicura."
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "Premi una casella per scoprirla. Fai clic con il tasto destro per contrassegnare con una bandierina una casella in cui pensi ci sia una mina, e di nuovo per un punto interrogativo o nulla. Su un trackpad, tieni premuto Ctrl o ⌘ e fai clic."
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "Se intorno a un numero c’è lo stesso numero di bandierine, premilo con entrambi i tasti del mouse, con il tasto centrale, con un clic tenendo premuto Maiusc o con un doppio clic per scoprire tutte le altre caselle circostanti. Se una bandierina è sbagliata, perdi."
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "Su un touchscreen, tocca una casella per scoprirla, tocca un numero per scoprire le caselle circostanti e tieni premuta una casella per contrassegnarla."
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "Il contatore a sinistra indica quante mine non sono ancora contrassegnate, quello a destra i secondi trascorsi. Premi la faccina per iniziare una nuova partita."
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "Tastiera: usa i tasti freccia per spostarti. Premi Spazio o Invio per scoprire una casella o tutte le caselle intorno a un numero, F per contrassegnare una casella e F2 per iniziare una nuova partita."
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "Punti interrogativi"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "Per le caselle su cui hai dubbi"
+
+#~ msgid "Level"
+#~ msgstr "Livello"

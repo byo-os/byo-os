@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "Dispositivo desconocido"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "Verifica que el dispositivo muestre el código {code}."
+
+#. The verb: connects a Bluetooth device for the first time
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "Enlazar"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "¿Enlazar con “{name}”?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "¿Permitir que “{name}” se conecte?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "Escribe {code} en el dispositivo y presiona Enter."
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "Enlazar con “{name}”"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "Red Wi-Fi"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "Configuración del sistema"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "Contenido web"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Sistema"

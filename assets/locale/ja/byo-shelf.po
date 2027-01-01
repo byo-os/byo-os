@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "シェルフ"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "シェルフを非表示"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "ここに項目をドロップ"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "「{name}」を取り除く"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "すべてをドラッグ"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "画像"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "連絡先"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "テキスト"
+
+#. Something on the shelf, if nobody knows what kind of thing it is
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "項目"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count}項目"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count}個のファイル"

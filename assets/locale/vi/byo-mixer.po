@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Âm thanh đầu ra"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Âm thanh"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Tăng âm lượng"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Giảm âm lượng"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Bộ trộn"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Bảng nối dây"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Hiển thị kênh"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Bộ trộn âm thanh"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Chế độ"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Dịch vụ âm thanh không phản hồi."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Bộ trộn âm thanh cần có PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Âm thanh không khả dụng"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Ứng dụng đang dùng micrô"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Bật tiếng"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Âm lượng"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Đầu ra"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Đầu vào"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Không có thiết bị đầu ra"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Không có thiết bị đầu vào"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Thiết bị này không có điều khiển âm lượng"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Mặc định ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Nhiều thiết bị"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "Chưa hỗ trợ thay đổi âm lượng và thiết bị của từng ứng dụng trên macOS."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Không có ứng dụng nào đang phát âm thanh"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} luồng"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Nguồn"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Đích"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "Trái"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "Giữa"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Loa siêu trầm"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Sau trái"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Sau phải"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Bên trái"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Bên phải"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Kênh {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Hiển thị mức âm thanh"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Hiển thị mức đầu vào"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Bật micrô trong khi Bộ trộn âm thanh đang mở"
+
+#~ msgid "Mono"
+#~ msgstr "Đơn sắc"

@@ -1,6 +1,7 @@
 //! The apps that were made from websites, as files: what is known about each, its icon, and the `.desktop` file that makes
 //! it an app for everyone else.
 
+use byo_kit::tr;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -173,7 +174,7 @@ impl App {
             out.push_str(&format!("{key}={}\n", escaped(value)));
         };
         line("Name", &self.name);
-        line("Comment", &format!("From {}", self.start.host()));
+        line("Comment", &tr!("From {site}", site = self.start.host()));
         line("Keywords", "web;");
         line(
             "Icon",

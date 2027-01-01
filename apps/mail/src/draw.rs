@@ -11,6 +11,7 @@ use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::ranges;
 use byo_kit::share;
 use byo_kit::split::{self, Panes};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::words::{self, Line};
 use super::{APP, Account, Attached, Finds, Folder, MAILS, Mail, Open, Place, Side, Step};
@@ -29,89 +30,98 @@ pub type Item = (&'static str, &'static str, &'static str);
 pub const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("new", "New Message", "Ctrl+N"),
-            ("sync", "Get New Mail", "Ctrl+Shift+N"),
+            ("new", tr_later!("New Message"), "Ctrl+N"),
+            ("sync", tr_later!("Get New Mail"), "Ctrl+Shift+N"),
             LINE,
-            ("saveall", "Save Attachments…", "Ctrl+Shift+S"),
-            ("share", "Share…", ""),
+            ("saveall", tr_later!("Save Attachments…"), "Ctrl+Shift+S"),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("addaccount", "Add Account…", ""),
-            ("accounts", "Accounts", ""),
-            ("settings", "Settings…", "Ctrl+,"),
+            ("addaccount", tr_later!("Add Account…"), ""),
+            ("accounts", tr_later!("Accounts"), ""),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
             LINE,
-            ("delete", "Delete", "Ctrl+Backspace"),
-            ("empty", "Empty Folder", ""),
+            ("delete", tr_later!("Delete"), "Ctrl+Backspace"),
+            ("empty", tr_later!("Empty Folder"), ""),
             LINE,
-            ("find", "Find…", "Ctrl+F"),
-            ("server", "Search on Server", "Ctrl+Shift+F"),
+            ("find", tr_later!("Find…"), "Ctrl+F"),
+            ("server", tr_later!("Search on Server"), "Ctrl+Shift+F"),
         ],
     ),
     (
-        "Message",
+        trc_later!("menu", "Message"),
         &[
-            ("edit", "Edit Draft", "Ctrl+E"),
+            ("edit", tr_later!("Edit Draft"), "Ctrl+E"),
             LINE,
-            ("reply", "Reply", "Ctrl+R"),
-            ("reply-all", "Reply to All", "Ctrl+Shift+R"),
-            ("forward", "Forward", "Ctrl+Shift+J"),
+            ("reply", tr_later!("Reply"), "Ctrl+R"),
+            ("reply-all", tr_later!("Reply to All"), "Ctrl+Shift+R"),
+            ("forward", trc_later!("mail", "Forward"), "Ctrl+Shift+J"),
             LINE,
-            ("read", "Read", "Ctrl+Shift+U"),
-            ("flag", "Flagged", "Ctrl+Shift+L"),
-            ("summarize", "Summarize", ""),
+            ("read", tr_later!("Read"), "Ctrl+Shift+U"),
+            ("flag", tr_later!("message", "Flagged"), "Ctrl+Shift+L"),
+            ("summarize", tr_later!("Summarize"), ""),
             LINE,
-            ("archive", "Archive", "Ctrl+Shift+A"),
-            ("junk", "Junk", "Ctrl+Shift+B"),
-            ("notjunk", "Not Junk", ""),
-            ("to", "Move To", ""),
+            // Translators: The verb: moves messages to the archive
+            ("archive", tr_later!("Archive"), "Ctrl+Shift+A"),
+            ("junk", tr_later!("button", "Junk"), "Ctrl+Shift+B"),
+            ("notjunk", tr_later!("Not Junk"), ""),
+            ("to", tr_later!("Move To"), ""),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("threads", "Organize by Conversation", ""),
-            ("unread", "Unread Only", ""),
+            ("threads", tr_later!("Organize by Conversation"), ""),
+            ("unread", tr_later!("Unread Only"), ""),
             LINE,
-            ("pictures", "Load Images", "Ctrl+Shift+I"),
-            ("plain", "Show as Plain Text", "Ctrl+Alt+P"),
-            ("details", "Show All Recipients", ""),
-            ("again", "Reload Message", ""),
+            ("pictures", tr_later!("Load Images"), "Ctrl+Shift+I"),
+            ("plain", tr_later!("Show as Plain Text"), "Ctrl+Alt+P"),
+            ("details", tr_later!("Show All Recipients"), ""),
+            ("again", tr_later!("Reload Message"), ""),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
 
 /// What the right button shows for mails
 pub const FOR_MAIL: [Item; 13] = [
-    ("reply", "Reply", ""),
-    ("reply-all", "Reply to All", ""),
-    ("forward", "Forward", ""),
+    ("reply", tr_later!("Reply"), ""),
+    ("reply-all", tr_later!("Reply to All"), ""),
+    ("forward", trc_later!("mail", "Forward"), ""),
     LINE,
-    ("read", "Read", ""),
-    ("flag", "Flagged", ""),
+    ("read", tr_later!("Read"), ""),
+    ("flag", tr_later!("message", "Flagged"), ""),
     LINE,
-    ("archive", "Archive", ""),
-    ("junk", "Junk", ""),
-    ("notjunk", "Not Junk", ""),
-    ("to", "Move To", ""),
+    // Translators: The verb: moves messages to the archive
+    ("archive", tr_later!("Archive"), ""),
+    ("junk", tr_later!("button", "Junk"), ""),
+    ("notjunk", tr_later!("Not Junk"), ""),
+    ("to", tr_later!("Move To"), ""),
     ("share", share::LABEL, ""),
-    ("delete", "Delete", ""),
+    ("delete", tr_later!("Delete"), ""),
 ];
 
-pub const FOR_DRAFT: [Item; 3] = [("edit", "Edit", ""), LINE, ("delete", "Delete", "")];
+pub const FOR_DRAFT: [Item; 3] = [
+    ("edit", tr_later!("Edit"), ""),
+    LINE,
+    ("delete", tr_later!("Delete"), ""),
+];
 
-pub const FOR_PLACE: [Item; 2] = [("sync", "Get New Mail", ""), ("empty", "Empty Folder", "")];
+pub const FOR_PLACE: [Item; 2] = [
+    ("sync", tr_later!("Get New Mail"), ""),
+    ("empty", tr_later!("Empty Folder"), ""),
+];
 
 /// What the window got last, so that only what is different is sent
 #[derive(Default)]
@@ -137,7 +147,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Mail"),
+        val("title", tr!("Mail")),
         val("app-id", APP),
         val("width", "1120"),
         val("height", "720"),
@@ -189,7 +199,7 @@ fn sidebar(page: &mut Page) {
                 flag("refreshes"),
             ];
             page.put("list-view", "rows", &list);
-            let class = "absolute left-0 right-0 top-24 px-6 flex-col items-center";
+            let class = "absolute start-0 end-0 top-24 px-6 flex-col items-center";
             let over = [val("class", class), val("pointer-events", "none")];
             page.put("view", "empty", &over);
         });
@@ -218,18 +228,19 @@ fn lists(mail: &Mail) -> [Prop; 5] {
         val("toolbar", "bar-top"),
         val("inside", "sidebar"),
         val("title", title_of_place(mail)),
-        val("sidebar-title", "Folders"),
+        val("sidebar-title", tr!("Folders")),
         val("can-go-back", mail.is_stepping().to_string()),
     ]
 }
 
 /// What a swipe does with the messages in the list. All of it is in their menu, too.
 fn swipe(mail: &Mail) -> Prop {
-    let delete = "delete=Delete,sf:trash fd:user-trash,danger";
+    let delete = format!("delete={},sf:trash fd:user-trash,danger", tr!("Delete"));
     let has_archive = !mail.has_drafts() && !matches!(mail.role(), "archive" | "trash" | "junk");
     let archive = match has_archive {
-        true => "\narchive=Archive,sf:archivebox fd:mail-archive",
-        false => "",
+        // Translators: The verb: moves messages to the archive
+        true => format!("\narchive={},sf:archivebox fd:mail-archive", tr!("Archive")),
+        false => String::new(),
     };
     val("swipe", format!("{delete}{archive}"))
 }
@@ -386,7 +397,7 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
     };
     let search = Part::new("toolbar-item", "search", |id, page| {
         let props = [
-            val("label", "Search"),
+            val("label", tr!("Search")),
             val("name", "search"),
             flag("field"),
             flag("always"),
@@ -404,38 +415,44 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
         true => (
             "notjunk",
             "sf:tray.and.arrow.down fd:mail-mark-notjunk",
-            "Not Junk",
+            tr!("Not Junk"),
         ),
-        false => ("junk", "sf:xmark.bin fd:mail-mark-junk", "Junk"),
+        false => (
+            "junk",
+            "sf:xmark.bin fd:mail-mark-junk",
+            trc!("button", "Junk"),
+        ),
     };
     let away = [
-        ("archive", "sf:archivebox fd:mail-archive", "Archive"),
-        ("delete", "sf:trash fd:edit-delete", "Delete"),
+        // Translators: The verb: moves messages to the archive
+        ("archive", "sf:archivebox fd:mail-archive", tr!("Archive")),
+        ("delete", "sf:trash fd:edit-delete", tr!("Delete")),
         junk,
     ];
     let answers = [
         (
             "reply",
             "sf:arrowshape.turn.up.left fd:mail-reply-sender",
-            "Reply",
+            tr!("Reply"),
         ),
         (
             "reply-all",
             "sf:arrowshape.turn.up.left.2 fd:mail-reply-all",
-            "Reply to All",
+            tr!("Reply to All"),
         ),
         (
             "forward",
             "sf:arrowshape.turn.up.right fd:mail-forward",
-            "Forward",
+            trc!("mail", "Forward"),
         ),
     ];
     let new = button(
         "new",
         "sf:square.and.pencil fd:mail-message-new",
-        "New Message",
+        tr!("New Message"),
     );
-    let flag_it = button("flag", "sf:flag fd:mail-flag", "Flag");
+    // Translators: The verb: mark a message with a flag
+    let flag_it = button("flag", "sf:flag fd:mail-flag", tr!("Flag"));
     let share = share::button("do-share", can(mail, "share"));
     if mail.is_narrow() {
         // Only what is about the page that is there, and what matters most first, as the rest goes into the menu
@@ -459,8 +476,8 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
     vec![
         new,
         space("space-start"),
-        group("answers", "Reply and Forward", answers),
-        group("away", "Archive and Delete", away),
+        group("answers", tr!("Reply and Forward"), answers),
+        group("away", tr!("Archive and Delete"), away),
         flag_it,
         share,
         space("space-end"),
@@ -471,7 +488,7 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
 fn search_field(mail: &Mail, class: &str) -> Part {
     Part::new("text-field", format!("find-{}", mail.finder), |id, page| {
         let props = [
-            val("placeholder", "Search"),
+            val("placeholder", tr!("Search")),
             val("purpose", "search"),
             val("spelling", "off"),
             val("events", "input"),
@@ -502,23 +519,23 @@ fn about(mail: &Mail, place: &Place) -> (String, &'static str, usize, usize) {
     match place {
         Place::Inbox => {
             let label = if mail.accounts.len() > 1 {
-                "All Inboxes"
+                tr!("All Inboxes")
             } else {
-                "Inbox"
+                tr!("Inbox")
             };
             let inboxes = mail.folders.iter().filter(|f| f.role == "inbox");
             let unread = inboxes.map(|f| f.unread).sum();
             (label.to_owned(), "sf:tray.2 fd:mail-inbox", unread, 0)
         }
-        Place::Flagged => ("Flagged".to_owned(), "sf:flag fd:mail-flag", 0, 0),
+        Place::Flagged => (tr!("Flagged").to_owned(), "sf:flag fd:mail-flag", 0, 0),
         Place::Drafts => {
             let count = mail.drafts.len() - mail.outbox().count();
-            ("Drafts".to_owned(), "sf:doc fd:mail-drafts", count, 0)
+            (tr!("Drafts").to_owned(), "sf:doc fd:mail-drafts", count, 0)
         }
         Place::Outbox => {
             let count = mail.outbox().count();
             (
-                "Outbox".to_owned(),
+                tr!("Outbox").to_owned(),
                 "sf:paperplane fd:mail-outbox",
                 count,
                 0,
@@ -544,10 +561,12 @@ fn about(mail: &Mail, place: &Place) -> (String, &'static str, usize, usize) {
 /// What is wrong with an account, and what a button does about it
 fn trouble(account: &Account) -> Option<(&'static str, &'static str)> {
     Some(match &*account.state {
-        "offline" => ("offline", "Try Again"),
-        "login" | "password" => ("sign-in required", "Password…"),
-        "certificate" => ("not secure", "Review…"),
-        "locked" => ("locked", "Unlock"),
+        // Translators: These follow the name of an account: “Work: offline”.
+        "offline" => (tr!("offline"), tr!("Try Again")),
+        "login" | "password" => (tr!("sign-in required"), tr!("Password…")),
+        "certificate" => (tr!("not secure"), tr!("Review…")),
+        // Translators: Follows the name of an account whose passwords are locked: “Work: locked”
+        "locked" => (tr!("locked"), tr!("Unlock")),
         _ => return None,
     })
 }
@@ -575,7 +594,7 @@ fn account_row(mail: &Mail, id: String, i: usize, account: &str) -> Part {
         page.put_with("source-item", id, &props, |page| {
             if let Some((account, (_, todo))) = trouble {
                 page.slot("end", |page| {
-                    page.view(&format!("{id}-end"), "ml-auto shrink-0", |page| {
+                    page.view(&format!("{id}-end"), "ms-auto shrink-0", |page| {
                         small_button(&format!("do-fix-{account}"), todo, "default", page);
                     });
                 });
@@ -624,8 +643,8 @@ fn side(mail: &Mail, i: usize, side: &Side) -> Part {
 fn title_of_place(mail: &Mail) -> String {
     match (mail.text.is_empty(), mail.finds) {
         (true, _) => about(mail, &mail.place).0,
-        (false, Finds::Server) => "Results on server".to_owned(),
-        (false, _) => "Results".to_owned(),
+        (false, Finds::Server) => tr!("Results on server").to_owned(),
+        (false, _) => tr!("Results").to_owned(),
     }
 }
 
@@ -634,12 +653,14 @@ fn about_search(mail: &Mail) -> Option<Part> {
     match mail.finds {
         Finds::Asking => Some(text(
             "head-busy",
-            "Searching…",
+            tr!("Searching…"),
             "text-xs text-fg-muted shrink-0",
         )),
-        Finds::Here if can(mail, "server") => Some(button("server", "Search on Server", "default")),
+        Finds::Here if can(mail, "server") => {
+            Some(button("server", tr!("Search on Server"), "default"))
+        }
         _ if mail.only_unread && !mail.has_drafts() => {
-            Some(button("unread", "Show All", "default"))
+            Some(button("unread", tr!("Show All"), "default"))
         }
         _ => None,
     }
@@ -669,14 +690,14 @@ fn nothing(mail: &Mail) -> Vec<Part> {
     let say = match () {
         () if !mail.ids.is_empty() => return Vec::new(),
         () if mail.service.is_none() => {
-            "The mail service isn’t running, or Mail isn’t allowed to use it."
+            tr!("The mail service isn’t running, or Mail isn’t allowed to use it.")
         }
-        () if mail.accounts.is_empty() => "No Accounts",
+        () if mail.accounts.is_empty() => tr!("No Accounts"),
         () if !mail.is_loaded => return Vec::new(),
         () if mail.finds == Finds::Asking => return Vec::new(),
-        () if !mail.text.is_empty() => "No Results",
-        () if mail.only_unread => "No Unread Messages",
-        () => "No Messages",
+        () if !mail.text.is_empty() => tr!("No Results"),
+        () if mail.only_unread => tr!("No Unread Messages"),
+        () => tr!("No Messages"),
     };
     let mut all = vec![text("empty-text", say, "text-sm text-fg-muted text-center")];
     if mail.service.is_some() && mail.accounts.is_empty() {
@@ -684,7 +705,7 @@ fn nothing(mail: &Mail) -> Vec<Part> {
             // The view around it lets clicks through, for the list below.
             let props = [val("class", "pt-3"), val("pointer-events", "auto")];
             page.put_with("view", id, &props, |page| {
-                small_button("do-addaccount", "Add Account…", "primary", page);
+                small_button("do-addaccount", tr!("Add Account…"), "primary", page);
             });
         }));
     }
@@ -695,8 +716,8 @@ fn nothing(mail: &Mail) -> Vec<Part> {
 fn who<'a>(mail: &Mail, line: &'a Line) -> std::borrow::Cow<'a, str> {
     let is_own = mail.has_drafts() || matches!(&*line.role, "sent" | "drafts");
     match is_own {
-        true if line.to.is_empty() => "No recipients".into(),
-        true => format!("To: {}", line.to).into(),
+        true if line.to.is_empty() => tr!("No recipients").into(),
+        true => tr!("To: {people}", people = line.to).into(),
         false if line.from.is_empty() => (&*line.address).into(),
         false => (&*line.from).into(),
     }
@@ -709,14 +730,21 @@ fn row(mail: &Mail, i: usize) -> Part {
     Part::new("list-item", format!("row-{i}"), |id, page| {
         let mut props = vec![val("index", i.to_string()), val("class", "w-full h-full")];
         if !mail.has_drafts() {
+            // Translators: What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
             let read = match is_unread {
-                true => "read=Read,sf:envelope.open fd:mail-read",
-                false => "read=Unread,sf:envelope.badge fd:mail-unread",
+                true => format!(
+                    "read={},sf:envelope.open fd:mail-read",
+                    trc!("button", "Read")
+                ),
+                false => format!(
+                    "read={},sf:envelope.badge fd:mail-unread",
+                    trc!("button", "Unread")
+                ),
             };
             props.push(val("swipe-start", read));
         }
         page.put_with("list-item", id, &props, |page| {
-            let class = "w-full h-full flex-row gap-1.5 pr-2 py-1.5";
+            let class = "w-full h-full flex-row gap-1.5 pe-2 py-1.5";
             let inside = [val("class", class), val("events", "pointerdown")];
             page.put_with("view", &format!("{id}-in"), &inside, |page| {
                 let class = "w-3.5 h-5 shrink-0 flex-row items-center justify-end";
@@ -754,7 +782,7 @@ fn row_text(mail: &Mail, id: &str, line: &Line, is_unread: bool, count: usize, p
     });
     page.view(&format!("{id}-middle"), across, |page| {
         let subject = if line.subject.is_empty() {
-            "No subject"
+            tr!("No subject")
         } else {
             &line.subject
         };
@@ -781,8 +809,8 @@ fn row_text(mail: &Mail, id: &str, line: &Line, is_unread: bool, count: usize, p
     let (say, color) = match &*line.state {
         "failed" => (&*line.error, "text-danger"),
         "waiting" if !line.error.is_empty() => (&*line.error, "text-warning"),
-        "waiting" => ("Waiting to send", "text-fg-muted"),
-        "sending" | "sent" => ("Sending…", "text-fg-muted"),
+        "waiting" => (tr!("Waiting to send"), "text-fg-muted"),
+        "sending" | "sent" => (tr!("Sending…"), "text-fg-muted"),
         _ => (&*line.snippet, "text-fg-muted"),
     };
     // What was found can be anywhere.
@@ -809,7 +837,7 @@ fn paper(mail: &Mail) -> Vec<Part> {
     let Some(open) = &mail.open else {
         let say = match (mail.has_drafts(), mail.chosen.len()) {
             (true, 1) => return vec![draft(mail)],
-            _ => "No Message Selected",
+            _ => tr!("No Message Selected"),
         };
         return vec![Empty::new(say).part("nobody")];
     };
@@ -827,14 +855,14 @@ fn paper(mail: &Mail) -> Vec<Part> {
                     let id = format!("do-here-fix-{}", account.id);
                     small_button(&id, todo, "primary", page);
                 }
-                None => small_button("do-again", "Try Again", "default", page),
+                None => small_button("do-again", tr!("Try Again"), "default", page),
             }
         }));
         return all;
     }
     if !open.is_there {
         all.push(middle("loading", |page| {
-            page.text("loading-text", "Loading…", "text-sm text-fg-muted");
+            page.text("loading-text", tr!("Loading…"), "text-sm text-fg-muted");
         }));
         return all;
     }
@@ -860,21 +888,22 @@ fn middle(id: &str, inside: impl FnOnce(&mut Page)) -> Part {
 
 fn several(mail: &Mail) -> Part {
     middle("several", |page| {
-        let say = format!("{} messages", mail.chosen.len());
+        let say = trn!("{count} message", "{count} messages", mail.chosen.len());
         page.text("several-text", &say, "text-lg text-fg");
         let class = "flex-row flex-wrap justify-center gap-2";
         page.view("several-row", class, |page| {
             let read = if mail.is_read() {
-                "Mark as Unread"
+                tr!("Mark as Unread")
             } else {
-                "Mark as Read"
+                tr!("Mark as Read")
             };
             let all = [
-                ("archive", "Archive"),
+                // Translators: The verb: moves messages to the archive
+                ("archive", tr!("Archive")),
                 ("read", read),
-                ("flag", "Flag"),
-                ("junk", "Junk"),
-                ("delete", "Delete"),
+                ("flag", tr!("Flag")),
+                ("junk", trc!("button", "Junk")),
+                ("delete", tr!("Delete")),
             ];
             for (name, label) in all.iter().filter(|(name, _)| can(mail, name)) {
                 small_button(&format!("do-several-{name}"), label, "default", page);
@@ -888,7 +917,7 @@ fn draft(mail: &Mail) -> Part {
     middle("draft", |page| {
         let Some(line) = line else { return };
         let subject = if line.subject.is_empty() {
-            "No subject"
+            tr!("No subject")
         } else {
             &line.subject
         };
@@ -898,16 +927,16 @@ fn draft(mail: &Mail) -> Part {
             "text-lg text-fg text-center",
         );
         let (say, button) = match &*line.state {
-            "draft" => (who(mail, line).into_owned(), Some("Edit")),
+            "draft" => (who(mail, line).into_owned(), Some(tr!("Edit"))),
             "failed" => (
-                format!("This message couldn’t be sent. {}", line.error),
-                Some("Edit"),
+                tr!("This message couldn’t be sent. {error}", error = line.error),
+                Some(tr!("Edit")),
             ),
             "waiting" => (
-                format!("Waiting to send. {}", line.error),
-                Some("Cancel and Edit"),
+                tr!("Waiting to send. {error}", error = line.error),
+                Some(tr!("Cancel and Edit")),
             ),
-            _ => ("Sending…".to_owned(), None),
+            _ => (tr!("Sending…").to_owned(), None),
         };
         page.text(
             "draft-text",
@@ -969,10 +998,9 @@ fn said(mail: &Mail, i: usize, line: Option<&Line>, is_open: bool) -> Part {
 /// Names of people as others have written them, and how many are left out
 fn people(all: &[String], shows_all: bool) -> String {
     if shows_all || all.len() <= PEOPLE {
-        return cut(&all.join(", "), 4000);
+        return cut(&formats::list(all), 4000);
     }
-    let shown = all[..PEOPLE].join(", ");
-    format!("{} and {} more", cut(&shown, 600), all.len() - PEOPLE)
+    cut(&formats::names(all, PEOPLE), 600)
 }
 
 fn top(mail: &Mail, open: &Open) -> Part {
@@ -980,7 +1008,7 @@ fn top(mail: &Mail, open: &Open) -> Part {
         let class = "w-full shrink-0 flex-col gap-0.5 px-5 pt-4 pb-3 border-b border-line-faint";
         page.view(id, class, |page| {
             let subject = if open.subject.is_empty() {
-                "No subject"
+                tr!("No subject")
             } else {
                 &open.subject
             };
@@ -1007,9 +1035,13 @@ fn top(mail: &Mail, open: &Open) -> Part {
             );
             let date = words::long_date(open.date, mail.now.time_zone());
             page.text(&format!("{id}-date"), &date, "text-xs text-fg-muted w-full");
-            let shown = [("to", "To", &open.to), ("cc", "Cc", &open.cc)];
-            for (name, label, all) in shown.iter().filter(|(_, _, all)| !all.is_empty()) {
-                let say = format!("{label}: {}", people(all, open.has_details));
+            let shown = [("to", &open.to), ("cc", &open.cc)];
+            for (name, all) in shown.iter().filter(|(_, all)| !all.is_empty()) {
+                let people = people(all, open.has_details);
+                let say = match *name {
+                    "to" => tr!("To: {people}", people),
+                    _ => tr!("Cc: {people}", people),
+                };
                 let class = if open.has_details { "" } else { "truncate" };
                 let class = format!("text-xs text-fg-muted w-full {class}");
                 page.text(&format!("{id}-{name}"), &say, &class);
@@ -1017,9 +1049,9 @@ fn top(mail: &Mail, open: &Open) -> Part {
             let is_long = |all: &[String]| all.len() > PEOPLE || people(all, false).len() > 80;
             if is_long(&open.to) || is_long(&open.cc) {
                 let label = if open.has_details {
-                    "Show Less"
+                    tr!("Show Less")
                 } else {
-                    "Show All"
+                    tr!("Show All")
                 };
                 page.view(&format!("{id}-more"), "flex-row pt-1", |page| {
                     small_button("do-details", label, "default", page);
@@ -1046,22 +1078,22 @@ fn warnings(open: &Open) -> Vec<Part> {
     let sign = "sf:exclamationmark.triangle fd:dialog-warning";
     let warning = |name: &String| {
         let say = match &**name {
-            "other-address" => format!(
-                "The sender’s name looks like an email address, but this message was sent from {}.",
-                shorten(&open.address, 100)
+            "other-address" => tr!(
+                "The sender’s name looks like an email address, but this message was sent from {address}.",
+                address = shorten(&open.address, 100)
             ),
-            "odd-domain" => format!(
-                "The address {} contains look-alike characters. The sender may not be who you think.",
-                shorten(&open.address, 100)
+            "odd-domain" => tr!(
+                "The address {address} contains look-alike characters. The sender may not be who you think.",
+                address = shorten(&open.address, 100)
             ),
-            "other-reply" => "Replies go to a different domain than the sender’s.".to_owned(),
+            "other-reply" => tr!("Replies go to a different domain than the sender’s.").to_owned(),
             _ => return None,
         };
         Some(banner(&format!("warning-{name}"), sign, &say, |_| ()))
     };
     let mut all: Vec<_> = open.warnings.iter().filter_map(warning).collect();
     if open.is_encrypted {
-        let say = "This message is encrypted and can’t be displayed.";
+        let say = tr!("This message is encrypted and can’t be displayed.");
         all.push(banner(
             "warning-encrypted",
             "sf:lock fd:mail-encrypted",
@@ -1073,14 +1105,13 @@ fn warnings(open: &Open) -> Vec<Part> {
 }
 
 fn blocked(open: &Open) -> Part {
-    let say = match open.blocked {
-        1 => "1 remote image wasn’t loaded. Loading it can tell the sender that you read this message.".to_owned(),
-        count => format!(
-            "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
-        ),
-    };
+    let say = trn!(
+        "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message.",
+        "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message.",
+        open.blocked
+    );
     banner("blocked", "sf:eye.slash fd:view-hidden", &say, |page| {
-        small_button("do-pictures", "Load Images", "default", page);
+        small_button("do-pictures", tr!("Load Images"), "default", page);
     })
 }
 
@@ -1095,7 +1126,7 @@ fn files(open: &Open) -> Part {
                 chip(&format!("file-{i}"), *i, file, page);
             }
             if shown.len() > 1 {
-                small_button("do-saveall", "Save All…", "ghost", page);
+                small_button("do-saveall", tr!("Save All…"), "ghost", page);
             }
         });
     })
@@ -1115,10 +1146,12 @@ fn chip(id: &str, i: usize, file: &Attached, page: &mut Page) {
         page.view(&format!("{id}-text"), "min-w-0 shrink flex-col", |page| {
             let class = "text-xs text-fg truncate max-w-[220px]";
             page.text(&format!("{id}-name"), &shorten(&file.name, 60), class);
-            let mut say = formats::bytes(file.size);
-            if file.is_risky {
-                say += ", can run as a program";
-            }
+            let size = formats::bytes(file.size);
+            let say = match file.is_risky {
+                // Translators: {size} is the size of an attached file, such as “2 MB”.
+                true => tr!("{size}, can run as a program", size),
+                false => size,
+            };
             page.text(
                 &format!("{id}-size"),
                 &say,
@@ -1126,9 +1159,9 @@ fn chip(id: &str, i: usize, file: &Attached, page: &mut Page) {
             );
         });
         if !file.is_risky {
-            small_button(&format!("do-open-{i}"), "Open", "default", page);
+            small_button(&format!("do-open-{i}"), tr!("Open"), "default", page);
         }
-        small_button(&format!("do-save-{i}"), "Save…", "default", page);
+        small_button(&format!("do-save-{i}"), tr!("Save…"), "default", page);
     });
 }
 
@@ -1179,9 +1212,9 @@ fn toast(mail: &Mail) -> Vec<Part> {
         return Vec::new();
     };
     let label = if toast.draft.is_some() {
-        "Undo Send"
+        tr!("Undo Send")
     } else {
-        "Undo"
+        tr!("Undo")
     };
     vec![Part::new("view", "toast", |id, page| {
         let class = "w-full shrink-0 flex-row items-center gap-3 px-4 py-2 pb-safe-or-2 bg-raised \
@@ -1264,13 +1297,15 @@ fn mark(mail: &Mail, name: &str) -> Option<bool> {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(mail: &Mail, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         if let Some(is_on) = mark(mail, item.name) {
             item.check(is_on);
         }
         let is_possible = can(mail, item.name);
         item.disable(!is_possible);
         match item.name {
+            // Translators: To send a message on to someone else
+            "forward" => item.label = trc!("mail", "Forward"),
             "to" if is_possible => {
                 let label = |f: &Folder| format!("{}{}", "    ".repeat(f.depth.min(6)), f.label);
                 let targets = mail.targets().into_iter().enumerate();
@@ -1294,9 +1329,14 @@ fn items(mail: &Mail, start: &str, title: &str, items: &[Item], page: &mut Page)
 fn titles(mail: &Mail) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(mail, "menu", title, all, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(mail, "menu", title, all, page);
+                },
+            );
         })
     });
     menus.collect()
@@ -1328,17 +1368,19 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
 pub const SHEET: u32 = 460;
 
 pub fn link_sheet(url: &str, height: u32, page: &mut Page) {
-    sheet_window("sheet", LINK, (SHEET, height), page, |page| link(url, page));
+    sheet_window("sheet", tr_now!(LINK), (SHEET, height), page, |page| {
+        link(url, page)
+    });
     page.focus("sheet-body", "");
 }
 
-/// `what` is what would be deleted.
-pub fn forever(what: &str, page: &mut Page) {
-    Alert::new(&format!("Delete {what}?"))
-        .text(
-            "This deletes mail from this computer and from the server. You can’t undo this action.",
-        )
-        .danger("yes", "Delete")
+/// `title` asks whether to do it, and says what would be deleted.
+pub fn forever(title: &str, page: &mut Page) {
+    Alert::new(title)
+        .text(tr!(
+            "This deletes mail from this computer and from the server. You can’t undo this action."
+        ))
+        .danger("yes", tr!("Delete"))
         .cancel()
         .with("app-id", APP)
         .parent("w")
@@ -1367,15 +1409,15 @@ pub fn sheet_window(
     });
 }
 
-const LINK: &str = "Open this link?";
+const LINK: &str = tr_later!("Open this link?");
 
 /// Where a link really goes. The host is what matters, and so it is there on its own.
 pub fn link(url: &str, page: &mut Page) {
     let actions = Actions::new()
-        .also("sheet-copy", "Copy")
-        .cancel("sheet-cancel", "Cancel")
-        .confirm("sheet-yes", "Open");
-    let dialog = Dialog::new("sheet-dialog", LINK, actions).fills();
+        .also("sheet-copy", tr!("Copy"))
+        .cancel("sheet-cancel", tr!("Cancel"))
+        .confirm("sheet-yes", tr!("Open"));
+    let dialog = Dialog::new("sheet-dialog", tr_now!(LINK), actions).fills();
     dialog.draw(page, |page| link_words(url, page));
 }
 
@@ -1387,12 +1429,14 @@ fn link_words(url: &str, page: &mut Page) {
         "text-sm font-semibold text-fg w-full shrink-0",
     );
     let note = match () {
-        () if host.split('.').any(|part| part.starts_with("xn--")) || !host.is_ascii() => Some(
-            "This address contains unusual characters. It may imitate a website that you know.",
-        ),
-        () if url.starts_with("http://") => {
-            Some("This website isn’t encrypted. Others on the network can read what you enter.")
+        () if host.split('.').any(|part| part.starts_with("xn--")) || !host.is_ascii() => {
+            Some(tr!(
+                "This address contains unusual characters. It may imitate a website that you know."
+            ))
         }
+        () if url.starts_with("http://") => Some(tr!(
+            "This website isn’t encrypted. Others on the network can read what you enter."
+        )),
         () => None,
     };
     if let Some(note) = note {

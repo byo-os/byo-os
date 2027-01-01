@@ -8,6 +8,7 @@ use byo_kit::motion::{Point, Track};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
+use byo_kit::tr;
 
 use crate::address;
 use crate::browser::Window;
@@ -161,7 +162,7 @@ pub fn buttons(n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         let props = [
             val("name", "tabs"),
             val("label", count.to_string()),
-            val("aria-label", "Show All Tabs"),
+            val("aria-label", tr!("Show All Tabs")),
             flag("always"),
         ];
         page.put("button", id, &props);
@@ -170,9 +171,9 @@ pub fn buttons(n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
     let back = "sf:chevron.left fd:go-previous";
     let forward = "sf:chevron.right fd:go-next";
     vec![
-        button("back", back, "Back", !tab.can_back),
+        button("back", back, tr!("Back"), !tab.can_back),
         space(0),
-        button("forward", forward, "Forward", !tab.can_forward),
+        button("forward", forward, tr!("Forward"), !tab.can_forward),
         space(1),
         share::button(&format!("do-share-{n}"), can_share),
         space(2),

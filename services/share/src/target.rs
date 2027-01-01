@@ -5,6 +5,7 @@ use std::path::PathBuf;
 
 pub use byo_kit::component::is_installed as exists;
 use byo_kit::folders;
+use byo_kit::tr;
 use byo_kit::types::{FOLDER, TEXT};
 use byo_kit::uri;
 use serde::Deserialize;
@@ -126,40 +127,45 @@ fn strings(all: &[&str]) -> Vec<String> {
 /// What we do ourselves
 pub fn actions() -> Vec<Target> {
     let all = [
-        ("copy", "Copy", "sf:doc.on.doc fd:edit-copy", Does::Copy),
+        (
+            "copy",
+            tr!("Copy"),
+            "sf:doc.on.doc fd:edit-copy",
+            Does::Copy,
+        ),
         (
             "copy-link",
-            "Copy Link",
+            tr!("Copy Link"),
             "sf:link fd:insert-link",
             Does::CopyLink,
         ),
         (
             "share-folder",
-            "Share Folder…",
+            tr!("Share Folder…"),
             "sf:folder.badge.person.crop fd:folder-publicshare",
             Does::ShareFolder,
         ),
         (
             "web-link",
-            "Send with a Link…",
+            tr!("Send with a Link…"),
             "sf:link.badge.plus fd:insert-link",
             Does::WebLink,
         ),
         (
             "save",
-            "Save to Files…",
+            tr!("Save to Files…"),
             "sf:folder fd:document-save-as",
             Does::Save,
         ),
         (
             "print",
-            "Print…",
+            tr!("Print…"),
             "sf:printer fd:document-print",
             Does::Print,
         ),
         (
             "wallpaper",
-            "Set as Wallpaper",
+            tr!("Set as Wallpaper"),
             "sf:photo.on.rectangle fd:preferences-desktop-wallpaper",
             Does::Wallpaper,
         ),
@@ -437,7 +443,7 @@ pub fn words(template: &[String], given: &Given) -> Result<Vec<String>, String> 
         }
     }
     match words.iter().map(String::len).sum::<usize>() > MOST_WORDS {
-        true => Err("The text is too long.".into()),
+        true => Err(tr!("The text is too long.").into()),
         false => Ok(words),
     }
 }

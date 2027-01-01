@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "新規タブで開く"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "圧縮"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "tar.gzで圧縮"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "すぐに削除"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "すべてのウィンドウを閉じる"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "閉じたタブをもう一度開く"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "パスとしてコピー"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "項目をここに移動"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "アイコン"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "ツリー"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "カラム"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "アイコンを大きく"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "アイコンを小さく"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "スタック"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "隠しファイルを表示"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "上へ"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "ホーム"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "フォルダーへ移動…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "最後に開いた日"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "追加日"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "変更日"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "作成日"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "タグ"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "アプリケーション"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "これはフォルダーではなくファイルです。"
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "開く権限がありません。"
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "このパスのフォルダーはありません。"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "フォルダーへ移動"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "このファイルを開けるアプリがありません"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "ファイルを開けません"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path}または{other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "移動"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "byo-appsが動作していないため、ファイルを開けません"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "展開する"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "内容を表示"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "新規ウィンドウで開く場所"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "ホームフォルダー"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "アーカイブを開くとき"

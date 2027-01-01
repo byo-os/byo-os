@@ -23,6 +23,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use byo_kit::{context, routes, share, trash, uri};
 
 use crate::library::Recording;
@@ -163,7 +164,13 @@ impl App {
             client,
             own_folder: folder.clone(),
             folder,
-            settings: Settings::new(settings::DOMAIN, APP, "Audio Recorder", &settings::CARDS),
+            settings: Settings::new(
+                byo_kit::here!(),
+                settings::DOMAIN,
+                APP,
+                byo_kit::tr_later!("Audio Recorder"),
+                &settings::CARDS,
+            ),
             is_open: false,
             is_closing: false,
             recordings: Vec::new(),
@@ -214,13 +221,13 @@ impl App {
         self.is_open = true;
         let recovered = library::recover(&self.folder);
         self.recordings = library::list(&self.folder);
-        self.out
-            .batch(|em| em.observe_many(&["clipboard", byo_kit::formats::OBSERVED]));
+        self.out.batch(|em| em.observe("clipboard"));
         self.page(|page| {
             page.put("app", "main", &[val("app-id", APP)]);
             draw::window(page);
         });
         self.settings.start(&self.out);
+        byo_kit::formats::observe(&self.out);
         self.show_recovered(&recovered);
         let sender = self.sender.clone();
         std::thread::spawn(move || drop(sender.send(Input::Inputs(sound::inputs()))));
@@ -229,10 +236,11 @@ impl App {
 
     fn show_recovered(&mut self, recovered: &[PathBuf]) {
         if let Some(path) = recovered.first() {
-            self.problem =
+            self.problem = tr!(
                 "This recording was interrupted and has been recovered. It includes everything \
                             up to the interruption."
-                    .to_owned();
+            )
+            .to_owned();
             self.choose(Some(path.clone()));
         }
     }
@@ -475,7 +483,7 @@ impl App {
                     self.choose(Some(new));
                 }
             }
-            Err(e) => self.problem = format!("Couldn’t rename the recording: {e}"),
+            Err(e) => self.problem = tr!("Couldn’t rename the recording: {error}", error = e),
         }
         self.draw();
     }
@@ -518,7 +526,10 @@ impl App {
         let trashed = match trash::put(&path) {
             Ok(trashed) => trashed,
             Err(e) => {
-                self.problem = format!("Couldn’t move the recording to the trash: {e}");
+                self.problem = tr!(
+                    "Couldn’t move the recording to the trash: {error}",
+                    error = e
+                );
                 return;
             }
         };
@@ -548,9 +559,9 @@ impl App {
         };
         let props = [
             val("mode", "save"),
-            val("title", "Export Recording"),
+            val("title", tr!("Export Recording")),
             val("name", format!("{title}.wav")),
-            val("filters", export::FILTERS),
+            val("filters", export::filters()),
             val("parent", "w"),
         ];
         self.page(|page| page.put("file-dialog", "ask", &props));
@@ -590,7 +601,11 @@ impl App {
                 self.page(|page| page.remove("task", &format!("export-{number}")));
             }
             if let Err(e) = result {
-                self.problem = format!("Couldn’t export “{}”. {e}", export.name);
+                self.problem = tr!(
+                    "Couldn’t export “{name}”. {error}",
+                    name = export.name,
+                    error = e
+                );
             }
         }
         self.draw();
@@ -673,11 +688,17 @@ impl App {
             "default" => Choice::Default,
             id => Choice::Input(id.to_owned()),
         };
-        let title = jiff::Zoned::now().strftime("Recording %Y-%m-%d at %H.%M");
+        let title = jiff::Zoned::now();
+        // It is the name of a file, so the numbers are the same everywhere.
+        let title = tr!(
+            "Recording {date} at {time}",
+            date = title.strftime("%Y-%m-%d"),
+            time = title.strftime("%H.%M")
+        );
         let sender = self.sender.clone();
         let recorder = Recorder::start(
             self.folder.clone(),
-            title.to_string(),
+            title,
             choice,
             Quality::from_name(self.settings.get("quality")),
             move |said| drop(sender.send(Input::Said(said))),
@@ -694,7 +715,7 @@ impl App {
                     bars: 0,
                 });
             }
-            Err(e) => self.problem = format!("Couldn’t start recording: {e}"),
+            Err(e) => self.problem = tr!("Couldn’t start recording: {error}", error = e),
         }
         self.draw();
     }
@@ -914,12 +935,12 @@ impl App {
                 let can = self.live.is_none();
                 self.page(|page| {
                     let all = [
-                        ("rename", "Rename", can),
-                        ("export", "Export…", can),
+                        ("rename", tr!("Rename"), can),
+                        ("export", tr!("Export…"), can),
                         ("share", share::LABEL, can),
-                        ("show", "Show in Files", can),
+                        ("show", tr!("Show in Files"), can),
                         ("-", "", true),
-                        ("delete", "Move to Trash", can),
+                        ("delete", tr!("Move to Trash"), can),
                     ];
                     context::open("popup", props, &all, page);
                 });
@@ -1008,7 +1029,7 @@ impl App {
             }
             Command::Response { props, .. } => {
                 if let Some(error) = get(&props, "error") {
-                    self.problem = format!("Couldn’t open Files: {error}");
+                    self.problem = tr!("Couldn’t open Files: {error}", error);
                     self.draw();
                 }
             }
@@ -1018,15 +1039,22 @@ impl App {
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
                 self.clipboard(&id, &props);
             }
-            // Dates are written in another way.
-            Command::Upsert { kind, .. } if kind == byo_kit::formats::OBSERVED => self.draw(),
             _ => {}
         }
     }
 
     fn input(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    self.page(|page| {
+                        page.patch("app-window", "w", &[val("title", tr!("Audio Recorder"))]);
+                        byo_kit::split::phone_bar(page, "w", tr!("Audio Recorder"));
+                    });
+                    self.draw();
+                }
+                commands.into_iter().for_each(|c| self.command(c));
+            }
             Input::Gone => {}
             Input::Said(said) => self.said(said),
             Input::Inputs(inputs) => {
@@ -1045,7 +1073,7 @@ impl App {
                 self.is_cutting = false;
                 self.reload();
                 match result {
-                    Err(e) => self.problem = format!("Couldn’t trim the recording: {e}"),
+                    Err(e) => self.problem = tr!("Couldn’t trim the recording: {error}", error = e),
                     Ok(whole) => {
                         if self.chosen.as_ref() == Some(&path) {
                             self.load();
@@ -1075,7 +1103,7 @@ impl App {
             }
             export.has_task = true;
             let props = [
-                val("title", format!("Exporting “{}”", export.name)),
+                val("title", tr!("Exporting “{name}”", name = export.name)),
                 val("app-id", APP),
             ];
             page.put("task", &format!("export-{}", export.number), &props);
@@ -1110,13 +1138,11 @@ impl App {
 
 /// Where to export to. If someone has chosen another format than the name says, the format counts.
 fn export_path(path: &Path, filter: &str) -> PathBuf {
-    let mut formats = export::FILTERS
-        .split(';')
-        .filter_map(|f| f.split_once(":*."));
+    let filters = export::filters();
+    let mut formats = filters.split(';').filter_map(|f| f.split_once(":*."));
     let wanted = formats.find(|(name, _)| *name == filter).map(|f| f.1);
     let has = path.extension().unwrap_or_default().to_string_lossy();
-    let is_known =
-        export::FILTERS.contains(&format!("*.{}", has.to_lowercase())) && !has.is_empty();
+    let is_known = filters.contains(&format!("*.{}", has.to_lowercase())) && !has.is_empty();
     let path = match wanted {
         Some(wanted) if is_known && !has.eq_ignore_ascii_case(wanted) => {
             path.with_extension(wanted)

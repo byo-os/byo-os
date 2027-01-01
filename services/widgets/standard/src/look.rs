@@ -79,7 +79,5 @@ pub fn second(time: jiff::civil::DateTime) -> i64 {
 }
 
 pub fn format(time: &jiff::Zoned, usual: &str) -> String {
-    let format = byo_kit::formats::shown(usual);
-    let text = jiff::fmt::strtime::format(&format, time);
-    text.unwrap_or_default().trim().to_owned()
+    byo_kit::formats::time(time, usual).trim().to_owned()
 }

@@ -183,8 +183,10 @@ impl Service {
                 "controller-system?hold,controller-system?leave",
             ])?;
             em.upsert("controller-system", "all", &[] as &[Prop])?;
+            // Not translated
             let keys = [val("name", "Controller"), flag("directional")];
             em.upsert("keyboard", KEYS, &keys)?;
+            // Not translated
             em.upsert("keyboard", PLAIN_KEYS, &[val("name", "Controller")])?;
             for (key, default) in SETTINGS {
                 let props = [
@@ -341,7 +343,7 @@ impl Service {
         if self.pad(&key).is_none() {
             let info = Info {
                 key: key.clone(),
-                name: get(props, "name").unwrap_or("Another Device").to_owned(),
+                name: get(props, "name").unwrap_or_default().to_owned(),
                 brand: get(props, "brand")
                     .and_then(Brand::parse)
                     .unwrap_or(Brand::Generic),

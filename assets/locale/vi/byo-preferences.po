@@ -1,0 +1,6493 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "Máy tính này"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "Chi tiết phần cứng"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "Thông tin thiết bị"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "Giấy phép phần mềm"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "Giấy phép"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "Cài đặt nâng cao"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "Trình sửa cấu hình"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "Thêm"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "Không thể liên lạc với thiết bị này. Hãy thử lại sau."
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "Hiện không thể chia sẻ cài đặt. Hãy thử lại."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "Tài khoản"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "Thiết lập tài khoản"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "Kết nối các thiết bị của bạn"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "Nhận tệp"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "Dán nội dung đã được sao chép trên thiết bị khác trong vòng hai phút gần đây"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "Bảng nhớ tạm dùng chung"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "Việc bạn đang làm trên thiết bị khác nằm ở cuối Dock"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "Tiếp tục trên thiết bị khác"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "Điều khiển phương tiện"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "Máy in"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "Hiển thị thông báo trên các thiết bị khác của tôi"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Chỉ cho thiết bị này"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Giống nhau trên mọi thiết bị"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Giống như “{name}”"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "Cài đặt hiện tại của thiết bị này được giữ trong 30 ngày."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "Cài đặt và chủ đề"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "Hoàn tác thay đổi {setting}"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "Làm lại thay đổi {setting}"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "Cửa sổ và nút"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "Trường và danh sách"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "Thanh tiêu đề"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "Thanh tiêu đề không hoạt động"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "Tiêu đề không hoạt động"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "Vùng chọn"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "Văn bản đã chọn"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "Chú giải công cụ"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "Bảng màu"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "Tùy chỉnh…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "Không hoạt động"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "Đã chọn"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "Nút"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "Chú giải công cụ"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (phải)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "Bảng màu"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "Xóa “{name}”?"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "Bạn không thể hoàn tác tác vụ này."
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "Lưu bảng màu"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "Quản lý thành phần…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "Đã cài đặt {count}"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "Từ điển có sẵn"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "Giọng nói có sẵn"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "Mô hình giọng nói có sẵn"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "Phông chữ có sẵn"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "Chương trình có sẵn"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "Thành phần"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "Chưa cài đặt mục nào"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "Đang kiểm tra thành phần…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "Hiển thị, thêm và gỡ bỏ phông chữ của bạn"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "Phông chữ"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "Mở Sổ phông chữ"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "Chương trình, từ điển và giọng nói mà ứng dụng sử dụng"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "Phiên bản cũ"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}. Để cài đặt, hãy chạy lệnh này trong terminal: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "Hiển thị ít hơn"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "Hiển thị tất cả"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} mục có sẵn"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "Cần bên trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Cần bên phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "D-pad"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Đảo ngược cần trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Đảo ngược cần phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Tay cầm"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Nút dưới"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Nút phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Nút trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Nút trên"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Nút vai trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Nút vai phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Nút cò trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Nút cò phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Nút của cần bên trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Nút của cần bên phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "D-pad lên"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "D-pad xuống"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "D-pad trái"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "D-pad phải"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Kết nối tay cầm bằng cáp hoặc trong cài đặt Bluetooth"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Không có tay cầm"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Người chơi {player} · {charge}, đang sạc"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Người chơi {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Người chơi {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Sử dụng"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "Di chuyển giữa các mục bằng D-pad hoặc cần trái, và cuộn bằng cần phải"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Điều hướng bằng tay cầm"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Xác nhận bằng nút thường dùng để quay lại"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Hoán đổi xác nhận và quay lại"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Tốc độ cuộn"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Rung"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Phải đẩy cần bao xa thì cần mới phản hồi"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Vùng chết của cần"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Giống như tay cầm"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Chung"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Nhãn nút"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Cho điện thoại và màn hình cảm ứng"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Tay cầm trên màn hình"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "Trong trò chơi hỗ trợ tay cầm, nếu chưa kết nối tay cầm nào"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Cả bên ngoài trò chơi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Do trò chơi chọn"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Gắn vào cạnh"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Tách đôi"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Đè lên trò chơi"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Vị trí"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Độ mờ đục"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Ứng dụng khác"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Cho trò chơi Linux và Windows không nhận biết tay cầm trên màn hình"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Bàn phím và chuột"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Không làm gì"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Hoạt động như"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Cần"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Nút"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Nhấn một nút để xem đó là nút nào và chọn chức năng cho nút đó. Giữ Start khi bạn làm xong."
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "Trình duyệt web"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "Lịch"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "Tài liệu PDF"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "Tệp văn bản"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "Thư mục"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "Tệp nén"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "Ứng dụng mặc định cho"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "Đặt làm mặc định"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "Không thể thay đổi ứng dụng mặc định"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "Không thể liệt kê ứng dụng vì byo-apps không chạy"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "Lấp đầy màn hình"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "Vừa với màn hình"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "Xếp lát"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "Cực nhỏ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "Cực lớn"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "Cực lớn"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "Ngày sửa đổi"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "Ngày mở gần nhất"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "Ngày thêm"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "Ngày tạo"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "Nhãn"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "Ứng dụng"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "Đen"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "Trắng"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "Xám"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "Xanh dương"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "Xanh lá"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "Đỏ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "Than chì"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "Bạc"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "Xanh mòng két"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "Xanh hải quân"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "Tía"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "Tím mận"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "Cam"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "Vàng"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "Nâu"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "Trên máy tính này"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "Thay đổi theo Chế độ tối"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "Được vẽ cho màn hình của bạn"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "Hình ảnh của bạn"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "Chọn tệp…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "Dùng mặc định"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "Cùng hình ảnh"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "Hình ảnh trong Chế độ tối"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "Dùng cùng hình ảnh"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "Tỷ lệ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "Màu nền"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "Hình nền"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "Hợp với {theme}"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "Màu"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "Hiển thị tệp trên màn hình nền"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "Kích cỡ biểu tượng"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "Sắp xếp theo"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "Đảo ngược thứ tự"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "Nhấn vào một chồng để mở rộng"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "Nhóm thành chồng theo"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "Chọn hình nền"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "Từ điển"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "Từ dự án LibreOffice"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "Ngôn ngữ khác"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (Khuyến nghị)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} (khuyến nghị {own})"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "Trông như {width} × {height}"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "Nhiều không gian hơn"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "Lớn hơn"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "Tỷ lệ"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "Không khả dụng ở tỷ lệ này vì cần quá nhiều điểm ảnh"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "Không có tác dụng ở tỷ lệ này"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "Mọi thứ được vẽ lớn hơn rồi thu nhỏ lại để các đường nét đồng đều"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "Văn bản và điều khiển sắc nét. Chỉ những gì ứng dụng tự vẽ mới được thu nhỏ lại."
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "Tỷ lệ phân số"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "Sắc nét"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "Đồng đều"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "Bộ xử lý đồ họa"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "Phần mềm"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "Phần mềm, không trong suốt"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "Phần mềm, không kết hợp lớp"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "Phần mềm, đơn giản hóa"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "Hàng triệu"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "Hàng nghìn"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 sắc xám"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 sắc xám"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "Đen trắng"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "Bình thường"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "Kết xuất"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "Hiển thị mọi thứ với ít màu hơn"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "Giới hạn màu"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "Vẽ ít điểm ảnh hơn nhưng lớn hơn, như trên màn hình cũ"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "Kích cỡ điểm ảnh"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "Kiểu"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "Thanh tác vụ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "Biểu tượng trên màn hình nền"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "Tự động ẩn thanh tác vụ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "Để hiển thị thanh tác vụ, di chuyển con trỏ đến cạnh màn hình có thanh"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Tự động ẩn Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Để hiển thị Dock, di chuyển con trỏ đến cạnh màn hình có Dock"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "Thu nhỏ cửa sổ vào biểu tượng ứng dụng"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "Hiển thị nền"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "Hiển thị bản xem trước cửa sổ"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "Để xem các cửa sổ của ứng dụng, giữ con trỏ trên ứng dụng đó"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "Thanh menu"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "Menu ứng dụng"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "Đầu màn hình"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "Trong cửa sổ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "Nổi"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "Hiển thị menu ứng dụng dưới dạng nút"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "Để hiển thị thanh menu, di chuyển con trỏ lên đầu màn hình"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "Tự động ẩn thanh menu"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "Khi toàn màn hình"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "Hiển thị logo có màu"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "Dùng trong Lịch và lịch trên thanh menu"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "Menu"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "Hai cột"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "Tất cả ứng dụng"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "Hiển thị ứng dụng được ghim trên màn hình nền"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "Các tệp trên màn hình nền bị ẩn"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "Ứng dụng được ghim"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "Ngày đầu tuần"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "Thứ Hai"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "Chủ Nhật"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "Nhóm cửa sổ theo ứng dụng"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "Khi thanh tác vụ đầy"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "Hiển thị ứng dụng được giữ trên thanh tác vụ"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "Đã tạm dừng vì đĩa gần đầy"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "Chỉ tìm kiếm theo tên vì không thể mở tệp một cách an toàn trên hệ thống này"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "Chỉ mục đã đầy nên chỉ tìm kiếm theo tên đối với tệp mới"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} tệp"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "Tiếp tục khi máy tính của bạn bớt bận"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "Tiếp tục khi máy tính của bạn đang sạc"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "Đang tìm tệp…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "Còn {count} tệp"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "Thu gọn"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "Hiển thị tất cả {count, number}"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "Mật khẩu không đúng"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "Loại bảo mật này không được hỗ trợ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "Không phản hồi"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "Yêu cầu ghép đôi đã bị từ chối"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "Không thể kết nối"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} giờ"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} giờ {minutes} phút"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "Tìm kiếm thiết bị"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "Thiết bị của tôi"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "Thiết bị ở gần"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "Pin {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "Chi tiết…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "Đã tắt tiếng"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "Âm lượng"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "Bật tiếng"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "Đầu ra"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "Đầu vào"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "Mức đầu vào"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "Âm lượng và kết nối của ứng dụng"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "Mở Bộ trộn âm thanh"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "Đang sạc, còn {time} đến khi đầy"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "Đang sạc"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "Đã sạc đầy"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Đã cắm điện, không sạc"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "Còn {time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "Đang dùng pin"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "Chậm hơn để pin dùng được lâu hơn"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "Dùng nhiều năng lượng hơn"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "Chế độ nguồn điện"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "Nguồn điện thấp"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Cân bằng"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "Hiệu năng cao"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "Độ sáng"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "Các ứng dụng đầu tiên được giữ trong Dock sẽ hiển thị"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Ứng dụng trong Dock"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "Chuyển mọi ứng dụng về chỗ cũ và gỡ bỏ các thư mục"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "Bố cục mặc định"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "Đặt lại màn hình chính"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "Đặt lại màn hình chính?"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "Mọi ứng dụng trở về vị trí ban đầu và các thư mục bị gỡ bỏ. Ứng dụng vẫn được cài đặt."
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "Bàn phím vật lý"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C để sao chép, ⌘Q để thoát, ⌘Tab để chuyển ứng dụng"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C để sao chép, Alt+F4 để thoát, Alt+Tab để chuyển ứng dụng"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "Phím tắt"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Kiểu Cupertino"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Kiểu Redmond"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab di chuyển giữa mọi điều khiển. Nhấn ⌃F7 để tắt."
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab chỉ di chuyển giữa các trường văn bản và danh sách. Nhấn ⌃F7 để bật."
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "Điều hướng bằng bàn phím"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K để cắt đến cuối dòng, ⌃Y để dán lại, ⌃Space để đặt điểm đánh dấu"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "Các trường một dòng bắt đầu ở chế độ chèn"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "Sửa văn bản"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "Nhiều màu"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "Hồng"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "Thanh cuộn"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "Khi cuộn"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "Cuộn quá mức"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "Nảy"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "Kéo giãn"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "Phát sáng"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "Thanh tiêu đề"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "Chỉ khi cần"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "Thanh công cụ"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "Chỉ biểu tượng"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "Biểu tượng và văn bản"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "Hoạt ảnh cửa sổ"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "Mờ dần và thu phóng"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "Mờ dần"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "Mờ dần và nghiêng"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "Đường viền"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "Đường viền khi thu nhỏ"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "Thanh tiêu đề di chuyển"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "Khi di chuyển cửa sổ"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "Hiển thị nội dung"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "Hiển thị đường viền"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "Hiển thị khung"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "Nút phóng to tối đa"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "Phóng to tối đa"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "Vừa với nội dung"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} chỉ có giao diện sáng"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} chỉ có giao diện tối"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "Được đặt bởi {name}"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "Màu nhấn"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "Màu nhấn của ứng dụng"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "Mở lại ứng dụng để thấy biểu tượng mới"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "Biểu tượng ứng dụng và tệp"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "Chẳng hạn Lịch hiển thị ngày hôm nay"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "Biểu tượng ứng dụng động"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "Biểu tượng thanh công cụ"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "Biểu tượng thanh công cụ nhiều màu"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "Hình dạng biểu tượng ứng dụng"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "Nền biểu tượng ứng dụng"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "Dựa theo biểu tượng"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "Thêm ánh sáng và bóng đổ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "Hiệu ứng bóng của biểu tượng ứng dụng"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "Sắc nét hơn trên màn hình LCD"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "Chỉ chữ lớn"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "Trợ năng"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "Cỡ chữ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "Làm mịn chữ"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "Từ {value} điểm ảnh"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "Tăng độ tương phản"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "Giảm chuyển động"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "Cài đặt không khả dụng vì byo-settings không chạy"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge phẳng"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "Bản gốc"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "Bo góc"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "Vuông tròn"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "Tròn"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge đơn sắc"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Kiểu Dock"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "Kiểu của Tất cả ứng dụng"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "Hai cột"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "Toàn màn hình"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Vị trí Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "Kiểu menu ứng dụng"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "Tiêu đề"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "Đồng hồ và biểu tượng trên thanh menu"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "Trên thanh menu"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "Ở góc"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "Trên thanh tác vụ"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "Nền màn hình"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "Hình nền mặc định"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "Hình nền của chủ đề"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "Giống nhau cho tất cả"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "Khác nhau"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "Vị trí nút"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "Hộp thoại"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "Gắn vào cửa sổ"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "Cửa sổ riêng"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "Giữa màn hình"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "Vị trí thanh cuộn"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "Cả hai bên"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "Thu nhỏ, đóng"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "Đóng, phóng to tối đa"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "Nút menu"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "Chỉ menu"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "Màu và biểu tượng"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "Màn hình nền và Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "Menu"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "Cửa sổ"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "Cuộn"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "Khớp các cài đặt khác với “{theme}”?"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "Khớp cài đặt với “{theme}”"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "Khớp tất cả"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "Giữ cài đặt hiện tại"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "Khớp với chủ đề"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "Chủ đề này khuyên dùng cài đặt khác cho {a}, {b} và {count} mục khác."
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "Chủ đề này khuyên dùng cài đặt khác cho {settings}."
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "Khớp với chủ đề"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "Khuyên dùng: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "Hộp thư đến"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "Ảnh"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "Thư mục chính"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "Hóa đơn"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "Công thức nấu ăn"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "Du lịch"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "Tất cả ghi chú"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "Mua sắm"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "Táo"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "Bánh mì"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "Cà phê"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "Dầu ô liu"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "Cà chua"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "Không ở bên cạnh"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "Phía trên"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "Phía dưới"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "Không ở cùng mạng"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "Đã khóa"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "Không cho phép điều khiển"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "Đẩy con trỏ vào cạnh màn hình để chuyển sang thiết bị bên cạnh"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "Bàn phím và con trỏ"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "Một bàn phím và con trỏ cho mọi thiết bị"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "Tìm kiếm mạng"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "Mạng đã biết"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "Mạng ngoài phạm vi"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "Mạng khác"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "Mạng ẩn"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "Kết nối mạng khác…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard hoặc OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "Thêm từ tệp"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "Ngoài phạm vi"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "Chưa cắm cáp"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "Không bảo mật: người khác có thể thấy dữ liệu không được mã hóa"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "Đây không phải là tệp WireGuard hoặc OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "Trước tiên hãy đổi tên tệp: tối đa 15 chữ cái, chữ số và dấu gạch ngang, theo sau là .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "Chưa cài đặt hỗ trợ cho loại VPN này"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "Không thể nhập tệp VPN trên máy tính này"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "Không thể nhập tệp"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "Mở tệp nén"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "Giải nén"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "Hiển thị nội dung"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "Khi tắt, chỉ tìm kiếm theo tên tệp"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "Tìm kiếm trong nội dung tệp"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "Tìm kiếm trên các thiết bị khác của bạn"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "Chỉ khi chúng trực tuyến"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "Tạm dừng lập chỉ mục"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "Chỉ mục"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "Lập lại chỉ mục"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "Ảnh chụp và bản ghi màn hình"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "Bản ghi được lưu vào màn hình nền"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "Lưu vào"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "Bảng nhớ tạm"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "Hiển thị con trỏ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "Hiển thị hình thu nhỏ nổi"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "Xuất hiện ở góc trong vài giây. Nhấn để mở hoặc kéo đến nơi khác."
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "Bao gồm bóng cửa sổ"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "Bản ghi"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "Ghi âm thanh máy tính"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "Tốc độ khung hình"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "Sau 1 phút"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "Sau 5 phút"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "Sau 10 phút"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "Sau 30 phút"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "Sau 1 giờ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "Sau {count} phút"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "Màn hình khóa"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "Khi máy tính không được sử dụng"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "Tự động khóa"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "Khóa trước khi ngủ"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "Mật khẩu"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "Khi kho mật khẩu không được sử dụng"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "Chỉ thông báo khẩn cấp mới bật lên. Các thông báo khác vào danh sách."
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "Không làm phiền"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "Chia sẻ với hệ thống chủ"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "Nếu BYO/OS chạy trong một cửa sổ, bạn có thể sao chép và dán giữa BYO/OS và hệ thống bên ngoài"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "Lịch sử"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Khi tắt, lịch sử sẽ bị xóa, kể cả các mục đã ghim"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "Giữ lịch sử bảng nhớ tạm"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Khi tắt, mục bạn chọn chỉ được sao chép"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "Dán ngay mục đã chọn"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "Tùy chọn khác"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "Mục"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "Các mục đã ghim không được tính"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "Số lượng tối đa"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "Giữ trong"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 ngày"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 ngày"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 ngày"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 năm"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "Mãi mãi"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} ngày"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "Bao gồm hình ảnh"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Các tệp không được mã hóa. Khi tắt, lịch sử bị xóa khi bạn đăng xuất."
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "Lưu lịch sử vào đĩa"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "Phần cứng"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "Hệ thống"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "thiết lập đăng nhập đăng xuất thiết bị gia đình bạn bè người nhóm đồng bộ chia sẻ thư mục được chia sẻ khôi phục mật khẩu thất lạc ghép đôi kết nối tài khoản"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "Đăng nhập và khôi phục"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "khôi phục mất quên mật khẩu email cụm mật khẩu bộ khôi phục người tin cậy máy chủ thiết bị lấy lại"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "Dùng chung giữa các thiết bị của tôi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "đồng bộ chia sẻ bảng nhớ tạm thông báo tiếp tục cài đặt chủ đề máy in phương tiện điện thoại laptop thiết bị khác tạm dừng"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "Thư mục được chia sẻ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "đồng bộ chia sẻ tệp liên kết người thiết bị"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "Gia đình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "trẻ em con kiểm soát của cha mẹ người lớn thành viên người tổ chức"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "Người và nhóm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "bạn bè danh bạ danh sách nhóm hộ gia đình bị chặn khách thẻ quyền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "chủ đề giao diện tối sáng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "hình nền cửa sổ thanh menu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "hình nền tệp nền"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "Hình nền trực tuyến"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "ảnh tranh wikimedia commons bảo tàng duyệt tải về nền background"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "Trình bảo vệ màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "trình bảo vệ màn hình màn hình chờ screensaver nhàn rỗi hoạt ảnh ống nước bay"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock và thanh menu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "bảng điều khiển thanh tác vụ taskbar"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "góc nóng góc màn hình"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "Màn hình chính"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "ứng dụng thư mục dock đặt lại"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "im lặng cảnh báo tin nhắn quyền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "không dây wlan wifi internet mạng mật khẩu ẩn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "internet ethernet cáp dây vpn wireguard openvpn địa chỉ ip dhcp dns bộ định tuyến router proxy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "thiết bị tai nghe"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "âm thanh audio tiếng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "màn hình độ phân giải sắp xếp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Nguồn điện"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "năng lượng nguồn điện"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "gõ ngôn ngữ phím tắt"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "Bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "cảm ứng bàn phím ảo điện thoại máy tính bảng"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "Nguồn đầu vào"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "bộ gõ ngôn ngữ bố cục gõ tiếng việt telex vni nhật trung hàn"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "Chính tả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "từ điển lỗi văn bản"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "Đọc chính tả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "giọng nói nói thành văn bản micrô whisper trợ năng"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "Con trỏ chuột"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "con trỏ cursor"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Tay cầm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "tay cầm chơi game gamepad joystick xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "in hàng đợi lệnh in máy quét"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "hệ thống máy tính"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "Giới thiệu"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "phiên bản máy tính bộ xử lý bộ nhớ giấy phép"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "Ngôn ngữ và vùng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "quốc gia định dạng đơn vị độ c độ f celsius fahrenheit hệ mét"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "Ngày và giờ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "đồng hồ múi giờ 24 giờ lịch tự động ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "dung lượng đĩa trống đầy vùng đĩa ổ cứng"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "Người dùng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "tài khoản tên hình ảnh đại diện avatar"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "Tệp và tìm kiếm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "tệp nén zip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "sao chép dán lịch sử"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "Ảnh chụp màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "bản ghi video quay chụp màn hình"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "Công cụ viết"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ai trí tuệ nhân tạo mô hình ngôn ngữ trợ lý sửa lỗi viết lại tóm tắt dịch ollama lm studio tác nhân"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "Trợ giúp và quản lý"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "trợ giúp hỗ trợ từ xa quản trị viên quản lý thiết lập mã nhóm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "chương trình cài đặt quyền bản đồ trình phát trình xem lời nhắc danh bạ torrent máy ảo tác nhân máy tính từ xa chia sẻ màn hình"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "Ứng dụng mặc định"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "mở bằng trình duyệt mail nhạc hình video văn bản PDF thư mục tệp nén lịch"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "cài đặt đã cài gỡ cài đặt gỡ bỏ phụ thuộc gói tải về dung lượng kích cỡ tùy chọn tiện ích mở rộng công cụ từ điển giọng nói mô hình đọc chính tả chính tả phông chữ ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "Quyền riêng tư và bảo mật"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "quyền ứng dụng sandbox danh bạ lịch thông báo ghi"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "Sandbox"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "sandbox hạn chế tệp mạng quyền truy cập ứng dụng"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "Màn hình khóa"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "khóa mở khóa mật khẩu mã pin hình mở khóa vân tay khóa bảo mật yubikey khuôn mặt nhận dạng quyền riêng tư"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "cỡ chữ độ tương phản chuyển động thu phóng con trỏ lớn hơn bàn phím đọc chính tả"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "Văn bản được đọc"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "giọng nói đọc thành tiếng văn bản thành giọng nói piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "Chủ đề"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "kiểu skin hoài cổ cổ điển redmond cupertino paper khớp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "màu chủ đề kết hợp tùy chỉnh mặt nút desert brick tương phản cao"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "màu tối hoặc sáng chế độ tối chủ đề ban đêm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "màu nhấn nổi bật tô sáng"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "Chủ đề biểu tượng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "biểu tượng icon"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "biểu tượng ô bo góc vuông tròn hình tròn ios android hình vuông góc"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "biểu tượng ô màu trắng đen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "widget tiện ích động lịch ngày thời tiết đồng hồ thay đổi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "biểu tượng ô ánh sáng bóng chiều sâu chuyển màu phẳng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "luôn hiển thị ẩn cuộn lớp phủ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "khi cuộn đến cuối nảy dây thun lò xo kéo giãn phát sáng dừng không có"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "cửa sổ luôn tiêu đề"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "mở đóng thu nhỏ hiệu ứng thu phóng mờ dần kính đường viền thanh tiêu đề không có"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "di chuyển đổi kích cỡ kéo đường viền nội dung trực tiếp khung dây"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "phóng to nút xanh toàn màn hình vừa nội dung lấp đầy kích cỡ tùy chọn cửa sổ bấm đúp thanh tiêu đề"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "phông chữ lớn hơn nhỏ hơn tỷ lệ thu phóng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "phông chữ font khử răng cưa làm mịn điểm ảnh sắc nét rõ cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "cao hơn nhiều hơn trợ năng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "ít hoạt ảnh trợ năng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "nền hình ảnh"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "Nguồn hình nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "trực tuyến web internet ảnh tranh bảo tàng wikimedia hình trong ngày"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "Chủ đề hình nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "phong cảnh động vật thành phố hình ảnh trực tuyến"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "Tự động thay đổi hình nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "mỗi giờ ngày tuần tiếp theo luân phiên trình chiếu"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "Hình nền trong Chế độ tối"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "khi mọi thứ tối nền hình ảnh"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "Dùng màu đơn sắc làm hình nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "nền trơn đơn sắc một màu"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "Tỷ lệ hình nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "kích cỡ nền lấp đầy vừa giữa xếp lát kéo giãn"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "Màu nền của hình nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "xung quanh viền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "biểu tượng ẩn"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "Kích cỡ biểu tượng trên màn hình nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "kích cỡ biểu tượng màn hình nền lớn hơn nhỏ hơn"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "Sắp xếp tệp trên màn hình nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "thứ tự sắp xếp"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "Sắp xếp tệp theo thứ tự ngược lại"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "ngược lại giảm dần màn hình nền"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "Nhóm tệp thành chồng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "chồng ngăn xếp màn hình nền loại"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "màn hình chính số lượng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "bố cục mặc định thứ tự thư mục sắp xếp"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Vị trí của Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "bên trái phải dưới cạnh"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "hiển thị tự động ẩn"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Kiểu của Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "thanh tác vụ thanh nút cửa sổ start giao diện"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "hình nhỏ khi trỏ vào ứng dụng dock thanh tác vụ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "dock ứng dụng chương trình thu nhỏ"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Hiển thị nền Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "trong suốt biểu tượng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "trình khởi chạy menu danh sách hai cột toàn màn hình start"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "trình khởi chạy màn hình chính biểu tượng thay cho tệp hình nền"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "Đặt lại ứng dụng được ghim"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "trình khởi chạy mặc định thư mục thứ tự tất cả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "vị trí thanh menu toàn cục trong cửa sổ nổi dọc bảng tách rời"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "thanh menu hamburger ẩn tiêu đề"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "hiển thị toàn màn hình bảng điều khiển tự động ẩn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "có màu thanh menu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "lịch thứ hai chủ nhật"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Thứ tự ứng dụng trong Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "di chuyển sắp xếp lại biểu tượng"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "Biểu tượng trên thanh menu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "khay hệ thống hiển thị ẩn thứ tự di chuyển bảng nhớ tạm thời tiết tác vụ âm thanh pin"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "Vị trí nút cửa sổ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "nút cửa sổ bên trái phải đóng thu nhỏ thanh tiêu đề"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "Thanh cử chỉ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "ở cuối cửa sổ cảm ứng tay cầm ngón tay vuốt màn hình chính"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "Góc nóng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "góc màn hình tổng quan hiển thị màn hình nền tất cả cửa sổ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "Hiển thị Kệ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "kéo và thả giữ tạm cạnh lắc"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "Vị trí Kệ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "kéo và thả bên trái phải cạnh màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "thông báo yên tĩnh im lặng tập trung"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "Làm mới ứng dụng trong nền"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "nền làm mới cập nhật tải tin tức pin dữ liệu đã đóng chạy ngầm"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "Hiển thị huy hiệu trên biểu tượng ứng dụng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "huy hiệu số đếm chưa đọc dock thanh tác vụ chấm đỏ badge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "phím mac pc command control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab tiêu điểm nút điều khiển trợ năng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "soạn thảo emacs vim phím"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "Kiểm tra chính tả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "lỗi từ điển"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "Ngôn ngữ kiểm tra chính tả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "của từ điển"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "Từ điển chính tả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "tải về cài đặt ngôn ngữ hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "Bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "hiển thị cảm ứng bàn phím ảo điện thoại máy tính bảng"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "Thêm bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "bố cục ngôn ngữ qwerty azerty qwertz dvorak telex vni tiếng nhật tiếng trung tiếng hàn"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "Kích cỡ phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "bàn phím lớn hơn nhỏ hơn"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "Tự động viết hoa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "chữ hoa câu bàn phím trên màn hình shift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "Phím tắt dấu chấm"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "dấu chấm chạm hai lần phím cách bàn phím trên màn hình"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "Xem trước ký tự"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "bật lên chữ cái phím bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "Vị trí bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "một tay trái phải tách đôi nổi nằm ngang"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "Gợi ý khi gõ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "từ dự đoán hoàn thành bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "Tự động sửa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "tự động sửa lỗi chính tả gõ sai autocorrect bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "Trượt để gõ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "vuốt lướt cử chỉ swipe bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "Gợi ý cụm từ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "dự đoán câu từ ai trí tuệ nhân tạo mô hình ngôn ngữ bàn phím trên màn hình"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "Dấu câu thông minh"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "dấu ngoặc kép gạch ngang bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "Hàng số"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "chữ số bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "Phím bổ trợ trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "control option command escape tab terminal mã phím bổ trợ"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "Tiếng bấm phím"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "âm thanh bàn phím trên màn hình tiếng gõ"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "Rung bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "rung xúc giác phản hồi chạm haptic"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "Nhãn dán"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "bàn phím trên màn hình hình sticker"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "Hiển thị bảng bàn phím"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "trên màn hình ảo máy tính chuột cửa sổ trợ năng"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "Phím chức năng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape bảng bàn phím trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "tay cầm gamepad d-pad cần analog máy chơi game console"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "tay cầm nút a b chéo x tròn"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Rung tay cầm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "rung phản hồi xúc giác rumble haptic"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "tay cầm trôi cần analog drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Nhãn nút tay cầm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Tay cầm trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "tay cầm ảo gamepad joystick cảm ứng trò chơi game"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Vị trí tay cầm trên màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "gắn vào cạnh tách đôi lớp phủ"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Tay cầm trong ứng dụng khác"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine bàn phím chuột"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "Ngôn ngữ nhập"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "để gõ bộ gõ bố cục tiếng việt nhật trung hàn"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "Học từ lựa chọn của bạn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "ghi nhớ từ đã chọn bộ gõ tiếng nhật trung"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "Kích cỡ con trỏ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "con trỏ chuột lớn hơn trợ năng"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "Màu con trỏ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "của con trỏ chuột"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "Lắc con trỏ để định vị"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "tìm con trỏ chuột lớn hơn"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "Dùng con trỏ hệ thống"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "của con trỏ chủ đề chuột"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "nói giọng nói nhận dạng thành văn bản micrô gõ whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "Phím tắt đọc chính tả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "phím bắt đầu control hai lần micrô"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "Ngôn ngữ đọc chính tả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "của nhận dạng giọng nói"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "Nhận dạng giọng nói"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "đọc chính tả công cụ trực tiếp trực tuyến máy chủ openai whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "Mô hình nhận dạng đọc chính tả"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "độ chính xác whisper nhanh chính xác cân bằng"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "Giọng cho văn bản được đọc"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "đọc thành tiếng đọc văn bản thành giọng nói"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Tốc độ đọc"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "tốc độ giọng nhanh hơn chậm hơn đọc thành tiếng"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "Hiển thị điều khiển khi đọc"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "đọc thành tiếng tạm dừng dừng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "không dây wlan wifi internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "Kết nối mạng ẩn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "wi-fi wifi khác không dây mật khẩu"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "Thêm VPN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "nhập tệp wireguard openvpn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "in hàng đợi tài liệu"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "Tự động đặt ngày và giờ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "máy chủ ntp internet đồng hồ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "Múi giờ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "thành phố múi giờ đồng hồ"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "Hiển thị ngày trong tuần trên thanh menu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "đồng hồ thứ hai"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "Hiển thị ngày trên thanh menu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "đồng hồ ngày"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "Hiển thị giây trên thanh menu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "đồng hồ thời gian giờ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "đồng hồ 12 giờ định dạng sáng chiều am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "bản địa dịch bản dịch"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "Ngôn ngữ của hệ thống"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "bản địa bản dịch"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "Ngày dạng ngắn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "định dạng năm"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "Số"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "dấu thập phân phân cách dấu phẩy dấu chấm hàng nghìn"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "tiền đồng euro đô la"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "quốc gia định dạng bản địa"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "Định dạng ngày"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "ngày tháng đầu tiên thứ tự"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "Đơn vị nhiệt độ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "độ c độ f celsius fahrenheit thời tiết"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "Đơn vị đo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "hệ mét hệ anh dặm kilômét"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "Tên của bạn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "họ tên đầy đủ tài khoản người dùng"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "Xem những gì chiếm dung lượng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "dung lượng đĩa sử dụng trống đầy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "micrô to thử"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "Âm lượng ứng dụng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "bộ trộn âm thanh kết nối"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "thiết bị không dây"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "Thiết bị đầu ra"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "loa và tai nghe âm thanh"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "Thiết bị đầu vào"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "micrô âm thanh"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "Tỷ lệ màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "kích cỡ mọi thứ lớn hơn nhỏ hơn không gian hơn tỷ lệ thu phóng độ phân giải phần trăm khuyên dùng retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "Màn hình hiển thị chính"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "màn hình có dock sắp xếp nhận dạng số không gian riêng chung cùng nhau"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "chuột bàn di chuột chia sẻ điều khiển laptop máy tính bên cạnh cạnh sắp xếp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "dùng làm điện thoại máy tính tự động chế độ máy tính bảng di động cảm ứng"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "kích cỡ trung gian sắc nét đều đồng đều mờ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "màn hình kích cỡ điểm ảnh tốc độ làm mới tần số quét hz chế độ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "màn hình độ sâu màu bit 16 256 bảng màu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "gpu bộ xử lý đồ họa card đồ họa phần mềm tăng tốc phần cứng kết hợp trực tiếp đơn giản chậm nhanh"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "màn hình độ sâu màu 16 256 nghìn triệu thang xám đen trắng đơn sắc bảng màu hoài cổ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "màn hình điểm ảnh lớn gấp đôi gấp ba hoài cổ độ phân giải thấp tỷ lệ số nguyên"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "Dải động cao"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr sáng hơn màu trắng xdr edr dải màu rộng màu video"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "sạc"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "tốc độ thấp tiết kiệm hiệu năng cao cân bằng nhanh pin"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "màn hình ánh sáng"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "Tắt màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "màn hình đen nhàn rỗi phút thời gian tiết kiệm điện"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "Ngủ khi dùng pin"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "tạm ngưng nhàn rỗi phút thời gian chờ"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "Tự động ngủ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "tạm ngưng khi cắm nguồn nhàn rỗi phút thời gian chờ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "Bật trình bảo vệ màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "màn hình chờ screensaver nhàn rỗi phút thời gian không bao giờ"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "Trình duyệt web mặc định"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "trang web internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "Ứng dụng email mặc định"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "cho thư mail"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "sao chép dán thiết bị khác"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "điện thoại laptop cho phép"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "Tạm dừng chia sẻ với thiết bị này"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "dừng tất cả thiết bị khác ngoại tuyến"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "nhạc video phát tạm dừng thiết bị khác"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "tiếp tục trên dock ứng dụng cửa sổ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "đồng bộ cùng hình nền giao diện thiết bị khác"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "chia sẻ in thiết bị khác"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "một tệp nén zip giải nén"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "xem trong tệp nội dung chỉ mục"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "tệp trên laptop điện thoại"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "dừng chỉ mục pin"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "lập lại tìm kiếm thiếu kết quả"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "Lưu ảnh chụp màn hình vào"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "ảnh chụp màn hình lưu ở đâu thư mục bảng nhớ tạm"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "Hiển thị con trỏ trong ảnh chụp màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "con trỏ chuột cursor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "hình nhỏ sau khi chụp màn hình xem trước"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "Bao gồm bóng cửa sổ trong ảnh chụp màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "bóng của cửa sổ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "âm thanh trong video hệ thống"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "Tốc độ khung hình khi ghi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "số hình mỗi giây trong video fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "nội dung được sao chép"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "Dán ngay từ lịch sử bảng nhớ tạm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "mục được chọn ngay lập tức"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "Kích cỡ lịch sử bảng nhớ tạm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "giữ bao nhiêu số lượng mục"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "Giữ lịch sử bảng nhớ tạm trong"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "giữ trong bao lâu ngày"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "Hình ảnh trong lịch sử bảng nhớ tạm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "hình ảnh"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "Lưu lịch sử bảng nhớ tạm vào đĩa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "giữ lưu lưu trữ ghi nhớ nhớ"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "Chia sẻ bảng nhớ tạm với hệ thống chủ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "bên ngoài mac cửa sổ sao chép dán"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "Nhà cung cấp Công cụ viết"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ai mô hình ngôn ngữ cục bộ ollama tác nhân claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "Ngôn ngữ trong menu Dịch"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "dịch thêm ngôn ngữ"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "Nhận từ bất kỳ ai ở gần"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "tệp gửi người lạ localsend không xác định"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "Mở khóa bằng mã PIN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "mật mã chữ số mã"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "Mở khóa bằng hình mở khóa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "chấm vẽ cử chỉ"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "Mở khóa bằng vân tay"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "ngón tay đầu đọc chạm sinh trắc học"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "Mở khóa bằng khóa bảo mật"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "yubikey fido u2f usb khóa đăng nhập passkey nitrokey"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "Mở khóa bằng khuôn mặt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "nhận dạng khuôn mặt camera sinh trắc học"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "Tự động khóa màn hình"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "tự khóa phút thời gian không dùng"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "Khóa màn hình trước khi ngủ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "ngủ tạm ngưng"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "Tự động khóa mật khẩu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "tự khóa phút chùm chìa khóa thời gian"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "có gì trong máy tính này thông tin thiết bị phần cứng bộ xử lý bộ nhớ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "mã nguồn mở ghi công"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "tất cả trình sửa cấu hình mặc định chuyên gia"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "Con trỏ chuột"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "Di chuyển nhanh con trỏ qua lại để phóng to con trỏ"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "Lắc để định vị"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "Không thể thay đổi kích cỡ và màu của các con trỏ này"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "Vừa được sử dụng"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "Đã sử dụng {count} phút trước"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "Đã sử dụng {count} giờ trước"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "Đã sử dụng {count} ngày trước"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "tệp"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "mạng"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "chương trình khác"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "Ứng dụng yêu cầu các quyền này khi cần đến lần đầu."
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "Quyền"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} ứng dụng"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "Không có ứng dụng nào yêu cầu quyền này"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "Sandbox"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "Ứng dụng trong sandbox chỉ có thể truy cập tệp của chính mình và không gì khác, trừ khi bạn cho phép."
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "Hỏi mỗi lần mở ứng dụng"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "Hỏi lần sau"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "Hỏi lại"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "Có thể truy cập mọi thứ mà bạn truy cập được"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "Đang chạy trong sandbox"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "Máy tính này không thể hạn chế quyền truy cập vào {things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "Máy tính này không hỗ trợ sandbox nên ứng dụng có thể truy cập mọi thứ"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "Có hiệu lực vào lần mở ứng dụng tiếp theo"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "Thoát ứng dụng để áp dụng thay đổi này."
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "Thoát ứng dụng"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Điều hướng"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "Nơi ứng dụng hiển thị các phần"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "Thanh bên"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "Dựa theo ứng dụng"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "Tab ở dưới cùng"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "Trang riêng"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "Huy hiệu"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "Chẳng hạn số tin nhắn chưa đọc, kể cả khi ứng dụng đã đóng"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "Làm mới trong nền"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "Ứng dụng kiểm tra nội dung mới khi đã đóng, trừ khi pin yếu hoặc mạng tính phí theo dung lượng"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "Tìm kiếm ứng dụng"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "Sau {count} giờ"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "Khi máy tính không được sử dụng. Video và bài thuyết trình giữ cho máy không ngủ."
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "Màn hình và chế độ ngủ"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "Ngủ khi cắm nguồn"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "Ngủ sau"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "Ngẫu nhiên"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "Mỗi lần một kiểu khác."
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "Bắt đầu ngay"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "Lời nhắn"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "Chọn thư mục…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "Chọn thư mục"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "Hiển thị nhiều từ cùng lúc nếu chúng có khả năng xuất hiện tiếp theo"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "Gợi ý"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "Hiển thị từ phía trên các phím. Chạm và giữ một từ để gỡ bỏ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "Gợi ý emoji"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "Kết hợp ngôn ngữ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "Gợi ý từ trong mọi ngôn ngữ mà bạn đã thêm"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "Trượt từ chữ này sang chữ khác để viết một từ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "Học từ mới"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "Các từ được giữ lại trên thiết bị này"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "Nhấn phím cách hai lần để chèn dấu chấm"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "Dùng dấu ngoặc kép và dấu gạch ngang kiểu in ấn"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "Phím mũi tên"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "Phím đọc chính tả"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "Trên thiết bị có thể rung"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "Toàn chiều rộng"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "Tay trái"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "Tay phải"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Nổi"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "Tiếng Anh (Mỹ)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "Tiếng Anh (Anh)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "Tiếng Bulgaria (Ngữ âm)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "Tiếng Serbia (Chữ Latinh)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "Tiếng Trung giản thể"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "Tiếng Trung phồn thể"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "Tiếng Nhật"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "Tiếng Hàn"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "Romaji"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "Dubeolsik"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "Bàn phím đầy đủ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 phím"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "Bàn phím"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "Luôn có sẵn cho địa chỉ và mật khẩu"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "Thêm bàn phím"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "Dự đoán"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "Nhấn nhiều lần"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "Cách gõ với 9 phím"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "Để chuyển đổi giữa các bàn phím, nhấn phím quả địa cầu."
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "Trên điện thoại, và trên thiết bị khác khi bạn chọn một trường văn bản"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "Luôn ở trên màn hình, ngay cả khi không có chỗ nhập văn bản"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Hiển thị"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "Trong trường văn bản"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "Kích cỡ phím"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "Khi điện thoại nằm ngang"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "Vị trí khi nằm ngang"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "Gõ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "Tải về các từ thông dụng nhất của khoảng 40 ngôn ngữ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "Danh sách từ"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "Tải…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "Tải về một mô hình ngôn ngữ gợi ý các từ hợp với câu. Những gì bạn gõ không rời khỏi thiết bị này"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "Gợi ý thông minh hơn"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "Từ đã học"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "Gợi ý đã gỡ bỏ"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "Khôi phục"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "Phím"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "Trong terminal và trình soạn mã"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "Phím bổ trợ"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 ở trên cùng"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 ở trên cùng"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "Bàn phím số"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "Di chuyển con trỏ bằng ngón tay"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "Bàn di chuột"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "Trên màn hình lớn"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "Phím điều hướng"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "Phím điều hướng và cụm phím số"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "Phím bổ sung"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "Phản hồi"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "Bàn phím máy tính dành cho chuột hoặc màn hình cảm ứng"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Máy tính để bàn"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "Toàn bộ màn hình"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "Vị trí bảng"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "Phím bổ sung của bảng"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "Bàn di chuột bên dưới các phím"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "Khi bảng được gắn vào cạnh hoặc lấp đầy màn hình"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "Sắp xếp"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "Kéo các màn hình để sắp xếp"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "Màn hình"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "Không gian làm việc"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "Không gian dùng chung chuyển đổi cùng lúc trên mọi màn hình"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "Riêng biệt"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "Dùng chung"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "Hiển thị số và tên của từng màn hình ngay trên màn hình đó"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "Số màn hình"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "Nhận dạng"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "Mỗi màn hình là một cửa sổ. Đóng cửa sổ để gỡ bỏ màn hình."
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "Cửa sổ màn hình"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "Thêm màn hình"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "Điện thoại có màn hình chính và các ứng dụng lấp đầy màn hình"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "Dùng làm"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "Điện thoại có màn hình chính và các ứng dụng lấp đầy màn hình. Chúng không được sắp xếp cùng các màn hình khác."
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "Dọc"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "Ngang"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "Hướng"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "Hướng của {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "Phần sáng của video và hình ảnh sáng hơn màu trắng"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "Được dùng khi có video hoặc hình ảnh hỗ trợ"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "Phần sáng của video và hình ảnh không sáng hơn màu trắng"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "Dải động cao trên {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "Độ phân giải trước đó sẽ được khôi phục sau {count} giây trừ khi bạn giữ độ phân giải mới."
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "Giữ độ phân giải này?"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "Giữ"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "Khôi phục"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "Đã mã hóa, không có mật khẩu"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (không an toàn)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "Yếu"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "Trung bình"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "Tốt"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "Rất tốt"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "Địa chỉ IP không hợp lệ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "Mặt nạ mạng con không hợp lệ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "Địa chỉ bộ định tuyến không hợp lệ"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "Máy chủ DNS phải là địa chỉ IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "Một tên miền tìm kiếm không hợp lệ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "Cấu hình proxy phải bắt đầu bằng http:// hoặc https://"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "Tên mạng phải có từ 1 đến 32 ký tự"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "Nhập tên người dùng của bạn"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "Kiểm tra tên người dùng và mật khẩu"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "Nhập tên miền của máy chủ hoặc tắt “Xác minh máy chủ”"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "Bạn không có quyền thay đổi mạng này"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "Không thể kết nối bằng các cài đặt này. Các cài đặt trước đó đã được khôi phục."
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "Trước tiên hãy xác nhận thay đổi trước đó"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "Không thể áp dụng các thay đổi"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "Tự động (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "Thủ công"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "Cấu hình IPv4"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "Địa chỉ IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "Mặt nạ mạng con"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "Bộ định tuyến"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "Cấu hình IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS và proxy"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "Máy chủ DNS"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "Tên miền tìm kiếm"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "URL cấu hình proxy"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "Tên mạng"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "Bảo mật"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "Xác thực"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "Tên người dùng"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "Danh tính ẩn danh"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "Tùy chọn"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "Người khác có thể giả mạo mạng này và lấy mật khẩu của bạn"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "Xác minh máy chủ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "Tên miền máy chủ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "Thành phố gần nhất"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "Chọn"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "Tự động kết nối"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "Ứng dụng có thể dùng ít dữ liệu hơn trên mạng tính phí theo dung lượng"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "Mạng tính phí theo dung lượng"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "Kết nối"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "Tín hiệu"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "Kênh"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "Tốc độ"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "Địa chỉ IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "Địa chỉ phần cứng"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "Giao diện mạng"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "Gỡ bỏ VPN…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "Quên mạng này…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "Hủy ghép đôi…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "Kết nối"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "Đặt"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "Kết nối “{name}”"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "Kết nối mạng khác"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "Múi giờ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "Đặt ngày và giờ"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "Các cài đặt trước đó sẽ được khôi phục sau {seconds} giây nếu bạn không giữ cài đặt mới."
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "Giữ cài đặt mạng mới?"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "Không thể kết nối mạng"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "Ngày hoặc giờ không hợp lệ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "Hủy ghép đôi"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "Để dùng lại, bạn sẽ cần ghép đôi lại."
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "Các cài đặt của mục này sẽ bị xóa."
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "Quên"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "Bạn sẽ cần mật khẩu để kết nối lại mạng này."
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "Tai nghe có micrô"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "Tai nghe"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "Loa"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "Chuột"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "Tay cầm chơi game"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "Bảng vẽ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "Máy in"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "Camera"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "Trang trước"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "Trang tiếp theo"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "Con cáo nâu nhanh nhẹn nhảy qua chú chó lười. Rồi cáo nằm nghỉ một lúc dưới bóng cây cổ thụ và nghĩ về đường về nhà."
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Nhấn Control hai lần"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Nhấn Alt hai lần"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "Trực tiếp"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "Dịch vụ trực tuyến"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "Nhanh"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Cân bằng"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "Chính xác"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "Lời bạn nói được gửi đến {server}"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "Lời bạn nói được chuyển thành văn bản trên máy tính này và không được gửi đi đâu"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "Dùng micrô để đọc chính tả"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "Phím tắt"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "Ngôn ngữ hệ thống"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "Tự động phát hiện"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "Văn bản xuất hiện trong khi bạn nói"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "Cần có tài khoản của dịch vụ này"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "Văn bản xuất hiện trong khi bạn nói nếu máy tính đủ nhanh, nếu không thì sau mỗi câu"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Mô hình"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "Nhanh chỉ dành cho tiếng Anh, tiếng Đức và tiếng Tây Ban Nha. Các ngôn ngữ khác luôn dùng Chính xác."
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "Máy chủ"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "Thiết lập…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "Chính xác cần máy tính nhanh"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "Giọng"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "Chưa cài đặt"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "Mẫu âm thanh"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "Chưa cài đặt từ điển nào. Hãy tải về một từ điển bên dưới."
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "Các từ không có trong từ điển được gạch chân"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "Ngôn ngữ"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "Ngôn ngữ hệ thống được sử dụng cho đến khi bạn thêm ngôn ngữ khác"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "Thêm ngôn ngữ"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "Ngày và giờ"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "Đặt…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "Đồng hồ trên thanh menu"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "Hiển thị ngày trong tuần"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "Hiển thị ngày"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "Hiển thị giây"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "Định dạng"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "Dựa theo vùng"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 giờ"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 giờ"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "Định dạng giờ"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "Thứ Bảy"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "Cho BYO/OS và các ứng dụng theo cài đặt này. Thay đổi có hiệu lực ngay"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "Giống hệ thống ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Thay đổi có hiệu lực vào lần đăng nhập tiếp theo"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "Dựa theo ngôn ngữ"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "Ngày trước"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "Tháng trước"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "Chữ số"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "Độ C"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "Độ F"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "Hệ mét"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "Mỹ"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "Anh"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "Máy in trên mạng của bạn tự động xuất hiện"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "Không tìm thấy máy in nào"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "Đang in"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "Tài liệu từ {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "Hủy in"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "Tài khoản của tôi"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "Thay đổi hình…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "Họ và tên"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "Người dùng khác"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "Mở Dung lượng đĩa"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "Quản lý đĩa và vùng đĩa"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "Mở Tiện ích ổ đĩa"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "Mở Cài đặt hệ thống"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "Tệp VPN"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "Nhập liệu"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "Hiện đại"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "Máy trạm"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "Khác"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}. Một số phần trong tệp của chủ đề này không hợp lệ và đã bị bỏ qua. {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "Khớp cài đặt với chủ đề…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "Nếu không đủ chỗ, các biểu tượng ở trên cùng sẽ bị ẩn trước"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "Thứ tự"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "Hiển thị"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "Ẩn"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "Trong “{name}”"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "Gợi ý từ khi gõ"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "Cho tiếng Nhật"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "Dấu cách toàn chiều rộng"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "Cho tiếng Nhật. Giữ Shift để gõ dấu cách thường."
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Chuyển sang tiếng Anh bằng Shift"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "Chỉ nhấn Shift khi đang gõ tiếng Trung"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "Dấu câu tiếng Trung"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr "，。？ thay cho ,.?"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "Bính âm gần đúng"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "Coi các âm tương tự là như nhau, chẳng hạn z và zh, hoặc n và ng"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "Các từ bạn đã chọn trước đây được gợi ý đầu tiên"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Space chuyển sang ngôn ngữ trước, còn ⌃⌥Space chuyển sang ngôn ngữ tiếp theo."
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "Tiếng Nhật và tiếng Trung"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "Cần thiết để gõ {languages}"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "Màu nhấn"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "Cỡ chữ"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "Làm mịn chữ"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "Biểu tượng ứng dụng và tệp"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "Biểu tượng thanh công cụ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "Hình dạng biểu tượng ứng dụng"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "Nền biểu tượng ứng dụng"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "Hiệu ứng bóng của biểu tượng ứng dụng"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "Biểu tượng ứng dụng động"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "Màu biểu tượng thanh công cụ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "Màu nhấn của ứng dụng"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "Độ tương phản"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "Giảm chuyển động"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "Kích cỡ con trỏ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "Màu con trỏ"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "Lắc để định vị"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "Con trỏ"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "Thanh cuộn"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "Vị trí thanh cuộn"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "Thanh tiêu đề"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "Kiểu thanh công cụ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "Hoạt ảnh cửa sổ"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "Di chuyển cửa sổ"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "Nút phóng to tối đa"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "Vị trí nút"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "Menu ứng dụng"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "Kiểu menu ứng dụng"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "Vị trí đồng hồ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Kiểu Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "Kiểu của Tất cả ứng dụng"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Vị trí Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "Nền màn hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "Tỷ lệ hình nền"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "Màu màn hình nền"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "Tệp trên màn hình nền"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "Kích cỡ biểu tượng"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "Thứ tự sắp xếp"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "Xếp chồng"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "Nguồn hình nền"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "Chủ đề hình nền"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "Tần suất đổi hình nền"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "Tỷ lệ phân số"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "Giới hạn màu"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "Kích cỡ điểm ảnh"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "Dải động cao"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Ẩn Dock"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "Thu nhỏ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Nền Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "Ứng dụng trên thanh tác vụ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "Nhóm cửa sổ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "Xem trước cửa sổ"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "Ứng dụng trên màn hình nền"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "Ứng dụng được ghim"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Ứng dụng trong Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "Biểu tượng trên thanh menu"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "Ẩn thanh menu"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "Màu logo"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "Đồng hồ"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "Ngày dạng ngắn"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "Định dạng giờ"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "Định dạng ngày"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "Đơn vị nhiệt độ"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "Đơn vị đo"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "Ngày đầu tuần"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "Tab"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Vị trí tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Kích cỡ tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Độ mờ đục của tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Nhãn nút"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Vùng chết của cần"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Nút xác nhận"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Điều hướng bằng tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Rung tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Tốc độ cuộn"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Tay cầm trong ứng dụng khác"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Nút tay cầm"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "Bố cục bàn phím"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "Kích cỡ phím"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "Tự động viết hoa"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "Phím tắt dấu chấm"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "Xem trước ký tự"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "Bảng bàn phím"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "Tự động sửa"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "Học từ"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "Gợi ý đã gỡ bỏ"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "Gợi ý emoji"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "Kết hợp ngôn ngữ"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "Trượt để gõ"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "Gợi ý cụm từ"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "Dấu câu thông minh"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "Hàng số"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "Phím bổ trợ"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "Phím mũi tên"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "Bàn phím số"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "Phím đọc chính tả"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "Phím Công cụ viết"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "Gõ với 9 phím"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "Vị trí bàn phím"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "Tiếng bấm phím"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "Phím bổ sung"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "Vị trí bảng"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "Phím bổ sung của bảng"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "Bàn di chuột của bảng"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "Phím chức năng"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "Phím tắt"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "Sửa văn bản"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "Điều hướng bằng bàn phím"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "Kệ"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "Vị trí Kệ"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "Thanh cử chỉ"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "Góc nóng"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "Phím tắt đọc chính tả"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "Ngôn ngữ đọc chính tả"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "Nhận dạng giọng nói"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "Mô hình nhận dạng"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "Máy chủ đọc chính tả"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Tốc độ đọc"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "Điều khiển khi đọc"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "Mở tệp nén"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "Tìm kiếm trên các thiết bị khác của bạn"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "Tạm dừng lập chỉ mục"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "Thời gian chờ trình bảo vệ màn hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "Lời nhắn của trình bảo vệ màn hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "Thư mục của trình bảo vệ màn hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "Thời gian tắt màn hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "Thời gian ngủ"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "Thời gian khóa"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "Khóa trước khi ngủ"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "Thời gian khóa mật khẩu"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "Vị trí ảnh chụp màn hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "Con trỏ trong ảnh chụp màn hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "Hình thu nhỏ nổi"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "Bóng cửa sổ"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "Âm thanh máy tính"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "Tốc độ khung hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "Lịch sử bảng nhớ tạm"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "Chia sẻ bảng nhớ tạm"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "Hiển thị thông báo trên các thiết bị khác của tôi"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "Điều khiển phương tiện"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "Dấu cách toàn chiều rộng"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Chuyển bằng Shift"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "Dấu câu tiếng Trung"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "Học"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "Nhà cung cấp"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "Nỗ lực"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "Mã PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4 đến 16 chữ số"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "Hình mở khóa"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "Kém an toàn hơn mã PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "Vân tay"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "Khóa bảo mật"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "Chẳng hạn YubiKey, kết nối qua USB"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "Nhận dạng khuôn mặt"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "Kém an toàn hơn mã PIN. Một tấm ảnh rõ nét của bạn có thể là đủ."
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "Mật khẩu của bạn cũng luôn dùng được, và cần có để thêm bất kỳ cách nào ở đây. Sau 5 lần thử sai, chỉ mật khẩu dùng được."
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "Mở khóa bằng"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "Không tìm thấy đầu đọc vân tay"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "Không tìm thấy camera"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Không thể kiểm tra mật khẩu trên máy tính này"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "Mỗi giờ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "Hằng ngày"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "Hằng tuần"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "Thủ công"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "Hình nền trực tuyến không khả dụng vì byo-wallpapers không chạy"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "Các nguồn trực tuyến có thể thấy địa chỉ IP của bạn"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "Nguồn"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "Chủ đề"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "Không có gì được tải về trước khi bạn nhấn nút này"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "Hình ảnh từ {source}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "Hiển thị hình ảnh"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "Đang tải về…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "Không có hình ảnh nào vừa với màn hình này"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "Chọn một hình ảnh để dùng làm hình nền"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "Tải thêm"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "Trang web"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "Hình ảnh đến từ {server}, máy chủ này có thể thấy địa chỉ IP của bạn"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "Lựa chọn của bạn"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "Thay đổi hình ảnh"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "Hình ảnh tối trong Chế độ tối"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "Hình ảnh khác nhau trên từng màn hình"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "Hình ảnh tiếp theo"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "Hình tiếp theo"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "Giấy phép"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "Tất cả cửa sổ"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "Cửa sổ của ứng dụng"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "Hiển thị màn hình nền"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "Tắt màn hình"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "Khi toàn màn hình, vuốt thanh lên để hiển thị mọi cửa sổ hoặc vuốt ngang để chuyển không gian"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "Trên màn hình cảm ứng"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "Điều xảy ra khi bạn di chuyển con trỏ đến một góc màn hình"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "Thả một mục lên Kệ để giữ ở đó rồi kéo đi tiếp sau"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "Ở cạnh màn hình hoặc khi bạn lắc mục đang kéo"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "Khi kéo đến cạnh"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "Mỗi khi bạn kéo"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "Tối thiểu"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "Thấp"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "Trung bình"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "Cao"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "Tối đa"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "Để dùng mô hình trên máy tính này, hãy cài đặt và mở một ứng dụng như Ollama (ollama.com) hoặc LM Studio (lmstudio.ai)."
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "Sửa lỗi, viết lại, tóm tắt và dịch văn bản từ menu ngữ cảnh của trường văn bản"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "Địa chỉ máy chủ"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "Bất kỳ máy chủ nào có API giống của OpenAI"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "Đang tìm mô hình…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "Nhà cung cấp này không liệt kê mô hình nào để chọn"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "Để chọn mô hình, trước tiên hãy cho phép nhà cung cấp này nhận văn bản"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "Cho phép…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "Mức cao hơn mất nhiều thời gian hơn và hiếm khi tốt hơn với văn bản ngắn"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "Thấp nhất"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "Văn bản chỉ được gửi khi bạn chọn một công cụ viết"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "Được phép nhận văn bản"
+
+#~ msgid "Power"
+#~ msgstr "Nguồn điện"
+
+#~ msgid "Sleep"
+#~ msgstr "Ngủ"
+
+#~ msgid "Start"
+#~ msgstr "Bắt đầu"
+
+#~ msgid "Join"
+#~ msgstr "Tham gia"
+
+#~ msgid "Tablet"
+#~ msgstr "Máy tính bảng"
+
+#~ msgid "Model"
+#~ msgstr "Kiểu máy"
+
+#~ msgid "Sample"
+#~ msgstr "Mẫu"
+
+#~ msgid "Image"
+#~ msgstr "Hình ảnh"
+
+#~ msgid "Layout"
+#~ msgstr "Bố cục"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "Tự động dựa theo bàn phím và ngôn ngữ của hệ thống"
+
+#~ msgid "Add layout"
+#~ msgstr "Thêm bố cục"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "Bàn phím dùng với chuột, trong một bảng bạn có thể di chuyển và đổi kích cỡ"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "khóa mật khẩu bảo mật quyền riêng tư"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "Bố cục bàn phím trên màn hình"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "ngôn ngữ qwerty azerty qwertz thêm"
+
+#~ msgid "Your Own Image"
+#~ msgstr "Hình ảnh của bạn"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "của dock ứng dụng"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "giữ trên đĩa"
+
+#~ msgid "Shared"
+#~ msgstr "Dùng chung"
+
+#~ msgid "Set"
+#~ msgstr "Đã đặt"

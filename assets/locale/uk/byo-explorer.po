@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "Відкрити в новій вкладці"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "Стиснути"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "Стиснути як tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "Видалити негайно"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "Закрити всі вікна"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "Знову відкрити закриту вкладку"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "Копіювати як шлях"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "Перемістити елемент сюди"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "Іконки"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "Дерево"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "Стовпці"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Збільшити іконки"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Зменшити іконки"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "Стоси"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Показувати приховані файли"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "Угору"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "Домашня папка"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "Перейти до папки…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "Дата останнього відкриття"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "Дата додавання"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "Дата зміни"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "Дата створення"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "Теги"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "Програма"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "Це файл, а не папка."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "У вас немає дозволу її відкрити."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "Папки з таким шляхом немає."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "Перейти до папки"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "Жодна програма не може відкрити цей файл"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "Не вдалося відкрити файл"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} або {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "Перейти"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "Файл не можна відкрити, бо byo-apps не працює"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "Видобувати їх"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "Показувати вміст"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "Нові вікна відкриваються в"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "Домашня папка"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "Під час відкриття архівів"

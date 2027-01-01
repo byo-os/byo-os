@@ -10,7 +10,7 @@ use crate::props::{has, number};
 pub const KIND: &str = "floating-panel";
 
 /// What such a panel has in it: one view, which can get smaller than what is in it if there isn't enough space
-pub const CONTENT: &str = "w-full min-h-0 flex-auto flex-col";
+pub const CONTENT: &str = "dir-auto w-full min-h-0 flex-auto flex-col";
 
 /// Something on the screen, such as a caret
 #[derive(Debug, Clone, Copy, Default, PartialEq)]

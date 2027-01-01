@@ -175,6 +175,7 @@ impl<W: Write> Panel<W> {
     }
 
     fn start(&mut self) {
+        byo_kit::formats::begin();
         self.batch(|em| {
             em.observe_many(&OBSERVED)?;
             em.observe(byo_kit::formats::OBSERVED)?;
@@ -380,6 +381,10 @@ impl<W: Write> Panel<W> {
                     self.tell("close", id, None, &reason);
                 }
             }
+        }
+        if byo_kit::formats::is_new(&objects) {
+            // All else is drawn again anyway.
+            self.batch(|em| em.raw(system::menu().as_bytes()));
         }
         let has = |tree: &ObjectTree, kind| !tree.objects_of_type(kind).is_empty();
         let had = ["task", "notification"].map(|kind| has(&self.tree, kind));
@@ -1053,8 +1058,7 @@ impl Clock {
         } else {
             "%H:%M"
         };
-        let format = byo_kit::formats::shown(&format!("{day}{clock}"));
-        time.strftime(&format).to_string()
+        byo_kit::formats::time(time, &format!("{day}{clock}"))
     }
 
     /// How long until it shows something else

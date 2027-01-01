@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "Dess filer kan inte nås."
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "”{title}” kan inte öppnas på den här enheten."
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "Det kan inte öppnas på den här enheten."
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "Det går inte att fortsätta från ”{device}”"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "Enheten svarade inte, eller så är det inte längre öppet där."
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "En annan enhet"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "Dokument"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "Nytt meddelande"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "Ny notis"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "Dokumentet är för stort för att skickas"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "Dokumentet är inte en PDF"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "”{device}” har inte den här skrivaren längre"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "”{device}” delar inte sina skrivare längre"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "”{device}” startades om. Det kan ha skrivits ut"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "Dokumentet kan inte läsas"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "”{device}” kunde inte skriva ut det"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "Skrivaren finns inte längre där"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "Dokumentet kan inte skrivas ut så här"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "För många dokument väntar på att skrivas ut"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "”{title}” skrevs inte ut"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "”{title}” kanske inte har skrivits ut"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "Väntar på ”{device}”"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "Skriver ut på ”{device}”"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "Skickar till ”{device}”"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "Skriver ut ”{title}”"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "”{key}” i ”{name}” ändras hela tiden tillbaka, så den är inte densamma på alla enheter tills vidare."
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "En inställning synkroniseras inte"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "Den här datorns inställningar kunde inte säkerhetskopieras, så inget ändrades."
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "Det går inte att använda en annan enhets inställningar"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "Datorns klocka går inte rätt"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "Klockan på ”{device}” går före den här datorns"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "Klockan på ”{device}” går efter den här datorns"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "Hämtar inställningar från ”{from}”"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "Väntar på ”{from}”"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "Stora bilder väntar på ett nätverk utan datatrafikkostnad"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "Hämtar bilder från andra enheter"

@@ -1,6 +1,7 @@
 //! Languages, texts that are too long for one request, and phrases that people often need.
 
-use byo_kit::language::LANGUAGES;
+use byo_kit::language::{self, LANGUAGES};
+use byo_kit::{tr_later, tr_now};
 
 /// How much is translated at once. `byo-assistant` takes at most 20,000 characters, but shorter ones go better.
 const PART: usize = 6_000;
@@ -48,71 +49,88 @@ pub fn parts(text: &str) -> Vec<&str> {
     all
 }
 
-/// In English, by what they are for
+/// A name such as `German` for people. The names in English are what `byo-assistant` gets, and what we save.
+pub fn shown(name: &str) -> String {
+    let found = LANGUAGES.iter().find(|(_, of)| *of == name);
+    found.map_or_else(|| name.to_owned(), |(code, _)| language::shown(code))
+}
+
+/// One of the phrases in the language of whoever uses this, if there is a translation, and which language that is
+pub fn phrase(phrase: &'static str) -> (&'static str, &'static str) {
+    let text = tr_now!(phrase);
+    let own = name_of(&language::main_part(&byo_kit::localized::code()));
+    match own.filter(|_| text != phrase) {
+        Some(own) => (text, own),
+        None => (phrase, "English"),
+    }
+}
+
+/// By what they are for. People translate them from their own language into another one.
 pub static PHRASES: [(&str, &[&str]); 6] = [
     (
-        "Basics",
+        tr_later!("phrases", "Basics"),
         &[
-            "Hello.",
-            "Goodbye.",
-            "Please.",
-            "Thank you very much.",
-            "Excuse me.",
-            "I’m sorry.",
-            "I don’t understand.",
-            "Do you speak English?",
-            "Could you say that again more slowly, please?",
+            tr_later!("Hello."),
+            tr_later!("Goodbye."),
+            tr_later!("Please."),
+            tr_later!("Thank you very much."),
+            tr_later!("Excuse me."),
+            tr_later!("I’m sorry."),
+            tr_later!("I don’t understand."),
+            // Translators: Use your own language instead of English.
+            tr_later!("Do you speak English?"),
+            tr_later!("Could you say that again more slowly, please?"),
         ],
     ),
     (
-        "Getting Around",
+        tr_later!("Getting Around"),
         &[
-            "Where is the train station?",
-            "How do I get to the airport?",
-            "I’d like a ticket to the city center.",
-            "When does the next bus leave?",
-            "Please take me to this address.",
-            "I’m lost. Can you help me?",
+            tr_later!("Where is the train station?"),
+            tr_later!("How do I get to the airport?"),
+            tr_later!("I’d like a ticket to the city center."),
+            tr_later!("When does the next bus leave?"),
+            tr_later!("Please take me to this address."),
+            tr_later!("I’m lost. Can you help me?"),
         ],
     ),
     (
-        "Food and Drink",
+        tr_later!("Food and Drink"),
         &[
-            "A table for two, please.",
-            "Could I see the menu, please?",
-            "I’m allergic to nuts.",
-            "I don’t eat meat.",
-            "A glass of water, please.",
-            "The check, please.",
+            tr_later!("A table for two, please."),
+            tr_later!("Could I see the menu, please?"),
+            tr_later!("I’m allergic to nuts."),
+            tr_later!("I don’t eat meat."),
+            tr_later!("A glass of water, please."),
+            tr_later!("The check, please."),
         ],
     ),
     (
-        "Shopping",
+        tr_later!("Shopping"),
         &[
-            "How much does this cost?",
-            "Can I pay by card?",
-            "Do you have this in a larger size?",
-            "I’m just looking, thanks.",
+            tr_later!("How much does this cost?"),
+            tr_later!("Can I pay by card?"),
+            tr_later!("Do you have this in a larger size?"),
+            tr_later!("I’m just looking, thanks."),
         ],
     ),
     (
-        "Staying Somewhere",
+        tr_later!("Staying Somewhere"),
         &[
-            "I have a reservation.",
-            "Do you have a room for tonight?",
-            "What time is breakfast?",
-            "What is the Wi-Fi password?",
+            tr_later!("I have a reservation."),
+            tr_later!("Do you have a room for tonight?"),
+            tr_later!("What time is breakfast?"),
+            tr_later!("What is the Wi-Fi password?"),
         ],
     ),
     (
-        "Emergencies",
+        tr_later!("Emergencies"),
         &[
-            "Help!",
-            "Please call an ambulance.",
-            "I need a doctor.",
-            "Where is the nearest pharmacy?",
-            "My bag was stolen.",
-            "Please call the police.",
+            tr_later!("Help!"),
+            tr_later!("Please call an ambulance."),
+            tr_later!("I need a doctor."),
+            tr_later!("Where is the nearest pharmacy?"),
+            tr_later!("My bag was stolen."),
+            tr_later!("Please call the police."),
         ],
     ),
 ];

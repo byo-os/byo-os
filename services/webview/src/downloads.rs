@@ -7,6 +7,7 @@ use std::time::Duration;
 use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 use byo_kit::task::Task;
+use byo_kit::tr;
 
 use crate::address;
 use crate::record;
@@ -105,7 +106,7 @@ impl Downloads {
                     val("app", self.app.as_str()),
                     val("app-id", self.app_id.as_str()),
                     val("summary", name),
-                    val("body", format!("Downloaded from {site}")),
+                    val("body", tr!("Downloaded from {site}", site)),
                     flag("default"),
                 ];
                 page.put_with(
@@ -113,9 +114,9 @@ impl Downloads {
                     &format!("{prefix}done-{id}"),
                     &props,
                     |page| {
-                        let open = [val("label", "Open")];
+                        let open = [val("label", tr!("Open"))];
                         page.put("action", &format!("{prefix}view-{id}"), &open);
-                        let show = [val("label", "Show in Files")];
+                        let show = [val("label", tr!("Show in Files"))];
                         page.put("action", &format!("{prefix}where-{id}"), &show);
                     },
                 );
@@ -129,7 +130,7 @@ impl Downloads {
                 let is_failed = status == "Failed";
                 let note = match is_failed {
                     true => state.get("error").text(),
-                    false => format!("From {site}"),
+                    false => tr!("From {site}", site),
                 };
                 let now = match status.as_str() {
                     "Failed" => "failed",

@@ -3129,6 +3129,7 @@ dependencies = [
  "toml 0.8.23",
  "tracing",
  "ttf-parser",
+ "unicode-normalization",
  "unicode-segmentation",
  "windows 0.62.2",
  "windows-core 0.62.2",
@@ -3191,6 +3192,16 @@ dependencies = [
  "unicode-normalization",
  "x25519-dalek",
  "zeroize",
+]
+
+[[package]]
+name = "byo-localization"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
@@ -3359,6 +3370,7 @@ dependencies = [
 name = "byo-native"
 version = "0.1.0"
 dependencies = [
+ "byo-kit",
  "byo-orchestrator",
  "image",
  "serde",
@@ -3478,6 +3490,7 @@ name = "byo-peers"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-kit",
  "serde",
  "serde_json",
  "tracing",
@@ -3744,6 +3757,7 @@ name = "byo-rfb"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-kit",
  "flate2",
  "memmap2",
  "tracing",
@@ -3892,6 +3906,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-strings"
+version = "0.1.0"
+dependencies = [
+ "byo-kit",
+ "proc-macro2",
+ "serde_json",
+ "syn 2.0.115",
+ "toml 0.8.23",
+]
+
+[[package]]
 name = "byo-symbols"
 version = "0.1.0"
 
@@ -4022,6 +4047,18 @@ dependencies = [
  "byo",
  "byo-kit",
  "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-translations"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "byo-strings",
+ "jiff",
  "tracing",
  "tracing-subscriber",
 ]

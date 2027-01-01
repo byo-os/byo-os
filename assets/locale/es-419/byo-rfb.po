@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "Se rechazó la conexión: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "Se rechazó la conexión."
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "No se pudo iniciar sesión: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "Contraseña incorrecta"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "El otro lado no usa el protocolo VNC."
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "El otro lado exige una forma de iniciar sesión que no es compatible."
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "Se perdió la conexión: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "Se cerró la conexión."
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "Se cerró la conexión porque había datos no válidos: {error}"

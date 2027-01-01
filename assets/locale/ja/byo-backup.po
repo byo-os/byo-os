@@ -1,0 +1,252 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "ディスク"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "resticはインストールされていません。"
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "インストールされているresticのバージョンが古すぎます。バージョン0.17以降が必要です。"
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "この場所にはバックアップがありません。"
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "バックアップは別のプログラムで使用中です。"
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "パスワードがこのバックアップと一致しません。"
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "空き領域が足りません。"
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "停止されました。"
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "バックアップに含まれていません。"
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "resticが失敗しました。"
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "resticが失敗しました：{error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "パスワードを読み込めません"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "バックアップ"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "停止中…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "「{name}」を待っています…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "準備中…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "バックアップ中（ステップ{number} / {total}）…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "バックアップ中…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "古いバックアップを削除中…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "バックアップを確認中…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "「{name}」を待っています"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "「{name}」は接続されていません。"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "ネットワークを待っています"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "従量制でないネットワークを待っています"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "電源アダプターを待っています"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "自動バックアップはオフです。"
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "バックアップは一時停止中です。"
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "その他の項目"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "「{name}」にバックアップ中"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "自分のデバイス"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "バックアップのパスワードを読み込めません。"
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "「{name}」へのバックアップが{count}日間ありません"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "「{name}」にバックアップできません"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "「{name}」の以前のバックアップ{count}件がなくなりました"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "保管先で削除されました。30日間は、保管しているデバイスで復元できます。"
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "「バックアップ」以外のものによって削除されました。"
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "デバイスはもうありません。"
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "パスワードを選択できるのは、最初のバックアップを設定する前だけです。"
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "パスワードを保存できません：{error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "フォルダーがありません。"
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "すでに「{name}」にバックアップしています。"
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "項目はバックアップに含まれていません。"
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "ファイルを復元中"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "ファイルを復元中"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "「{name}」を復元中"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "この人とは接続していません。"
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "「{name}」用のストレージはすでにあります。"
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "ストレージは1 GB以上にしてください。"
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "バックアップ"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "キャッシュ"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "ビルドファイルとパッケージ"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "ダウンロードしたコンポーネント"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Steamのゲーム"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "コンテナ"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "仮想マシン"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "「{name}」はこのデバイスにストレージを提供していません。"
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "「{name}」には、想定とは異なるバックアップがあります。"
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "「{name}」のバックアップが壊れています。"
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "パスワードは{least}文字以上にしてください。"
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "保管先の応答の状態：{status}"

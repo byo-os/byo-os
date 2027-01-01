@@ -40,6 +40,7 @@ use byo::{Command, Prop};
 use byo_kit::native;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 
 use crate::annotate::Annotate;
 use crate::colors::{Dialog, Modal, Picker, Well};
@@ -80,7 +81,13 @@ const HANDLED: [&str; 10] = [
 ];
 
 /// Files that people may want to choose, for a file dialog
-const PICTURES: &str = "Images:*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.svg *.heic *.heif **.avif;All files:*";
+fn pictures() -> String {
+    format!(
+        "{}:*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.svg *.heic *.heif **.avif;{}:*",
+        tr!("Images"),
+        tr!("All files")
+    )
+}
 
 /// The same for a view of files
 const PATTERNS: &str =
@@ -123,6 +130,7 @@ impl Pickers {
             em.observe_many(&["capture-tool", "window-info", "shared-printer", "screen"])?;
             em.observe_many(&[native::TYPE, "appearance"])
         });
+        byo_kit::formats::observe(&self.cx.out);
         // Only there to know how large the screen is
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
         let screen = [
@@ -339,7 +347,13 @@ impl Pickers {
 
     fn input(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    let Self { cx, items, .. } = self;
+                    items.values_mut().for_each(|i| i.language_changed(cx));
+                }
+                commands.into_iter().for_each(|c| self.command(c));
+            }
             Input::Done(number, done) => {
                 if let Some(item) = self.items.get_mut(&number) {
                     item.done(done, &mut self.cx);

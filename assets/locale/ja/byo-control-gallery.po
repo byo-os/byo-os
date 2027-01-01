@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "質問する…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "最後の操作を表示"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "利用できません"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "りんご"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "バナナ"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "さくらんぼ"
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "コントロールギャラリー"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "果物"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "オンまたはオフ"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "チェックボックス"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "混在"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "無効"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "スイッチ"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "最初はオンです。"
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "別のスイッチ"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "いずれか1つ"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "ポップアップメニュー"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "セグメント"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "ラジオボタン"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "まだ選択されていません"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "果物を選択"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "数字"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "スライダー"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "ステッパー"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "進行状況"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "所要時間不明"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "標準"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "最重要"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "枠線なし"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "アイコン付き"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "種類"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "サイズ"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "特大"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "場所いっぱい"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "バブル"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "入力欄"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "テキスト"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "空"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "名前"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "変更できません"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "複数行"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"1行目\n"
+"2行目"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "パネル付き"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "別のページ"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "項目{number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "警告とシート"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "問題が発生しました"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "ボタン1つ"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "危険な操作の確認"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "「削除」と「キャンセル」"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "保存"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "ボタン3つ"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "名前の入力"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "入力欄付き"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "パスワードを尋ねる質問"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "入力欄とチェックボックス付き"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "シート"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "独自の入力欄とボタン付き"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "表示…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "昼食"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "終日"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "コントロール"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "ボタン"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "リスト"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "ダイアログ"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "ファイルを開けませんでした。"
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "読み取る権限がありません。"
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "「計画」を削除しますか？"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "この操作は取り消せません。"
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "「計画」への変更を保存しますか？"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "保存しないと変更は失われます。"
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "新規フォルダーの名前"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "“オフィス”のパスワード"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "このネットワークに接続するために必要です。"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "パスワードを保存"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "新規イベント"
+
+#~ msgid "Go"
+#~ msgstr "実行"
+
+#~ msgid "Empty"
+#~ msgstr "空"

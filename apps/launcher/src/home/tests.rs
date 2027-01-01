@@ -40,16 +40,16 @@ fn a_phone_on_its_side() {
     let out = test.send("!resize 1 home width=844 height=390");
     // The dock is at the right, and the first icon next to the camera.
     assert!(
-        out.contains("@layer home-tray") && out.contains("left=748.0"),
+        out.contains("@layer home-tray") && out.contains("start=748.0"),
         "{out}"
     );
-    assert!(out.contains("left=56.0 top=36.0"), "{out}");
+    assert!(out.contains("start=56.0 top=36.0"), "{out}");
     assert!(
-        out.contains("@view home-dots class=\"absolute left-[56px]"),
+        out.contains("@view home-dots class=\"absolute start-[56px]"),
         "{out}"
     );
     let out = test.send("@reserve panel:space top=44 ~left !resize 2 home width=390 height=844");
-    assert!(out.contains("left=12.0 top=52.0"), "{out}");
+    assert!(out.contains("start=12.0 top=52.0"), "{out}");
     assert!(
         out.contains("@view home-dots class=\"absolute left-0"),
         "{out}"
@@ -209,10 +209,13 @@ fn pages_follow_the_finger() {
     let mut t = start();
     t.finger("pointerdown", (300.0, 500.0), 0);
     let out = t.finger("pointermove", (250.0, 502.0), 16);
-    has(&out, "@view home-pages translate-x=-50.0 transition=none");
+    has(
+        &out,
+        "@view home-pages translate-start=-50.0 transition=none",
+    );
     // Not far, but fast
     let out = t.finger("pointerup", (240.0, 502.0), 16);
-    has(&out, "translate-x=-390.0");
+    has(&out, "translate-start=-390.0");
     has(&out, "velocity(-");
     assert_eq!(t.launcher.home.page, 1);
 
@@ -237,11 +240,14 @@ fn a_touchpad_moves_pages_as_a_finger_does() {
     let mut t = start();
     t.scroll("phase=move", 0);
     let out = t.scroll("delta-x=-50 delta-y=2 phase=move", 16);
-    has(&out, "@view home-pages translate-x=-50.0 transition=none");
+    has(
+        &out,
+        "@view home-pages translate-start=-50.0 transition=none",
+    );
     t.scroll("delta-x=-10 phase=move", 16);
     // Not far, but fast
     let out = t.scroll("phase=end", 8);
-    has(&out, "translate-x=-390.0");
+    has(&out, "translate-start=-390.0");
     has(&out, "velocity(-");
     // Our spring does that already.
     let out = t.scroll("delta-x=-300 phase=momentum", 8);
@@ -278,7 +284,7 @@ fn a_touchpad_moves_pages_as_a_finger_does() {
 fn a_wheel_goes_from_page_to_page() {
     let mut t = start();
     let out = t.scroll("delta-y=-20", 0);
-    has(&out, "translate-x=-390.0");
+    has(&out, "translate-start=-390.0");
     assert_eq!(t.launcher.home.page, 1);
     // There is no other one.
     t.scroll("delta-y=-20", 900);
@@ -351,7 +357,7 @@ fn icons_make_space_for_the_one_that_moves() {
     // Next to it, but not on it
     t.carry("game", (second.0 + 40.0, second.1));
     let out = t.after(20);
-    assert!(!out.contains("left="), "{out}");
+    assert!(!out.contains("start="), "{out}");
     let game2 = t.id("game2");
     let out = t.after(200);
     has(&out, &format!("+view home-app-{game2} "));

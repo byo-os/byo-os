@@ -28,6 +28,7 @@ use byo_kit::out::{Image, SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::tr;
 use byo_peers::Asker;
 use byo_remote::peers;
 
@@ -116,13 +117,20 @@ impl App {
             em.observe_many(&devices::TYPES)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Remote Desktop", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Remote Desktop"),
+            &settings::CARDS,
+        );
+        byo_kit::formats::observe(&env.out);
         settings.start(&env.out);
         let computers = Computers::load(folder.join("computers.toml"));
         let problem = match computers.is_broken() {
-            true => format!(
-                "The list of computers can’t be read because of a mistake in “{}”.",
-                folder.join("computers.toml").display()
+            true => tr!(
+                "The list of computers can’t be read because of a mistake in “{path}”.",
+                path = folder.join("computers.toml").display()
             ),
             false => String::new(),
         };
@@ -248,7 +256,7 @@ impl App {
     fn save(&mut self) {
         if let Err(e) = self.computers.save() {
             tracing::error!("can't save the list: {e}");
-            self.problem = "The list of computers couldn’t be saved.".to_owned();
+            self.problem = tr!("The list of computers couldn’t be saved.").to_owned();
         }
         self.draw();
     }
@@ -378,9 +386,9 @@ impl App {
         self.problem = match &device {
             Some(device) => {
                 let name = byo_kit::page::cut(&device.name, 60);
-                format!("“{name}” doesn’t let you see its screen.")
+                tr!("“{name}” doesn’t let you see its screen.", name)
             }
-            None => "The device can’t be reached.".to_owned(),
+            None => tr!("The device can’t be reached.").to_owned(),
         };
         self.chosen = device.map(|d| d.computer().id);
         self.open();
@@ -444,7 +452,7 @@ impl App {
         let computer = Computer {
             id: format!("from-{}", new.device),
             name: match new.name.trim() {
-                "" => "Another device".to_owned(),
+                "" => tr!("Another device").to_owned(),
                 name => name.to_owned(),
             },
             kind: Kind::Share,
@@ -466,7 +474,8 @@ impl App {
         }
         if self.windows.len() >= MOST_WINDOWS {
             self.problem =
-                "Too many screens are open. Close one to connect to another computer.".to_owned();
+                tr!("Too many screens are open. Close one to connect to another computer.")
+                    .to_owned();
             return self.draw();
         }
         self.last += 1;
@@ -682,15 +691,15 @@ impl App {
                     let can = |name| self.can_with(Some(&device), name);
                     let label = |is_on, stop, start| if is_on { stop } else { start };
                     let items = [
-                        ("open", "Connect", device.has_screen),
-                        ("session", "Open Separate Session", can("session")),
+                        ("open", tr!("Connect"), device.has_screen),
+                        ("session", tr!("Open Separate Session"), can("session")),
                         ("-", "", true),
                         (
                             "mirror",
                             label(
                                 device.is_mirror,
-                                "Stop Showing My Screen There",
-                                "Show My Screen There",
+                                tr!("Stop Showing My Screen There"),
+                                tr!("Show My Screen There"),
                             ),
                             can("mirror"),
                         ),
@@ -698,8 +707,8 @@ impl App {
                             "extend",
                             label(
                                 device.is_extra,
-                                "Stop Using as Second Display",
-                                "Use as Second Display",
+                                tr!("Stop Using as Second Display"),
+                                tr!("Use as Second Display"),
                             ),
                             can("extend"),
                         ),
@@ -708,12 +717,12 @@ impl App {
                     return true;
                 }
                 let items = [
-                    ("open", "Connect", true),
+                    ("open", tr!("Connect"), true),
                     ("-", "", true),
-                    ("edit", "Edit…", true),
-                    ("duplicate", "Duplicate", true),
+                    ("edit", tr!("Edit…"), true),
+                    ("duplicate", tr!("Duplicate"), true),
                     ("-", "", true),
-                    ("remove", "Remove…", true),
+                    ("remove", tr!("Remove…"), true),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
             }
@@ -801,7 +810,7 @@ impl App {
                 };
                 if get(props, "error").is_some() {
                     let name = byo_kit::page::cut(&name, 60);
-                    self.problem = format!("This screen can’t be shown on “{name}”.");
+                    self.problem = tr!("This screen can’t be shown on “{name}”.", name);
                     self.draw();
                 }
             }
@@ -884,7 +893,15 @@ impl App {
 
     fn input(&mut self, input: Input) {
         match input {
-            Input::Commands(commands) => commands.iter().for_each(|c| self.command(c)),
+            Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    self.draw();
+                    for viewer in self.windows.values_mut() {
+                        viewer.draw(&self.env);
+                    }
+                }
+                commands.iter().for_each(|c| self.command(c));
+            }
             Input::News(n, epoch, news) => self.news(n, epoch, news),
             Input::Gone => self.quit(),
         }
@@ -903,10 +920,12 @@ fn split(id: &str) -> Option<(&str, u32, &str)> {
 fn check(draft: &Draft) -> Result<Computer, &'static str> {
     let address = draft.address.trim();
     if address.is_empty() {
-        return Err("Enter the address of the computer");
+        return Err(tr!("Enter the address of the computer"));
     }
     if !computers::is_address(address) {
-        return Err("The address can’t contain spaces or special characters");
+        return Err(tr!(
+            "The address can’t contain spaces or special characters"
+        ));
     }
     Ok(Computer {
         name: byo_kit::out::clean(draft.name.trim(), 100),
@@ -926,7 +945,7 @@ fn own_name() -> String {
         ("", "") => String::new(),
         ("", name) => name.to_owned(),
         (person, "") => person.to_owned(),
-        (person, name) => format!("{person} on {name}"),
+        (person, name) => tr!("{person} on {computer}", person, computer = name),
     }
 }
 

@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "Nhập tên"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "Lệnh chưa đầy đủ hoặc có dấu ngoặc kép chưa đóng"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "“{line}” không phải là biến hợp lệ. Hãy dùng dạng NAME=value."
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "“{name}” không phải là tên biến hợp lệ"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "“{name}” có vẻ là thông tin bí mật, nhưng các biến được lưu trong tệp không được mã hóa. Hãy đăng nhập bằng chính tác nhân."
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "Kho đăng ký không có tác nhân nào"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "Cần có curl, hiện chưa được cài đặt"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "Danh sách quá lớn"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "Không bao giờ: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "Luôn luôn: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "Chạy {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "Đọc {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "Thay đổi {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "Luôn cho phép"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "Không bao giờ cho phép"
+
+#: libs/acp/src/asks.rs
+msgctxt "data"
+msgid "Input"
+msgstr "Dữ liệu đầu vào"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "Cần có “{title}”"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "“{title}” quá ngắn"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "“{title}” quá dài"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "“{title}” không phải là số hợp lệ"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "“{title}” phải ít nhất là {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "“{title}” không được lớn hơn {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "Chọn ít nhất {least} mục cho “{title}”"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "Chọn nhiều nhất {most} mục cho “{title}”"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "Hình ảnh đã dán"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "Phiên mới"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "Tác nhân bị gián đoạn vì dịch vụ chạy tác nhân đã kết thúc."
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} đã bị gián đoạn"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "Không thể lưu danh sách tác nhân"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "Tác nhân"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "Tác nhân này không còn trong danh sách."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} chưa được cài đặt."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} chưa được cài đặt. Để tải, hãy truy cập {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "Thư mục “{folder}” không tồn tại."
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "Không thể hiển thị các tin nhắn trước đó"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "Tác nhân này không thể tiếp tục các phiên trước đó."
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "Tác nhân này không hỗ trợ hình ảnh."
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "Không thể liệt kê các phiên trước đó"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} đã ngừng hoạt động"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "Không thể khởi động tác nhân: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "Đã đăng xuất"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "Không thể đăng xuất"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} cần bạn đăng nhập"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "Tác nhân dùng phiên bản {version} của giao thức nhưng ứng dụng này chỉ hỗ trợ phiên bản {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "Tác nhân dùng một phiên bản không xác định của giao thức nhưng ứng dụng này chỉ hỗ trợ phiên bản {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "Tác nhân đã đạt giới hạn đầu ra"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "Tác nhân đã đạt giới hạn yêu cầu"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "Tác nhân đã từ chối tiếp tục"
+
+#. Someone has stopped the agent
+#: libs/acp/src/link.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "Đã dừng"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} không thể hoàn tất"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} đã xong"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "Tác nhân này không hỗ trợ việc đó."
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "Không có phiên trước đó"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "Tác nhân đã được khởi động lại"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "Đăng nhập không thành công hoặc đã bị hủy"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} đang chờ câu trả lời của bạn"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "Đã xảy ra lỗi"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "Tác nhân đã thoát."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "Không tìm thấy chương trình của tác nhân."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "Tác nhân đã thoát với trạng thái {code}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "Tác nhân đã gặp sự cố với tín hiệu {signal}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "Tác nhân đã gặp sự cố."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "Tác nhân đã thoát: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "một tin nhắn quá dài"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "Không thể đọc phản hồi của tác nhân: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(Âm thanh, {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "Chế độ"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "Hình ảnh"
+
+#~ msgid "Input"
+#~ msgstr "Nội dung nhập"
+
+#~ msgid "Stopped"
+#~ msgstr "Đã dừng"

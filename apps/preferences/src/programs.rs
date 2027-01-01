@@ -4,9 +4,10 @@ use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::find::rank;
 use byo_kit::objects::{Object, is, text};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::defaults::Defaults;
 use crate::devices;
@@ -50,10 +51,14 @@ pub fn draw_tabs(settings: &Settings, page: &mut Page) {
     if devices::on_desktop() {
         return;
     }
-    card("sidebars", "Navigation", page, |page| {
-        let note = "Where apps show their sections";
-        row("sidebars-tabs-r", "Sidebars", note, page, |page| {
-            let options = "=Based on app\ntabs=Tabs at the bottom\npages=Separate page";
+    card("sidebars", tr!("Navigation"), page, |page| {
+        let note = tr!("Where apps show their sections");
+        row("sidebars-tabs-r", tr!("Sidebars"), note, page, |page| {
+            let options = &options(&[
+                ("", tr!("Based on app")),
+                ("tabs", tr!("Tabs at the bottom")),
+                ("pages", tr!("Separate page")),
+            ]);
             let chosen = settings.get("sidebars-navigation-tabs");
             select("opt-sidebars-navigation-tabs", options, chosen, page);
         });
@@ -79,9 +84,10 @@ const BADGES: PerApp = PerApp {
     name: "badge",
     all: "apps-badges",
     without: "apps-without-badge",
-    title: "Badges",
-    label: "Show badges on app icons",
-    note: "Such as the number of unread messages, also when the app is closed",
+    // Translators: The small numbers at the icons of apps
+    title: tr_later!("Badges"),
+    label: tr_later!("Show badges on app icons"),
+    note: tr_later!("Such as the number of unread messages, also when the app is closed"),
 };
 
 const BACKGROUND: PerApp = PerApp {
@@ -89,9 +95,11 @@ const BACKGROUND: PerApp = PerApp {
     name: "background",
     all: "background-enabled",
     without: "background-without",
-    title: "Background Refresh",
-    label: "Refresh apps in the background",
-    note: "Apps check for new content while they’re closed, but not when the battery is low or the network is metered",
+    title: tr_later!("Background Refresh"),
+    label: tr_later!("Refresh apps in the background"),
+    note: tr_later!(
+        "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+    ),
 };
 
 impl PerApp {
@@ -137,10 +145,10 @@ impl Programs {
 
     fn draw_switches(&self, what: &PerApp, settings: &Settings, page: &mut Page) {
         let card_id = format!("{}-card", what.name);
-        card(&card_id, what.title, page, |page| {
+        card(&card_id, tr_now!(what.title), page, |page| {
             let is_on = settings.is(what.all);
             let id = format!("{}-r", what.name);
-            row(&id, what.label, what.note, page, |page| {
+            row(&id, tr_now!(what.label), tr_now!(what.note), page, |page| {
                 switch(&format!("opt-{}", what.all), is_on, page);
             });
             if !is_on {
@@ -150,7 +158,7 @@ impl Programs {
             let apps = self.tree.objects_of_type("application").into_iter();
             let apps = apps.filter(|a| is(a, what.flag) && !is(a, "hidden"));
             let mut apps: Vec<(&str, &str)> = apps.map(|a| (local(a), text(a, "name"))).collect();
-            apps.sort_by_cached_key(|(name, label)| (label.to_lowercase(), *name));
+            apps.sort_by(|a, b| byo_kit::find::compare_names(a.1, b.1).then(a.0.cmp(b.0)));
             for (name, label) in apps {
                 let id = format!("{}-of-{name}", what.name);
                 let (icon, label) = (app_icon(name), cut(label, 60));
@@ -205,7 +213,9 @@ impl Programs {
             label: self.label(name, privacy),
         });
         let mut all: Vec<_> = all.collect();
-        all.sort_by_cached_key(|a| (a.label.to_lowercase(), a.name.clone()));
+        all.sort_by(|a, b| {
+            byo_kit::find::compare_names(&a.label, &b.label).then_with(|| a.name.cmp(&b.name))
+        });
         all
     }
 
@@ -248,9 +258,9 @@ impl Programs {
         }
         if all.len() >= MANY {
             let props = [
-                val("placeholder", "Search apps"),
+                val("placeholder", tr!("Search apps")),
                 val("purpose", "search"),
-                val("aria-label", "Search apps"),
+                val("aria-label", tr!("Search apps")),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("class", "w-full mb-3"),
@@ -262,7 +272,7 @@ impl Programs {
         card("programs", "", page, |page| {
             if all.is_empty() {
                 plain_row("programs-none-row", page, |page| {
-                    page.text("programs-none", "No results", "text-sm text-fg-muted");
+                    page.text("programs-none", tr!("No results"), "text-sm text-fg-muted");
                 });
             }
             for app in all {
@@ -294,7 +304,7 @@ impl Programs {
                     label("app-about", &title, &cut(note, 200), page);
                     if app.is_some_and(|a| self.action(a).is_some()) {
                         let id = format!("program-set-{name}");
-                        button(&id, "Settings…", "default", page);
+                        button(&id, tr!("Settings…"), "default", page);
                     }
                 });
             });

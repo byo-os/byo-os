@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use byo_kit::files;
+use byo_kit::tr;
 use byo_kit::uri::{decode, encode};
 
 use crate::rtf::{self, Base};
@@ -97,16 +98,16 @@ impl Document {
         let problem = |e: io::Error| explain(&e);
         let data = fs::metadata(path).map_err(problem)?;
         if data.is_dir() {
-            return Err("This is a folder.".into());
+            return Err(tr!("This is a folder.").into());
         }
         if !data.is_file() {
-            return Err("This isn’t a regular file.".into());
+            return Err(tr!("This isn’t a regular file.").into());
         }
         if data.len() > LARGEST {
-            return Err(format!(
-                "The file size is {} MB. Text Editor can open files of up to {} MB.",
-                data.len() >> 20,
-                LARGEST >> 20
+            return Err(tr!(
+                "The file size is {size}. Text Editor can open files of up to {largest}.",
+                size = byo_kit::formats::bytes(data.len()),
+                largest = byo_kit::formats::bytes(LARGEST)
             ));
         }
         let mut bytes = Vec::new();
@@ -136,13 +137,13 @@ impl Document {
         if let Some(rich) = rtf::read(bytes) {
             document.content = Content::from_paragraphs(&rich.paragraphs);
             if is_large(&document.content.text) {
-                return Err("The document has too much text to display with styles.".into());
+                return Err(tr!("The document has too much text to display with styles.").into());
             }
             document.kind = Kind::Rich(rich.base);
             document.loses = rich.loses;
         } else {
             let Some(decoded) = text::decode(bytes) else {
-                return Err("This isn’t a text file.".into());
+                return Err(tr!("This isn’t a text file.").into());
             };
             document.kind = match is_large(&decoded.text) {
                 true => {
@@ -319,10 +320,12 @@ pub fn name_of(path: &Path) -> String {
 /// Why something with a file didn't work
 pub fn explain(e: &io::Error) -> String {
     match e.kind() {
-        io::ErrorKind::NotFound => "The file no longer exists.".into(),
-        io::ErrorKind::PermissionDenied => "You don’t have permission to access this file.".into(),
-        io::ErrorKind::StorageFull => "The disk is full.".into(),
-        io::ErrorKind::ReadOnlyFilesystem => "The disk is read-only.".into(),
+        io::ErrorKind::NotFound => tr!("The file no longer exists.").into(),
+        io::ErrorKind::PermissionDenied => {
+            tr!("You don’t have permission to access this file.").into()
+        }
+        io::ErrorKind::StorageFull => tr!("The disk is full.").into(),
+        io::ErrorKind::ReadOnlyFilesystem => tr!("The disk is read-only.").into(),
         _ => format!("{e}."),
     }
 }

@@ -1,6 +1,7 @@
 //! What can be set, in the domain `podcasts`. `PODCASTS.md` has a list, too.
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "podcasts";
 
@@ -8,44 +9,50 @@ pub const DOMAIN: &str = "podcasts";
 const ASK: &str = "ask";
 
 /// The other choice is the name of the server.
-const ONLINE: Control = Control::Select(&[(ASK, "Ask first")]);
+const ONLINE: Control = Control::Select(&[(ASK, tr_later!("Ask first"))]);
 
 /// How often to look for new episodes, in minutes
 const CHECKS: Control = Control::Select(&[
-    ("30", "Every 30 minutes"),
-    ("60", "Every hour"),
-    ("360", "Every 6 hours"),
-    ("1440", "Every day"),
-    ("0", "Manually"),
+    ("30", tr_later!("Every 30 minutes")),
+    ("60", tr_later!("Every hour")),
+    ("360", tr_later!("Every 6 hours")),
+    ("1440", tr_later!("Every day")),
+    ("0", tr_later!("Manually")),
 ]);
 
 /// How many of the newest episodes of each podcast
 const NEWEST: Control = Control::Select(&[
-    ("0", "Never"),
-    ("1", "Latest episode of each podcast"),
-    ("3", "3 latest episodes of each podcast"),
-    ("5", "5 latest episodes of each podcast"),
+    ("0", tr_later!("Never")),
+    ("1", tr_later!("Latest episode of each podcast")),
+    ("3", tr_later!("3 latest episodes of each podcast")),
+    ("5", tr_later!("5 latest episodes of each podcast")),
 ]);
 
 /// In GB
 const LIMITS: Control = Control::Select(&[
-    ("1", "1 GB"),
-    ("2", "2 GB"),
-    ("5", "5 GB"),
-    ("10", "10 GB"),
-    ("20", "20 GB"),
-    ("0", "No limit"),
+    ("1", tr_later!("1 GB")),
+    ("2", tr_later!("2 GB")),
+    ("5", tr_later!("5 GB")),
+    ("10", tr_later!("10 GB")),
+    ("20", tr_later!("20 GB")),
+    ("0", tr_later!("No limit")),
 ]);
 
 pub static CARDS: [Card; 4] = [
     Card {
-        title: "Podcasts",
+        title: tr_later!("Podcasts"),
         settings: &[
-            setting("check", "60", "Check for new episodes", "", CHECKS),
+            setting(
+                "check",
+                "60",
+                tr_later!("Check for new episodes"),
+                "",
+                CHECKS,
+            ),
             setting(
                 "play-next",
                 "true",
-                "Continue with Up Next",
+                tr_later!("Continue with Up Next"),
                 "",
                 Control::Switch,
             ),
@@ -56,50 +63,56 @@ pub static CARDS: [Card; 4] = [
         ],
     },
     Card {
-        title: "Downloads",
+        title: tr_later!("Downloads"),
         settings: &[
-            setting("download", "0", "Download automatically", "", NEWEST),
+            setting(
+                "download",
+                "0",
+                tr_later!("Download automatically"),
+                "",
+                NEWEST,
+            ),
             setting(
                 "remove-played",
                 "true",
-                "Remove played downloads",
+                tr_later!("Remove played downloads"),
                 "",
                 Control::Switch,
             ),
             setting(
                 "limit",
                 "5",
-                "Storage limit",
-                "Played episodes are removed first",
+                tr_later!("Storage limit"),
+                tr_later!("Played episodes are removed first"),
                 LIMITS,
             ),
         ],
     },
     Card {
-        title: "Audiobooks",
+        title: tr_later!("Audiobooks"),
         settings: &[setting(
             "books",
             "",
-            "Audiobooks folder",
+            tr_later!("Audiobooks folder"),
             "",
-            Control::Folder("Audiobooks in your home folder"),
+            Control::Folder(tr_later!("Audiobooks in your home folder")),
         )],
     },
     Card {
-        title: "Privacy",
+        title: tr_later!("Privacy"),
         settings: &[
             setting(
                 "search-allowed",
                 ASK,
-                "Search for podcasts online",
-                "Sends your search text to Podcast Index",
+                tr_later!("Search for podcasts online"),
+                tr_later!("Sends your search text to Podcast Index"),
                 ONLINE,
             ),
             setting(
                 "librivox-allowed",
                 ASK,
-                "Search for free audiobooks online",
-                "Sends your search text to LibriVox",
+                tr_later!("Search for free audiobooks online"),
+                tr_later!("Sends your search text to LibriVox"),
                 ONLINE,
             ),
         ],

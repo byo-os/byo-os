@@ -1,0 +1,1030 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "เปิดอิมเมจดิสก์…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "สร้างอิมเมจจากส่วนที่เลือก…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "ดิสก์"
+
+#. The verb: makes what is on a disk available
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "เมานท์"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "ปลดล็อก…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "เอาออก"
+
+#. Checks and repairs a disk, as in Disk Utility of macOS
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "ปฐมพยาบาล"
+
+#. The verb: divides a disk into partitions
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "พาร์ติชัน"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "ลบข้อมูล…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "กู้คืนจากอิมเมจ…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "ยูทิลิตี้ดิสก์"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "เลิกเมานท์"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "ลบข้อมูล"
+
+#. Writes a disk image to a disk, which replaces everything on it
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "กู้คืน"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "ดิสก์นี้กำลังจะเสีย คัดลอกไฟล์ไปยังดิสก์อื่นแล้วเปลี่ยนดิสก์นี้"
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "อ่านดิสก์ไม่ได้"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "ไม่มีดิสก์"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "บน {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "ระบบใช้อยู่ ลบข้อมูลไม่ได้"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "ใช้อยู่โดย{by, select, swap {ระบบเป็นพื้นที่สวอป} pool {พูล ZFS} group {กลุ่มโวลุ่ม} raid { RAID} btrfs {ระบบไฟล์ Btrfs บนหลายดิสก์} other {อุปกรณ์อื่น}}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "เข้ารหัสแล้ว"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, เข้ารหัส"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "ดิสก์นี้ไม่มีพื้นที่สำหรับพาร์ติชัน"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "ดิสก์นี้ว่างเปล่าหรือมีรูปแบบที่ไม่รู้จัก ลบข้อมูลดิสก์เพื่อใช้งาน"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "พื้นที่ว่าง"
+
+#. Space on a disk that isn’t free
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "ใช้ไป"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "พร้อมใช้งาน"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "โซลิดสเตตไดรฟ์"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "ฮาร์ดดิสก์ไดรฟ์"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "ไม่พร้อมใช้งาน"
+
+#. The disk says that it is in good health
+#: apps/disk-utility/src/draw.rs
+msgctxt "disk"
+msgid "Verified"
+msgstr "ตรวจสอบแล้ว"
+
+#. The state of a disk that will soon stop working
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "กำลังจะเสีย"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "ความจุ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "ผังพาร์ติชัน"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "พาร์ติชัน"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "การเชื่อมต่อ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "สถานะ SMART"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "หมายเลขประจำเครื่อง"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "ไม่ได้เมานท์"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "จุดเมานท์"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "รูปแบบ"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "ดิสก์"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "เลือกพาร์ติชันหรือพื้นที่ว่างเพื่อเปลี่ยนแปลง"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "จะไม่มีสิ่งใดเปลี่ยนแปลงจนกว่าคุณจะเลือก “นำไปใช้”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "การเปลี่ยนแปลงที่วางแผนไว้"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "เลิกทำการเปลี่ยนแปลงล่าสุด"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "เพิ่มพาร์ติชัน…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "ปรับขนาด…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "ลบข้อมูลดิสก์"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "ลบข้อมูลโวลุ่ม"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "เพิ่มพาร์ติชัน"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "ลบข้อมูล “{name}”"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr "ไม่มีชื่อ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "ไม่เกิน {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "ปลดล็อก “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "ป้อนรหัสผ่านของโวลุ่มนี้"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "เปลี่ยนชื่อ “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "ป้อนขนาดตั้งแต่ {least} ถึง {most}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "ปรับขนาด “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "ปรับขนาด"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "ดิสก์ถูกเลิกเชื่อมต่อหรือเปลี่ยนไปในระหว่างนี้ ไม่มีสิ่งใดเปลี่ยนแปลง ตรวจสอบดิสก์แล้วลองอีกครั้ง"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "คอมพิวเตอร์ของคุณทำงานจากดิสก์นี้"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "ระบบต้องใช้โวลุ่มนี้"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "ดิสก์นี้อ่านได้อย่างเดียว"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "เลือกโวลุ่มก่อน"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "ไม่รองรับสำหรับโวลุ่มนี้"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "เอาดิสก์นี้ออกไม่ได้"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "ดิสก์นี้ไม่มีผังพาร์ติชัน ลบข้อมูลดิสก์เพื่อสร้าง"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "ปลดล็อกโวลุ่มนี้ก่อน"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "โวลุ่มนี้ไม่มีระบบไฟล์ที่เมานท์ได้"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "โวลุ่มนี้เมานท์อยู่แล้ว"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "โวลุ่มนี้ไม่ได้เมานท์"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "โวลุ่มนี้ไม่ได้ล็อก"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "เลือกดิสก์หรือพาร์ติชันก่อน"
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "อิมเมจดิสก์อยู่บน “{disk}” เองไม่ได้ เลือกไฟล์บนดิสก์อื่น"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "ไม่มี “{name}” แล้ว"
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "คุณไม่มีสิทธิ์เปิด “{name}”"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "อ่าน “{name}” ไม่ได้: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "“{name}” ไม่ใช่ไฟล์"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "“{name}” ว่างเปล่า"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "“{name}” ถูกบีบอัดไว้ แตกไฟล์ก่อนแล้วจึงกู้คืนอิมเมจ"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” เป็นดิสก์เสมือนของ {program} กู้คืนได้เฉพาะอิมเมจดิบ เช่น ไฟล์ .iso และ .img"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” เป็นอิมเมจดิสก์ของ Apple กู้คืนได้เฉพาะอิมเมจดิบ เช่น ไฟล์ .iso และ .img"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "การอ่านสิ้นสุดหลังจาก {done} จาก {total}"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "การอ่านล้มเหลวหลังจาก {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "พื้นที่ว่างไม่พอสำหรับอิมเมจดิสก์"
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "การเขียนล้มเหลว: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "พาร์ติชันระบบ EFI"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "พาร์ติชันบูต BIOS"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "พาร์ติชันที่สงวนไว้ของ Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "พาร์ติชันการกู้คืนของ Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "พาร์ติชันตัวโหลดการบูต"
+
+#. Space on a disk that is used when memory is full
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "สวอป"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "การ์ด SD"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "อิมเมจดิสก์"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "โวลุ่มที่เข้ารหัส"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "โวลุ่ม LVM"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "โวลุ่ม RAID"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "เซกเตอร์เสีย"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "อุณหภูมิ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ชั่วโมง"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "ระยะเวลาใช้งานสะสม"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "บริการดิสก์ไม่ได้ทำงานอยู่"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "ไม่ได้ป้อนรหัสผ่าน"
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "คุณไม่มีสิทธิ์ทำสิ่งนี้"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "ใช้งานอยู่ ออกจากแอปที่เปิดไฟล์บนดิสก์นี้แล้วลองอีกครั้ง"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "เมานท์อยู่แล้ว"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "ไม่ได้เมานท์"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "ดิสก์ไม่ตอบสนอง"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "บริการดิสก์เปิดดิสก์ไม่ได้: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "ดิสก์ถูกเลิกเชื่อมต่อ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "รหัสผ่านอาจไม่ถูกต้อง"
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "ดิสก์นี้ไม่มีผังพาร์ติชัน"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "ระบบไฟล์มีข้อผิดพลาดที่ซ่อมแซมไม่ได้ ไม่มีการปรับขนาดใดๆ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "อ่านไฟล์ไม่ได้: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "คอนเทนเนอร์ APFS"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "คอนเทนเนอร์ระบบ iBoot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "คอนเทนเนอร์การกู้คืน"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "พาร์ติชันบูต"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "ผังพาร์ติชัน"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "เริ่ม “{name}” ไม่ได้: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "“{name}” หยุดทำงานกะทันหัน"
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "อ่านคำตอบของ “{name}” ไม่ได้"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "“authopen” ไม่มีเอาต์พุต"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "“authopen” ไม่มีอินพุต"
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "ไม่มีสิ่งที่เปิดได้ในอิมเมจนี้"
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS เขียนข้อมูลลงดิสก์ไม่ครบ"
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "กำลังยกเลิก…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "ใช้หรือยกเลิกการเปลี่ยนแปลงที่วางแผนไว้ก่อน"
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "ระบบทิ้งการเปลี่ยนแปลงที่วางแผนไว้เนื่องจากดิสก์เปลี่ยนไปแล้ว"
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "ปฐมพยาบาลพบข้อผิดพลาดบน “{name}”"
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "เปิดอิมเมจดิสก์ไม่ได้ {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "รอจนกว่าการทำงานปัจจุบันบนดิสก์นี้จะเสร็จ"
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "กำลังเปิด “{name}”"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "ไม่ได้ติดตั้งโปรแกรมสำหรับสร้างระบบไฟล์"
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "ป้อนขนาด เช่น 20 GB"
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "นี่ไม่ใช่ขนาด"
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "ใช้ขนาดนี้ไม่ได้"
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "อิมเมจดิสก์"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "เปิดอิมเมจดิสก์"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "กู้คืนจากอิมเมจ"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "สร้างอิมเมจดิสก์"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "อิมเมจใหม่…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "ผังพาร์ติชัน GUID"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "ชื่อบน {format} มีได้ไม่เกิน {count} อักขระ"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "ชื่อบน {format} มี “{character}” ไม่ได้"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "ชื่อขึ้นต้นด้วย “-” หรือ “%” ไม่ได้"
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "“{name}” ใช้อยู่โดย{by, select, swap {ระบบเป็นพื้นที่สวอป} pool {พูล ZFS} group {กลุ่มโวลุ่ม} raid { RAID} btrfs {ระบบไฟล์ Btrfs บนหลายดิสก์} other {อุปกรณ์อื่น}}"
+
+#. A heading above disks in the computer
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "ภายใน"
+
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "External"
+msgstr "ภายนอก"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "อิมเมจดิสก์"
+
+#. A heading above disks that are made of others, such as with RAID
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "เสมือน"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "ไม่มีพาร์ติชันนี้แล้ว"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "ลบพาร์ติชันใหม่นี้แล้วเพิ่มพาร์ติชันที่มีขนาดอื่น"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "ปรับขนาดได้เฉพาะพาร์ติชันที่มีระบบไฟล์เท่านั้น"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "คอมพิวเตอร์เครื่องนี้ไม่รองรับการปรับขนาดพาร์ติชัน {format}"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "เมานท์โวลุ่มนี้ก่อนเพื่อดูว่าลดขนาดได้เท่าใด"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "ไม่มีพื้นที่ว่างสำหรับปรับขนาดพาร์ติชันนี้"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "ลบได้เฉพาะพาร์ติชันเท่านั้น"
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "ขนาดต้องอยู่ระหว่าง {least} ถึง {most}"
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "ดิสก์ที่มี Master Boot Record มีได้ไม่เกิน 4 พาร์ติชัน"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "พื้นที่ว่างไม่พอสำหรับพาร์ติชันนี้"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "ดิสก์นี้มีพาร์ติชันแบบขยาย ซึ่งยังไม่รองรับ"
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} ต้องใช้ผังพาร์ติชัน GUID"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} ต้องมีขนาดอย่างน้อย {size}"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} มีขนาดได้ไม่เกิน {size}"
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "ระบบต้องใช้ “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "หมายเลขประจำเครื่อง {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "เข้ารหัสแล้ว"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "ใช้ไป {part}"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "และอีก {count} โวลุ่ม"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "บน {disk}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "โวลุ่มที่เมานท์อยู่จะถูกเลิกเมานท์ก่อน"
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "ทุกอย่างในนั้นจะถูกลบ"
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "สิ่งนี้จะถูกลบพร้อมไฟล์ทั้งหมดในนั้น:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "ลบข้อมูล “{title}” หรือไม่"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "แทนที่ทุกอย่างบน “{title}” ด้วย “{image}” หรือไม่"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "ไฟล์ทั้งหมดบนพาร์ติชันที่ลบจะหายไป"
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "สำรองข้อมูลไฟล์ของคุณก่อน อย่าเลิกเชื่อมต่อดิสก์หรือปิดเครื่องคอมพิวเตอร์จนกว่าจะเสร็จ"
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "ใช้การเปลี่ยนแปลงกับ “{title}” หรือไม่"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "ปฐมพยาบาลจะตรวจหาข้อผิดพลาดของระบบไฟล์ โวลุ่มอาจใช้งานไม่ได้จนกว่าจะเสร็จ"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "ปฐมพยาบาลจะตรวจหาข้อผิดพลาดของระบบไฟล์"
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "เรียกใช้ปฐมพยาบาลกับ “{title}” หรือไม่"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "เรียกใช้"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "ปฐมพยาบาลพบข้อผิดพลาดในระบบไฟล์ การซ่อมแซมอาจลบไฟล์ที่เสียหาย หากคุณต้องใช้ไฟล์บนโวลุ่มนี้ ให้คัดลอกไปยังดิสก์อื่นก่อน"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "ซ่อมแซม “{title}” หรือไม่"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "ซ่อมแซม"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "ลบ “{name}” ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "เพิ่มพาร์ติชัน ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "เพิ่ม “{name}” ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "ปรับขนาด “{name}” จาก {old} เป็น {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "กำลังลบ “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "กำลังเพิ่มพาร์ติชัน"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "กำลังเพิ่ม “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "กำลังปรับขนาด “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "กำลังเมานท์ “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "กำลังเลิกเมานท์ “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "กำลังปลดล็อก “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "กำลังเอา “{title}” ออก"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "กำลังตรวจสอบ “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "กำลังซ่อมแซม “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "กำลังเปลี่ยนชื่อ “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "กำลังลบข้อมูล “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "กำลังแบ่งพาร์ติชัน “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "กำลังสร้างอิมเมจของ “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "กำลังกู้คืน “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "การกู้คืน “{title}” ถูกยกเลิก ต้องลบข้อมูลดิสก์ก่อนจึงจะใช้งานได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "ซ่อมแซม “{title}” แล้ว"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "“{title}” ดูเหมือนจะปกติดี"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "ซ่อมแซม “{title}” ไม่ได้ คัดลอกไฟล์ไปยังดิสก์อื่นแล้วลบข้อมูลโวลุ่ม"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "สร้างอิมเมจของ “{title}” แล้ว"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "กู้คืน “{title}” แล้ว"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "เมานท์ “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "เลิกเมานท์ “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "ปลดล็อก “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "เอา “{title}” ออกไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "ตรวจสอบ “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "ซ่อมแซม “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "เปลี่ยนชื่อ “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "ลบข้อมูล “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "แบ่งพาร์ติชัน “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "สร้างอิมเมจของ “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "กู้คืน “{title}” ไม่ได้"
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "ไม่ได้ติดตั้งบริการที่จัดการดิสก์"
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "กำลังเลิกเมานท์ “{name}”"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "“{name}” ยังใช้งานอยู่ ออกจากแอปที่ใช้แล้วลองอีกครั้ง"
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "กำลังตรวจสอบระบบไฟล์"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "กำลังซ่อมแซมระบบไฟล์"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "กำลังลบข้อมูล"
+
+#. What is being done: the disk is being read
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Reading"
+msgstr "กำลังอ่าน"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "อิมเมจมีขนาด {size} ซึ่งใหญ่กว่า “{name}” ({space})"
+
+#. What is being done: the disk is being written
+#: apps/disk-utility/src/work.rs
+msgctxt "state"
+msgid "Writing"
+msgstr "กำลังเขียน"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "กำลังดำเนินการขั้นสุดท้าย"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "ทำการเปลี่ยนแปลงได้เพียง {done} จาก {count} รายการ"
+
+#. A step that is being done: a disk image is opened
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "กำลังเปิด"
+
+#~ msgid "Verified"
+#~ msgstr "ยืนยันแล้ว"
+
+#~ msgid "External"
+#~ msgstr "ภายนอก"
+
+#~ msgid "Reading"
+#~ msgstr "กำลังอ่าน"
+
+#~ msgid "Writing"
+#~ msgstr "กำลังเขียน"
+
+#~ msgid "Format"
+#~ msgstr "รูปแบบ"

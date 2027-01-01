@@ -715,12 +715,13 @@ fn draw_inside<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Resu
     let class = |class: String| Prop::val("class", class);
     let arrow = arrow(button);
     if props.contains_key(GROUP_LINES) && arrow.is_none() {
-        let line = "absolute left-[-1px] top-1/4 w-px h-1/2 pointer-events-none skin-group-line";
+        let line = "absolute start-[-1px] top-1/4 w-px h-1/2 pointer-events-none skin-group-line";
         em.upsert("view", &part(button, "line"), &[class(line.to_owned())])?;
     }
     em.upsert("view", &part(button, "back"), &[class(back_class(button))])?;
     if let Some(arrow) = arrow {
-        let look = "relative flex pointer-events-none skin-navigation-arrow".to_owned();
+        let look =
+            "relative flex pointer-events-none rtl:-scale-x-100 skin-navigation-arrow".to_owned();
         let color = match button.disabled {
             true => "skin-navigation-sign skin-navigation-sign-disabled",
             false => "skin-navigation-sign",

@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "tidak ada kunci"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "“{name}” bukan tabel"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "sudah ada “{new}”"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "“{domain}” bukan nama domain yang valid"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "tidak ada folder untuk pengaturan"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "ada kesalahan di dalam file: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{name}” bukan nama kunci yang valid di “{domain}”"
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "“{key}” bukan nama kunci yang valid di “{domain}”"

@@ -1,0 +1,94 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "De installatie is geannuleerd."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "Het pakket is niet geïnstalleerd omdat je systeem de ondertekening ervan niet vertrouwt."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "Voor dit pakket moet je een licentie accepteren. Installeer het in plaats daarvan in een terminal."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit meldde een onbekende fout."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "Het pakket is niet geïnstalleerd omdat ‘{name}’ daardoor zou worden verwijderd."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "De pakketbronnen lezen"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "Downloaden"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "Installeren"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "Afhankelijkheden bepalen"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "Ondertekeningen controleren"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "Wachten tot een andere installatie klaar is"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "Wachten op je wachtwoord"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} pakket"
+msgstr[1] "{count} pakketten"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} pakket, {size}"
+msgstr[1] "{count} pakketten, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit reageert niet: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit is onverwacht gestopt."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "‘{name}’ is niet gevonden in de pakketbronnen van je systeem."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "Kan niet verbinden met de D-Bus van het systeem: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "Een app"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "Wachtwoorden"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "‘{name}’ is niet gevonden in de pakketbronnen van je systeem. Vernieuw de bronnen en probeer het opnieuw."

@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. What a loudspeaker plays, as a source of sound to record
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "監聽"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "聲音"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "調高音量"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "調低音量"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "混音器"
+
+#. Where people connect apps and devices with cables, as in an old telephone exchange
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "接線台"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "顯示聲道"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "混音器"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "模式"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "聲音服務沒有回應。"
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "「混音器」需要 PipeWire。"
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "無法使用聲音"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "App"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "使用麥克風的 App"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "取消靜音"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "音量"
+
+#. For sound, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "輸出"
+
+#. For sound, such as a microphone
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "輸入"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "沒有輸出裝置"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "沒有輸入裝置"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "此裝置沒有音量控制"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "預設（{device}）"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "多部裝置"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "macOS 上尚不支援更改個別 App 的音量和裝置。"
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "沒有 App 正在播放音訊"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} 個串流"
+
+#. Where sound comes from: apps and microphones
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "來源"
+
+#. Where sound goes, such as loudspeakers
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "目的地"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr "左"
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Mono"
+msgstr "單聲道"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr "中置"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "重低音喇叭"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "左後"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "右後"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "左側"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "右側"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "聲道 {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "顯示音量大小"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "顯示輸入音量大小"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "在「混音器」打開時開啟麥克風"
+
+#~ msgid "Mono"
+#~ msgstr "黑白"

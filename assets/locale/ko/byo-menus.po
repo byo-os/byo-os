@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "왼쪽 절반"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "오른쪽 절반"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "위쪽 절반"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "아래쪽 절반"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "왼쪽 상단"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "오른쪽 상단"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "왼쪽 하단"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "오른쪽 하단"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "왼쪽 1/3"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "가운데 1/3"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "오른쪽 1/3"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "왼쪽 2/3"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "오른쪽 2/3"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "{app}에 관하여"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "콘솔"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "{app} 가리기"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "{app} 종료"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "최소화"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Fill"
+msgstr "채우기"
+
+#: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr "가운데로"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "이동 및 크기 조절"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "이전 크기로 되돌리기"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "붙여넣고 스타일 일치시키기"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "찾기 및 바꾸기…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "말하기 시작"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "말하기 중단"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "받아쓰기 시작"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "이전 탭 보기"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "다음 탭 보기"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "모든 탭 보기"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "탭을 새 창으로 이동"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "모든 창 병합"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "이모티콘 및 기호"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "{app} 도움말"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "작업 공간으로 이동"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "새 작업 공간"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "{screen} 화면으로 이동"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "모두 앞으로 가져오기"
+
+#. Stands in for the title of a window without one
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "창"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title}(최소화됨)"
+
+#~ msgid "Zoom"
+#~ msgstr "확대/축소"
+
+#~ msgid "Fill"
+#~ msgstr "채우기"

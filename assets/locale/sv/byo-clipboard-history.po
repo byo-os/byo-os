@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "Radera objekt som inte är fästa"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "Rensa historiken …"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "Kopiera som oformaterad text"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "Urklipp"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "Alla objekt"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "Urklippshistoriken är av. Du kan slå på den i Inställningar."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "Pausad. Nya objekt läggs inte till."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "Urklippshistoriken är inte tillgänglig"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard körs inte."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "Ingen markering"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "Objekt som du kopierar visas här. Tryck på {keys} i valfri app för att klistra in dem."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "Inga objekt"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "Vill du rensa urklippshistoriken?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "Alla objekt raderas, även fästa. Du kan inte ångra den här åtgärden."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "Rensa historiken"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "Behåll urklippshistorik"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Om du stänger av detta raderas historiken, även fästa objekt"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "Klistra in valt objekt omedelbart"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "När det är av kopieras bara objektet som du väljer"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "Kortkommando"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "Exempel: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "Gränser"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "Högsta antal"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "Fästa objekt räknas inte"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "Behåll i"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 dag"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 dagar"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 dagar"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 år"
+
+#. How long what was copied is kept
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "För alltid"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "Största totala storlek"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "Största objektstorlek"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "Ta med bilder"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "Spara historiken på skivan"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Filerna är inte krypterade. När det är av raderas historiken när du loggar ut."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "Ignorerade appar"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "App-ID:n, avgränsade med mellanslag. Lösenordshanterare ignoreras alltid."

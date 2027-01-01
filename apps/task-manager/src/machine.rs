@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use crate::words::describe_size;
+use byo_kit::{formats, tr};
 
 /// What it is called and what it is
 pub type Fact = (String, String);
@@ -74,9 +75,9 @@ fn is_numbered(name: &str, start: &str) -> bool {
 fn describe_cache(bytes: u64) -> String {
     let kilobytes = bytes as f64 / 1024.0;
     match kilobytes {
-        k if k < 1024.0 => format!("{k:.0} KB"),
-        k if (k / 1024.0).fract() < 0.05 => format!("{:.0} MB", k / 1024.0),
-        k => format!("{:.1} MB", k / 1024.0),
+        k if k < 1024.0 => tr!("{size} KB", size = formats::number(k, 0)),
+        k if (k / 1024.0).fract() < 0.05 => tr!("{size} MB", size = formats::number(k / 1024.0, 0)),
+        k => tr!("{size} MB", size = formats::number(k / 1024.0, 1)),
     }
 }
 
@@ -122,16 +123,17 @@ pub fn chip_of_files(root: &Path) -> Vec<Fact> {
     }
     let mut facts = Vec::new();
     if !sockets.is_empty() {
-        facts.push(fact("Sockets", sockets.len()));
+        // Translators: Places for processors on the board of the computer, not network connections
+        facts.push(fact(tr!("Sockets"), sockets.len()));
     }
     if !cores.is_empty() {
-        facts.push(fact("Cores", cores.len()));
+        facts.push(fact(tr!("Cores"), cores.len()));
     }
     if !cpus.is_empty() {
-        facts.push(fact("Logical processors", cpus.len()));
+        facts.push(fact(tr!("Logical processors"), cpus.len()));
     }
     let caches = caches.iter().filter(|(_, size)| **size > 0);
-    facts.extend(caches.map(|(l, size)| (format!("L{l} cache"), describe_cache(*size))));
+    facts.extend(caches.map(|(l, size)| (tr!("L{level} cache", level = l), describe_cache(*size))));
     facts
 }
 
@@ -143,16 +145,21 @@ pub fn chip_of_sysctl(text: &str) -> Vec<Fact> {
     let mut add = |label: &str, value: Option<&str>| {
         facts.extend(value.map(|v| fact(label, v)));
     };
-    add("Sockets", get("hw.packages"));
-    add("Cores", get("hw.physicalcpu"));
+    add(tr!("Sockets"), get("hw.packages"));
+    add(tr!("Cores"), get("hw.physicalcpu"));
     // Those of different kinds
     for level in ["hw.perflevel0", "hw.perflevel1"] {
         if let Some(name) = get(&format!("{level}.name")) {
-            let label = format!("{name} cores");
+            let label = match name {
+                "Performance" => tr!("Performance cores").to_owned(),
+                "Efficiency" => tr!("Efficiency cores").to_owned(),
+                // Translators: {name} is a kind of core of the processor, such as Performance or Efficiency
+                name => tr!("{name} cores", name),
+            };
             add(&label, get(&format!("{level}.physicalcpu")));
         }
     }
-    add("Logical processors", get("hw.logicalcpu"));
+    add(tr!("Logical processors"), get("hw.logicalcpu"));
     let number = |name: &str| get(name).and_then(|v| v.parse::<u64>().ok());
     // What there is for one of the most important cores, as they aren't all the same.
     let size = |name: &str| {
@@ -163,9 +170,9 @@ pub fn chip_of_sysctl(text: &str) -> Vec<Fact> {
         .zip(size("l1dcachesize"))
         .map(|(a, b)| a + b);
     for (label, value) in [
-        ("L1 cache per core", first),
-        ("L2 cache", size("l2cachesize")),
-        ("L3 cache", size("l3cachesize")),
+        (tr!("L1 cache per core"), first),
+        (tr!("L2 cache"), size("l2cachesize")),
+        (tr!("L3 cache"), size("l3cachesize")),
     ] {
         add(label, value.map(describe_cache).as_deref());
     }
@@ -182,7 +189,8 @@ pub fn memory_of(text: &str) -> Vec<Fact> {
     };
     let cached = get("Cached").map(|c| c + get("SReclaimable").unwrap_or(0.0));
     let committed = get("Committed_AS");
-    let facts = [("Cached", cached), ("Committed", committed)];
+    // Translators: An amount of memory
+    let facts = [(tr!("Cached"), cached), (tr!("Committed"), committed)];
     let facts = facts
         .into_iter()
         .filter_map(|(label, v)| Some(fact(label, describe_size(v?))));
@@ -206,9 +214,9 @@ pub fn disks_of(text: &str, mounts: &str, root: &Path) -> Vec<Disk> {
         let count = |file: &str| get(file)?.parse::<u64>().ok();
         let kind = match get("queue/rotational").as_deref() {
             // Those of virtual computers often say that they turn.
-            _ if name.starts_with("vd") || name.starts_with("xvd") => "Virtual disk",
+            _ if name.starts_with("vd") || name.starts_with("xvd") => tr!("Virtual disk"),
             Some("0") => "SSD",
-            Some("1") => "Hard disk",
+            Some("1") => tr!("Hard disk"),
             _ => "",
         };
         // Here, a sector always has 512 bytes.
@@ -300,9 +308,9 @@ pub fn kind_of(network: &str, root: &Path) -> &'static str {
     if folder.join("wireless").exists() || network.starts_with("wl") {
         "Wi-Fi"
     } else if folder.exists() {
-        "Ethernet"
+        tr!("Ethernet")
     } else {
-        "Network"
+        tr!("Network")
     }
 }
 

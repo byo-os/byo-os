@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — с устройства «{device}»"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — с телефона"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Все приложения"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Интернет"
+
+#. A category of apps, such as for documents and spreadsheets
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Офис"
+
+#: apps/launcher/src/draw.rs
+msgctxt "apps"
+msgid "Graphics"
+msgstr "Графика"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Аудио и видео"
+
+#. Apps for software development
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Разработка"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Игры"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Образование"
+
+#. A group of apps, such as a calculator and a terminal
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Утилиты"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgctxt "apps"
+msgid "Pinned"
+msgstr "Закрепленные"
+
+#. The folder with all files of a person
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Домашняя папка"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Открыть в «Файлах»"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Открыть окно приложения «{app}»"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Разгруппировать"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Убрать из Dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Добавить в Dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Показать все окна"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Показать консоль"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Оставить в Dock или на панели задач"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Оставить в Dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Оставить на панели задач"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Показать рабочий стол"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Разместить слева"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Разместить снизу"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Разместить справа"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Разместить сверху"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Автоматически скрывать"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Показывать фон"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Сворачивать в значок приложения"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Убрать с панели задач"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Показывать файлы на рабочем столе"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Значки"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Папки"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Нет закрепленных приложений"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Свернуть"
+
+#~ msgid "Graphics"
+#~ msgstr "Графика"
+
+#~ msgid "Pinned"
+#~ msgstr "Закрепленные"

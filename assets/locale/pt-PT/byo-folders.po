@@ -1,0 +1,349 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "Pastas partilhadas"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "Não é possível guardar a lista de pastas: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "Esta pasta sobrepõe-se a “{folder}”."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "Outro serviço já sincroniza esta pasta."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "Não se conhece ninguém com esse nome."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "Esta é uma cópia de uma pasta de outro dispositivo. Partilhe a original."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "O Syncthing não está instalado."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "As pastas com outras pessoas requerem o Syncthing 2.2 ou posterior."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "Não é possível iniciar o Syncthing."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "Não é possível ler a palavra-passe da cópia encriptada: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "A cópia encriptada não é pretendida nesse dispositivo."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "Não há espaço suficiente para a cópia encriptada nesse dispositivo."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "A cópia encriptada não é permitida nesse dispositivo."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "O Syncthing não está em execução"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "A pasta não está disponível. O respetivo disco está ligado?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "O espaço para esta cópia encriptada está esgotado."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "A aguardar “{device}”"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}” já não partilha esta pasta. Os ficheiros aqui permanecem."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "O dispositivo já não partilha esta pasta. Os ficheiros aqui permanecem."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "A aguardar o dispositivo"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "A aguardar “{device}”, que está offline"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "A aguardar o dispositivo, que está offline"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "Esta pasta não existe."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "Isto não é uma pasta."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "A sua pasta pessoal contém ficheiros privados de apps. Escolha uma pasta dentro dela."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "Esta pasta contém ficheiros privados de apps."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "Esta pasta pertence ao sistema."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "O caminho desta pasta contém caracteres que não são suportados."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "Ficheiros restaurados"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} ficheiro voltou a “{folder}”."
+msgstr[1] "{count} ficheiros voltaram a “{folder}”."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "Não foi possível restaurar os ficheiros"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "Ainda estão na pasta “.stversions” em “{folder}”: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "Essa pasta não existe."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "Cópia encriptada de {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "A atualizar “{name}”"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "Isto não é algo que as pessoas possam fazer."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "Esta pasta não está neste computador."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "Esta pasta já não está partilhada."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Este dispositivo já não está associado."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "Os seus próprios dispositivos podem manter a própria pasta."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "Ainda não há nenhuma cópia encriptada neste dispositivo."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "Isto não é possível com esta pasta."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "Esta pasta só pode ser aberta à distância."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "Esta pasta já está neste dispositivo."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "Não é possível criar a pasta: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "Esta pasta já tem conteúdo. Escolha uma vazia."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} partilhou “{folder}” consigo"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "Pode abri-la e alterá-la."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "Pode abri-la e adicionar ficheiros."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "Pode abri-la."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "Manter neste dispositivo"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} partilhou {count} pasta consigo"
+msgstr[1] "{name} partilhou {count} pastas consigo"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "{count} ficheiro foi eliminado de “{folder}”"
+msgstr[1] "{count} ficheiros foram eliminados de “{folder}”"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "Alguém os eliminou noutro dispositivo. É possível restaurá-los durante 30 dias."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "Restaurar"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "Pastas partilhadas"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "Não foi possível pausar a pasta"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "Não é possível manter a pasta aqui"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"Folha de recuperação de “{folder}”\n"
+"\n"
+"Há uma cópia encriptada desta pasta em “{device}”. Esta folha é a única forma de a ler se perder todos os seus dispositivos. Guarde-a onde mais ninguém a encontre e não no mesmo dispositivo.\n"
+"\n"
+"ID da pasta:    {id}\n"
+"Palavra-passe:  {password}\n"
+"\n"
+"Para recuperar os seus ficheiros, copie a pasta encriptada para um computador com o Syncthing e execute isto num terminal. Não é pedido mais nada. Escreva a palavra-passe sem espaços e substitua <new folder> pela nova pasta:\n"
+"\n"
+"FOLDER_PASSWORD=<palavra-passe> syncthing decrypt --folder-id={id} --to=<new folder> <pasta encriptada>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "Manter uma cópia encriptada de {name}?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "Ocupa agora {size} e, no máximo, {largest}. Não a pode ler, e {name} não consegue ver nada seu."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "A pasta não é a que lá estava. O respetivo disco está ligado?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "Não há espaço suficiente neste disco."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Não tem permissão para alterar esta pasta."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "O Syncthing não consegue continuar: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "Em pausa com dados móveis"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "A iniciar…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "A procurar alterações"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "Não foi possível atualizar {count} item"
+msgstr[1] "Não foi possível atualizar {count} itens"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "Ainda não está noutros dispositivos"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} está offline"
+msgstr[1] "{names} estão offline"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "Última atualização: {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "A transferir {count} item"
+msgstr[1] "A transferir {count} itens"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} ficheiro tem duas versões"
+msgstr[1] "{count} ficheiros têm duas versões"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "Atualizado"

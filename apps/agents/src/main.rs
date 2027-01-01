@@ -25,6 +25,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::{tr, tr_later, tr_now};
 
 use agents::{Agent, Entry};
 use asks::{Ask, Entered};
@@ -48,7 +49,7 @@ const LATER: Duration = Duration::from_secs(2);
 /// Larger things aren't pasted.
 const LARGEST_PASTE: u64 = 20 << 20;
 
-const NO_SERVICE: &str = "The service for agents isn’t running";
+const NO_SERVICE: &str = tr_later!("The service for agents isn’t running");
 
 /// So many are offered while someone writes.
 const MOST_OFFERS: usize = 8;
@@ -165,7 +166,7 @@ impl Chat {
 
     fn name(&self) -> &str {
         match self.title.is_empty() {
-            true => "New Session",
+            true => tr!("New Session"),
             false => &self.title,
         }
     }
@@ -283,6 +284,8 @@ struct App {
     asks: Vec<Ask>,
     /// What someone shares, text and files, until there is a session
     shared: Vec<(String, Vec<PathBuf>)>,
+    /// A message that an app has written for a new session in a folder, for as long as its sheet is there
+    handed: Option<(String, Vec<PathBuf>)>,
     terminals: BTreeMap<u64, Terminal>,
     /// What the terminal for signing in should show
     login_data: Vec<u8>,
@@ -342,12 +345,18 @@ fn pasted(props: &[Prop]) -> Vec<u8> {
 
 impl App {
     fn new(out: SharedOut, client: String, sender: Sender<Input>, service: Service) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["opener", "clipboard", news::TYPE])?;
-            em.observe(byo_kit::formats::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Agents", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Agents"),
+            &settings::CARDS,
+        );
         settings.start(&out);
         let mut app = Self {
             out,
@@ -363,6 +372,7 @@ impl App {
             chats: BTreeMap::new(),
             asks: Vec::new(),
             shared: Vec::new(),
+            handed: None,
             terminals: BTreeMap::new(),
             login_data: Vec::new(),
             current: None,
@@ -406,7 +416,7 @@ impl App {
                     Err(e) => tracing::error!("can't say what is wanted: {e}"),
                 }
             }
-            Service::Daemon(None) => self.tell(NO_SERVICE, ""),
+            Service::Daemon(None) => self.tell(tr_now!(NO_SERVICE), ""),
             #[cfg(test)]
             Service::Here(engine) => {
                 engine.wish(wish);
@@ -705,7 +715,7 @@ impl App {
     /// A message of ours that isn't about a session
     fn tell(&self, title: &str, body: &str) {
         let note = [
-            val("app", "Agents"),
+            val("app", tr!("Agents")),
             val("app-id", APP),
             val("summary", title),
             val("body", words::line(&words::reveal(body), 300)),
@@ -795,6 +805,7 @@ impl App {
     }
 
     fn close_sheet(&mut self) {
+        self.handed = None;
         match self.sheet.take() {
             Some(Sheet::SignIn { .. } | Sheet::Terminal { .. }) => self.wish(Wish::NoSignIn),
             Some(_) => {}
@@ -917,20 +928,21 @@ impl App {
         };
         let path = paths::from_text(folder);
         *error = match (path.is_absolute(), path.is_dir()) {
-            _ if folder.trim().is_empty() => "Choose a folder".to_owned(),
+            _ if folder.trim().is_empty() => tr!("Choose a folder").to_owned(),
             (true, true) => {
                 let (agent, path) = (agent.clone(), path);
+                self.shared.extend(self.handed.take());
                 self.close_sheet();
                 return self.start(agent, path);
             }
-            _ => "This folder doesn’t exist".to_owned(),
+            _ => tr!("This folder doesn’t exist").to_owned(),
         };
     }
 
     fn send(&mut self) {
         // What someone has written isn't lost.
         if matches!(self.service, Service::Daemon(None)) {
-            return self.tell(NO_SERVICE, "");
+            return self.tell(tr_now!(NO_SERVICE), "");
         }
         let Some(key) = self.current else {
             return;
@@ -985,9 +997,16 @@ impl App {
         let parts = parts.into_iter().filter(|p| !p.is_empty());
         let text = parts.collect::<Vec<_>>().join("\n");
         let paths = of("paths").lines().map(PathBuf::from);
-        let paths: Vec<_> = paths.filter(|p| !p.is_dir()).collect();
+        let (folders, paths): (Vec<_>, Vec<_>) = paths.partition(|p| p.is_dir());
         if text.is_empty() && paths.is_empty() {
             return false;
+        }
+        // With a folder, it is about that, and not for the session that is open. People start it, and send the message.
+        if let Some(folder) = folders.into_iter().next().filter(|_| !text.is_empty()) {
+            self.open();
+            self.new_session(Some(folder));
+            self.handed = Some((text, paths));
+            return true;
         }
         self.shared.push((text, paths));
         self.open();
@@ -1321,8 +1340,8 @@ impl App {
                 if let Some(e) = get(props, "error") {
                     tracing::warn!("the service didn't do something: {e}");
                     self.tell(
-                        "That couldn’t be done",
-                        "The service for agents didn’t answer.",
+                        tr!("That couldn’t be done"),
+                        tr!("The service for agents didn’t answer."),
                     );
                 }
             }
@@ -1468,8 +1487,8 @@ impl App {
     fn pick(&mut self, mode: &str, parent: &str) {
         let mut props = vec![val("mode", mode), val("parent", parent)];
         match mode {
-            "folder" => props.push(val("title", "Choose a Folder for the Agent")),
-            _ => props.extend([flag("multiple"), val("title", "Attach Files")]),
+            "folder" => props.push(val("title", tr!("Choose a Folder for the Agent"))),
+            _ => props.extend([flag("multiple"), val("title", tr!("Attach Files"))]),
         }
         if let Some(chat) = self.chat() {
             props.push(val("folder", chat.folder.to_string_lossy()));
@@ -2001,6 +2020,11 @@ impl App {
     fn input(&mut self, input: Input) {
         match input {
             Input::Commands(commands) => {
+                // What is there in another language is drawn again.
+                if byo_kit::formats::is_new(&commands) {
+                    self.view.reset();
+                    self.is_dirty = true;
+                }
                 return commands.into_iter().for_each(|c| self.command(c));
             }
             #[cfg(test)]

@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "請輸入名稱"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "指令不完整或有未成對的引號"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "「{line}」不是有效的變數。請使用 NAME=value 格式。"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "「{name}」不是有效的變數名稱"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "「{name}」看起來像是機密資料，但變數會儲存在未加密的檔案中。請改為透過代理程式本身登入。"
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "目錄中沒有代理程式"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "這需要 curl，但尚未安裝"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "列表太大"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "永不：{choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "永遠：{choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "執行 {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "讀取 {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "更改 {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "永遠允許"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "永不允許"
+
+#: libs/acp/src/asks.rs
+msgctxt "data"
+msgid "Input"
+msgstr "輸入"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "需要「{title}」"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "「{title}」太短"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "「{title}」太長"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "「{title}」不是有效的數字"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "「{title}」必須至少為 {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "「{title}」最多只能為 {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "請為「{title}」至少選擇 {least} 項"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "「{title}」最多只能選擇 {most} 項"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "貼上的影像"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "新增工作階段"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "代理程式已中斷，因為執行它的服務已結束。"
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} 已中斷"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "無法儲存代理程式列表"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "代理程式"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "此代理程式已不在列表中。"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "未安裝 {name}。"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "未安裝 {name}。若要取得，請造訪 {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "資料夾「{folder}」不存在。"
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "無法顯示較早的訊息"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "此代理程式無法繼續較早的工作階段。"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "此代理程式不支援影像。"
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "無法列出較早的工作階段"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} 已停止運作"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "無法啟動代理程式：{error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "已登出"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "無法登出"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} 需要你登入"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "代理程式使用版本 {version} 的通訊協定，但此 App 只支援版本 {supported}。"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "代理程式使用未知版本的通訊協定，但此 App 只支援版本 {supported}。"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "代理程式已達到輸出上限"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "代理程式已達到要求次數上限"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "代理程式拒絕繼續"
+
+#. Someone has stopped the agent
+#: libs/acp/src/link.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "已停止"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} 無法完成"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} 已完成"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "此代理程式不支援此功能。"
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "沒有較早的工作階段"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "代理程式已重新啟動"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "登入失敗或已取消"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} 正在等待你的回覆"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "發生錯誤"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "代理程式已結束。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "找不到代理程式的程式。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "代理程式已結束，狀態為 {code}。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "代理程式已當機，訊號為 {signal}。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "代理程式已當機。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "代理程式已結束：{error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "訊息太長"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "無法讀取代理程式的回應：{error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "（音訊，{kind}）"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "模式"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "影像"
+
+#~ msgid "Input"
+#~ msgstr "輸入"
+
+#~ msgid "Stopped"
+#~ msgstr "已停止"

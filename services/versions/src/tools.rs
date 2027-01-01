@@ -13,6 +13,7 @@ use std::sync::Mutex;
 use std::time::Duration;
 
 use byo_kit::programs;
+use byo_kit::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Tool {
@@ -96,22 +97,27 @@ impl Trouble {
     /// For people
     pub fn text(&self) -> String {
         match self {
-            Self::Nowhere => "This item isn’t under version control.".to_owned(),
-            Self::Missing(tool) => format!("{} isn’t installed.", tool.name()),
+            Self::Nowhere => tr!("This item isn’t under version control.").to_owned(),
+            Self::Missing(tool) => tr!("{app} isn’t installed.", app = tool.name()),
             Self::Old(tool) => {
                 let (major, minor) = tool.least();
-                format!("{} {major}.{minor} or later is required.", tool.name())
+                let version = format!("{major}.{minor}");
+                tr!(
+                    "{app} {version} or later is required.",
+                    app = tool.name(),
+                    version
+                )
             }
             Self::Untrusted => {
-                "This folder belongs to another user, so Git doesn’t trust it.".to_owned()
+                tr!("This folder belongs to another user, so Git doesn’t trust it.").to_owned()
             }
-            Self::Slow => "The version history is taking too long to load.".to_owned(),
-            Self::Large => "This version is too large to show.".to_owned(),
+            Self::Slow => tr!("The version history is taking too long to load.").to_owned(),
+            Self::Large => tr!("This version is too large to show.").to_owned(),
             Self::Elsewhere => {
-                "The content of this version is stored on a server, not on this computer."
+                tr!("The content of this version is stored on a server, not on this computer.")
                     .to_owned()
             }
-            Self::Other(_) => "The version history can’t be read.".to_owned(),
+            Self::Other(_) => tr!("The version history can’t be read.").to_owned(),
         }
     }
 }

@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "पूरा दिन"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "इवेंट"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "कोई इवेंट नहीं"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "कैलेंडर खोलें"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} मिनट"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} घं॰"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} घं॰ {minutes} मि॰"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "पूरा चार्ज होने में {time}"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "चार्ज हो रही है"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "पूरी तरह चार्ज"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "प्लग इन है, चार्ज नहीं हो रही"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "{time} बाक़ी"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "बैटरी पावर पर"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "{name} से कनेक्ट हो रहा है…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "परेशान न करें"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "कीबोर्ड हमेशा दिखाएँ"
+
+#: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "ऑन-स्क्रीन कंट्रोलर"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "कम पावर"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "संतुलित"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "परफ़ॉर्मेंस"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "कैमरा उपयोग में है"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "“{name}” उपयोग में है"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "कोई सूचना नहीं"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "कुछ नहीं चल रहा"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "ऐप्लिकेशन"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "मेन्यू"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "ऐप {app} के मेन्यू"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "गहरा मोड"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "साइलेंट"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "कंट्रोलर"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "घुमाएँ"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "लैंडस्केप"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "रिकॉर्ड करें"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "स्लीप"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "रीस्टार्ट करें…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "शट डाउन करें…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "लॉग आउट करें…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "इस कंप्यूटर के बारे में"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "ज़बरदस्ती बंद करें…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "स्क्रीन लॉक करें"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "कंप्यूटर रीस्टार्ट करें?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "सभी ऐप बंद हो जाएँगे। सेव न किए गए बदलाव खो जाएँगे।"
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "रीस्टार्ट करें"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "कंप्यूटर शट डाउन करें?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "शट डाउन करें"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "लॉग आउट करें?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "लॉग आउट करें"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "{system} इंस्टॉल करें…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "इस सत्र की सभी फ़ाइलें और सेटिंग्ज़ खो जाएँगी।"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "ज़बरदस्ती बंद करें"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "अगर कोई ऐप जवाब नहीं दे रहा है, तो उसे चुनें और “ज़बरदस्ती बंद करें” चुनें।"
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (जवाब नहीं दे रहा)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "पूरा हुआ"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{total} में से {done}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done}/{total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "पॉज़ किया गया"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "प्रतीक्षा में"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/से॰"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "कोई कार्य नहीं"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "टास्क मैनेजर खोलें"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "अभी चल रहा है"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "कार्य"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "वर्कस्पेस"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "विंडो"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "क्विक सेटिंग्ज़"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "लाइव ऐक्टिविटी"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "मौसम"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "क्लिपबोर्ड"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "इनपुट विधि"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "मौसम खोलें"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "न्यूनतम {low}, अधिकतम {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "{time} बजे अपडेट किया गया"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "सभी विंडो दिखाएँ"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "इस ऐप की विंडो दिखाएँ"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "डेस्कटॉप दिखाएँ"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "नया स्पेस"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#~ msgid "Restart"
+#~ msgstr "रीस्टार्ट करें"
+
+#~ msgid "Balanced"
+#~ msgstr "संतुलित"
+
+#~ msgid "Performance"
+#~ msgstr "परफ़ॉर्मेंस"
+
+#~ msgid "Lock Screen"
+#~ msgstr "स्क्रीन लॉक करें"

@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "在新标签页中打开"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "压缩"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "压缩为 tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "立即删除"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "关闭所有窗口"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "重新打开关闭的标签页"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "复制为路径"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "将项目移到此处"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "图标"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "树状"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "分栏"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "增大图标"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "缩小图标"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "叠放"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "显示隐藏文件"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "上一级"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "个人文件夹"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "前往文件夹…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "上次打开日期"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "添加日期"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "修改日期"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "创建日期"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "标签"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "应用程序"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "这是文件，不是文件夹。"
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "你没有权限打开它。"
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "没有使用此路径的文件夹。"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "前往文件夹"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "没有应用可以打开此文件"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "无法打开文件"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} 或 {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "前往"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "无法打开文件，因为 byo-apps 未运行"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "解压缩"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "显示内容"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "新窗口打开于"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "个人文件夹"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "打开压缩文件时"

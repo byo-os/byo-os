@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr "파일"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr "편집"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr "보기"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr "삽입"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr "서식"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr "이동"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr "창"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr "도움말"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr "도구"
+
+msgid "OK"
+msgstr "확인"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Save As…"
+msgstr "다른 이름으로 저장…"
+
+msgid "Save…"
+msgstr "저장…"
+
+msgid "Don’t Save"
+msgstr "저장 안 함"
+
+msgid "Don't Save"
+msgstr "저장 안 함"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Delete…"
+msgstr "삭제…"
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "Remove…"
+msgstr "제거…"
+
+msgid "Add"
+msgstr "추가"
+
+msgid "Add…"
+msgstr "추가…"
+
+msgid "Create"
+msgstr "생성"
+
+msgid "Continue"
+msgstr "계속"
+
+msgid "Skip"
+msgstr "건너뛰기"
+
+msgid "Try Again"
+msgstr "다시 시도"
+
+msgid "Allow"
+msgstr "허용"
+
+msgid "Don’t Allow"
+msgstr "허용 안 함"
+
+msgid "Don't Allow"
+msgstr "허용 안 함"
+
+msgid "Allow Once"
+msgstr "한 번 허용"
+
+msgid "More Info"
+msgstr "추가 정보"
+
+msgid "Restore Defaults"
+msgstr "기본값 복원"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Settings…"
+msgstr "설정…"
+
+msgid "Search"
+msgstr "검색"
+
+msgid "Print"
+msgstr "인쇄"
+
+msgid "Print…"
+msgstr "인쇄…"
+
+msgid "Share"
+msgstr "공유"
+
+msgid "Share…"
+msgstr "공유…"
+
+msgid "Undo"
+msgstr "실행 취소"
+
+msgid "Redo"
+msgstr "다시 실행"
+
+msgid "Cut"
+msgstr "오려두기"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Paste"
+msgstr "붙여넣기"
+
+msgid "Select All"
+msgstr "전체 선택"
+
+msgid "Quit"
+msgstr "종료"
+
+msgid "Find"
+msgstr "찾기"
+
+msgid "Find…"
+msgstr "찾기…"
+
+msgid "Find Next"
+msgstr "다음 찾기"
+
+msgid "Find Previous"
+msgstr "이전 찾기"
+
+msgid "Replace"
+msgstr "바꾸기"
+
+msgid "Replace…"
+msgstr "바꾸기…"
+
+msgid "Replace All"
+msgstr "모두 바꾸기"
+
+#. The verb: a window or so
+msgid "Close"
+msgstr "닫기"
+
+msgid "Close Window"
+msgstr "창 닫기"
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr "열기"
+
+msgid "Open…"
+msgstr "열기…"
+
+msgid "Open With"
+msgstr "다음으로 열기"
+
+msgid "Open With…"
+msgstr "다음으로 열기…"
+
+#. To the page before
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Forward"
+msgstr "앞으로"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "Previous"
+msgstr "이전"
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr "편집"
+
+msgid "Edit…"
+msgstr "편집…"
+
+msgid "Rename"
+msgstr "이름 변경"
+
+msgid "Rename…"
+msgstr "이름 변경…"
+
+msgid "Duplicate"
+msgstr "복제"
+
+#. The verb: make a new one
+msgid "New"
+msgstr "새로 만들기"
+
+msgid "New Window"
+msgstr "새 창"
+
+msgid "New Tab"
+msgstr "새 탭"
+
+msgid "New Folder"
+msgstr "새 폴더"
+
+msgid "Close Tab"
+msgstr "탭 닫기"
+
+msgid "Choose…"
+msgstr "선택…"
+
+msgid "Change…"
+msgstr "변경…"
+
+msgid "Apply"
+msgstr "적용"
+
+msgid "Reset"
+msgstr "재설정"
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr "지우기"
+
+msgid "Refresh"
+msgstr "새로 고침"
+
+msgid "Reload"
+msgstr "새로 고침"
+
+msgid "Update"
+msgstr "업데이트"
+
+msgid "Install"
+msgstr "설치"
+
+msgid "Install…"
+msgstr "설치…"
+
+msgid "Uninstall"
+msgstr "설치 제거"
+
+msgid "Download"
+msgstr "다운로드"
+
+msgid "Export…"
+msgstr "내보내기…"
+
+msgid "Import…"
+msgstr "가져오기…"
+
+#. The verb
+msgid "Show"
+msgstr "보기"
+
+msgid "Hide"
+msgstr "가리기"
+
+msgid "Show in Files"
+msgstr "파일 앱에서 보기"
+
+msgid "Show Info"
+msgstr "정보 보기"
+
+msgid "Move to Trash"
+msgstr "휴지통으로 이동"
+
+msgid "Zoom In"
+msgstr "확대"
+
+msgid "Zoom Out"
+msgstr "축소"
+
+msgid "Actual Size"
+msgstr "실제 크기"
+
+msgid "Zoom to Fit"
+msgstr "크기에 맞추기"
+
+msgid "Enter Full Screen"
+msgstr "전체 화면 시작"
+
+msgid "Exit Full Screen"
+msgstr "전체 화면 종료"
+
+msgid "Customize Toolbar…"
+msgstr "도구 막대 사용자화…"
+
+msgid "Hide Sidebar"
+msgstr "사이드바 가리기"
+
+msgid "Show Sidebar"
+msgstr "사이드바 보기"
+
+msgid "Play"
+msgstr "재생"
+
+msgid "Pause"
+msgstr "일시 정지"
+
+msgid "Resume"
+msgstr "재개"
+
+msgid "Stop"
+msgstr "정지"
+
+msgid "Mute"
+msgstr "음소거"
+
+msgid "Connect"
+msgstr "연결"
+
+msgid "Connect…"
+msgstr "연결…"
+
+msgid "Disconnect"
+msgstr "연결 해제"
+
+msgid "Connecting…"
+msgstr "연결 중…"
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Not connected"
+msgstr "연결 안 됨"
+
+msgid "Loading…"
+msgstr "로드 중…"
+
+msgid "Waiting…"
+msgstr "대기 중…"
+
+msgid "Searching…"
+msgstr "검색 중…"
+
+msgid "Paused"
+msgstr "일시 정지됨"
+
+msgid "No Results"
+msgstr "결과 없음"
+
+msgid "No results"
+msgstr "결과 없음"
+
+msgid "Untitled"
+msgstr "제목 없음"
+
+#. No item is chosen
+msgid "None"
+msgstr "없음"
+
+#. Everything of a list
+msgid "All"
+msgstr "모두"
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr "기타"
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
+msgid "Automatic"
+msgstr "자동"
+
+msgid "Default"
+msgstr "기본값"
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr "사용자 설정"
+
+msgid "Custom…"
+msgstr "사용자 설정…"
+
+#. A state
+msgid "On"
+msgstr "켬"
+
+#. A state
+msgid "Off"
+msgstr "끔"
+
+msgid "Yes"
+msgstr "예"
+
+msgid "No"
+msgstr "아니요"
+
+msgid "Never"
+msgstr "안 함"
+
+msgid "Always"
+msgstr "항상"
+
+msgid "Today"
+msgstr "오늘"
+
+msgid "Yesterday"
+msgstr "어제"
+
+msgid "Tomorrow"
+msgstr "내일"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Title"
+msgstr "제목"
+
+msgid "Size"
+msgstr "크기"
+
+#. What kind of file something is
+msgid "Kind"
+msgstr "종류"
+
+msgid "Type"
+msgstr "유형"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Date"
+msgstr "날짜"
+
+msgid "Time"
+msgstr "시간"
+
+msgid "Description"
+msgstr "설명"
+
+msgid "Details"
+msgstr "세부사항"
+
+msgid "Version"
+msgstr "버전"
+
+msgid "Password"
+msgstr "암호"
+
+msgid "Username"
+msgstr "사용자 이름"
+
+msgid "Email"
+msgstr "이메일"
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr "주소"
+
+msgid "Folder"
+msgstr "폴더"
+
+#. A file, not the menu
+msgid "File"
+msgstr "파일"
+
+msgid "Files"
+msgstr "파일"
+
+msgid "Device"
+msgstr "기기"
+
+msgid "Devices"
+msgstr "기기"
+
+msgid "Computer"
+msgstr "컴퓨터"
+
+msgid "Phone"
+msgstr "휴대전화"
+
+msgid "Color"
+msgstr "색상"
+
+msgid "Font"
+msgstr "글꼴"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Region"
+msgstr "지역"
+
+msgid "General"
+msgstr "일반"
+
+msgid "Appearance"
+msgstr "화면 모드"
+
+msgid "Advanced"
+msgstr "고급"
+
+msgid "Privacy"
+msgstr "개인정보 보호"
+
+msgid "Notifications"
+msgstr "알림"
+
+msgid "Keyboard"
+msgstr "키보드"
+
+#. The hardware
+msgid "Display"
+msgstr "디스플레이"
+
+msgid "Sound"
+msgstr "사운드"
+
+msgid "Network"
+msgstr "네트워크"
+
+msgid "Battery"
+msgstr "배터리"
+
+msgid "Storage"
+msgstr "저장 공간"
+
+#. RAM
+msgid "Memory"
+msgstr "메모리"
+
+msgid "Help"
+msgstr "도움말"
+
+msgid "Learn More"
+msgstr "더 알아보기"
+
+msgid "Get Started"
+msgstr "시작하기"
+
+msgid "Sign In"
+msgstr "로그인"
+
+msgid "Sign In…"
+msgstr "로그인…"
+
+msgid "Sign Out"
+msgstr "로그아웃"
+
+msgid "Turn On"
+msgstr "켜기"
+
+msgid "Turn Off"
+msgstr "끄기"
+
+#. The side
+msgid "Left"
+msgstr "왼쪽"
+
+#. The side
+msgid "Right"
+msgstr "오른쪽"
+
+msgid "Center"
+msgstr "가운데"
+
+#. The edge
+msgid "Top"
+msgstr "위쪽"
+
+msgid "Bottom"
+msgstr "아래쪽"
+
+msgid "Small"
+msgstr "작게"
+
+msgid "Medium"
+msgstr "중간"
+
+msgid "Large"
+msgstr "크게"
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr "라이트"
+
+msgid "Dark"
+msgstr "다크"
+
+msgid "Desktop"
+msgstr "바탕 화면"
+
+msgid "Downloads"
+msgstr "다운로드"
+
+msgid "Documents"
+msgstr "문서"
+
+msgid "Pictures"
+msgstr "그림"
+
+msgid "Music"
+msgstr "음악"
+
+msgid "Videos"
+msgstr "동영상"
+
+#. The place
+msgid "Trash"
+msgstr "휴지통"
+
+msgid "Quick Look"
+msgstr "훑어보기"
+
+#. The verb
+msgid "Send"
+msgstr "보내기"
+
+msgid "Send…"
+msgstr "보내기…"
+
+msgid "Receive"
+msgstr "받기"
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr "최근 항목"
+
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+msgid "Sort By"
+msgstr "정렬 기준"
+
+msgid "View As"
+msgstr "보기 방식"
+
+#. A way to show items
+msgid "List"
+msgstr "목록"
+
+msgid "Grid"
+msgstr "격자"
+
+msgid "Error"
+msgstr "오류"
+
+msgid "Warning"
+msgstr "경고"
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr "복사됨"
+
+msgid "Move Up"
+msgstr "위로 이동"
+
+msgid "Move Down"
+msgstr "아래로 이동"
+
+msgid "Rotate Left"
+msgstr "왼쪽으로 회전"
+
+msgid "Rotate Right"
+msgstr "오른쪽으로 회전"
+
+msgid "Previous Tab"
+msgstr "이전 탭"
+
+msgid "Next Tab"
+msgstr "다음 탭"
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr "고정"
+
+msgid "Unpin"
+msgstr "고정 해제"
+
+msgid "Preview"
+msgstr "미리보기"
+
+msgid "Options"
+msgstr "옵션"
+
+msgid "Not Now"
+msgstr "나중에"

@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "記号"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "アイコンテーマ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "ファイルの種類"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "アプリ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "矢印"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "コミュニケーション"
+
+#. A group of symbols, such as a pencil and scissors
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "編集"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "ファイルとフォルダー"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "健康"
+
+#. A category of symbols: houses, furniture and so on
+#: apps/icon-browser/src/catalog.rs
+msgctxt "house"
+msgid "Home"
+msgstr "住まい"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "メディア"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "お金と買い物"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "自然"
+
+#: apps/icon-browser/src/catalog.rs
+msgctxt "symbols"
+msgid "People"
+msgstr "人物"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "テキスト"
+
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr "時間"
+
+#. A category of icons, such as cars and trains
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "交通"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "天気"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "文字と数字"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "図形"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "単色"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "インターフェイス要素"
+
+#. Icons of faces, such as smileys
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "顔"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "画像"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "フォント"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3Dモデル"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "アプリのドキュメント"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "フォルダーとデバイス"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "特別なフォルダー"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "ディスクとカード"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "すべてのアイコン"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "{theme}にありません"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "フォルダーを開く…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "画像を開く…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "画像を保存…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "名前をコピー"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "コマンドとしてコピー"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "画像をコピー"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "アイコンを大きく"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "アイコンを小さく"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "アイコン"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count}個のアイコン"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "フォルダーを開く"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "{count}個のアイコンを表示"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "アイコンサービス（byo-icons）を利用できません。"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "アイコンなし"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "アイコンが選択されていません"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "一般的なサイズ"
+
+#. A heading above the names with which programs use this icon
+#: apps/icon-browser/src/draw.rs
+msgctxt "icon"
+msgid "Usage"
+msgstr "用途"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "入手元"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "同等のアイコン"
+
+#: apps/icon-browser/src/draw.rs
+msgctxt "noun"
+msgid "Export"
+msgstr "書き出し"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "画像ファイル"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "「{theme}」にないため、「{other}」のものを表示しています"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "「{theme}」にないため、ほかのテーマのものを表示しています"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "アクセントカラーの背景にアクセントカラー"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "パス"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "コマンド"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "任意"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "アプリが提供"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "どのテーマにもないため、システムが描画"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "アイコン"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "サイズ（ピクセル）"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "含まれているテーマ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "含まれていないテーマ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "別名"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "利用できません"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "アイコンブラウザ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "画像を保存"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "画像を開く"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "フォルダーを開けませんでした"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "画像が見つかりません"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "このフォルダーは非常に大きいです"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "{count}個の画像だけが表示されています。"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "ファイルを表示できませんでした"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "フォルダーを開けるアプリがありません。"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "画像を保存できませんでした"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "画像を共有できませんでした"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "画像を作成できませんでした"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "アイコンサービスから画像を受け取れませんでした。"
+
+#~ msgid "People"
+#~ msgstr "人"
+
+#~ msgid "Usage"
+#~ msgstr "使用率"
+
+#~ msgid "Export"
+#~ msgstr "書き出す"
+
+#~ msgid "Health"
+#~ msgstr "状態"
+
+#~ msgid "Home"
+#~ msgstr "ホーム"

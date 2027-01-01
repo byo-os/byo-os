@@ -1,6 +1,7 @@
 //! A widget with the first prices of the list. It is drawn by the same program, started with `--widgets`: the app without its
 //! window, so it asks the same servers as often as the app would, and only if someone has allowed that.
 
+use byo_kit::tr;
 use std::sync::mpsc::{self, Receiver};
 use std::time::{Duration, Instant};
 
@@ -119,7 +120,7 @@ impl Provider for Widgets {
             let key = settings::allowed(source.name());
             self.app
                 .settings
-                .offer(key, [(source.host(), "Allowed")], out);
+                .offer(key, [(source.host(), tr!("Allowed"))], out);
         }
     }
 
@@ -179,7 +180,7 @@ impl Provider for Widgets {
                     if items.is_empty() {
                         page.text(
                             "nothing",
-                            "Add symbols in Stocks",
+                            tr!("Add symbols in Stocks"),
                             "m-auto text-xs text-fg-muted",
                         );
                     }

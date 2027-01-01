@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "เวลาเริ่มและเวลาสิ้นสุดต้องเป็นวันที่ทั้งคู่หรือเป็นเวลาทั้งคู่"
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่ม"
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "วันครบกำหนดไม่ถูกต้อง"
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "ความสำคัญต้องเป็น high, medium, low หรือ none"
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} เวลา {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "ปฏิทิน"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "เตือนความจำ"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "ไม่มีเตือนความจำนี้"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "ไม่มีกิจกรรมนี้"
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "กิจกรรม"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "เลื่อนเตือน 5 นาที"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "เตือนความจำ"
+
+#. The verb, on a button: mark a reminder as completed
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "ทำเสร็จแล้ว"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "เลื่อนเตือน 1 ชั่วโมง"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "กิจกรรมไม่มีเวลาเริ่ม"
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "ไม่มีปฏิทินที่เปลี่ยนแปลงได้"
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "อ่านไฟล์ไม่ได้"
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "ไม่มีปฏิทินนี้"
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "ไม่มีไฟล์นี้"
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "เตือนความจำที่ทำซ้ำต้องมีวันครบกำหนด"
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "เตือนความจำเป็นงานย่อยของตัวเองไม่ได้"
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "รายการนี้มีกิจกรรมอยู่ด้วย จึงลบในเตือนความจำไม่ได้"

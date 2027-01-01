@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "صفحهٔ لمسی"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "دستهٔ بازی"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "کادر متن"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "کلیدها"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "اشاره‌گر کند"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "اشاره‌گر معمولی"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "اشاره‌گر سریع"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "انتخاب دستگاه"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "دستگاهی نیست"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "دستگاهی اضافه کنید تا از اینجا آن را کنترل کنید."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "در حال اتصال دوباره…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "اتصال کند"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "متن را تایپ یا دیکته کنید"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "چپ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "پایین"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "بالا"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "راست"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "قبلی"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "پخش یا مکث"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "بعدی"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "بی‌صدا"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "کم کردن صدا"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "زیاد کردن صدا"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "انتخاب دستگاه"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "در انتظار اجازه از «{device}»"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "«{device}» قفل است"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "برای ادامه، قفل آن را باز کنید."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "«{device}» این کار را اجازه نمی‌دهد"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "در تنظیمات آنجا به این دستگاه اجازهٔ کنترل آن را بدهید."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "روی «{device}» متوقف شد"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "دستگاه دیگری در حال کنترل «{device}» است"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "در انتظار «{device}»"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "نمی‌توان به «{device}» متصل شد"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "در حال اتصال به «{device}»…"

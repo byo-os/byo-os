@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "Spasi"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "Spasi Fleksibel"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "Pemisah"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "Lainnya"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "Ikon dan Teks"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "Ikon Saja"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "Sesuaikan Bar Alat"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "Seret item ke bar alat untuk menambahkannya, atau ke luar untuk membuangnya."
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "Disembunyikan karena bar alat terlalu sempit"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "Indeks bagian"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "Ubah urutan {name}"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "Cari tab"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "Tutup Tab di Bawah"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "Tutup Tab di Kanan"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "Lepas Sematan Tab"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "Sematkan Tab"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "Bunyikan Tab"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "Bisukan Tab"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "Pindahkan Tab ke Jendela Baru"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "Tampilkan Semua Tab"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "Tutup Tab Lain"

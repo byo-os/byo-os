@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "پیام روی این دستگاه ذخیره نشد."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "این دستگاه هنوز به حسابی متصل نیست."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "هنوز کس دیگری در این گروه نیست."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "دیگر عضو این گروه نیستید."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "{person} را مسدود کرده‌اید."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} از مخاطبان شما نیست."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "این گفتگو وجود ندارد."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "پیام خالی است."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "هر پیام می‌تواند حداکثر {count} پرونده داشته باشد."
+msgstr[1] "هر پیام می‌تواند حداکثر {count} پرونده داشته باشد."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "فقط پیام‌های خودتان را می‌توان تغییر داد."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "این پیام دیگر وجود ندارد."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "این نمی‌تواند واکنش باشد."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "گفتگوی پیشین"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "مسدود است."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "دیگر از مخاطبان شما نیست."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "«{device}» آن را نپذیرفت."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "دستگاه دیگر آن را نپذیرفت."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "تا ۳۰ روز تحویل داده نشد."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "پیام بیش از حد طولانی است. به جای آن، به صورت پرونده بفرستید."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "پیام حذف شد"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} پرونده"
+msgstr[1] "{count} پرونده"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "گفتگو تغییر نکرد: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "جستجو در پیام‌ها ممکن نشد."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "«{device}» دیگر این پرونده را ارائه نمی‌کند."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "دستگاه دیگر این پرونده را دیگر ارائه نمی‌کند."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "{count} پیام پیش‌تر"
+msgstr[1] "{count} پیام پیش‌تر"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "گفتگو"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "پاسخ"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "علامت‌گذاری به عنوان خوانده‌شده"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "نمی‌توان «{name}» را خواند."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "«{name}» پرونده نیست. برای ارسال پوشه‌ها، آن‌ها را فشرده کنید."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "دستگاه بی‌نام"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "شخص بی‌نام"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "گروه بی‌نام"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "عضو پیشین"

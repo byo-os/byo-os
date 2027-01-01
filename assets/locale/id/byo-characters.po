@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "Smiley dan Emosi"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "Orang dan Tubuh"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "Hewan dan Alam"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "Makanan dan Minuman"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "Perjalanan dan Tempat"
+
+#. A group of emoji, such as sports and games
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "Aktivitas"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "Benda"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "Simbol dan Tanda"
+
+#. A group of emoji: flags of countries
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "Bendera"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "Panah"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Matematika"
+
+#: services/characters/src/categories.rs
+msgctxt "characters"
+msgid "Currency"
+msgstr "Mata uang"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "Tanda Baca"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "Angka"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "Simbol Mirip Huruf"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "Bentuk"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "Bintang dan Ornamen"
+
+#. A category of characters, such as ⌘
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "Teknis"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "Garis dan Blok"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "Permainan"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "Braille"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "Fonetik"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "Aksen Gabungan"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "Spasi dan Karakter Tak Terlihat"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "Baru Digunakan"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "Simbol Umum"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "Karakter kontrol"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "Penggunaan pribadi"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "Surrogate (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "Bukan karakter"
+
+#. There is no character with this number in Unicode
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "Belum ditetapkan"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "Huruf besar"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "Huruf kecil"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "Huruf judul"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "Huruf pengubah"
+
+#. A kind of character, such as in an alphabet
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "Huruf"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "Tanda tanpa spasi"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "Tanda berspasi"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "Tanda pelingkup"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "Digit"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "Angka huruf"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "Angka lainnya"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "Tanda baca penghubung"
+
+#. A kind of character, such as –
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "Tanda pisah"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "Tanda kurung buka"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "Tanda kurung tutup"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "Tanda kutip buka"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "Tanda kutip tutup"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Simbol matematika"
+
+#: services/characters/src/details.rs
+msgctxt "character"
+msgid "Currency"
+msgstr "Simbol mata uang"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "Simbol pengubah"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "Simbol"
+
+#. The category of characters such as the space between words
+#: services/characters/src/details.rs
+msgctxt "characters"
+msgid "Space"
+msgstr "Spasi"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "Pemisah baris"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "Pemisah paragraf"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "Karakter format"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Emoji: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "Karakter"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "Buka di Peta Karakter"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "Kuning"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Terang"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "Agak Terang"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Sedang"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "Agak Gelap"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Gelap"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Favorit Anda muncul di sini"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "Karakter yang Anda gunakan muncul di sini"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Hapus dari Favorit"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Tambah ke Favorit"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "Warna Kulit"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "Tampilkan di Blok"
+
+#~ msgid "Currency"
+#~ msgstr "Mata Uang"
+
+#~ msgid "Space"
+#~ msgstr "Spasi"

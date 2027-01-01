@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::words;
+use byo_kit::tr;
 
 /// More than that in one message is cut, as nobody reads it, and every part of it has to be drawn.
 const LONGEST: usize = 2 << 20;
@@ -174,7 +175,7 @@ fn content(value: &Value) -> Option<Piece> {
                 _ => Piece::Link(String::new(), uri),
             }
         }
-        "audio" => Piece::Text(format!("(Audio, {})", text("mimeType"))),
+        "audio" => Piece::Text(tr!("(Audio, {kind})", kind = text("mimeType"))),
         _ => return None,
     })
 }
@@ -377,7 +378,7 @@ fn modes(value: &Value) -> Option<Knob> {
     };
     Some(Knob {
         id: None,
-        name: "Mode".to_owned(),
+        name: tr!("Mode").to_owned(),
         category: "mode".to_owned(),
         setting: Setting::One {
             value: value["currentModeId"].as_str()?.to_owned(),
@@ -583,7 +584,9 @@ impl Talk {
             (Content::Question { with, .. }, Piece::Link(name, uri)) => {
                 with.push(if name.is_empty() { uri } else { name });
             }
-            (Content::Question { with, .. }, Piece::Picture(_)) => with.push("Image".to_owned()),
+            (Content::Question { with, .. }, Piece::Picture(_)) => {
+                with.push(tr!("Image").to_owned())
+            }
             (Content::Answer { pieces, .. }, piece) => pieces.push(piece),
             _ => {}
         });
@@ -662,9 +665,14 @@ impl Talk {
                     used: value["used"].as_u64().unwrap_or(0),
                     size: value["size"].as_u64().unwrap_or(0),
                     cost: amount.map_or(String::new(), |amount| match currency {
-                        "USD" => format!("${amount:.2}"),
-                        "EUR" => format!("€{amount:.2}"),
-                        other => format!("{amount:.2} {}", words::line(other, 10)),
+                        code if code.len() == 3 && code.bytes().all(|b| b.is_ascii_uppercase()) => {
+                            byo_kit::formats::money(amount, code)
+                        }
+                        other => format!(
+                            "{} {}",
+                            byo_kit::formats::fixed(amount, 2),
+                            words::line(other, 10)
+                        ),
                     }),
                 });
             }

@@ -5,6 +5,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{form, split};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, App, State, TEXT};
 use crate::item::{Item, Kind, Quote, Range, percent};
@@ -20,53 +21,53 @@ type Entry = (&'static str, &'static str, &'static str);
 const LINE: Entry = ("-", "", "");
 pub const MENUS: [(&str, &[Entry]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("add", "Add Symbol", "Ctrl+N"),
-            ("new-list", "New List…", "Ctrl+Shift+N"),
+            ("add", tr_later!("Add Symbol"), "Ctrl+N"),
+            ("new-list", tr_later!("New List…"), "Ctrl+Shift+N"),
             LINE,
-            ("key", "Alpha Vantage Key…", ""),
-            ("settings", "Settings…", "Ctrl+,"),
+            ("key", tr_later!("Alpha Vantage Key…"), ""),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("delete", "Remove Symbol", "Ctrl+Backspace"),
+            ("delete", tr_later!("Remove Symbol"), "Ctrl+Backspace"),
         ],
     ),
-    ("List", &LIST),
+    (trc_later!("menu", "List"), &LIST),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("refresh", "Refresh", "Ctrl+R"),
+            ("refresh", tr_later!("Refresh"), "Ctrl+R"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Enter Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Enter Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
 
 const LIST: [Entry; 6] = [
-    ("rename", "Rename List…", ""),
-    ("delete-list", "Delete List", ""),
+    ("rename", tr_later!("Rename List…"), ""),
+    ("delete-list", tr_later!("Delete List"), ""),
     LINE,
-    ("up", "Move Symbol Up", "Ctrl+Alt+Up"),
-    ("down", "Move Symbol Down", "Ctrl+Alt+Down"),
+    ("up", tr_later!("Move Symbol Up"), "Ctrl+Alt+Up"),
+    ("down", tr_later!("Move Symbol Down"), "Ctrl+Alt+Down"),
     LINE,
 ];
 
 /// The menu of the right button on one in the list
 const SYMBOL: [Entry; 4] = [
-    ("up", "Move Up", ""),
-    ("down", "Move Down", ""),
+    ("up", tr_later!("Move Up"), ""),
+    ("down", tr_later!("Move Down"), ""),
     LINE,
-    ("delete", "Remove Symbol", ""),
+    ("delete", tr_later!("Remove Symbol"), ""),
 ];
 
 const ADD: &str = "sf:plus fd:list-add";
@@ -97,7 +98,8 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Stocks"),
+        // Translators: Shares of companies, not goods in a warehouse
+        val("title", tr!("Stocks")),
         val("app-id", APP),
         val("width", "940"),
         val("height", "680"),
@@ -133,7 +135,7 @@ pub fn window(page: &mut Page) {
 }
 
 fn sidebar(page: &mut Page) {
-    let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
+    let class = "w-full h-full flex-col skin-sidebar-back rounded-es-concentric";
     page.view("side", class, |page| {
         page.view("side-top", "w-full shrink-0 flex-col px-sidebar", |_| ());
         let list = [
@@ -147,11 +149,11 @@ fn sidebar(page: &mut Page) {
 }
 
 /// What the page is called, if it isn't next to the sidebar
-fn title(app: &App) -> &str {
+fn title(app: &App) -> String {
     match app.item() {
-        Some(_) if app.is_adding => "Add Symbol",
-        Some(item) => &item.name,
-        None => "Stocks",
+        Some(_) if app.is_adding => tr!("Add Symbol").to_owned(),
+        Some(item) => item.title(),
+        None => tr!("Stocks").to_owned(),
     }
 }
 
@@ -160,8 +162,8 @@ fn navigation(app: Option<&App>) -> [Prop; 9] {
     [
         val("route", app.map_or_else(|| "/".into(), App::route)),
         val("toolbar", "bar-top"),
-        val("title", app.map_or("Stocks", title)),
-        val("sidebar-title", "Stocks"),
+        val("title", app.map_or_else(|| tr!("Stocks").to_owned(), title)),
+        val("sidebar-title", tr!("Stocks")),
         val("class", "w-full h-full"),
         val("showing", if is_choosing { "sidebar" } else { "content" }),
         val("name", APP),
@@ -229,11 +231,11 @@ fn toolbar(app: &App) -> Vec<Part> {
     // In a narrow window, there is only the sidebar or the rest.
     let toggle = (!app.is_narrow()).then(|| split::toggle("nav"));
     let rest = [
-        button("add", ADD, "Add Symbol", app.is_adding),
+        button("add", ADD, tr!("Add Symbol"), app.is_adding),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
-        button("refresh", REFRESH, "Refresh", false),
+        button("refresh", REFRESH, tr!("Refresh"), false),
     ];
     toggle.into_iter().chain(rest).collect()
 }
@@ -252,7 +254,7 @@ fn lists(app: &App) -> Option<Part> {
     let props = [
         val("options", options.join("\n")),
         val("value", app.lists.at().to_string()),
-        val("aria-label", "List"),
+        val("aria-label", tr!("List")),
         val("events", "change"),
         val("class", "w-full"),
     ];
@@ -318,7 +320,7 @@ fn side(app: &App, i: usize, item: &Item, pictures: &mut Pictures) -> Part {
         let props = [
             val("index", i.to_string()),
             val("label", &*item.short),
-            val("detail", &*item.name),
+            val("detail", item.title()),
         ];
         page.put_with("source-item", id, &props, |page| {
             if let Some(quote) = &quote {
@@ -333,7 +335,7 @@ fn side(app: &App, i: usize, item: &Item, pictures: &mut Pictures) -> Part {
             page.put_with("view", &format!("{id}-in"), &over, |page| {
                 if let Some(side) = line {
                     let class = format!(
-                        "absolute left-2 right-2 h-0.5 rounded-full bg-accent pointer-events-none {side}"
+                        "absolute start-2 end-2 h-0.5 rounded-full bg-accent pointer-events-none {side}"
                     );
                     page.view(&format!("{id}-line"), &class, |_| ());
                 }
@@ -388,26 +390,28 @@ fn content(app: &App, pictures: &mut Pictures) -> Vec<Part> {
 }
 
 fn no_key() -> Part {
-    let nothing = Empty::new("Add an Alpha Vantage key to see share prices").icon(KEY);
+    let nothing = Empty::new(tr!("Add an Alpha Vantage key to see share prices")).icon(KEY);
     nothing
-        .button("do-key", "Enter Key…", "primary")
+        .button("do-key", tr!("Enter Key…"), "primary")
         .part("nothing")
 }
 
 /// There are no prices for a symbol.
 fn without(app: &App, source: &dyn Source) -> Part {
     match app.state(source) {
-        State::NotAllowed => Empty::new("No Prices")
+        State::NotAllowed => Empty::new(tr!("No Prices"))
             .icon(CHART)
-            .note("Prices come from an online server. You have to allow this first.")
-            .button("do-allow", "Get Prices…", "primary")
+            .note(tr!(
+                "Prices come from an online server. You have to allow this first."
+            ))
+            .button("do-allow", tr!("Get Prices…"), "primary")
             .part("nothing"),
         State::NoKey => no_key(),
         State::Trouble(trouble) => {
             let text = words::trouble(trouble, source.label());
             let (name, action) = match trouble {
-                Trouble::Key => (KEY, Some(("do-key", "Change Key…"))),
-                Trouble::Offline => (OFFLINE, Some(("do-refresh-now", "Try Again"))),
+                Trouble::Key => (KEY, Some(("do-key", tr!("Change Key…")))),
+                Trouble::Offline => (OFFLINE, Some(("do-refresh-now", tr!("Try Again")))),
                 _ => (CHART, None),
             };
             let mut nothing = Empty::new(text).icon(name).note(app.next_try(source));
@@ -416,7 +420,7 @@ fn without(app: &App, source: &dyn Source) -> Part {
             }
             nothing.part("nothing")
         }
-        State::Good => Empty::line("Loading…").icon(CHART).part("nothing"),
+        State::Good => Empty::line(tr!("Loading…")).icon(CHART).part("nothing"),
     }
 }
 
@@ -434,7 +438,7 @@ fn head(app: &App, item: &Item, quote: Option<&Quote>) -> Part {
                 // The toolbar has the name if the others aren't next to it.
                 if !app.is_narrow() {
                     let class = "text-xl font-bold text-fg truncate w-full";
-                    page.text("head-name", &item.name, class);
+                    page.text("head-name", &item.title(), class);
                 }
                 let class = "text-sm text-fg-muted truncate w-full";
                 page.text("head-symbol", &item.short, class);
@@ -466,18 +470,18 @@ fn head(app: &App, item: &Item, quote: Option<&Quote>) -> Part {
 fn note(app: &App, source: &dyn Source) -> Option<Part> {
     let (name, text, action) = match app.state(source) {
         State::NotAllowed => {
-            let text = "Price updates are turned off.".to_owned();
-            (CHART, text, Some(("do-allow", "Allow…")))
+            let text = tr!("Price updates are turned off.").to_owned();
+            (CHART, text, Some(("do-allow", tr!("Allow…"))))
         }
         State::NoKey => {
-            let text = "Price updates require an Alpha Vantage key.".to_owned();
-            (KEY, text, Some(("do-key", "Enter Key…")))
+            let text = tr!("Price updates require an Alpha Vantage key.").to_owned();
+            (KEY, text, Some(("do-key", tr!("Enter Key…"))))
         }
         State::Trouble(trouble) => {
             let text = words::trouble(trouble, source.label());
             let (name, action) = match trouble {
-                Trouble::Key => (KEY, Some(("do-key", "Change Key…"))),
-                Trouble::Offline => (OFFLINE, Some(("do-refresh-now", "Try Again"))),
+                Trouble::Key => (KEY, Some(("do-key", tr!("Change Key…")))),
+                Trouble::Offline => (OFFLINE, Some(("do-refresh-now", tr!("Try Again")))),
                 _ => (CHART, None),
             };
             let text = format!("{text} {}", app.next_try(source));
@@ -503,21 +507,20 @@ pub fn chart_text(app: &App) -> String {
     let (Some(first), Some(last)) = (app.points.first(), app.points.last()) else {
         return String::new();
     };
-    let past = match app.range() {
-        Range::Day => "past 24 hours".to_owned(),
-        Range::Week => "past week".to_owned(),
-        Range::Month => "past month".to_owned(),
-        Range::Quarter => "past 3 months".to_owned(),
-        Range::Year => "past year".to_owned(),
-        Range::Five => "past 5 years".to_owned(),
+    let Some(change) = percent(first.value, last.value).map(words::percent) else {
+        return String::new();
+    };
+    match app.range() {
+        Range::Day => tr!("{change}, past 24 hours", change),
+        Range::Week => tr!("{change}, past week", change),
+        Range::Month => tr!("{change}, past month", change),
+        Range::Quarter => tr!("{change}, past 3 months", change),
+        Range::Year => tr!("{change}, past year", change),
+        Range::Five => tr!("{change}, past 5 years", change),
         Range::All => {
             let start = words::moment(first.at, Range::All.days(), true, &app.zone);
-            format!("since {start}")
+            tr!("{change}, since {start}", change, start)
         }
-    };
-    match percent(first.value, last.value) {
-        Some(percent) => format!("{}, {past}", words::percent(percent)),
-        None => String::new(),
     }
 }
 
@@ -546,7 +549,7 @@ fn chart(app: &App, source: &dyn Source, quote: &Quote, pictures: &mut Pictures)
         val("options", options.join("\n")),
         val("value", app.range().name()),
         val("size", "sm"),
-        val("aria-label", "Time range"),
+        val("aria-label", tr!("Time range")),
         val("events", "change"),
         val("class", "shrink-0"),
     ];
@@ -569,8 +572,8 @@ fn chart(app: &App, source: &dyn Source, quote: &Quote, pictures: &mut Pictures)
                         let class = "absolute inset-0 flex-row items-center justify-center";
                         page.view("plot-nothing", class, |page| {
                             let text = match app.state(source) {
-                                State::Good => "Loading…",
-                                _ => "No Chart",
+                                State::Good => tr!("Loading…"),
+                                _ => tr!("No Chart"),
                             };
                             page.text("plot-text", text, "text-sm text-fg-muted");
                         });
@@ -619,11 +622,11 @@ fn chart_times(app: &App, page: &mut Page) {
 
 fn details(quote: &Quote) -> Part {
     Part::new("form-group", "details", |id, page| {
-        form::card(id, "Details", page, |page| {
+        form::card(id, tr!("Details"), page, |page| {
             for (i, (label, value)) in quote.rows.iter().enumerate() {
                 let id = format!("detail-{i}");
                 form::row(&id, label, "", page, |page| {
-                    let class = "text-sm text-fg-muted text-right tabular-nums";
+                    let class = "text-sm text-fg-muted text-end tabular-nums";
                     page.text(&format!("{id}-value"), value, class);
                 });
             }
@@ -635,9 +638,9 @@ fn details(quote: &Quote) -> Part {
 fn credit(app: &App, source: &dyn Source, quote: &Quote) -> Part {
     let mut lines = vec![format!("{}.", words::when(quote.when, app.now, &app.zone))];
     if source.kind() == Kind::Shares && app.range() > Range::Quarter {
-        lines.push("This chart is adjusted for splits and dividends.".into());
+        lines.push(tr!("This chart is adjusted for splits and dividends.").into());
     }
-    lines.push("For information only, not for trading.".into());
+    lines.push(tr!("For information only, not for trading.").into());
     let label = source.credit()[0];
     Part::new("view", "credit", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-1", |page| {
@@ -655,9 +658,9 @@ fn credit(app: &App, source: &dyn Source, quote: &Quote) -> Part {
 
 fn adding(app: &App) -> Vec<Part> {
     let title = match app.lists.items().is_empty() {
-        true => Some("Add a symbol to see its price"),
+        true => Some(tr!("Add a symbol to see its price")),
         // The toolbar has it otherwise.
-        false => Some("Add a symbol").filter(|_| !app.is_narrow()),
+        false => Some(tr!("Add a symbol")).filter(|_| !app.is_narrow()),
     };
     let options: Vec<_> = Kind::ALL
         .iter()
@@ -666,14 +669,14 @@ fn adding(app: &App) -> Vec<Part> {
     let kinds = [
         val("options", options.join("\n")),
         val("value", app.kind.name()),
-        val("aria-label", "Kind"),
+        val("aria-label", tr!("Kind")),
         val("events", "change"),
         val("class", "w-full max-w-md"),
     ];
     let needs_key = app.lacks_key(crate::sources::of(app.kind));
     let text = match app.kind {
-        Kind::Currencies => "Enter a currency, or a pair such as USD/EUR.",
-        _ => "Enter a name or symbol. Nothing is sent until you press Enter.",
+        Kind::Currencies => tr!("Enter a currency, or a pair such as USD/EUR."),
+        _ => tr!("Enter a name or symbol. Nothing is sent until you press Enter."),
     };
     let mut all = vec![Part::new("view", "add-head", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-3", |page| {
@@ -699,13 +702,13 @@ fn adding(app: &App) -> Vec<Part> {
         page.view(id, "w-full shrink-0 flex-row items-center gap-2", |page| {
             let props = [
                 val("placeholder", hint),
-                val("aria-label", "Name or symbol"),
+                val("aria-label", tr!("Name or symbol")),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("text-field", &format!("find-{}", app.field), &props);
-            button("do-find", "Search", "", "", page);
+            button("do-find", trc!("button", "Search"), "", "", page);
         });
     }));
     if !app.note.is_empty() {
@@ -721,13 +724,14 @@ fn adding(app: &App) -> Vec<Part> {
 
 fn results(app: &App) -> Part {
     Part::new("form-group", "found", |id, page| {
-        form::card(id, "Results", page, |page| {
+        form::card(id, tr!("Results"), page, |page| {
             for (i, found) in app.found.iter().enumerate() {
                 let detail = shorten(&found.detail, 60);
-                let name = shorten(&found.item.name, 60);
+                let name = shorten(&found.item.title(), 60);
                 form::row(&format!("found-{i}"), &name, &detail, page, |page| {
                     let is_there = app.lists.has(&found.item.id());
-                    let label = if is_there { "Added" } else { "Add" };
+                    // Translators: On a button, if the stock is in the list already
+                    let label = if is_there { tr!("Added") } else { tr!("Add") };
                     let mut props = vec![
                         val("label", label),
                         val("size", "sm"),
@@ -764,10 +768,10 @@ pub fn can(app: &App, name: &str) -> bool {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn entries(app: &App, start: &str, title: &str, entries: &[Entry], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, entries, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, entries, |item| {
         item.disable(!can(app, item.name));
         match item.name {
-            "full" if app.is_full => item.label = "Exit Full Screen",
+            "full" if app.is_full => item.label = tr!("Exit Full Screen"),
             // “Delete” would say less.
             "delete" => item.standard = "",
             _ => {}
@@ -778,16 +782,21 @@ fn entries(app: &App, start: &str, title: &str, entries: &[Entry], page: &mut Pa
 fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                entries(app, "menu", title, all, page);
-                if *title == "List" {
-                    for (i, name) in app.lists.names().enumerate() {
-                        let mut props = vec![val("label", name), val("type", "radio")];
-                        flag_if(&mut props, "checked", i == app.lists.at());
-                        page.put("menu-item", &format!("menu-list-{i}"), &props);
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    entries(app, "menu", title, all, page);
+                    if *title == "List" {
+                        for (i, name) in app.lists.names().enumerate() {
+                            let mut props = vec![val("label", name), val("type", "radio")];
+                            flag_if(&mut props, "checked", i == app.lists.at());
+                            page.put("menu-item", &format!("menu-list-{i}"), &props);
+                        }
                     }
-                }
-            });
+                },
+            );
         })
     });
     menus.collect()

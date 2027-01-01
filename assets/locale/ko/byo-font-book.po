@@ -1,0 +1,566 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts…"
+msgstr "글꼴 설치…"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Opened Fonts"
+msgstr "열린 글꼴 설치"
+
+#: apps/font-book/src/draw.rs
+msgid "Copy Character"
+msgstr "문자 복사"
+
+#: apps/font-book/src/draw.rs
+msgid "Disable or Enable"
+msgstr "비활성화 또는 활성화"
+
+#. A page that shows all letters of a font
+#: apps/font-book/src/draw.rs
+msgid "Specimen"
+msgstr "견본"
+
+#: apps/font-book/src/draw.rs
+msgid "Pangrams"
+msgstr "팬그램"
+
+#: apps/font-book/src/draw.rs
+msgid "Characters"
+msgstr "문자"
+
+#: apps/font-book/src/draw.rs
+msgid "Font Info"
+msgstr "글꼴 정보"
+
+#: apps/font-book/src/draw.rs
+msgid "Next Pangram"
+msgstr "다음 팬그램"
+
+#: apps/font-book/src/draw.rs
+msgid "All Fonts"
+msgstr "모든 글꼴"
+
+#: apps/font-book/src/draw.rs
+msgid "My Fonts"
+msgstr "내 글꼴"
+
+#: apps/font-book/src/draw.rs
+msgid "Recently Added"
+msgstr "최근에 추가됨"
+
+#: apps/font-book/src/draw.rs
+msgid "Sans Serif"
+msgstr "산세리프"
+
+#: apps/font-book/src/draw.rs
+msgid "Serif"
+msgstr "세리프"
+
+#: apps/font-book/src/draw.rs
+msgid "Monospaced"
+msgstr "고정폭"
+
+#: apps/font-book/src/draw.rs
+msgid "Handwriting"
+msgstr "손글씨"
+
+#: apps/font-book/src/draw.rs
+msgctxt "font"
+msgid "Display"
+msgstr "제목용"
+
+#: apps/font-book/src/draw.rs
+msgid "Symbols"
+msgstr "기호"
+
+#: apps/font-book/src/draw.rs
+msgid "Aa"
+msgstr "Aa"
+
+#: apps/font-book/src/draw.rs
+msgid "Pangram"
+msgstr "팬그램"
+
+#: apps/font-book/src/draw.rs
+msgid "Alphabet"
+msgstr "알파벳"
+
+#: apps/font-book/src/draw.rs
+msgid "Custom text"
+msgstr "사용자 지정 텍스트"
+
+#: apps/font-book/src/draw.rs
+msgid "Info"
+msgstr "정보"
+
+#: apps/font-book/src/draw.rs
+#: apps/font-book/src/lib.rs
+msgid "Font Book"
+msgstr "서체 관리자"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts"
+msgstr "글꼴 설치"
+
+#: apps/font-book/src/draw.rs
+msgid "Fonts"
+msgstr "글꼴"
+
+#: apps/font-book/src/draw.rs
+msgid "Move “{font}” to the Trash?"
+msgstr "‘{font}’ 글꼴을 휴지통으로 이동하겠습니까?"
+
+#: apps/font-book/src/draw.rs
+msgid "All of its styles will be moved to the Trash, and apps can’t use this font anymore."
+msgstr "모든 스타일이 휴지통으로 이동되며 앱에서 더 이상 이 글꼴을 사용할 수 없습니다."
+
+#: apps/font-book/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "보기"
+
+#: apps/font-book/src/draw.rs
+msgid "Smaller"
+msgstr "더 작게"
+
+#: apps/font-book/src/draw.rs
+msgid "Larger"
+msgstr "더 크게"
+
+#: apps/font-book/src/draw.rs
+msgid "Enable"
+msgstr "활성화"
+
+#: apps/font-book/src/draw.rs
+msgid "Disable"
+msgstr "비활성화"
+
+#: apps/font-book/src/draw.rs
+msgid "Languages"
+msgstr "언어"
+
+#. The text that shows what the fonts look like
+#: apps/font-book/src/draw.rs
+msgid "Sample"
+msgstr "예시"
+
+#: apps/font-book/src/draw.rs
+msgid "Enter sample text"
+msgstr "예시 텍스트 입력"
+
+#. The state of a font
+#: apps/font-book/src/draw.rs
+msgid "Disabled"
+msgstr "비활성화됨"
+
+#: apps/font-book/src/draw.rs
+msgid "{count} style"
+msgid_plural "{count} styles"
+msgstr[0] "스타일 {count}개"
+
+#: apps/font-book/src/draw.rs
+msgid "Emoji"
+msgstr "이모티콘"
+
+#. A font whose weight and so on can be changed freely
+#: apps/font-book/src/draw.rs
+msgid "variable"
+msgstr "가변"
+
+#: apps/font-book/src/draw.rs
+msgid "disabled in all apps"
+msgstr "모든 앱에서 비활성화됨"
+
+#: apps/font-book/src/draw.rs
+msgid "This font is installed"
+msgstr "이 글꼴은 설치되어 있습니다"
+
+#: apps/font-book/src/draw.rs
+msgid "This font isn’t installed"
+msgstr "이 글꼴은 설치되어 있지 않습니다"
+
+#: apps/font-book/src/draw.rs
+msgid "Installing…"
+msgstr "설치 중…"
+
+#: apps/font-book/src/draw.rs
+msgid "Install {count} File"
+msgid_plural "Install {count} Files"
+msgstr[0] "파일 {count}개 설치"
+
+#: apps/font-book/src/draw.rs
+msgid "No Fonts"
+msgstr "글꼴 없음"
+
+#: apps/font-book/src/draw.rs
+msgid "Select a font to preview it"
+msgstr "미리 보려면 글꼴을 선택하세요"
+
+#: apps/font-book/src/draw.rs
+msgid "Digits and punctuation"
+msgstr "숫자 및 문장 부호"
+
+#: apps/font-book/src/draw.rs
+msgid "Sizes"
+msgstr "크기"
+
+#: apps/font-book/src/draw.rs
+msgid "Styles"
+msgstr "스타일"
+
+#: apps/font-book/src/draw.rs
+msgid "Default sample"
+msgstr "기본 예시"
+
+#: apps/font-book/src/draw.rs
+msgid "Search by name, code or character"
+msgstr "이름, 코드 또는 문자로 검색"
+
+#: apps/font-book/src/draw.rs
+msgid "Loading characters…"
+msgstr "문자 로드 중…"
+
+#: apps/font-book/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "문자 {count}개"
+
+#: apps/font-book/src/draw.rs
+msgid "Unnamed character"
+msgstr "이름 없는 문자"
+
+#: apps/font-book/src/draw.rs
+msgid "Glyphs"
+msgstr "글리프"
+
+#: apps/font-book/src/draw.rs
+msgid "Undo Move to Trash"
+msgstr "휴지통으로 이동 실행 취소"
+
+#: apps/font-book/src/draw.rs
+msgid "Redo Move to Trash"
+msgstr "휴지통으로 이동 다시 실행"
+
+#: apps/font-book/src/fonts.rs
+msgid "The fonts can’t be loaded"
+msgstr "글꼴을 로드할 수 없습니다"
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer"
+msgstr "디자이너"
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer website"
+msgstr "디자이너 웹 사이트"
+
+#: apps/font-book/src/fonts.rs
+msgid "Manufacturer"
+msgstr "제조업체"
+
+#: apps/font-book/src/fonts.rs
+msgid "Website"
+msgstr "웹 사이트"
+
+#: apps/font-book/src/fonts.rs
+msgid "Copyright"
+msgstr "저작권"
+
+#: apps/font-book/src/fonts.rs
+msgid "License"
+msgstr "라이선스"
+
+#: apps/font-book/src/fonts.rs
+msgid "License website"
+msgstr "라이선스 웹 사이트"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Latin"
+msgstr "라틴 문자"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Greek"
+msgstr "그리스 문자"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Cyrillic"
+msgstr "키릴 문자"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Armenian"
+msgstr "아르메니아 문자"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Hebrew"
+msgstr "히브리 문자"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Arabic"
+msgstr "아랍 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Syriac"
+msgstr "시리아 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Thaana"
+msgstr "타나 문자"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Devanagari"
+msgstr "데바나가리 문자"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Bengali"
+msgstr "벵골 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Gurmukhi"
+msgstr "구르무키 문자"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Gujarati"
+msgstr "구자라트 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Odia"
+msgstr "오디아 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Tamil"
+msgstr "타밀 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Telugu"
+msgstr "텔루구 문자"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Kannada"
+msgstr "칸나다 문자"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Malayalam"
+msgstr "말라얄람 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Sinhala"
+msgstr "싱할라 문자"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Thai"
+msgstr "태국 문자"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Lao"
+msgstr "라오 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Tibetan"
+msgstr "티베트 문자"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Burmese"
+msgstr "미얀마 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Georgian"
+msgstr "조지아 문자"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Ethiopic"
+msgstr "에티오피아 문자"
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Cherokee"
+msgstr "체로키 문자"
+
+#: apps/font-book/src/fonts.rs
+msgid "Khmer"
+msgstr "크메르 문자"
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Mongolian"
+msgstr "몽골 문자"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Japanese"
+msgstr "일본어"
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Korean"
+msgstr "한국어"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, simplified"
+msgstr "중국어(간체)"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, traditional"
+msgstr "중국어(번체)"
+
+#: apps/font-book/src/fonts.rs
+msgid "Yi"
+msgstr "이 문자"
+
+#: apps/font-book/src/texts.rs
+msgid "English: fox"
+msgstr "영어: 여우"
+
+#: apps/font-book/src/texts.rs
+msgid "English: sphinx"
+msgstr "영어: 스핑크스"
+
+#: apps/font-book/src/texts.rs
+msgid "English: jugs"
+msgstr "영어: 병"
+
+#: apps/font-book/src/texts.rs
+msgid "German: boxers"
+msgstr "독일어: 권투 선수"
+
+#: apps/font-book/src/texts.rs
+msgid "German: dwarf"
+msgstr "독일어: 난쟁이"
+
+#: apps/font-book/src/texts.rs
+msgid "French: whisky"
+msgstr "프랑스어: 위스키"
+
+#: apps/font-book/src/texts.rs
+msgid "French: kiwis"
+msgstr "프랑스어: 키위"
+
+#: apps/font-book/src/texts.rs
+msgid "Spanish"
+msgstr "스페인어"
+
+#: apps/font-book/src/texts.rs
+msgid "Portuguese"
+msgstr "포르투갈어"
+
+#: apps/font-book/src/texts.rs
+msgid "Italian"
+msgstr "이탈리아어"
+
+#: apps/font-book/src/texts.rs
+msgid "Dutch"
+msgstr "네덜란드어"
+
+#: apps/font-book/src/texts.rs
+msgid "Danish"
+msgstr "덴마크어"
+
+#: apps/font-book/src/texts.rs
+msgid "Swedish"
+msgstr "스웨덴어"
+
+#: apps/font-book/src/texts.rs
+msgid "Finnish"
+msgstr "핀란드어"
+
+#: apps/font-book/src/texts.rs
+msgid "Icelandic"
+msgstr "아이슬란드어"
+
+#. The language of Poland
+#: apps/font-book/src/texts.rs
+msgid "Polish"
+msgstr "폴란드어"
+
+#: apps/font-book/src/texts.rs
+msgid "Czech"
+msgstr "체코어"
+
+#: apps/font-book/src/texts.rs
+msgid "Slovak"
+msgstr "슬로바키아어"
+
+#: apps/font-book/src/texts.rs
+msgid "Hungarian"
+msgstr "헝가리어"
+
+#: apps/font-book/src/texts.rs
+msgid "Croatian"
+msgstr "크로아티아어"
+
+#: apps/font-book/src/texts.rs
+msgid "Turkish"
+msgstr "튀르키예어"
+
+#: apps/font-book/src/texts.rs
+msgid "Lithuanian"
+msgstr "리투아니아어"
+
+#: apps/font-book/src/texts.rs
+msgid "Esperanto"
+msgstr "에스페란토어"
+
+#: apps/font-book/src/texts.rs
+msgid "Russian"
+msgstr "러시아어"
+
+#: apps/font-book/src/texts.rs
+msgid "Ukrainian"
+msgstr "우크라이나어"
+
+#: apps/font-book/src/texts.rs
+msgid "Bulgarian"
+msgstr "불가리아어"
+
+#: apps/font-book/src/texts.rs
+msgid "Greek"
+msgstr "그리스 문자"
+
+#: apps/font-book/src/texts.rs
+msgid "Hebrew"
+msgstr "히브리 문자"
+
+#: apps/font-book/src/texts.rs
+msgid "Arabic"
+msgstr "아랍 문자"
+
+#: apps/font-book/src/texts.rs
+msgid "Hindi"
+msgstr "힌디어"
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "태국 문자"
+
+#: apps/font-book/src/texts.rs
+msgid "Japanese"
+msgstr "일본어"
+
+#: apps/font-book/src/texts.rs
+msgid "Korean"
+msgstr "한국어"
+
+#~ msgid "View"
+#~ msgstr "보기"

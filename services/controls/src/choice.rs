@@ -42,7 +42,7 @@ impl Form {
             _ => "",
         };
         let look = format!(
-            "flex-row items-center gap-group {} max-w-full pl-field pr-[5px] skin-select {state} {} {more}",
+            "flex-row items-center gap-group {} max-w-full ps-field pe-[5px] skin-select {state} {} {more}",
             control_height(self.get("size")),
             self.ring(),
         );

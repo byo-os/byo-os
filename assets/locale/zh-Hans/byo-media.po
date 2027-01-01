@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "播放列表"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "媒体"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "不支持此版本的 libmpv：{error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "无法启动 libmpv。"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "此版本的 libmpv 无法绘制到内存中。"
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "轨道 {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "这不是文件或有效的地址。"
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "无法播放此文件：{error}"

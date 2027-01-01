@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "También: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Apodo"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Empresa"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Departamento"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Cargo"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "Cumpleaños: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "El cumpleaños debe tener el formato 1985-04-12 o --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Esta imagen es demasiado grande."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "Este archivo no es una imagen compatible."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Contactos"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "El contacto no existe."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "Este contacto no tiene foto."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "No se ha podido leer la foto."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "No hay ninguna libreta de direcciones que se pueda cambiar."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Selecciona al menos dos contactos para fusionarlos."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "El grupo no existe."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "El archivo no existe."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "La libreta de direcciones no existe."

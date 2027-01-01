@@ -1,0 +1,2534 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/config-editor/src/domain.rs
+msgid "Enter a name"
+msgstr "输入名称"
+
+#: apps/config-editor/src/domain.rs
+msgid "Names can’t contain line breaks"
+msgstr "名称不能包含换行符"
+
+#: apps/config-editor/src/domain.rs
+msgid "Names can only contain a–z, 0–9, -, _ and ."
+msgstr "名称只能包含 a–z、0–9、-、_ 和 ."
+
+#. Adds a value that is text
+#: apps/config-editor/src/draw.rs
+msgid "Text…"
+msgstr "文本…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Number…"
+msgstr "数字…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Boolean…"
+msgstr "布尔值…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Date…"
+msgstr "日期…"
+
+#: apps/config-editor/src/draw.rs
+msgid "List…"
+msgstr "列表…"
+
+#. Adds a kind of value: names with values
+#: apps/config-editor/src/draw.rs
+msgid "Table…"
+msgstr "表…"
+
+#: apps/config-editor/src/draw.rs
+msgid "New Domain…"
+msgstr "新建域…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Open in Text Editor"
+msgstr "在文本编辑器中打开"
+
+#: apps/config-editor/src/draw.rs
+msgid "Edit Value…"
+msgstr "编辑值…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Remove or Reset"
+msgstr "移除或还原"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy Value"
+msgstr "复制值"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy Path"
+msgstr "复制路径"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy as Command"
+msgstr "复制为命令"
+
+#: apps/config-editor/src/draw.rs
+msgid "Restore Defaults for Domain"
+msgstr "恢复域的默认设置"
+
+#. A button that goes to the folder above
+#: apps/config-editor/src/draw.rs
+msgid "Up"
+msgstr "上一级"
+
+#: apps/config-editor/src/draw.rs
+msgid "Go to Address…"
+msgstr "前往地址…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Show Only Changed Settings"
+msgstr "仅显示更改过的设置"
+
+#: apps/config-editor/src/draw.rs
+msgid "Example: appearance.accent"
+msgstr "示例：appearance.accent"
+
+#: apps/config-editor/src/draw.rs
+msgid "Undo and Redo"
+msgstr "撤销和重做"
+
+#. A key is the name of a setting in a file
+#: apps/config-editor/src/draw.rs
+#: apps/config-editor/src/sheet.rs
+msgid "New Key"
+msgstr "新建键"
+
+#: apps/config-editor/src/draw.rs
+msgid "Show {count} Result"
+msgid_plural "Show {count} Results"
+msgstr[0] "显示 {count} 个结果"
+
+#: apps/config-editor/src/draw.rs
+msgid "This file contains an error. The previous settings are used until it’s corrected."
+msgstr "此文件包含错误。在更正之前会使用之前的设置。"
+
+#: apps/config-editor/src/draw.rs
+msgid "Open File"
+msgstr "打开文件"
+
+#: apps/config-editor/src/draw.rs
+msgid "Settings aren’t available because byo-settings isn’t running."
+msgstr "设置不可用，因为 byo-settings 未运行。"
+
+#: apps/config-editor/src/draw.rs
+msgid "No changed settings"
+msgstr "没有更改过的设置"
+
+#: apps/config-editor/src/draw.rs
+msgid "No keys"
+msgstr "无键"
+
+#. Column with the values of settings
+#: apps/config-editor/src/draw.rs
+msgid "Data"
+msgstr "数据"
+
+#: apps/config-editor/src/draw.rs
+msgid "Restore Default"
+msgstr "恢复默认值"
+
+#: apps/config-editor/src/draw.rs
+msgid "Settings of another app"
+msgstr "其他应用的设置"
+
+#: apps/config-editor/src/draw.rs
+msgid "No changes"
+msgstr "无更改"
+
+#: apps/config-editor/src/draw.rs
+msgid "No default"
+msgstr "无默认值"
+
+#. A default value, as in “Default: empty”
+#: apps/config-editor/src/draw.rs
+msgctxt "value"
+msgid "empty"
+msgstr "空"
+
+#. “global” is the name of a domain and stays as it is
+#: apps/config-editor/src/draw.rs
+msgid "Default: {value}, from “global”"
+msgstr "默认：{value}，来自“global”"
+
+#: apps/config-editor/src/draw.rs
+msgid "Default: {value}"
+msgstr "默认：{value}"
+
+#. “global” is the name of a domain and stays as it is
+#: apps/config-editor/src/draw.rs
+msgid "Default value, from “global”"
+msgstr "默认值，来自“global”"
+
+#: apps/config-editor/src/draw.rs
+msgid "Default value"
+msgstr "默认值"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} 个结果"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} key, {changed, number} changed"
+msgid_plural "{count} keys, {changed, number} changed"
+msgstr[0] "{count} 个键，{changed, number} 个已更改"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} folder, {changed, number} changed"
+msgid_plural "{count} folders, {changed, number} changed"
+msgstr[0] "{count} 个文件夹，{changed, number} 个已更改"
+
+#: apps/config-editor/src/draw.rs
+msgid "Only changed settings are shown"
+msgstr "仅显示更改过的设置"
+
+#: apps/config-editor/src/known.rs
+msgid "Agents"
+msgstr "智能体"
+
+#: apps/config-editor/src/known.rs
+msgid "Colors, sizes and icons"
+msgstr "颜色、大小和图标"
+
+#: apps/config-editor/src/known.rs
+msgid "Audio Recorder"
+msgstr "录音机"
+
+#: apps/config-editor/src/known.rs
+msgid "Backups"
+msgstr "备份"
+
+#: apps/config-editor/src/known.rs
+msgid "Browser"
+msgstr "浏览器"
+
+#: apps/config-editor/src/known.rs
+msgid "Calendars"
+msgstr "日历"
+
+#: apps/config-editor/src/known.rs
+msgid "Camera"
+msgstr "相机"
+
+#: apps/config-editor/src/known.rs
+msgid "Screenshots and screen recordings"
+msgstr "截图和录屏"
+
+#: apps/config-editor/src/known.rs
+msgid "Clipboard history"
+msgstr "剪贴板历史记录"
+
+#: apps/config-editor/src/known.rs
+msgid "Color Meter"
+msgstr "取色器"
+
+#: apps/config-editor/src/known.rs
+msgid "Command palette"
+msgstr "命令面板"
+
+#: apps/config-editor/src/known.rs
+msgid "Contacts"
+msgstr "联系人"
+
+#: apps/config-editor/src/known.rs
+msgid "Containers"
+msgstr "容器"
+
+#: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "游戏控制器"
+
+#: apps/config-editor/src/known.rs
+msgid "Wallpaper and files on the desktop"
+msgstr "壁纸和桌面上的文件"
+
+#: apps/config-editor/src/known.rs
+msgid "Keyboard and pointer of other devices"
+msgstr "其他设备的键盘和指针"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictation"
+msgstr "听写"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictionary"
+msgstr "词典"
+
+#: apps/config-editor/src/known.rs
+msgid "Disk Usage"
+msgstr "磁盘用量"
+
+#: apps/config-editor/src/known.rs
+msgid "Display scale"
+msgstr "显示器缩放"
+
+#: apps/config-editor/src/known.rs
+msgid "Dock"
+msgstr "程序坞"
+
+#: apps/config-editor/src/known.rs
+msgid "Text files"
+msgstr "文本文件"
+
+#: apps/config-editor/src/known.rs
+msgid "Fonts"
+msgstr "字体"
+
+#: apps/config-editor/src/known.rs
+msgid "Fallback for all domains"
+msgstr "所有域的后备设置"
+
+#: apps/config-editor/src/known.rs
+msgid "Home screen of a phone"
+msgstr "手机的主屏幕"
+
+#: apps/config-editor/src/known.rs
+msgid "Input methods"
+msgstr "输入法"
+
+#: apps/config-editor/src/known.rs
+msgid "On-screen keyboard"
+msgstr "屏幕键盘"
+
+#: apps/config-editor/src/known.rs
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu with all apps"
+msgstr "包含所有应用的菜单"
+
+#. What is shown while the screen is locked. A noun
+#: apps/config-editor/src/known.rs
+msgid "Lock screen"
+msgstr "锁定屏幕"
+
+#: apps/config-editor/src/known.rs
+msgid "Virtual Machines"
+msgstr "虚拟机"
+
+#: apps/config-editor/src/known.rs
+msgid "Mail"
+msgstr "邮件"
+
+#: apps/config-editor/src/known.rs
+msgid "Maps"
+msgstr "地图"
+
+#: apps/config-editor/src/known.rs
+msgid "Minefield"
+msgstr "扫雷"
+
+#: apps/config-editor/src/known.rs
+msgid "Audio Mixer"
+msgstr "混音器"
+
+#: apps/config-editor/src/known.rs
+msgid "Notes"
+msgstr "备忘录"
+
+#: apps/config-editor/src/known.rs
+msgid "This app"
+msgstr "此应用"
+
+#: apps/config-editor/src/known.rs
+msgid "Paint"
+msgstr "画图"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu bar"
+msgstr "菜单栏"
+
+#: apps/config-editor/src/known.rs
+msgid "Passwords"
+msgstr "密码"
+
+#: apps/config-editor/src/known.rs
+msgid "Photos"
+msgstr "照片"
+
+#: apps/config-editor/src/known.rs
+msgid "Videos and music"
+msgstr "视频和音乐"
+
+#. The name of the app for feeds and books, not a person
+#: apps/config-editor/src/known.rs
+msgid "Reader"
+msgstr "阅读器"
+
+#: apps/config-editor/src/known.rs
+msgid "Formats of dates, times and units"
+msgstr "日期、时间和单位的格式"
+
+#: apps/config-editor/src/known.rs
+msgid "Reminders"
+msgstr "提醒事项"
+
+#: apps/config-editor/src/known.rs
+msgid "Remote Desktop"
+msgstr "远程桌面"
+
+#: apps/config-editor/src/known.rs
+msgid "Screen saver and sleep"
+msgstr "屏幕保护程序与睡眠"
+
+#: apps/config-editor/src/known.rs
+msgid "File search"
+msgstr "文件搜索"
+
+#. Settings of the menu Share, which sends files and links to apps and people
+#: apps/config-editor/src/known.rs
+msgid "Sharing"
+msgstr "共享"
+
+#: apps/config-editor/src/known.rs
+msgid "Shelf"
+msgstr "暂存架"
+
+#: apps/config-editor/src/known.rs
+msgid "Sidebars of apps"
+msgstr "应用的边栏"
+
+#: apps/config-editor/src/known.rs
+msgid "Solitaire"
+msgstr "纸牌"
+
+#: apps/config-editor/src/known.rs
+msgid "Spoken text"
+msgstr "朗读文本"
+
+#: apps/config-editor/src/known.rs
+msgid "Stocks"
+msgstr "股票"
+
+#: apps/config-editor/src/known.rs
+msgid "Task Manager"
+msgstr "任务管理器"
+
+#: apps/config-editor/src/known.rs
+msgid "Terminal"
+msgstr "终端"
+
+#: apps/config-editor/src/known.rs
+msgid "Text fields"
+msgstr "文本输入框"
+
+#: apps/config-editor/src/known.rs
+msgid "Shared between my devices"
+msgstr "我的设备之间共享"
+
+#: apps/config-editor/src/known.rs
+msgid "Customized toolbars"
+msgstr "自定义的工具栏"
+
+#: apps/config-editor/src/known.rs
+msgid "Torrents"
+msgstr "Torrent"
+
+#: apps/config-editor/src/known.rs
+msgid "Trackpad"
+msgstr "触控板"
+
+#: apps/config-editor/src/known.rs
+msgid "Video Editor"
+msgstr "视频编辑器"
+
+#: apps/config-editor/src/known.rs
+msgid "Images and PDFs"
+msgstr "图像和 PDF"
+
+#: apps/config-editor/src/known.rs
+msgid "Online wallpapers"
+msgstr "在线壁纸"
+
+#: apps/config-editor/src/known.rs
+msgid "Weather"
+msgstr "天气"
+
+#: apps/config-editor/src/known.rs
+msgid "Window frames and buttons"
+msgstr "窗口边框和按钮"
+
+#: apps/config-editor/src/known.rs
+msgid "Windows programs"
+msgstr "Windows 程序"
+
+#: apps/config-editor/src/known.rs
+msgid "Writing Tools"
+msgstr "写作工具"
+
+#: apps/config-editor/src/known.rs
+msgid "The agent for new sessions. If empty, the one from the last session."
+msgstr "新会话使用的智能体。如果为空，则使用上次会话的智能体。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for new sessions. If empty, the one from the last session."
+msgstr "新会话使用的文件夹。如果为空，则使用上次会话的文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the agent’s thoughts."
+msgstr "显示智能体的思考过程。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a notification when an agent is done or needs a response and its session isn’t visible."
+msgstr "当智能体完成或需要回应且其会话不可见时显示通知。"
+
+#: apps/config-editor/src/known.rs
+msgid "Dark or light appearance."
+msgstr "深色或浅色外观。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colors."
+msgstr "所选内容和重要控件的颜色，格式为 #rrggbb。“multicolor”表示使用蓝色，应用和图标保留各自的颜色。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let apps have their own accent colors. With “multicolor”, they do until you choose an accent color, and with “auto”, the theme decides about that."
+msgstr "允许应用使用自己的强调色。“multicolor”表示在你选择强调色之前允许；“auto”表示由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether icons in toolbars have their own colors or the accent color. With “auto”, they have the accent color if you choose one."
+msgstr "工具栏图标使用自己的颜色还是强调色。“auto”表示如果你选择了强调色，则使用强调色。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “high”, lines and text stand out more."
+msgstr "“high”表示线条和文本更加醒目。"
+
+#: apps/config-editor/src/known.rs
+msgid "Reduce animations to a minimum."
+msgstr "将动画减到最少。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
+msgstr "按桌面或手机的方式显示所有内容。“auto”表示取决于屏幕大小。"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale of all text, such as 1.2."
+msgstr "所有文本的缩放比例，例如 1.2。"
+
+#: apps/config-editor/src/known.rs
+msgid "The icons of apps, files and folders: the name of a folder in “icons” in the data folders."
+msgstr "应用、文件和文件夹的图标：数据文件夹内“icons”中的文件夹名称。"
+
+#: apps/config-editor/src/known.rs
+msgid "The shape of the tiles behind icons of apps. With “none”, there are no tiles. If empty, the theme decides."
+msgstr "应用图标后方底板的形状。“none”表示没有底板。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of these tiles, as #rrggbb. With “auto”, it fits the icon."
+msgstr "这些底板的颜色，格式为 #rrggbb。“auto”表示与图标相配。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether these tiles have light, shadows and edges. If empty, the theme decides."
+msgstr "这些底板是否具有光线、阴影和边缘。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The icons in toolbars, buttons and sidebars. With “NudgeMonochrome”, they have the color of the text."
+msgstr "工具栏、按钮和边栏中的图标。“NudgeMonochrome”表示使用文本的颜色。"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale of the pointer, up to 4."
+msgstr "指针的缩放比例，最大为 4。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of the pointer, as #rrggbb. If empty, it’s black."
+msgstr "指针的颜色，格式为 #rrggbb。如果为空，则为黑色。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “off”, shaking the pointer doesn’t make it larger."
+msgstr "“off”表示晃动指针时不会将其放大。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “system”, the pointers of the system’s theme are used."
+msgstr "“system”表示使用系统主题的指针。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "“off”表示文字由完整像素构成。“subpixel”表示使用 LCD 的红、绿、蓝子像素，前提是没有内容由 GPU 绘制。数字（例如“18”）表示从该像素大小起，文字变为平滑。"
+
+#: apps/config-editor/src/known.rs
+msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
+msgstr "主题：数据文件夹内“byo-os/themes”中的文件名称。如果为空，则使用默认外观。"
+
+#: apps/config-editor/src/known.rs
+msgid "The accent color of the theme, such as “lake”. If empty, its first one."
+msgstr "主题的强调色，例如“lake”。如果为空，则使用其第一种颜色。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Classic, or its own colors, such as “face=#d5ccbb title=#008080”. If empty, its first one."
+msgstr "主题 Redmond Classic 的配色方案，或自定义颜色，例如“face=#d5ccbb title=#008080”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "主题 Cupertino Classic 的配色方案，或自定义颜色，例如“face=#e4dccc”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "主题 Redmond Vintage 的配色方案，或自定义颜色，例如“face=#e4dccc”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "主题 Cupertino Vintage 的配色方案，或自定义颜色，例如“face=#e4dccc”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "主题 Mountain View Classic 的配色方案，或自定义颜色，例如“face=#e4dccc”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Studio, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "主题 Mountain View Studio 的配色方案，或自定义颜色，例如“face=#e4dccc”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Workstation Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "主题 Workstation Classic 的配色方案，或自定义颜色，例如“face=#e4dccc”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redwood Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "主题 Redwood Classic 的配色方案，或自定义颜色，例如“face=#c8c8c8”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Menlo Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "主题 Menlo Classic 的配色方案，或自定义颜色，例如“face=#c8c8c8”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Ceramic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "主题 Ceramic 的配色方案，或自定义颜色，例如“face=#c8c8c8”。如果为空，则使用其第一个方案。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, every window has a title bar above its toolbar. If empty, the theme decides."
+msgstr "“always”表示每个窗口的工具栏上方都有标题栏。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “labels”, buttons in toolbars have their names below them. If empty, the theme decides."
+msgstr "“labels”表示工具栏按钮的下方显示名称。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the window buttons. If empty, the theme decides."
+msgstr "窗口按钮的位置。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The shape of title bars, if the window buttons aren’t dots. With “wide”, they cover the window frame, and with “tab”, they’re only as wide as the title. If empty, the theme decides."
+msgstr "窗口按钮不是圆点时标题栏的形状。“wide”表示覆盖窗口边框，“tab”表示仅与标题同宽。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "How far titles stick out of title bars with “bubble”, up to 10 pixels. If empty, the theme decides."
+msgstr "使用“bubble”时标题突出标题栏的距离，最大为 10 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of app menus: at the top of the screen, in each window, or in a floating panel. If empty, the theme decides."
+msgstr "应用菜单的位置：屏幕顶部、每个窗口中或浮动面板中。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “button”, app menus are behind a button. If empty, the theme decides."
+msgstr "“button”表示将应用菜单收在按钮中。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of menu bars in windows, from 18 to 40 pixels. If empty, the theme decides."
+msgstr "窗口中菜单栏的高度，18 到 40 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the panel is as wide as the screen, only in its corners, or in the taskbar. If empty, the theme decides."
+msgstr "面板与屏幕同宽、仅位于角落，还是位于任务栏中。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the menu with all apps, unless “style” in “launcher” says something else. If empty, the theme decides."
+msgstr "包含所有应用的菜单的样式，除非“launcher”中的“style”另有指定。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The side of vertical scroll bars that are always visible. If empty, the theme decides."
+msgstr "始终可见的垂直滚动条所在的一侧。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of the window frame below the content, from 1 to 12 pixels. If empty, the theme decides."
+msgstr "内容下方窗口边框的高度，1 到 12 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the dock if it’s automatic. If empty, the theme decides."
+msgstr "程序坞位置设为自动时的位置。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the window title. If empty, the theme decides."
+msgstr "窗口标题的位置。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where search fields have a magnifying glass. If empty, the theme decides."
+msgstr "搜索栏中放大镜的位置。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the logo in the panel is light or dark. If empty, the theme decides."
+msgstr "面板中的标志为浅色还是深色。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the window buttons. If empty, the theme decides."
+msgstr "窗口按钮的样式。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The corners of window frames. If empty, the theme decides."
+msgstr "窗口边框的边角。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "How dialogs of a window appear: as sheets below its toolbar, as separate windows in front of it, or as boxes in the middle of the screen. If empty, the theme decides."
+msgstr "窗口对话框的显示方式：作为工具栏下方的表单、前方的单独窗口，或屏幕中央的方框。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "How windows open, close and are minimized. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."
+msgstr "窗口打开、关闭和最小化的方式。“outlines”表示轮廓在图标与窗口之间飞动，“title”表示标题栏在窗口与任务栏之间飞动。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
+msgstr "移动窗口或调整其大小时跟随指针的内容：窗口本身、轮廓，或与窗口边框同宽的轮廓。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
+msgstr "窗口大小按钮的作用：全屏、最大化或使窗口适合内容。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of title bars, from 16 to 48 pixels. If empty, the theme decides."
+msgstr "标题栏的高度，16 到 48 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of window buttons that aren’t dots, from 11 to 48 pixels. If empty, the theme decides."
+msgstr "非圆点窗口按钮的宽度，11 到 48 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The space between the buttons of windows, in pixels. Usually the theme says that."
+msgstr "窗口按钮之间的间距，以像素为单位。通常由主题指定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the button that closes windows, from 11 to 64 pixels, if it differs from the others. If empty, the theme decides."
+msgstr "窗口关闭按钮与其他按钮不同时的宽度，11 到 64 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of window buttons that aren’t dots, from 11 to 24 pixels. If empty, the theme decides."
+msgstr "非圆点窗口按钮的高度，11 到 24 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the window frame, from 1 to 8 pixels, if the window buttons aren’t dots. If empty, the theme decides."
+msgstr "窗口按钮不是圆点时窗口边框的宽度，1 到 8 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of the window frame above the title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "标题栏上方窗口边框的高度，1 到 8 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the frame around dialogs without a title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "无标题栏对话框的边框宽度，1 到 8 像素。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, scroll bars are always visible, next to the content. If empty, the theme decides."
+msgstr "“always”表示滚动条始终可见，并位于内容旁边。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you scroll past the end: content bounces (“on”), stretches, glows at the edge, or stops (“off”). If empty, the theme decides."
+msgstr "滚动超过末尾时的效果：内容回弹（“on”）、拉伸、边缘发光或停止（“off”）。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Arrows on scroll bars: one at each end, both at the same end, or both on the thumb. If empty, the theme decides."
+msgstr "滚动条上的箭头：两端各一个、同在一端，或同在滑块上。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, themes with pixel fonts also use them on high-resolution displays, with larger pixels. If empty, the theme decides."
+msgstr "“always”表示使用像素字体的主题在高分辨率显示器上也使用像素字体，且像素更大。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “plain”, menus are opaque. If empty, the theme decides."
+msgstr "“plain”表示菜单不透明。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, menus have space for check marks even if there are none. If empty, the theme decides."
+msgstr "“always”表示菜单始终为勾号留出空间，即使没有勾号。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of groups of settings: rows on a card, or a more compact group with an outline. If empty, the theme decides."
+msgstr "设置分组的样式：卡片上的行，或更紧凑的带轮廓分组。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
+msgstr "窗口和对话框中标签页的样式。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "What pop-up buttons open: a menu, or a list of the same width. If empty, the theme decides."
+msgstr "弹出式按钮打开的内容：菜单或同宽的列表。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of Back and Forward in toolbars: buttons like all others, or two round ones. If empty, the theme decides."
+msgstr "工具栏中“返回”和“前进”的样式：与其他按钮相同，或两个圆形按钮。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the buttons of steppers. If empty, the theme decides."
+msgstr "步进器按钮的位置。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
+msgstr "开关的外观。“radio”表示“开”和“关”单选按钮，“button”表示带指示灯的按钮。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the microphone. “default” is the input device of the system."
+msgstr "麦克风的 ID。“default”表示系统的输入设备。"
+
+#: apps/config-editor/src/known.rs
+msgid "The recording quality. “music” takes more space than “voice”."
+msgstr "录制质量。“music”比“voice”占用更多空间。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for recordings. If empty, they’re only available in the app."
+msgstr "录音的文件夹。如果为空，则仅在应用中可用。"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up by itself, as often as each location says."
+msgstr "按照各个位置设定的频率自动备份。"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up while the computer runs on battery."
+msgstr "电脑使用电池时进行备份。"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up over metered networks, such as those of a phone."
+msgstr "通过按流量计费的网络（例如手机网络）进行备份。"
+
+#: apps/config-editor/src/known.rs
+msgid "The fastest upload to other devices, in kilobytes per second. 0 means no limit."
+msgstr "上传到其他设备的最大速度，以 KB/s 为单位。0 表示不限制。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders that are backed up. If empty, the home folder."
+msgstr "要备份的文件夹。如果为空，则为个人文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "Files and folders in those that aren’t backed up."
+msgstr "上述文件夹中不备份的文件和文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "Other folders where backups can be kept."
+msgstr "可保存备份的其他文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "What new windows open with: a new tab, the tabs from the last time, or the start page."
+msgstr "新窗口打开的内容：新标签页、上次的标签页或起始页。"
+
+#: apps/config-editor/src/known.rs
+msgid "The address of the start page."
+msgstr "起始页的地址。"
+
+#: apps/config-editor/src/known.rs
+msgid "The default folder for downloads."
+msgstr "默认下载文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "The search engine of the address field."
+msgstr "地址栏的搜索引擎。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show search suggestions. What you type is sent to the search engine."
+msgstr "显示搜索建议。你键入的内容会发送给搜索引擎。"
+
+#: apps/config-editor/src/known.rs
+msgid "Block pop-up windows."
+msgstr "阻止弹出式窗口。"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow JavaScript. Many websites don’t work without it."
+msgstr "允许 JavaScript。许多网站没有它便无法运行。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether controls in webpages look like those of the desktop. This lets websites detect your theme."
+msgstr "网页中的控件是否与桌面控件外观一致。这会让网站检测到你的主题。"
+
+#: apps/config-editor/src/known.rs
+msgid "What going back or forward with two fingers looks like: the page moves, or an arrow comes from the edge."
+msgstr "双指返回或前进时的效果：页面移动，或从边缘出现箭头。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show tabs at the side of the window instead of at the top."
+msgstr "在窗口侧边而不是顶部显示标签页。"
+
+#: apps/config-editor/src/known.rs
+msgid "The first day of the week. “auto” follows the system language."
+msgstr "一周的第一天。“auto”表示跟随系统语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "The calendar for new events: the last one that was chosen."
+msgstr "新日程使用的日历：上次选择的日历。"
+
+#: apps/config-editor/src/known.rs
+msgid "The view when Calendar opens."
+msgstr "“日历”打开时的视图。"
+
+#: apps/config-editor/src/known.rs
+msgid "The default duration of new events, in minutes."
+msgstr "新日程的默认时长，以分钟为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "The default reminder for new events, in minutes before they start. “none” turns it off."
+msgstr "新日程的默认提醒，以开始前的分钟数表示。“none”表示关闭。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for photos and videos. If empty, it is “Camera” in Pictures."
+msgstr "照片和视频的文件夹。如果为空，则为“图片”中的“Camera”。"
+
+#: apps/config-editor/src/known.rs
+msgid "The largest resolution, in rows of pixels."
+msgstr "最大分辨率，以像素行数表示。"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the microphone for videos. “default” is the input device of the system, and “none” records no sound."
+msgstr "用于视频的麦克风 ID。“default”表示系统的输入设备，“none”表示不录制声音。"
+
+#: apps/config-editor/src/known.rs
+msgid "Mirror the preview, except for cameras on the back."
+msgstr "镜像预览，后置相机除外。"
+
+#: apps/config-editor/src/known.rs
+msgid "Save photos and videos mirrored if the preview is."
+msgstr "如果预览为镜像，则照片和视频也保存为镜像。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show lines that divide the picture into thirds."
+msgstr "显示将画面三等分的线条。"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the camera that was last used."
+msgstr "上次使用的相机 ID。"
+
+#: apps/config-editor/src/known.rs
+msgid "The delay before a photo or video, in seconds."
+msgstr "拍摄照片或视频前的延迟，以秒为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "The effect for photos and videos."
+msgstr "照片和视频的效果。"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn on the light next to the camera for photos and videos."
+msgstr "拍摄照片和视频时打开相机旁的灯。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where screenshots are saved. Can also be the path of a folder."
+msgstr "截图的保存位置。也可以是文件夹的路径。"
+
+#: apps/config-editor/src/known.rs
+msgid "The delay before a screenshot is taken, in seconds."
+msgstr "截图前的延迟，以秒为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the pointer in screenshots and recordings."
+msgstr "在截图和录屏中显示指针。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a floating thumbnail after each screenshot."
+msgstr "每次截图后显示浮动缩略图。"
+
+#: apps/config-editor/src/known.rs
+msgid "Include the shadow in screenshots of windows."
+msgstr "在窗口截图中包含阴影。"
+
+#: apps/config-editor/src/known.rs
+msgid "The microphone for screen recordings. Can also be the ID of one."
+msgstr "录屏使用的麦克风。也可以是麦克风的 ID。"
+
+#: apps/config-editor/src/known.rs
+msgid "Include computer audio in screen recordings."
+msgstr "在录屏中包含电脑音频。"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum frame rate of screen recordings, up to 60."
+msgstr "录屏的最大帧率，最高为 60。"
+
+#: apps/config-editor/src/known.rs
+msgid "The last mode that was chosen in the capture bar."
+msgstr "截取栏中上次选择的模式。"
+
+#: apps/config-editor/src/known.rs
+msgid "The last portion of the screen that was selected."
+msgstr "上次选择的屏幕部分。"
+
+#: apps/config-editor/src/known.rs
+msgid "Keep a history of copied items. Turning this off deletes the history."
+msgstr "保留复制项目的历史记录。关闭此选项会删除历史记录。"
+
+#: apps/config-editor/src/known.rs
+msgid "Pause the clipboard history. New items aren’t added."
+msgstr "暂停剪贴板历史记录。不会添加新项目。"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of items. Pinned items aren’t counted."
+msgstr "项目的最大数量。已固定的项目不计入。"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of days after which items are deleted. With 0, they’re kept forever."
+msgstr "项目在多少天后删除。0 表示永久保留。"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of an item, in megabytes. Larger ones aren’t kept."
+msgstr "项目的最大大小，以 MB 为单位。更大的项目不会保留。"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of the whole history, in megabytes."
+msgstr "整个历史记录的最大大小，以 MB 为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "Include images."
+msgstr "包含图像。"
+
+#: apps/config-editor/src/known.rs
+msgid "Save the history to disk, in files that aren’t encrypted. Otherwise, it’s deleted when you log out."
+msgstr "将历史记录保存到磁盘上未加密的文件中。否则会在你退出登录时删除。"
+
+#: apps/config-editor/src/known.rs
+msgid "Paste the chosen item immediately, instead of only copying it."
+msgstr "立即粘贴所选项目，而不是仅复制。"
+
+#: apps/config-editor/src/known.rs
+msgid "Share the clipboard with the system around it when BYO/OS runs in a window."
+msgstr "BYO/OS 在窗口中运行时，与宿主系统共享剪贴板。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcut that opens the history, such as Meta+Shift+V. If empty, the default one."
+msgstr "打开历史记录的键盘快捷键，例如 Meta+Shift+V。如果为空，则使用默认快捷键。"
+
+#: apps/config-editor/src/known.rs
+msgid "The app IDs of apps whose copied items aren’t kept, separated by spaces."
+msgstr "不保留其复制项目的应用的 ID，以空格分隔。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcuts that open the command palette, separated by spaces."
+msgstr "打开命令面板的键盘快捷键，以空格分隔。"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort contacts by last or first name."
+msgstr "按姓氏或名字对联系人排序。"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the address book for new contacts if no other one is open. If empty, the first one."
+msgstr "未打开其他通讯录时，新联系人使用的通讯录 ID。如果为空，则为第一个。"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the engine that Containers opens. If empty, the default engine."
+msgstr "“容器”打开的引擎的 ID。如果为空，则为默认引擎。"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of existing lines that are loaded when the logs of a container are opened."
+msgstr "打开容器日志时载入的现有行数。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show when each line of a log was written."
+msgstr "显示每行日志的写入时间。"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of the sampled area, in pixels. The color is its average."
+msgstr "取样区域的大小，以像素为单位。颜色为该区域的平均值。"
+
+#: apps/config-editor/src/known.rs
+msgid "The format of color values."
+msgstr "颜色值的格式。"
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "屏幕控制器何时显示。“auto”表示在未连接控制器时，在需要控制器的游戏中显示。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "屏幕控制器所在的位置。“auto”表示由游戏决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "屏幕控制器的大小，0.6 到 1.6。"
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "屏幕控制器的不透明度，0.2 到 1。"
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "按钮上显示的标识。“auto”表示与你的控制器上的一致。"
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "摇杆需要移动多远才会响应，0 到 0.5。"
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "互换确认按钮和返回按钮。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "在游戏之外使用控制器。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "控制器振动的强度，0 到 1。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "右摇杆滚动的速度。"
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "在并非为 BYO/OS 开发的应用中，控制器用作什么。“keys”表示键盘和鼠标。"
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "按钮改为执行的操作，每个控制器一行，例如“045e-028e app=org.example.Game south=east”。"
+
+#: apps/config-editor/src/known.rs
+msgid "The path of the wallpaper image."
+msgstr "壁纸图像的路径。"
+
+#: apps/config-editor/src/known.rs
+msgid "The path of the wallpaper image in Dark Mode."
+msgstr "深色模式下壁纸图像的路径。"
+
+#: apps/config-editor/src/known.rs
+msgid "How the wallpaper is scaled if its shape differs from that of the screen."
+msgstr "壁纸与屏幕形状不同时的缩放方式。"
+
+#: apps/config-editor/src/known.rs
+msgid "The background color around the wallpaper, as #rrggbb."
+msgstr "壁纸四周的背景颜色，格式为 #rrggbb。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show files on the desktop."
+msgstr "在桌面上显示文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "Group files on the desktop into stacks."
+msgstr "将桌面上的文件分组为叠放。"
+
+#: apps/config-editor/src/known.rs
+msgid "What stacks on the desktop are grouped by."
+msgstr "桌面叠放的分组依据。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that the desktop shows. If empty, the default one."
+msgstr "桌面显示的文件夹。如果为空，则为默认文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of icons on the desktop, in pixels. If empty, it is up to the theme."
+msgstr "桌面图标的大小，以像素为单位。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "What files on the desktop are sorted by."
+msgstr "桌面文件的排序依据。"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort files on the desktop in reverse order."
+msgstr "倒序排列桌面上的文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "The devices next to your displays, such as 'ID side=right of=display offset=0'."
+msgstr "显示器旁边的设备，例如 'ID side=right of=display offset=0'。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use one keyboard and pointer for all devices next to your displays."
+msgstr "使用一套键盘和指针控制显示器旁边的所有设备。"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow dictation to use the microphone."
+msgstr "允许听写使用麦克风。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that start and stop dictation. “Control*2” is pressing Control twice, and “none” turns it off."
+msgstr "开始和停止听写的按键。“Control*2”表示按两下 Control，“none”表示关闭。"
+
+#: apps/config-editor/src/known.rs
+msgid "The language that you speak, such as “de”. “auto” detects it for each sentence."
+msgstr "你说的语言，例如“de”。“auto”表示逐句检测。"
+
+#: apps/config-editor/src/known.rs
+msgid "What turns speech into text: Whisper, a model that writes while you speak, or an online service that hears what you say."
+msgstr "将语音转换为文本的方式：Whisper、在你说话时实时书写的模型，或能听到你说话内容的在线服务。"
+
+#: apps/config-editor/src/known.rs
+msgid "The speech model for Whisper. More accurate ones need a faster computer."
+msgstr "Whisper 使用的语音模型。更精准的模型需要速度更快的电脑。"
+
+#: apps/config-editor/src/known.rs
+msgid "The speech model for “live”. There are fast ones for English, German and Spanish."
+msgstr "“live”使用的语音模型。英语、德语和西班牙语有快速模型。"
+
+#: apps/config-editor/src/known.rs
+msgid "The server for “online”. It has to support the OpenAI transcription API."
+msgstr "“online”使用的服务器。它必须支持 OpenAI 转写 API。"
+
+#: apps/config-editor/src/known.rs
+msgid "The model that the server uses for “online”."
+msgstr "服务器用于“online”的模型。"
+
+#: apps/config-editor/src/known.rs
+msgid "The servers you’ve allowed to hear what you say. You’re asked before others do."
+msgstr "你已允许听取你说话内容的服务器。使用其他服务器前会询问你。"
+
+#: apps/config-editor/src/known.rs
+msgid "The order of dictionaries, by the names of their folders. Others come last."
+msgstr "词典的顺序，以其文件夹名称表示。其他词典排在最后。"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictionaries that aren’t used, by the names of their folders."
+msgstr "不使用的词典，以其文件夹名称表示。"
+
+#: apps/config-editor/src/known.rs
+msgid "Which sizes are shown: the space that files take on the disk, or their length."
+msgstr "显示哪种大小：文件在磁盘上占用的空间或其长度。"
+
+#: apps/config-editor/src/known.rs
+msgid "Include other volumes that are in a scanned folder."
+msgstr "包含所扫描文件夹中的其他卷。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the list, the map or both are shown."
+msgstr "显示列表、图还是两者。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much larger everything is than at the recommended scale of the display, from 0.5 to 3."
+msgstr "所有内容相对于显示器推荐缩放比例的放大倍数，0.5 到 3。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fractional scales are drawn. With “mixed”, only apps that draw themselves are scaled down from a whole scale. With “composited”, everything is."
+msgstr "非整数缩放的绘制方式。“mixed”表示仅将自行绘制的应用从整数比例缩小；“composited”表示缩小所有内容。"
+
+#: apps/config-editor/src/known.rs
+msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
+msgstr "绘制所有内容的方式：图形处理器或软件。“plain”没有透明效果，“direct”不进行合成，“simple”还会去掉动画和阴影。“auto”表示使用启动时检测到的方式。"
+
+#: apps/config-editor/src/known.rs
+msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
+msgstr "显示所有内容时使用的颜色数。也可以使用墨水列表，例如“inks:black,white,orange”。“auto”表示使用显示器支持的所有颜色。"
+
+#: apps/config-editor/src/known.rs
+msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
+msgstr "绘制的一个像素在每个方向上占显示器的多少个像素，从 1 到 4。设为 2 时，所有内容都以四分之一的像素绘制。"
+
+#: apps/config-editor/src/known.rs
+msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
+msgstr "高动态范围：在显示器支持时，以比白色更亮的方式显示相应的视频和图片。“auto”表示仅在有此类内容时才切换。"
+
+#: apps/config-editor/src/known.rs
+msgid "The position and scale of each display, and which one is the main display, such as “dp-1 x=0 y=0 scale=1.5 main”."
+msgstr "每台显示器的位置和缩放比例，以及哪台是主显示器，例如“dp-1 x=0 y=0 scale=1.5 main”。"
+
+#: apps/config-editor/src/known.rs
+msgid "A dock, a taskbar with a button for each window, or minimized windows as icons on the desktop. With “auto”, the theme decides."
+msgstr "程序坞、每个窗口都有按钮的任务栏，或将最小化的窗口作为桌面图标。“auto”表示由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The edge of the screen that the dock is on. Only a taskbar can be at the top. With “auto”, the theme decides."
+msgstr "程序坞所在的屏幕边缘。只有任务栏可以位于顶部。“auto”表示由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Hide the dock until the pointer moves to its edge of the screen."
+msgstr "隐藏程序坞，直到指针移到其所在的屏幕边缘。"
+
+#: apps/config-editor/src/known.rs
+msgid "Minimize windows into the icon of their app."
+msgstr "将窗口最小化到其应用的图标。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a background behind the icons in the dock."
+msgstr "在程序坞的图标后方显示背景。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show small pictures of an app’s windows while the pointer is over it."
+msgstr "指针停留在应用上时显示其窗口的小图。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the apps that are kept in the dock in the taskbar, too."
+msgstr "在任务栏中也显示保留在程序坞中的应用。"
+
+#: apps/config-editor/src/known.rs
+msgid "When windows of an app share a button in the taskbar. With “auto”, if there isn’t enough space for all."
+msgstr "应用的多个窗口何时共用任务栏中的一个按钮。“auto”表示空间不足以显示所有窗口时。"
+
+#: apps/config-editor/src/known.rs
+msgid "The apps that are kept in the dock, in order. If not set, a default selection."
+msgstr "保留在程序坞中的应用，按顺序排列。如果未设定，则为默认选择。"
+
+#: apps/config-editor/src/known.rs
+msgid "Wrap long lines."
+msgstr "长行自动换行。"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of plain text. If empty, the default font of the system."
+msgstr "纯文本的字体。如果为空，则为系统默认字体。"
+
+#: apps/config-editor/src/known.rs
+msgid "The font size of plain text, from 8 to 48."
+msgstr "纯文本的字号，8 到 48。"
+
+#: apps/config-editor/src/known.rs
+msgid "Open files in tabs instead of new windows."
+msgstr "在标签页而不是新窗口中打开文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "Recently opened files."
+msgstr "最近打开的文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "The view of new windows."
+msgstr "新窗口的视图。"
+
+#: apps/config-editor/src/known.rs
+msgid "What files are sorted by."
+msgstr "文件的排序依据。"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort files in reverse order. Empty means no."
+msgstr "倒序排列文件。空表示否。"
+
+#: apps/config-editor/src/known.rs
+msgid "The columns of lists in addition to the name, separated by spaces."
+msgstr "列表中除名称以外的列，以空格分隔。"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the list columns, in pixels."
+msgstr "列表各列的宽度，以像素为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of icons in the grid view, in pixels. If empty, it is up to the theme."
+msgstr "网格视图中图标的大小，以像素为单位。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the info panel for the selected file. Empty means no."
+msgstr "显示所选文件的信息面板。空表示否。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that new windows show. If empty, the home folder."
+msgstr "新窗口显示的文件夹。如果为空，则为个人文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you open an archive: it’s extracted, or its contents are shown."
+msgstr "打开压缩文件时的操作：解压缩或显示其内容。"
+
+#: apps/config-editor/src/known.rs
+msgid "What files are stacked by, such as “kind”. If empty, there are no stacks."
+msgstr "文件叠放的依据，例如“kind”。如果为空，则没有叠放。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fonts are shown."
+msgstr "字体的显示方式。"
+
+#: apps/config-editor/src/known.rs
+msgid "The sample text in the list."
+msgstr "列表中的示例文本。"
+
+#: apps/config-editor/src/known.rs
+msgid "The sample text in the grid."
+msgstr "网格中的示例文本。"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of samples in the grid, in pixels."
+msgstr "网格中示例的大小，以像素为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "The apps on the home screen, one line for each page. If not set, a default selection."
+msgstr "主屏幕上的应用，每页一行。如果未设定，则为默认选择。"
+
+#: apps/config-editor/src/known.rs
+msgid "How many of the apps kept in the dock are in the one of a phone."
+msgstr "手机程序坞中显示多少个保留在程序坞中的应用。"
+
+#: apps/config-editor/src/known.rs
+msgid "The input languages, such as “abc japanese”. The first one is the default."
+msgstr "输入语言，例如“abc japanese”。第一个为默认语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest Japanese words while typing."
+msgstr "键入时建议日语词语。"
+
+#: apps/config-editor/src/known.rs
+msgid "The space bar types a full-width space in Japanese."
+msgstr "空格键在日语中键入全角空格。"
+
+#: apps/config-editor/src/known.rs
+msgid "Press Shift alone to switch between Chinese and English."
+msgstr "单独按下 Shift 可在中文与英文之间切换。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use full-width punctuation in Chinese."
+msgstr "在中文中使用全角标点。"
+
+#: apps/config-editor/src/known.rs
+msgid "Fuzzy Pinyin: treat similar sounds as the same, such as z and zh."
+msgstr "模糊音：将相近的读音视为相同，例如 z 和 zh。"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest words that you chose before first."
+msgstr "优先建议你之前选择过的词语。"
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
+msgstr "屏幕键盘何时显示。“auto”表示在手机上显示；在其他设备上，触摸文本输入框时显示。“pinned”表示始终显示。"
+
+#: apps/config-editor/src/known.rs
+msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
+msgstr "布局，例如“en de”。“auto”表示跟随键盘和系统语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "How high the keys are."
+msgstr "按键的高度。"
+
+#: apps/config-editor/src/known.rs
+msgid "Start sentences with a capital letter."
+msgstr "句首使用大写字母。"
+
+#: apps/config-editor/src/known.rs
+msgid "Insert a full stop when you press the space bar twice."
+msgstr "按两下空格键时插入句点。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the letter above your finger while you press a key."
+msgstr "按下按键时在手指上方显示字母。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show words above the keys while you type."
+msgstr "键入时在按键上方显示词语。"
+
+#: apps/config-editor/src/known.rs
+msgid "Correct words when you press the space bar."
+msgstr "按下空格键时更正词语。"
+
+#: apps/config-editor/src/known.rs
+msgid "Learn words that you type. They stay on this device."
+msgstr "学习你键入的词语。这些词语会保留在此设备上。"
+
+#: apps/config-editor/src/known.rs
+msgid "Words that are never suggested, one in each line."
+msgstr "从不建议的词语，每行一个。"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest emoji for words."
+msgstr "为词语建议表情符号。"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest words in all languages that there are layouts for."
+msgstr "使用已有键盘布局的所有语言建议词语。"
+
+#: apps/config-editor/src/known.rs
+msgid "Write words by sliding from letter to letter."
+msgstr "在字母间滑动来输入词语。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use typographic quotes and dashes."
+msgstr "使用排版引号和破折号。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show digits above the letters."
+msgstr "在字母上方显示数字。"
+
+#: apps/config-editor/src/known.rs
+msgid "When there are keys such as Control. “auto” is in terminals and code editors."
+msgstr "何时显示 Control 等按键。“auto”表示在终端和代码编辑器中显示。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show arrow keys below the letters."
+msgstr "在字母下方显示方向键。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
+msgstr "数字键盘的顶行是像手机一样的 1 2 3，还是 7 8 9。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a key for dictation, if it’s turned on."
+msgstr "显示听写键（如果听写已打开）。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a key for Writing Tools."
+msgstr "显示写作工具键。"
+
+#: apps/config-editor/src/known.rs
+msgid "Have a page that moves the pointer, as a trackpad does."
+msgstr "提供一个像触控板一样移动指针的页面。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show stickers next to emoji, if there are any."
+msgstr "在表情符号旁显示贴纸（如果有）。"
+
+#: apps/config-editor/src/known.rs
+msgid "The layouts that have 9 large keys, such as “en japanese”."
+msgstr "使用 9 个大按键的布局，例如“en japanese”。"
+
+#: apps/config-editor/src/known.rs
+msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
+msgstr "九宫格的输入方式：由词典查找词语，或反复按键直到出现正确的字母。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the keyboard is."
+msgstr "键盘所在的位置。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
+msgstr "手机横屏时键盘所在的位置。“left”和“right”表示位于其他内容旁边。"
+
+#: apps/config-editor/src/known.rs
+msgid "Vibrate when you press a key."
+msgstr "按下按键时振动。"
+
+#: apps/config-editor/src/known.rs
+msgid "Play a click when you press a key."
+msgstr "按下按键时播放按键音。"
+
+#: apps/config-editor/src/known.rs
+msgid "Additional keys on large screens, as on a computer keyboard."
+msgstr "大屏幕上的额外按键，如同电脑键盘。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a computer keyboard in a panel on a desktop."
+msgstr "在桌面上以面板形式显示电脑键盘。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where that panel is. “screen” fills all of one."
+msgstr "该面板所在的位置。“screen”表示填满整个屏幕。"
+
+#: apps/config-editor/src/known.rs
+msgid "Additional keys of the panel."
+msgstr "面板的额外按键。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a trackpad below the keys of the panel."
+msgstr "在面板的按键下方显示触控板。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show F1 to F12 and Escape in the panel."
+msgstr "在面板中显示 F1 到 F12 和 Esc 键。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
+msgstr "使用 Tab 键在所有控件之间移动。默认情况下，“pc”风格为打开，“mac”风格为关闭。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of keyboard shortcuts. With “mac”, Command does what Control does with “pc”."
+msgstr "键盘快捷键的风格。“mac”表示 Command 的作用与“pc”中的 Control 相同。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of keyboard shortcuts in text fields."
+msgstr "文本输入框中键盘快捷键的风格。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the pinned apps on the desktop instead of files."
+msgstr "在桌面上显示固定的应用而不是文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "The pinned apps, with a line for each page. Folders look like “Games:a,b”. By default, a selection of the installed apps."
+msgstr "固定的应用，每页一行。文件夹的格式类似“Games:a,b”。默认为已安装应用中的一部分。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the menu. With “auto”, the theme decides."
+msgstr "菜单的样式。“auto”表示由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether all apps are shown as icons or as a list."
+msgstr "以图标还是列表形式显示所有应用。"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock the screen after this many minutes of inactivity. With 0, it’s never locked automatically."
+msgstr "闲置多少分钟后锁定屏幕。0 表示不会自动锁定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys on the lock screen of a phone. It’s the last ones that you used."
+msgstr "手机锁定屏幕上的按键。为你上次使用的按键。"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock the screen before the computer goes to sleep."
+msgstr "电脑进入睡眠之前锁定屏幕。"
+
+#: apps/config-editor/src/known.rs
+msgid "The warning about changing settings here has been shown."
+msgstr "已显示有关在此处更改设置的警告。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with the virtual machines. If empty, ~/.local/share/byo-os/machines."
+msgstr "虚拟机的文件夹。如果为空，则为 ~/.local/share/byo-os/machines。"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens to running virtual machines when the window is closed."
+msgstr "窗口关闭时如何处理正在运行的虚拟机。"
+
+#: apps/config-editor/src/known.rs
+msgid "Which key virtual machines get for ⌘."
+msgstr "按下 ⌘ 时虚拟机收到的按键。"
+
+#: apps/config-editor/src/known.rs
+msgid "How often to check for new mail, in minutes, if a server doesn’t announce it."
+msgstr "服务器不主动通知时检查新邮件的间隔，以分钟为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "How long sending a message can be undone, in seconds."
+msgstr "可撤销发送邮件的时长，以秒为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show notifications for new mail."
+msgstr "显示新邮件通知。"
+
+#: apps/config-editor/src/known.rs
+msgid "Group messages by conversation."
+msgstr "按对话将邮件分组。"
+
+#: apps/config-editor/src/known.rs
+msgid "Load remote images in messages. They let senders know that you’ve read a message."
+msgstr "载入邮件中的远程图像。这会让发件人知道你已阅读邮件。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show distances in kilometers or miles."
+msgstr "以公里或英里显示距离。"
+
+#: apps/config-editor/src/known.rs
+msgid "When the map is dark. “auto” follows the appearance of the system."
+msgstr "地图何时为深色。“auto”表示跟随系统外观。"
+
+#: apps/config-editor/src/known.rs
+msgid "What the scroll wheel does on the map."
+msgstr "滚轮在地图上的作用。"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of the map cache on disk, in megabytes."
+msgstr "磁盘上地图缓存的最大大小，以 MB 为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "The server for map tiles."
+msgstr "地图图块的服务器。"
+
+#: apps/config-editor/src/known.rs
+msgid "The attribution that has to be shown on the map."
+msgstr "必须在地图上显示的署名。"
+
+#: apps/config-editor/src/known.rs
+msgid "The highest zoom level of the map tiles."
+msgstr "地图图块的最大缩放级别。"
+
+#: apps/config-editor/src/known.rs
+msgid "The Nominatim server for searching places."
+msgstr "用于搜索地点的 Nominatim 服务器。"
+
+#: apps/config-editor/src/known.rs
+msgid "The OSRM server for directions."
+msgstr "用于规划路线的 OSRM 服务器。"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow question marks after flags."
+msgstr "允许在旗帜之后使用问号标记。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the game in color."
+msgstr "以彩色显示游戏。"
+
+#: apps/config-editor/src/known.rs
+msgid "The mode of Audio Mixer: a list of apps, or cables between them and devices."
+msgstr "混音器的模式：应用列表，或连接应用与设备的线缆。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show each channel in the switchboard."
+msgstr "在接线板中显示每个声道。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show how loud devices and apps are."
+msgstr "显示设备和应用的音量电平。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show how loud the input device is. This turns on the microphone while Audio Mixer is open."
+msgstr "显示输入设备的音量电平。混音器打开时会启用麦克风。"
+
+#: apps/config-editor/src/known.rs
+msgid "What notes are sorted by."
+msgstr "备忘录的排序依据。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for new notes if no other one is open."
+msgstr "未打开其他文件夹时，新备忘录所在的文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "The style that new notes start with: body text, a title or a heading."
+msgstr "新备忘录开头使用的样式：正文、标题或小标题。"
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth the edges of lines, shapes and text."
+msgstr "使线条、形状和文本的边缘平滑。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show lines between pixels at 600% and above."
+msgstr "在 600% 及以上时显示像素之间的线条。"
+
+#: apps/config-editor/src/known.rs
+msgid "The quality of JPEG files, from 1 to 100."
+msgstr "JPEG 文件的质量，1 到 100。"
+
+#: apps/config-editor/src/known.rs
+msgid "Files that were open last."
+msgstr "上次打开的文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “color”, the logo in the menu bar is shown in color."
+msgstr "“color”表示以彩色显示菜单栏中的标志。"
+
+#: apps/config-editor/src/known.rs
+msgid "When the menu bar is hidden until the pointer moves to the top of the screen."
+msgstr "菜单栏何时隐藏，直到指针移到屏幕顶部。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the day of the week in the menu bar."
+msgstr "在菜单栏中显示星期。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the date in the menu bar."
+msgstr "在菜单栏中显示日期。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show seconds in the menu bar."
+msgstr "在菜单栏中显示秒。"
+
+#: apps/config-editor/src/known.rs
+msgid "Don’t show notifications unless they’re urgent. All others go to the list."
+msgstr "仅显示紧急通知。其他通知会进入列表。"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu bar icons that differ from the default: their names, followed by “=show”, “=needed” or “=hide”."
+msgstr "与默认设置不同的菜单栏图标：其名称后接“=show”“=needed”或“=hide”。"
+
+#: apps/config-editor/src/known.rs
+msgid "The names of the menu bar icons, from left to right. Icons that aren’t listed keep their default position."
+msgstr "菜单栏图标的名称，从左到右排列。未列出的图标保持默认位置。"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock vaults after this many minutes without use. With 0, they’re never locked automatically."
+msgstr "密码库在多少分钟未使用后锁定。0 表示不会自动锁定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The length of new passwords."
+msgstr "新密码的长度。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use symbols such as # in new passwords."
+msgstr "在新密码中使用 # 等符号。"
+
+#: apps/config-editor/src/known.rs
+msgid "Avoid characters that look alike in new passwords, such as 0 and O."
+msgstr "在新密码中避免使用外观相似的字符，例如 0 和 O。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders that are shown, one per line. If empty, the folder “Pictures”. New photos are imported into the first one."
+msgstr "显示的文件夹，每行一个。如果为空，则为“图片”文件夹。新照片会导入到第一个文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the newest or the oldest photos come first."
+msgstr "最新还是最早的照片排在前面。"
+
+#: apps/config-editor/src/known.rs
+msgid "How many seconds each photo of a slideshow is shown."
+msgstr "幻灯片放映中每张照片显示的秒数。"
+
+#: apps/config-editor/src/known.rs
+msgid "The subfolders for imported photos."
+msgstr "导入照片使用的子文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "Play the next file when one ends."
+msgstr "文件播放结束后播放下一个文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "Fit the window to the size of the video."
+msgstr "使窗口适合视频的大小。"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of articles and books. If empty, it’s that of the system."
+msgstr "文章和图书的字体。如果为空，则为系统字体。"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of text, from 12 to 40."
+msgstr "文本大小，12 到 40。"
+
+#: apps/config-editor/src/known.rs
+msgid "The space between lines."
+msgstr "行间距。"
+
+#: apps/config-editor/src/known.rs
+msgid "The colors of articles and books."
+msgstr "文章和图书的颜色。"
+
+#: apps/config-editor/src/known.rs
+msgid "Make all lines equally wide."
+msgstr "使所有行的宽度相同。"
+
+#: apps/config-editor/src/known.rs
+msgid "How often to check for new articles, in minutes. With 0, only when you ask."
+msgstr "检查新文章的间隔，以分钟为单位。0 表示仅在你要求时检查。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders at the side whose feeds are hidden, one per line."
+msgstr "侧边已隐藏订阅源的文件夹，每行一个。"
+
+#: apps/config-editor/src/known.rs
+msgid "Mark articles as read when they are scrolled past."
+msgstr "滚动经过文章时将其标记为已读。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show images in articles."
+msgstr "在文章中显示图像。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether books have pages or scroll."
+msgstr "图书以分页还是滚动方式显示。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with your books. If empty, it’s Books in your Documents folder."
+msgstr "图书的文件夹。如果为空，则为“文档”文件夹中的 Books。"
+
+#: apps/config-editor/src/known.rs
+msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
+msgstr "格式所依据的地区，例如“und_PT”或“de_DE”。“auto”表示跟随系统语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show 12 or 24 hours. “auto” follows the region."
+msgstr "以 12 或 24 小时制显示。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the day or the month comes first in dates. “auto” follows the region."
+msgstr "日期中日在前还是月在前。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "What dates with only numbers look like. “auto” follows the language."
+msgstr "仅含数字的日期的格式。“auto”表示跟随语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "The first day of the week. “auto” follows the region."
+msgstr "一周的第一天。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "What large numbers and decimals look like. “auto” follows the language."
+msgstr "较大数字和小数的格式。“auto”表示跟随语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "Which digits are used if the language has its own, such as Arabic or Hindi. “auto” follows the region."
+msgstr "语言有自己的数字（例如阿拉伯语或印地语）时使用哪种数字。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "The currency that is suggested, such as “EUR”. “auto” follows the region."
+msgstr "建议的货币，例如“EUR”。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
+msgstr "应用的语言，首选语言在前，例如“pt-BR en”。如果未设定，则为系统语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
+msgstr "以摄氏度或华氏度显示温度。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "Units for distances, speeds and so on. “auto” follows the region."
+msgstr "距离、速度等的单位。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "The list that the app opens with."
+msgstr "应用启动时打开的列表。"
+
+#: apps/config-editor/src/known.rs
+msgid "What reminders are sorted by."
+msgstr "提醒事项的排序依据。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show completed reminders."
+msgstr "显示已完成的提醒事项。"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the list for new reminders if no other one is open. If empty, the first one."
+msgstr "未打开其他列表时，新提醒事项所在列表的 ID。如果为空，则为第一个。"
+
+#: apps/config-editor/src/known.rs
+msgid "When to notify you about reminders with a date but no time, in minutes before that day begins. -540 is 9:00. “none” turns it off."
+msgstr "有日期但没有时间的提醒事项的通知时间，以当天开始前的分钟数表示。-540 为 9:00。“none”表示关闭。"
+
+#: apps/config-editor/src/known.rs
+msgid "Share the clipboard with the other computer while you use its screen."
+msgstr "使用另一台电脑的屏幕时与其共享剪贴板。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the last screen of each computer in the list."
+msgstr "在列表中显示每台电脑的上次画面。"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when another computer requests this screen: people are asked, or the request is declined."
+msgstr "另一台电脑请求此屏幕时的处理方式：询问用户或拒绝请求。"
+
+#: apps/config-editor/src/known.rs
+msgid "What the screen saver shows. “random” is another one each time."
+msgstr "屏幕保护程序显示的内容。“random”表示每次都不同。"
+
+#: apps/config-editor/src/known.rs
+msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
+msgstr "闲置这么多分钟后启动屏幕保护程序。设为 0 时，不会自动启动。"
+
+#: apps/config-editor/src/known.rs
+msgid "What the screen saver “Message” shows."
+msgstr "屏幕保护程序“留言”显示的内容。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
+msgstr "屏幕保护程序“图片”所用图像的文件夹。如果为空，则为你的图片文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
+msgstr "闲置这么多分钟后关闭显示器。设为 0 时，显示器保持打开。"
+
+#: apps/config-editor/src/known.rs
+msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
+msgstr "接通电源时，闲置这么多分钟后让电脑进入睡眠。设为 0 时，不会自动睡眠。"
+
+#: apps/config-editor/src/known.rs
+msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
+msgstr "使用电池时，闲置这么多分钟后让电脑进入睡眠。设为 0 时，不会自动睡眠。"
+
+#: apps/config-editor/src/known.rs
+msgid "Search the contents of files, not only their names."
+msgstr "搜索文件内容，而不仅是文件名称。"
+
+#: apps/config-editor/src/known.rs
+msgid "Also search files on your other devices while they’re online."
+msgstr "在其他设备在线时也搜索其中的文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "Folders that aren’t searched, such as “~/Backups”."
+msgstr "不搜索的文件夹，例如“~/Backups”。"
+
+#: apps/config-editor/src/known.rs
+msgid "Pause indexing. Searching still works with what is already indexed."
+msgstr "暂停索引。已建立索引的内容仍可搜索。"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps that aren’t searched, such as “mail:findable”."
+msgstr "不搜索的应用，例如“mail:findable”。"
+
+#: apps/config-editor/src/known.rs
+msgid "The order of the share targets."
+msgstr "共享目标的顺序。"
+
+#: apps/config-editor/src/known.rs
+msgid "Share targets that are hidden."
+msgstr "已隐藏的共享目标。"
+
+#: apps/config-editor/src/known.rs
+msgid "Share targets that are only shown because they were turned on."
+msgstr "仅因手动打开才显示的共享目标。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show recently used share targets first."
+msgstr "优先显示最近使用的共享目标。"
+
+#: apps/config-editor/src/known.rs
+msgid "When the shelf appears: when you drag something to the edge or shake it, whenever you drag, or never."
+msgstr "暂存架何时显示：将内容拖到边缘或晃动时、每次拖动时，或永不。"
+
+#: apps/config-editor/src/known.rs
+msgid "The side of the screen the shelf is on. With “auto”, it’s on the right unless the dock is there."
+msgstr "暂存架位于屏幕的哪一侧。“auto”表示位于右侧，除非程序坞在右侧。"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcut that shows or hides the empty shelf. If empty, there is none."
+msgstr "显示或隐藏空暂存架的键盘快捷键。如果为空，则没有快捷键。"
+
+#: apps/config-editor/src/known.rs
+msgid "Where apps show their sidebar on a phone: “tabs” or “pages”, and “org.example.App=tabs” for single apps."
+msgstr "手机上应用边栏的显示位置：“tabs”或“pages”；单个应用可使用“org.example.App=tabs”。"
+
+#: apps/config-editor/src/known.rs
+msgid "How many cards are dealt at once, 1 or 3."
+msgstr "一次翻开的牌数，1 或 3。"
+
+#: apps/config-editor/src/known.rs
+msgid "The scoring system."
+msgstr "计分方式。"
+
+#: apps/config-editor/src/known.rs
+msgid "Time affects the score."
+msgstr "时间影响得分。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “vegas” scoring, the score carries over to the next game."
+msgstr "使用“vegas”计分时，得分会累计到下一局。"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn over uncovered cards automatically."
+msgstr "自动翻开露出的牌。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the score and time below the cards."
+msgstr "在牌的下方显示得分和时间。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show only an outline while dragging cards."
+msgstr "拖动牌时仅显示轮廓。"
+
+#: apps/config-editor/src/known.rs
+msgid "The design on the back of the cards."
+msgstr "牌背面的图案。"
+
+#: apps/config-editor/src/known.rs
+msgid "The voice that reads text aloud, such as “say:Anna” or “piper:en_US-kristin”."
+msgstr "朗读文本的语音，例如“say:Anna”或“piper:en_US-kristin”。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast text is spoken, from 0.5 to 3."
+msgstr "朗读文本的速度，0.5 到 3。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the current words and controls while speaking."
+msgstr "朗读时显示当前词语和控制。"
+
+#: apps/config-editor/src/known.rs
+msgid "The currency for crypto prices, and the one that other currencies are compared with."
+msgstr "加密货币价格使用的货币，也是其他货币的比较基准。"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of rising prices. Falling prices have the other color."
+msgstr "上涨价格的颜色。下跌价格使用另一种颜色。"
+
+#: apps/config-editor/src/known.rs
+msgid "The time range of charts that was chosen last."
+msgstr "上次选择的图表时间范围。"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for share prices. With “ask”, you’re asked for permission first."
+msgstr "可查询股票价格的服务器。“ask”表示先征求你的许可。"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for exchange rates. With “ask”, you’re asked for permission first."
+msgstr "可查询汇率的服务器。“ask”表示先征求你的许可。"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for crypto prices. With “ask”, you’re asked for permission first."
+msgstr "可查询加密货币价格的服务器。“ask”表示先征求你的许可。"
+
+#: apps/config-editor/src/known.rs
+msgid "The tab that the app opens with."
+msgstr "应用启动时打开的标签页。"
+
+#: apps/config-editor/src/known.rs
+msgid "The update interval, in seconds."
+msgstr "更新间隔，以秒为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask before quitting an app or process."
+msgstr "退出应用或进程前询问。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show processes below the process that started them."
+msgstr "将进程显示在启动它的进程下方。"
+
+#: apps/config-editor/src/known.rs
+msgid "What lists are sorted by."
+msgstr "列表的排序依据。"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort lists from highest to lowest."
+msgstr "将列表从高到低排序。"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the columns, in pixels."
+msgstr "各列的宽度，以像素为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "What the energy list is sorted by."
+msgstr "能耗列表的排序依据。"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort the energy list from highest to lowest."
+msgstr "将能耗列表从高到低排序。"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the columns in the energy list, in pixels."
+msgstr "能耗列表各列的宽度，以像素为单位。"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of terminals. If empty, the default one."
+msgstr "终端的字体。如果为空，则为默认字体。"
+
+#: apps/config-editor/src/known.rs
+msgid "The font size of terminals, from 6 to 48."
+msgstr "终端的字号，6 到 48。"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of lines to scroll back, up to 10,000."
+msgstr "可回滚的行数，最多 10,000。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that new windows start in. If empty, the home folder."
+msgstr "新窗口的起始文件夹。如果为空，则为个人文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "The shell of new tabs, with arguments if needed. If empty, the default shell."
+msgstr "新标签页的 shell，可附带参数。如果为空，则为默认 shell。"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask before closing a tab or window with a running program."
+msgstr "关闭有程序正在运行的标签页或窗口前询问。"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages for checking spelling, such as “en_US de_DE”. “auto” follows the system languages."
+msgstr "检查拼写的语言，例如“en_US de_DE”。“auto”表示跟随系统语言。"
+
+#: apps/config-editor/src/known.rs
+msgid "Words that you’ve added to the dictionary."
+msgstr "你添加到词典的词。"
+
+#: apps/config-editor/src/known.rs
+msgid "Paste what was copied on your other devices, and the other way around."
+msgstr "粘贴在其他设备上复制的内容，反之亦然。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the notifications of this device on your other devices."
+msgstr "在其他设备上显示此设备的通知。"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps whose notifications stay on their own device, by name or ID, one per line."
+msgstr "通知仅留在本设备上的应用，以名称或 ID 表示，每行一个。"
+
+#: apps/config-editor/src/known.rs
+msgid "Control what plays on your other devices."
+msgstr "控制其他设备上正在播放的内容。"
+
+#: apps/config-editor/src/known.rs
+msgid "Offer what you’re doing to your other devices, and show what you’re doing there."
+msgstr "将你正在进行的操作提供给其他设备，并在此处显示你在其他设备上的操作。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the same settings and themes on all of your devices."
+msgstr "在所有设备上使用相同的设置和主题。"
+
+#: apps/config-editor/src/known.rs
+msgid "Print on printers of your other devices."
+msgstr "在其他设备的打印机上打印。"
+
+#: apps/config-editor/src/known.rs
+msgid "The items of this toolbar, in order. Items with a - in front were removed. If not set, the default toolbar of the app."
+msgstr "此工具栏的项目，按顺序排列。前面带有 - 的项目已移除。如果未设定，则为应用的默认工具栏。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for downloads. If empty, the default one."
+msgstr "下载文件夹。如果为空，则为默认文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "The download speed limit, in KB/s. With 0, there’s no limit."
+msgstr "下载速度限制，以 KB/s 为单位。0 表示不限制。"
+
+#: apps/config-editor/src/known.rs
+msgid "The upload speed limit, in KB/s. With 0, there’s no limit."
+msgstr "上传速度限制，以 KB/s 为单位。0 表示不限制。"
+
+#: apps/config-editor/src/known.rs
+msgid "The share ratio at which seeding stops. With 0, it never stops."
+msgstr "达到此分享率时停止做种。0 表示永不停止。"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of simultaneous downloads."
+msgstr "同时下载的最大数量。"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of torrents that are seeded at once."
+msgstr "同时做种的 Torrent 的最大数量。"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask the router to open a port for incoming connections."
+msgstr "请求路由器为传入连接打开端口。"
+
+#: apps/config-editor/src/known.rs
+msgid "Find peers without a tracker, too."
+msgstr "不通过 Tracker 也查找节点。"
+
+#: apps/config-editor/src/known.rs
+msgid "Require encrypted connections."
+msgstr "要求使用加密连接。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a notification when a download is complete."
+msgstr "下载完成时显示通知。"
+
+#: apps/config-editor/src/known.rs
+msgid "The preset that was chosen for the last export."
+msgstr "上次导出时选择的预设。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use hardware encoding, if the graphics card supports it."
+msgstr "如果显卡支持，则使用硬件编码。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the inspector for the selected clip."
+msgstr "显示所选片段的检查器。"
+
+#: apps/config-editor/src/known.rs
+msgid "Open files fitted to the window, or at their actual size."
+msgstr "以适合窗口的大小或实际大小打开文件。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show page thumbnails in the sidebar."
+msgstr "在边栏中显示页面缩略图。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a grid behind transparent images."
+msgstr "在透明图像后方显示网格。"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the device that is controlled."
+msgstr "受控设备的 ID。"
+
+#: apps/config-editor/src/known.rs
+msgid "The speed of the pointer."
+msgstr "指针的速度。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show keys below the trackpad."
+msgstr "在触控板下方显示按键。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "此设备用作触控板还是游戏控制器。"
+
+#: apps/config-editor/src/known.rs
+msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
+msgstr "在线壁纸的来源：我们从维基共享资源中挑选的图片、维基共享资源的全部图片、芝加哥艺术博物馆或大都会艺术博物馆。来源可以看到你的 IP 地址。"
+
+#: apps/config-editor/src/known.rs
+msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
+msgstr "在线壁纸的内容，例如“landscapes”。如果为空，则为来源的第一个主题。"
+
+#: apps/config-editor/src/known.rs
+msgid "How often the online wallpaper changes."
+msgstr "在线壁纸的更换频率。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use dark images in Dark Mode."
+msgstr "在深色模式下使用深色图像。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a different image on each display."
+msgstr "在每台显示器上显示不同的图像。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows your region."
+msgstr "以摄氏度或华氏度显示温度。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "The unit of wind speed: km/h, mph, m/s or knots. “auto” follows your region."
+msgstr "风速的单位：公里/时、英里/时、米/秒或节。“auto”表示跟随地区。"
+
+#: apps/config-editor/src/known.rs
+msgid "The source of forecasts."
+msgstr "预报的来源。"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for forecasts. With “ask”, you’re asked for permission first."
+msgstr "可查询预报的服务器。“ask”表示先征求你的许可。"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for places. With “ask”, you’re asked for permission first."
+msgstr "可查询地点的服务器。“ask”表示先征求你的许可。"
+
+#: apps/config-editor/src/known.rs
+msgid "The side that window buttons are on, unless “window-buttons” in “appearance” or the theme overrides it."
+msgstr "窗口按钮所在的一侧，除非“appearance”中的“window-buttons”或主题另有指定。"
+
+#: apps/config-editor/src/known.rs
+msgid "When windows in full screen have a gesture bar at the bottom: swipe up to show all windows, or sideways to switch workspaces. With “auto”, it appears once you use a touchscreen."
+msgstr "全屏窗口何时在底部显示手势栏：向上轻扫可显示所有窗口，左右轻扫可切换工作区。“auto”表示在你使用触控屏后显示。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether each display has its own workspaces, or all of them switch workspaces together."
+msgstr "每台显示器有各自的工作区，还是所有显示器一起切换工作区。"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps whose menus are next to each other or behind a button, if the theme leaves that open, such as byo-notes=bar byo-paint=button."
+msgstr "菜单并排显示或收在按钮中的应用（前提是主题未作规定），例如 byo-notes=bar byo-paint=button。"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "左上角的触发角：显示所有窗口、应用的窗口或桌面，启动屏幕保护程序，或关闭显示器。"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "右上角的触发角：显示所有窗口、应用的窗口或桌面，启动屏幕保护程序，或关闭显示器。"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "左下角的触发角：显示所有窗口、应用的窗口或桌面，启动屏幕保护程序，或关闭显示器。"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "右下角的触发角：显示所有窗口、应用的窗口或桌面，启动屏幕保护程序，或关闭显示器。"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders with Windows programs that should match the look of the desktop."
+msgstr "应与桌面外观一致的 Windows 程序所在的文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the system’s icons for folders, drives and other items in Windows programs, if they’re installed."
+msgstr "在 Windows 程序中，为文件夹、驱动器和其他项目使用已安装的系统图标。"
+
+#: apps/config-editor/src/known.rs
+msgid "Used in every domain where neither you nor the files of the system set this key."
+msgstr "在你和系统文件均未设定此键的所有域中使用。"
+
+#: apps/config-editor/src/known.rs
+msgid "What rewrites and translates text: “off”, “server”, or an engine or agent such as “engine:ollama” or “agent:claude”."
+msgstr "用于改写和翻译文本的工具：“off”“server”，或引擎或智能体，例如“engine:ollama”或“agent:claude”。"
+
+#: apps/config-editor/src/known.rs
+msgid "The model for Writing Tools. If empty, one that is on this computer, or the default one of the agent."
+msgstr "写作工具使用的模型。如果为空，则为这台电脑上的模型，或智能体的默认模型。"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the model thinks first, such as “low”. If empty, as little as possible."
+msgstr "模型预先思考的程度，例如“low”。如果为空，则尽可能少。"
+
+#: apps/config-editor/src/known.rs
+msgid "The address for the provider “server”, such as http://localhost:8080."
+msgstr "提供商“server”的地址，例如 http://localhost:8080."
+
+#: apps/config-editor/src/known.rs
+msgid "The providers you’ve allowed to receive text. You’re asked before others get any."
+msgstr "你已允许接收文本的提供商。其他提供商接收文本前会询问你。"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages to translate text into."
+msgstr "文本的目标翻译语言。"
+
+#: apps/config-editor/src/main.rs
+msgid "Config Editor"
+msgstr "配置编辑器"
+
+#: apps/config-editor/src/main.rs
+msgid "No app is installed that can open this type of file."
+msgstr "未安装可以打开此类文件的应用。"
+
+#: apps/config-editor/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "无法打开文件"
+
+#: apps/config-editor/src/main.rs
+msgid "A key with this name already exists"
+msgstr "已存在同名的键"
+
+#: apps/config-editor/src/main.rs
+msgid "The file is too large."
+msgstr "文件过大。"
+
+#: apps/config-editor/src/main.rs
+msgid "The file couldn’t be imported"
+msgstr "无法导入文件"
+
+#: apps/config-editor/src/main.rs
+msgid "Apps can’t be opened because byo-apps isn’t running."
+msgstr "无法打开应用，因为 byo-apps 未运行。"
+
+#: apps/config-editor/src/main.rs
+msgid "All files"
+msgstr "所有文件"
+
+#: apps/config-editor/src/main.rs
+msgid "Export “{domain}”"
+msgstr "导出“{domain}”"
+
+#: apps/config-editor/src/main.rs
+msgid "Import Settings"
+msgstr "导入设置"
+
+#: apps/config-editor/src/main.rs
+msgid "The settings couldn’t be exported"
+msgstr "无法导出设置"
+
+#. The verb, such as on a button
+#: apps/config-editor/src/sheet.rs
+msgid "Import"
+msgstr "导入"
+
+#. All settings of one app, not an internet domain
+#: apps/config-editor/src/sheet.rs
+#: apps/config-editor/src/tree.rs
+msgid "Domain"
+msgstr "域"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Changing settings here can cause problems"
+msgstr "在此处更改设置可能会导致问题"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Config Editor shows all settings of all apps, including those that aren’t meant to be changed by hand. If an app stops working, undo the change or remove the key."
+msgstr "“配置编辑器”会显示所有应用的全部设置，包括不应手动更改的设置。如果某个应用停止工作，请撤销更改或移除该键。"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New domain"
+msgstr "新建域"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Domains are usually named after the ID of an app, such as org.example.Notes. The domain is saved when you add its first key."
+msgstr "域通常以应用的 ID 命名，例如 org.example.Notes。添加第一个键时会保存该域。"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New text"
+msgstr "新建文本"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New number"
+msgstr "新建数字"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New boolean"
+msgstr "新建布尔值"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New date"
+msgstr "新建日期"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New list"
+msgstr "新建列表"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New table"
+msgstr "新建表"
+
+#. {place} is a domain and the tables in it, such as “dock › edge”
+#: apps/config-editor/src/sheet.rs
+msgid "In {place}"
+msgstr "在 {place} 中"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit text"
+msgstr "编辑文本"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit number"
+msgstr "编辑数字"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit boolean"
+msgstr "编辑布尔值"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit date"
+msgstr "编辑日期"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit list"
+msgstr "编辑列表"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit table"
+msgstr "编辑表"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Rename “{name}”"
+msgstr "重命名“{name}”"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Import settings"
+msgstr "导入设置"
+
+#: apps/config-editor/src/sheet.rs
+msgid "This domain already has settings. You can replace all of them, or add only the keys from the file."
+msgstr "此域已有设置。你可以替换全部设置，或仅添加文件中的键。"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Choose the domain that the settings are for."
+msgstr "选择这些设置所属的域。"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Decimal"
+msgstr "十进制"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Hexadecimal"
+msgstr "十六进制"
+
+#: apps/config-editor/src/sheet.rs
+msgid "To edit the contents of a table, open it in the list."
+msgstr "如需编辑表的内容，请在列表中打开该表。"
+
+#: apps/config-editor/src/sheet.rs
+msgid "12 or 1.5"
+msgstr "12 或 1.5"
+
+#: apps/config-editor/src/sheet.rs
+msgid "2026-12-24, 2026-12-24 18:00 or 18:00"
+msgstr "2026-12-24、2026-12-24 18:00 或 18:00"
+
+#: apps/config-editor/src/sheet.rs
+msgid "One item per line"
+msgstr "每行一个项目"
+
+#: apps/config-editor/src/sheet.rs
+msgid "[ … ], in TOML format"
+msgstr "[ … ]，采用 TOML 格式"
+
+#: apps/config-editor/src/tree.rs
+msgid "{count} domain"
+msgid_plural "{count} domains"
+msgstr[0] "{count} 个域"
+
+#: apps/config-editor/src/value.rs
+msgid "Text"
+msgstr "文本"
+
+#. A kind of value
+#: apps/config-editor/src/value.rs
+msgid "Number"
+msgstr "数字"
+
+#: apps/config-editor/src/value.rs
+msgid "Boolean"
+msgstr "布尔值"
+
+#. A kind of value in a file: names with values
+#: apps/config-editor/src/value.rs
+msgid "Table"
+msgstr "表"
+
+#: apps/config-editor/src/value.rs
+msgid "Path"
+msgstr "路径"
+
+#: apps/config-editor/src/value.rs
+msgid "“{text}” isn’t true or false"
+msgstr "“{text}”不是 true 或 false"
+
+#: apps/config-editor/src/value.rs
+msgid "“{line}” isn’t a number, but the other items are"
+msgstr "“{line}”不是数字，但其他项目是"
+
+#: apps/config-editor/src/value.rs
+msgid "Lists start with [ and end with ]"
+msgstr "列表以 [ 开头，以 ] 结尾"
+
+#: apps/config-editor/src/value.rs
+msgid "The value is incomplete"
+msgstr "值不完整"
+
+#: apps/config-editor/src/value.rs
+msgid "“{text}” isn’t a number"
+msgstr "“{text}”不是数字"
+
+#: apps/config-editor/src/value.rs
+msgid "{count} key"
+msgid_plural "{count} keys"
+msgstr[0] "{count} 个键"
+
+#~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
+#~ msgstr "屏幕键盘何时显示。“auto”表示在手机上显示；在其他设备上，触摸文本输入框时显示。"
+
+#~ msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
+#~ msgstr "在线壁纸的来源：维基共享资源、芝加哥艺术博物馆或大都会艺术博物馆。来源可以看到你的 IP 地址。"
+
+#~ msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "左上角的触发角：显示所有窗口、应用的窗口或桌面。"
+
+#~ msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "右上角的触发角：显示所有窗口、应用的窗口或桌面。"
+
+#~ msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "左下角的触发角：显示所有窗口、应用的窗口或桌面。"
+
+#~ msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "右下角的触发角：显示所有窗口、应用的窗口或桌面。"

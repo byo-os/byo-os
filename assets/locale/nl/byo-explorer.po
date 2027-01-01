@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "Open in nieuw tabblad"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "Comprimeer"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "Comprimeer als tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "Verwijder direct"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "Sluit alle vensters"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "Open gesloten tabblad opnieuw"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "Kopieer als pad"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "Verplaats onderdeel hierheen"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "Pictogrammen"
+
+#. Shows folders in a list that can be opened in place
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "Boomstructuur"
+
+#. A view of files with one column for each folder
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "Kolommen"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Vergroot pictogrammen"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Verklein pictogrammen"
+
+#. Shows files of the same kind as one pile
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "Stapels"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Toon verborgen bestanden"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "Omhoog"
+
+#. The folder with all files of a person
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "Thuismap"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "Ga naar map…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "Datum laatst geopend"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "Datum toegevoegd"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "Wijzigingsdatum"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "Aanmaakdatum"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "Tags"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "Programma"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "Dit is een bestand, geen map."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "Je hebt geen toestemming om dit te openen."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "Er is geen map met dit pad."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "Ga naar map"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "Geen enkele app kan dit bestand openen"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "Het bestand kan niet worden geopend"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} of {other}"
+
+#. The button that goes to the folder that was entered
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "Ga"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "Het bestand kan niet worden geopend omdat byo-apps niet actief is"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "Uitpakken"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "Toon inhoud"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "Nieuwe vensters openen in"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "Thuismap"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "Bij openen van archieven"

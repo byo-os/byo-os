@@ -9,6 +9,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use byo_kit::out::clean;
+use byo_kit::tr;
 use byo_peers::{Asker, Class, Error, Incoming, Limits, Peer};
 use byo_remote::peers::is_device;
 use byo_remote::screens::{CONTROL, DISPLAY, PLAY, SCREEN, is_token};
@@ -45,7 +46,7 @@ impl Linked {
         is_device(&peer.device).then(|| Self {
             device: peer.device.clone(),
             name: match name.is_empty() {
-                true => "Another device".to_owned(),
+                true => tr!("Another device").to_owned(),
                 false => name,
             },
         })

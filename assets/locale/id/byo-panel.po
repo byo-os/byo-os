@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Sepanjang hari"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Acara"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Tidak ada acara"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Buka Kalender"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} mnt"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} jam"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} jam {minutes} mnt"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time} hingga penuh"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "Mengisi daya"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Terisi penuh"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Tersambung ke listrik, tidak mengisi daya"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "{time} tersisa"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "Menggunakan daya baterai"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "Menyambungkan ke {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Jangan Ganggu"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "Selalu Tampilkan Papan Ketik"
+
+#: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "Pengontrol di Layar"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Daya Rendah"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Seimbang"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "Kinerja"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "Kamera sedang digunakan"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "“{name}” sedang digunakan"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Tidak ada pemberitahuan"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Tidak sedang memutar"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Aplikasi"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Menu"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "Menu {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Mode Gelap"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Senyap"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "Pengontrol"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Putar"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Lanskap"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Tangkapan Layar"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Rekam"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Tidur"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Mulai Ulang…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Matikan…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Keluar dari Akun…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "Mengenai Komputer Ini"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Paksa Keluar…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "Kunci Layar"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "Mulai ulang komputer?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Semua aplikasi akan ditutup. Perubahan yang belum disimpan akan hilang."
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Mulai Ulang"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "Matikan komputer?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Matikan"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Keluar dari akun?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Keluar dari Akun"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "Instal {system}…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "Semua file dan pengaturan sesi ini akan hilang."
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Paksa Keluar"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Jika sebuah aplikasi tidak merespons, pilih aplikasi tersebut lalu pilih Paksa Keluar."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (tidak merespons)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Selesai"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} dari {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} dari {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "dijeda"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "menunggu"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/dtk"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Tidak ada tugas"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Buka Pengelola Tugas"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Sedang Diputar"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Tugas"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Ruang Kerja"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Jendela"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Pengaturan cepat"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "Aktivitas Langsung"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Cuaca"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Papan Klip"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Metode input"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Buka Cuaca"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Terendah {low}, tertinggi {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Diperbarui {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Tampilkan Semua Jendela"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Tampilkan Jendela Aplikasi Ini"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Tampilkan Desktop"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Ruang Kerja Baru"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#~ msgid "Restart"
+#~ msgstr "Mulai Ulang"
+
+#~ msgid "Balanced"
+#~ msgstr "Seimbang"
+
+#~ msgid "Performance"
+#~ msgstr "Kinerja"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Kunci Layar"

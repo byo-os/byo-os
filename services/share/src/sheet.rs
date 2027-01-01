@@ -5,6 +5,7 @@ use std::time::Instant;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut};
+use byo_kit::tr;
 
 use crate::choices::{Choices, Person};
 use crate::content::Content;
@@ -399,11 +400,11 @@ impl Sheet {
                     // What is at the edge of the screen is below its content.
                     let class = match self.is_phone {
                         true => format!(
-                            "absolute left-0 bottom-0 w-full h-safe-bottom-offset-[{height}px] pb-safe \
+                            "absolute dir-auto left-0 bottom-0 w-full h-safe-bottom-offset-[{height}px] pb-safe \
                              rounded-t-window bg-surface shadow-xl overflow-clip pointer-events-auto"
                         ),
                         false => format!(
-                        "absolute left-[{x:.0}px] top-[{y:.0}px] w-[{width}px] h-[{height}px] rounded-window \
+                        "absolute dir-auto left-[{x:.0}px] top-[{y:.0}px] w-[{width}px] h-[{height}px] rounded-window \
                          border border-line bg-surface shadow-xl overflow-clip pointer-events-auto"
                     ),
                     };
@@ -415,7 +416,7 @@ impl Sheet {
             return (props, panel.into_iter().collect());
         };
         props.extend([
-            val("title", "Share"),
+            val("title", tr!("Share")),
             val("parent", &**parent),
             flag("sheet"),
             flag("modal"),
@@ -424,8 +425,7 @@ impl Sheet {
             val("height", height.to_string()),
         ]);
         let body = Part::new("view", self.id("frame"), |id, page| {
-            let class =
-                "w-full h-full skin-window-content skin-dialog rounded-concentric overflow-clip";
+            let class = "w-full h-full skin-window-content dir-auto skin-dialog rounded-concentric overflow-clip";
             page.view(id, class, |page| self.body(page));
         });
         (props, vec![body])
@@ -492,18 +492,18 @@ impl Sheet {
         );
         page.view(&self.id("foot"), &class, |page| {
             let other = match self.stage {
-                Stage::Choose => ("change", "Edit Actions…"),
-                Stage::People => ("back", "Back"),
+                Stage::Choose => ("change", tr!("Edit Actions…")),
+                Stage::People => ("back", tr!("Back")),
                 Stage::Edit => {
                     page.view(&self.id("foot-space"), "flex-1", |_| ());
-                    return self.button("back", "Done", "shrink-0", page);
+                    return self.button("back", tr!("Done"), "shrink-0", page);
                 }
             };
             self.picture(page);
             self.lines_of("about", &self.content.name(), &self.content.note(), page);
             page.view(&self.id("buttons"), "shrink-0 flex-col gap-2", |page| {
                 self.button(other.0, other.1, "w-full", page);
-                self.button("close", "Cancel", "w-full", page);
+                self.button("close", tr!("Cancel"), "w-full", page);
             });
         });
     }
@@ -515,10 +515,10 @@ impl Sheet {
         page.view(&self.id("head"), &class, |page| match self.stage {
             Stage::Choose => {}
             Stage::Edit => {
-                let note = "Drag items to rearrange them";
-                self.lines_of("page", "Edit Actions", note, page);
+                let note = tr!("Drag items to rearrange them");
+                self.lines_of("page", tr!("Edit Actions"), note, page);
             }
-            Stage::People => self.lines_of("page", "Send To", "", page),
+            Stage::People => self.lines_of("page", tr!("Send To"), "", page),
         });
     }
 
@@ -585,7 +585,7 @@ impl Sheet {
                 let (label, picture) = match item {
                     Item::Target(target) => (target.name.as_str(), target.icon.as_str()),
                     Item::Person(person) => (person.name.as_str(), "sf:person.crop.circle"),
-                    _ => ("Contacts…", "sf:person.badge.plus fd:list-add-user fd:contact-new"),
+                    _ => (tr!("Contacts…"), "sf:person.badge.plus fd:list-add-user fd:contact-new"),
                 };
                 let class = format!(
                     "w-[{CELL}px] h-[{CELLS}px] shrink-0 flex-col items-center justify-center gap-1 px-0.5 rounded-xl {}",
@@ -638,7 +638,7 @@ impl Sheet {
                     let (label, icon) = match item {
                         Item::Target(target) => (target.name.clone(), target.icon.as_str()),
                         Item::Person(person) => (person.name.clone(), "sf:person.crop.circle"),
-                        _ => ("All Apps…".to_owned(), "sf:ellipsis.circle fd:view-more"),
+                        _ => (tr!("All Apps…").to_owned(), "sf:ellipsis.circle fd:view-more"),
                     };
                     let props = [
                         val("class", class),
@@ -680,7 +680,8 @@ impl Sheet {
         let (actions, openers) = rest.split_at(self.offer.actions.len().min(rest.len()));
         self.list("actions", actions, page, |_, _, _| ());
         if !openers.is_empty() {
-            self.label("openers", "Open with", page);
+            // Translators: A heading above apps that can open the file
+            self.label("openers", tr!("Open with"), page);
             self.list("openers", openers, page, |_, _, _| ());
         }
     }
@@ -688,7 +689,7 @@ impl Sheet {
     fn edit(&self, page: &mut Page) {
         let class = "w-full h-[42px] shrink-0 flex-row items-center justify-between px-5";
         page.view(&self.id("recent"), class, |page| {
-            let text = "Show recently used first";
+            let text = tr!("Show recently used first");
             page.text(&self.id("recent-text"), text, "text-sm text-fg");
             self.switch("recent-switch", !self.choices.keeps_order, page);
         });
@@ -697,8 +698,8 @@ impl Sheet {
             .into_iter()
             .partition(|(_, item)| matches!(item, Item::Target(t) if t.is_action()));
         for (name, label, all) in [
-            ("all-apps", "Apps", apps),
-            ("all-actions", "Actions", actions),
+            ("all-apps", tr!("Apps"), apps),
+            ("all-actions", tr!("Actions"), actions),
         ] {
             if !all.is_empty() {
                 self.label(name, label, page);
@@ -707,7 +708,7 @@ impl Sheet {
         }
         let class = "w-full h-4 shrink-0 px-5";
         page.view(&self.id("hint-box"), class, |page| {
-            let text = "To add more, put files in ~/.config/byo-os/share";
+            let text = tr!("To add more, put files in ~/.config/byo-os/share");
             page.text(&self.id("hint"), text, "text-xs text-fg-faint");
         });
     }
@@ -755,7 +756,7 @@ impl Sheet {
     fn people(&self, page: &mut Page) {
         page.view(&self.id("field-box"), "w-full shrink-0 px-3", |page| {
             let props = [
-                val("placeholder", "Name or email address"),
+                val("placeholder", tr!("Name or email address")),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -773,7 +774,7 @@ impl Sheet {
             }
         });
         if all.is_empty() && !self.query.trim().is_empty() {
-            self.label("nobody", "No results", page);
+            self.label("nobody", tr!("No results"), page);
         }
     }
 }

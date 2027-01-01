@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "משטח מגע"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "בקר משחק"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "שדה טקסט"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "מקשים"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "מצביע איטי"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "מצביע רגיל"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "מצביע מהיר"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "בחירת מכשיר"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "אין מכשירים"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "הוסיפו מכשיר כדי לשלוט בו מכאן."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "בהתחברות מחדש…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "חיבור איטי"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "הקלידו או הכתיבו טקסט"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "שמאלה"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "למטה"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "למעלה"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "ימינה"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "הקודם"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "ניגון או השהיה"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "הבא"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "השתקה"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "הנמכה"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "הגברה"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "בחרו מכשיר"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "בהמתנה לאישור מ-״{device}״"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "״{device}״ נעול"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "בטלו את הנעילה שלו כדי להמשיך."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "״{device}״ לא מאפשר זאת"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "אפשרו למכשיר הזה לשלוט בו בהגדרות שם."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "נעצר ב-״{device}״"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "מכשיר אחר שולט ב-״{device}״"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "בהמתנה למכשיר ״{device}״"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "לא ניתן להתחבר אל ״{device}״"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "בהתחברות אל ״{device}״…"

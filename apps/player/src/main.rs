@@ -16,6 +16,7 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
 use byo_kit::{context, device, share, types};
+use byo_kit::{tr, tr_now};
 
 const APP: &str = "org.byo.Player";
 
@@ -144,8 +145,15 @@ impl Player {
             em.observe("appearance")?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
-        let settings = Settings::new(settings::DOMAIN, APP, "Player", &settings::CARDS);
+        let settings = Settings::new(
+            byo_kit::here!(),
+            settings::DOMAIN,
+            APP,
+            byo_kit::tr_later!("Player"),
+            &settings::CARDS,
+        );
         settings.start(&out);
+        byo_kit::formats::observe(&out);
         Self {
             out,
             files: Vec::new(),
@@ -262,9 +270,13 @@ impl Player {
             flag("multiple"),
             val(
                 "filters",
-                "Videos and music:*.mp4 *.mkv *.webm *.mov *.avi *.mpg *.mpeg *.ogv *.ts *.m4v \
+                format!(
+                    "{}:*.mp4 *.mkv *.webm *.mov *.avi *.mpg *.mpeg *.ogv *.ts *.m4v \
                  *.wmv *.flv *.3gp *.mp3 *.m4a *.m4b *.flac *.ogg *.oga *.opus *.wav *.aac *.wma \
-                 *.aiff *.ape *.wv;All files:*",
+                 *.aiff *.ape *.wv;{}:*",
+                    tr!("Videos and music"),
+                    tr!("All files")
+                ),
             ),
         ];
         props.extend(self.is_open.then(|| val("parent", "w")));
@@ -453,7 +465,7 @@ impl Player {
         can.extend((self.at + 1 < self.files.len()).then_some("next"));
         let ms = |seconds: f64| format!("{:.0}", seconds * 1000.0);
         let mut props = vec![
-            val("app", "Player"),
+            val("app", tr!("Player")),
             val("app-id", APP),
             val("title", &*p.title),
             val("status", status),
@@ -580,7 +592,10 @@ impl Player {
                 let at = target.rsplit("item-").next().unwrap_or_default();
                 let at = at.split('-').next().unwrap_or_default();
                 self.asked = at.parse().unwrap_or(self.at);
-                let items = [("play", "Play", true), ("share", share::LABEL, true)];
+                let items = [
+                    ("play", tr!("Play"), true),
+                    ("share", tr_now!(share::LABEL), true),
+                ];
                 self.page(|page| context::open("popup", props, &items, page));
             }
             ("pop-play", "activate") => self.play(self.asked),
@@ -666,6 +681,9 @@ fn main() {
         false => player.open(files.into_iter()),
     }
     byo_kit::input::read(|commands| {
+        if byo_kit::formats::is_new(&commands) && player.is_open {
+            player.draw();
+        }
         for command in commands {
             if !player.command(command) {
                 std::process::exit(0);

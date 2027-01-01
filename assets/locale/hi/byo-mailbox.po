@@ -1,0 +1,823 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "ड्राफ़्ट नहीं खोला जा सका"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "यह संदेश पहले ही भेजा जा चुका है"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "मेल इसे फिर से “भेजे गए” फ़ोल्डर में जोड़ने की कोशिश कर रहा है।"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "ड्राफ़्ट सेव नहीं किया जा सका"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "मेल सेवा नहीं चल रही है। उपलब्ध होने पर बदलाव सेव किए जाएँगे।"
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "बदलाव सेव नहीं किए जा सके। {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "कम से कम एक प्राप्तकर्ता डालें।"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "भेजा जा रहा है…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "भेजा जा रहा है: “{subject}”…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "मेल"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "भेजना पूर्ववत करें"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "संदेश नहीं भेजा जा सका"
+
+#. The verb, on a button: attach files to a message
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "अटैच करें"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "नया संदेश"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "नई मेल लाएँ"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "अटैचमेंट सेव करें…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "खाता जोड़ें…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "खाते"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "फ़ोल्डर ख़ाली करें"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "सर्वर पर खोजें"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "संदेश"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "ड्राफ़्ट संपादित करें"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "जवाब दें"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "सभी को जवाब दें"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "फ़ॉरवर्ड करें"
+
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "पढ़ा हुआ"
+
+#: apps/mail/src/draw.rs
+msgctxt "message"
+msgid "Flagged"
+msgstr "फ़्लैग किया गया"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "सारांश बनाएँ"
+
+#. The verb: moves messages to the archive
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "आर्काइव करें"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Junk"
+msgstr "जंक चिह्नित करें"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "जंक नहीं"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "यहाँ ले जाएँ"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "बातचीत के अनुसार व्यवस्थित करें"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "सिर्फ़ बिना पढ़े"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "इमेज लोड करें"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "प्लेन टेक्स्ट के रूप में दिखाएँ"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "सभी प्राप्तकर्ता दिखाएँ"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "संदेश रीलोड करें"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "फ़ोल्डर"
+
+#. The verb: mark a message with a flag
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "फ़्लैग करें"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "जवाब और फ़ॉरवर्ड"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "आर्काइव और डिलीट"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "सभी इनबॉक्स"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "इनबॉक्स"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "फ़्लैग किए गए"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "ड्राफ़्ट"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "आउटबॉक्स"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "ऑफ़लाइन"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "साइन इन ज़रूरी"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "पासवर्ड…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "सुरक्षित नहीं"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "समीक्षा करें…"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "लॉक है"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "अनलॉक करें"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "सर्वर पर नतीजे"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "नतीजे"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "सभी दिखाएँ"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "मेल सेवा नहीं चल रही है, या “मेल” ऐप को उसका उपयोग करने की अनुमति नहीं है।"
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "कोई खाता नहीं"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "कोई बिना पढ़ा संदेश नहीं"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "कोई संदेश नहीं"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "कोई प्राप्तकर्ता नहीं"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "प्रति: {people}"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr "पढ़ा हुआ चिह्नित करें"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Unread"
+msgstr "बिना पढ़ा चिह्नित करें"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "कोई विषय नहीं"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "भेजे जाने की प्रतीक्षा में"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "कोई संदेश नहीं चुना गया"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} संदेश"
+msgstr[1] "{count} संदेश"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "बिना पढ़ा चिह्नित करें"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "पढ़ा हुआ चिह्नित करें"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "यह संदेश नहीं भेजा जा सका। {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "भेजे जाने की प्रतीक्षा में। {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "रद्द करके संपादित करें"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Cc: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "कम दिखाएँ"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "भेजने वाले का नाम ईमेल पते जैसा दिखता है, लेकिन यह संदेश {address} से भेजा गया है।"
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "पते {address} में एक जैसे दिखने वाले वर्ण हैं। हो सकता है कि भेजने वाला वह न हो जो आप समझ रहे हैं।"
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "जवाब भेजने वाले के डोमेन से अलग डोमेन पर जाते हैं।"
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "यह संदेश एन्क्रिप्ट किया गया है और दिखाया नहीं जा सकता।"
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "{count} रिमोट इमेज लोड नहीं की गई। इसे लोड करने पर भेजने वाले को पता चल सकता है कि आपने यह संदेश पढ़ा है।"
+msgstr[1] "{count} रिमोट इमेज लोड नहीं की गईं। इन्हें लोड करने पर भेजने वाले को पता चल सकता है कि आपने यह संदेश पढ़ा है।"
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "सभी सेव करें…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, प्रोग्राम के रूप में चल सकती है"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "यह मेल को इस कंप्यूटर और सर्वर से डिलीट करता है। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "यह लिंक खोलें?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "इस पते में असामान्य वर्ण हैं। हो सकता है कि यह आपकी जानी-पहचानी किसी वेबसाइट की नक़ल हो।"
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "यह वेबसाइट एन्क्रिप्ट की हुई नहीं है। आप जो डालते हैं, उसे नेटवर्क पर दूसरे लोग पढ़ सकते हैं।"
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "ड्राफ़्ट सेव करें"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "फ़ाइलें अटैच करें…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "ड्राफ़्ट डिलीट करें"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "रिच टेक्स्ट"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "बोल्ड"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "इटैलिक"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "अंडरलाइन"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "बुलेट वाली सूची"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "नंबर वाली सूची"
+
+#. A paragraph style for text that someone else has written
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "उद्धरण"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "लिंक जोड़ें…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "लिंक हटाएँ"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Cc और Bcc दिखाएँ"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "फ़ाइलें अटैच करें"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "लिंक जोड़ें"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "टेक्स्ट शैली"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "सूचियाँ"
+
+#. The name of a group of buttons that put something into an email
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "इंसर्ट करें"
+
+#. The people who get an email
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "प्रति"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Cc"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Bcc"
+
+#. The subject line of an email
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "विषय"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Cc, Bcc"
+
+#. Who sends an email, in front of the address
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "प्रेषक"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "अटैच हो रहा है…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "लिंक का पता"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "{count} संदेश डिलीट किया गया"
+msgstr[1] "{count} संदेश डिलीट किए गए"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "{count} संदेश आर्काइव किया गया"
+msgstr[1] "{count} संदेश आर्काइव किए गए"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "{count} संदेश दूसरी जगह ले जाया गया"
+msgstr[1] "{count} संदेश दूसरी जगह ले जाए गए"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "{count} संदेश जंक में ले जाया गया"
+msgstr[1] "{count} संदेश जंक में ले जाए गए"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "{count} संदेश इनबॉक्स में ले जाया गया"
+msgstr[1] "{count} संदेश इनबॉक्स में ले जाए गए"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "संदेश अभी यहाँ नहीं है"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "हो सकता है कि इस डिवाइस पर “मेल” को यह न मिला हो, या इसमें वह खाता न हो।"
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "सर्वर पर नहीं खोजा जा सका"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "कोई ऐप यह आइटम नहीं खोल सकता, या “मेल” को दूसरे ऐप खोलने की अनुमति नहीं है।"
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "यह आइटम नहीं खोला जा सका"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "यह बहुत लंबा है।"
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "सेटिंग्ज़ में लेखन टूल बंद हैं।"
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "लेखन टूल की सेवा नहीं चल रही है, या “मेल” को उसका उपयोग करने की अनुमति नहीं है।"
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "संदेश का सारांश नहीं बनाया जा सका"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "अटैचमेंट नहीं खोला जा सका"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "अटैचमेंट सेव नहीं किया जा सका"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "फ़ाइल अटैच नहीं की जा सकी"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "कार्रवाई पूरी नहीं की जा सकी"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "यह संदेश डिलीट करें?"
+msgstr[1] "ये {count} संदेश डिलीट करें?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "यह लिंक नहीं खोला जा सकता"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "यह किसी वेबसाइट पर नहीं ले जाता।"
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "फ़ाइलें और लिंक खोलने वाली सेवा नहीं चल रही है।"
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "यहाँ सेव करें"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "सर्वर से कनेक्ट नहीं किया जा सकता"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "इस फ़ोल्डर का संदेश डिलीट करें?"
+msgstr[1] "इस फ़ोल्डर के सभी {count} संदेश डिलीट करें?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "हर मिनट"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "हर 5 मिनट"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "हर 15 मिनट"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "हर 30 मिनट"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "हर घंटे"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 सेकंड"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 सेकंड"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 सेकंड"
+
+#. An option in the settings: ask each time
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "पूछें"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "नई मेल की जाँच करें"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "उन सर्वर के लिए जो नई मेल की ख़बर नहीं देते"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "नई मेल की सूचनाएँ"
+
+#. A heading above settings for reading mail
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "पढ़ना"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "बातचीत के अनुसार व्यवस्थित करें"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "रिमोट इमेज लोड करें"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "भेजने वालों को पता चल सकता है कि आपने उनके संदेश कब पढ़े"
+
+#. Settings for writing messages
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "संदेश लिखना"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "भेजना पूर्ववत करने का समय"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "कोई नहीं (सिर्फ़ इसी कंप्यूटर पर)"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "खाता"
+
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "कोई बदलाव नहीं"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "एन्क्रिप्शन"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "खाता जोड़ें"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "सर्वर जाँचें"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "सर्वर की पहचान सत्यापित नहीं की जा सकती"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "यह खाता हटाएँ?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "{address} का पासवर्ड डालें। यह “पासवर्ड” ऐप में सेव होता है।"
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "हटाया जा रहा है…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "फिर भी भरोसा करें"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "मेल आपके पते के “@” के बाद वाले हिस्से से सर्वर का पता लगाता है। पासवर्ड भेजे जाने से पहले आप उन्हें जाँच सकते हैं।"
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "प्राप्तकर्ताओं को दिखता है"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "ईमेल पता"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "ये इस प्रदाता के जाने-पहचाने सर्वर हैं।"
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "प्रदाता ने ये सर्वर बताए हैं।"
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "डोमेन ने ये सर्वर बताए हैं।"
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "इस पते के लिए कोई सर्वर नहीं बताया गया है। ये अनुमान हैं, इसलिए इन्हें ध्यान से जाँचें।"
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "अपने प्रदाता से पूछें कि कौन-से सर्वर डालने हैं।"
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} आपका पासवर्ड इन सर्वर को भेजा जाता है।"
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "{website} खोलें"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "आने वाली मेल"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "भेजी जाने वाली मेल"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "यूज़र का नाम"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "एन्क्रिप्शन के बिना नेटवर्क पर कोई भी आपकी मेल और पासवर्ड पढ़ सकता है। इसकी अनुमति सिर्फ़ इसी कंप्यूटर के सर्वर के लिए है।"
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "यह कंप्यूटर {server} के सर्टिफ़िकेट पर भरोसा नहीं करता। हो सकता है कि कोई कनेक्शन को बीच में रोक रहा हो, और आपका पासवर्ड उसे मिल जाए। सिर्फ़ तभी जारी रखें जब यह आपका अपना सर्वर हो और यह उसका फ़िंगरप्रिंट (SHA-256) हो:"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "आपने पहले किसी दूसरे सर्टिफ़िकेट पर भरोसा किया था। जब तक आप नहीं जानते कि उसे बदला गया है, जारी न रखें।"
+
+#. The text at the end of each email
+#: apps/mail/src/setup.rs
+msgctxt "mail"
+msgid "Signature"
+msgstr "हस्ताक्षर"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "खाते का नाम"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "{address} की मेल इस कंप्यूटर से डिलीट हो जाएगी, उन बदलावों सहित जो अभी सर्वर तक नहीं पहुँचे हैं। सर्वर की मेल बनी रहेगी।"
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "सेव किया गया पासवर्ड भी डिलीट करें"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "फ़्लैग किया गया"
+
+#~ msgid "Junk"
+#~ msgstr "जंक"
+
+#~ msgid "Unread"
+#~ msgstr "बिना पढ़ा"
+
+#~ msgid "Signature"
+#~ msgstr "हस्ताक्षर"

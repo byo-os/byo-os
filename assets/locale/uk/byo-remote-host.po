@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. Stands in for the name of a screen that is shown on another computer
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "Віддалено"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "Екран {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "Інший пристрій"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "Інший комп’ютер"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "Усе на цьому екрані буде видно іншому комп’ютеру. З правом керування він також зможе користуватися всіма вашими програмами й файлами. Показ екрана можна будь-коли зупинити у смузі меню."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "Дозволити «{name}» керувати цим екраном?"
+
+#. A button that lets someone see the screen, but not control it
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "Лише перегляд"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "Віддалений робочий стіл"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "Розпочато доступ адміністратора"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "Розпочато показ екрана"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "«{name}» має доступ адміністратора"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "«{name}» може переглядати цей екран і керувати ним"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "«{name}» може переглядати цей екран"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "Від’єднати «{name}»"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "Показ екрана"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "З’єднання з «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Очікування схвалення на «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "«{name}» показує екран цього комп’ютера"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "Очікування «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "Припинити показ на «{name}»"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "Припинити спільний доступ"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "Екрани показуються на {count} пристрої"
+msgstr[1] "Екрани показуються на {count} пристроях"
+msgstr[2] "Екрани показуються на {count} пристроях"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "Показ екрана"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "Не вдалося показати екран"

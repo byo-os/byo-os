@@ -10,6 +10,7 @@ use std::time::SystemTime;
 
 use byo_kit::files::write;
 use byo_kit::random;
+use byo_kit::tr;
 use jiff::civil::{Date, DateTime};
 use jiff::tz::{Offset, TimeZone};
 use jiff::{Span, Timestamp, ToSpan, Zoned};
@@ -567,10 +568,7 @@ fn invalid(why: &str) -> io::Error {
 }
 
 fn not_found(what: &str) -> io::Error {
-    io::Error::new(
-        io::ErrorKind::NotFound,
-        format!("The {what} doesn’t exist."),
-    )
+    io::Error::new(io::ErrorKind::NotFound, what)
 }
 
 fn is_ics(path: &Path) -> bool {
@@ -786,7 +784,7 @@ struct Series {
 impl Series {
     fn start(&self) -> io::Result<Time> {
         let start = self.main.line("DTSTART").and_then(Time::parse);
-        start.ok_or_else(|| invalid("The event has no start time."))
+        start.ok_or_else(|| invalid(tr!("The event has no start time.")))
     }
 
     /// Change all of it. `at` is the one that someone sees.
@@ -1184,7 +1182,7 @@ impl Store {
         let all = &self.calendars;
         let own = all.iter().position(|c| Some(&*c.id) == from && has(c));
         let place = own.or_else(|| all.iter().position(has));
-        place.ok_or_else(|| not_found("event"))
+        place.ok_or_else(|| not_found(tr!("The event doesn’t exist.")))
     }
 
     pub fn details(&self, id: &str, from: Option<&str>, at: &str) -> Option<(Moment, Details)> {
@@ -1240,7 +1238,7 @@ impl Store {
         let mut all = self.calendars.iter();
         let is_it = |c: &Calendar| id.map_or_else(|| c.is_calendar(), |id| c.id == id);
         let found = all.position(|c| !c.is_read_only && is_it(c));
-        found.ok_or_else(|| invalid("There’s no calendar that can be changed."))
+        found.ok_or_else(|| invalid(tr!("There’s no calendar that can be changed.")))
     }
 
     /// Put events into a calendar, instead of those with the same IDs.
@@ -1328,7 +1326,7 @@ impl Store {
     }
 
     fn series(&self, id: &str, from: Option<&str>) -> io::Result<(usize, Series)> {
-        let missing = || not_found("event");
+        let missing = || not_found(tr!("The event doesn’t exist."));
         let place = self.place_of(id, from)?;
         let calendar = &self.calendars[place];
         let file = calendar.find(id).and_then(|p| calendar.files.get(p));
@@ -1351,7 +1349,7 @@ impl Store {
     pub fn add(&mut self, change: &Change) -> io::Result<String> {
         let (start, end, is_all_day) = change
             .time
-            .ok_or_else(|| invalid("The event has no start time."))?;
+            .ok_or_else(|| invalid(tr!("The event has no start time.")))?;
         let calendar = self.writable(change.calendar.as_deref())?;
         let id = random::id();
         let mut event = Component::new("VEVENT");
@@ -1445,7 +1443,7 @@ impl Store {
     /// Copy what is in a file into a calendar. Returns how many events there were.
     pub fn import(&mut self, path: &Path, calendar: Option<&str>) -> io::Result<usize> {
         let place = self.writable(calendar)?;
-        let file = File::read(path).ok_or_else(|| invalid("The file couldn’t be read."))?;
+        let file = File::read(path).ok_or_else(|| invalid(tr!("The file couldn’t be read.")))?;
         let all = events(&file.roots);
         let count = all.len();
         for (id, event) in all {
@@ -1515,7 +1513,7 @@ impl Store {
         let mut all = self.calendars.iter_mut();
         let calendar = all
             .find(|c| c.id == id)
-            .ok_or_else(|| not_found("calendar"))?;
+            .ok_or_else(|| not_found(tr!("The calendar doesn’t exist.")))?;
         if calendar.is_folder() {
             std::fs::create_dir_all(&calendar.path)?;
             match name {
@@ -1532,7 +1530,7 @@ impl Store {
         } else {
             let Some(mut roots) = calendar.files.get(&calendar.path).map(|f| f.roots.clone())
             else {
-                return Err(not_found("file"));
+                return Err(not_found(tr!("The file doesn’t exist.")));
             };
             let line = match name {
                 "label" => Line::text("X-WR-CALNAME", value),

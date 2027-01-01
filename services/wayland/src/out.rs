@@ -83,7 +83,7 @@ pub fn flag(props: &[Prop], name: &str) -> bool {
     props.iter().any(|p| match p {
         Prop::Boolean { key } => key == name,
         Prop::Value { key, value } => key == name && value != "false",
-        Prop::Remove { .. } => false,
+        Prop::Remove { .. } | Prop::Refer { .. } => false,
     })
 }
 

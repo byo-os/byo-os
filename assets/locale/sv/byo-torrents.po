@@ -1,0 +1,529 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "Öppna torrent …"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "Lägg till länk …"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "Pausa alla"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "Återuppta alla"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "Torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "Starta nu"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "Kopiera länk"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "Verifiera filer"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "Be spårare om fler motparter"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "Kö"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "Flytta först"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "Flytta sist"
+
+#. Computers of others that share the same torrent
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "Motparter"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "Spårare"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "Torrenter"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "Öppna torrent"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "Lägg till länk"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "Ned {down} · Upp {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "Öppna en torrentfil eller länk."
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "Öppna en torrentfil eller länk, eller släpp filer här."
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "Inga torrenter"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission körs inte"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "Startar Transmission …"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "Ingen torrent har markerats"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "Fillistan visas när en motpart har skickat den."
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "{number} av {count} fil, {size}"
+msgstr[1] "{number} av {count} filer, {size}"
+
+#: apps/torrents/src/draw.rs
+msgctxt "bytes"
+msgid "Downloaded"
+msgstr "Hämtat"
+
+#. A label before how much was sent to others
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "Uppskickat"
+
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}, förhållande {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "Hastighet"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "Ned {down}, upp {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "{connected} anslutna, {sending} skickar, {receiving} tar emot"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{size} av {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "Ja, motparter hittas bara via dess spårare"
+
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
+#: apps/torrents/src/draw.rs
+msgctxt "torrent"
+msgid "Private"
+msgstr "Privat"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "Kommentar"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "{count} del på {size}"
+msgstr[1] "{count} delar på {size}"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "Klient"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "Klart"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "Ned"
+
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "Upp"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "Torrenten har inga spårare. Motparter hittas via andra motparter i stället."
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "Ingen information än"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "Kompletta: {seeds} · Hämtar: {others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{progress} av {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "Lägg till torrent"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "Spara i"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "Spårare: {names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "Storleken och fillistan är inte tillgängliga förrän andra motparter har skickat dem. Sedan kan du välja filer. Andra kan se din IP-adress medan du hämtar eller delar."
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "Andra kan se din IP-adress medan du hämtar eller delar."
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "Starta direkt"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission körs inte än. Torrenten läggs till när det startar."
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "Vill du hämta torrenten?"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "Det här är inte en magnetlänk. Magnetlänkar börjar med ”magnet:”."
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "Ange en länk som börjar med ”magnet:”. För att lägga till en torrentfil hämtar du den först och öppnar den sedan här."
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Vill du ta bort ”{name}”?"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "Torrenten tas bort från listan."
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "Flytta hämtade filer till papperskorgen"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "Ingen orsak angavs."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "Det gick inte att starta Transmission: {error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission avslutades oväntat."
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "”{name}” stoppades eftersom den innehåller filnamn som pekar utanför dess mapp."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "Det gick inte att flytta ”{path}” till papperskorgen: {error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "”{name}” finns redan i listan."
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "Torrentfel"
+
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Hämtat"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "Från {count} motpart"
+msgstr[1] "Från {count} motparter"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "För många torrenter läggs till samtidigt."
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "Det här är inte en magnetlänk."
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "Öppna torrenter"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "Välj mapp"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "Det gick inte att öppna filen: {error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "Verifierar, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "Klar, {size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "Pausad, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "Väntar på att seeda"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "Väntar i kö"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "Seedar, förhållande {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "Seedar, {speed} till {count} motpart"
+msgstr[1] "Seedar, {speed} till {count} motparter"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "Hämtar fillistan från {count} motpart"
+msgstr[1] "Hämtar fillistan från {count} motparter"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "Inga motparter tillgängliga"
+
+#: apps/torrents/src/model.rs
+msgctxt "state"
+msgid "Downloading"
+msgstr "Hämtas"
+
+#. The state of a torrent that is complete and uploaded to others
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "Seedar"
+
+#: apps/torrents/src/model.rs
+msgctxt "torrent"
+msgid "Completed"
+msgstr "Slutförda"
+
+#. Torrents that have failed
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "Fel"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission svarar inte: {error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission returnerade felet {number}."
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "Ingen gräns"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 KB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "Halva storleken"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "Samma storlek"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "Dubbla storleken"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "5 gånger storleken"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "Mappen Hämtade filer"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "Meddela när en hämtning är klar"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "Gränser"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "Högsta hämtningshastighet"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "Högsta hastighet för att skicka upp"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "Sluta seeda efter att ha skickat upp"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "Jämfört med hämtningens storlek"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "Samtidiga hämtningar"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "Torrenter som skickas upp samtidigt"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "Öppna en port automatiskt"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "Ber routern att tillåta inkommande anslutningar för snabbare överföringar"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "Hitta motparter utan spårare"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "Använder DHT och liknande metoder. De flesta magnetlänkar kräver det."
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "Kräv kryptering"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "Hjälper om din internetleverantör saktar ned BitTorrent. Det döljer inget för andra motparter."
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "Det gick inte att öppna ”{name}”: {error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "”{name}” är inte en torrent."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "”{name}” är inte en torrent eller är skadad."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "”{name}” innehåller filnamn som pekar utanför dess mapp, så den kan inte användas."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "”{name}” använder bara BitTorrent v2, som Transmission inte stöder."
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "Torrent {number}"
+
+#~ msgid "Private"
+#~ msgstr "Privat"
+
+#~ msgid "Completed"
+#~ msgstr "Slutförda"
+
+#~ msgid "Downloading"
+#~ msgstr "Hämtar"

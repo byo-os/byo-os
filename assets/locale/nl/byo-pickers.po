@@ -1,0 +1,961 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "Selecteer"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "Pen"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "Markeerstift"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "Gum"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "Lijn"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "Pijl"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "Rechthoek"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "Ovaal"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: services/pickers/src/annotate.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "Notitie"
+
+#: services/pickers/src/annotate.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "Nummer"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "Handtekening"
+
+#. A tool that makes a part of a picture unreadable
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "Vervaag"
+
+#. A tool that hides a part of a picture under large squares
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "Pixeleer"
+
+#. The verb: a tool that covers a part of a picture with black
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "Maak zwart"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "Haarlijn"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "Dun"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Middel"
+
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "Dik"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "Heel dik"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "Dit bestand kan niet worden geopend: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "Afbeeldingen kunnen alleen als PNG, JPEG of WebP worden bewaard"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "Afbeeldingen met animatie kunnen alleen als kopie worden bewaard"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Het bestand kan niet worden bewaard: {error}"
+
+#. The activity, not a picture: a group of tools
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "Tekenen"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "Vormen"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "Onleesbaar maken"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "Lijndikte"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "Gevulde vormen"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "Nieuwe handtekening…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "Teken hier"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "Er is geen bestand open"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "Het pad moet absoluut zijn"
+
+#. A circle with all colors to choose from
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "Kleurenwiel"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "Schuifknoppen"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "Paletten"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "Afbeelding"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "Krijtjes"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgctxt "color model"
+msgid "Gray"
+msgstr "Grijstinten"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "Meer"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "Kleurtoon en verzadiging"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "Spectrum"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "Open afbeelding…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "Kan niet openen"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "Kies een krijtje"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "Een nieuwe doos krijtjes beginnen?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "Alle krijtjes zijn dan weer even lang als nieuw, in alle apps."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "Nieuwe doos"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "Voeg kleur toe aan palet"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "Kleuren"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "Geen kleuren"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "Kies kleur van scherm"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "Vorige kleur"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "Bewaar kleur"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "Nieuw palet"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "Wijzig naam van palet"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "Verwijder palet"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "Nieuwe doos krijtjes…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "Mijn kleuren"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "Kies afbeelding"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "Kies"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "Kies kleur"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "Toon kleuren…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "Brandweerwagen"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "Paprika"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "Kampvuur"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "Abrikozenjam"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "Goudsbloem"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "Taxi"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "Citroenschil"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "Perenschil"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "Oma’s appel"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "Tennisbaan"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "Rozenbottel"
+
+#. The name of a color, a strong pink like the berry
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "Framboos"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "Flamingo"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "Zalmtrek"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "Perzikhuid"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "Vla"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "Limoenlimonade"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "Lenteblad"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "Muntthee"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "Dennennaald"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "Rode biet"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "Fuchsiahaag"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "Kauwgom"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "Orchidee"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "Blauweregen"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "Lavendelveld"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "Paars uurtje"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "Druivenlimonade"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "Aubergine"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "Pruimentaart"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "Nachttrein"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "Schooluniform"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "Blauwdruk"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "Korenbloem"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "Zwembad"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "Heldere hemel"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "Gletsjer"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "Havenmist"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "Lagune"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "Pauw"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "Toffee"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "Terracotta"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "Kaneelstokje"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "Cacaopoeder"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "Koffieboon"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "Biscuit"
+
+#. The name of a color, light yellow like sand
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "Zandkasteel"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "Strohoed"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "Kaki tent"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "Potje olijven"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "Schoolbord"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "Kolenkelder"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "Nat leisteen"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "Potloodstift"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "Regenwolk"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "Conservenblik"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "Kiezel"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "Porselein"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "Verse sneeuw"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "Kaarsvet"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "Vrije vorm"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Oorspronkelijk"
+
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "Vierkant"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "Mappen"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "Geen recente afbeeldingen"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "Spiegel horizontaal"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "Spiegel verticaal"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "Maak recht"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "Zoom"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "Openen…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "Bewaren…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "Kies een andere…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "De afbeelding kan niet worden bewaard: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "Niets om af te drukken"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "Het bestand kan niet worden geopend: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "Deze pagina bestaat niet"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "Deze afbeelding bestaat niet"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "Geannuleerd"
+
+#: services/pickers/src/lib.rs
+msgid "Images"
+msgstr "Afbeeldingen"
+
+#: services/pickers/src/lib.rs
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Basic"
+msgstr "Basiskleuren"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "Pastel"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr "Donker"
+
+#. Colors that were used lately
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "Bewaard"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "De pagina kan niet worden voorbereid: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "Deze pagina kan niet worden getoond"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "Om pdf’s te tonen is ‘pdftoppm’ nodig. Dat is een onderdeel van Poppler"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "Dit document kan niet worden geopend"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "Dit is geen geldige pdf"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "Dit document is met een wachtwoord beveiligd"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "Dit document heeft geen pagina {number}"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "Onvoldoende geheugen"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "Dit document gebruikt een functie die niet wordt ondersteund"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "Dit document is beschadigd"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "Het bestand bestaat niet"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "Dit bestand is geen afbeelding of is te groot"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "De afbeelding kan niet worden geopend: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "Dit afbeeldingsformaat wordt niet ondersteund"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "Voer paginanummers in, zoals 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "Vel {number, number} van {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "Vorig vel"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "Volgend vel"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "Printer"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "Bewaar als pdf"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "Geen printers gevonden"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "Voorinstelling"
+
+#. How many copies to print
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "Exemplaren"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "Sorteer exemplaren"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "Pagina’s"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "Pagina {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "Bereik"
+
+#. Whether to print on one or both sides of the paper
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "Zijden"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "Enkelzijdig"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "Dubbelzijdig, lange zijde"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "Dubbelzijdig, korte zijde"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "Papier"
+
+#: services/pickers/src/print.rs
+msgctxt "paper"
+msgid "Orientation"
+msgstr "Stand"
+
+#. The paper is higher than wide
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "Staand"
+
+#. The paper is wider than high
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "Liggend"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "Per vel"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} pagina"
+msgstr[1] "{count} pagina’s"
+
+#. How large the page is printed, in percent
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "Schaal"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "Pas aan papier aan"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "Zwart-wit"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "Naam van voorinstelling"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "Bewaar als voorinstelling…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "Verwijder voorinstelling"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "Bewaar als pdf…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "Document"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "De afdruktaak kan niet worden voorbereid: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "‘{name}’ afdrukken"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "‘{name}’ bewaren"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "Printers van andere apparaten kunnen nu niet worden gebruikt"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "Naar de printer gestuurd"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "De afdrukservice reageert niet"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "De afdrukservice heeft de taak niet geaccepteerd"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "Er is geen camera gevonden."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "Codescanner"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "Volgende camera"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#. A size of paper (11 × 17 inches)
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#. A paper size
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "Envelop nr. 10"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "‘{part}’ is geen pagina of paginabereik"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "Er is maar {count} pagina"
+msgstr[1] "Er zijn maar {count} pagina’s"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "Het bereik bevat te veel pagina’s"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "Het bereik bevat geen pagina’s"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "Rood"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "Groen"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "Blauw"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "Kleurtoon"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "Verzadiging"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "Helderheid"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "Cyaan"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "Geel"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "Zwart"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "Dekking"
+
+#~ msgid "Note"
+#~ msgstr "Notitie"
+
+#~ msgid "Gray"
+#~ msgstr "Grijs"
+
+#~ msgid "Orientation"
+#~ msgstr "Stand"
+
+#~ msgid "Basic"
+#~ msgstr "Eenvoudig"
+
+#~ msgid "Number"
+#~ msgstr "Nummer"

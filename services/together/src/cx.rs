@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use byo::Prop;
 use byo_kit::out::clean;
 use byo_kit::page::Page;
+use byo_kit::tr;
 
 use crate::objects::{FAR, HERE, Object, Objects, is_id, local, owner};
 use crate::themes::Bundle;
@@ -417,7 +418,7 @@ impl Cx {
     pub fn name(&self, device: &str) -> String {
         let name = self.devices.get(device).map(|d| d.name.as_str());
         name.filter(|n| !n.is_empty())
-            .unwrap_or("Another Device")
+            .unwrap_or(tr!("Another Device"))
             .to_owned()
     }
 

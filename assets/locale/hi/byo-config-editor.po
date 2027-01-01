@@ -1,0 +1,2540 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/config-editor/src/domain.rs
+msgid "Enter a name"
+msgstr "नाम डालें"
+
+#: apps/config-editor/src/domain.rs
+msgid "Names can’t contain line breaks"
+msgstr "नाम में पंक्ति विराम नहीं हो सकते"
+
+#: apps/config-editor/src/domain.rs
+msgid "Names can only contain a–z, 0–9, -, _ and ."
+msgstr "नाम में सिर्फ़ a–z, 0–9, -, _ और . हो सकते हैं"
+
+#. Adds a value that is text
+#: apps/config-editor/src/draw.rs
+msgid "Text…"
+msgstr "टेक्स्ट…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Number…"
+msgstr "संख्या…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Boolean…"
+msgstr "बूलियन…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Date…"
+msgstr "तारीख़…"
+
+#: apps/config-editor/src/draw.rs
+msgid "List…"
+msgstr "सूची…"
+
+#. Adds a kind of value: names with values
+#: apps/config-editor/src/draw.rs
+msgid "Table…"
+msgstr "तालिका…"
+
+#: apps/config-editor/src/draw.rs
+msgid "New Domain…"
+msgstr "नया डोमेन…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Open in Text Editor"
+msgstr "टेक्स्ट संपादक में खोलें"
+
+#: apps/config-editor/src/draw.rs
+msgid "Edit Value…"
+msgstr "मान संपादित करें…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Remove or Reset"
+msgstr "हटाएँ या रीसेट करें"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy Value"
+msgstr "मान कॉपी करें"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy Path"
+msgstr "पाथ कॉपी करें"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy as Command"
+msgstr "कमांड के रूप में कॉपी करें"
+
+#: apps/config-editor/src/draw.rs
+msgid "Restore Defaults for Domain"
+msgstr "डोमेन के डिफ़ॉल्ट रीस्टोर करें"
+
+#. A button that goes to the folder above
+#: apps/config-editor/src/draw.rs
+msgid "Up"
+msgstr "ऊपर"
+
+#: apps/config-editor/src/draw.rs
+msgid "Go to Address…"
+msgstr "पते पर जाएँ…"
+
+#: apps/config-editor/src/draw.rs
+msgid "Show Only Changed Settings"
+msgstr "सिर्फ़ बदली गई सेटिंग्ज़ दिखाएँ"
+
+#: apps/config-editor/src/draw.rs
+msgid "Example: appearance.accent"
+msgstr "उदाहरण: appearance.accent"
+
+#: apps/config-editor/src/draw.rs
+msgid "Undo and Redo"
+msgstr "पूर्ववत और फिर से करें"
+
+#. A key is the name of a setting in a file
+#: apps/config-editor/src/draw.rs
+#: apps/config-editor/src/sheet.rs
+msgid "New Key"
+msgstr "नई कुंजी"
+
+#: apps/config-editor/src/draw.rs
+msgid "Show {count} Result"
+msgid_plural "Show {count} Results"
+msgstr[0] "{count} नतीजा दिखाएँ"
+msgstr[1] "{count} नतीजे दिखाएँ"
+
+#: apps/config-editor/src/draw.rs
+msgid "This file contains an error. The previous settings are used until it’s corrected."
+msgstr "इस फ़ाइल में त्रुटि है। ठीक होने तक पिछली सेटिंग्ज़ का उपयोग होता है।"
+
+#: apps/config-editor/src/draw.rs
+msgid "Open File"
+msgstr "फ़ाइल खोलें"
+
+#: apps/config-editor/src/draw.rs
+msgid "Settings aren’t available because byo-settings isn’t running."
+msgstr "सेटिंग्ज़ उपलब्ध नहीं हैं, क्योंकि byo-settings नहीं चल रहा है।"
+
+#: apps/config-editor/src/draw.rs
+msgid "No changed settings"
+msgstr "कोई बदली गई सेटिंग नहीं"
+
+#: apps/config-editor/src/draw.rs
+msgid "No keys"
+msgstr "कोई कुंजी नहीं"
+
+#. Column with the values of settings
+#: apps/config-editor/src/draw.rs
+msgid "Data"
+msgstr "डेटा"
+
+#: apps/config-editor/src/draw.rs
+msgid "Restore Default"
+msgstr "डिफ़ॉल्ट रीस्टोर करें"
+
+#: apps/config-editor/src/draw.rs
+msgid "Settings of another app"
+msgstr "किसी दूसरे ऐप की सेटिंग्ज़"
+
+#: apps/config-editor/src/draw.rs
+msgid "No changes"
+msgstr "कोई बदलाव नहीं"
+
+#: apps/config-editor/src/draw.rs
+msgid "No default"
+msgstr "कोई डिफ़ॉल्ट नहीं"
+
+#. A default value, as in “Default: empty”
+#: apps/config-editor/src/draw.rs
+msgctxt "value"
+msgid "empty"
+msgstr "ख़ाली"
+
+#. “global” is the name of a domain and stays as it is
+#: apps/config-editor/src/draw.rs
+msgid "Default: {value}, from “global”"
+msgstr "डिफ़ॉल्ट: {value}, “global” से"
+
+#: apps/config-editor/src/draw.rs
+msgid "Default: {value}"
+msgstr "डिफ़ॉल्ट: {value}"
+
+#. “global” is the name of a domain and stays as it is
+#: apps/config-editor/src/draw.rs
+msgid "Default value, from “global”"
+msgstr "डिफ़ॉल्ट मान, “global” से"
+
+#: apps/config-editor/src/draw.rs
+msgid "Default value"
+msgstr "डिफ़ॉल्ट मान"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} नतीजा"
+msgstr[1] "{count} नतीजे"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} key, {changed, number} changed"
+msgid_plural "{count} keys, {changed, number} changed"
+msgstr[0] "{count} कुंजी, {changed, number} बदली गई"
+msgstr[1] "{count} कुंजियाँ, {changed, number} बदली गईं"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} folder, {changed, number} changed"
+msgid_plural "{count} folders, {changed, number} changed"
+msgstr[0] "{count} फ़ोल्डर, {changed, number} बदला गया"
+msgstr[1] "{count} फ़ोल्डर, {changed, number} बदले गए"
+
+#: apps/config-editor/src/draw.rs
+msgid "Only changed settings are shown"
+msgstr "सिर्फ़ बदली गई सेटिंग्ज़ दिखाई गई हैं"
+
+#: apps/config-editor/src/known.rs
+msgid "Agents"
+msgstr "एजेंट"
+
+#: apps/config-editor/src/known.rs
+msgid "Colors, sizes and icons"
+msgstr "रंग, आकार और आइकन"
+
+#: apps/config-editor/src/known.rs
+msgid "Audio Recorder"
+msgstr "ऑडियो रिकॉर्डर"
+
+#: apps/config-editor/src/known.rs
+msgid "Backups"
+msgstr "बैकअप"
+
+#: apps/config-editor/src/known.rs
+msgid "Browser"
+msgstr "ब्राउज़र"
+
+#: apps/config-editor/src/known.rs
+msgid "Calendars"
+msgstr "कैलेंडर"
+
+#: apps/config-editor/src/known.rs
+msgid "Camera"
+msgstr "कैमरा"
+
+#: apps/config-editor/src/known.rs
+msgid "Screenshots and screen recordings"
+msgstr "स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग"
+
+#: apps/config-editor/src/known.rs
+msgid "Clipboard history"
+msgstr "क्लिपबोर्ड इतिहास"
+
+#: apps/config-editor/src/known.rs
+msgid "Color Meter"
+msgstr "कलर मीटर"
+
+#: apps/config-editor/src/known.rs
+msgid "Command palette"
+msgstr "कमांड पैलेट"
+
+#: apps/config-editor/src/known.rs
+msgid "Contacts"
+msgstr "संपर्क"
+
+#: apps/config-editor/src/known.rs
+msgid "Containers"
+msgstr "कंटेनर"
+
+#: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "गेम कंट्रोलर"
+
+#: apps/config-editor/src/known.rs
+msgid "Wallpaper and files on the desktop"
+msgstr "वॉलपेपर और डेस्कटॉप की फ़ाइलें"
+
+#: apps/config-editor/src/known.rs
+msgid "Keyboard and pointer of other devices"
+msgstr "दूसरे डिवाइस का कीबोर्ड और पॉइंटर"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictation"
+msgstr "डिक्टेशन"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictionary"
+msgstr "शब्दकोश"
+
+#: apps/config-editor/src/known.rs
+msgid "Disk Usage"
+msgstr "डिस्क उपयोग"
+
+#: apps/config-editor/src/known.rs
+msgid "Display scale"
+msgstr "डिस्प्ले का स्केल"
+
+#: apps/config-editor/src/known.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/config-editor/src/known.rs
+msgid "Text files"
+msgstr "टेक्स्ट फ़ाइलें"
+
+#: apps/config-editor/src/known.rs
+msgid "Fonts"
+msgstr "फ़ॉन्ट"
+
+#: apps/config-editor/src/known.rs
+msgid "Fallback for all domains"
+msgstr "सभी डोमेन के लिए फ़ॉलबैक"
+
+#: apps/config-editor/src/known.rs
+msgid "Home screen of a phone"
+msgstr "फ़ोन की होम स्क्रीन"
+
+#: apps/config-editor/src/known.rs
+msgid "Input methods"
+msgstr "इनपुट विधियाँ"
+
+#: apps/config-editor/src/known.rs
+msgid "On-screen keyboard"
+msgstr "ऑन-स्क्रीन कीबोर्ड"
+
+#: apps/config-editor/src/known.rs
+msgid "Keyboard shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu with all apps"
+msgstr "सभी ऐप वाला मेन्यू"
+
+#. What is shown while the screen is locked. A noun
+#: apps/config-editor/src/known.rs
+msgid "Lock screen"
+msgstr "लॉक स्क्रीन"
+
+#: apps/config-editor/src/known.rs
+msgid "Virtual Machines"
+msgstr "वर्चुअल मशीन"
+
+#: apps/config-editor/src/known.rs
+msgid "Mail"
+msgstr "मेल"
+
+#: apps/config-editor/src/known.rs
+msgid "Maps"
+msgstr "मानचित्र"
+
+#: apps/config-editor/src/known.rs
+msgid "Minefield"
+msgstr "माइनफ़ील्ड"
+
+#: apps/config-editor/src/known.rs
+msgid "Audio Mixer"
+msgstr "ऑडियो मिक्सर"
+
+#: apps/config-editor/src/known.rs
+msgid "Notes"
+msgstr "नोट्स"
+
+#: apps/config-editor/src/known.rs
+msgid "This app"
+msgstr "यह ऐप"
+
+#: apps/config-editor/src/known.rs
+msgid "Paint"
+msgstr "पेंट"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu bar"
+msgstr "मेन्यू बार"
+
+#: apps/config-editor/src/known.rs
+msgid "Passwords"
+msgstr "पासवर्ड"
+
+#: apps/config-editor/src/known.rs
+msgid "Photos"
+msgstr "तस्वीरें"
+
+#: apps/config-editor/src/known.rs
+msgid "Videos and music"
+msgstr "वीडियो और संगीत"
+
+#. The name of the app for feeds and books, not a person
+#: apps/config-editor/src/known.rs
+msgid "Reader"
+msgstr "रीडर"
+
+#: apps/config-editor/src/known.rs
+msgid "Formats of dates, times and units"
+msgstr "तारीख़, समय और इकाइयों के फ़ॉर्मैट"
+
+#: apps/config-editor/src/known.rs
+msgid "Reminders"
+msgstr "रिमाइंडर"
+
+#: apps/config-editor/src/known.rs
+msgid "Remote Desktop"
+msgstr "रिमोट डेस्कटॉप"
+
+#: apps/config-editor/src/known.rs
+msgid "Screen saver and sleep"
+msgstr "स्क्रीन सेवर और स्लीप"
+
+#: apps/config-editor/src/known.rs
+msgid "File search"
+msgstr "फ़ाइल खोज"
+
+#. Settings of the menu Share, which sends files and links to apps and people
+#: apps/config-editor/src/known.rs
+msgid "Sharing"
+msgstr "शेयरिंग"
+
+#: apps/config-editor/src/known.rs
+msgid "Shelf"
+msgstr "शेल्फ़"
+
+#: apps/config-editor/src/known.rs
+msgid "Sidebars of apps"
+msgstr "ऐप के साइडबार"
+
+#: apps/config-editor/src/known.rs
+msgid "Solitaire"
+msgstr "सॉलिटेयर"
+
+#: apps/config-editor/src/known.rs
+msgid "Spoken text"
+msgstr "बोला गया टेक्स्ट"
+
+#: apps/config-editor/src/known.rs
+msgid "Stocks"
+msgstr "स्टॉक"
+
+#: apps/config-editor/src/known.rs
+msgid "Task Manager"
+msgstr "टास्क मैनेजर"
+
+#: apps/config-editor/src/known.rs
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+#: apps/config-editor/src/known.rs
+msgid "Text fields"
+msgstr "टेक्स्ट फ़ील्ड"
+
+#: apps/config-editor/src/known.rs
+msgid "Shared between my devices"
+msgstr "मेरे डिवाइस के बीच शेयर किया गया"
+
+#: apps/config-editor/src/known.rs
+msgid "Customized toolbars"
+msgstr "कस्टमाइज़ किए गए टूलबार"
+
+#: apps/config-editor/src/known.rs
+msgid "Torrents"
+msgstr "टोरेंट"
+
+#: apps/config-editor/src/known.rs
+msgid "Trackpad"
+msgstr "ट्रैकपैड"
+
+#: apps/config-editor/src/known.rs
+msgid "Video Editor"
+msgstr "वीडियो संपादक"
+
+#: apps/config-editor/src/known.rs
+msgid "Images and PDFs"
+msgstr "इमेज और PDF"
+
+#: apps/config-editor/src/known.rs
+msgid "Online wallpapers"
+msgstr "ऑनलाइन वॉलपेपर"
+
+#: apps/config-editor/src/known.rs
+msgid "Weather"
+msgstr "मौसम"
+
+#: apps/config-editor/src/known.rs
+msgid "Window frames and buttons"
+msgstr "विंडो फ़्रेम और बटन"
+
+#: apps/config-editor/src/known.rs
+msgid "Windows programs"
+msgstr "Windows प्रोग्राम"
+
+#: apps/config-editor/src/known.rs
+msgid "Writing Tools"
+msgstr "लेखन टूल"
+
+#: apps/config-editor/src/known.rs
+msgid "The agent for new sessions. If empty, the one from the last session."
+msgstr "नए सत्रों का एजेंट। ख़ाली होने पर पिछले सत्र वाला।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for new sessions. If empty, the one from the last session."
+msgstr "नए सत्रों का फ़ोल्डर। ख़ाली होने पर पिछले सत्र वाला।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the agent’s thoughts."
+msgstr "एजेंट के विचार दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a notification when an agent is done or needs a response and its session isn’t visible."
+msgstr "जब एजेंट का काम पूरा हो या उसे जवाब चाहिए और उसका सत्र दिख न रहा हो, तब सूचना दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Dark or light appearance."
+msgstr "गहरा या हल्का अपीयरेंस।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colors."
+msgstr "चयन और ज़रूरी कंट्रोल का रंग, #rrggbb के रूप में। “multicolor” होने पर यह नीला होता है, और ऐप और आइकन अपने रंग रखते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Let apps have their own accent colors. With “multicolor”, they do until you choose an accent color, and with “auto”, the theme decides about that."
+msgstr "ऐप को अपने ऐक्सेंट रंग रखने दें। “multicolor” होने पर वे तब तक ऐसा करते हैं जब तक आप ऐक्सेंट रंग नहीं चुनते, और “auto” होने पर यह थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether icons in toolbars have their own colors or the accent color. With “auto”, they have the accent color if you choose one."
+msgstr "टूलबार के आइकन के अपने रंग हों या ऐक्सेंट रंग। “auto” होने पर, अगर आप ऐक्सेंट रंग चुनते हैं तो उनमें वही रंग होता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “high”, lines and text stand out more."
+msgstr "“high” होने पर रेखाएँ और टेक्स्ट ज़्यादा उभरकर दिखते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Reduce animations to a minimum."
+msgstr "ऐनिमेशन कम से कम करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
+msgstr "सब कुछ डेस्कटॉप या फ़ोन जैसा दिखाएँ। “auto” होने पर यह स्क्रीन के आकार पर निर्भर करता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale of all text, such as 1.2."
+msgstr "सारे टेक्स्ट का स्केल, जैसे 1.2।"
+
+#: apps/config-editor/src/known.rs
+msgid "The icons of apps, files and folders: the name of a folder in “icons” in the data folders."
+msgstr "ऐप, फ़ाइलों और फ़ोल्डर के आइकन: डेटा फ़ोल्डर के “icons” में किसी फ़ोल्डर का नाम।"
+
+#: apps/config-editor/src/known.rs
+msgid "The shape of the tiles behind icons of apps. With “none”, there are no tiles. If empty, the theme decides."
+msgstr "ऐप आइकन के पीछे की टाइल की आकृति। “none” होने पर कोई टाइल नहीं होती। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of these tiles, as #rrggbb. With “auto”, it fits the icon."
+msgstr "इन टाइल का रंग, #rrggbb के रूप में। “auto” होने पर यह आइकन से मेल खाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether these tiles have light, shadows and edges. If empty, the theme decides."
+msgstr "इन टाइल में रोशनी, छाया और किनारे हों या नहीं। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The icons in toolbars, buttons and sidebars. With “NudgeMonochrome”, they have the color of the text."
+msgstr "टूलबार, बटन और साइडबार के आइकन। “NudgeMonochrome” होने पर उनका रंग टेक्स्ट जैसा होता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale of the pointer, up to 4."
+msgstr "पॉइंटर का स्केल, 4 तक।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of the pointer, as #rrggbb. If empty, it’s black."
+msgstr "पॉइंटर का रंग, #rrggbb के रूप में। ख़ाली होने पर काला।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “off”, shaking the pointer doesn’t make it larger."
+msgstr "“off” होने पर पॉइंटर को हिलाने से वह बड़ा नहीं होता।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “system”, the pointers of the system’s theme are used."
+msgstr "“system” होने पर सिस्टम की थीम के पॉइंटर का उपयोग होता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "“off” होने पर अक्षर पूरे पिक्सेल से बनते हैं। “subpixel” होने पर, अगर GPU से कुछ नहीं बनाया जाता, तो वे LCD की लाल, हरी और नीली पट्टियों का उपयोग करते हैं। कोई संख्या, जैसे “18”, पिक्सेल में वह आकार है जिससे अक्षर स्मूद होने लगते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
+msgstr "थीम: डेटा फ़ोल्डर के “byo-os/themes” में किसी फ़ाइल का नाम। ख़ाली होने पर डिफ़ॉल्ट रूप।"
+
+#: apps/config-editor/src/known.rs
+msgid "The accent color of the theme, such as “lake”. If empty, its first one."
+msgstr "थीम का ऐक्सेंट रंग, जैसे “lake”। ख़ाली होने पर उसका पहला रंग।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Classic, or its own colors, such as “face=#d5ccbb title=#008080”. If empty, its first one."
+msgstr "थीम Redmond Classic की रंग योजना, या उसके अपने रंग, जैसे “face=#d5ccbb title=#008080”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "थीम Cupertino Classic की रंग योजना, या उसके अपने रंग, जैसे “face=#e4dccc”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "थीम Redmond Vintage की रंग योजना, या उसके अपने रंग, जैसे “face=#e4dccc”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "थीम Cupertino Vintage की रंग योजना, या उसके अपने रंग, जैसे “face=#e4dccc”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "थीम Mountain View Classic की रंग योजना, या उसके अपने रंग, जैसे “face=#e4dccc”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Studio, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "थीम Mountain View Studio की रंग योजना, या उसके अपने रंग, जैसे “face=#e4dccc”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Workstation Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "थीम Workstation Classic की रंग योजना, या उसके अपने रंग, जैसे “face=#e4dccc”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redwood Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "थीम Redwood Classic की रंग योजना, या उसके अपने रंग, जैसे “face=#c8c8c8”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Menlo Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "थीम Menlo Classic की रंग योजना, या उसके अपने रंग, जैसे “face=#c8c8c8”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Ceramic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "थीम Ceramic की रंग योजना, या उसके अपने रंग, जैसे “face=#c8c8c8”। ख़ाली होने पर उसकी पहली योजना।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, every window has a title bar above its toolbar. If empty, the theme decides."
+msgstr "“always” होने पर हर विंडो के टूलबार के ऊपर टाइटल बार होता है। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “labels”, buttons in toolbars have their names below them. If empty, the theme decides."
+msgstr "“labels” होने पर टूलबार के बटन के नीचे उनके नाम होते हैं। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the window buttons. If empty, the theme decides."
+msgstr "विंडो बटन की जगह। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The shape of title bars, if the window buttons aren’t dots. With “wide”, they cover the window frame, and with “tab”, they’re only as wide as the title. If empty, the theme decides."
+msgstr "टाइटल बार की आकृति, अगर विंडो बटन बिंदु नहीं हैं। “wide” होने पर वे विंडो फ़्रेम को ढकते हैं, और “tab” होने पर वे सिर्फ़ शीर्षक जितने चौड़े होते हैं। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How far titles stick out of title bars with “bubble”, up to 10 pixels. If empty, the theme decides."
+msgstr "“bubble” होने पर शीर्षक टाइटल बार से कितना बाहर निकलते हैं, 10 पिक्सेल तक। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of app menus: at the top of the screen, in each window, or in a floating panel. If empty, the theme decides."
+msgstr "ऐप मेन्यू की जगह: स्क्रीन के ऊपर, हर विंडो में, या फ़्लोटिंग पैनल में। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “button”, app menus are behind a button. If empty, the theme decides."
+msgstr "“button” होने पर ऐप मेन्यू एक बटन के पीछे होते हैं। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of menu bars in windows, from 18 to 40 pixels. If empty, the theme decides."
+msgstr "विंडो में मेन्यू बार की ऊँचाई, 18 से 40 पिक्सेल। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the panel is as wide as the screen, only in its corners, or in the taskbar. If empty, the theme decides."
+msgstr "पैनल स्क्रीन जितना चौड़ा हो, सिर्फ़ उसके कोनों में हो, या टास्कबार में हो। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the menu with all apps, unless “style” in “launcher” says something else. If empty, the theme decides."
+msgstr "सभी ऐप वाले मेन्यू की शैली, जब तक “launcher” में “style” कुछ और न कहे। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The side of vertical scroll bars that are always visible. If empty, the theme decides."
+msgstr "हमेशा दिखने वाले वर्टिकल स्क्रोल बार किस ओर हों। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of the window frame below the content, from 1 to 12 pixels. If empty, the theme decides."
+msgstr "सामग्री के नीचे विंडो फ़्रेम की ऊँचाई, 1 से 12 पिक्सेल। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the dock if it’s automatic. If empty, the theme decides."
+msgstr "Dock की जगह, अगर वह स्वचालित है। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the window title. If empty, the theme decides."
+msgstr "विंडो के शीर्षक की जगह। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where search fields have a magnifying glass. If empty, the theme decides."
+msgstr "खोज फ़ील्ड में मैग्निफ़ाइंग ग्लास कहाँ हो। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the logo in the panel is light or dark. If empty, the theme decides."
+msgstr "पैनल का लोगो हल्का हो या गहरा। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the window buttons. If empty, the theme decides."
+msgstr "विंडो बटन की शैली। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The corners of window frames. If empty, the theme decides."
+msgstr "विंडो फ़्रेम के कोने। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How dialogs of a window appear: as sheets below its toolbar, as separate windows in front of it, or as boxes in the middle of the screen. If empty, the theme decides."
+msgstr "विंडो के डायलॉग कैसे दिखें: उसके टूलबार के नीचे शीट के रूप में, उसके सामने अलग विंडो के रूप में, या स्क्रीन के बीच में बॉक्स के रूप में। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How windows open, close and are minimized. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."
+msgstr "विंडो कैसे खुलती, बंद होती और मिनिमाइज़ होती हैं। “outlines” होने पर आइकन और विंडो के बीच आउटलाइन उड़ती हैं, और “title” होने पर विंडो और टास्कबार के बीच टाइटल बार उड़ता है। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
+msgstr "विंडो को खिसकाते या उसका आकार बदलते समय पॉइंटर के साथ क्या चलता है: ख़ुद विंडो, एक आउटलाइन, या विंडो के फ़्रेम जितनी चौड़ी आउटलाइन। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
+msgstr "विंडो के आकार वाला बटन क्या करता है: फ़ुल स्क्रीन, मैक्सिमाइज़, या विंडो को उसकी सामग्री के अनुसार फ़िट करना। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of title bars, from 16 to 48 pixels. If empty, the theme decides."
+msgstr "टाइटल बार की ऊँचाई, 16 से 48 पिक्सेल। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of window buttons that aren’t dots, from 11 to 48 pixels. If empty, the theme decides."
+msgstr "उन विंडो बटन की चौड़ाई जो बिंदु नहीं हैं, 11 से 48 पिक्सेल। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The space between the buttons of windows, in pixels. Usually the theme says that."
+msgstr "विंडो के बटन के बीच की जगह, पिक्सेल में। आम तौर पर यह थीम बताती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the button that closes windows, from 11 to 64 pixels, if it differs from the others. If empty, the theme decides."
+msgstr "विंडो बंद करने वाले बटन की चौड़ाई, 11 से 64 पिक्सेल, अगर वह बाक़ी से अलग है। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of window buttons that aren’t dots, from 11 to 24 pixels. If empty, the theme decides."
+msgstr "उन विंडो बटन की ऊँचाई जो बिंदु नहीं हैं, 11 से 24 पिक्सेल। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the window frame, from 1 to 8 pixels, if the window buttons aren’t dots. If empty, the theme decides."
+msgstr "विंडो फ़्रेम की चौड़ाई, 1 से 8 पिक्सेल, अगर विंडो बटन बिंदु नहीं हैं। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The height of the window frame above the title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "टाइटल बार के ऊपर विंडो फ़्रेम की ऊँचाई, 1 से 8 पिक्सेल। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the frame around dialogs without a title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "बिना टाइटल बार वाले डायलॉग के चारों ओर के फ़्रेम की चौड़ाई, 1 से 8 पिक्सेल। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, scroll bars are always visible, next to the content. If empty, the theme decides."
+msgstr "“always” होने पर स्क्रोल बार हमेशा सामग्री के बगल में दिखते हैं। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you scroll past the end: content bounces (“on”), stretches, glows at the edge, or stops (“off”). If empty, the theme decides."
+msgstr "अंत के आगे स्क्रोल करने पर क्या होता है: सामग्री उछलती है (“on”), खिंचती है, किनारे पर चमकती है, या रुक जाती है (“off”)। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Arrows on scroll bars: one at each end, both at the same end, or both on the thumb. If empty, the theme decides."
+msgstr "स्क्रोल बार के तीर: हर छोर पर एक, दोनों एक ही छोर पर, या दोनों थंब पर। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, themes with pixel fonts also use them on high-resolution displays, with larger pixels. If empty, the theme decides."
+msgstr "“always” होने पर पिक्सेल फ़ॉन्ट वाली थीम हाई-रिज़ॉल्यूशन डिस्प्ले पर भी उनका उपयोग करती हैं, बड़े पिक्सेल के साथ। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “plain”, menus are opaque. If empty, the theme decides."
+msgstr "“plain” होने पर मेन्यू अपारदर्शी होते हैं। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, menus have space for check marks even if there are none. If empty, the theme decides."
+msgstr "“always” होने पर मेन्यू में टिक के निशान के लिए जगह रहती है, चाहे कोई निशान न हो। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of groups of settings: rows on a card, or a more compact group with an outline. If empty, the theme decides."
+msgstr "सेटिंग्ज़ के समूहों की शैली: कार्ड पर पंक्तियाँ, या आउटलाइन वाला ज़्यादा सघन समूह। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
+msgstr "विंडो और डायलॉग में टैब की शैली। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What pop-up buttons open: a menu, or a list of the same width. If empty, the theme decides."
+msgstr "पॉप-अप बटन क्या खोलते हैं: मेन्यू, या उतनी ही चौड़ी सूची। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of Back and Forward in toolbars: buttons like all others, or two round ones. If empty, the theme decides."
+msgstr "टूलबार में “वापस” और “आगे” की शैली: बाक़ी सभी जैसे बटन, या दो गोल बटन। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the buttons of steppers. If empty, the theme decides."
+msgstr "स्टेपर के बटन की जगह। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
+msgstr "स्विच कैसे दिखें। “radio” होने पर वे “चालू” और “बंद” रेडियो बटन होते हैं, और “button” होने पर बत्ती वाला बटन। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the microphone. “default” is the input device of the system."
+msgstr "माइक्रोफ़ोन की ID। “default” सिस्टम का इनपुट डिवाइस है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The recording quality. “music” takes more space than “voice”."
+msgstr "रिकॉर्डिंग की क्वालिटी। “music” में “voice” से ज़्यादा जगह लगती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for recordings. If empty, they’re only available in the app."
+msgstr "रिकॉर्डिंग का फ़ोल्डर। ख़ाली होने पर वे सिर्फ़ ऐप में उपलब्ध होती हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up by itself, as often as each location says."
+msgstr "अपने-आप बैकअप लें, हर स्थान में तय किए गए अंतराल पर।"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up while the computer runs on battery."
+msgstr "कंप्यूटर बैटरी पर चलते समय बैकअप लें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Back up over metered networks, such as those of a phone."
+msgstr "सीमित डेटा वाले नेटवर्क पर बैकअप लें, जैसे फ़ोन का नेटवर्क।"
+
+#: apps/config-editor/src/known.rs
+msgid "The fastest upload to other devices, in kilobytes per second. 0 means no limit."
+msgstr "दूसरे डिवाइस पर अपलोड की अधिकतम गति, किलोबाइट प्रति सेकंड में। 0 का मतलब है कोई सीमा नहीं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders that are backed up. If empty, the home folder."
+msgstr "वे फ़ोल्डर जिनका बैकअप लिया जाता है। ख़ाली होने पर होम फ़ोल्डर।"
+
+#: apps/config-editor/src/known.rs
+msgid "Files and folders in those that aren’t backed up."
+msgstr "उनमें मौजूद वे फ़ाइलें और फ़ोल्डर जिनका बैकअप नहीं लिया जाता।"
+
+#: apps/config-editor/src/known.rs
+msgid "Other folders where backups can be kept."
+msgstr "दूसरे फ़ोल्डर जहाँ बैकअप रखे जा सकते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "What new windows open with: a new tab, the tabs from the last time, or the start page."
+msgstr "नई विंडो किसके साथ खुलती हैं: नया टैब, पिछली बार के टैब, या शुरुआती पेज।"
+
+#: apps/config-editor/src/known.rs
+msgid "The address of the start page."
+msgstr "शुरुआती पेज का पता।"
+
+#: apps/config-editor/src/known.rs
+msgid "The default folder for downloads."
+msgstr "डाउनलोड का डिफ़ॉल्ट फ़ोल्डर।"
+
+#: apps/config-editor/src/known.rs
+msgid "The search engine of the address field."
+msgstr "पता फ़ील्ड का खोज इंजन।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show search suggestions. What you type is sent to the search engine."
+msgstr "खोज सुझाव दिखाएँ। आप जो टाइप करते हैं, वह खोज इंजन को भेजा जाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Block pop-up windows."
+msgstr "पॉप-अप विंडो ब्लॉक करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow JavaScript. Many websites don’t work without it."
+msgstr "JavaScript की अनुमति दें। इसके बिना कई वेबसाइटें काम नहीं करतीं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether controls in webpages look like those of the desktop. This lets websites detect your theme."
+msgstr "वेब पेज के कंट्रोल डेस्कटॉप जैसे दिखें या नहीं। इससे वेबसाइटें आपकी थीम का पता लगा सकती हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "What going back or forward with two fingers looks like: the page moves, or an arrow comes from the edge."
+msgstr "दो उँगलियों से पीछे या आगे जाना कैसा दिखे: पेज खिसके, या किनारे से तीर आए।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show tabs at the side of the window instead of at the top."
+msgstr "टैब ऊपर के बजाय विंडो की साइड में दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The first day of the week. “auto” follows the system language."
+msgstr "सप्ताह का पहला दिन। “auto” सिस्टम की भाषा के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The calendar for new events: the last one that was chosen."
+msgstr "नए इवेंट का कैलेंडर: जो पिछली बार चुना गया था।"
+
+#: apps/config-editor/src/known.rs
+msgid "The view when Calendar opens."
+msgstr "“कैलेंडर” ऐप खुलने पर दृश्य।"
+
+#: apps/config-editor/src/known.rs
+msgid "The default duration of new events, in minutes."
+msgstr "नए इवेंट की डिफ़ॉल्ट अवधि, मिनट में।"
+
+#: apps/config-editor/src/known.rs
+msgid "The default reminder for new events, in minutes before they start. “none” turns it off."
+msgstr "नए इवेंट का डिफ़ॉल्ट रिमाइंडर, शुरू होने से कितने मिनट पहले। “none” इसे बंद करता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for photos and videos. If empty, it is “Camera” in Pictures."
+msgstr "तस्वीरों और वीडियो का फ़ोल्डर। ख़ाली होने पर तस्वीरें फ़ोल्डर में “Camera”।"
+
+#: apps/config-editor/src/known.rs
+msgid "The largest resolution, in rows of pixels."
+msgstr "सबसे बड़ा रिज़ॉल्यूशन, पिक्सेल की पंक्तियों में।"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the microphone for videos. “default” is the input device of the system, and “none” records no sound."
+msgstr "वीडियो के माइक्रोफ़ोन की ID। “default” सिस्टम का इनपुट डिवाइस है, और “none” होने पर ध्वनि रिकॉर्ड नहीं होती।"
+
+#: apps/config-editor/src/known.rs
+msgid "Mirror the preview, except for cameras on the back."
+msgstr "पीछे के कैमरों को छोड़कर प्रीव्यू को मिरर करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Save photos and videos mirrored if the preview is."
+msgstr "प्रीव्यू मिरर होने पर तस्वीरें और वीडियो भी मिरर करके सेव करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show lines that divide the picture into thirds."
+msgstr "तस्वीर को तीन हिस्सों में बाँटने वाली रेखाएँ दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the camera that was last used."
+msgstr "पिछली बार उपयोग किए गए कैमरे की ID।"
+
+#: apps/config-editor/src/known.rs
+msgid "The delay before a photo or video, in seconds."
+msgstr "तस्वीर या वीडियो से पहले की देरी, सेकंड में।"
+
+#: apps/config-editor/src/known.rs
+msgid "The effect for photos and videos."
+msgstr "तस्वीरों और वीडियो का इफ़ेक्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn on the light next to the camera for photos and videos."
+msgstr "तस्वीरों और वीडियो के लिए कैमरे के बगल की लाइट चालू करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where screenshots are saved. Can also be the path of a folder."
+msgstr "स्क्रीनशॉट कहाँ सेव होते हैं। यह किसी फ़ोल्डर का पाथ भी हो सकता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The delay before a screenshot is taken, in seconds."
+msgstr "स्क्रीनशॉट लेने से पहले की देरी, सेकंड में।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the pointer in screenshots and recordings."
+msgstr "स्क्रीनशॉट और रिकॉर्डिंग में पॉइंटर दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a floating thumbnail after each screenshot."
+msgstr "हर स्क्रीनशॉट के बाद फ़्लोटिंग थंबनेल दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Include the shadow in screenshots of windows."
+msgstr "विंडो के स्क्रीनशॉट में छाया शामिल करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The microphone for screen recordings. Can also be the ID of one."
+msgstr "स्क्रीन रिकॉर्डिंग का माइक्रोफ़ोन। यह किसी माइक्रोफ़ोन की ID भी हो सकती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Include computer audio in screen recordings."
+msgstr "स्क्रीन रिकॉर्डिंग में कंप्यूटर का ऑडियो शामिल करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum frame rate of screen recordings, up to 60."
+msgstr "स्क्रीन रिकॉर्डिंग का अधिकतम फ़्रेम रेट, 60 तक।"
+
+#: apps/config-editor/src/known.rs
+msgid "The last mode that was chosen in the capture bar."
+msgstr "कैप्चर बार में पिछली बार चुना गया मोड।"
+
+#: apps/config-editor/src/known.rs
+msgid "The last portion of the screen that was selected."
+msgstr "स्क्रीन का पिछली बार चुना गया हिस्सा।"
+
+#: apps/config-editor/src/known.rs
+msgid "Keep a history of copied items. Turning this off deletes the history."
+msgstr "कॉपी किए गए आइटम का इतिहास रखें। इसे बंद करने पर इतिहास डिलीट हो जाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Pause the clipboard history. New items aren’t added."
+msgstr "क्लिपबोर्ड इतिहास पॉज़ करें। नए आइटम नहीं जोड़े जाते।"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of items. Pinned items aren’t counted."
+msgstr "आइटम की अधिकतम संख्या। पिन किए गए आइटम नहीं गिने जाते।"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of days after which items are deleted. With 0, they’re kept forever."
+msgstr "कितने दिन बाद आइटम डिलीट होते हैं। 0 होने पर वे हमेशा रखे जाते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of an item, in megabytes. Larger ones aren’t kept."
+msgstr "आइटम का अधिकतम आकार, मेगाबाइट में। इससे बड़े नहीं रखे जाते।"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of the whole history, in megabytes."
+msgstr "पूरे इतिहास का अधिकतम आकार, मेगाबाइट में।"
+
+#: apps/config-editor/src/known.rs
+msgid "Include images."
+msgstr "इमेज शामिल करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Save the history to disk, in files that aren’t encrypted. Otherwise, it’s deleted when you log out."
+msgstr "इतिहास डिस्क पर सेव करें, ऐसी फ़ाइलों में जो एन्क्रिप्ट नहीं हैं। नहीं तो लॉग आउट करने पर यह डिलीट हो जाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Paste the chosen item immediately, instead of only copying it."
+msgstr "चुने गए आइटम को सिर्फ़ कॉपी करने के बजाय तुरंत पेस्ट करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Share the clipboard with the system around it when BYO/OS runs in a window."
+msgstr "BYO/OS के विंडो में चलने पर क्लिपबोर्ड को बाहर के सिस्टम के साथ शेयर करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcut that opens the history, such as Meta+Shift+V. If empty, the default one."
+msgstr "इतिहास खोलने वाला कीबोर्ड शॉर्टकट, जैसे Meta+Shift+V। ख़ाली होने पर डिफ़ॉल्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "The app IDs of apps whose copied items aren’t kept, separated by spaces."
+msgstr "उन ऐप की ID जिनके कॉपी किए गए आइटम नहीं रखे जाते, स्पेस से अलग की हुई।"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcuts that open the command palette, separated by spaces."
+msgstr "कमांड पैलेट खोलने वाले कीबोर्ड शॉर्टकट, स्पेस से अलग किए हुए।"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort contacts by last or first name."
+msgstr "संपर्कों को उपनाम या पहले नाम से क्रमबद्ध करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the address book for new contacts if no other one is open. If empty, the first one."
+msgstr "नए संपर्कों की पता पुस्तिका की ID, अगर कोई दूसरी न खुली हो। ख़ाली होने पर पहली।"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the engine that Containers opens. If empty, the default engine."
+msgstr "उस इंजन की ID जिसे “कंटेनर” ऐप खोलता है। ख़ाली होने पर डिफ़ॉल्ट इंजन।"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of existing lines that are loaded when the logs of a container are opened."
+msgstr "कंटेनर का लॉग खोलने पर कितनी मौजूदा पंक्तियाँ लोड होती हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show when each line of a log was written."
+msgstr "दिखाएँ कि लॉग की हर पंक्ति कब लिखी गई।"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of the sampled area, in pixels. The color is its average."
+msgstr "सैंपल किए जाने वाले हिस्से का आकार, पिक्सेल में। रंग उसका औसत होता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The format of color values."
+msgstr "रंगों के मान का फ़ॉर्मैट।"
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "ऑन-स्क्रीन कंट्रोलर कब दिखता है। “auto” होने पर उन गेम में, जिन्हें कंट्रोलर चाहिए, अगर कोई कनेक्टेड न हो।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "ऑन-स्क्रीन कंट्रोलर कहाँ होता है। “auto” होने पर वहाँ, जहाँ गेम चाहता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "ऑन-स्क्रीन कंट्रोलर कितना बड़ा है, 0.6 से 1.6।"
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "ऑन-स्क्रीन कंट्रोलर कितना अपारदर्शी है, 0.2 से 1।"
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "बटन पर क्या लिखा होता है। “auto” होने पर वही, जो आपके कंट्रोलर पर है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "स्टिक के असर करने से पहले उसे कितना हिलाना पड़ता है, 0 से 0.5।"
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "पुष्टि करने और वापस जाने वाले बटन आपस में बदलें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "गेम के बाहर भी कंट्रोलर इस्तेमाल करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "कंट्रोलर कितना वाइब्रेट करते हैं, 0 से 1।"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "दाईं स्टिक कितनी तेज़ी से स्क्रोल करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "जो ऐप BYO/OS के लिए नहीं बने हैं, उनके लिए कंट्रोलर क्या होता है। “keys” का मतलब है कीबोर्ड और माउस।"
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "बटन अपने सामान्य काम के बजाय क्या करते हैं, हर कंट्रोलर के लिए एक पंक्ति, जैसे “045e-028e app=org.example.Game south=east”।"
+
+#: apps/config-editor/src/known.rs
+msgid "The path of the wallpaper image."
+msgstr "वॉलपेपर इमेज का पाथ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The path of the wallpaper image in Dark Mode."
+msgstr "गहरे मोड में वॉलपेपर इमेज का पाथ।"
+
+#: apps/config-editor/src/known.rs
+msgid "How the wallpaper is scaled if its shape differs from that of the screen."
+msgstr "वॉलपेपर की आकृति स्क्रीन से अलग होने पर उसे कैसे स्केल किया जाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The background color around the wallpaper, as #rrggbb."
+msgstr "वॉलपेपर के चारों ओर का बैकग्राउंड रंग, #rrggbb के रूप में।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show files on the desktop."
+msgstr "डेस्कटॉप पर फ़ाइलें दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Group files on the desktop into stacks."
+msgstr "डेस्कटॉप की फ़ाइलों के स्टैक बनाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "What stacks on the desktop are grouped by."
+msgstr "डेस्कटॉप पर स्टैक किस आधार पर बनते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that the desktop shows. If empty, the default one."
+msgstr "डेस्कटॉप पर दिखने वाला फ़ोल्डर। ख़ाली होने पर डिफ़ॉल्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of icons on the desktop, in pixels. If empty, it is up to the theme."
+msgstr "डेस्कटॉप आइकन का आकार, पिक्सेल में। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What files on the desktop are sorted by."
+msgstr "डेस्कटॉप की फ़ाइलें किस आधार पर क्रमबद्ध होती हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort files on the desktop in reverse order."
+msgstr "डेस्कटॉप की फ़ाइलें उलटे क्रम में रखें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The devices next to your displays, such as 'ID side=right of=display offset=0'."
+msgstr "आपके डिस्प्ले के बगल के डिवाइस, जैसे 'ID side=right of=display offset=0'।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use one keyboard and pointer for all devices next to your displays."
+msgstr "अपने डिस्प्ले के बगल के सभी डिवाइस के लिए एक कीबोर्ड और पॉइंटर का उपयोग करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow dictation to use the microphone."
+msgstr "डिक्टेशन को माइक्रोफ़ोन का उपयोग करने की अनुमति दें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that start and stop dictation. “Control*2” is pressing Control twice, and “none” turns it off."
+msgstr "डिक्टेशन शुरू और बंद करने वाली कुंजियाँ। “Control*2” का मतलब है Control दो बार दबाना, और “none” इसे बंद करता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The language that you speak, such as “de”. “auto” detects it for each sentence."
+msgstr "आपकी बोलने की भाषा, जैसे “de”। “auto” हर वाक्य के लिए इसे पहचानता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What turns speech into text: Whisper, a model that writes while you speak, or an online service that hears what you say."
+msgstr "बोली को टेक्स्ट में कौन बदलता है: Whisper, आपके बोलते समय लिखने वाला मॉडल, या कोई ऑनलाइन सेवा जो आपकी बात सुनती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The speech model for Whisper. More accurate ones need a faster computer."
+msgstr "Whisper का स्पीच मॉडल। ज़्यादा सटीक मॉडल के लिए तेज़ कंप्यूटर चाहिए।"
+
+#: apps/config-editor/src/known.rs
+msgid "The speech model for “live”. There are fast ones for English, German and Spanish."
+msgstr "“live” का स्पीच मॉडल। अंग्रेज़ी, जर्मन और स्पेनिश के लिए तेज़ मॉडल हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The server for “online”. It has to support the OpenAI transcription API."
+msgstr "“online” का सर्वर। उसे OpenAI के ट्रांसक्रिप्शन API को सपोर्ट करना होगा।"
+
+#: apps/config-editor/src/known.rs
+msgid "The model that the server uses for “online”."
+msgstr "वह मॉडल जिसका उपयोग सर्वर “online” के लिए करता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The servers you’ve allowed to hear what you say. You’re asked before others do."
+msgstr "वे सर्वर जिन्हें आपने अपनी बात सुनने की अनुमति दी है। दूसरों के लिए पहले आपसे पूछा जाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The order of dictionaries, by the names of their folders. Others come last."
+msgstr "शब्दकोशों का क्रम, उनके फ़ोल्डर के नामों के अनुसार। बाक़ी आख़िर में आते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictionaries that aren’t used, by the names of their folders."
+msgstr "वे शब्दकोश जिनका उपयोग नहीं होता, उनके फ़ोल्डर के नामों के अनुसार।"
+
+#: apps/config-editor/src/known.rs
+msgid "Which sizes are shown: the space that files take on the disk, or their length."
+msgstr "कौन-से आकार दिखाए जाते हैं: डिस्क पर फ़ाइलों की घेरी गई जगह, या उनकी लंबाई।"
+
+#: apps/config-editor/src/known.rs
+msgid "Include other volumes that are in a scanned folder."
+msgstr "स्कैन किए गए फ़ोल्डर में मौजूद दूसरे वॉल्यूम शामिल करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the list, the map or both are shown."
+msgstr "सूची, मानचित्र या दोनों दिखाए जाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "How much larger everything is than at the recommended scale of the display, from 0.5 to 3."
+msgstr "डिस्प्ले के सुझाए गए स्केल से सब कुछ कितना बड़ा हो, 0.5 से 3।"
+
+#: apps/config-editor/src/known.rs
+msgid "How fractional scales are drawn. With “mixed”, only apps that draw themselves are scaled down from a whole scale. With “composited”, everything is."
+msgstr "फ़्रैक्शनल स्केल कैसे ड्रॉ किए जाते हैं। “mixed” होने पर सिर्फ़ ख़ुद ड्रॉ करने वाले ऐप को पूर्ण स्केल से छोटा किया जाता है। “composited” होने पर सब कुछ।"
+
+#: apps/config-editor/src/known.rs
+msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
+msgstr "सब कुछ किससे बनाया जाता है: ग्राफ़िक्स प्रोसेसर या सॉफ़्टवेयर से, जो “plain” होने पर बिना पारदर्शिता, “direct” होने पर बिना कंपोज़िटिंग और “simple” होने पर बिना ऐनिमेशन और शैडो के भी होता है। “auto” होने पर वही, जो शुरू होते समय मिला था।"
+
+#: apps/config-editor/src/known.rs
+msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
+msgstr "सब कुछ कितने रंगों में दिखाया जाता है। स्याहियों की सूची भी चलती है, जैसे “inks:black,white,orange”। “auto” होने पर वे सभी रंग, जो डिस्प्ले में हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
+msgstr "बनाया गया एक पिक्सेल हर दिशा में डिस्प्ले के कितने पिक्सेल लेता है, 1 से 4 तक। 2 होने पर सब कुछ एक चौथाई पिक्सेल से बनाया जाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
+msgstr "हाई डायनैमिक रेंज: जिन वीडियो और तस्वीरों में यह है, उन्हें सफ़ेद से ज़्यादा चमकीला दिखाएँ, अगर डिस्प्ले ऐसा कर सकता है। “auto” होने पर डिस्प्ले तभी इसमें जाता है जब ऐसी कोई चीज़ हो।"
+
+#: apps/config-editor/src/known.rs
+msgid "The position and scale of each display, and which one is the main display, such as “dp-1 x=0 y=0 scale=1.5 main”."
+msgstr "हर डिस्प्ले की जगह और स्केल, और कौन-सा मुख्य डिस्प्ले है, जैसे “dp-1 x=0 y=0 scale=1.5 main”।"
+
+#: apps/config-editor/src/known.rs
+msgid "A dock, a taskbar with a button for each window, or minimized windows as icons on the desktop. With “auto”, the theme decides."
+msgstr "Dock, हर विंडो के बटन वाला टास्कबार, या डेस्कटॉप पर आइकन के रूप में मिनिमाइज़ की गई विंडो। “auto” होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The edge of the screen that the dock is on. Only a taskbar can be at the top. With “auto”, the theme decides."
+msgstr "स्क्रीन का वह किनारा जिस पर Dock है। ऊपर सिर्फ़ टास्कबार हो सकता है। “auto” होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Hide the dock until the pointer moves to its edge of the screen."
+msgstr "Dock को तब तक छिपाएँ जब तक पॉइंटर स्क्रीन के उसके किनारे पर न जाए।"
+
+#: apps/config-editor/src/known.rs
+msgid "Minimize windows into the icon of their app."
+msgstr "विंडो को उनके ऐप के आइकन में मिनिमाइज़ करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a background behind the icons in the dock."
+msgstr "Dock में आइकन के पीछे बैकग्राउंड दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show small pictures of an app’s windows while the pointer is over it."
+msgstr "पॉइंटर ऐप पर होने पर उसकी विंडो की छोटी तस्वीरें दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the apps that are kept in the dock in the taskbar, too."
+msgstr "Dock में रखे गए ऐप टास्कबार में भी दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "When windows of an app share a button in the taskbar. With “auto”, if there isn’t enough space for all."
+msgstr "ऐप की विंडो कब टास्कबार में एक ही बटन में रहें। “auto” होने पर, जब सबके लिए पर्याप्त जगह न हो।"
+
+#: apps/config-editor/src/known.rs
+msgid "The apps that are kept in the dock, in order. If not set, a default selection."
+msgstr "Dock में रखे गए ऐप, क्रम से। सेट न होने पर डिफ़ॉल्ट ऐप।"
+
+#: apps/config-editor/src/known.rs
+msgid "Wrap long lines."
+msgstr "लंबी पंक्तियाँ रैप करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of plain text. If empty, the default font of the system."
+msgstr "प्लेन टेक्स्ट का फ़ॉन्ट। ख़ाली होने पर सिस्टम का डिफ़ॉल्ट फ़ॉन्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "The font size of plain text, from 8 to 48."
+msgstr "प्लेन टेक्स्ट के फ़ॉन्ट का आकार, 8 से 48।"
+
+#: apps/config-editor/src/known.rs
+msgid "Open files in tabs instead of new windows."
+msgstr "फ़ाइलें नई विंडो के बजाय टैब में खोलें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Recently opened files."
+msgstr "हाल में खोली गई फ़ाइलें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The view of new windows."
+msgstr "नई विंडो का दृश्य।"
+
+#: apps/config-editor/src/known.rs
+msgid "What files are sorted by."
+msgstr "फ़ाइलें किस आधार पर क्रमबद्ध होती हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort files in reverse order. Empty means no."
+msgstr "फ़ाइलें उलटे क्रम में रखें। ख़ाली का मतलब है नहीं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The columns of lists in addition to the name, separated by spaces."
+msgstr "नाम के अलावा सूचियों के कॉलम, स्पेस से अलग किए हुए।"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the list columns, in pixels."
+msgstr "सूची के कॉलम की चौड़ाई, पिक्सेल में।"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of icons in the grid view, in pixels. If empty, it is up to the theme."
+msgstr "ग्रिड दृश्य में आइकन का आकार, पिक्सेल में। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the info panel for the selected file. Empty means no."
+msgstr "चुनी गई फ़ाइल का जानकारी पैनल दिखाएँ। ख़ाली का मतलब है नहीं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that new windows show. If empty, the home folder."
+msgstr "नई विंडो में दिखने वाला फ़ोल्डर। ख़ाली होने पर होम फ़ोल्डर।"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you open an archive: it’s extracted, or its contents are shown."
+msgstr "आर्काइव खोलने पर क्या होता है: उसे एक्स्ट्रैक्ट किया जाता है, या उसकी सामग्री दिखाई जाती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What files are stacked by, such as “kind”. If empty, there are no stacks."
+msgstr "फ़ाइलों के स्टैक किस आधार पर बनते हैं, जैसे “kind”। ख़ाली होने पर कोई स्टैक नहीं होता।"
+
+#: apps/config-editor/src/known.rs
+msgid "How fonts are shown."
+msgstr "फ़ॉन्ट कैसे दिखाए जाते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The sample text in the list."
+msgstr "सूची में नमूना टेक्स्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "The sample text in the grid."
+msgstr "ग्रिड में नमूना टेक्स्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of samples in the grid, in pixels."
+msgstr "ग्रिड में नमूनों का आकार, पिक्सेल में।"
+
+#: apps/config-editor/src/known.rs
+msgid "The apps on the home screen, one line for each page. If not set, a default selection."
+msgstr "होम स्क्रीन के ऐप, हर पेज के लिए एक पंक्ति। सेट न होने पर डिफ़ॉल्ट ऐप।"
+
+#: apps/config-editor/src/known.rs
+msgid "How many of the apps kept in the dock are in the one of a phone."
+msgstr "Dock में रखे गए कितने ऐप फ़ोन के Dock में हों।"
+
+#: apps/config-editor/src/known.rs
+msgid "The input languages, such as “abc japanese”. The first one is the default."
+msgstr "इनपुट भाषाएँ, जैसे “abc japanese”। पहली डिफ़ॉल्ट है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest Japanese words while typing."
+msgstr "टाइप करते समय जापानी शब्द सुझाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The space bar types a full-width space in Japanese."
+msgstr "जापानी में स्पेस बार पूरी चौड़ाई वाला स्पेस टाइप करता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Press Shift alone to switch between Chinese and English."
+msgstr "चीनी और अंग्रेज़ी के बीच बदलने के लिए अकेला Shift दबाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use full-width punctuation in Chinese."
+msgstr "चीनी में पूरी चौड़ाई वाले विराम चिह्नों का उपयोग करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Fuzzy Pinyin: treat similar sounds as the same, such as z and zh."
+msgstr "लचीला पिनयिन: मिलती-जुलती ध्वनियों को एक जैसा मानें, जैसे z और zh।"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest words that you chose before first."
+msgstr "जो शब्द आपने पहले चुने थे, उन्हें पहले सुझाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
+msgstr "ऑन-स्क्रीन कीबोर्ड कब दिखता है। “auto” होने पर फ़ोन पर, और बाक़ी जगह टेक्स्ट फ़ील्ड को छूने पर। “pinned” होने पर हमेशा।"
+
+#: apps/config-editor/src/known.rs
+msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
+msgstr "लेआउट, जैसे “en de”। “auto” सिस्टम के कीबोर्ड और भाषा के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How high the keys are."
+msgstr "कुंजियाँ कितनी ऊँची हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Start sentences with a capital letter."
+msgstr "वाक्य बड़े अक्षर से शुरू करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Insert a full stop when you press the space bar twice."
+msgstr "स्पेस बार दो बार दबाने पर पूर्ण विराम डालें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the letter above your finger while you press a key."
+msgstr "कुंजी दबाते समय अक्षर को उँगली के ऊपर दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show words above the keys while you type."
+msgstr "टाइप करते समय कुंजियों के ऊपर शब्द दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Correct words when you press the space bar."
+msgstr "स्पेस बार दबाने पर शब्द सुधारें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Learn words that you type. They stay on this device."
+msgstr "आपके टाइप किए गए शब्द सीखें। वे इसी डिवाइस पर रहते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Words that are never suggested, one in each line."
+msgstr "वे शब्द जो कभी नहीं सुझाए जाते, हर लाइन में एक।"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest emoji for words."
+msgstr "शब्दों के लिए इमोजी सुझाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest words in all languages that there are layouts for."
+msgstr "उन सभी भाषाओं में शब्द सुझाएँ जिनके लेआउट मौजूद हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Write words by sliding from letter to letter."
+msgstr "एक अक्षर से दूसरे तक उँगली सरकाकर शब्द लिखें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use typographic quotes and dashes."
+msgstr "टाइपोग्राफ़िक उद्धरण चिह्न और डैश का उपयोग करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show digits above the letters."
+msgstr "अक्षरों के ऊपर अंक दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "When there are keys such as Control. “auto” is in terminals and code editors."
+msgstr "Control जैसी कुंजियाँ कब होती हैं। “auto” होने पर टर्मिनल और कोड एडिटर में।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show arrow keys below the letters."
+msgstr "अक्षरों के नीचे तीर कुंजियाँ दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
+msgstr "संख्या कीबोर्ड में सबसे ऊपर फ़ोन की तरह 1 2 3 हों या 7 8 9।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a key for dictation, if it’s turned on."
+msgstr "डिक्टेशन की कुंजी दिखाएँ, अगर वह चालू है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a key for Writing Tools."
+msgstr "लेखन टूल की कुंजी दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Have a page that moves the pointer, as a trackpad does."
+msgstr "एक ऐसा पेज रखें जो ट्रैकपैड की तरह पॉइंटर को चलाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show stickers next to emoji, if there are any."
+msgstr "इमोजी के साथ स्टिकर दिखाएँ, अगर कोई हों।"
+
+#: apps/config-editor/src/known.rs
+msgid "The layouts that have 9 large keys, such as “en japanese”."
+msgstr "वे लेआउट जिनमें 9 बड़ी कुंजियाँ हैं, जैसे “en japanese”।"
+
+#: apps/config-editor/src/known.rs
+msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
+msgstr "9 कुंजियाँ कैसे काम करती हैं: शब्दकोश शब्द ढूँढता है, या आप सही अक्षर आने तक कुंजी दबाते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where the keyboard is."
+msgstr "कीबोर्ड कहाँ रहता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
+msgstr "फ़ोन के आड़ा होने पर वह कहाँ रहता है। “left” और “right” होने पर वह बाक़ी सब के बग़ल में रहता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Vibrate when you press a key."
+msgstr "कुंजी दबाने पर वाइब्रेट करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Play a click when you press a key."
+msgstr "कुंजी दबाने पर क्लिक की ध्वनि चलाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Additional keys on large screens, as on a computer keyboard."
+msgstr "बड़ी स्क्रीन पर अतिरिक्त कुंजियाँ, जैसे कंप्यूटर के कीबोर्ड पर।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a computer keyboard in a panel on a desktop."
+msgstr "डेस्कटॉप पर एक पैनल में कंप्यूटर का कीबोर्ड दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where that panel is. “screen” fills all of one."
+msgstr "वह पैनल कहाँ रहता है। “screen” होने पर वह पूरी स्क्रीन भर देता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Additional keys of the panel."
+msgstr "पैनल की अतिरिक्त कुंजियाँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a trackpad below the keys of the panel."
+msgstr "पैनल की कुंजियों के नीचे ट्रैकपैड दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show F1 to F12 and Escape in the panel."
+msgstr "पैनल में F1 से F12 और Escape दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
+msgstr "सभी कंट्रोल के बीच जाने के लिए Tab का उपयोग करें। डिफ़ॉल्ट रूप से यह “pc” शैली में चालू और “mac” में बंद होता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of keyboard shortcuts. With “mac”, Command does what Control does with “pc”."
+msgstr "कीबोर्ड शॉर्टकट की शैली। “mac” होने पर Command वह करता है जो “pc” में Control करता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of keyboard shortcuts in text fields."
+msgstr "टेक्स्ट फ़ील्ड में कीबोर्ड शॉर्टकट की शैली।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the pinned apps on the desktop instead of files."
+msgstr "डेस्कटॉप पर फ़ाइलों के बजाय पिन किए गए ऐप दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The pinned apps, with a line for each page. Folders look like “Games:a,b”. By default, a selection of the installed apps."
+msgstr "पिन किए गए ऐप, हर पेज के लिए एक पंक्ति। फ़ोल्डर “Games:a,b” जैसे दिखते हैं। डिफ़ॉल्ट रूप से इंस्टॉल किए गए कुछ ऐप।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the menu. With “auto”, the theme decides."
+msgstr "मेन्यू की शैली। “auto” होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether all apps are shown as icons or as a list."
+msgstr "सभी ऐप आइकन के रूप में दिखाए जाएँ या सूची के रूप में।"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock the screen after this many minutes of inactivity. With 0, it’s never locked automatically."
+msgstr "इतने मिनट तक कोई गतिविधि न होने पर स्क्रीन लॉक करें। 0 होने पर वह कभी अपने-आप लॉक नहीं होती।"
+
+#: apps/config-editor/src/known.rs
+msgid "The keys on the lock screen of a phone. It’s the last ones that you used."
+msgstr "फ़ोन की लॉक स्क्रीन की कुंजियाँ। ये वही हैं जिनका आपने पिछली बार उपयोग किया था।"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock the screen before the computer goes to sleep."
+msgstr "कंप्यूटर के स्लीप में जाने से पहले स्क्रीन लॉक करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The warning about changing settings here has been shown."
+msgstr "यहाँ सेटिंग्ज़ बदलने के बारे में चेतावनी दिखाई जा चुकी है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with the virtual machines. If empty, ~/.local/share/byo-os/machines."
+msgstr "वर्चुअल मशीनों का फ़ोल्डर। ख़ाली होने पर ~/.local/share/byo-os/machines."
+
+#: apps/config-editor/src/known.rs
+msgid "What happens to running virtual machines when the window is closed."
+msgstr "विंडो बंद होने पर चल रही वर्चुअल मशीनों का क्या होता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Which key virtual machines get for ⌘."
+msgstr "वर्चुअल मशीनों को ⌘ की जगह कौन-सी कुंजी मिलती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How often to check for new mail, in minutes, if a server doesn’t announce it."
+msgstr "अगर सर्वर नए मेल की सूचना नहीं देता, तो कितने मिनट में नए मेल देखे जाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "How long sending a message can be undone, in seconds."
+msgstr "संदेश भेजना कितनी देर तक पूर्ववत किया जा सकता है, सेकंड में।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show notifications for new mail."
+msgstr "नए मेल की सूचनाएँ दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Group messages by conversation."
+msgstr "संदेशों को बातचीत के अनुसार समूहित करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Load remote images in messages. They let senders know that you’ve read a message."
+msgstr "संदेशों में रिमोट इमेज लोड करें। इनसे भेजने वालों को पता चल जाता है कि आपने संदेश पढ़ लिया है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show distances in kilometers or miles."
+msgstr "दूरियाँ किलोमीटर या मील में दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "When the map is dark. “auto” follows the appearance of the system."
+msgstr "मानचित्र कब गहरा हो। “auto” सिस्टम के अपीयरेंस के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What the scroll wheel does on the map."
+msgstr "मानचित्र पर स्क्रोल व्हील क्या करता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of the map cache on disk, in megabytes."
+msgstr "डिस्क पर मानचित्र के कैश का अधिकतम आकार, मेगाबाइट में।"
+
+#: apps/config-editor/src/known.rs
+msgid "The server for map tiles."
+msgstr "मानचित्र की टाइल का सर्वर।"
+
+#: apps/config-editor/src/known.rs
+msgid "The attribution that has to be shown on the map."
+msgstr "वह श्रेय जो मानचित्र पर दिखाना ज़रूरी है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The highest zoom level of the map tiles."
+msgstr "मानचित्र की टाइल का सबसे ऊँचा ज़ूम स्तर।"
+
+#: apps/config-editor/src/known.rs
+msgid "The Nominatim server for searching places."
+msgstr "जगहें खोजने का Nominatim सर्वर।"
+
+#: apps/config-editor/src/known.rs
+msgid "The OSRM server for directions."
+msgstr "दिशा-निर्देशों का OSRM सर्वर।"
+
+#: apps/config-editor/src/known.rs
+msgid "Allow question marks after flags."
+msgstr "झंडों के बाद प्रश्न चिह्न की अनुमति दें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the game in color."
+msgstr "गेम रंगों में दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The mode of Audio Mixer: a list of apps, or cables between them and devices."
+msgstr "“ऑडियो मिक्सर” का मोड: ऐप की सूची, या उनके और डिवाइस के बीच केबल।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show each channel in the switchboard."
+msgstr "स्विचबोर्ड में हर चैनल दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show how loud devices and apps are."
+msgstr "दिखाएँ कि डिवाइस और ऐप की आवाज़ कितनी तेज़ है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show how loud the input device is. This turns on the microphone while Audio Mixer is open."
+msgstr "दिखाएँ कि इनपुट डिवाइस की आवाज़ कितनी तेज़ है। इससे “ऑडियो मिक्सर” खुला रहने तक माइक्रोफ़ोन चालू रहता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What notes are sorted by."
+msgstr "नोट किस आधार पर क्रमबद्ध होते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for new notes if no other one is open."
+msgstr "नए नोट का फ़ोल्डर, अगर कोई दूसरा न खुला हो।"
+
+#: apps/config-editor/src/known.rs
+msgid "The style that new notes start with: body text, a title or a heading."
+msgstr "नए नोट किस शैली से शुरू होते हैं: मुख्य टेक्स्ट, शीर्षक या उपशीर्षक।"
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth the edges of lines, shapes and text."
+msgstr "रेखाओं, आकृतियों और टेक्स्ट के किनारे चिकने करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show lines between pixels at 600% and above."
+msgstr "600% और उससे ऊपर पिक्सेल के बीच रेखाएँ दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The quality of JPEG files, from 1 to 100."
+msgstr "JPEG फ़ाइलों की क्वालिटी, 1 से 100।"
+
+#: apps/config-editor/src/known.rs
+msgid "Files that were open last."
+msgstr "पिछली बार खुली फ़ाइलें।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “color”, the logo in the menu bar is shown in color."
+msgstr "“color” होने पर मेन्यू बार का लोगो रंगीन दिखता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "When the menu bar is hidden until the pointer moves to the top of the screen."
+msgstr "मेन्यू बार को कब तब तक छिपाया जाए जब तक पॉइंटर स्क्रीन के ऊपर न जाए।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the day of the week in the menu bar."
+msgstr "मेन्यू बार में सप्ताह का दिन दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the date in the menu bar."
+msgstr "मेन्यू बार में तारीख़ दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show seconds in the menu bar."
+msgstr "मेन्यू बार में सेकंड दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Don’t show notifications unless they’re urgent. All others go to the list."
+msgstr "सिर्फ़ ज़रूरी सूचनाएँ दिखाएँ। बाक़ी सभी सूची में जाती हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu bar icons that differ from the default: their names, followed by “=show”, “=needed” or “=hide”."
+msgstr "मेन्यू बार के वे आइकन जो डिफ़ॉल्ट से अलग हैं: उनके नाम, जिनके बाद “=show”, “=needed” या “=hide” हो।"
+
+#: apps/config-editor/src/known.rs
+msgid "The names of the menu bar icons, from left to right. Icons that aren’t listed keep their default position."
+msgstr "मेन्यू बार के आइकन के नाम, बाएँ से दाएँ। जो आइकन सूची में नहीं हैं, वे अपनी डिफ़ॉल्ट जगह पर रहते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock vaults after this many minutes without use. With 0, they’re never locked automatically."
+msgstr "इतने मिनट तक उपयोग न होने पर वॉल्ट लॉक करें। 0 होने पर वे कभी अपने-आप लॉक नहीं होते।"
+
+#: apps/config-editor/src/known.rs
+msgid "The length of new passwords."
+msgstr "नए पासवर्ड की लंबाई।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use symbols such as # in new passwords."
+msgstr "नए पासवर्ड में # जैसे चिह्नों का उपयोग करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Avoid characters that look alike in new passwords, such as 0 and O."
+msgstr "नए पासवर्ड में एक जैसे दिखने वाले वर्णों से बचें, जैसे 0 और O।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders that are shown, one per line. If empty, the folder “Pictures”. New photos are imported into the first one."
+msgstr "दिखाए जाने वाले फ़ोल्डर, हर पंक्ति में एक। ख़ाली होने पर फ़ोल्डर “Pictures”। नई तस्वीरें पहले वाले में इंपोर्ट होती हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the newest or the oldest photos come first."
+msgstr "सबसे नई तस्वीरें पहले आएँ या सबसे पुरानी।"
+
+#: apps/config-editor/src/known.rs
+msgid "How many seconds each photo of a slideshow is shown."
+msgstr "स्लाइडशो की हर तस्वीर कितने सेकंड दिखती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The subfolders for imported photos."
+msgstr "इंपोर्ट की गई तस्वीरों के सबफ़ोल्डर।"
+
+#: apps/config-editor/src/known.rs
+msgid "Play the next file when one ends."
+msgstr "एक फ़ाइल समाप्त होने पर अगली चलाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Fit the window to the size of the video."
+msgstr "विंडो को वीडियो के आकार के अनुसार फ़िट करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of articles and books. If empty, it’s that of the system."
+msgstr "लेखों और किताबों का फ़ॉन्ट। ख़ाली होने पर सिस्टम का फ़ॉन्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "The size of text, from 12 to 40."
+msgstr "टेक्स्ट का आकार, 12 से 40।"
+
+#: apps/config-editor/src/known.rs
+msgid "The space between lines."
+msgstr "पंक्तियों के बीच की जगह।"
+
+#: apps/config-editor/src/known.rs
+msgid "The colors of articles and books."
+msgstr "लेखों और किताबों के रंग।"
+
+#: apps/config-editor/src/known.rs
+msgid "Make all lines equally wide."
+msgstr "सभी पंक्तियाँ एक जैसी चौड़ी करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "How often to check for new articles, in minutes. With 0, only when you ask."
+msgstr "कितने मिनट में नए लेख देखे जाएँ। 0 होने पर सिर्फ़ आपके कहने पर।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders at the side whose feeds are hidden, one per line."
+msgstr "साइड के वे फ़ोल्डर जिनके फ़ीड छिपे हैं, हर पंक्ति में एक।"
+
+#: apps/config-editor/src/known.rs
+msgid "Mark articles as read when they are scrolled past."
+msgstr "लेखों को स्क्रोल करके पार करने पर उन्हें पढ़ा हुआ चिह्नित करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show images in articles."
+msgstr "लेखों में इमेज दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether books have pages or scroll."
+msgstr "किताबों में पेज हों या वे स्क्रोल हों।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with your books. If empty, it’s Books in your Documents folder."
+msgstr "आपकी किताबों का फ़ोल्डर। ख़ाली होने पर दस्तावेज़ फ़ोल्डर में Books।"
+
+#: apps/config-editor/src/known.rs
+msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
+msgstr "वह क्षेत्र जिसके अनुसार फ़ॉर्मैट चलते हैं, जैसे “und_PT” या “de_DE”। “auto” सिस्टम की भाषा के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show 12 or 24 hours. “auto” follows the region."
+msgstr "12 या 24 घंटे दिखाएँ। “auto” क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the day or the month comes first in dates. “auto” follows the region."
+msgstr "तारीख़ में दिन पहले आए या महीना। “auto” क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What dates with only numbers look like. “auto” follows the language."
+msgstr "सिर्फ़ संख्याओं वाली तारीख़ें कैसी दिखती हैं। “auto” भाषा के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The first day of the week. “auto” follows the region."
+msgstr "सप्ताह का पहला दिन। “auto” क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What large numbers and decimals look like. “auto” follows the language."
+msgstr "बड़ी संख्याएँ और दशमलव कैसे दिखते हैं। “auto” भाषा के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Which digits are used if the language has its own, such as Arabic or Hindi. “auto” follows the region."
+msgstr "अगर भाषा के अपने अंक हैं, जैसे अरबी या हिन्दी के, तो किन अंकों का उपयोग हो। “auto” क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The currency that is suggested, such as “EUR”. “auto” follows the region."
+msgstr "सुझाई जाने वाली मुद्रा, जैसे “EUR”। “auto” क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
+msgstr "ऐप की भाषाएँ, सबसे अच्छी पहले, जैसे “pt-BR en”। कोई न होने पर सिस्टम की भाषा।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
+msgstr "तापमान सेल्सियस या फ़ारेनहाइट में दिखाएँ। “auto” क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Units for distances, speeds and so on. “auto” follows the region."
+msgstr "दूरी, गति आदि की इकाइयाँ। “auto” क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The list that the app opens with."
+msgstr "ऐप खुलने पर दिखने वाली सूची।"
+
+#: apps/config-editor/src/known.rs
+msgid "What reminders are sorted by."
+msgstr "रिमाइंडर किस आधार पर क्रमबद्ध होते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show completed reminders."
+msgstr "पूरे हो चुके रिमाइंडर दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the list for new reminders if no other one is open. If empty, the first one."
+msgstr "नए रिमाइंडर की सूची की ID, अगर कोई दूसरी न खुली हो। ख़ाली होने पर पहली सूची।"
+
+#: apps/config-editor/src/known.rs
+msgid "When to notify you about reminders with a date but no time, in minutes before that day begins. -540 is 9:00. “none” turns it off."
+msgstr "जिन रिमाइंडर में तारीख़ है पर समय नहीं, उनकी सूचना कब दी जाए, वह दिन शुरू होने से कितने मिनट पहले। -540 का मतलब है 9:00 बजे। “none” इसे बंद करता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Share the clipboard with the other computer while you use its screen."
+msgstr "दूसरे कंप्यूटर की स्क्रीन का उपयोग करते समय उसके साथ क्लिपबोर्ड शेयर करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the last screen of each computer in the list."
+msgstr "सूची में हर कंप्यूटर की पिछली स्क्रीन दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when another computer requests this screen: people are asked, or the request is declined."
+msgstr "जब कोई दूसरा कंप्यूटर इस स्क्रीन का अनुरोध करता है तब क्या होता है: लोगों से पूछा जाता है, या अनुरोध अस्वीकार किया जाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What the screen saver shows. “random” is another one each time."
+msgstr "स्क्रीन सेवर क्या दिखाता है। “random” होने पर हर बार कोई और।"
+
+#: apps/config-editor/src/known.rs
+msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
+msgstr "इतने मिनट तक कोई गतिविधि न होने पर स्क्रीन सेवर शुरू करें। 0 होने पर वह कभी अपने-आप शुरू नहीं होता।"
+
+#: apps/config-editor/src/known.rs
+msgid "What the screen saver “Message” shows."
+msgstr "स्क्रीन सेवर “संदेश” क्या दिखाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
+msgstr "स्क्रीन सेवर “तस्वीरें” के लिए इमेज वाला फ़ोल्डर। ख़ाली होने पर आपका तस्वीरों का फ़ोल्डर।"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
+msgstr "इतने मिनट तक कोई गतिविधि न होने पर डिस्प्ले बंद करें। 0 होने पर वह चालू रहता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
+msgstr "पावर से कनेक्ट होने पर, इतने मिनट तक कोई गतिविधि न हो तो कंप्यूटर को स्लीप में डालें। 0 होने पर वह कभी अपने-आप स्लीप में नहीं जाता।"
+
+#: apps/config-editor/src/known.rs
+msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
+msgstr "बैटरी पर चलते समय, इतने मिनट तक कोई गतिविधि न हो तो कंप्यूटर को स्लीप में डालें। 0 होने पर वह कभी अपने-आप स्लीप में नहीं जाता।"
+
+#: apps/config-editor/src/known.rs
+msgid "Search the contents of files, not only their names."
+msgstr "सिर्फ़ नाम ही नहीं, फ़ाइलों की सामग्री में भी खोजें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Also search files on your other devices while they’re online."
+msgstr "जब आपके दूसरे डिवाइस ऑनलाइन हों, तब उनकी फ़ाइलों में भी खोजें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Folders that aren’t searched, such as “~/Backups”."
+msgstr "वे फ़ोल्डर जिनमें खोजा नहीं जाता, जैसे “~/Backups”।"
+
+#: apps/config-editor/src/known.rs
+msgid "Pause indexing. Searching still works with what is already indexed."
+msgstr "इंडेक्स करना पॉज़ करें। जो पहले से इंडेक्स है, उसमें खोज अब भी काम करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps that aren’t searched, such as “mail:findable”."
+msgstr "वे ऐप जिनमें खोजा नहीं जाता, जैसे “mail:findable”।"
+
+#: apps/config-editor/src/known.rs
+msgid "The order of the share targets."
+msgstr "शेयर करने के विकल्पों का क्रम।"
+
+#: apps/config-editor/src/known.rs
+msgid "Share targets that are hidden."
+msgstr "शेयर करने के छिपे हुए विकल्प।"
+
+#: apps/config-editor/src/known.rs
+msgid "Share targets that are only shown because they were turned on."
+msgstr "शेयर करने के वे विकल्प जो सिर्फ़ इसलिए दिखते हैं क्योंकि उन्हें चालू किया गया।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show recently used share targets first."
+msgstr "शेयर करने के हाल में उपयोग किए गए विकल्प पहले दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "When the shelf appears: when you drag something to the edge or shake it, whenever you drag, or never."
+msgstr "शेल्फ़ कब दिखता है: जब आप कुछ किनारे तक ड्रैग करें या उसे हिलाएँ, जब भी आप ड्रैग करें, या कभी नहीं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The side of the screen the shelf is on. With “auto”, it’s on the right unless the dock is there."
+msgstr "शेल्फ़ स्क्रीन की किस ओर है। “auto” होने पर वह दाईं ओर होता है, जब तक Dock वहाँ न हो।"
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcut that shows or hides the empty shelf. If empty, there is none."
+msgstr "ख़ाली शेल्फ़ को दिखाने या छिपाने वाला कीबोर्ड शॉर्टकट। ख़ाली होने पर कोई नहीं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Where apps show their sidebar on a phone: “tabs” or “pages”, and “org.example.App=tabs” for single apps."
+msgstr "फ़ोन पर ऐप अपना साइडबार कहाँ दिखाते हैं: “tabs” या “pages”, और किसी एक ऐप के लिए “org.example.App=tabs”।"
+
+#: apps/config-editor/src/known.rs
+msgid "How many cards are dealt at once, 1 or 3."
+msgstr "एक बार में कितने पत्ते बाँटे जाते हैं, 1 या 3।"
+
+#: apps/config-editor/src/known.rs
+msgid "The scoring system."
+msgstr "स्कोर देने का तरीक़ा।"
+
+#: apps/config-editor/src/known.rs
+msgid "Time affects the score."
+msgstr "समय का असर स्कोर पर पड़ता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “vegas” scoring, the score carries over to the next game."
+msgstr "“vegas” स्कोरिंग होने पर स्कोर अगले गेम में जुड़ता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Turn over uncovered cards automatically."
+msgstr "खुले हुए पत्ते अपने-आप पलटें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the score and time below the cards."
+msgstr "पत्तों के नीचे स्कोर और समय दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show only an outline while dragging cards."
+msgstr "पत्ते ड्रैग करते समय सिर्फ़ आउटलाइन दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The design on the back of the cards."
+msgstr "पत्तों के पीछे का डिज़ाइन।"
+
+#: apps/config-editor/src/known.rs
+msgid "The voice that reads text aloud, such as “say:Anna” or “piper:en_US-kristin”."
+msgstr "टेक्स्ट पढ़कर सुनाने वाली आवाज़, जैसे “say:Anna” या “piper:en_US-kristin”।"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast text is spoken, from 0.5 to 3."
+msgstr "टेक्स्ट कितनी तेज़ी से बोला जाता है, 0.5 से 3।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the current words and controls while speaking."
+msgstr "बोलते समय मौजूदा शब्द और कंट्रोल दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The currency for crypto prices, and the one that other currencies are compared with."
+msgstr "क्रिप्टो की क़ीमतों की मुद्रा, जिससे दूसरी मुद्राओं की तुलना भी होती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The color of rising prices. Falling prices have the other color."
+msgstr "बढ़ती क़ीमतों का रंग। गिरती क़ीमतों का दूसरा रंग होता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The time range of charts that was chosen last."
+msgstr "चार्ट की पिछली बार चुनी गई समय सीमा।"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for share prices. With “ask”, you’re asked for permission first."
+msgstr "वह सर्वर जिससे शेयर की क़ीमतें पूछी जा सकती हैं। “ask” होने पर पहले आपसे अनुमति माँगी जाती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for exchange rates. With “ask”, you’re asked for permission first."
+msgstr "वह सर्वर जिससे विनिमय दरें पूछी जा सकती हैं। “ask” होने पर पहले आपसे अनुमति माँगी जाती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for crypto prices. With “ask”, you’re asked for permission first."
+msgstr "वह सर्वर जिससे क्रिप्टो की क़ीमतें पूछी जा सकती हैं। “ask” होने पर पहले आपसे अनुमति माँगी जाती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The tab that the app opens with."
+msgstr "ऐप खुलने पर दिखने वाला टैब।"
+
+#: apps/config-editor/src/known.rs
+msgid "The update interval, in seconds."
+msgstr "अपडेट का अंतराल, सेकंड में।"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask before quitting an app or process."
+msgstr "ऐप या प्रोसेस बंद करने से पहले पूछें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show processes below the process that started them."
+msgstr "प्रोसेस को उन्हें शुरू करने वाले प्रोसेस के नीचे दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "What lists are sorted by."
+msgstr "सूचियाँ किस आधार पर क्रमबद्ध होती हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort lists from highest to lowest."
+msgstr "सूचियाँ सबसे ज़्यादा से सबसे कम के क्रम में रखें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the columns, in pixels."
+msgstr "कॉलम की चौड़ाई, पिक्सेल में।"
+
+#: apps/config-editor/src/known.rs
+msgid "What the energy list is sorted by."
+msgstr "ऊर्जा सूची किस आधार पर क्रमबद्ध होती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Sort the energy list from highest to lowest."
+msgstr "ऊर्जा सूची सबसे ज़्यादा से सबसे कम के क्रम में रखें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the columns in the energy list, in pixels."
+msgstr "ऊर्जा सूची के कॉलम की चौड़ाई, पिक्सेल में।"
+
+#: apps/config-editor/src/known.rs
+msgid "The font of terminals. If empty, the default one."
+msgstr "टर्मिनल का फ़ॉन्ट। ख़ाली होने पर डिफ़ॉल्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "The font size of terminals, from 6 to 48."
+msgstr "टर्मिनल के फ़ॉन्ट का आकार, 6 से 48।"
+
+#: apps/config-editor/src/known.rs
+msgid "The number of lines to scroll back, up to 10,000."
+msgstr "कितनी पंक्तियाँ पीछे स्क्रोल की जा सकती हैं, 10,000 तक।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that new windows start in. If empty, the home folder."
+msgstr "वह फ़ोल्डर जिसमें नई विंडो शुरू होती हैं। ख़ाली होने पर होम फ़ोल्डर।"
+
+#: apps/config-editor/src/known.rs
+msgid "The shell of new tabs, with arguments if needed. If empty, the default shell."
+msgstr "नए टैब का शेल, ज़रूरत हो तो आर्ग्युमेंट के साथ। ख़ाली होने पर डिफ़ॉल्ट शेल।"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask before closing a tab or window with a running program."
+msgstr "चल रहे प्रोग्राम वाला टैब या विंडो बंद करने से पहले पूछें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages for checking spelling, such as “en_US de_DE”. “auto” follows the system languages."
+msgstr "वर्तनी जाँचने की भाषाएँ, जैसे “en_US de_DE”। “auto” सिस्टम की भाषाओं के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Words that you’ve added to the dictionary."
+msgstr "वे शब्द जो आपने शब्दकोश में जोड़े हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Paste what was copied on your other devices, and the other way around."
+msgstr "अपने दूसरे डिवाइस पर कॉपी किया गया यहाँ पेस्ट करें, और यहाँ का वहाँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the notifications of this device on your other devices."
+msgstr "इस डिवाइस की सूचनाएँ अपने दूसरे डिवाइस पर दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps whose notifications stay on their own device, by name or ID, one per line."
+msgstr "वे ऐप जिनकी सूचनाएँ उन्हीं के डिवाइस पर रहती हैं, नाम या ID से, हर पंक्ति में एक।"
+
+#: apps/config-editor/src/known.rs
+msgid "Control what plays on your other devices."
+msgstr "आपके दूसरे डिवाइस पर जो चल रहा है, उसे नियंत्रित करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Offer what you’re doing to your other devices, and show what you’re doing there."
+msgstr "आप जो कर रहे हैं उसे अपने दूसरे डिवाइस पर जारी रखने का विकल्प दें, और वहाँ जो कर रहे हैं उसे यहाँ दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the same settings and themes on all of your devices."
+msgstr "अपने सभी डिवाइस पर एक जैसी सेटिंग्ज़ और थीम का उपयोग करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Print on printers of your other devices."
+msgstr "अपने दूसरे डिवाइस के प्रिंटर पर प्रिंट करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The items of this toolbar, in order. Items with a - in front were removed. If not set, the default toolbar of the app."
+msgstr "इस टूलबार के आइटम, क्रम से। जिनके आगे - है, उन्हें हटाया गया है। सेट न होने पर ऐप का डिफ़ॉल्ट टूलबार।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for downloads. If empty, the default one."
+msgstr "डाउनलोड का फ़ोल्डर। ख़ाली होने पर डिफ़ॉल्ट।"
+
+#: apps/config-editor/src/known.rs
+msgid "The download speed limit, in KB/s. With 0, there’s no limit."
+msgstr "डाउनलोड की गति सीमा, KB/से॰ में। 0 होने पर कोई सीमा नहीं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The upload speed limit, in KB/s. With 0, there’s no limit."
+msgstr "अपलोड की गति सीमा, KB/से॰ में। 0 होने पर कोई सीमा नहीं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The share ratio at which seeding stops. With 0, it never stops."
+msgstr "वह शेयर अनुपात जिस पर सीडिंग रुकती है। 0 होने पर वह कभी नहीं रुकती।"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of simultaneous downloads."
+msgstr "एक साथ होने वाले डाउनलोड की अधिकतम संख्या।"
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of torrents that are seeded at once."
+msgstr "एक साथ सीड होने वाले टोरेंट की अधिकतम संख्या।"
+
+#: apps/config-editor/src/known.rs
+msgid "Ask the router to open a port for incoming connections."
+msgstr "राउटर से आने वाले कनेक्शन के लिए पोर्ट खोलने को कहें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Find peers without a tracker, too."
+msgstr "बिना ट्रैकर के भी पीयर ढूँढें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Require encrypted connections."
+msgstr "एन्क्रिप्ट किए गए कनेक्शन ज़रूरी करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a notification when a download is complete."
+msgstr "डाउनलोड पूरा होने पर सूचना दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The preset that was chosen for the last export."
+msgstr "पिछले एक्सपोर्ट के लिए चुना गया प्रीसेट।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use hardware encoding, if the graphics card supports it."
+msgstr "अगर ग्राफ़िक्स कार्ड सपोर्ट करता है, तो हार्डवेयर एन्कोडिंग का उपयोग करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show the inspector for the selected clip."
+msgstr "चुने गए क्लिप का इंस्पेक्टर दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Open files fitted to the window, or at their actual size."
+msgstr "फ़ाइलें विंडो में फ़िट करके खोलें, या उनके असली आकार में।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show page thumbnails in the sidebar."
+msgstr "साइडबार में पेज के थंबनेल दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a grid behind transparent images."
+msgstr "पारदर्शी इमेज के पीछे ग्रिड दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the device that is controlled."
+msgstr "नियंत्रित किए जाने वाले डिवाइस की ID।"
+
+#: apps/config-editor/src/known.rs
+msgid "The speed of the pointer."
+msgstr "पॉइंटर की गति।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show keys below the trackpad."
+msgstr "ट्रैकपैड के नीचे कुंजियाँ दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "यह डिवाइस ट्रैकपैड है या गेम कंट्रोलर।"
+
+#: apps/config-editor/src/known.rs
+msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
+msgstr "ऑनलाइन वॉलपेपर कहाँ से आते हैं: Wikimedia Commons से हमारा अपना चयन, पूरा Wikimedia Commons, Art Institute of Chicago या The Met। स्रोत आपका IP पता देख सकता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
+msgstr "ऑनलाइन वॉलपेपर में क्या दिखता है, जैसे “landscapes”। ख़ाली होने पर स्रोत का पहला विषय।"
+
+#: apps/config-editor/src/known.rs
+msgid "How often the online wallpaper changes."
+msgstr "ऑनलाइन वॉलपेपर कितनी बार बदलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use dark images in Dark Mode."
+msgstr "गहरे मोड में गहरी इमेज का उपयोग करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show a different image on each display."
+msgstr "हर डिस्प्ले पर अलग इमेज दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows your region."
+msgstr "तापमान सेल्सियस या फ़ारेनहाइट में दिखाएँ। “auto” आपके क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The unit of wind speed: km/h, mph, m/s or knots. “auto” follows your region."
+msgstr "हवा की गति की इकाई: km/h, mph, m/s या नॉट। “auto” आपके क्षेत्र के अनुसार चलता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The source of forecasts."
+msgstr "पूर्वानुमान का स्रोत।"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for forecasts. With “ask”, you’re asked for permission first."
+msgstr "वह सर्वर जिससे पूर्वानुमान पूछे जा सकते हैं। “ask” होने पर पहले आपसे अनुमति माँगी जाती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for places. With “ask”, you’re asked for permission first."
+msgstr "वह सर्वर जिससे जगहें पूछी जा सकती हैं। “ask” होने पर पहले आपसे अनुमति माँगी जाती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The side that window buttons are on, unless “window-buttons” in “appearance” or the theme overrides it."
+msgstr "विंडो बटन किस ओर हों, जब तक “appearance” में “window-buttons” या थीम इसे न बदले।"
+
+#: apps/config-editor/src/known.rs
+msgid "When windows in full screen have a gesture bar at the bottom: swipe up to show all windows, or sideways to switch workspaces. With “auto”, it appears once you use a touchscreen."
+msgstr "फ़ुल स्क्रीन विंडो में नीचे जेस्चर बार कब हो: सभी विंडो दिखाने के लिए ऊपर स्वाइप करें, या वर्कस्पेस बदलने के लिए साइड में। “auto” होने पर वह टचस्क्रीन का उपयोग करने पर दिखता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether each display has its own workspaces, or all of them switch workspaces together."
+msgstr "हर डिस्प्ले के अपने वर्कस्पेस हों, या सभी एक साथ वर्कस्पेस बदलें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Apps whose menus are next to each other or behind a button, if the theme leaves that open, such as byo-notes=bar byo-paint=button."
+msgstr "वे ऐप जिनके मेन्यू एक-दूसरे के बगल में या एक बटन के पीछे हों, अगर थीम यह तय नहीं करती, जैसे byo-notes=bar byo-paint=button."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "ऊपर बाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ, स्क्रीन सेवर शुरू करें या डिस्प्ले बंद करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "ऊपर दाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ, स्क्रीन सेवर शुरू करें या डिस्प्ले बंद करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "नीचे बाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ, स्क्रीन सेवर शुरू करें या डिस्प्ले बंद करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
+msgstr "नीचे दाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ, स्क्रीन सेवर शुरू करें या डिस्प्ले बंद करें।"
+
+#: apps/config-editor/src/known.rs
+msgid "The folders with Windows programs that should match the look of the desktop."
+msgstr "उन Windows प्रोग्राम के फ़ोल्डर जिनका रूप डेस्कटॉप से मेल खाना चाहिए।"
+
+#: apps/config-editor/src/known.rs
+msgid "Use the system’s icons for folders, drives and other items in Windows programs, if they’re installed."
+msgstr "Windows प्रोग्राम में फ़ोल्डर, ड्राइव और दूसरे आइटम के लिए सिस्टम के आइकन का उपयोग करें, अगर वे इंस्टॉल हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Used in every domain where neither you nor the files of the system set this key."
+msgstr "हर उस डोमेन में उपयोग होता है जहाँ न आपने और न सिस्टम की फ़ाइलों ने यह कुंजी सेट की है।"
+
+#: apps/config-editor/src/known.rs
+msgid "What rewrites and translates text: “off”, “server”, or an engine or agent such as “engine:ollama” or “agent:claude”."
+msgstr "टेक्स्ट को दोबारा कौन लिखता और उसका अनुवाद कौन करता है: “off”, “server”, या कोई इंजन या एजेंट, जैसे “engine:ollama” या “agent:claude”।"
+
+#: apps/config-editor/src/known.rs
+msgid "The model for Writing Tools. If empty, one that is on this computer, or the default one of the agent."
+msgstr "लेखन टूल का मॉडल। ख़ाली होने पर इस कंप्यूटर का कोई मॉडल, या एजेंट का डिफ़ॉल्ट मॉडल।"
+
+#: apps/config-editor/src/known.rs
+msgid "How much the model thinks first, such as “low”. If empty, as little as possible."
+msgstr "मॉडल पहले कितना सोचता है, जैसे “low”। ख़ाली होने पर जितना हो सके उतना कम।"
+
+#: apps/config-editor/src/known.rs
+msgid "The address for the provider “server”, such as http://localhost:8080."
+msgstr "प्रदाता “server” का पता, जैसे http://localhost:8080."
+
+#: apps/config-editor/src/known.rs
+msgid "The providers you’ve allowed to receive text. You’re asked before others get any."
+msgstr "वे प्रदाता जिन्हें आपने टेक्स्ट पाने की अनुमति दी है। दूसरों को भेजने से पहले आपसे पूछा जाता है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The languages to translate text into."
+msgstr "वे भाषाएँ जिनमें टेक्स्ट का अनुवाद करना है।"
+
+#: apps/config-editor/src/main.rs
+msgid "Config Editor"
+msgstr "कॉन्फ़िग संपादक"
+
+#: apps/config-editor/src/main.rs
+msgid "No app is installed that can open this type of file."
+msgstr "इस प्रकार की फ़ाइल खोलने वाला कोई ऐप इंस्टॉल नहीं है।"
+
+#: apps/config-editor/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "फ़ाइल नहीं खोली जा सकी"
+
+#: apps/config-editor/src/main.rs
+msgid "A key with this name already exists"
+msgstr "इस नाम की कुंजी पहले से मौजूद है"
+
+#: apps/config-editor/src/main.rs
+msgid "The file is too large."
+msgstr "फ़ाइल बहुत बड़ी है।"
+
+#: apps/config-editor/src/main.rs
+msgid "The file couldn’t be imported"
+msgstr "फ़ाइल इंपोर्ट नहीं की जा सकी"
+
+#: apps/config-editor/src/main.rs
+msgid "Apps can’t be opened because byo-apps isn’t running."
+msgstr "ऐप नहीं खोले जा सकते, क्योंकि byo-apps नहीं चल रहा है।"
+
+#: apps/config-editor/src/main.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/config-editor/src/main.rs
+msgid "Export “{domain}”"
+msgstr "“{domain}” को एक्सपोर्ट करें"
+
+#: apps/config-editor/src/main.rs
+msgid "Import Settings"
+msgstr "सेटिंग्ज़ इंपोर्ट करें"
+
+#: apps/config-editor/src/main.rs
+msgid "The settings couldn’t be exported"
+msgstr "सेटिंग्ज़ एक्सपोर्ट नहीं की जा सकीं"
+
+#. The verb, such as on a button
+#: apps/config-editor/src/sheet.rs
+msgid "Import"
+msgstr "इंपोर्ट करें"
+
+#. All settings of one app, not an internet domain
+#: apps/config-editor/src/sheet.rs
+#: apps/config-editor/src/tree.rs
+msgid "Domain"
+msgstr "डोमेन"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Changing settings here can cause problems"
+msgstr "यहाँ सेटिंग्ज़ बदलने से समस्याएँ हो सकती हैं"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Config Editor shows all settings of all apps, including those that aren’t meant to be changed by hand. If an app stops working, undo the change or remove the key."
+msgstr "कॉन्फ़िग संपादक सभी ऐप की सारी सेटिंग्ज़ दिखाता है, वे भी जो हाथ से बदलने के लिए नहीं हैं। अगर कोई ऐप काम करना बंद कर दे, तो बदलाव पूर्ववत करें या कुंजी हटाएँ।"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New domain"
+msgstr "नया डोमेन"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Domains are usually named after the ID of an app, such as org.example.Notes. The domain is saved when you add its first key."
+msgstr "डोमेन का नाम आम तौर पर ऐप की ID पर होता है, जैसे org.example.Notes. पहली कुंजी जोड़ने पर डोमेन सेव होता है।"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New text"
+msgstr "नया टेक्स्ट"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New number"
+msgstr "नई संख्या"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New boolean"
+msgstr "नया बूलियन"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New date"
+msgstr "नई तारीख़"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New list"
+msgstr "नई सूची"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New table"
+msgstr "नई तालिका"
+
+#. {place} is a domain and the tables in it, such as “dock › edge”
+#: apps/config-editor/src/sheet.rs
+msgid "In {place}"
+msgstr "{place} में"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit text"
+msgstr "टेक्स्ट संपादित करें"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit number"
+msgstr "संख्या संपादित करें"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit boolean"
+msgstr "बूलियन संपादित करें"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit date"
+msgstr "तारीख़ संपादित करें"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit list"
+msgstr "सूची संपादित करें"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit table"
+msgstr "तालिका संपादित करें"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Rename “{name}”"
+msgstr "“{name}” का नाम बदलें"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Import settings"
+msgstr "सेटिंग्ज़ इंपोर्ट करें"
+
+#: apps/config-editor/src/sheet.rs
+msgid "This domain already has settings. You can replace all of them, or add only the keys from the file."
+msgstr "इस डोमेन में पहले से सेटिंग्ज़ हैं। आप उन सभी को बदल सकते हैं, या सिर्फ़ फ़ाइल की कुंजियाँ जोड़ सकते हैं।"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Choose the domain that the settings are for."
+msgstr "वह डोमेन चुनें जिसके लिए सेटिंग्ज़ हैं।"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Decimal"
+msgstr "दशमलव"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Hexadecimal"
+msgstr "हेक्साडेसिमल"
+
+#: apps/config-editor/src/sheet.rs
+msgid "To edit the contents of a table, open it in the list."
+msgstr "तालिका की सामग्री संपादित करने के लिए उसे सूची में खोलें।"
+
+#: apps/config-editor/src/sheet.rs
+msgid "12 or 1.5"
+msgstr "12 या 1.5"
+
+#: apps/config-editor/src/sheet.rs
+msgid "2026-12-24, 2026-12-24 18:00 or 18:00"
+msgstr "2026-12-24, 2026-12-24 18:00 या 18:00"
+
+#: apps/config-editor/src/sheet.rs
+msgid "One item per line"
+msgstr "हर पंक्ति में एक आइटम"
+
+#: apps/config-editor/src/sheet.rs
+msgid "[ … ], in TOML format"
+msgstr "[ … ], TOML फ़ॉर्मैट में"
+
+#: apps/config-editor/src/tree.rs
+msgid "{count} domain"
+msgid_plural "{count} domains"
+msgstr[0] "{count} डोमेन"
+msgstr[1] "{count} डोमेन"
+
+#: apps/config-editor/src/value.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#. A kind of value
+#: apps/config-editor/src/value.rs
+msgid "Number"
+msgstr "संख्या"
+
+#: apps/config-editor/src/value.rs
+msgid "Boolean"
+msgstr "बूलियन"
+
+#. A kind of value in a file: names with values
+#: apps/config-editor/src/value.rs
+msgid "Table"
+msgstr "तालिका"
+
+#: apps/config-editor/src/value.rs
+msgid "Path"
+msgstr "पाथ"
+
+#: apps/config-editor/src/value.rs
+msgid "“{text}” isn’t true or false"
+msgstr "“{text}” न true है, न false"
+
+#: apps/config-editor/src/value.rs
+msgid "“{line}” isn’t a number, but the other items are"
+msgstr "“{line}” संख्या नहीं है, जबकि बाक़ी आइटम संख्याएँ हैं"
+
+#: apps/config-editor/src/value.rs
+msgid "Lists start with [ and end with ]"
+msgstr "सूचियाँ [ से शुरू और ] पर समाप्त होती हैं"
+
+#: apps/config-editor/src/value.rs
+msgid "The value is incomplete"
+msgstr "मान अधूरा है"
+
+#: apps/config-editor/src/value.rs
+msgid "“{text}” isn’t a number"
+msgstr "“{text}” संख्या नहीं है"
+
+#: apps/config-editor/src/value.rs
+msgid "{count} key"
+msgid_plural "{count} keys"
+msgstr[0] "{count} कुंजी"
+msgstr[1] "{count} कुंजियाँ"
+
+#~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
+#~ msgstr "ऑन-स्क्रीन कीबोर्ड कब दिखता है। “auto” का मतलब है फ़ोन पर, और बाक़ी जगह टेक्स्ट फ़ील्ड छूने पर।"
+
+#~ msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
+#~ msgstr "ऑनलाइन वॉलपेपर कहाँ से आते हैं: Wikimedia Commons, Art Institute of Chicago या The Met। स्रोत आपका IP पता देख सकता है।"
+
+#~ msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "ऊपर बाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ।"
+
+#~ msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "ऊपर दाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ।"
+
+#~ msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "नीचे बाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ।"
+
+#~ msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "नीचे दाईं ओर का हॉट कॉर्नर: सभी विंडो, ऐप की विंडो या डेस्कटॉप दिखाएँ।"

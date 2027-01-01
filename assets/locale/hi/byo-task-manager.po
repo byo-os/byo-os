@@ -1,0 +1,688 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "बंद करें…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "ज़बरदस्ती बंद करें…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "ऐप"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "प्रोसेस"
+
+#. A page with charts of how busy the computer is
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "परफ़ॉर्मेंस"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "ऊर्जा"
+
+#. What takes the computer a while, such as copying files
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "कार्य"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "सूची के रूप में"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "ट्री के रूप में"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "हर कोर का ग्राफ़"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "हालिया कार्य साफ़ करें"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "यूज़र"
+
+#. Electrical power, such as in watts
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "पावर"
+
+#. Column with the average energy use of a program
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "औसत"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "वेक-अप/से॰"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "ऊर्जा पर असर"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "टास्क मैनेजर"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "पेज"
+
+#: apps/task-manager/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "दृश्य"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "जवाब नहीं दे रहा"
+
+#. Processes
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} चुना गया"
+msgstr[1] "{count} चुने गए"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} प्रोसेस"
+msgstr[1] "{count} प्रोसेस"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "मेमोरी {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "“{name}” को ज़बरदस्ती बंद करें?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "“{name}” को बंद करें?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "{count} प्रोसेस को ज़बरदस्ती बंद करें?"
+msgstr[1] "{count} प्रोसेस को ज़बरदस्ती बंद करें?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "{count} प्रोसेस को बंद करें?"
+msgstr[1] "{count} प्रोसेस को बंद करें?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "हो सकता है कि पहले आपसे अपने बदलाव सेव करने को कहा जाए।"
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "सेव न किए गए बदलाव खो जाएँगे।"
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "यह BYO/OS का हिस्सा है। ज़्यादातर हिस्से अपने-आप रीस्टार्ट हो जाते हैं, लेकिन कुछ को बंद करने पर, जैसे कंपोज़िटर, सभी ऐप बंद हो जाते हैं। सेव न किए गए बदलाव खो जाएँगे।"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "ज़बरदस्ती बंद करें"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "प्रोसेस ID"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "पैरेंट प्रोसेस"
+
+#. A label for when the process was started
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "शुरू हुआ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "इतने समय से चालू"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "डिस्क से पढ़ा गया"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "डिस्क पर लिखा गया"
+
+#. A noun: the file of the program
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "एक्ज़ीक्यूटेबल"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "कमांड"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "वर्किंग फ़ोल्डर"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#. Places for processors on the board of the computer, not network connections
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "सॉकेट"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "कोर"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "लॉजिकल प्रोसेसर"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "L{level} कैश"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "परफ़ॉर्मेंस कोर"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "एफ़िशिएंसी कोर"
+
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "{name} कोर"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "हर कोर का L1 कैश"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "L2 कैश"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "L3 कैश"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "कैश की गई"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "कमिट की गई"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "वर्चुअल डिस्क"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "हार्ड डिस्क"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "ईथरनेट"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "“{name}” को बंद नहीं किया जा सका"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "आपको यह प्रोसेस बंद करने की अनुमति नहीं है।"
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "इसका प्रोसेस नहीं मिला।"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "डिस्क"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "उपयोग"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "गति"
+
+#. Parts of processes that run at the same time
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "थ्रेड"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "कब से चालू"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "उपयोग (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "हर कोर का उपयोग (%)"
+
+#. How much memory is used
+#: apps/task-manager/src/perf.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "उपयोग में"
+
+#. Space on a disk that is used when memory is full
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "स्वैप"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "पढ़ा गया (सीधी रेखा), लिखा गया (टूटी रेखा)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "सक्रिय समय (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "सक्रिय समय"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Read"
+msgstr "पढ़ा गया"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Written"
+msgstr "लिखा गया"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "क्षमता"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "स्टार्टअप से अब तक पढ़ा गया"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "स्टार्टअप से अब तक लिखा गया"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "प्राप्त (सीधी रेखा), भेजा गया (टूटी रेखा)"
+
+#. A network interface, such as eth0
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "इंटरफ़ेस"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "पते"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MAC पता"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "कुल प्राप्त"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "कुल भेजा गया"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "प्राप्त"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "भेजा गया"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "चार्ज (%)"
+
+#. A noun: how full the battery is
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "चार्ज"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "चार्जिंग पावर"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "पावर"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "कुल मिलाकर"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "हर कोर"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "स्लीप रोक रहा है"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "सिस्टम की पावर"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "प्रोसेसर की पावर"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "मेमोरी (CPU के साथ साझा)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "तापमान"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "macOS से मापा गया, सिर्फ़ आपके अपने प्रोसेस के लिए।"
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "प्रोसेसर और ग्राफ़िक्स के उपयोग और वेक-अप से अनुमानित। 100 का मतलब है पूरे लोड पर एक कोर।"
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "कुल पावर उपलब्ध नहीं है। इस कंप्यूटर पर इसे सिर्फ़ ऐडमिनिस्ट्रेटर पढ़ सकते हैं।"
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "कुल पावर उपलब्ध नहीं है। यह कंप्यूटर इस समय इसे नहीं बता रहा है।"
+
+#. The model of a computer or a part, such as a product name
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "मॉडल"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "वोल्टेज"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#. How worn a battery is
+#: apps/task-manager/src/power.rs
+msgctxt "battery"
+msgid "Health"
+msgstr "हालत"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "साइकल की संख्या"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "बैटरी पर"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "प्लग इन है, चार्ज नहीं हो रही"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "चार्ज हो रही है"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "पूरी चार्ज"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, पूरी होने में {time}"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} बाक़ी"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "उपलब्ध"
+
+#. How much memory nothing uses
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "ख़ाली"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "हर सेकंड"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "हर 2 सेकंड में"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "हर 5 सेकंड में"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "हर 10 सेकंड में"
+
+#. Which page is shown when the app starts
+#: apps/task-manager/src/settings.rs
+msgctxt "page"
+msgid "Open with"
+msgstr "शुरुआती पेज"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "प्रोसेस अपडेट करें"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "ऐप और प्रोसेस बंद करने से पहले पूछें"
+
+#: apps/task-manager/src/table.rs
+msgctxt "processes"
+msgid "Background"
+msgstr "बैकग्राउंड"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/से॰"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{total} में से {done}"
+
+#. The state of a task
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "प्रतीक्षा में"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "विफल"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "पूरा हुआ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "रद्द किया गया"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "समाप्त"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "कोई कार्य नहीं"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "डाउनलोड, कॉपी और दूसरे लंबे कार्य चलते समय यहाँ दिखते हैं।"
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr "हालिया"
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{time} बजे: {state}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/से॰"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} से॰"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} मिनट"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} घं॰ {minutes} मि॰"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} दि॰ {hours} घं॰"
+
+#~ msgid "Health"
+#~ msgstr "हालत"
+
+#~ msgid "View"
+#~ msgstr "दृश्य"
+
+#~ msgid "In use"
+#~ msgstr "उपयोग में"
+
+#~ msgid "Open with"
+#~ msgstr "इससे खोलें"
+
+#~ msgid "Background"
+#~ msgstr "बैकग्राउंड"
+
+#~ msgid "Read"
+#~ msgstr "पढ़ लिया गया"
+
+#~ msgid "Written"
+#~ msgstr "लिखा गया"
+
+#~ msgid "Received"
+#~ msgstr "प्राप्त"
+
+#~ msgid "Sent"
+#~ msgstr "भेजा गया"

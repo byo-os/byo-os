@@ -1,0 +1,338 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "Web Sitesini Paylaş…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "Yeni Parola"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "Yeni Kasa…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "KeePass Dosyası Aç…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "Parolaları İçe Aktar…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "Kasanın Parolasını Değiştir…"
+
+#. The verb, such as on a button
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "Kilitle"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "Kullanıcı Adını Kopyala"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "Parolayı Kopyala"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "Kodu Kopyala"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "Web Sitesini Aç"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "Parolalar"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "Kodu olanlar"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "Zayıf veya yinelenen"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "Silinenler"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "Parolalarınızı tek bir yerde tutun"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "Parolalarınız bu bilgisayarda yalnızca sizin açabileceğiniz şifreli bir dosyada tutulur. KeePass dosyalarını destekleyen diğer uygulamalar da bu dosyayı kullanabilir."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "Kasa Oluştur"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "Var Olan Dosyayı Aç…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” kilitli"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "Kilidini Aç"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "Parola Yok"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "Parola Seçilmedi"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "Bu parolayı tahmin etmek kolay. Onu web sitesinde veya uygulamada değiştirin, sonra burada güncelleyin."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "Bu parolayı başka yerlerde de kullanıyorsunuz. Birisi onu öğrenirse tüm bu hesaplar risk altında olur."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "Kullanıcı adı"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Web sitesi"
+
+#: apps/keyring/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Notlar"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "30 saniye boyunca yapıştırabilirsiniz."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "Değiştirilme: {time}"
+
+#. A one-time code to sign in
+#: apps/keyring/src/draw.rs
+msgctxt "one-time code"
+msgid "Code"
+msgstr "Kod"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} sn"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "Parolayı Düzenle"
+
+#. The button that makes a random password
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "Oluştur"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "Örneğin {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "Örneğin İş"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "Web sitesi veya uygulama"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "Veya e-posta adresi"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "Kurulum anahtarı"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "Web sitesi tarafından QR koduyla birlikte gösterilir"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "Grup"
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "Gizli bilgi"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "Değer"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "Alan Ekle"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "Gizli Alan Ekle"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "Silmeyi Geri Al"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "Silmeyi Yinele"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "Bu parola kalıcı olarak silinsin mi?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "Kaydedilmemiş değişiklikleriniz var"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "Önce değişikliklerinizi kaydedin veya onlardan vazgeçin."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "CSV dosyaları"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "Parolaları İçe Aktar"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "KeePass Dosyası Aç"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "Parolalar {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "Parola servisi çalışmıyor veya Parolalar’ın onu kullanma izni yok."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "Öge artık yok."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "Öge bu bilgiyi içermiyor."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "Kasa artık yok."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "İşlem tamamlanamadı"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "{count} parola içe aktarıldı"
+msgstr[1] "{count} parola içe aktarıldı"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "Özgün dosyayı silin. İçindeki parolaları herkes okuyabilir."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 dakika"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 dakika"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 dakika"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 dakika"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 saat"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 karakter"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "Otomatik kilitleme süresi"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "Yeni parolalar"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "Uzunluk"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "Simgeleri dahil et"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "Benzer karakterlerden kaçın"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "0 ve O gibi"
+
+#~ msgid "Notes"
+#~ msgstr "Notlar"
+
+#~ msgid "Code"
+#~ msgstr "Kod"

@@ -23,6 +23,7 @@ fn props_of(map: &mut BTreeMap<String, String>, props: &[Prop]) {
             Prop::Value { key, value } => map.insert(key.to_string(), format!("={value}")),
             Prop::Boolean { key } => map.insert(key.to_string(), String::new()),
             Prop::Remove { key } => map.remove(&**key),
+            Prop::Refer { .. } => panic!("observers never get references"),
         };
     }
 }
@@ -185,7 +186,7 @@ impl World {
         send_byo(
             &mut self.router,
             pid(self.next_pid),
-            "#claim button,dialog,scroll",
+            "#claim button,dialog,scroll,t",
         )
         .await;
         self.collect();
@@ -331,6 +332,7 @@ fn expansion(id: &str, props: &BTreeMap<String, String>) -> String {
                 "+dialog {x}-d a='{label}' b {{ ::_ {{ ::_ {{ +text {x}-empty }} }} }} ::unused {{}}"
             ),
         },
+        "t" => format!("+text {x}-t content='T{label}'"),
         other => panic!("{other}"),
     }
 }
@@ -364,6 +366,13 @@ impl Rng {
                 _ => {}
             }
         }
+        match self.below(8) {
+            0 | 1 => {
+                let _ = write!(out, " label=$t(o{})", self.below(10));
+            }
+            2 if removals => out.push_str(" ~label"),
+            _ => {}
+        }
         match self.below(16) {
             0 => {
                 let _ = write!(out, " device={}", self.pick(&["phone", "desktop", "x"]));
@@ -378,7 +387,7 @@ impl Rng {
             let id = self.below(10);
             // Mostly the same type for an ID, but not always.
             let kinds = [
-                "view", "text", "panel", "button", "dialog", "view", "scroll",
+                "view", "text", "panel", "button", "dialog", "t", "scroll", "view", "t",
             ];
             let kind = if self.below(12) == 0 {
                 self.pick(&kinds)
@@ -440,7 +449,7 @@ async fn run(seed: u64, steps: u64) -> Result<(), String> {
                 world.start_daemon().await;
             }
             3 if world.daemon.is_some() => {
-                let kind = rng.pick(&["button", "dialog"]);
+                let kind = rng.pick(&["button", "dialog", "t"]);
                 let pragma = rng.pick(&["claim", "unclaim"]);
                 let _ = writeln!(log, "#{pragma} {kind}");
                 let daemon = pid(world.daemon.as_ref().unwrap().0);

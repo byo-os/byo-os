@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::motion::FIRM;
 use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page as Out, Part};
+use byo_kit::{tr, trc};
 
 use crate::board::{Act, Arm, Board, Enter, Key, Page, Pane, Rect, SIDEWAYS, Spot};
 use crate::mods::{Held, Mod, Mods};
@@ -356,11 +357,13 @@ fn label_of(key: &Key, look: &Look) -> String {
         Act::Hide => "⌄",
         Act::Return => match look.enter {
             Enter::Return => "↩",
-            Enter::Search => "Search",
-            Enter::Go => "Go",
-            Enter::Send => "Send",
-            Enter::Next => "Next",
-            Enter::Done => "Done",
+            Enter::Search => tr!("Search"),
+            // Translators: The Enter key of the keyboard on the screen, if it opens an address. It must be short
+            Enter::Go => trc!("enter key", "Go"),
+            Enter::Send => tr!("Send"),
+            // Translators: The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+            Enter::Next => trc!("enter key", "Next"),
+            Enter::Done => tr!("Done"),
         },
         act => name_of(act, look.is_mac),
     };

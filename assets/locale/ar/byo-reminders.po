@@ -1,0 +1,586 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "تذكير جديد"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "مهمة فرعية جديدة"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "قائمة جديدة"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "تذكير"
+
+#: apps/reminders/src/draw.rs
+msgctxt "state"
+msgid "Completed"
+msgstr "مكتمل"
+
+#: apps/reminders/src/draw.rs
+msgctxt "state"
+msgid "Flagged"
+msgstr "التمييز بعلم"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "إظهار التفاصيل"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "الأولوية"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "نقل إلى"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "زيادة المسافة البادئة للتذكير"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "إنقاص المسافة البادئة للتذكير"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "قائمة"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "أيقونة"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "حذف القائمة"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "فرز يدوي"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "فرز حسب تاريخ الاستحقاق"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "فرز حسب الأولوية"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "فرز حسب العنوان"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "إظهار المكتملة"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#. The list of reminders with a date
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "المجدولة"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "مميزة بعلم"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "مكتملة"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "هذا المساء"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "بعد أسبوع"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "بدون تاريخ"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "أزرق"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "فيروزي"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "أخضر"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "ذهبي"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "برتقالي"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "أحمر"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "وردي"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "أرجواني"
+
+#. The icon of a house, for a list of what there is to do at home
+#: apps/reminders/src/draw.rs
+msgctxt "house"
+msgid "Home"
+msgstr "المنزل"
+
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "العمل"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "مدرسة"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "التسوق"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "الطعام"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "الهدايا"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "أعياد الميلاد"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "السفر"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "الكتب"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "رياضة"
+
+#: apps/reminders/src/draw.rs
+msgctxt "medicine"
+msgid "Health"
+msgstr "الصحة"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "الحيوانات الأليفة"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "الحديقة"
+
+#. An icon for a list of reminders
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "الإصلاحات"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "المال"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "نجمة"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "التذكيرات"
+
+#. The verb: mark a reminder as completed
+#. The verb: mark a reminder with a flag
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "تمييز بعلم"
+
+#. The verb: mark a reminder as completed
+#: apps/reminders/src/draw.rs
+msgctxt "complete"
+msgid "Done"
+msgstr "إكمال"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "النتائج"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "أولوية منخفضة"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "أولوية متوسطة"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "أولوية عالية"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "احتُفظ به كنص"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "استخدام التواريخ"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "الاحتفاظ كنص"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "خدمة التقويم لا تعمل"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "لا توجد تذكيرات لليوم"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "لا توجد تذكيرات مكتملة"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "لا توجد تذكيرات مميزة بعلم"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "لا توجد تذكيرات مجدولة"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "لا توجد تذكيرات"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "تذكير"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "الملاحظات"
+
+#. Label: when something has to be done
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "الاستحقاق"
+
+#. A label for how often the reminder repeats
+#: apps/reminders/src/draw.rs
+msgctxt "noun"
+msgid "Repeat"
+msgstr "التكرار"
+
+#. A label for the date on which a reminder stops repeating
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "حتى"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "تاريخ أو \"{example}\""
+
+#. A label for when to be reminded, such as “5 minutes before”
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "التذكير"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "العلامات"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "المنزل، الحديقة"
+
+#. A web address. The noun
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "الرابط"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "إضافة مهمة فرعية"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "خدمة التقويم لا تعمل، أو لا يُسمح لتطبيق التذكيرات باستخدامها."
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "ليس لديك إذن بتغيير هذه القائمة."
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "تعذر إكمال الإجراء"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "القوائم"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "مستحق {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "مستحق {date}، {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "التقاويم"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "القائمة الأولى"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "في 7:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "في 8:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "في 9:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "في 10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "في 12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "في 18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "العرض الافتراضي"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "إظهار التذكيرات المكتملة"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "التذكيرات الجديدة"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "القائمة الافتراضية"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "إذا لم تُحدد أي قائمة"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "تذكيري"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "للتذكيرات التي لها تاريخ دون وقت"
+
+#. A heading above reminders that are late
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "متأخرة"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "تاريخ غير معروف"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "بدون تكرار يومي"
+msgstr[1] "كل يوم"
+msgstr[2] "كل يومين"
+msgstr[3] "كل {count} أيام"
+msgstr[4] "كل {count} يومًا"
+msgstr[5] "كل {count} يوم"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "كل يوم عمل"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "بدون تكرار أسبوعي"
+msgstr[1] "كل أسبوع"
+msgstr[2] "كل أسبوعين"
+msgstr[3] "كل {count} أسابيع"
+msgstr[4] "كل {count} أسبوعًا"
+msgstr[5] "كل {count} أسبوع"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "كل أسبوعين"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "بدون تكرار شهري"
+msgstr[1] "كل شهر"
+msgstr[2] "كل شهرين"
+msgstr[3] "كل {count} أشهر"
+msgstr[4] "كل {count} شهرًا"
+msgstr[5] "كل {count} شهر"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "بدون تكرار سنوي"
+msgstr[1] "كل سنة"
+msgstr[2] "كل سنتين"
+msgstr[3] "كل {count} سنوات"
+msgstr[4] "كل {count} سنة"
+msgstr[5] "كل {count} سنة"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "في اليوم نفسه عند 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "في اليوم نفسه عند 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "قبل يوم واحد عند 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "قبل أسبوع واحد عند 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "عند الاستحقاق"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "قبل 5 دقائق"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "قبل 15 دقيقة"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "قبل 30 دقيقة"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "قبل ساعة واحدة"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "قبل يوم واحد"
+
+#. The priority of a reminder
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "منخفضة"
+
+#: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "Medium"
+msgstr "متوسطة"
+
+#: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "High"
+msgstr "عالية"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} في {time}"
+
+#. It is repeated in some way that can’t be said in short
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "يتكرر"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "كل {days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every} في {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every} في اليوم الأخير"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every} في اليوم {day}"
+
+#~ msgid "Repeat"
+#~ msgstr "التكرار"
+
+#~ msgid "High"
+#~ msgstr "عالية"
+
+#~ msgid "Home"
+#~ msgstr "المجلد الرئيسي"
+
+#~ msgid "Health"
+#~ msgstr "الحالة الصحية"

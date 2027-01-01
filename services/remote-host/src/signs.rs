@@ -3,11 +3,12 @@
 
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, cut};
+use byo_kit::{tr, tr_later, tr_now, trn};
 
 use crate::agent::APP;
 use crate::shows::Stage;
 
-const NAME: &str = "Remote Desktop";
+const NAME: &str = tr_later!("Remote Desktop");
 
 /// Someone who sees a screen of this computer
 #[derive(Debug, Clone, PartialEq)]
@@ -30,15 +31,15 @@ impl Line {
         Self {
             id: format!("v-{number}"),
             title: match is_admin {
-                true => "Administrator access started",
-                false => "Screen sharing started",
+                true => tr!("Administrator access started"),
+                false => tr!("Screen sharing started"),
             },
             what: match (has_hands, is_admin) {
-                (_, true) => format!("“{name}” has administrator access"),
-                (true, _) => format!("“{name}” can view and control this screen"),
-                (false, _) => format!("“{name}” can view this screen"),
+                (_, true) => tr!("“{name}” has administrator access", name),
+                (true, _) => tr!("“{name}” can view and control this screen", name),
+                (false, _) => tr!("“{name}” can view this screen", name),
             },
-            stop: format!("Disconnect “{name}”"),
+            stop: tr!("Disconnect “{name}”", name),
             is_said: true,
         }
     }
@@ -47,14 +48,14 @@ impl Line {
         let name = cut(name, 60);
         Self {
             id: format!("d-{device}"),
-            title: "Showing screen",
+            title: tr!("Showing screen"),
             what: match stage {
-                Stage::Connecting => format!("Connecting to “{name}”…"),
-                Stage::Asking => format!("Waiting for approval on “{name}”…"),
-                Stage::Shown => format!("“{name}” shows a screen of this computer"),
-                Stage::Lost => format!("Waiting for “{name}”…"),
+                Stage::Connecting => tr!("Connecting to “{name}”…", name),
+                Stage::Asking => tr!("Waiting for approval on “{name}”…", name),
+                Stage::Shown => tr!("“{name}” shows a screen of this computer", name),
+                Stage::Lost => tr!("Waiting for “{name}”…", name),
             },
-            stop: format!("Stop Showing on “{name}”"),
+            stop: tr!("Stop Showing on “{name}”", name),
             // Someone here has started it, and sees it there.
             is_said: stage != Stage::Shown,
         }
@@ -84,14 +85,14 @@ impl Signs {
         for line in new.iter().filter(is_new) {
             let id = &line.id;
             let note = [
-                val("app", NAME),
+                val("app", tr_now!(NAME)),
                 val("app-id", APP),
                 val("summary", line.title),
                 val("body", line.what.as_str()),
                 flag("transient"),
             ];
             page.put_with("notification", &format!("note-{id}"), &note, |page| {
-                let stop = [val("label", "Stop Sharing")];
+                let stop = [val("label", tr!("Stop Sharing"))];
                 page.put("action", &format!("end-{id}-now"), &stop);
             });
         }
@@ -101,11 +102,15 @@ impl Signs {
         }
         let what = match &self.lines[..] {
             [line] => line.what.clone(),
-            lines => format!("Screens are shared with {} devices", lines.len()),
+            lines => trn!(
+                "Screens are shared with {count} device",
+                "Screens are shared with {count} devices",
+                lines.len()
+            ),
         };
         let sign = [
             val("app-id", APP),
-            val("title", "Screen Sharing"),
+            val("title", tr!("Screen Sharing")),
             val("icon", "sf:rectangle.on.rectangle fd:video-display"),
             val("status", "attention"),
             val("tooltip", what),
@@ -136,7 +141,7 @@ impl Signs {
                     }
                     line("sign-line-2", page);
                 }
-                page.put("menu-item", "stop", &[val("label", "Stop Sharing")]);
+                page.put("menu-item", "stop", &[val("label", tr!("Stop Sharing"))]);
             });
         });
     }
@@ -151,9 +156,9 @@ impl Signs {
 /// Why something can't be shown on another device
 pub fn problem(text: &str, page: &mut Page) {
     let note = [
-        val("app", NAME),
+        val("app", tr_now!(NAME)),
         val("app-id", APP),
-        val("summary", "The screen can’t be shown"),
+        val("summary", tr!("The screen can’t be shown")),
         val("body", text),
     ];
     page.put("notification", "problem", &note);

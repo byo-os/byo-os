@@ -1,0 +1,341 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr "外接磁碟"
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "磁碟"
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "使用中"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr "太小"
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr "正在準備磁碟"
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr "正在安裝系統"
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr "正在複製系統"
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr "正在設定你的帳號"
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr "正在將磁碟設為可開機"
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr "輸入帳號名稱"
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr "只能使用小寫字母、數字、- 和 _，並以字母開頭"
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr "帳號名稱太長"
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr "系統已使用此帳號名稱"
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr "電腦名稱只能使用字母、數字和 -"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr "名稱不能包含「:」、「,」或「=」"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr "輸入密碼"
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr "磁碟已中斷連接"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr "無法使用「{name}」：{why}"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr "「{name}」在你選擇後已有變更。未寫入任何內容。"
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr "磁碟上的可用空間已不足"
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr "安裝 {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr "歡迎使用 {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Time Zone"
+msgstr "時區"
+
+#: apps/installer/src/window/draw.rs
+msgid "Your Account"
+msgstr "你的帳號"
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr "準備安裝"
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr "正在安裝 {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr "{system} 已安裝"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr "無法安裝 {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr "試用 {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr "繼續試用"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr "立即重新啟動"
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "打開「磁碟工具程式」"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr "請讓電腦保持開機並接上電源。在此期間，你可以使用其他 App。"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr "重新啟動電腦即可使用。螢幕變暗時，請取出光碟或 USB 隨身碟。"
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr "你也可以繼續試用系統。你所做的更改會在重新啟動後遺失。"
+
+#: apps/installer/src/window/draw.rs
+msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+msgstr "你可以試用 {system}，不更改這部電腦上的任何內容，也可以將它安裝到磁碟上。試用期間所做的一切都會在重新啟動後遺失。"
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr "系統及其 App 的語言，以及日期和數字的書寫格式"
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr "語言與地區"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr "選擇與鍵盤上所印字元相符的配置。"
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr "搜尋配置"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr "選擇你所在時區的城市。"
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr "搜尋城市"
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr "在此輸入以試用目前的配置"
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr "清除 {name}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr "{name}，已清除"
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr "{name} 上的 {size} 可用空間"
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr "{path} 沒有分割區。"
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr "這會刪除 {path} 上的所有內容：{names}。"
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr "{path} 上的內容會保留：{names}。"
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr "沒有可以使用的磁碟。磁碟至少需要 26 GB，而且其中的內容不能正在使用。連接其他磁碟，然後選擇「重新整理」。"
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr "{system} 的安裝位置"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr "沒有密碼，任何人都無法讀取檔案，即使將磁碟移到其他電腦也一樣。"
+
+#: apps/installer/src/window/draw.rs
+msgid "Security"
+msgstr "安全性"
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr "加密磁碟"
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr "每次電腦啟動時都要輸入此密碼。如果忘記密碼，將無法復原你的檔案。"
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr "再次輸入密碼"
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "全名"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr "也是個人資料夾的名稱"
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "帳號名稱"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr "其他裝置看到的這部電腦的名稱"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr "電腦名稱"
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr "電腦啟動時不要求輸入密碼"
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr "自動登入"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr "尚未更改磁碟上的任何內容。"
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr "正在啟動"
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr "無法啟動安裝程式：{reason}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr "安裝意外結束。"
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr "密碼不相符"
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr "無法更改鍵盤配置。"
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "無法打開「磁碟工具程式」。"
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr "桌面會以此配置重新啟動。請先儲存其他 App 中的工作。之後安裝程式會從這裡繼續。"
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr "要使用此鍵盤配置嗎？"
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr "使用配置"
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr "要清除「{name}」並安裝 {system} 嗎？"
+
+#: apps/installer/src/window.rs
+msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgstr "此磁碟上的所有檔案和系統都會被刪除。此動作無法復原。"
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr "清除並安裝"
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr "要將 {system} 安裝到「{name}」嗎？"
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr "會在可用空間中建立新的分割區。磁碟上的其他內容會保留。"
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "時區"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "加密"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "帳號"
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr "從光碟或 USB 隨身碟啟動電腦以安裝系統。"

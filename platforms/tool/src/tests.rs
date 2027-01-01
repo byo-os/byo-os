@@ -176,6 +176,22 @@ fn what_code_makes_is_found() {
     assert!(!check::makes(&code, "share") && !check::makes(&code, "icon"));
 }
 
+#[test]
+fn translations_come_along() {
+    let parts = Packages::read(&root()).unwrap();
+    let parts = parts.parts(["byo-notes".to_owned()]).unwrap();
+    assert!(parts.contains("byo-notes") && parts.contains("byo-kit"));
+    assert!(!parts.contains("byo-compositor"));
+    let files = crate::data::translations(&root(), &parts);
+    let has = |to: &str| files.iter().any(|(_, t)| t == to);
+    assert!(has("byo-os/assets/locale/ja/common.po") && has("byo-os/assets/locale/names"));
+
+    let all = all();
+    let notes = all.apps.iter().find(|a| a.program == "byo-notes").unwrap();
+    let entry = notes.translated_entry(&root());
+    assert!(entry.contains("\nName=Notes\n") && entry.contains("\nName[ja]="));
+}
+
 #[cfg(unix)]
 #[test]
 fn links_are_only_written_down() {

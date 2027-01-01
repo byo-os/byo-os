@@ -22,11 +22,12 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::{routes, share};
+use byo_kit::{tr, tr_later, tr_now, trn};
 use byo_symbols as equivalents;
 use catalog::{ASKED, Catalog, Choice, Icon, Set};
 
 const APP: &str = "org.byo.IconBrowser";
-const NAME: &str = "Icon Browser";
+const NAME: &str = tr_later!("Icon Browser");
 const FILES: &str = "org.byo.Explorer";
 
 /// Sizes of the icons in the grid, and which one there is at first
@@ -195,6 +196,7 @@ fn id_for(name: &str) -> String {
 
 impl App {
     fn new(out: SharedOut, sender: Sender<Message>) -> Self {
+        byo_kit::formats::observe(&out);
         out.batch(|em| {
             em.observe_many(&["icons", "opener", "application", "clipboard"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
@@ -252,6 +254,16 @@ impl App {
         }
     }
 
+    /// Everything in another language
+    fn translate(&mut self) {
+        self.catalog.translate();
+        if self.is_open {
+            let title = [val("title", tr_now!(NAME))];
+            self.page(|page| page.patch("app-window", "w", &title));
+            self.draw();
+        }
+    }
+
     fn is_narrow(&self) -> bool {
         self.width > 0.0 && self.width < draw::NARROW
     }
@@ -278,7 +290,7 @@ impl App {
 
     fn note(&self, title: &str, body: &str) {
         let note = [
-            val("app", NAME),
+            val("app", tr_now!(NAME)),
             val("app-id", APP),
             val("summary", title),
             val("body", body),
@@ -559,7 +571,7 @@ impl App {
         let props = [
             val("parent", "w"),
             val("mode", "save"),
-            val("title", "Save Image"),
+            val("title", tr!("Save Image")),
             val("name", format!("{}.png", self.file_name(&name))),
             val("filters", "PNG:*.png"),
         ];
@@ -588,7 +600,7 @@ impl App {
         let props = [
             val("parent", "w"),
             val("mode", "folder"),
-            val("title", "Open Folder"),
+            val("title", tr!("Open Folder")),
         ];
         self.page(|page| page.put("file-dialog", "folder", &props));
     }
@@ -597,8 +609,8 @@ impl App {
         let props = [
             val("parent", "w"),
             val("mode", "open"),
-            val("title", "Open Image"),
-            val("filters", folder::FILTERS),
+            val("title", tr!("Open Image")),
+            val("filters", format!("{}:{}", tr!("Images"), folder::FILTERS)),
         ];
         self.page(|page| page.put("file-dialog", "file", &props));
     }
@@ -618,18 +630,22 @@ impl App {
             Ok(found) => found,
             Err(e) => {
                 let name = path.to_string_lossy();
-                return self.note("Couldn’t open the folder", &format!("{name}: {e}"));
+                return self.note(tr!("Couldn’t open the folder"), &format!("{name}: {e}"));
             }
         };
         if found.icons.is_empty() {
             let name = found.folder.to_string_lossy();
-            return self.note("No images found", &name);
+            return self.note(tr!("No images found"), &name);
         }
         if found.is_cut {
             let count = found.icons.len();
             self.note(
-                "This folder is very large",
-                &format!("Only {count} images are shown."),
+                tr!("This folder is very large"),
+                &trn!(
+                    "Only {count} image is shown.",
+                    "Only {count} images are shown.",
+                    count
+                ),
             );
         }
         self.folder = Some(found.folder);
@@ -667,7 +683,10 @@ impl App {
                 let folder = [val("paths", folder.to_string_lossy())];
                 self.request("open", &opener, &folder, Asked::Open);
             }
-            _ => self.note("Couldn’t show the file", "No app can open folders."),
+            _ => self.note(
+                tr!("Couldn’t show the file"),
+                tr!("No app can open folders."),
+            ),
         }
     }
 
@@ -790,26 +809,26 @@ impl App {
                     }
                     (Some(data), Use::Save(path)) => {
                         if let Err(e) = byo_kit::files::write(&path, &data) {
-                            self.note("Couldn’t save the image", &e.to_string());
+                            self.note(tr!("Couldn’t save the image"), &e.to_string());
                         }
                     }
                     (Some(data), Use::Share(name, seat)) => match share::data(&data, &name, PNG) {
                         Ok(what) => {
                             self.page(|page| share::ask("share", "w", what, &seat, page));
                         }
-                        Err(e) => self.note("Couldn’t share the image", &e.to_string()),
+                        Err(e) => self.note(tr!("Couldn’t share the image"), &e.to_string()),
                     },
                     (None, _) => {
                         self.note(
-                            "Couldn’t create the image",
-                            "The icon service didn’t provide an image.",
+                            tr!("Couldn’t create the image"),
+                            tr!("The icon service didn’t provide an image."),
                         );
                     }
                 }
             }
             Asked::Open => {
                 if let Some(error) = error {
-                    self.note("Couldn’t show the file", error);
+                    self.note(tr!("Couldn’t show the file"), error);
                 }
             }
         }
@@ -1065,7 +1084,12 @@ impl App {
     /// Returns whether to go on.
     fn message(&mut self, message: Message) -> bool {
         match message {
-            Message::Commands(commands) => commands.into_iter().all(|c| self.command(c)),
+            Message::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    self.translate();
+                }
+                commands.into_iter().all(|c| self.command(c))
+            }
             Message::Folder(path, found) => {
                 self.read_folder(&path, found);
                 true

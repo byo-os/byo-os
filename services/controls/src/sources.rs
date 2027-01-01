@@ -298,7 +298,7 @@ impl Item {
     /// Which way the arrow of a heading points
     fn arrow(&self) -> Prop {
         let turn = match self.is_closed {
-            true => "-rotate-45",
+            true => "-rotate-45 rtl:rotate-135",
             false => "rotate-45 -translate-y-[1px]",
         };
         class(format!(

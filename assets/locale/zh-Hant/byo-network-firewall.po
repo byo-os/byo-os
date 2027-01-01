@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "寄送郵件"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "時間"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "加密的 DNS"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "{protocol} 連接埠 {number}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "要允許未知的程式連接 {to} 嗎？"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "要允許「{name}」連接 {to} 嗎？"
+
+#. How long an answer counts: only this time
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "一次"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "直到重新啟動"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "僅限與 {to} 的連線"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "如果沒有回應，則允許"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "如果沒有回應，則拒絕"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "還有 {count} 個要求"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "拒絕"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld 沒有回應。"
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "需要管理者密碼。"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "firewalld 不認識此服務。"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "此連接埠無效。"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "firewalld 無法執行此操作。"
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "此系統未使用 systemd。"
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "未知的錯誤"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "請使用「系統設定」更改防火牆。"
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "未安裝 OpenSnitch。"
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "無法打開「系統設定」。"
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "此區域不存在。"
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "此規則已不存在。"
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "「{typed}」不是已知的服務或連接埠。"
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "另一個安裝正在進行。"
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch 未執行。"
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "此連線已不在列表中。"
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "規則「{name}」封鎖了它。請先將規則關閉。"
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "到 {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "到網路 {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "使用連接埠 {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "使用 {protocol}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "用於指令「{data}」"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "用於使用者 {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "透過 {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "到符合 {data} 的主機"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "在列表 {data} 中"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "已轉送：{rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "未安裝 ufw。"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "ufw 無法執行此操作。"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "此系統無法在這裡詢問密碼。"

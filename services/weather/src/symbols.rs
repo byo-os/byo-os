@@ -3,6 +3,9 @@
 //! The names are those of MET Norway, such as `lightrainshowersandthunder_day`. They are put together from
 //! parts, so new ones that are made in the same way are understood, too.
 
+use byo_kit::localized::source;
+use byo_kit::{tr_later, tr_now};
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct Symbol {
     pub text: String,
@@ -13,9 +16,56 @@ pub struct Symbol {
 /// For what nobody knows
 const UNKNOWN: &str = "sf:thermometer.medium fd:weather-none-available";
 
+/// All texts that [`read`] makes, so that they can be translated
+#[rustfmt::skip]
+const TEXTS: [&str; 41] = [
+    tr_later!("sky", "Clear"),
+    tr_later!("Mostly clear"),
+    tr_later!("Partly cloudy"),
+    tr_later!("Cloudy"),
+    tr_later!("Fog"),
+    tr_later!("Rain"),
+    tr_later!("Rain and thunder"),
+    tr_later!("Rain showers"),
+    tr_later!("Rain showers and thunder"),
+    tr_later!("Light rain"),
+    tr_later!("Light rain and thunder"),
+    tr_later!("Light rain showers"),
+    tr_later!("Light rain showers and thunder"),
+    tr_later!("Heavy rain"),
+    tr_later!("Heavy rain and thunder"),
+    tr_later!("Heavy rain showers"),
+    tr_later!("Heavy rain showers and thunder"),
+    tr_later!("Sleet"),
+    tr_later!("Sleet and thunder"),
+    tr_later!("Sleet showers"),
+    tr_later!("Sleet showers and thunder"),
+    tr_later!("Light sleet"),
+    tr_later!("Light sleet and thunder"),
+    tr_later!("Light sleet showers"),
+    tr_later!("Light sleet showers and thunder"),
+    tr_later!("Heavy sleet"),
+    tr_later!("Heavy sleet and thunder"),
+    tr_later!("Heavy sleet showers"),
+    tr_later!("Heavy sleet showers and thunder"),
+    tr_later!("Snow"),
+    tr_later!("Snow and thunder"),
+    tr_later!("Snow showers"),
+    tr_later!("Snow showers and thunder"),
+    tr_later!("Light snow"),
+    tr_later!("Light snow and thunder"),
+    tr_later!("Light snow showers"),
+    tr_later!("Light snow showers and thunder"),
+    tr_later!("Heavy snow"),
+    tr_later!("Heavy snow and thunder"),
+    tr_later!("Heavy snow showers"),
+    tr_later!("Heavy snow showers and thunder"),
+];
+
 fn symbol(text: &str, icon: &'static str) -> Symbol {
+    let known = TEXTS.iter().find(|t| source(t) == text);
     Symbol {
-        text: text.to_owned(),
+        text: known.map_or(text, |t| tr_now!(t)).to_owned(),
         icon,
     }
 }
@@ -122,6 +172,10 @@ mod tests {
         let is = |code: &str, text: &str, icon: &str| {
             let read = read(code);
             assert_eq!(read.text, text, "{code}");
+            assert!(
+                text.is_empty() || TEXTS.iter().any(|t| source(t) == text),
+                "{text} isn't translated"
+            );
             assert!(
                 read.icon.starts_with(&format!("sf:{icon} ")),
                 "{code}: {}",

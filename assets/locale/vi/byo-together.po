@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "Không thể truy cập các tệp của mục này."
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "Không thể mở “{title}” trên thiết bị này."
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "Không thể mở mục này trên thiết bị này."
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "Không thể tiếp tục từ “{device}”"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "Thiết bị không phản hồi hoặc mục này không còn mở ở đó."
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "Một thiết bị khác"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "Tài liệu"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "Tin nhắn mới"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "Thông báo mới"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "Tài liệu quá lớn để gửi"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "Tài liệu không phải là PDF"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "“{device}” không còn máy in này"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "“{device}” không còn chia sẻ máy in"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "“{device}” đã khởi động lại. Có thể tài liệu đã được in"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "Không thể đọc tài liệu"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "“{device}” không thể in tài liệu"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "Máy in không còn ở đó"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "Không thể in tài liệu theo cách này"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "Có quá nhiều tài liệu đang chờ in"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "“{title}” chưa được in"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "Có thể “{title}” chưa được in"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "Đang đợi “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "Đang in trên “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "Đang gửi đến “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "Đang in “{title}”"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "“{key}” trong “{name}” liên tục bị đổi lại nên hiện không giống nhau trên tất cả thiết bị."
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "Một cài đặt không được đồng bộ hóa"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "Không thể sao lưu cài đặt của máy tính này nên không có gì được thay đổi."
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "Không thể dùng cài đặt của thiết bị khác"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "Đồng hồ của máy tính này không đúng"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "Đồng hồ của “{device}” chạy nhanh hơn đồng hồ của máy tính này"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "Đồng hồ của “{device}” chạy chậm hơn đồng hồ của máy tính này"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "Đang lấy cài đặt của “{from}”"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "Đang đợi “{from}”"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "Các hình lớn đang đợi mạng không tính phí theo dung lượng"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "Đang lấy hình của các thiết bị khác"

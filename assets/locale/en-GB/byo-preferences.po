@@ -1,0 +1,246 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "Software licences"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "Licences"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "Colour scheme"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "Customise…"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "Colour Scheme"
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "Save Colour Scheme"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "Grey"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "Background colour"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "Colours"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "Minimise windows into app icon"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "Show logo in colour"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "Multicolour"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "Outlines when minimising"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "Maximise button"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "Maximise"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "Accent colour"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "App accent colours"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "Colourful toolbar icons"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "Dialogues"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "Minimise, close"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "Close, maximise"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "Colours and Icons"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "children child parental controls adults members organizer organiser"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "version computer processor memory licenses licences"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ai language model assistant proofread rewrite summarize summarise translate ollama lm studio agents"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "colors colours theme combination customize customise face buttons desert brick high contrast"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "dark or light colors colours mode theme night"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "icons tiles color colour white black"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "open close minimize minimise effects zoom fade glass outlines title bar none"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "size of the background fill fit center centre tile stretch"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "Wallpaper background colour"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "with its colors colours menu bar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "buttons of windows side left right close minimize minimise title bar"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "Auto-capitalisation"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "Full stop shortcut"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "Pointer colour"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "metric imperial miles kilometers kilometres"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr brighter than white xdr edr wide gamut colors colours videos"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "Their size and colour can’t be changed"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "Press the space bar twice to insert a full stop"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "Accent Colour"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "Toolbar Icon Colours"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "App Accent Colours"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "Pointer Colour"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "Maximise Button"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "Desktop Colour"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "Minimising"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "Logo Colour"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "Auto-Capitalisation"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "Full Stop Shortcut"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "Licence"
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "Proofread, rewrite, summarise and translate text from the shortcut menu of a text field"

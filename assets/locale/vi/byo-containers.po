@@ -1,0 +1,954 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "Không thể đọc phản hồi của “container”."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, một máy ảo cho mỗi container"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "Container này không còn tồn tại."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "Công cụ này không thể tạm dừng container."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "Container này không có shell."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "Công cụ không phản hồi."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "Đã mất kết nối với công cụ: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "Công cụ không chạy."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "Bạn không có quyền sử dụng công cụ."
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "Đã dừng"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Cài đặt gói “docker-compose” để dùng các dự án Compose"
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "Đã kết thúc vì hết bộ nhớ"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "Công cụ trả về lỗi {status}."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "Socket này không thuộc về công cụ container nào."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "Không thể đọc phản hồi của công cụ."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "Chạy ảnh đĩa…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "Tải ảnh đĩa về…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Mở tệp Compose…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "Vùng đĩa mới…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "Mạng mới…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "Dọn dẹp…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "Sao chép tên"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "Sao chép ID"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "Container"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "Buộc dừng"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "Hiển thị nhật ký"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "Mở Terminal"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "Mở trong trình duyệt"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "Container"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "Ảnh đĩa"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "Vùng đĩa"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "Mạng"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "Tìm công cụ"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "Thông tin"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "Nhật ký"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "Đang chạy"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "Không chạy"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "Không khả dụng"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "Không được hỗ trợ"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "Công cụ"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "Công cụ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "Chạy ảnh đĩa"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "Chạy"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "Tải ảnh đĩa về"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "Vùng đĩa mới"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "Mạng mới"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "Dọn dẹp"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "Đang khởi động {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "Quá trình này có thể mất vài phút."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "Khởi động {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "Đang tìm công cụ container…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "Không có công cụ container nào đang chạy"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "Đang kết nối với {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} không chạy"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "Bạn không có quyền sử dụng {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "Chỉ quản trị viên và thành viên của nhóm “docker” mới có thể sử dụng. Thành viên của nhóm này có toàn quyền truy cập máy tính này. Sau khi được thêm vào nhóm, hãy đăng xuất rồi đăng nhập lại."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} không khả dụng"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "Ngày tạo"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "Được dùng bởi"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "Trạng thái"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "Trình điều khiển"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "Mạng con"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "Ảnh đĩa"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "Cổng"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "Không có ảnh đĩa"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "Chọn “Tải ảnh đĩa về” để tải một ảnh đĩa."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "Không có vùng đĩa"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "Vùng đĩa lưu giữ dữ liệu của container."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "Không có mạng"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "Không có container"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "Chạy một ảnh đĩa để tạo container."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Không có kết quả cho “{text}”"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "Chưa đặt tên ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, nội bộ"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{running}/{total} đang chạy"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "Đang làm việc…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "Bộ nhớ {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "Sao chép tất cả"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "Cuộn xuống cuối"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "Container không chạy."
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "Trừ khi bị dừng"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "Khi không thành công"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, với mã {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "Lệnh"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "Thư mục làm việc"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "Người dùng"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "Khởi động lúc"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "Ngày kết thúc"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "Số lần khởi động lại"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} lần"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "Giới hạn bộ nhớ"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "Giới hạn CPU"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} CPU"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "Đặc quyền"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "Có, container có toàn quyền truy cập hệ thống chủ"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Dự án Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "Chỉ cho các container khác"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "Chỉ trên máy tính này"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "Điểm gắn kết"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "Vùng đĩa chưa đặt tên ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "Vùng đĩa “{name}”"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "Trong bộ nhớ"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, chỉ đọc"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Trống"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "Môi trường"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "Ẩn giá trị"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "Hiển thị giá trị"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "Hệ thống"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "Kết nối"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "Dữ liệu"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "Chạy…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "Địa chỉ của máy tính này không hợp lệ."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "Kết nối bằng TLS không được hỗ trợ. Hãy dùng ssh."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "Loại kết nối này không được hỗ trợ."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "Không có gì để khởi động"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "Tên có ít nhất 2 ký tự: chữ cái, chữ số, “_”, “.” và “-”. Tên bắt đầu bằng chữ cái hoặc chữ số."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "Nhập tên của một ảnh đĩa."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "“{image}” không phải là tên ảnh đĩa hợp lệ."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "Biến {number} không hợp lệ. Nhập mỗi dòng một biến, chẳng hạn NAME=value."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "Có dấu ngoặc kép chưa đóng trong lệnh."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "“{text}” không phải là cổng hợp lệ. Nhập cổng theo dạng 8080:80."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "“{text}” không phải là vùng đĩa hợp lệ. Nhập vùng đĩa theo dạng data:/data hoặc ~/Sites:/srv."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "Không thể tạo thư mục cho kết nối: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "Không thể khởi động ssh: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "Kết nối đã bị đóng."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "Không thể kết nối với “{host}”: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "“{host}” không phản hồi."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Không thể khởi động “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "Không thể dừng “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "Không thể khởi động lại “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "Không thể tạm dừng “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "Không thể tiếp tục “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "Không thể xóa “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "Không thể khởi động {name}: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "Đang tải “{name}” về"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "“{name}” đang chạy."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "Đã tải “{name}” về."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "Không thể tải “{name}” về"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "Đang khởi động container…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "Đang khởi động “{name}”"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "Không thể khởi động “{name}”"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "Không thể tạo “{name}”: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Mở tệp Compose"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Tệp Compose"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "Không tìm thấy các tệp Compose của “{project}”."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "Công cụ này không thể mở tệp Compose."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "Không thể mở trình duyệt: {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "Không ổn định"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "Đang khởi động"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "Đang khởi động lại"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "Đã tạo"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "Đang xóa…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "Không thành công"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "Đã thoát ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "Không có thẻ ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "Bộ nhớ đệm dựng"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "Số dòng cần tải"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "Hiển thị dấu thời gian"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "Cỡ chữ"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "Container đã dừng"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "Ảnh đĩa không dùng"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "Vùng đĩa không dùng"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "Mạng không dùng"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} container"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} ảnh đĩa"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} vùng đĩa"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} mạng"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "bộ nhớ đệm dựng"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "Không có gì bị xóa."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "Đã xóa {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "Đã xóa {items}, tổng cộng {size}."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "Không thể xóa {count} mục. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "Đây không phải là tên ảnh đĩa hợp lệ."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "Tải ảnh đĩa về"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "Tải về"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "Vùng đĩa mới"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "Mạng mới"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "Bạn không thể hoàn tác tác vụ này."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "Container đang chạy và sẽ bị dừng."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "Các thay đổi bên trong container sẽ bị mất."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "Vùng đĩa {names} sẽ được giữ lại."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "Xóa cả {count} vùng đĩa chưa đặt tên của container này và dữ liệu trong đó"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "Ảnh đĩa này cũng sẽ bị xóa với các tên {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "Toàn bộ dữ liệu trong vùng đĩa sẽ bị xóa."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "Xóa “{name}”?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "Việc này dừng và xóa các container {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "Việc này dừng và xóa các container {containers} cùng với mạng {networks}."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "Các thay đổi bên trong container sẽ bị mất. Các vùng đĩa sẽ được giữ lại."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "Xóa các container của “{project}”?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose tạo và khởi động mọi thứ trong các tệp này. Việc đó có thể cho container quyền truy cập máy tính của bạn:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "Khởi động “{name}”?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "Do công cụ chọn"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "Theo ảnh đĩa"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "Cho phép kết nối từ các thiết bị khác"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "Mỗi dòng một mục"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "Tự động khởi động lại"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "Đang tìm các mục không dùng…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "Không có mục nào không dùng."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "và {count} mục khác"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "Không có mục nhật ký"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "Phiên đã kết thúc."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "Nhấn Enter để bắt đầu phiên mới."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "Lỗi không xác định"
+
+#~ msgid "Ended"
+#~ msgstr "Đã kết thúc"
+
+#~ msgid "Restarted"
+#~ msgstr "Đã khởi động lại"
+
+#~ msgid "Empty"
+#~ msgstr "Trống"
+
+#~ msgid "Images"
+#~ msgstr "Hình ảnh"
+
+#~ msgid "Image"
+#~ msgstr "Hình ảnh"

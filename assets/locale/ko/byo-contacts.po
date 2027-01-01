@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "다른 이름: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "별명"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "회사"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "부서"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "직함"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "생일: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "생일은 다음 형식이어야 합니다: 1985-04-12 또는 --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "이미지가 너무 큽니다."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "지원되는 이미지 파일이 아닙니다."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "연락처"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "연락처가 존재하지 않습니다."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "이 연락처에는 사진이 없습니다."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "사진을 읽을 수 없습니다."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "변경할 수 있는 주소록이 없습니다."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "병합할 연락처를 두 개 이상 선택하세요."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "그룹이 존재하지 않습니다."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "파일이 존재하지 않습니다."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "주소록이 존재하지 않습니다."

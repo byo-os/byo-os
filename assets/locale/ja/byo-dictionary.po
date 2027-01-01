@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "{language}の類語辞典"
+
+#: services/dictionary/src/main.rs
+#: services/dictionary/src/panel.rs
+msgid "Dictionary"
+msgstr "辞書"
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary doesn’t exist."
+msgstr "辞書が存在しません。"
+
+#: services/dictionary/src/main.rs
+msgid "This dictionary was installed by your system’s package manager."
+msgstr "この辞書はシステムのパッケージマネージャーでインストールされました。"
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary couldn’t be removed: {error}"
+msgstr "辞書を取り除けませんでした：{error}"
+
+#: services/dictionary/src/panel.rs
+msgid "No dictionaries installed"
+msgstr "辞書がインストールされていません"
+
+#: services/dictionary/src/panel.rs
+msgid "Get Dictionaries"
+msgstr "辞書を入手"
+
+#: services/dictionary/src/panel.rs
+msgid "Open in Dictionary"
+msgstr "「辞書」で開く"
+
+#: services/dictionary/src/panel.rs
+msgid "No results for “{text}”"
+msgstr "「{text}」の検索結果なし"

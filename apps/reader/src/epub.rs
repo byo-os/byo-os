@@ -10,6 +10,7 @@ use std::path::Path;
 
 use byo_feeds::address;
 use byo_feeds::markup::{self, Element};
+use byo_kit::tr;
 use byo_kit::uri;
 use zip::ZipArchive;
 
@@ -44,20 +45,22 @@ impl Trouble {
     pub fn text(self) -> (&'static str, &'static str) {
         match self {
             Self::File => (
-                "The book couldn’t be opened",
-                "The file couldn’t be read. It may have been moved or deleted.",
+                tr!("The book couldn’t be opened"),
+                tr!("The file couldn’t be read. It may have been moved or deleted."),
             ),
             Self::NotBook => (
-                "The book couldn’t be opened",
-                "The file is damaged or isn’t an EPUB book.",
+                tr!("The book couldn’t be opened"),
+                tr!("The file is damaged or isn’t an EPUB book."),
             ),
             Self::Protected => (
-                "This book is protected",
-                "Books with copy protection (DRM) can only be read in the apps of the store they are from.",
+                tr!("This book is protected"),
+                tr!(
+                    "Books with copy protection (DRM) can only be read in the apps of the store they are from."
+                ),
             ),
             Self::Empty => (
-                "The book couldn’t be opened",
-                "There are no pages in this file.",
+                tr!("The book couldn’t be opened"),
+                tr!("There are no pages in this file."),
             ),
         }
     }

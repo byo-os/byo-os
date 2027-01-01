@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "Impossible de créer des archives de ce type"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "Un autre programme a modifié l’archive au même moment"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Un dossier ne peut pas être placé dans lui-même"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "Cet élément n’est qu’un lien vers un autre élément"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "Espace disque insuffisant. Le contenu nécessite {size}."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "« {name} » ne fait que {small}, mais son contenu nécessite {size} ou plus. L’archive a peut-être été conçue pour remplir le disque."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "Archive ZIP"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "Archive 7z"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "Archive tar"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "Archive tar, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "Compressé avec {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "Archive {format}"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "Ce fichier est vide"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "Ce type d’archive n’est pas pris en charge"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "Cette archive contient trop de fichiers"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "Ce type d’archive nécessite libarchive, qui n’est pas installé"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "Les archives RAR protégées par mot de passe ne sont pas prises en charge"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "Impossible de modifier « {name} »"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "Ce nom ne peut pas être utilisé dans une archive"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "L’archive a changé. Réessayez."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "Ce n’est pas une archive"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "Cette archive est endommagée ou incomplète"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "Cette archive nécessite un mot de passe"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "Mot de passe incorrect"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "L’opération n’a pas pu être effectuée : {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "Cette archive utilise des fonctionnalités non prises en charge"

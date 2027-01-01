@@ -1,0 +1,275 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "הוספת מחשב…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "הפעלת פקודה…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "הסרת המחשב…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "מחשב"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "רענון היישומים"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "התקנת תוכנית העזר…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "שימוש במכשירים מקושרים במסופים"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "יישומים מרוחקים"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "הוספת מחשב"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "הפעלת פקודה"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "לא מגיב"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "בהתחברות מחדש…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "החיבור אבד"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "לא ניתן להתחבר"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "שירות היישומים המרוחקים אינו פועל"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "אין מחשבים"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "הוסיפו מחשב כדי להשתמש ביישומים ובקבצים שלו דרך SSH."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "אין יישומים"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "מוצגים רק יישומים שפועלים עם BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "מכשיר מקושר"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} מ״ש"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "התחברות מחדש"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "בהתקנת תוכנית העזר…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "תוכנית העזר אינה מותקנת במחשב הזה"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "תוכנית העזר במחשב הזה היא בגרסה אחרת"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "עדכון…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "היא מציגה את רשימת היישומים שם, וממשיכה את פעולתם כשהחיבור אבד."
+
+#. A small program that runs on the other computer
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "תוכנית עזר"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "יישומים פתוחים"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "בפתיחה…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "החיבור אבד. היישום עדיין פועל במחשב האחר."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "כבר לא פועל"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "פתיחה מחדש"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "עוד יישום אחד לא פועל עם BYO/OS."
+msgstr[1] "עוד שני יישומים לא פועלים עם BYO/OS."
+msgstr[2] "עוד {count} יישומים לא פועלים עם BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "יישומים"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "הסרה מהמשגר"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "הוספה למשגר"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "אופציונלי"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "פתחה"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "מכשירים של אנשים אחרים"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "התקנת תוכנית העזר"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "אין חיבור למחשב הזה."
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "הפריט כבר לא קיים."
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "אין יישום שיכול לפתוח את הפריט הזה."
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "שירות היישומים המרוחקים לא מגיב."
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "לא ניתן לשנות את המשגר"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "לא ניתן להתקין את תוכנית העזר ב-״{name}״"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "לא ניתן להסיר את המחשב הזה"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "לא ניתן להפעיל את הפקודה"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "לא ניתן לשנות את תצורת ה-SSH שלכם"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "לא ניתן להתנתק"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "לא ניתן לרענן את הרשימה"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "לא ניתן להציג את הקבצים"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "הפעלת פקודה ב-״{name}״"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "הפקודה חייבת להיות יישום שפועל עם BYO/OS. היא תיסגר כשהחיבור יאבד."
+
+#. A button that starts a program
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "הפעלה"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "להסיר את ״{name}״?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "גם היישומים שלו יוסרו מהמשגר ומה-Dock של המחשב הזה. דבר לא ישתנה במחשב האחר."
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "להתקין את תוכנית העזר ב-״{name}״?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper יועתק אל ~/.local/bin במחשב ההוא. תוכנית העזר מציגה את רשימת היישומים שם, וממשיכה את פעולתם כשהחיבור אבד. אם עדיין אין גרסה למערכת שלו, היא תיבנה קודם."
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "שורה אחת תתווסף אל ~/.ssh/config, כך שפקודות כמו ״ssh laptop״ יפעלו בכל מסוף. מכשירים ייכללו לאחר שתתחברו אליהם כאן."
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "להשתמש במכשירים מקושרים במסופים?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "לא ניתן לעצור אותו"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "לא ניתן לפתוח את היישום"

@@ -161,7 +161,7 @@ fn swiping_from_the_edge_of_the_screen() {
     t.send(&at("pointerdown", 10.0));
     t.send(&at("pointermove", 30.0));
     let out = t.send(&at("pointermove", 260.0));
-    has(&out, "translate-x-[");
+    has(&out, "translate-start-[");
     has(&t.send(&at("pointerup", 260.0)), "!back 0 app:n");
     // The edge is that of its screen, which is somewhere else if there is a monitor.
     let mut t = on_a_phone();
@@ -171,13 +171,13 @@ fn swiping_from_the_edge_of_the_screen() {
     t.send("+screen c:phone x=5000 y=0 width=390 height=844 device=phone");
     t.send(&at("pointerdown", 5010.0));
     t.send(&at("pointermove", 5030.0));
-    has(&t.send(&at("pointermove", 5260.0)), "translate-x-[");
+    has(&t.send(&at("pointermove", 5260.0)), "translate-start-[");
     // Not from anywhere else
     let mut t = on_a_phone();
     t.send("?expand 0 app:n kind=navigation-view showing=content");
     t.send("!resize 0 app_-n-root width=390 height=700");
     t.send(&at("pointerdown", 40.0));
-    has_not(&t.send(&at("pointermove", 300.0)), "translate-x-[");
+    has_not(&t.send(&at("pointermove", 300.0)), "translate-start-[");
 }
 
 const SWIPES: &str = "swipe=\"delete=Delete,sf:trash,danger\nflag=Flag,sf:flag\"";
@@ -209,18 +209,18 @@ fn swiping_a_row() {
     // It isn't clear yet what this is.
     has_not(
         &finger(&mut t, "pointermove", 1, 296.0, 60.0),
-        "translate-x",
+        "translate-start",
     );
     let out = finger(&mut t, "pointermove", 1, 160.0, 62.0);
     has(&out, "capture=true");
     has(&out, "+view app_-r1-do0 ");
     has(&out, "content=Flag");
     let out = finger(&mut t, "pointerup", 1, 160.0, 62.0);
-    has(&out, "@view app_-r1-root translate-x=-148 ");
+    has(&out, "@view app_-r1-root translate-start=-148 ");
     has_not(&out, "!select");
     // Pressing another row only closes it.
     let out = finger(&mut t, "pointerdown", 2, 100.0, 100.0);
-    has(&out, "@view app_-r1-root translate-x=0 ");
+    has(&out, "@view app_-r1-root translate-start=0 ");
     has_not(&finger(&mut t, "pointerup", 2, 100.0, 100.0), "!select");
     has(&t.send("!fire 0 app_-r1-swiped"), "-view app_-r1-swipes");
 }
@@ -240,7 +240,7 @@ fn buttons_of_a_row_and_long_swipes() {
     finger(&mut t, "pointermove", 1, 40.0, 60.0);
     let out = finger(&mut t, "pointerup", 1, 40.0, 60.0);
     has(&out, "!press 1 app:l action=delete index=1 seat=c:s");
-    has(&out, "translate-x=-378 ");
+    has(&out, "translate-start=-378 ");
 }
 
 #[test]
@@ -249,9 +249,9 @@ fn up_and_down_does_not_swipe() {
     with_rows(&mut t, SWIPES);
     finger(&mut t, "pointerdown", 0, 300.0, 20.0);
     let out = finger(&mut t, "pointermove", 0, 285.0, 60.0);
-    has_not(&out, "translate-x");
+    has_not(&out, "translate-start");
     let out = finger(&mut t, "pointermove", 0, 150.0, 60.0);
-    has_not(&out, "translate-x");
+    has_not(&out, "translate-start");
 }
 
 #[test]
@@ -323,7 +323,7 @@ fn nothing_can_be_swiped_with_a_mouse_on_a_desktop() {
         ))
     };
     has(&send(&mut t, "pointerdown", 300.0), "!select 0 app:l");
-    has_not(&send(&mut t, "pointermove", 100.0), "translate-x");
+    has_not(&send(&mut t, "pointermove", 100.0), "translate-start");
 }
 
 #[test]
@@ -620,7 +620,7 @@ fn a_finger_along_the_letters() {
     let out = with_letters(&mut t, "");
     has(&out, "+view app_-l-strip ");
     has(&out, "+text app_-l-s25-t content=Z");
-    has(&out, "pr-5");
+    has(&out, "pe-5");
     // The first one begins in the middle, 18 pixels down.
     let out = t.send("!pointerdown 0 app_-l-strip y=40 pointer-type=touch");
     has(&out, "handled=true capture=true");
@@ -646,7 +646,7 @@ fn a_finger_along_the_letters() {
     // While someone searches
     let out = t.send("?expand 5 app:l kind=list-view count=260 item-height=20 sections=\"\"");
     has_not(&out, "app_-l-strip");
-    has_not(&out, "pr-5");
+    has_not(&out, "pe-5");
 }
 
 #[test]

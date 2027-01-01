@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "ارسال ایمیل"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "زمان"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "DNS رمزنگاری‌شده"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "درگاه {number} در {protocol}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "به برنامه‌ای ناشناخته اجازهٔ اتصال به {to} داده شود؟"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "به «{name}» اجازهٔ اتصال به {to} داده شود؟"
+
+#. How long an answer counts: only this time
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "یک بار"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "تا راه‌اندازی دوباره"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "فقط اتصال به {to}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "اگر پاسخ ندهید، اجازه داده می‌شود"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "اگر پاسخ ندهید، رد می‌شود"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "{count} درخواست دیگر"
+msgstr[1] "{count} درخواست دیگر"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "اجازه ندادن"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld پاسخ نمی‌دهد."
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "گذرواژهٔ مدیر لازم است."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "firewalld این خدمت را نمی‌شناسد."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "این درگاه معتبر نیست."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "firewalld نمی‌تواند این کار را انجام دهد."
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "این سامانه از systemd استفاده نمی‌کند."
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "خطای ناشناخته"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "برای تغییر دیوار آتش، از System Settings استفاده کنید."
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "OpenSnitch نصب نیست."
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "System Settings باز نشد."
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "این ناحیه وجود ندارد."
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "این قاعده دیگر وجود ندارد."
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "«{typed}» خدمت یا درگاه شناخته‌شده‌ای نیست."
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "نصب دیگری در جریان است."
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch در حال اجرا نیست."
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "این اتصال دیگر در فهرست نیست."
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "قاعدهٔ «{name}» مانع این کار می‌شود. ابتدا آن را خاموش کنید."
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "به {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "به شبکهٔ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "در درگاه {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "با {protocol}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "برای فرمان «{data}»"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "برای کاربر {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "از طریق {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "به میزبان‌های مطابق با {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "در فهرست {data}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "هدایت‌شده: {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "ufw نصب نیست."
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "ufw نمی‌تواند این کار را انجام دهد."
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "سامانهٔ شما راهی برای پرسیدن گذرواژه در اینجا ندارد."

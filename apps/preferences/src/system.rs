@@ -2,10 +2,13 @@
 
 use byo::Prop;
 use byo_kit::formats::{self, Units, country_of, shown};
+use byo_kit::language;
+use byo_kit::localized::numbers::Digits;
 use byo_kit::objects::{Object, is, text};
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::{tr, trc};
 
 use crate::devices;
 use crate::hardware::{Hardware, local};
@@ -18,8 +21,6 @@ use crate::{looks, pointer, spelling, zones};
 
 /// Locales for countries, as a country alone isn't one. `und` is for any language.
 const ANY: &str = "und_";
-
-const PICTURES: &str = "Images:*.png *.jpg *.jpeg";
 
 fn setting(id: &str, label: &str, name: &str, options: &str, settings: &Settings, page: &mut Page) {
     row(id, label, "", page, |page| {
@@ -40,13 +41,34 @@ fn example(now: &jiff::Zoned) -> String {
         Units::Metric => "5 km",
         Units::Us | Units::Uk => "3 mi",
     };
-    format!("{time} · {temperature} · {distance}")
+    let number = formats::number(1234.5, 1);
+    let money = formats::money(1234.5, formats.currency);
+    format!("{time} · {number} · {money} · {temperature} · {distance}")
 }
 
 /// What to call a locale such as `de_DE.UTF-8`
 fn name_of_locale(locale: &str) -> String {
     let code = locale.split(['.', '@']).next().unwrap_or(locale);
     spelling::name_of(code)
+}
+
+/// The languages that our programs are translated to, each by its own name, and the chosen one if it isn't among them
+fn languages(now: &str, auto: String) -> String {
+    let mut all = byo_kit::localized::languages();
+    // Text in the source
+    all.push("en-US".to_owned());
+    if !matches!(now, "" | "auto") {
+        all.push(now.to_owned());
+    }
+    let name = |code: &String| {
+        let each = code.split(' ').map(language::own_name);
+        (each.collect::<Vec<_>>().join(", "), code.clone())
+    };
+    let mut all: Vec<_> = all.iter().map(name).collect();
+    all.sort();
+    all.dedup();
+    let all = all.iter().map(|(name, code)| format!("\n{code}={name}"));
+    format!("auto={auto}{}", all.collect::<String>())
 }
 
 impl Hardware {
@@ -58,7 +80,7 @@ impl Hardware {
                 if can_change && is(clock, "can-sync") {
                     row(
                         "clock-sync-r",
-                        "Set date and time automatically",
+                        tr!("Set date and time automatically"),
                         "",
                         page,
                         |page| {
@@ -68,27 +90,28 @@ impl Hardware {
                 }
                 let now = jiff::Timestamp::now();
                 let now = now.to_zoned(self.zone().unwrap_or_else(jiff::tz::TimeZone::system));
-                let time = now.strftime(&shown("%-d %B %Y at %H:%M")).to_string();
-                row("clock-time-r", "Date and time", &time, page, |page| {
+                let time = formats::time(&now, "%-d %B %Y at %H:%M");
+                row("clock-time-r", tr!("Date and time"), &time, page, |page| {
                     if can_change && !is_automatic {
-                        button("clock-set", "Set…", "default", page);
+                        // Translators: A button to change the date and time
+                        button("clock-set", tr!("Set…"), "default", page);
                     }
                 });
                 let zone = zones::describe(text(clock, "zone"));
-                row("clock-zone-r", "Time zone", &zone, page, |page| {
+                row("clock-zone-r", tr!("Time zone"), &zone, page, |page| {
                     if can_change {
-                        button("clock-zone", "Change…", "default", page);
+                        button("clock-zone", tr!("Change…"), "default", page);
                     }
                 });
             });
         }
         // The status bar of a phone only has the time.
         if devices::on_desktop() {
-            card("clock-bar", "Menu bar clock", page, |page| {
+            card("clock-bar", tr!("Menu bar clock"), page, |page| {
                 for (name, label) in [
-                    ("panel-clock-weekday", "Show day of the week"),
-                    ("panel-clock-date", "Show date"),
-                    ("panel-clock-seconds", "Show seconds"),
+                    ("panel-clock-weekday", tr!("Show day of the week")),
+                    ("panel-clock-date", tr!("Show date")),
+                    ("panel-clock-seconds", tr!("Show seconds")),
                 ] {
                     row(&format!("{name}-r"), label, "", page, |page| {
                         switch(&format!("opt-{name}"), settings.is(name), page);
@@ -96,23 +119,32 @@ impl Hardware {
                 }
             });
         }
-        card("clock-formats", "Formats", page, |page| {
-            let options = "auto=Based on region\n24=24-hour\n12=12-hour";
+        card("clock-formats", tr!("Formats"), page, |page| {
+            let choices = &options(&[
+                ("auto", tr!("Based on region")),
+                ("24", tr!("24-hour")),
+                ("12", tr!("12-hour")),
+            ]);
             setting(
                 "region-clock-r",
-                "Time format",
+                tr!("Time format"),
                 "region-clock",
-                options,
+                choices,
                 settings,
                 page,
             );
-            let options = "auto=Based on region\nmonday=Monday\nsunday=Sunday\nsaturday=Saturday";
+            let choices = &options(&[
+                ("auto", tr!("Based on region")),
+                ("monday", tr!("Monday")),
+                ("sunday", tr!("Sunday")),
+                ("saturday", tr!("Saturday")),
+            ]);
             let name = "calendar-week-starts-on";
             setting(
                 "week-r",
-                "First day of the week",
+                tr!("First day of the week"),
                 name,
-                options,
+                choices,
                 settings,
                 page,
             );
@@ -121,68 +153,134 @@ impl Hardware {
     }
 
     pub fn draw_region(&self, settings: &Settings, page: &mut Page) {
+        card("translations", tr!("Language"), page, |page| {
+            let note = tr!("For BYO/OS and apps that follow it. They change right away");
+            row("region-language-r", tr!("Language"), note, page, |page| {
+                let now = settings.get("region-language");
+                let of_system = language::own_name(&language::system());
+                let auto = tr!("Same as system ({language})", language = of_system);
+                select("opt-region-language", &languages(now, auto), now, page);
+            });
+        });
         if let Some(language) = self.first("system-language") {
             let now = text(language, "language");
-            card("language", "Language", page, |page| {
+            card("language", tr!("System"), page, |page| {
                 let note = match is(language, "changeable") {
-                    true => "Changes take effect the next time you log in",
+                    true => tr!("Changes take effect the next time you log in"),
                     false => "",
                 };
-                row("language-r", "Language of apps", note, page, |page| {
-                    let all = text(language, "available").lines();
-                    let mut all: Vec<_> = all.map(|l| (name_of_locale(l), l)).collect();
-                    if !all.iter().any(|(_, l)| *l == now) {
-                        all.push((name_of_locale(now), now));
-                    }
-                    all.sort();
-                    if !is(language, "changeable") || all.len() < 2 {
-                        let class = "text-sm text-fg-muted";
-                        return page.text("language-now", &name_of_locale(now), class);
-                    }
-                    let options = all.iter().map(|(name, l)| format!("{l}={name}"));
-                    let options = options.collect::<Vec<_>>().join("\n");
-                    select("language-choice", &options, now, page);
-                });
+                row(
+                    "language-r",
+                    tr!("Language of the system"),
+                    note,
+                    page,
+                    |page| {
+                        let all = text(language, "available").lines();
+                        let mut all: Vec<_> = all.map(|l| (name_of_locale(l), l)).collect();
+                        if !all.iter().any(|(_, l)| *l == now) {
+                            all.push((name_of_locale(now), now));
+                        }
+                        all.sort();
+                        if !is(language, "changeable") || all.len() < 2 {
+                            let class = "text-sm text-fg-muted";
+                            return page.text("language-now", &name_of_locale(now), class);
+                        }
+                        let options = all.iter().map(|(name, l)| format!("{l}={name}"));
+                        let options = options.collect::<Vec<_>>().join("\n");
+                        select("language-choice", &options, now, page);
+                    },
+                );
             });
         }
-        card("region", "Region", page, |page| {
-            let mut options = "auto=Based on language".to_owned();
-            for (code, name) in zones::countries() {
-                options += &format!("\n{ANY}{code}={name}");
+        card("region", tr!("Region"), page, |page| {
+            let mut choices = options(&[("auto", tr!("Based on language"))]);
+            for (code, name) in zones::shown_countries() {
+                choices += &format!("\n{ANY}{code}={name}");
             }
             let now = match settings.get("region-locale") {
                 "auto" | "" => "auto".to_owned(),
                 locale => format!("{ANY}{}", country_of(locale)),
             };
             let note = example(&jiff::Zoned::now());
-            row("region-locale-r", "Region", &note, page, |page| {
-                select("opt-region-locale", &options, &now, page);
+            row("region-locale-r", tr!("Region"), &note, page, |page| {
+                select("opt-region-locale", &choices, &now, page);
             });
-            let options = "auto=Based on region\nday-first=Day first\nmonth-first=Month first";
+            let choices = &options(&[
+                ("auto", tr!("Based on region")),
+                ("day-first", tr!("Day first")),
+                ("month-first", tr!("Month first")),
+            ]);
             setting(
                 "region-date-r",
-                "Date format",
+                tr!("Date format"),
                 "region-date",
-                options,
+                choices,
                 settings,
                 page,
             );
-            let options = "auto=Based on region\nc=Celsius\nf=Fahrenheit";
+            let mut all = vec![("auto", tr!("Based on language"))];
+            all.extend(formats::SHORT_DATES.map(|(look, _)| (look, look)));
+            let (id, label) = ("region-short-date-r", tr!("Short dates"));
+            setting(
+                id,
+                label,
+                "region-short-date",
+                &options(&all),
+                settings,
+                page,
+            );
+            let mut all = vec![("auto", tr!("Based on language"))];
+            all.extend(formats::NUMBERS.map(|look| (look, look)));
+            let (id, label) = ("region-numbers-r", tr!("Numbers"));
+            setting(id, label, "region-numbers", &options(&all), settings, page);
+            let code = byo_kit::localized::code();
+            let own = formats::now().numbers.digits(Digits::Native, &code);
+            if own.zero != '0' {
+                let own = own.shape("123");
+                let all = [
+                    ("auto", tr!("Based on language")),
+                    ("latin", "123"),
+                    ("native", &*own),
+                ];
+                let (id, label) = ("region-digits-r", tr!("Digits"));
+                setting(id, label, "region-digits", &options(&all), settings, page);
+            }
+            let mut all: Vec<_> = formats::currencies()
+                .map(|c| (language::currency(c), c))
+                .collect();
+            all.sort();
+            let all = all
+                .iter()
+                .map(|(name, code)| format!("\n{code}={name} ({code})"));
+            let all = options(&[("auto", tr!("Based on region"))]) + &all.collect::<String>();
+            let (id, label) = ("region-currency-r", tr!("Currency"));
+            setting(id, label, "region-currency", &all, settings, page);
+            let choices = &options(&[
+                ("auto", tr!("Based on region")),
+                ("c", tr!("Celsius")),
+                ("f", tr!("Fahrenheit")),
+            ]);
             let name = "region-temperature";
             setting(
                 "region-temperature-r",
-                "Temperature",
+                tr!("Temperature"),
                 name,
-                options,
+                choices,
                 settings,
                 page,
             );
-            let options = "auto=Based on region\nmetric=Metric\nus=US\nuk=UK";
+            let choices = &options(&[
+                ("auto", tr!("Based on region")),
+                // Translators: Units such as kilometers
+                ("metric", tr!("Metric")),
+                ("us", tr!("US")),
+                ("uk", tr!("UK")),
+            ]);
             setting(
                 "region-units-r",
-                "Measurement units",
+                tr!("Measurement units"),
                 "region-units",
-                options,
+                choices,
                 settings,
                 page,
             );
@@ -195,8 +293,14 @@ impl Hardware {
         let jobs = self.all("print-job");
         if printers.is_empty() {
             card("printers", "", page, |page| {
-                let note = "Printers on your network appear automatically";
-                row("printers-none", "No printers found", note, page, |_| ());
+                let note = tr!("Printers on your network appear automatically");
+                row(
+                    "printers-none",
+                    tr!("No printers found"),
+                    note,
+                    page,
+                    |_| (),
+                );
             });
         }
         for printer in printers {
@@ -207,28 +311,39 @@ impl Hardware {
                 .collect();
             let is_default = is(printer, "default");
             let state = match text(printer, "state") {
-                "printing" => "Printing",
-                "paused" => "Paused",
-                _ => "Ready",
+                "printing" => tr!("Printing"),
+                "paused" => tr!("Paused"),
+                // Translators: The state of a printer
+                _ => tr!("Ready"),
             };
             let place = text(printer, "place");
-            let notes = [if is_default { "Default" } else { "" }, state, place];
+            let notes = [if is_default { tr!("Default") } else { "" }, state, place];
             let notes: Vec<_> = notes.into_iter().filter(|n| !n.is_empty()).collect();
             let names = "sf:printer.fill fd:printer";
             card(&format!("{id}-all"), "", page, |page| {
                 let (label, note) = (text(printer, "name"), notes.join(" · "));
                 row_with_icon(id, names, label, &note, page, |page| {
                     if !is_default {
-                        button(&format!("default-{id}"), "Set as Default", "default", page);
+                        button(
+                            &format!("default-{id}"),
+                            tr!("Set as Default"),
+                            "default",
+                            page,
+                        );
                     }
                 });
                 for job in own {
                     let id = local(job);
-                    let label = format!("Document from {}", text(job, "user"));
+                    let label = tr!("Document from {name}", name = text(job, "user"));
                     let bytes: u64 = text(job, "size").parse().unwrap_or(0);
                     let note = formats::bytes(bytes);
                     row(id, &label, &note, page, |page| {
-                        button(&format!("cancel-{id}"), "Cancel Printing", "ghost", page);
+                        button(
+                            &format!("cancel-{id}"),
+                            tr!("Cancel Printing"),
+                            "ghost",
+                            page,
+                        );
                     });
                 }
             });
@@ -240,17 +355,17 @@ impl Hardware {
         let (own, others): (Vec<_>, Vec<_>) = users.into_iter().partition(|u| is(u, "own"));
         for user in own {
             let can_change = is(user, "changeable");
-            card("user", "My account", page, |page| {
+            card("user", tr!("My account"), page, |page| {
                 draw_person(user, page, |page| {
                     if can_change {
-                        button("user-picture", "Change Picture…", "default", page);
+                        button("user-picture", tr!("Change Picture…"), "default", page);
                     }
                 });
                 if can_change {
-                    row("user-name-r", "Full name", "", page, |page| {
+                    row("user-name-r", tr!("Full name"), "", page, |page| {
                         let props = [
                             val("value", text(user, "name")),
-                            val("aria-label", "Full name"),
+                            val("aria-label", tr!("Full name")),
                             val("class", "w-[190px]"),
                             val("events", "change"),
                         ];
@@ -260,7 +375,7 @@ impl Hardware {
             });
         }
         if !others.is_empty() {
-            card("users", "Other users", page, |page| {
+            card("users", tr!("Other users"), page, |page| {
                 for user in others {
                     draw_person(user, page, |_| ());
                 }
@@ -300,20 +415,25 @@ impl Hardware {
         card("storage", "", page, |page| {
             row(
                 "storage-usage",
-                "See what takes up space",
+                tr!("See what takes up space"),
                 "",
                 page,
                 |page| {
-                    button("launch-disk-usage", "Open Disk Usage", "default", page);
+                    button("launch-disk-usage", tr!("Open Disk Usage"), "default", page);
                 },
             );
             row(
                 "storage-disks",
-                "Manage disks and volumes",
+                tr!("Manage disks and volumes"),
                 "",
                 page,
                 |page| {
-                    button("launch-disk-utility", "Open Disk Utility", "default", page);
+                    button(
+                        "launch-disk-utility",
+                        tr!("Open Disk Utility"),
+                        "default",
+                        page,
+                    );
                 },
             );
         });
@@ -342,8 +462,8 @@ impl Hardware {
     pub fn draw_host(&self, name: &str, page: &mut Page) {
         if self.first("host-settings").is_some() {
             card("host", "", page, |page| {
-                row("host-r", "More options", "", page, |page| {
-                    let label = "Open System Settings";
+                row("host-r", tr!("More options"), "", page, |page| {
+                    let label = tr!("Open System Settings");
                     button(&format!("host-{name}"), label, "default", page);
                 });
             });
@@ -374,9 +494,13 @@ impl Hardware {
             }
             ("press", "vpn-import") => {
                 self.errors.remove("vpn");
-                choose("file-vpn", "VPN files:*.conf *.ovpn", out);
+                let filter = format!("{}:*.conf *.ovpn", tr!("VPN files"));
+                choose("file-vpn", &filter, out);
             }
-            ("press", "user-picture") => choose("file-user", PICTURES, out),
+            ("press", "user-picture") => {
+                let filter = format!("{}:*.png *.jpg *.jpeg", tr!("Images"));
+                choose("file-user", &filter, out);
+            }
             ("select" | "close", "file-vpn" | "file-user") => {
                 out.batch(|em| em.destroy("file-dialog", id));
                 let path = get(props, "paths").and_then(|p| p.lines().next());
@@ -465,28 +589,33 @@ fn choose(id: &str, filters: &str, out: &SharedOut) {
 /// What helps people to see and hear, and is also on other pages
 pub fn draw_accessibility(look: &[Prop], keys: &[Prop], page: &mut Page) {
     looks::reading(look, page);
-    card("access-input", "Input", page, |page| {
-        if devices::on_desktop() && get(look, "pointer-theme") != Some("system") {
-            let now = get(look, "pointer-size").and_then(|s| s.parse().ok());
-            let now = now.unwrap_or(1.0);
+    card(
+        "access-input",
+        trc!("keyboard and mouse", "Input"),
+        page,
+        |page| {
+            if devices::on_desktop() && get(look, "pointer-theme") != Some("system") {
+                let now = get(look, "pointer-size").and_then(|s| s.parse().ok());
+                let now = now.unwrap_or(1.0);
+                row(
+                    "pointer-size",
+                    tr!("Pointer size"),
+                    &looks::percent(now),
+                    page,
+                    |page| {
+                        slider("pointer-size", pointer::SIZES, now, page);
+                    },
+                );
+            }
             row(
-                "pointer-size",
-                "Pointer size",
-                &looks::percent(now),
+                "key-navigation-r",
+                tr!("Keyboard navigation"),
+                "",
                 page,
                 |page| {
-                    slider("pointer-size", pointer::SIZES, now, page);
+                    switch("key-navigation", has(keys, "keyboard-navigation"), page);
                 },
             );
-        }
-        row(
-            "key-navigation-r",
-            "Keyboard navigation",
-            "",
-            page,
-            |page| {
-                switch("key-navigation", has(keys, "keyboard-navigation"), page);
-            },
-        );
-    });
+        },
+    );
 }

@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 
 use byo_kit::icons::Picture;
+use byo_kit::tr;
 
 use crate::color::Color;
 use crate::ink::{self, Shape, Step};
@@ -231,7 +232,7 @@ pub fn single(data: &[u8], number: u32) -> Result<Vec<u8>, String> {
 pub fn sheet(document: &Document, number: u32) -> Result<Sheet, String> {
     let index = (number as usize).checked_sub(1);
     let found = index.and_then(|i| document.sheets().into_iter().nth(i));
-    found.ok_or_else(|| format!("This document has no page {number}"))
+    found.ok_or_else(|| tr!("This document has no page {number}", number))
 }
 
 /// Make a page a picture of itself, so that nothing is left of what was hidden on it.
@@ -278,7 +279,7 @@ pub fn save(
     for (number, marks) in pages {
         let index = (*number as usize).checked_sub(1);
         let sheet = index.and_then(|i| sheets.get(i));
-        let sheet = sheet.ok_or_else(|| format!("This document has no page {number}"))?;
+        let sheet = sheet.ok_or_else(|| tr!("This document has no page {number}", number))?;
         if marks.iter().any(|m| m.kind.hides()) {
             let (width, height) = size(sheet);
             let longer = width.max(height);

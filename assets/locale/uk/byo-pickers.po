@@ -1,0 +1,963 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "Вибрати"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "Перо"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "Текстовий маркер"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "Гумка"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "Лінія"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "Стрілка"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "Прямокутник"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "Овал"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "Текст"
+
+#: services/pickers/src/annotate.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "Примітка"
+
+#: services/pickers/src/annotate.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "Номер"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "Підпис"
+
+#. A tool that makes a part of a picture unreadable
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "Розмити"
+
+#. A tool that hides a part of a picture under large squares
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "Пікселізувати"
+
+#. The verb: a tool that covers a part of a picture with black
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "Замалювати чорним"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "Найтонша"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "Тонка"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Середня"
+
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "Товста"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "Дуже товста"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "Не вдалося відкрити цей файл: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "Зображення можна зберегти лише у форматі PNG, JPEG або WebP"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "Анімовані зображення можна зберегти лише як копію"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Не вдалося зберегти файл: {error}"
+
+#. The activity, not a picture: a group of tools
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "Малювання"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "Фігури"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "Приховування"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "Товщина лінії"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "Фігури із заливкою"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "Новий підпис…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "Підпишіть тут"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "Файл не відкрито"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "Шлях має бути абсолютним"
+
+#. A circle with all colors to choose from
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "Колесо"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "Повзунки"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "Палітри"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "Зображення"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "Крейди"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgctxt "color model"
+msgid "Gray"
+msgstr "Відтінки сірого"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "Більше"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "Відтінок і насиченість"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "Спектр"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "Відкрити зображення…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "Не вдалося відкрити"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "Виберіть крейду"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "Почати нову коробку крейд?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "Усі крейди знову матимуть повну довжину, в усіх програмах."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "Нова коробка"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "Додати колір до палітри"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "Кольори"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "Немає кольорів"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "Взяти колір з екрана"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "Попередній колір"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "Зберегти колір"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "Нова палітра"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "Перейменувати палітру"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "Видалити палітру"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "Нова коробка крейд…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "Мої кольори"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "Вибір зображення"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "Вибрати"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "Вибір кольору"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "Показати кольори…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "Пожежна машина"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "Паприка"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "Вогнище"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "Абрикосовий джем"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "Чорнобривці"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "Таксі"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "Лимонна цедра"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "Шкірка груші"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "Бабусине яблуко"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "Тенісний корт"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "Шипшина"
+
+#. The name of a color, a strong pink like the berry
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "Малина"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "Фламінго"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "Нерест лосося"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "Персиковий пушок"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "Заварний крем"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "Лаймова содова"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "Весняний листок"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "М’ятний чай"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "Соснова глиця"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "Буряк"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "Живопліт із фуксії"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "Жувальна гумка"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "Орхідея"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "Гліцинія"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "Лавандове поле"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "Бузкові сутінки"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "Виноградна содова"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "Баклажан"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "Сливовий пиріг"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "Нічний потяг"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "Шкільна форма"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "Синька"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "Волошка"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "Басейн"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "Ясне небо"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "Льодовик"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "Туман у гавані"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "Лагуна"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "Павич"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "Іриска"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "Теракота"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "Паличка кориці"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "Какао"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "Кавове зерно"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "Печиво"
+
+#. The name of a color, light yellow like sand
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "Піщаний замок"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "Солом’яний капелюх"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "Намет кольору хакі"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "Банка оливок"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "Шкільна дошка"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "Вугільний льох"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "Мокрий сланець"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "Грифель олівця"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "Дощова хмара"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "Бляшанка"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "Камінець"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "Порцеляна"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "Свіжий сніг"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "Віск свічки"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "Довільно"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Початкові пропорції"
+
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "Квадрат"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "Папки"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "Немає недавніх зображень"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "Віддзеркалити горизонтально"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "Віддзеркалити вертикально"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "Вирівняти"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "Відкриття…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "Збереження…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "Вибрати інше…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "Не вдалося зберегти зображення: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "Немає чого друкувати"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "Не вдалося відкрити файл: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "Цієї сторінки не існує"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "Цього зображення не існує"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "Скасовано"
+
+#: services/pickers/src/lib.rs
+msgid "Images"
+msgstr "Зображення"
+
+#: services/pickers/src/lib.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Basic"
+msgstr "Основні"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "Пастель"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr "Темні"
+
+#. Colors that were used lately
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "Збережені"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "Не вдалося підготувати сторінку: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "Не вдалося показати цю сторінку"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "Щоб показувати PDF, потрібен «pdftoppm», який є частиною Poppler"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "Не вдалося відкрити цей документ"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "Це неприпустимий PDF"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "Цей документ захищено паролем"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "Цей документ не має сторінки {number}"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "Недостатньо пам’яті"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "Цей документ використовує непідтримувану можливість"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "Цей документ пошкоджено"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "Файлу не існує"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "Цей файл не є зображенням або завеликий"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "Не вдалося відкрити зображення: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "Цей формат зображень не підтримується"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "Введіть номери сторінок, наприклад 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "Аркуш {number, number} із {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "Попередній аркуш"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "Наступний аркуш"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "Принтер"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "Збереження як PDF"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "Принтерів не знайдено"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "Набір параметрів"
+
+#. How many copies to print
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "Копії"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "Розбирати за копіями"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "Сторінки"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "Сторінка {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "Діапазон"
+
+#. Whether to print on one or both sides of the paper
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "Сторони"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "Односторонній друк"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "Двосторонній, довгий край"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "Двосторонній, короткий край"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "Папір"
+
+#: services/pickers/src/print.rs
+msgctxt "paper"
+msgid "Orientation"
+msgstr "Орієнтація"
+
+#. The paper is higher than wide
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "Книжкова"
+
+#. The paper is wider than high
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "Альбомна"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "На аркуші"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} сторінка"
+msgstr[1] "{count} сторінки"
+msgstr[2] "{count} сторінок"
+
+#. How large the page is printed, in percent
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "Масштаб"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "Уміщати на папері"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "Чорно-біло"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "Назва набору параметрів"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "Зберегти як набір параметрів…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "Видалити набір параметрів"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "Зберегти як PDF…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "Документ"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "Не вдалося підготувати завдання друку: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "Друк «{name}»"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "Збереження «{name}»"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "Принтери інших пристроїв зараз недоступні"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "Надіслано на принтер"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "Служба друку не відповідає"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "Служба друку не прийняла завдання"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "Камери не знайдено."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "Сканер кодів"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "Наступна камера"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#. A size of paper (11 × 17 inches)
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#. A paper size
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "Конверт № 10"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "«{part}» — не сторінка й не діапазон сторінок"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "Є лише {count} сторінка"
+msgstr[1] "Є лише {count} сторінки"
+msgstr[2] "Є лише {count} сторінок"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "Діапазон містить забагато сторінок"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "Діапазон не містить сторінок"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "Червоний"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "Зелений"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "Синій"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "Відтінок"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "Насиченість"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "Яскравість"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "Блакитний"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "Пурпуровий"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "Жовтий"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "Чорний"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "Непрозорість"
+
+#~ msgid "Note"
+#~ msgstr "Примітка"
+
+#~ msgid "Gray"
+#~ msgstr "Сірий"
+
+#~ msgid "Orientation"
+#~ msgstr "Орієнтація"
+
+#~ msgid "Basic"
+#~ msgstr "Звичайний"
+
+#~ msgid "Number"
+#~ msgstr "Число"

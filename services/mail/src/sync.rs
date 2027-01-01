@@ -12,6 +12,7 @@ use crate::imap::{Client, Data, Fetched, Listed, Selected, show_set};
 use crate::mime::{Headers, may_have_files};
 use crate::net::Trouble;
 use crate::store::{Mail, read_flags};
+use byo_kit::tr;
 
 /// How many mails of a folder are known here, beginning with the newest ones
 pub const MOST: usize = 20_000;
@@ -135,7 +136,7 @@ fn open<S: Read + Write>(client: &mut Client<S>, place: &Place, writes: bool) ->
     match now.validity == place.validity {
         true => Ok(now),
         false => Err(Trouble::Refused(
-            "The folder has changed on the server.".into(),
+            tr!("The folder has changed on the server.").into(),
         )),
     }
 }

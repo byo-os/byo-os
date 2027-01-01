@@ -5,6 +5,7 @@ use byo_kit::form;
 use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
+use byo_kit::tr;
 use byo_kit::weather::{Day, SERVICE, Sun, Weather, degrees};
 use byo_kit::widgets::{Answers, Ask, Draw, Provider, Question, Size, Timeline};
 use jiff::civil::DateTime;
@@ -188,7 +189,7 @@ impl Forecast {
             page.view(&id, "w-full flex-row items-center gap-2", |page| {
                 let zoned = day.date.to_zoned(jiff::tz::TimeZone::system());
                 let name = zoned.map(|d| look::format(&d, "%a")).unwrap_or_default();
-                let name = if i == 0 { "Today".to_owned() } else { name };
+                let name = if i == 0 { tr!("Today").to_owned() } else { name };
                 page.text(&format!("{id}-name"), &name, "w-12 shrink-0 text-xs font-semibold text-white");
                 page.symbol(&format!("{id}-icon"), &day.icon, 18, "");
                 page.text(&format!("{id}-low"), &degrees(day.low), "w-8 shrink-0 text-right text-xs text-white/75");
@@ -257,9 +258,9 @@ impl Forecast {
             Sun::Times(rise, set) => (rise, set),
             other => {
                 let words = match other {
-                    Sun::Up => "The sun doesn’t set today",
-                    Sun::Down => "The sun doesn’t rise today",
-                    _ => "Nobody knows when the sun sets here",
+                    Sun::Up => tr!("The sun doesn’t set today"),
+                    Sun::Down => tr!("The sun doesn’t rise today"),
+                    _ => tr!("Nobody knows when the sun sets here"),
                 };
                 return look::nothing(ask.now, "sf:sun.horizon.fill fd:weather-clear", words, APP);
             }
@@ -280,9 +281,9 @@ impl Forecast {
                 false => "bg-linear-to-b from-[#1b2150] to-[#5a3f83]",
             };
             let (label, time) = match share {
-                s if s < 0.0 => ("Sunrise", show(rise)),
-                s if s > 1.0 => ("Sunset was at", show(set)),
-                _ => ("Sunset", show(set)),
+                s if s < 0.0 => (tr!("Sunrise"), show(rise)),
+                s if s > 1.0 => (tr!("Sunset was at"), show(set)),
+                _ => (tr!("Sunset"), show(set)),
             };
             all = all.at(at, class, |page| {
                 look::title(
@@ -390,10 +391,10 @@ impl Provider for Forecast {
         }
         if weather.now.is_none() {
             let words = match &*weather.state {
-                "not-allowed" => "Open Weather to turn on forecasts",
-                "loading" => "Loading…",
-                "trouble" => "The weather isn’t available",
-                _ => "Add a place in Weather",
+                "not-allowed" => tr!("Open Weather to turn on forecasts"),
+                "loading" => tr!("Loading…"),
+                "trouble" => tr!("The weather isn’t available"),
+                _ => tr!("Add a place in Weather"),
             };
             let icon = "sf:cloud.sun.fill fd:weather-few-clouds";
             return look::nothing(ask.now, icon, words, APP).reload(ask.now + again);
@@ -405,14 +406,14 @@ impl Provider for Forecast {
     }
 
     fn settings(&mut self, ask: &Ask, tree: &ObjectTree, page: &mut Page) {
-        let mut all = vec!["=Same as in the Menu Bar".to_owned()];
+        let mut all = vec![format!("={}", tr!("Same as in the Menu Bar"))];
         let places = tree.objects_of_type("weather-place").into_iter();
         all.extend(places.map(|p| {
             let label = byo_kit::plain::line(text(p, "label"), 80);
             format!("{}={label}", byo_kit::objects::local(&p.id))
         }));
         form::card("card", "", page, |page| {
-            form::row("place-row", "Location", "", page, |page| {
+            form::row("place-row", tr!("Location"), "", page, |page| {
                 form::select_as_wide(
                     "place",
                     &all.join("\n"),

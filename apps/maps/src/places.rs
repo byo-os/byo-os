@@ -5,6 +5,7 @@ use crate::follow::Way;
 use crate::geo;
 use crate::geo::{Area, Camera, Place, Wanted};
 use crate::web::{Question, Spot};
+use byo_kit::tr;
 
 impl Maps {
     pub(super) fn ask(&mut self, asked: Asked, url: String, note: &str) {
@@ -14,7 +15,7 @@ impl Maps {
         note.clone_into(&mut self.note);
         if self.web.send(Question { id, url }).is_err() {
             self.asked = None;
-            self.note = "The request can’t be sent".into();
+            self.note = tr!("The request can’t be sent").into();
         }
         self.draw();
     }
@@ -74,7 +75,7 @@ impl Maps {
         }
         if spots.is_empty() {
             self.results = None;
-            self.note = "No results".into();
+            self.note = tr!("No results").into();
             return self.draw();
         }
         self.raise();

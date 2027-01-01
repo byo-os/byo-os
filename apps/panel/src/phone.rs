@@ -8,8 +8,10 @@ use std::io::Write;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
+use byo_kit::localized::is_mirrored;
 use byo_kit::motion::{Point, SOFT, STARTS, Track, is_far, lands};
 use byo_kit::props::number;
+use byo_kit::{tr, tr_later};
 
 use crate::draw::{BAR, FRAME, LOOK, Places, difference, quote};
 use crate::{Object, Panel, apart, is, live, prop, text};
@@ -75,12 +77,24 @@ enum Page {
 
 /// Their names, which are those in the menu of the system, what they say, and icons for them
 const ENDS: [(&str, &str, &str); 4] = [
-    ("sleep", "Sleep", "sf:moon.zzz.fill fd:system-suspend"),
-    ("restart", "Restart…", "sf:arrow.clockwise fd:system-reboot"),
-    ("off", "Shut Down…", "sf:power fd:system-shutdown"),
+    (
+        "sleep",
+        tr_later!("Sleep"),
+        "sf:moon.zzz.fill fd:system-suspend",
+    ),
+    (
+        "restart",
+        tr_later!("Restart…"),
+        "sf:arrow.clockwise fd:system-reboot",
+    ),
+    (
+        "off",
+        tr_later!("Shut Down…"),
+        "sf:power fd:system-shutdown",
+    ),
     (
         "logout",
-        "Log Out…",
+        tr_later!("Log Out…"),
         "sf:rectangle.portrait.and.arrow.right fd:system-log-out",
     ),
 ];
@@ -268,12 +282,13 @@ impl Phone {
         self.width > self.screen
     }
 
-    /// Where what comes down begins, and how wide it is, if it isn't as wide as the screen: controls are at the right,
-    /// where they come from, and all else in the middle.
+    /// Where what comes down begins, and how wide it is, if it isn't as wide as the screen: controls are at the right
+    /// (or the left in Arabic and Hebrew), where they come from, and all else in the middle.
     fn sheet_place(&self, most: f64, is_right: bool) -> Option<(f64, f64)> {
         let (before, after) = self.shape.beside;
         let room = self.width - before - after;
         (self.is_wide() && room > most).then(|| match is_right {
+            true if is_mirrored() => (before, most),
             true => (self.width - after - most, most),
             false => (before + ((room - most) / 2.0).round(), most),
         })
@@ -530,7 +545,7 @@ impl<W: Write> Panel<W> {
         }
         let space = format!(
             "+reserve space {edges} safe{screen}
-             @view {BAR_VIEW} class=\"absolute left-0 top-0 w-full h-[{top}px] flex flex-row
+             @view {BAR_VIEW} class=\"absolute left-0 top-0 w-full h-[{top}px] dir-auto flex flex-row
                 items-center {sides}\"
              @view phone-gap class=\"w-[{gap}px] h-full shrink-0 flex flex-row items-center
                 justify-center\""
@@ -674,7 +689,7 @@ impl<W: Write> Panel<W> {
         let titles = self.bar_titles();
         let app = titles.iter().find(|t| t.is_app);
         let name = app.map(|t| t.label).filter(|l| !l.is_empty());
-        titles.first().map(|_| name.unwrap_or("Menu"))
+        titles.first().map(|_| name.unwrap_or(tr!("Menu")))
     }
 
     /// A finger is at the left of the bar. All that it does from now on is about the popup, which comes down with it.
@@ -771,6 +786,8 @@ impl<W: Write> Panel<W> {
     fn move_press(&mut self, at: Point, now: Instant) {
         // While there are menus, what is at the left of that is for them.
         let right = self.phone.width * 2.0 / 3.0;
+        let width = self.phone.width;
+        let along = |x: f64| if is_mirrored() { width - x } else { x };
         let Some(press) = &mut self.phone.press else {
             return;
         };
@@ -781,7 +798,8 @@ impl<W: Write> Panel<W> {
             return;
         }
         press.is_moving = true;
-        let kind = if press.from.x < right {
+        let start = along(press.from.x);
+        let kind = if start < right {
             Kind::Notes
         } else {
             Kind::Controls

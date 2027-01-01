@@ -1,0 +1,1327 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#. The name of an app
+#: apps/about/app.toml
+msgid "About This Computer"
+msgstr "אודות המחשב"
+
+#. What an app is for
+#: apps/about/app.toml
+msgid "Show details about this computer and its version of BYO/OS"
+msgstr "הצגת פרטים על המחשב הזה ועל גרסת BYO/OS שלו"
+
+#. The name of an app
+#: apps/contacts/app.toml
+msgid "Contacts"
+msgstr "אנשי קשר"
+
+#. What kind of app it is
+#: apps/contacts/app.toml
+msgid "Address Book"
+msgstr "ספר כתובות"
+
+#. What an app is for
+#: apps/contacts/app.toml
+msgid "Addresses, phone numbers, and birthdays"
+msgstr "כתובות, מספרי טלפון וימי הולדת"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/contacts/app.toml
+msgid "contact;address;phone;mail;people;vcard;birthday"
+msgstr "אנשי קשר;איש קשר;כתובת;כתובות;טלפון;דואר;אנשים;ספר טלפונים;יום הולדת;contacts;vcard"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/agenda/app.toml
+msgid "Calendar"
+msgstr "לוח שנה"
+
+#. What an app is for
+#: apps/agenda/app.toml
+msgid "Events, birthdays, and schedules"
+msgstr "אירועים, ימי הולדת ולוחות זמנים"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agenda/app.toml
+msgid "calendar;events;birthday;agenda;appointment;event;date;schedule"
+msgstr "לוח שנה;יומן;אירועים;אירוע;יום הולדת;פגישה;פגישות;תאריך;לוח זמנים;calendar"
+
+#. The name of an app
+#: apps/agents/app.toml
+msgid "Agents"
+msgstr "סוכנים"
+
+#. What kind of app it is
+#: apps/agents/app.toml
+msgid "Coding Agents"
+msgstr "סוכני תכנות"
+
+#. What an app is for
+#: apps/agents/app.toml
+msgid "Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents"
+msgstr "עבודה עם Claude Code, Codex, Antigravity, Grok Build, OpenCode וסוכני תכנות אחרים"
+
+#. An item in the menu of an app’s icon
+#: apps/agents/app.toml
+msgid "New Session"
+msgstr "הפעלה חדשה"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agents/app.toml
+msgid "ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
+msgstr "בינה מלאכותית;מסייע;סוכן;סוכנים;קוד;תכנות;צ׳אט;ai;agent;acp;claude;codex;antigravity;agy;gemini;grok;opencode"
+
+#. The name of an app
+#: apps/audio-recorder/app.toml
+msgid "Audio Recorder"
+msgstr "רשמקול"
+
+#. What kind of app it is
+#: apps/audio-recorder/app.toml
+msgid "Voice and Sound Recorder"
+msgstr "הקלטת קול וצלילים"
+
+#. What an app is for
+#: apps/audio-recorder/app.toml
+msgid "Record with a microphone, and play and trim your recordings"
+msgstr "הקלטה במיקרופון, והשמעה וקיצוץ של ההקלטות"
+
+#. An item in the menu of an app’s icon
+#: apps/audio-recorder/app.toml
+msgid "New Recording"
+msgstr "הקלטה חדשה"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/audio-recorder/app.toml
+msgid "voice;memo;microphone;record;recording;sound;audio;dictaphone;wav"
+msgstr "קול;תזכיר קולי;מיקרופון;הקלטה;הקלטות;צליל;שמע;אודיו;רשמקול;wav"
+
+#. The name of an app
+#: apps/backup/app.toml
+msgid "Backups"
+msgstr "גיבויים"
+
+#. What kind of app it is
+#: apps/backup/app.toml
+msgid "Backup"
+msgstr "גיבוי"
+
+#. What an app is for
+#: apps/backup/app.toml
+msgid "Back up your files, and restore earlier versions"
+msgstr "גיבוי הקבצים שלכם ושחזור גרסאות קודמות"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/backup/app.toml
+msgid "backup;restore;history;version;snapshot;recovery;disk;restic"
+msgstr "גיבוי;גיבויים;שחזור;היסטוריה;גרסה;תמונת מצב;התאוששות;דיסק;backup;restic"
+
+#. The name of an app
+#: apps/browser/app.toml
+msgid "Browser"
+msgstr "דפדפן"
+
+#. What kind of app it is
+#: apps/browser/app.toml
+msgid "Web Browser"
+msgstr "דפדפן אינטרנט"
+
+#. What an app is for
+#: apps/browser/app.toml
+msgid "Browse the web with the Ladybird engine"
+msgstr "גלישה באינטרנט עם המנוע Ladybird"
+
+#. An item in the menu of an app’s icon
+#: apps/browser/app.toml
+msgid "New Private Window"
+msgstr "חלון פרטי חדש"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/browser/app.toml
+msgid "web;internet;www;website;ladybird;html"
+msgstr "אינטרנט;רשת;גלישה;אתר;אתרים;דפדפן;web;www;ladybird;html"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/calculator/app.toml
+msgid "Calculator"
+msgstr "מחשבון"
+
+#. What an app is for
+#: apps/calculator/app.toml
+msgid "Basic, scientific and programmer calculations"
+msgstr "חישובים בסיסיים, מדעיים ולתכנות"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Basic"
+msgstr "בסיסי"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Scientific"
+msgstr "מדעי"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Programmer"
+msgstr "תכנות"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/calculator/app.toml
+msgid "math;arithmetic;scientific;hexadecimal;binary;octal;sum"
+msgstr "מתמטיקה;חשבון;חישוב;מדעי;הקסדצימלי;בינארי;אוקטלי;סכום;calculator"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/camera/app.toml
+msgid "Camera"
+msgstr "מצלמה"
+
+#. What an app is for
+#: apps/camera/app.toml
+msgid "Take photos and videos"
+msgstr "צילום תמונות וסרטונים"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Take Photo"
+msgstr "צילום תמונה"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Record Video"
+msgstr "צילום סרטון"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/camera/app.toml
+msgid "photo;picture;video;webcam;selfie;booth;record"
+msgstr "תמונה;צילום;סרטון;וידאו;מצלמת רשת;סלפי;הקלטה;webcam;camera"
+
+#. The name of an app
+#: apps/character-map/app.toml
+msgid "Character Map"
+msgstr "מפת התווים"
+
+#. What kind of app it is
+#: apps/character-map/app.toml
+msgid "Characters and Emoji"
+msgstr "תווים ואמוג׳י"
+
+#. What an app is for
+#: apps/character-map/app.toml
+msgid "Find and copy emoji, symbols and letters"
+msgstr "חיפוש והעתקה של אמוג׳י, סמלים ואותיות"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/character-map/app.toml
+msgid "emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
+msgstr "אמוג׳י;אימוג׳י;סמל;יוניקוד;תו;תווים;אות;חץ;ניקוד;גופן;סמיילי;emoji;unicode"
+
+#. The name of an app
+#: apps/chat/app.toml
+msgid "Chat"
+msgstr "צ׳אט"
+
+#. What kind of app it is
+#: apps/chat/app.toml
+msgid "Messages"
+msgstr "הודעות"
+
+#. What an app is for
+#: apps/chat/app.toml
+msgid "Write to family, friends and groups"
+msgstr "התכתבות עם משפחה, חברים וקבוצות"
+
+#. An item in the menu of an app’s icon
+#: apps/chat/app.toml
+msgid "New Conversation…"
+msgstr "שיחה חדשה…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/chat/app.toml
+msgid "chat;message;messages;messenger;conversation;group;family;friends;write;text"
+msgstr "צ׳אט;צאט;הודעה;הודעות;מסרים;שיחה;קבוצה;משפחה;חברים;כתיבה;התכתבות;chat"
+
+#. The name of an app
+#: apps/clipboard-history/app.toml
+msgid "Clipboard"
+msgstr "לוח העריכה"
+
+#. What kind of app it is
+#: apps/clipboard-history/app.toml
+msgid "Clipboard Manager"
+msgstr "מנהל לוח העריכה"
+
+#. What an app is for
+#: apps/clipboard-history/app.toml
+msgid "Find and reuse copied items"
+msgstr "חיפוש ושימוש חוזר בפריטים שהועתקו"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/clipboard-history/app.toml
+msgid "clipboard;copy;paste;history;snippets"
+msgstr "לוח העריכה;לוח;העתקה;הדבקה;היסטוריה;קטעי טקסט;clipboard"
+
+#. The name of an app
+#: apps/color-meter/app.toml
+msgid "Color Meter"
+msgstr "מד צבעים"
+
+#. What kind of app it is
+#: apps/color-meter/app.toml
+msgid "Screen Color Picker"
+msgstr "דגימת צבעים מהמסך"
+
+#. What an app is for
+#: apps/color-meter/app.toml
+msgid "View and copy the color of anything on the screen"
+msgstr "הצגה והעתקה של הצבע של כל דבר על המסך"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/color-meter/app.toml
+msgid "color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
+msgstr "צבע;צבעים;טפטפת;דגימה;פיקסל;זכוכית מגדלת;ניגודיות;hex;rgb"
+
+#. The name of an app
+#: apps/commands/app.toml
+msgid "Commands"
+msgstr "פקודות"
+
+#. What an app is for
+#: apps/commands/app.toml
+msgid "Finds what the active app can do"
+msgstr "מציאת הפעולות שהיישום הפעיל יכול לבצע"
+
+#. The name of an app
+#. An item in the menu of an app’s icon
+#: apps/config-editor/app.toml
+#: apps/preferences/app.toml
+msgid "Config Editor"
+msgstr "עורך התצורה"
+
+#. What kind of app it is
+#: apps/config-editor/app.toml
+msgid "Settings Editor"
+msgstr "עורך הגדרות"
+
+#. What an app is for
+#: apps/config-editor/app.toml
+msgid "View and edit the settings of all apps"
+msgstr "הצגה ועריכה של ההגדרות של כל היישומים"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/config-editor/app.toml
+msgid "settings;registry;defaults;preferences;config;toml"
+msgstr "הגדרות;רישום;ברירות מחדל;העדפות;תצורה;registry;config;toml"
+
+#. The name of an app
+#: apps/containers/app.toml
+msgid "Containers"
+msgstr "מכולות"
+
+#. What kind of app it is
+#: apps/containers/app.toml
+msgid "Container Manager"
+msgstr "מנהל מכולות"
+
+#. What an app is for
+#: apps/containers/app.toml
+msgid "Run and manage containers, images and volumes"
+msgstr "הפעלה וניהול של מכולות, אימג׳ים ואמצעי אחסון"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/containers/app.toml
+msgid "docker;podman;compose;container;image;volume;orbstack;colima"
+msgstr "docker;podman;compose;דוקר;מכולה;מכולות;קונטיינר;אימג׳;אמצעי אחסון;orbstack;colima"
+
+#. The name of an app
+#: apps/gallery/app.toml
+msgid "Control Gallery"
+msgstr "גלריית הפקדים"
+
+#. What kind of app it is
+#: apps/gallery/app.toml
+msgid "Controls"
+msgstr "פקדים"
+
+#. What an app is for
+#: apps/gallery/app.toml
+msgid "See and try all controls, lists and dialogs"
+msgstr "צפייה והתנסות בכל הפקדים, הרשימות ותיבות הדו־שיח"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/gallery/app.toml
+msgid "button;widget;theme;design;developer"
+msgstr "כפתור;פקד;פקדים;וידג׳ט;ערכת נושא;עיצוב;מפתחים"
+
+#. What an app is for
+#: apps/desktop/app.toml
+msgid "The wallpaper, and the files on it"
+msgstr "תמונת הרקע והקבצים שעליה"
+
+#. What kind of app it is
+#: apps/devices/app.toml
+msgid "Connected Devices"
+msgstr "מכשירים מחוברים"
+
+#. What an app is for
+#: apps/devices/app.toml
+msgid "Use your other devices from this one"
+msgstr "שימוש במכשירים האחרים שלכם מהמכשיר הזה"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Device…"
+msgstr "הוספת מכשיר…"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Person…"
+msgstr "הוספת אדם…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/devices/app.toml
+msgid "devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
+msgstr "מכשירים;צימוד;קישור;טלפון;מחשב נייד;טאבלט;שיתוף;שליחה;מרחוק;מסך;אבד;אבוד"
+
+#. The name of an app
+#: apps/device-info/app.toml
+msgid "Device Info"
+msgstr "פרטי המכשיר"
+
+#. What kind of app it is
+#: apps/device-info/app.toml
+msgid "System Information"
+msgstr "מידע על המערכת"
+
+#. What an app is for
+#: apps/device-info/app.toml
+msgid "View details about this computer’s hardware and software"
+msgstr "הצגת פרטים על החומרה והתוכנה של המחשב הזה"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/device-info/app.toml
+msgid "system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
+msgstr "מערכת;מידע;מפרט;חומרה;אודות;מעבד;cpu;זיכרון;גרפיקה;gpu;דיסק;סוללה;טמפרטורה;usb;pci;דוח"
+
+#. The name of an app
+#: apps/disk-usage/app.toml
+msgid "Disk Usage"
+msgstr "שימוש בדיסק"
+
+#. What kind of app it is
+#: apps/disk-usage/app.toml
+msgid "Disk Space Analyzer"
+msgstr "ניתוח שטח הדיסק"
+
+#. What an app is for
+#: apps/disk-usage/app.toml
+msgid "See which files and folders take up space"
+msgstr "בדיקה אילו קבצים ותיקיות תופסים מקום"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "New Scan"
+msgstr "סריקה חדשה"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "Scan Home Folder"
+msgstr "סריקת תיקיית הבית"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-usage/app.toml
+msgid "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
+msgstr "דיסק;שימוש;מקום;שטח;אחסון;גודל;מלא;פנוי;ניקוי;קבצים גדולים;קבצים;תיקיות;מפה;ניתוח;windirstat;baobab;grandperspective"
+
+#. The name of an app
+#: apps/disk-utility/app.toml
+msgid "Disk Utility"
+msgstr "כלי הדיסקים"
+
+#. What kind of app it is
+#: apps/disk-utility/app.toml
+msgid "Partition Manager"
+msgstr "מנהל מחיצות"
+
+#. What an app is for
+#: apps/disk-utility/app.toml
+msgid "Erase, partition and repair disks"
+msgstr "מחיקה, חלוקה למחיצות ותיקון של דיסקים"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-utility/app.toml
+msgid "disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
+msgstr "דיסק;כונן;מחיצה;פרמוט;מחיקה;עיגון;הוצאה;usb;אימג׳;iso;smart;תיקון"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/editor/app.toml
+msgid "Text Editor"
+msgstr "עורך טקסט"
+
+#. What an app is for
+#: apps/editor/app.toml
+msgid "Edit text files and rich text documents"
+msgstr "עריכת קובצי טקסט ומסמכי טקסט עשיר"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Text Document"
+msgstr "מסמך טקסט חדש"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Rich Text Document"
+msgstr "מסמך טקסט עשיר חדש"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/editor/app.toml
+msgid "text;edit;write;document;rtf;note;code"
+msgstr "טקסט;מלל;עריכה;כתיבה;מסמך;rtf;פתק;קוד;עורך"
+
+#. What kind of app it is
+#: apps/explorer/app.toml
+msgid "File Manager"
+msgstr "מנהל קבצים"
+
+#. What an app is for
+#: apps/explorer/app.toml
+msgid "Browse and organize your files"
+msgstr "עיון בקבצים וארגונם"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/explorer/app.toml
+msgid "folder;explorer;finder;directory;browse;copy;move;delete;trash"
+msgstr "תיקייה;תיקיות;סייר;ספרייה;עיון;העתקה;העברה;מחיקה;פח;explorer;finder"
+
+#. The name of an app
+#: apps/feedback/app.toml
+msgid "Feedback Assistant"
+msgstr "מסייע המשוב"
+
+#. What kind of app it is
+#: apps/feedback/app.toml
+msgid "Problem Reports"
+msgstr "דיווח על בעיות"
+
+#. What an app is for
+#: apps/feedback/app.toml
+msgid "Report a problem or suggest an improvement"
+msgstr "דיווח על בעיה או הצעה לשיפור"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/feedback/app.toml
+msgid "feedback;bug;crash;report;issue;problem;suggestion"
+msgstr "משוב;באג;קריסה;דוח;דיווח;תקלה;בעיה;הצעה;feedback"
+
+#. The name of an app
+#: apps/font-book/app.toml
+msgid "Font Book"
+msgstr "ספר הגופנים"
+
+#. What kind of app it is
+#: apps/font-book/app.toml
+msgid "Fonts"
+msgstr "גופנים"
+
+#. What an app is for
+#: apps/font-book/app.toml
+msgid "View and install fonts"
+msgstr "הצגה והתקנה של גופנים"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/font-book/app.toml
+msgid "font;typeface;character;glyph;symbol;install"
+msgstr "גופן;גופנים;פונט;פונטים;תו;גליף;סמל;התקנה;font"
+
+#. The name of an app
+#: apps/forecast/app.toml
+msgid "Weather"
+msgstr "מזג האוויר"
+
+#. What kind of app it is
+#: apps/forecast/app.toml
+msgid "Weather Forecast"
+msgstr "תחזית מזג האוויר"
+
+#. What an app is for
+#: apps/forecast/app.toml
+msgid "Forecasts for your places"
+msgstr "תחזיות למקומות שלכם"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/forecast/app.toml
+msgid "weather;forecast;rain;sun;temperature;wind"
+msgstr "מזג אוויר;תחזית;גשם;שמש;טמפרטורה;רוח;weather"
+
+#. What kind of app it is
+#: apps/help/app.toml
+msgid "Help and Manuals"
+msgstr "עזרה ומדריכים"
+
+#. What an app is for
+#: apps/help/app.toml
+msgid "Learn how to use this computer and its apps, and read manual pages"
+msgstr "לימוד השימוש במחשב הזה וביישומים שלו, וקריאת דפי המדריך"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/help/app.toml
+msgid "help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
+msgstr "עזרה;מדריך;man;הדרכה;תיעוד;איך;תמיכה;לימוד;ספר הוראות;הוראות;טיפים;help"
+
+#. The name of an app
+#: apps/icon-browser/app.toml
+msgid "Icon Browser"
+msgstr "דפדפן הצלמיות"
+
+#. What kind of app it is
+#: apps/icon-browser/app.toml
+msgid "Icons and Symbols"
+msgstr "צלמיות וסמלים"
+
+#. What an app is for
+#: apps/icon-browser/app.toml
+msgid "Browse the icons and symbols that apps can use, and find their names"
+msgstr "עיון בצלמיות ובסמלים שיישומים יכולים להשתמש בהם, ומציאת שמותיהם"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/icon-browser/app.toml
+msgid "icons;symbols;pictograms;theme;names;design"
+msgstr "צלמיות;אייקונים;סמלים;ערכת נושא;שמות;עיצוב;icons"
+
+#. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr "התקנת המערכת"
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr "מתקין המערכת"
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr "התקנת המערכת הזו בדיסק"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr "התקנה;להתקין;הגדרה;דיסק;כונן;מערכת;live;לינוקס;linux"
+
+#. The name of an app
+#: apps/keyring/app.toml
+msgid "Passwords"
+msgstr "סיסמאות"
+
+#. What kind of app it is
+#: apps/keyring/app.toml
+msgid "Password Manager"
+msgstr "מנהל סיסמאות"
+
+#. What an app is for
+#: apps/keyring/app.toml
+msgid "Store passwords and verification codes securely"
+msgstr "אחסון מאובטח של סיסמאות וקודי אימות"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/keyring/app.toml
+msgid "password;login;account;security;code;otp;2fa;keepass;keyring"
+msgstr "סיסמה;סיסמאות;התחברות;כניסה;חשבון;אבטחה;קוד;אימות דו־שלבי;otp;2fa;keepass;keyring"
+
+#. The name of an app
+#: apps/launcher/app.toml
+msgid "Launcher"
+msgstr "משגר"
+
+#. What an app is for
+#: apps/launcher/app.toml
+msgid "The dock and the menu with all apps"
+msgstr "ה-Dock והתפריט עם כל היישומים"
+
+#. The name of an app
+#: apps/lexicon/app.toml
+msgid "Dictionary"
+msgstr "מילון"
+
+#. What kind of app it is
+#: apps/lexicon/app.toml
+msgid "Dictionary and Thesaurus"
+msgstr "מילון ואוצר מילים נרדפות"
+
+#. What an app is for
+#: apps/lexicon/app.toml
+msgid "Look up definitions, synonyms and translations"
+msgstr "חיפוש הגדרות, מילים נרדפות ותרגומים"
+
+#. An item in the menu of an app’s icon
+#: apps/lexicon/app.toml
+msgid "Dictionaries"
+msgstr "מילונים"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/lexicon/app.toml
+msgid "dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
+msgstr "מילון;תזאורוס;מילה;הגדרה;מילים נרדפות;ניגודים;פירוש;משמעות;תרגום;לקסיקון;dictionary"
+
+#. The name of an app
+#: apps/licenses/app.toml
+msgid "Licenses"
+msgstr "רישיונות"
+
+#. What kind of app it is
+#: apps/licenses/app.toml
+msgid "Open Source Credits"
+msgstr "קרדיטים לקוד פתוח"
+
+#. What an app is for
+#: apps/licenses/app.toml
+msgid "See who made the software and fonts on this computer, and their licenses"
+msgstr "מי יצר את התוכנות והגופנים במחשב הזה, ומהם הרישיונות שלהם"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/licenses/app.toml
+msgid "license;licence;copyright;credits;open source;free software;legal;about;attribution"
+msgstr "רישיון;רישיונות;זכויות יוצרים;קרדיטים;קוד פתוח;תוכנה חופשית;משפטי;אודות;ייחוס;license"
+
+#. The name of an app
+#: apps/machines/app.toml
+msgid "Virtual Machines"
+msgstr "מכונות וירטואליות"
+
+#. What kind of app it is
+#: apps/machines/app.toml
+msgid "Virtual Machine Manager"
+msgstr "מנהל מכונות וירטואליות"
+
+#. What an app is for
+#: apps/machines/app.toml
+msgid "Run other operating systems in windows"
+msgstr "הפעלת מערכות הפעלה אחרות בחלונות"
+
+#. An item in the menu of an app’s icon
+#: apps/machines/app.toml
+msgid "New Virtual Machine…"
+msgstr "מכונה וירטואלית חדשה…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/machines/app.toml
+msgid "vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
+msgstr "vm;מכונה וירטואלית;וירטואלי;מכונה;qemu;kvm;אמולטור;boxes;linux;windows;iso"
+
+#. The name of an app
+#: apps/mail/app.toml
+msgid "Mail"
+msgstr "דואר"
+
+#. What kind of app it is
+#: apps/mail/app.toml
+msgid "Mail Client"
+msgstr "תוכנת דואר"
+
+#. What an app is for
+#: apps/mail/app.toml
+msgid "Send and receive email"
+msgstr "שליחה וקבלה של דוא״ל"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mail/app.toml
+msgid "mail;email;message;inbox;imap;newsletter"
+msgstr "דואר;דוא״ל;אימייל;מייל;הודעה;דואר נכנס;mail;imap;ניוזלטר"
+
+#. The name of an app
+#: apps/maps/app.toml
+msgid "Maps"
+msgstr "מפות"
+
+#. What kind of app it is
+#: apps/maps/app.toml
+msgid "Map"
+msgstr "מפה"
+
+#. What an app is for
+#: apps/maps/app.toml
+msgid "Find places and get directions with OpenStreetMap"
+msgstr "חיפוש מקומות וקבלת הוראות הגעה עם OpenStreetMap"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/maps/app.toml
+msgid "map;route;directions;place;address;navigation;osm;openstreetmap"
+msgstr "מפה;מפות;מסלול;הוראות הגעה;מקום;כתובת;ניווט;osm;openstreetmap"
+
+#. The name of an app
+#: apps/minefield/app.toml
+msgid "Minefield"
+msgstr "שדה מוקשים"
+
+#. What kind of app it is
+#: apps/minefield/app.toml
+msgid "Logic Game"
+msgstr "משחק היגיון"
+
+#. What an app is for
+#: apps/minefield/app.toml
+msgid "Find all the mines without hitting one"
+msgstr "מציאת כל המוקשים בלי לעלות על אף אחד מהם"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Beginner"
+msgstr "מתחילים"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Intermediate"
+msgstr "בינוני"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Expert"
+msgstr "מומחים"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/minefield/app.toml
+msgid "game;mines;bombs;puzzle;logic"
+msgstr "משחק;מוקשים;פצצות;חידה;היגיון;שולה המוקשים"
+
+#. The name of an app
+#: apps/mixer/app.toml
+msgid "Audio Mixer"
+msgstr "מיקסר שמע"
+
+#. What kind of app it is
+#: apps/mixer/app.toml
+msgid "Volume Control"
+msgstr "בקרת עוצמת השמע"
+
+#. What an app is for
+#: apps/mixer/app.toml
+msgid "Volume, input and output for each app"
+msgstr "עוצמת שמע, קלט ופלט לכל יישום"
+
+#. An item in the menu of an app’s icon
+#: apps/mixer/app.toml
+msgid "Switchboard"
+msgstr "מרכזייה"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mixer/app.toml
+msgid "sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
+msgstr "צליל;שמע;אודיו;עוצמה;ווליום;מיקסר;השתקה;פלט;קלט;רמקול;מיקרופון;אוזניות;ניתוב;pipewire"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/notes/app.toml
+msgid "Notes"
+msgstr "פתקים"
+
+#. What an app is for
+#: apps/notes/app.toml
+msgid "Write and organize notes"
+msgstr "כתיבה וארגון של פתקים"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/notes/app.toml
+msgid "note;text;write;list;markdown;memo"
+msgstr "פתק;פתקים;הערות;טקסט;כתיבה;רשימה;markdown;תזכיר"
+
+#. The name of an app
+#: apps/paint/app.toml
+msgid "Paint"
+msgstr "צייר"
+
+#. What kind of app it is
+#: apps/paint/app.toml
+msgid "Image Editor"
+msgstr "עורך תמונות"
+
+#. What an app is for
+#: apps/paint/app.toml
+msgid "Draw, and edit images"
+msgstr "ציור ועריכת תמונות"
+
+#. An item in the menu of an app’s icon
+#: apps/paint/app.toml
+msgid "New Image"
+msgstr "תמונה חדשה"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/paint/app.toml
+msgid "draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+msgstr "ציור;צייר;תמונה;תמונות;מפת סיביות;מכחול;עיפרון;צבע;חיתוך;שינוי גודל;קנבס;פיקסל;png;jpeg;bmp;webp"
+
+#. The name of an app
+#: apps/panel/app.toml
+msgid "Panel"
+msgstr "פאנל"
+
+#. What an app is for
+#: apps/panel/app.toml
+msgid "The clock, notifications, and what the computer is doing"
+msgstr "השעון, העדכונים ומה שהמחשב עושה כרגע"
+
+#. The name of an app
+#: apps/photos/app.toml
+msgid "Photos"
+msgstr "תמונות"
+
+#. What kind of app it is
+#: apps/photos/app.toml
+msgid "Photo Library"
+msgstr "ספריית תמונות"
+
+#. What an app is for
+#: apps/photos/app.toml
+msgid "Your photos and videos by date, album and place"
+msgstr "התמונות והסרטונים שלכם לפי תאריך, אלבום ומקום"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/photos/app.toml
+msgid "photo;picture;image;gallery;album;camera;import;slideshow;video"
+msgstr "תמונה;תמונות;צילום;גלריה;אלבום;מצלמה;ייבוא;מצגת;סרטון"
+
+#. The name of an app
+#: apps/player/app.toml
+msgid "Player"
+msgstr "נגן"
+
+#. What kind of app it is
+#: apps/player/app.toml
+msgid "Video and Music Player"
+msgstr "נגן וידאו ומוזיקה"
+
+#. What an app is for
+#: apps/player/app.toml
+msgid "Watch videos and listen to music"
+msgstr "צפייה בסרטונים והאזנה למוזיקה"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/player/app.toml
+msgid "video;music;audio;movie;film;song;sound"
+msgstr "סרטון;וידאו;מוזיקה;שמע;סרט;סרטים;שיר;צליל;נגן"
+
+#. The name of an app
+#: apps/podcasts/app.toml
+msgid "Podcasts"
+msgstr "פודקאסטים"
+
+#. What kind of app it is
+#: apps/podcasts/app.toml
+msgid "Podcasts and Audiobooks"
+msgstr "פודקאסטים וספרי שמע"
+
+#. What an app is for
+#: apps/podcasts/app.toml
+msgid "Listen to podcasts and audiobooks"
+msgstr "האזנה לפודקאסטים ולספרי שמע"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/podcasts/app.toml
+msgid "podcast;episode;audiobook;book;listen;audio;radio;show"
+msgstr "פודקאסט;הסכת;הסכתים;פרק;ספר שמע;ספר;האזנה;שמע;רדיו;תוכנית;podcast"
+
+#. What kind of app it is
+#: apps/preferences/app.toml
+msgid "System Settings"
+msgstr "הגדרות המערכת"
+
+#. What an app is for
+#: apps/preferences/app.toml
+msgid "Customize your system"
+msgstr "התאמת המערכת להעדפות שלכם"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/preferences/app.toml
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
+msgstr "העדפות;הגדרות;חשבון;משפחה;אנשים;קבוצות;סנכרון;ערכת נושא;כהה;בהיר;הדגשה;ניגודיות;תנועה;מקלדת;קיצורים;קיצורי מקשים;תמונת רקע;טפט;dock;מצביע;עכבר;רשת;bluetooth;בלוטות׳;צליל;שמע;סוללה;צילומי מסך;שומר מסך;שינה"
+
+#. The name of an app
+#: apps/reader/app.toml
+msgid "Reader"
+msgstr "קורא"
+
+#. What kind of app it is
+#: apps/reader/app.toml
+msgid "Feeds and Books"
+msgstr "הזנות וספרים"
+
+#. What an app is for
+#: apps/reader/app.toml
+msgid "Articles of websites you follow, and books"
+msgstr "כתבות מאתרים שאתם עוקבים אחריהם, וספרים"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reader/app.toml
+msgid "reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
+msgstr "קורא;קריאה;rss;atom;הזנות;פיד;חדשות;כתבות;בלוגים;opml;ספרים;ספרים אלקטרוניים;epub;ספרייה"
+
+#. The name of an app
+#: apps/reminders/app.toml
+msgid "Reminders"
+msgstr "תזכורות"
+
+#. What kind of app it is
+#: apps/reminders/app.toml
+msgid "To-Do Lists"
+msgstr "רשימות מטלות"
+
+#. What an app is for
+#: apps/reminders/app.toml
+msgid "To-do lists with due dates"
+msgstr "רשימות מטלות עם תאריכי יעד"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reminders/app.toml
+msgid "reminder;task;todo;to-do;list;shopping;due"
+msgstr "תזכורת;תזכורות;משימה;משימות;מטלות;רשימה;קניות;תאריך יעד;todo"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/remote-apps/app.toml
+msgid "Remote Apps"
+msgstr "יישומים מרוחקים"
+
+#. What an app is for
+#: apps/remote-apps/app.toml
+msgid "Apps and files on other computers"
+msgstr "יישומים וקבצים במחשבים אחרים"
+
+#. An item in the menu of an app’s icon
+#: apps/remote-apps/app.toml
+msgid "Add Computer…"
+msgstr "הוספת מחשב…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-apps/app.toml
+msgid "remote;ssh;server;computer;sftp;network"
+msgstr "מרוחק;מרחוק;ssh;שרת;מחשב;sftp;רשת"
+
+#. The name of an app
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop"
+msgstr "שולחן עבודה מרוחק"
+
+#. What kind of app it is
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop Viewer"
+msgstr "צפייה בשולחן עבודה מרוחק"
+
+#. What an app is for
+#: apps/remote-desktop/app.toml
+msgid "View and control the screens of other computers"
+msgstr "צפייה במסכים של מחשבים אחרים ושליטה בהם"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-desktop/app.toml
+msgid "remote;desktop;screen;sharing;vnc;ssh;control;viewer"
+msgstr "מרוחק;מרחוק;שולחן עבודה;מסך;שיתוף מסך;vnc;ssh;שליטה;צפייה"
+
+#. The name of an app
+#: apps/rules/app.toml
+msgid "Firewall"
+msgstr "חומת אש"
+
+#. What kind of app it is
+#: apps/rules/app.toml
+msgid "Security"
+msgstr "אבטחה"
+
+#. What an app is for
+#: apps/rules/app.toml
+msgid "Control network connections, and what apps may do to each other"
+msgstr "שליטה בחיבורי הרשת ובמה שיישומים רשאים לעשות זה לזה"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/rules/app.toml
+msgid "firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
+msgstr "חומת אש;רשת;חיבורים;פתחות;פורטים;firewalld;ufw;opensnitch;כללים;אבטחה;הרשאות;פרוטוקול;פרופילים;לאפשר;דחייה;חסימה"
+
+#. The name of an app
+#: apps/screenshot/app.toml
+msgid "Screenshot"
+msgstr "צילום מסך"
+
+#. What kind of app it is
+#: apps/screenshot/app.toml
+msgid "Screenshots and Screen Recording"
+msgstr "צילומי מסך והקלטת מסך"
+
+#. What an app is for
+#: apps/screenshot/app.toml
+msgid "Take screenshots and record the screen"
+msgstr "צילום המסך והקלטתו"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Entire Screen"
+msgstr "צילום המסך כולו"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Window"
+msgstr "צילום החלון הנבחר"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Portion"
+msgstr "צילום האזור הנבחר"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Entire Screen"
+msgstr "הקלטת המסך כולו"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Selected Portion"
+msgstr "הקלטת האזור הנבחר"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/screenshot/app.toml
+msgid "screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
+msgstr "צילום מסך;מסך;צילום;הקלטה;הקלטת מסך;סרטון;וידאו;תמונת מצב;תמונה;screenshot"
+
+#. The name of an app
+#: apps/solitaire/app.toml
+msgid "Solitaire"
+msgstr "סוליטר"
+
+#. What kind of app it is
+#: apps/solitaire/app.toml
+msgid "Card Game"
+msgstr "משחק קלפים"
+
+#. What an app is for
+#: apps/solitaire/app.toml
+msgid "The classic Klondike card game"
+msgstr "משחק הקלפים הקלאסי קלונדייק"
+
+#. An item in the menu of an app’s icon
+#: apps/solitaire/app.toml
+msgid "New Game"
+msgstr "משחק חדש"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/solitaire/app.toml
+msgid "game;cards;klondike;patience;vegas"
+msgstr "משחק;קלפים;קלונדייק;סבלנות;פסיאנס;וגאס;solitaire"
+
+#. The name of an app
+#: apps/stocks/app.toml
+msgid "Stocks"
+msgstr "מניות"
+
+#. What kind of app it is
+#: apps/stocks/app.toml
+msgid "Stock Prices"
+msgstr "מחירי מניות"
+
+#. What an app is for
+#: apps/stocks/app.toml
+msgid "Prices of shares, funds, currencies and crypto"
+msgstr "מחירים של מניות, קרנות, מטבעות ומטבעות קריפטו"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/stocks/app.toml
+msgid "stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
+msgstr "מניות;מניה;קרנות;תעודת סל;etf;מטבע;שער חליפין;קריפטו;ביטקוין;בורסה;שוק;מחירים;כספים"
+
+#. The name of an app
+#: apps/task-manager/app.toml
+msgid "Task Manager"
+msgstr "מנהל המשימות"
+
+#. What kind of app it is
+#: apps/task-manager/app.toml
+msgid "System Monitor"
+msgstr "ניטור המערכת"
+
+#. What an app is for
+#: apps/task-manager/app.toml
+msgid "View running apps and processes, and quit them"
+msgstr "הצגת היישומים והתהליכים הפועלים, ויציאה מהם"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Processes"
+msgstr "תהליכים"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Performance"
+msgstr "ביצועים"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Energy"
+msgstr "אנרגיה"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "משימות"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/task-manager/app.toml
+msgid "process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
+msgstr "תהליך;תהליכים;מעבד;cpu;זיכרון;gpu;אנרגיה;סוללה;רשת;דיסק;יציאה;סיום מיידי;סיום;פעילות;ניטור;ביצועים;kill"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/terminal/app.toml
+msgid "Terminal"
+msgstr "מסוף"
+
+#. What an app is for
+#: apps/terminal/app.toml
+msgid "Use the command line"
+msgstr "שימוש בשורת הפקודה"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/terminal/app.toml
+msgid "shell;prompt;command;commandline;console;run;programs"
+msgstr "מעטפת;פקודה;פקודות;שורת פקודה;טרמינל;מסוף;קונסולה;הפעלה;תוכניות;shell;terminal"
+
+#. The name of an app
+#: apps/torrents/app.toml
+msgid "Torrents"
+msgstr "טורנטים"
+
+#. What kind of app it is
+#: apps/torrents/app.toml
+msgid "BitTorrent Client"
+msgstr "תוכנת BitTorrent"
+
+#. What an app is for
+#: apps/torrents/app.toml
+msgid "Download and share files over BitTorrent"
+msgstr "הורדה ושיתוף של קבצים דרך BitTorrent"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/torrents/app.toml
+msgid "torrent;bittorrent;magnet;download;p2p;share"
+msgstr "טורנט;טורנטים;bittorrent;torrent;מגנט;magnet;הורדה;p2p;שיתוף"
+
+#. The name of an app
+#: apps/trackpad/app.toml
+msgid "Trackpad"
+msgstr "משטח מגע"
+
+#. What kind of app it is
+#: apps/trackpad/app.toml
+msgid "Remote Trackpad and Keyboard"
+msgstr "משטח מגע ומקלדת מרוחקים"
+
+#. What an app is for
+#: apps/trackpad/app.toml
+msgid "Control the pointer and keyboard of your other devices"
+msgstr "שליטה במצביע ובמקלדת של המכשירים האחרים שלכם"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/trackpad/app.toml
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "משטח מגע;עכבר;מצביע;מקלדת;מרחוק;שלט;שליטה;מצגת;עוצמה;בקר משחק;שלט משחק;ג׳ויסטיק;touchpad;gamepad;controller"
+
+#. The name of an app
+#: apps/translate/app.toml
+msgid "Translate"
+msgstr "תרגום"
+
+#. What kind of app it is
+#: apps/translate/app.toml
+msgid "Translator"
+msgstr "מתרגם"
+
+#. What an app is for
+#: apps/translate/app.toml
+msgid "Translate text into another language"
+msgstr "תרגום טקסט לשפה אחרת"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translate/app.toml
+msgid "translate;translation;translator;language;foreign;phrases;interpreter"
+msgstr "תרגום;מתרגם;לתרגם;שפה;שפות;זר;ביטויים;מתורגמן;translate"
+
+#. The name of an app
+#: apps/translations/app.toml
+msgid "Translations"
+msgstr "תרגומים"
+
+#. What kind of app it is
+#: apps/translations/app.toml
+msgid "Translation Editor"
+msgstr "עורך תרגומים"
+
+#. What an app is for
+#: apps/translations/app.toml
+msgid "Translate the texts of apps in PO files"
+msgstr "תרגום הטקסטים של יישומים בקובצי PO"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr "תרגום;תרגומים;לוקליזציה;gettext;po;pot;קטלוג;שפה;מחרוזות"
+
+#. The name of an app
+#: apps/video-editor/app.toml
+msgid "Video Editor"
+msgstr "עורך סרטונים"
+
+#. What kind of app it is
+#: apps/video-editor/app.toml
+msgid "Cut and Convert Videos"
+msgstr "חיתוך והמרה של סרטונים"
+
+#. What an app is for
+#: apps/video-editor/app.toml
+msgid "Cut, crop, combine and convert videos, and extract their audio"
+msgstr "גזירה, חיתוך, שילוב והמרה של סרטונים, וחילוץ השמע שלהם"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/video-editor/app.toml
+msgid "video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
+msgstr "סרטון;וידאו;גזירה;קיצוץ;חיתוך;פיצול;חיבור;שילוב;מיזוג;המרה;קידוד;דחיסה;חילוץ;צליל;שמע;gif;ffmpeg"
+
+#. The name of an app
+#: apps/viewer/app.toml
+msgid "Viewer"
+msgstr "מציג"
+
+#. What kind of app it is
+#: apps/viewer/app.toml
+msgid "Image and Document Viewer"
+msgstr "מציג תמונות ומסמכים"
+
+#. What an app is for
+#: apps/viewer/app.toml
+msgid "View images and PDF files"
+msgstr "צפייה בתמונות ובקובצי PDF"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/viewer/app.toml
+msgid "image;picture;photo;pdf;preview;document"
+msgstr "תמונה;תמונות;צילום;pdf;תצוגה מקדימה;מסמך;צפייה"
+
+#. The name of an app
+#: apps/web-app/app.toml
+msgid "Web App"
+msgstr "יישום אינטרנט"
+
+#. What an app is for
+#: apps/web-app/app.toml
+msgid "Runs websites that were installed as apps"
+msgstr "מפעיל אתרי אינטרנט שהותקנו כיישומים"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "משטח מגע;עכבר;מצביע;מקלדת;מרחוק;שלט;שליטה;מצגת;עוצמה;touchpad"
+
+#~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#~ msgstr "העדפות;חשבון;משפחה;אנשים;קבוצות;סנכרון;ערכת נושא;כהה;בהיר;הדגשה;ניגודיות;תנועה;מקלדת;קיצורי מקשים;תמונת רקע;dock;מצביע;רשת;bluetooth;צליל;סוללה;צילומי מסך"

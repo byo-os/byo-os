@@ -1,0 +1,6558 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "هذا الكمبيوتر"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "تفاصيل العتاد"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "معلومات الجهاز"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "تراخيص البرامج"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "التراخيص"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "الإعدادات المتقدمة"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "محرر التكوين"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "المزيد"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "لا يمكن الوصول إلى هذا الجهاز. أعد المحاولة لاحقًا."
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "لا يمكن مشاركة الإعدادات حاليًا. أعد المحاولة."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "الحساب"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "إعداد حساب"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "اربط أجهزتك"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "استلام الملفات"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "الصق ما نُسخ على جهاز آخر خلال الدقيقتين الماضيتين"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "الحافظة المشتركة"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "يظهر ما تقوم به على جهاز آخر في نهاية شريط الأيقونات"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "المتابعة على أجهزة أخرى"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "عناصر التحكم في الوسائط"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "الطابعات"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "إظهار الإشعارات على أجهزتي الأخرى"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "لهذا الجهاز فقط"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "نفسه على جميع الأجهزة"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "مثل \"{name}\""
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "يُحتفظ بالإعدادات الحالية لهذا الجهاز لمدة 30 يومًا."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "الإعدادات والسمات"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "تراجع عن تغيير {setting}"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "إعادة تغيير {setting}"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "النوافذ والأزرار"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "نص"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "الحقول والقوائم"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "شريط العنوان"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "شريط العنوان غير النشط"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "العنوان غير النشط"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "التحديد"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "النص المحدد"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "تلميحات الأدوات"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "نظام الألوان"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "تخصيص…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "غير نشط"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "نشط"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "محدد"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "زر"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "تلميح أداة"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (يمين)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "نظام الألوان"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "هل تريد حذف \"{name}\"؟"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "لا يمكنك التراجع عن هذا الإجراء."
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "حفظ نظام الألوان"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "إدارة المكونات…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "لا شيء مثبت"
+msgstr[1] "واحد مثبت"
+msgstr[2] "اثنان مثبتان"
+msgstr[3] "{count} مثبتة"
+msgstr[4] "{count} مثبتًا"
+msgstr[5] "{count} مثبت"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "القواميس المتوفرة"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "الأصوات المتوفرة"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "نماذج الكلام المتوفرة"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "الخطوط المتوفرة"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "البرامج المتوفرة"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "المكونات"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "لا شيء مثبت"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "جارٍ البحث عن مكونات…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "يعرض خطوطك ويضيفها ويزيلها"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "الخطوط"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "فتح دفتر الخطوط"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "البرامج والقواميس والأصوات التي تستخدمها التطبيقات"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "إصدار أقدم"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}. لتثبيته، شغّل هذا الأمر في طرفية: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "إظهار أقل"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "إظهار الكل"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "لا شيء متوفر"
+msgstr[1] "واحد متوفر"
+msgstr[2] "اثنان متوفران"
+msgstr[3] "{count} متوفرة"
+msgstr[4] "{count} متوفرًا"
+msgstr[5] "{count} متوفر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "العصا اليسرى"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "العصا اليمنى"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "لوحة الاتجاهات"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "عكس العصا اليسرى"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "عكس العصا اليمنى"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "وحدة التحكم"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "الزر السفلي"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "الزر الأيمن"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "الزر الأيسر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "الزر العلوي"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "المصد الأيسر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "المصد الأيمن"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "الزناد الأيسر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "الزناد الأيمن"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "زر العصا اليسرى"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "زر العصا اليمنى"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "لوحة الاتجاهات لأعلى"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "لوحة الاتجاهات لأسفل"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "لوحة الاتجاهات لليسار"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "لوحة الاتجاهات لليمين"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "صِل واحدة بكابل، أو من إعدادات Bluetooth"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "لا توجد وحدات تحكم"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "اللاعب {player} · {charge}، جارٍ الشحن"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "اللاعب {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "اللاعب {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "الاستخدام"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "تنقل بين عناصر التحكم بلوحة الاتجاهات أو العصا اليسرى، ومرر بالعصا اليمنى"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "التنقل بوحدات التحكم"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "التأكيد بالزر المخصص عادةً للرجوع"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "تبديل التأكيد والرجوع"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "سرعة التمرير"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "الاهتزاز"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "مقدار تحريك العصا اللازم قبل أن تستجيب"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "المنطقة الميتة للعصا"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "مثل وحدة التحكم"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "عام"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "تسميات الأزرار"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "للهواتف وشاشات اللمس"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "وحدة التحكم على الشاشة"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "في الألعاب التي تدعم وحدات التحكم، إذا لم تكن هناك وحدة متصلة"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "خارج الألعاب أيضًا"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "حسب اختيار الألعاب"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "ملتصقة بالحافة"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "مقسومة"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "فوق اللعبة"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "الموضع"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "العتامة"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "التطبيقات الأخرى"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "لألعاب Linux و Windows التي لا تعرف وحدة التحكم على الشاشة"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "لوحة المفاتيح والماوس"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "لا شيء"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "العمل بصفة"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "العصي"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "الأزرار"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "اضغط على زر لمعرفة أي زر هو، واختر ما يفعله. اضغط باستمرار على Start عند الانتهاء."
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "متصفح ويب"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "التقويم"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "الصور"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "مستندات PDF"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "ملفات النصوص"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "المجلدات"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "الأرشيفات"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "التطبيق الافتراضي لـ"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "تعيين كافتراضي"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "تعذر تغيير التطبيق الافتراضي"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "لا يمكن عرض قائمة التطبيقات لأن byo-apps لا يعمل"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "تعبئة الشاشة"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "ملاءمة الشاشة"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "تجانب"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "صغير جدًا"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "كبير جدًا"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "ضخم"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "تاريخ التعديل"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "تاريخ آخر فتح"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "تاريخ الإضافة"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "تاريخ الإنشاء"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "العلامات"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "التطبيق"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "أسود"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "أبيض"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "رمادي"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "أزرق"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "أخضر"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "أحمر"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "غرافيت"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "فضي"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "أزرق مخضر"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "كحلي"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "أرجواني"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "برقوقي"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "برتقالي"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "أصفر"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "بني"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "على هذا الكمبيوتر"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "تتغير مع النمط الداكن"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "مرسومة لشاشة العرض لديك"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "صورتك"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "اختيار ملف…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "استخدام الافتراضي"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "الصورة نفسها"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "الصورة في النمط الداكن"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "استخدام الصورة نفسها"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "تغيير الحجم"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "لون الخلفية"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "خلفية الشاشة"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "تطابق السمة {theme}"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "الألوان"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "إظهار الملفات على سطح المكتب"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "حجم الأيقونات"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} بكسل"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "فرز حسب"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "ترتيب عكسي"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "اضغط على مجموعة لتوسيعها"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "التجميع في مجموعات حسب"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "اختيار خلفية الشاشة"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "القواميس"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "من مشروع LibreOffice"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "لغات أخرى"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (موصى به)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} ({own} موصى به)"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "تبدو مثل {width} × {height}"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "مساحة أكبر"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "أكبر"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "المقياس"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "غير متوفر بهذا المقياس، لأنه يتطلب عدد بكسلات كبيرًا جدًا"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "ليس له تأثير بهذا المقياس"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "يُرسم كل شيء بحجم أكبر ثم يُصغّر، لتكون الخطوط موحدة"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "النصوص وعناصر التحكم حادة. لا يُصغّر إلا ما ترسمه التطبيقات بنفسها."
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "المقياس الكسري"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "حاد"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "موحد"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "معالج الرسومات"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "البرامج"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "برمجيًا، دون شفافية"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "برمجيًا، دون تركيب الطبقات"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "برمجيًا، مبسط"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "الملايين"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "الآلاف"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 درجة رمادية"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 درجات رمادية"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "أبيض وأسود"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "عادي"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "طريقة الرسم"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "عرض كل شيء بألوان أقل"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "تقليل الألوان"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "رسم بكسلات أقل وأكبر، كما في الشاشات القديمة"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "حجم البكسل"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "شريط الأيقونات"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "النمط"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "شريط المهام"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "أيقونات على سطح المكتب"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "إخفاء شريط المهام تلقائيًا"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "لإظهار شريط المهام، حرّك المؤشر إلى حافة الشاشة التي يوجد عليها"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "إخفاء شريط الأيقونات تلقائيًا"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "لإظهار شريط الأيقونات، حرّك المؤشر إلى حافة الشاشة التي يوجد عليها"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "تصغير النوافذ إلى أيقونة التطبيق"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "إظهار الخلفية"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "إظهار معاينات النوافذ"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "لرؤية نوافذ تطبيق، أبقِ المؤشر فوقه"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "شريط القوائم"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "قوائم التطبيقات"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "أعلى الشاشة"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "في النوافذ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "عائمة"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "إظهار قوائم التطبيقات كزر"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "لإظهار شريط القوائم، حرّك المؤشر إلى أعلى الشاشة"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "إخفاء شريط القوائم تلقائيًا"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "في وضع ملء الشاشة"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "إظهار الشعار بالألوان"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "يُستخدم في التقويم وفي تقويم شريط القوائم"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "القائمة"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "عمودان"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "جميع التطبيقات"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "إظهار التطبيقات المثبتة على سطح المكتب"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "الملفات الموجودة على سطح المكتب مخفية"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "التطبيقات المثبتة في الأعلى"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "أول أيام الأسبوع"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "الاثنين"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "الأحد"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "تجميع النوافذ حسب التطبيق"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "عندما يمتلئ شريط المهام"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "إظهار التطبيقات المحتفظ بها في شريط المهام"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "متوقف مؤقتًا لأن القرص شبه ممتلئ"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "يشمل البحث الأسماء فقط، لأنه لا يمكن فتح الملفات بأمان على هذا النظام"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "الفهرس ممتلئ، لذا يشمل البحث أسماء الملفات الجديدة فقط"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "لا توجد ملفات"
+msgstr[1] "ملف واحد"
+msgstr[2] "ملفان"
+msgstr[3] "{count} ملفات"
+msgstr[4] "{count} ملفًا"
+msgstr[5] "{count} ملف"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "يُستأنف عندما يقل انشغال الكمبيوتر"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "يُستأنف أثناء شحن الكمبيوتر"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "جارٍ البحث عن الملفات…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "لم تتبقَّ ملفات"
+msgstr[1] "ملف واحد متبقٍ"
+msgstr[2] "ملفان متبقيان"
+msgstr[3] "{count} ملفات متبقية"
+msgstr[4] "{count} ملفًا متبقيًا"
+msgstr[5] "{count} ملف متبقٍ"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "إظهار أقل"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "إظهار الكل ({count, number})"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "كلمة السر غير صحيحة"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "هذا النوع من الأمن غير مدعوم"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "لا يستجيب"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "رُفض الإقران"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "تعذر الاتصال"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} د"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} س"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} س {minutes} د"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "البحث عن أجهزة"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "أجهزتي"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "الأجهزة القريبة"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "البطارية {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "التفاصيل…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "مكتوم"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "مستوى الصوت"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "إلغاء كتم الصوت"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "الإخراج"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "الإدخال"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "مستوى الإدخال"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "مستوى صوت التطبيقات واتصالاتها"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "فتح مازج الصوت"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "التطبيقات"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "جارٍ الشحن، {time} حتى الاكتمال"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "جارٍ الشحن"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "مشحونة بالكامل"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "موصول بالطاقة، لا يُشحن"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} متبقية"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "على طاقة البطارية"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "أبطأ، لعمر أطول للبطارية"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "يستهلك طاقة أكثر"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "نمط الطاقة"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "طاقة منخفضة"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "متوازن"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "أداء عالٍ"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "السطوع"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "تظهر أولى التطبيقات المحتفظ بها في شريط الأيقونات"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "التطبيقات في شريط الأيقونات"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "يعيد جميع التطبيقات إلى أماكنها ويزيل المجلدات"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "التخطيط الافتراضي"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "إعادة تعيين الشاشة الرئيسية"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "هل تريد إعادة تعيين الشاشة الرئيسية؟"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "تعود جميع التطبيقات إلى أماكنها الأولى، وتُزال المجلدات. تبقى التطبيقات مثبتة."
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "لوحة مفاتيح فعلية"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C للنسخ، ⌘Q للإنهاء، ⌘Tab للتبديل بين التطبيقات"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C للنسخ، Alt+F4 للإنهاء، Alt+Tab للتبديل بين التطبيقات"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "أسلوب Cupertino"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "أسلوب Redmond"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "ينقل المفتاح Tab بين جميع عناصر التحكم. اضغط على ⌃F7 لإيقاف ذلك."
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "ينقل المفتاح Tab بين حقول النص والقوائم فقط. اضغط على ⌃F7 لتشغيل ذلك."
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "التنقل بلوحة المفاتيح"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K للقطع، ⌃Y للاستعادة، ⌃Space لوضع العلامة"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "تبدأ الحقول ذات السطر الواحد في نمط الإدراج"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "تحرير النص"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "قياسي"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "متعدد الألوان"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "وردي"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "أشرطة التمرير"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "عند التمرير"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "تجاوز التمرير"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "ارتداد"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "تمديد"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "توهج"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "أشرطة العناوين"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "عند الحاجة فقط"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "أشرطة الأدوات"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "الأيقونات فقط"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "الأيقونات والنص"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "حركات النوافذ"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "تلاشٍ وتكبير"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "باهت"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "تلاشٍ وإمالة"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "حدود خارجية"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "حدود خارجية عند التصغير"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "شريط عنوان متحرك"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "نقل النوافذ"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "إظهار المحتوى"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "إظهار الحدود"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "إظهار الإطار"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "زر التكبير"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "تكبير"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "ملاءمة المحتوى"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "لا تتوفر سمة {name} إلا بمظهر فاتح"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "لا تتوفر سمة {name} إلا بمظهر داكن"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "محدد بواسطة {name}"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "لون التمييز"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "ألوان تمييز التطبيقات"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "أعد فتح التطبيقات لرؤية الأيقونات الجديدة"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "أيقونات التطبيقات والملفات"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "مثل التقويم وعليه تاريخ اليوم"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "أيقونات تطبيقات حية"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "أيقونات شريط الأدوات"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "أيقونات ملونة في شريط الأدوات"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "شكل أيقونات التطبيقات"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "خلفية أيقونات التطبيقات"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "حسب الأيقونة"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "يضيف الضوء والظلال"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "تظليل أيقونات التطبيقات"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "أكثر حدة على شاشات LCD"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "النص الكبير فقط"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "تسهيلات الاستخدام"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "حجم النص"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "تنعيم النص"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "من {value} بكسل"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "زيادة التباين"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "تقليل الحركة"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "الإعدادات غير متوفرة لأن byo-settings لا يعمل"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge مسطح"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "الأصل"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "مستدير الزوايا"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "مربع منحني"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "دائرة"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge أحادي اللون"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "نمط شريط الأيقونات"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "نمط قائمة جميع التطبيقات"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "عمودان"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "ملء الشاشة"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "موضع شريط الأيقونات"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "نمط قوائم التطبيقات"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "العناوين"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "الساعة وأيقونات شريط القوائم"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "في شريط القوائم"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "في الزاوية"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "في شريط المهام"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "خلفية سطح المكتب"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "خلفية الشاشة الافتراضية"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "خلفية الشاشة الخاصة بالسمة"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "نفسها للكل"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "مختلفة"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "موضع الأزرار"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "مربعات الحوار"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "متصل بالنافذة"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "نافذة منفصلة"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "وسط الشاشة"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "موضع شريط التمرير"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "كلا الجانبين"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "تصغير، إغلاق"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "إغلاق، تكبير"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "زر القائمة"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "القائمة فقط"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "الألوان والأيقونات"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "سطح المكتب وشريط الأيقونات"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "القوائم"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "النوافذ"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "التمرير"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "هل تريد مطابقة الإعدادات الأخرى مع \"{theme}\"؟"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "مطابقة الإعدادات مع \"{theme}\""
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "مطابقة الكل"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "الاحتفاظ بالإعدادات الحالية"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "مطابقة السمة"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "توصي هذه السمة بإعدادات مختلفة لكل من {a} و{b}."
+msgstr[1] "توصي هذه السمة بإعدادات مختلفة لكل من {a} و{b} وإعداد آخر."
+msgstr[2] "توصي هذه السمة بإعدادات مختلفة لكل من {a} و{b} وإعدادين آخرين."
+msgstr[3] "توصي هذه السمة بإعدادات مختلفة لكل من {a} و{b} و{count} إعدادات أخرى."
+msgstr[4] "توصي هذه السمة بإعدادات مختلفة لكل من {a} و{b} و{count} إعدادًا آخر."
+msgstr[5] "توصي هذه السمة بإعدادات مختلفة لكل من {a} و{b} و{count} إعداد آخر."
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "توصي هذه السمة بإعدادات مختلفة لما يلي: {settings}."
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "مطابقة السمة"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "الموصى به: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "الملاحظات"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "الوارد"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "الصور"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "المجلد الرئيسي"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "الفواتير"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "الوصفات"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "السفر"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "جميع الملاحظات"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "التسوق"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "تفاح"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "خبز"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "قهوة"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "زيت زيتون"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "طماطم"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "غير مجاور"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "فوق"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "تحت"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "ليس على الشبكة نفسها"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "مقفل"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "لا يسمح بالتحكم"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "ادفع المؤشر نحو حافة شاشة العرض للانتقال إلى جهاز مجاور لها"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "لوحة المفاتيح والمؤشر"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "لوحة مفاتيح ومؤشر واحد لجميع الأجهزة"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "البحث في الشبكات"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "الشبكات المعروفة"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "شبكات خارج النطاق"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "شبكات أخرى"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "شبكة مخفية"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "الانضمام إلى شبكة أخرى…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard أو OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "إضافة من ملف"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "خارج النطاق"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "الكابل غير موصول"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "غير آمنة: يمكن للآخرين رؤية البيانات غير المشفرة"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "هذا ليس ملف WireGuard أو OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "أعد تسمية الملف أولاً: حتى 15 حرفًا ورقمًا وشرطة، متبوعة بـ .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "دعم هذا النوع من VPN غير مثبت"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "لا يمكن استيراد ملفات VPN على هذا الكمبيوتر"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "تعذر استيراد الملف"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "فتح الأرشيفات"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "استخراج"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "إظهار المحتويات"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "البحث"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "عند إيقافه، يشمل البحث أسماء الملفات فقط"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "البحث في محتويات الملفات"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "البحث في أجهزتك الأخرى"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "فقط عندما تكون متصلة"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "إيقاف الفهرسة مؤقتًا"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "الفهرس"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "إعادة بناء الفهرس"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "لقطات الشاشة والتسجيلات"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "تُحفظ التسجيلات على سطح المكتب"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "حفظ في"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "الحافظة"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "إظهار المؤشر"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "إظهار صورة مصغرة عائمة"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "تظهر في الزاوية لبضع ثوانٍ. اضغط عليها لفتحها، أو اسحبها إلى مكان ما."
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "تضمين ظلال النوافذ"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "التسجيلات"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "تسجيل صوت الكمبيوتر"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "معدل الإطارات"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 إطارًا/ث"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 إطارًا/ث"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 إطارًا/ث"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} إطار/ث"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "بعد دقيقة واحدة"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "بعد 5 دقائق"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "بعد 10 دقائق"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "بعد 30 دقيقة"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "بعد ساعة واحدة"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "فورًا"
+msgstr[1] "بعد دقيقة واحدة"
+msgstr[2] "بعد دقيقتين"
+msgstr[3] "بعد {count} دقائق"
+msgstr[4] "بعد {count} دقيقة"
+msgstr[5] "بعد {count} دقيقة"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "شاشة القفل"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "عندما لا يكون الكمبيوتر قيد الاستخدام"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "القفل تلقائيًا"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "القفل قبل الإسبات"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "كلمات السر"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "عندما لا تكون الخزنة قيد الاستخدام"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "لا تنبثق إلا الإشعارات العاجلة. تنتقل جميع الإشعارات الأخرى إلى القائمة."
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "عدم الإزعاج"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "المشاركة مع النظام المضيف"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "إذا كان BYO/OS يعمل في نافذة، فيمكنك النسخ واللصق بينه وبين النظام المحيط به"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "المحفوظات"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "يؤدي إيقاف هذا إلى حذف المحفوظات، بما فيها العناصر المثبتة في الأعلى"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "الاحتفاظ بمحفوظات الحافظة"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "إذا كان هذا متوقفًا، يُنسخ العنصر الذي تختاره فقط"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "لصق العنصر المختار فورًا"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "مزيد من الخيارات"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "العناصر"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "لا تُحتسب العناصر المثبتة في الأعلى"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "العدد الأقصى"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "مدة الاحتفاظ"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "يوم واحد"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 أيام"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 يومًا"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "سنة واحدة"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "دائمًا"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "0 يوم"
+msgstr[1] "يوم واحد"
+msgstr[2] "يومان"
+msgstr[3] "{count} أيام"
+msgstr[4] "{count} يومًا"
+msgstr[5] "{count} يوم"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "تضمين الصور"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "الملفات غير مشفرة. إذا كان هذا متوقفًا، تُحذف المحفوظات عند تسجيل الخروج."
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "حفظ المحفوظات على القرص"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "العتاد"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "النظام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "إعداد تسجيل الدخول الخروج الأجهزة العائلة الأصدقاء الأشخاص المجموعات مزامنة مشاركة مجلدات مشتركة استرداد كلمة السر مفقود إقران ربط اتصال"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "تسجيل الدخول والاسترداد"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "استرداد استعادة فقدان نسيت كلمة السر المرور بريد عبارة السر حزمة أشخاص موثوقون خادم أجهزة"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "مشترك بين أجهزتي"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "مزامنة مشاركة الحافظة الإشعارات متابعة الإعدادات السمات الطابعات الوسائط هاتف لابتوب أجهزة أخرى إيقاف مؤقت"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "المجلدات المشتركة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "مزامنة مشاركة ملفات رابط أشخاص أجهزة"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "العائلة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "أطفال طفل رقابة أبوية بالغون أعضاء منظم"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "الأشخاص والمجموعات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "أصدقاء جهات اتصال قائمة قوائم فريق منزل محظور ضيف بطاقة أذونات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "سمة مظهر داكن ليلي فاتح"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "خلفية نوافذ شريط القوائم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "خلفية ملفات صورة الخلفية"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "خلفيات الشاشة من الإنترنت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "صور لوحات فنية متحف تصفح تنزيل خلفية خلفيات commons wikimedia"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "شاشة التوقف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "شاشة التوقف حافظة الشاشة خمول حركة أنابيب طيران screensaver"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "شريط الأيقونات وشريط القوائم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "لوحة شريط المهام"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "زوايا نشطة ساخنة"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "الشاشة الرئيسية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "تطبيقات مجلدات شريط الأيقونات إعادة تعيين"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "هدوء تنبيهات رسائل أذونات إزعاج"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "لاسلكي واي فاي إنترنت شبكة كلمة السر المرور مخفية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "إنترنت إيثرنت كابل سلك موجه راوتر وكيل بروكسي عنوان vpn wireguard openvpn ip dhcp dns"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "أجهزة سماعات بلوتوث"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "صوت سماعة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "شاشة شاشات دقة ترتيب"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "الطاقة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "طاقة بطارية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "كتابة لغات اختصارات"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "لمس افتراضية هاتف جهاز لوحي"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "مصادر الإدخال"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "طرق الإدخال لغات تخطيط كتابة يابانية صينية كورية عربية"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "التهجئة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "قواميس قاموس أخطاء إملاء نص تدقيق"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "الإملاء"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "صوت تحدث كلام تحويل الكلام إلى نص ميكروفون whisper تسهيلات الاستخدام"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "مؤشر الماوس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "مؤشر مؤشرات سهم فأرة"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "وحدات التحكم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "وحدة تحكم بالألعاب يد تحكم ذراع عصا جويستيك gamepad joystick controller xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "طباعة طابعة قائمة الانتظار مهام ماسحة ضوئية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "نظام كمبيوتر"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "حول"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "إصدار كمبيوتر معالج ذاكرة تراخيص"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "اللغة والمنطقة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "بلد دولة تنسيقات وحدات مئوية فهرنهايت متري"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "التاريخ والوقت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "ساعة منطقة زمنية 24 ساعة تقويم تلقائي ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "قرص مساحة متاحة ممتلئ وحدات التخزين"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "المستخدمون"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "حسابات اسم صورة رمزية"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "الملفات والبحث"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "أرشيفات أرشيف zip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "نسخ لصق محفوظات"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "لقطات الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "تسجيلات فيديوهات التقاط الشاشة تصوير"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "أدوات الكتابة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ذكاء اصطناعي نموذج لغوي مساعد تدقيق إعادة صياغة تلخيص ترجمة وكلاء ollama lm studio ai"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "المساعدة والإدارة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "طلب مساعدة دعم عن بعد مسؤول إدارة إعداد رمز فريق"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "برامج إعدادات أذونات خرائط مشغل عارض تذكيرات جهات اتصال تورنت أجهزة ظاهرية وكلاء سطح المكتب البعيد مشاركة الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "التطبيقات الافتراضية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "فتح باستخدام متصفح بريد موسيقى صور فيديوهات نص PDF مجلدات أرشيفات تقويم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "تثبيت مثبت إلغاء التثبيت إزالة اعتماديات حزم تنزيلات تخزين مساحة حجم اختياري ملحقات محرك قاموس قواميس أصوات نماذج كلام إملاء تهجئة خطوط ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "الخصوصية والأمن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "أذونات تطبيقات صندوق معزول جهات الاتصال تقاويم إشعارات تسجيل"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "الصناديق المعزولة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "عزل صندوق معزول تقييد ملفات شبكة وصول تطبيقات sandbox"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "شاشة القفل"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "قفل فتح القفل كلمة السر كلمة المرور رمز pin نقش بصمة مفتاح أمان yubikey التعرف على الوجه خصوصية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "حجم النص تباين حركة تكبير مؤشر أكبر لوحة المفاتيح إملاء"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "المحتوى المنطوق"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "صوت أصوات نطق قراءة بصوت عال تحويل النص إلى كلام piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "السمة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "نمط مظهر كلاسيكي قديم ثيم مطابقة redmond cupertino paper"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "ألوان سمة تركيبة تخصيص أزرار صحراء تباين عال"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "داكن فاتح ألوان نمط سمة ليلي"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "تمييز إبراز لون"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "سمة الأيقونات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "أيقونات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "أيقونات مربعات مستدير دائرة شكل زوايا ios android"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "أيقونات مربعات لون أبيض أسود"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "أدوات مصغرة ديناميكية حية تقويم يوم طقس ساعة متغيرة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "أيقونات مربعات ضوء ظلال عمق تدرج مسطح"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "دائمًا إظهار إخفاء التمرير"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "نهاية التمرير ارتداد مطاط نابض تمديد توهج توقف بلا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "نوافذ دائمًا عنوان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "فتح إغلاق تصغير تأثيرات تكبير تلاش زجاج حدود شريط العنوان بلا حركة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "نقل تحريك تغيير حجم سحب حدود محتوى إطار نافذة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "تكبير أخضر ملء الشاشة ملاءمة المحتوى تعبئة حجم نافذة نقر مزدوج شريط العنوان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "خط أكبر أصغر مقياس تكبير"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "خط خطوط تنعيم الحواف بكسل حاد واضح antialiasing cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "أكثر عال تسهيلات الاستخدام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "أقل حركات رسوم متحركة تسهيلات الاستخدام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "خلفية صورة"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "مصدر خلفية الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "إنترنت ويب صور لوحات فنية متحف ويكيميديا صورة اليوم"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "موضوع خلفية الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "مناظر طبيعية حيوانات مدن صور من الإنترنت"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "تغيير خلفية الشاشة تلقائيًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "كل ساعة يوم أسبوع التالية تبديل عرض شرائح"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "خلفية الشاشة في النمط الداكن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "عندما يكون كل شيء داكنًا خلفية صورة ليلي"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "لون واحد كخلفية الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "خلفية سادة لون واحد"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "تغيير حجم خلفية الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "حجم الخلفية تعبئة ملاءمة وسط تجانب تمديد"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "لون خلفية الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "حول محيط إطار"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "أيقونات إخفاء"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "حجم أيقونات سطح المكتب"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "حجم الأيقونات على سطح المكتب أكبر أصغر"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "فرز الملفات على سطح المكتب"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "ترتيب تنظيم"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "فرز الملفات بترتيب عكسي"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "بالعكس تنازلي سطح المكتب"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "تجميع الملفات في مجموعات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "مجموعات سطح المكتب النوع تكديس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "الشاشة الرئيسية عدد"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "تخطيط افتراضي ترتيب مجلدات تنظيم"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "موضع شريط الأيقونات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "جانب يسار يمين أسفل مكان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "إظهار إخفاء تلقائي"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "نمط شريط الأيقونات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "شريط المهام أزرار النوافذ ابدأ مظهر dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "صور صغيرة معاينة عند الإشارة إلى التطبيقات شريط المهام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "شريط الأيقونات دوك تطبيق برنامج تصغير"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "إظهار خلفية شريط الأيقونات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "شفاف أيقونات خلفية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "مطلق التطبيقات قائمة عمودان ملء الشاشة ابدأ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "مطلق التطبيقات الشاشة الرئيسية أيقونات بدلاً من الملفات خلفية"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "إعادة تعيين التطبيقات المثبتة في الأعلى"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "مطلق التطبيقات افتراضي مجلدات ترتيب الكل"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "شريط القوائم موضع عام في النوافذ عائمة لوحة عمودية فصل"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "شريط القوائم زر إخفاء عناوين"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "إظهار ملء الشاشة لوحة إخفاء تلقائي"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "بألوانه شريط القوائم شعار"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "تقويم الاثنين الأحد السبت أول يوم في الأسبوع"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "ترتيب التطبيقات في شريط الأيقونات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "نقل ترتيب إعادة ترتيب الأيقونات"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "أيقونات شريط القوائم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "إظهار إخفاء ترتيب نقل الحافظة الطقس المهام الصوت البطارية علبة"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "موضع أزرار النوافذ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "أزرار النوافذ جانب يسار يمين إغلاق تصغير شريط العنوان"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "شريط الإيماءات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "أسفل النوافذ لمس مقبض إصبع سحب الرئيسية"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "الزوايا النشطة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "زوايا الشاشة نظرة عامة إظهار سطح المكتب جميع النوافذ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "إظهار الرف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "سحب وإفلات احتفاظ مؤقت حافة هز"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "موضع الرف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "سحب وإفلات جانب يسار يمين حافة الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "إشعارات هدوء صامت تركيز إزعاج"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "تحديث التطبيقات في الخلفية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "خلفية تحديث جلب أخبار بطارية بيانات مغلق"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "إظهار الشارات على أيقونات التطبيقات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "شارة عدد رقم غير مقروء شريط الأيقونات شريط المهام نقطة حمراء badge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "مفاتيح ماك كمبيوتر أوامر تحكم mac pc"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "مفتاح tab تركيز أزرار عناصر تحكم تسهيلات الاستخدام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "تحرير مفاتيح emacs vim"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "التحقق من التهجئة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "أخطاء قاموس إملاء تدقيق"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "لغات التهجئة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "القاموس إملاء"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "قواميس التهجئة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "تنزيل تثبيت لغات إملاء hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "إظهار لمس افتراضية هاتف جهاز لوحي"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "إضافة لوحة مفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "تخطيط لغة عربية يابانية صينية كورية qwerty azerty qwertz dvorak"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "حجم مفاتيح لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "لوحة المفاتيح أكبر أصغر"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "الأحرف الكبيرة تلقائيًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "أحرف كبيرة جمل لوحة المفاتيح على الشاشة shift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "اختصار النقطة"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "نقطة ضغط مزدوج مسافة مرتين لوحة المفاتيح على الشاشة"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "معاينات الحروف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "انبثاق حروف مفاتيح لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "موضع لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "يد واحدة يسار يمين مقسومة عائمة أفقي"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "اقتراحات أثناء الكتابة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "كلمات توقع تنبؤ إكمال لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "التصحيح التلقائي"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "تصحيح تلقائي أخطاء إملائية مطبعية لوحة المفاتيح على الشاشة autocorrect"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "الكتابة بالانزلاق"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "سحب تمرير إيماءة انزلاق لوحة المفاتيح على الشاشة swipe"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "اقتراح عبارات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "توقع جمل كلمات ذكاء اصطناعي ai نموذج لغوي لوحة المفاتيح على الشاشة"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "علامات الترقيم الذكية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "علامات اقتباس تنصيص شرطات لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "صف الأرقام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "أرقام لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "مفاتيح التعديل على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "control option command escape tab ctrl alt طرفية كود برمجة"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "نقرات المفاتيح"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "صوت لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "اهتزاز لوحة المفاتيح على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "اهتزاز ردود فعل لمسية لمس haptic"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "الملصقات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "لوحة المفاتيح على الشاشة صور ستيكر"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "إظهار لوحة المفاتيح العائمة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "على الشاشة افتراضية سطح المكتب ماوس نافذة تسهيلات الاستخدام"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "مفاتيح الوظائف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape لوحة المفاتيح على الشاشة مفاتيح الوظائف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "يد تحكم لوحة الاتجاهات عصا أسهم بلايستيشن gamepad d-pad stick console"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "وحدة التحكم يد تحكم أزرار تأكيد رجوع a b cross circle"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "اهتزاز وحدة التحكم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "اهتزاز ارتجاج ردود فعل لمسية rumble haptics"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "انحراف عصا وحدة التحكم يد تحكم drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "تسميات أزرار وحدة التحكم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "إكس بوكس بلايستيشن نينتندو xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "وحدة التحكم على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "يد تحكم افتراضية عصا لمس ألعاب virtual gamepad joystick touch"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "موضع وحدة التحكم على الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "مثبتة مقسومة منفصلة فوق اللعبة docked split overlay"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "وحدات التحكم في التطبيقات الأخرى"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "لوحة المفاتيح ماوس فأرة wayland x11 wine keyboard mouse"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "لغات الإدخال"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "كتابة طريقة إدخال تخطيط يابانية صينية كورية عربية"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "التعلم من اختياراتك"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "تذكر ما تم اختياره إدخال ياباني صيني"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "حجم المؤشر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "مؤشر الماوس أكبر تسهيلات الاستخدام"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "لون المؤشر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "مؤشر الماوس سهم"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "هز المؤشر لتحديد موقعه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "العثور على مؤشر الماوس أكبر"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "استخدام مؤشرات النظام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "سمة المؤشر ماوس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "تحدث صوت التعرف على الكلام تحويل إلى نص ميكروفون كتابة whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "اختصار الإملاء"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "مفاتيح بدء control مرتين ميكروفون"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "لغة الإملاء"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "التعرف على الكلام"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "التعرف على الكلام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "محرك الإملاء مباشر إنترنت openai خادم whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "نموذج التعرف على الكلام للإملاء"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "دقة whisper سريع دقيق متوازن"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "صوت المحتوى المنطوق"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "قراءة بصوت عال نطق تحويل النص إلى كلام"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "سرعة النطق"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "سرعة الصوت أسرع أبطأ قراءة بصوت عال"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "إظهار عناصر التحكم أثناء النطق"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "قراءة بصوت عال إيقاف مؤقت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "لاسلكي واي فاي إنترنت"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "الانضمام إلى شبكة مخفية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "أخرى wi-fi واي فاي لاسلكي كلمة السر المرور"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "إضافة VPN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "استيراد ملف wireguard openvpn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "طباعة قائمة الانتظار مستندات"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "تعيين التاريخ والوقت تلقائيًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp خادم إنترنت ساعة"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "المنطقة الزمنية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "مدينة توقيت ساعة"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "إظهار يوم الأسبوع في شريط القوائم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "ساعة الاثنين"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "إظهار التاريخ في شريط القوائم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "ساعة يوم"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "إظهار الثواني في شريط القوائم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "ساعة وقت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12 ساعة تنسيق الساعة ص م صباحًا مساءً"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "لغة ترجمة تعريب"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "لغة النظام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "لغة ترجمة تعريب"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "التواريخ القصيرة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "تنسيق سنة"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "الأرقام"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "فاصل عشري فاصلة نقطة آلاف"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "العملات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "مال نقود يورو دولار ريال درهم جنيه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "بلد دولة تنسيقات"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "تنسيق التاريخ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "يوم شهر أولاً ترتيب"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "وحدة درجة الحرارة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "مئوية سيليزيوس فهرنهايت طقس"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "وحدات القياس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "متري إمبراطوري أميال كيلومترات"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "اسمك"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "كامل حساب مستخدم"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "معرفة ما يشغل المساحة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "استخدام القرص متاح ممتلئ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "ميكروفون عال اختبار"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "مستوى صوت التطبيقات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "مازج الصوت توصيلات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "أجهزة لاسلكية بلوتوث"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "جهاز الإخراج"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "مكبرات صوت سماعات"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "جهاز الإدخال"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "ميكروفون صوت"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "مقياس شاشة العرض"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "حجم كل شيء أكبر أصغر مساحة أكبر مقياس تكبير دقة نسبة موصى به retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "شاشة العرض الرئيسية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "شاشات شريط الأيقونات ترتيب تمييز رقم مساحات العمل منفصلة مشتركة معًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "ماوس لوحة التعقب مشاركة تحكم لابتوب كمبيوتر مجاور حافة ترتيب"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "استخدام كهاتف سطح المكتب تلقائي نمط جهاز لوحي لمس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "أحجام بينية حاد متساو موحد ضبابي"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "الدقة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "شاشة العرض حجم دقة بكسل معدل التحديث hz نمط"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "شاشة العرض عمق الألوان بت 16 256 لوحة ألوان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "معالج الرسومات كرت الشاشة بطاقة gpu برمجيات عتاد تسريع تركيب مباشر بسيط بطيء سريع"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "شاشة العرض عمق الألوان 16 256 آلاف ملايين تدرج رمادي أسود أبيض أحادي لوحة ألوان قديم retro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "شاشة العرض بكسلات كبيرة مزدوج ثلاثي قديم دقة منخفضة تكبير retro"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "نطاق ديناميكي عالٍ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr أكثر سطوعًا من الأبيض xdr edr نطاق ألوان واسع فيديوهات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "شحن بطارية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "سرعة منخفض توفير أداء عال متوازن سريع بطارية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "شاشة عرض ضوء إضاءة"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "إيقاف شاشة العرض"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "شاشة سوداء خمول دقائق وقت طاقة"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "الإسبات عند استخدام البطارية"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "تعليق سكون نوم خمول دقائق وقت استعداد"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "الإسبات تلقائيًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "تعليق سكون نوم عند التوصيل بالكهرباء خمول دقائق وقت استعداد"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "بدء شاشة التوقف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "حافظة الشاشة خمول دقائق وقت أبدًا screensaver"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "متصفح الويب الافتراضي"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "مواقع ويب إنترنت"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "تطبيق البريد الافتراضي"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "للبريد إيميل"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "نسخ لصق أجهزة أخرى"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "هاتف لابتوب سماح"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "إيقاف المشاركة مع هذا الجهاز مؤقتًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "إيقاف كل الأجهزة الأخرى غير متصل"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "موسيقى فيديو تشغيل إيقاف مؤقت أجهزة أخرى"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "متابعة شريط الأيقونات تطبيقات نوافذ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "مزامنة نفس الخلفية المظهر أجهزة أخرى"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "مشاركة طباعة أجهزة أخرى"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "أرشيف zip استخراج فك الضغط"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "البحث داخل الملفات محتوى فهرس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "ملفات على لابتوب هاتف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "إيقاف الفهرس بطارية"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "إعادة بناء البحث نتائج مفقودة"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "حفظ لقطات الشاشة في"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "مكان حفظ لقطات الشاشة مجلد الحافظة"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "إظهار المؤشر في لقطات الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "مؤشر الماوس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "صورة صغيرة بعد لقطة الشاشة معاينة"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "تضمين ظلال النوافذ في لقطات الشاشة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "ظلال النوافذ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "صوت الكمبيوتر في الفيديوهات النظام"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "معدل إطارات التسجيل"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "إطارات في الثانية فيديوهات fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "ما يتم نسخه"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "اللصق من محفوظات الحافظة فورًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "لصق المختار مباشرة"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "حجم محفوظات الحافظة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "كم عدد العناصر المحفوظة"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "الاحتفاظ بمحفوظات الحافظة لمدة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "مدة الاحتفاظ أيام"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "الصور في محفوظات الحافظة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "صور"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "حفظ محفوظات الحافظة على القرص"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "حفظ الاحتفاظ تخزين تذكر"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "مشاركة الحافظة مع النظام المضيف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "خارج نافذة mac windows نسخ لصق"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "مزود أدوات الكتابة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ذكاء اصطناعي نموذج لغوي محلي وكيل ollama claude codex ai"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "اللغات في قائمة الترجمة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "ترجمة إضافة لغة"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "الاستلام من أي شخص قريب"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "ملفات إرسال غرباء غير معروف localsend"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "فتح القفل برمز PIN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "رمز الدخول أرقام كود pin"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "فتح القفل بنقش"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "نقاط رسم إيماءة نمط"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "فتح القفل ببصمة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "إصبع قارئ لمس بصمة بيومتري حيوي"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "فتح القفل بمفتاح أمان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "yubikey fido u2f usb مفتاح مرور passkey nitrokey"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "فتح القفل بوجهك"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "التعرف على الوجه كاميرا بيومتري حيوي face"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "قفل الشاشة تلقائيًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "تلقائيًا دقائق وقت الخمول"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "قفل الشاشة قبل الإسبات"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "إسبات سكون نوم تعليق"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "قفل كلمات السر تلقائيًا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "تلقائيًا دقائق وقت سلسلة مفاتيح"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "ما في هذا الكمبيوتر معلومات الجهاز عتاد معالج ذاكرة"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "مفتوح المصدر حقوق"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "الكل محرر التكوين افتراضيات خبير"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "مؤشر الماوس"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "حرّك المؤشر بسرعة ذهابًا وإيابًا لتكبيره"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "الهز لتحديد الموقع"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "لا يمكن تغيير حجمها ولونها"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "استُخدم للتو"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "استُخدم قبل أقل من دقيقة"
+msgstr[1] "استُخدم قبل دقيقة"
+msgstr[2] "استُخدم قبل دقيقتين"
+msgstr[3] "استُخدم قبل {count} دقائق"
+msgstr[4] "استُخدم قبل {count} دقيقة"
+msgstr[5] "استُخدم قبل {count} دقيقة"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "استُخدم قبل أقل من ساعة"
+msgstr[1] "استُخدم قبل ساعة"
+msgstr[2] "استُخدم قبل ساعتين"
+msgstr[3] "استُخدم قبل {count} ساعات"
+msgstr[4] "استُخدم قبل {count} ساعة"
+msgstr[5] "استُخدم قبل {count} ساعة"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "استُخدم قبل أقل من يوم"
+msgstr[1] "استُخدم قبل يوم"
+msgstr[2] "استُخدم قبل يومين"
+msgstr[3] "استُخدم قبل {count} أيام"
+msgstr[4] "استُخدم قبل {count} يومًا"
+msgstr[5] "استُخدم قبل {count} يوم"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "الملفات"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "الشبكات"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "البرامج الأخرى"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "تطلب التطبيقات هذه الأذونات عندما تحتاج إليها لأول مرة."
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "الأذونات"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "لا توجد تطبيقات"
+msgstr[1] "تطبيق واحد"
+msgstr[2] "تطبيقان"
+msgstr[3] "{count} تطبيقات"
+msgstr[4] "{count} تطبيقًا"
+msgstr[5] "{count} تطبيق"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "لم يطلب أي تطبيق هذا الإذن"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "الصندوق المعزول"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "لا يمكن للتطبيقات في الصندوق المعزول الوصول إلا إلى ملفاتها، ولا شيء آخر ما لم تسمح به."
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "يسأل في كل مرة يُفتح فيها التطبيق"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "يسأل في المرة القادمة"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "السؤال مرة أخرى"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "يمكنه الوصول إلى كل ما يمكنك الوصول إليه"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "يعمل في صندوق معزول"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "لا يمكن لهذا الكمبيوتر تقييد الوصول إلى {things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "لا يدعم هذا الكمبيوتر الصناديق المعزولة، لذا يمكن للتطبيق الوصول إلى كل شيء"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "يسري في المرة القادمة التي يُفتح فيها التطبيق"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "أنهِ التطبيق لتطبيق هذا التغيير."
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "إنهاء التطبيق"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "التنقل"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "مكان إظهار أقسام التطبيقات"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "الأشرطة الجانبية"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "حسب التطبيق"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "علامات تبويب في الأسفل"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "صفحة منفصلة"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "الشارات"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "مثل عدد الرسائل غير المقروءة، حتى عندما يكون التطبيق مغلقًا"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "التحديث في الخلفية"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "تبحث التطبيقات عن محتوى جديد وهي مغلقة، ولكن ليس عندما تكون البطارية منخفضة أو الشبكة محدودة البيانات"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "البحث في التطبيقات"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "بعد 0 ساعة"
+msgstr[1] "بعد ساعة واحدة"
+msgstr[2] "بعد ساعتين"
+msgstr[3] "بعد {count} ساعات"
+msgstr[4] "بعد {count} ساعة"
+msgstr[5] "بعد {count} ساعة"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "عندما لا يكون الكمبيوتر قيد الاستخدام. الفيديوهات والعروض التقديمية تمنع إسباته."
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "شاشة العرض والإسبات"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "الإسبات عند التوصيل بالكهرباء"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "الإسبات"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "عشوائي"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "واحدة مختلفة كل مرة."
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "البدء الآن"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "رسالة"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "اختيار مجلد…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "البدء"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "اختيار مجلد"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "يعرض عدة كلمات معًا إذا كان من المرجح أن تأتي تاليًا"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "الاقتراحات"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "يعرض كلمات فوق المفاتيح. المس كلمة مطولًا لإزالتها"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "اقتراح الرموز التعبيرية"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "الجمع بين اللغات"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "يقترح كلمات بجميع اللغات التي أضفتها"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "انزلق من حرف إلى حرف لكتابة كلمة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "تعلم الكلمات الجديدة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "تبقى الكلمات على هذا الجهاز"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "اضغط على مفتاح المسافة مرتين لإدراج نقطة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "يستخدم علامات الاقتباس والشرطات الطباعية"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "مفاتيح الأسهم"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "مفتاح الإملاء"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "على الأجهزة التي يمكنها الاهتزاز"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "بالعرض الكامل"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "اليد اليسرى"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "اليد اليمنى"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "عائمة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "الإنجليزية (الولايات المتحدة)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "الإنجليزية (المملكة المتحدة)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "البلغارية (الصوتية)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "الصربية (اللاتينية)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "الصينية المبسطة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "الصينية التقليدية"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "اليابانية"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "الكورية"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "روماجي"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "دوبولسيك"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "لوحة مفاتيح كاملة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 مفاتيح"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "لوحات المفاتيح"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "متاحة دائمًا للعناوين وكلمات السر"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "إضافة لوحة مفاتيح"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "كتابة تنبؤية"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "الضغط المتكرر"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "الكتابة بالمفاتيح التسعة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "للتبديل بين لوحات المفاتيح، اضغط على مفتاح الكرة الأرضية."
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "على الهواتف، وعلى الأجهزة الأخرى عند تحديد حقل نص"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "تبقى على الشاشة، حتى إذا لم يكن هناك ما يقبل النص"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "إظهار"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "في حقول النص"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "حجم المفاتيح"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "عندما يكون الهاتف على جانبه"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "الموضع في الاتجاه الأفقي"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "الكتابة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "تنزيل الكلمات الأكثر شيوعًا في نحو 40 لغة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "قوائم الكلمات"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "الحصول على…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "تنزيل نموذج لغوي يقترح كلمات تلائم الجملة. لا يغادر أي شيء تكتبه هذا الجهاز"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "اقتراحات أذكى"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "الكلمات المتعلَّمة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "الاقتراحات المُزالة"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "استعادة"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "المفاتيح"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "في الطرفيات ومحررات الأكواد"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "مفاتيح التعديل"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 في الأعلى"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 في الأعلى"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "لوحة الأرقام"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "يحرك المؤشر بإصبعك"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "لوحة التعقب"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "على الشاشات الكبيرة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "مفاتيح التنقل"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "مفاتيح التنقل ولوحة الأرقام"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "مفاتيح إضافية"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "الاستجابة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "لوحة مفاتيح كمبيوتر للماوس أو لشاشة لمس"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "كمبيوتر مكتبي"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "الشاشة بأكملها"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "موضع اللوحة"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "مفاتيح اللوحة الإضافية"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "لوحة تعقب أسفل المفاتيح"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "عندما تكون اللوحة ملتصقة بالحافة أو تملأ الشاشة"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "الترتيب"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "اسحب شاشات العرض لترتيبها"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "شاشات العرض"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "مساحات العمل"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "تتبدل المشتركة على جميع شاشات العرض في وقت واحد"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "منفصلة"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "مشتركة"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "يُظهر رقم كل شاشة عرض واسمها عليها"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "أرقام شاشات العرض"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "تمييز"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "كل شاشة عرض هي نافذة. أغلقها لإزالة شاشة العرض."
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "نوافذ شاشات العرض"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "إضافة شاشة عرض"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "للهواتف شاشة رئيسية وتطبيقات تملأ الشاشة"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "الاستخدام كـ"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "للهواتف شاشة رئيسية وتطبيقات تملأ الشاشة. لا تُرتب مع شاشات العرض الأخرى."
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "عمودي"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "أفقي"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "الاتجاه"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "اتجاه {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "الأجزاء الساطعة من الفيديوهات والصور أكثر سطوعًا من الأبيض"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "يُستخدم أثناء عرض فيديو أو صورة تحتوي عليه"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "الأجزاء الساطعة من الفيديوهات والصور ليست أكثر سطوعًا من الأبيض"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "النطاق الديناميكي العالي على {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "ستُستعاد الدقة السابقة الآن إذا لم تحتفظ بالجديدة."
+msgstr[1] "ستُستعاد الدقة السابقة خلال ثانية واحدة إذا لم تحتفظ بالجديدة."
+msgstr[2] "ستُستعاد الدقة السابقة خلال ثانيتين إذا لم تحتفظ بالجديدة."
+msgstr[3] "ستُستعاد الدقة السابقة خلال {count} ثوانٍ إذا لم تحتفظ بالجديدة."
+msgstr[4] "ستُستعاد الدقة السابقة خلال {count} ثانية إذا لم تحتفظ بالجديدة."
+msgstr[5] "ستُستعاد الدقة السابقة خلال {count} ثانية إذا لم تحتفظ بالجديدة."
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "هل تريد الاحتفاظ بهذه الدقة؟"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "احتفاظ"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "استعادة"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "مشفرة، بدون كلمة سر"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (غير آمنة)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "ضعيفة"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "مقبولة"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "جيدة"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "ممتازة"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "عنوان IP غير صالح"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "قناع الشبكة الفرعية غير صالح"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "عنوان الموجه غير صالح"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "يجب أن تكون خوادم DNS عناوين IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "أحد نطاقات البحث غير صالح"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "يجب أن يبدأ تكوين الوكيل بـ http:// أو https://"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "يجب أن يتكون اسم الشبكة من 1 إلى 32 حرفًا"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "أدخل اسم المستخدم"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "تحقق من اسم المستخدم وكلمة السر"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "أدخل نطاق الخادم، أو أوقف \"التحقق من الخادم\""
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "ليس لديك إذن بتغيير هذه الشبكة"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "تعذر الاتصال بهذه الإعدادات. استُعيدت الإعدادات السابقة."
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "أكّد التغيير السابق أولاً"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "تعذر تطبيق التغييرات"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "تلقائي (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "يدوي"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "تكوين IPv4"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "عنوان IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "قناع الشبكة الفرعية"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "الموجّه"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "تكوين IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS والوكيل"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "خوادم DNS"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "نطاقات البحث"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "عنوان URL لتكوين الوكيل"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "اسم الشبكة"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "الأمن"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "المصادقة"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "هوية مجهولة"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "اختياري"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "يمكن للآخرين انتحال هوية هذه الشبكة والحصول على كلمة السر"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "التحقق من الخادم"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "نطاق الخادم"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "أقرب مدينة"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "اختيار"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "الاتصال تلقائيًا"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "يمكن للتطبيقات استخدام بيانات أقل على الشبكات المحدودة"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "شبكة محدودة البيانات"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "الاتصال"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "الإشارة"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "القناة"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "السرعة"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "عنوان IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "عنوان العتاد"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "الواجهة"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "إزالة VPN…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "نسيان هذه الشبكة…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "إلغاء الإقران…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "انضمام"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "تعيين"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "الانضمام إلى \"{name}\""
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "الانضمام إلى شبكة أخرى"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "المنطقة الزمنية"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "تعيين التاريخ والوقت"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "ستُستعاد الإعدادات السابقة إذا لم تحتفظ بالجديدة. الوقت المتبقي بالثواني: {seconds}."
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "هل تريد الاحتفاظ بإعدادات الشبكة الجديدة؟"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "تعذر الانضمام إلى الشبكة"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "التاريخ أو الوقت غير صالح"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "إلغاء الإقران"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "لاستخدامه مجددًا، ستحتاج إلى إقرانه مرة أخرى."
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "ستُحذف إعداداته."
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "نسيان"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "ستحتاج إلى كلمة السر للانضمام إلى هذه الشبكة مرة أخرى."
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "سماعة رأس بميكروفون"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "سماعات رأس"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "مكبر صوت"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "ماوس"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "وحدة تحكم بالألعاب"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "لوح رسم"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "الطابعة"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "الكاميرا"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "الصفحة السابقة"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "الصفحة التالية"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق. ثم يستريح القارئ قليلاً في ظل شجرة قديمة، ويفكر في طريق العودة إلى البيت."
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "الضغط على Control مرتين"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "الضغط على Alt مرتين"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "مباشر"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "خدمة عبر الإنترنت"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "سريع"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "متوازن"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "دقيق"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "يُرسل ما تقوله إلى {server}"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "يُحوّل ما تقوله إلى نص على هذا الكمبيوتر ولا يُرسل إلى أي مكان"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "استخدام الميكروفون للإملاء"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "الاختصار"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "لغة النظام"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "اكتشاف تلقائي"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "يظهر النص أثناء تحدثك"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "يتطلب حسابًا لدى الخدمة"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "يظهر النص أثناء تحدثك إذا كان الكمبيوتر سريعًا بما يكفي، وإلا فبعد كل جملة"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "النموذج"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "الخيار \"سريع\" للإنجليزية والألمانية والإسبانية فقط. تستخدم اللغات الأخرى دائمًا \"دقيق\"."
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "خادم"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "إعداد…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "يتطلب الخيار \"دقيق\" كمبيوتر سريعًا"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "الصوت"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "غير مثبت"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "عينة صوتية"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "لا توجد قواميس مثبتة. نزّل أحدها أدناه."
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "توضع خطوط تحت الكلمات غير الموجودة في القاموس"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "اللغات"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "تُستخدم لغات النظام إلى أن تضيف لغات أخرى"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "إضافة لغة"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "التاريخ والوقت"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "تعيين…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "ساعة شريط القوائم"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "إظهار يوم الأسبوع"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "إظهار التاريخ"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "إظهار الثواني"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "التنسيقات"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "حسب المنطقة"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 ساعة"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 ساعة"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "تنسيق الوقت"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "السبت"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "لنظام BYO/OS والتطبيقات التي تتبعه. تتغير فورًا"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "مثل النظام ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "تسري التغييرات عند تسجيل الدخول في المرة القادمة"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "حسب اللغة"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "اليوم أولاً"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "الشهر أولاً"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "الأرقام"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "درجة مئوية"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "فهرنهايت"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "درجة الحرارة"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "متري"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "أمريكي"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "بريطاني"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "تظهر الطابعات الموجودة على شبكتك تلقائيًا"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "لم يُعثر على طابعات"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "جارٍ الطباعة"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "جاهزة"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "مستند من {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "إلغاء الطباعة"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "حسابي"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "تغيير الصورة…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "المستخدمون الآخرون"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "فتح استخدام القرص"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "إدارة الأقراص ووحدات التخزين"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "فتح أداة القرص"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "فتح إعدادات النظام"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "ملفات VPN"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "الإدخال"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "حديثة"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "محطات العمل"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "أخرى"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}. أجزاء من ملف هذه السمة غير صالحة وجرى تجاهلها. {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "مطابقة الإعدادات مع السمة…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "إذا لم تكن هناك مساحة كافية، فستُخفى الأيقونات العلوية أولاً"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "الترتيب"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "إظهار"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "إخفاء"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "في \"{name}\""
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "اقتراح كلمات أثناء الكتابة"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "لليابانية"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "مسافات كاملة العرض"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "لليابانية. اضغط مطولاً على Shift لكتابة مسافة عادية."
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "التبديل إلى الإنجليزية باستخدام Shift"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "اضغط على Shift وحده أثناء كتابة الصينية"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "علامات الترقيم الصينية"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr "，。？ بدلاً من ,.?"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "بينيين تقريبي"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "يعامل الأصوات المتشابهة كأنها متطابقة، مثل z وzh، أو n وng"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "تُقترح الكلمات التي اخترتها سابقًا أولاً"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "يبدّل ⌃Space إلى اللغة السابقة، و⌃⌥Space إلى اللغة التالية."
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "اليابانية والصينية"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "مطلوب لكتابة {languages}"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "لون التمييز"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "حجم النص"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "تنعيم النص"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "أيقونات التطبيقات والملفات"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "أيقونات شريط الأدوات"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "شكل أيقونات التطبيقات"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "خلفية أيقونات التطبيقات"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "تظليل أيقونات التطبيقات"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "أيقونات التطبيقات الحية"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "ألوان أيقونات شريط الأدوات"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "ألوان تمييز التطبيقات"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "التباين"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "تقليل الحركة"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "حجم المؤشر"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "لون المؤشر"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "الهز لتحديد الموقع"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "المؤشرات"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "أشرطة التمرير"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "موضع شريط التمرير"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "أشرطة العناوين"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "نمط شريط الأدوات"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "حركات النوافذ"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "نقل النوافذ"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "زر التكبير"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "موضع الأزرار"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "قوائم التطبيقات"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "نمط قوائم التطبيقات"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "موضع الساعة"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "نمط شريط الأيقونات"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "نمط قائمة جميع التطبيقات"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "موضع شريط الأيقونات"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "خلفية سطح المكتب"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "تغيير حجم خلفية الشاشة"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "لون سطح المكتب"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "الملفات على سطح المكتب"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "حجم الأيقونات"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "ترتيب الفرز"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "المجموعات"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "مصدر خلفية الشاشة"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "موضوع خلفية الشاشة"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "الفاصل الزمني لخلفية الشاشة"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "المقياس الكسري"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "تقليل الألوان"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "حجم البكسل"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "النطاق الديناميكي العالي"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "إخفاء شريط الأيقونات"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "التصغير"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "خلفية شريط الأيقونات"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "التطبيقات في شريط المهام"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "مجموعات النوافذ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "معاينات النوافذ"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "التطبيقات على سطح المكتب"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "التطبيقات المثبتة في الأعلى"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "التطبيقات في شريط الأيقونات"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "أيقونات شريط القوائم"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "إخفاء شريط القوائم"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "لون الشعار"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "الساعة"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "التواريخ القصيرة"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "تنسيق الوقت"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "تنسيق التاريخ"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "وحدة درجة الحرارة"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "وحدات القياس"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "أول أيام الأسبوع"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "علامات التبويب"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "موضع وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "حجم وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "عتامة وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "تسميات الأزرار"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "المنطقة الميتة للعصا"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "زر التأكيد"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "التنقل بوحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "اهتزاز وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "سرعة التمرير"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "وحدات التحكم في التطبيقات الأخرى"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "أزرار وحدة التحكم"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "تخطيطات لوحة المفاتيح"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "حجم المفاتيح"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "الأحرف الكبيرة تلقائيًا"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "اختصار النقطة"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "معاينات الحروف"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "لوحة المفاتيح العائمة"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "التصحيح التلقائي"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "تعلم الكلمات"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "الاقتراحات المُزالة"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "اقتراحات الرموز التعبيرية"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "الجمع بين اللغات"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "الكتابة بالانزلاق"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "اقتراح عبارات"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "علامات الترقيم الذكية"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "صف الأرقام"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "مفاتيح التعديل"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "مفاتيح الأسهم"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "لوحة الأرقام"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "مفتاح الإملاء"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "مفتاح أدوات الكتابة"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "الكتابة بالمفاتيح التسعة"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "موضع لوحة المفاتيح"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "نقرات المفاتيح"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "مفاتيح إضافية"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "موضع اللوحة"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "مفاتيح اللوحة الإضافية"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "لوحة التعقب في اللوحة"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "مفاتيح الوظائف"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "تحرير النص"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "التنقل بلوحة المفاتيح"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "الرف"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "موضع الرف"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "شريط الإيماءات"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "الزوايا النشطة"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "اختصار الإملاء"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "لغة الإملاء"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "التعرف على الكلام"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "نموذج التعرف"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "خادم الإملاء"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "سرعة النطق"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "عناصر التحكم في النطق"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "فتح الأرشيفات"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "البحث في أجهزتك الأخرى"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "إيقاف الفهرسة مؤقتًا"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "وقت شاشة التوقف"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "رسالة شاشة التوقف"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "مجلد شاشة التوقف"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "وقت إيقاف شاشة العرض"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "وقت الإسبات"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "وقت القفل"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "القفل قبل الإسبات"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "وقت قفل كلمات السر"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "موقع لقطات الشاشة"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "المؤشر في لقطات الشاشة"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "الصورة المصغرة العائمة"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "ظلال النوافذ"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "صوت الكمبيوتر"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "معدل الإطارات"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "محفوظات الحافظة"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "مشاركة الحافظة"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "إظهار الإشعارات على أجهزتي الأخرى"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "عناصر التحكم في الوسائط"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "المسافات كاملة العرض"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "التبديل باستخدام Shift"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "علامات الترقيم الصينية"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "التعلم"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "المزود"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "الجهد"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "رمز PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "من 4 إلى 16 رقمًا"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "النقش"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "أقل أمانًا من رمز PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "البصمة"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "مفتاح الأمان"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "مثل YubiKey موصول عبر USB"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "التعرف على الوجه"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "أقل أمانًا من رمز PIN. قد تكفي صورة جيدة لك."
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "تعمل كلمة السر دائمًا أيضًا، وهي لازمة لإضافة أي من هذه الطرق. بعد 5 محاولات خاطئة، لا تعمل إلا كلمة السر."
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "فتح القفل باستخدام"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "لم يُعثر على قارئ بصمات"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "لم يُعثر على كاميرا"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "لا يمكن التحقق من كلمات السر على هذا الكمبيوتر"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "كل ساعة"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "كل يوم"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "كل أسبوع"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "يدويًا"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "خلفيات الشاشة من الإنترنت غير متوفرة لأن byo-wallpapers لا يعمل"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "يمكن للمصادر عبر الإنترنت رؤية عنوان IP الخاص بك"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "المصدر"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "الموضوع"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "لا يُنزّل أي شيء قبل أن تضغط على هذا الزر"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "الصور من {source}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "إظهار الصور"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "جارٍ التنزيل…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "لا توجد صور تلائم شاشة العرض هذه"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "اختر صورة لاستخدامها كخلفية للشاشة"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "تحميل المزيد"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "صفحة الويب"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "تأتي الصور من {server}، ويمكنه رؤية عنوان IP الخاص بك"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "اختيارك"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "تغيير الصورة"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "صور داكنة في النمط الداكن"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "صورة مختلفة على كل شاشة عرض"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "الصورة التالية"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "الصورة التالية"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "الترخيص"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "جميع النوافذ"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "نوافذ التطبيق"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "إظهار سطح المكتب"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "إيقاف شاشة العرض"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "في وضع ملء الشاشة، اسحبه لأعلى لإظهار جميع النوافذ، أو جانبيًا للتبديل بين مساحات العمل"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "على شاشات اللمس"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "ما يحدث عند تحريك المؤشر إلى زاوية من زوايا الشاشة"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "أفلت شيئًا على الرف للاحتفاظ به هناك، ثم اسحبه إلى وجهته لاحقًا"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "عند الحافة، أو عند هز ما تسحبه"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "عند السحب إلى الحافة"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "كلما سحبت شيئًا"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "الأدنى"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "منخفض"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "متوسط"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "مرتفع"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "الأقصى"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "لاستخدام نماذج على هذا الكمبيوتر، ثبّت تطبيقًا مثل Ollama (ollama.com) أو LM Studio (lmstudio.ai) وافتحه."
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "تدقيق النص وإعادة صياغته وتلخيصه وترجمته من قائمة الاختصارات في حقل النص"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "عنوان الخادم"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "أي خادم بواجهة API مثل واجهة OpenAI"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "جارٍ البحث عن نماذج…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "لا يعرض هذا المزود أي نماذج للاختيار منها"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "لاختيار نموذج، اسمح لهذا المزود باستلام النصوص أولاً"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "سماح…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "تستغرق المستويات الأعلى وقتًا أطول، ونادرًا ما تكون أفضل للنصوص القصيرة"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "الأقل"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "لا يُرسل النص إلا عند اختيار إحدى أدوات الكتابة"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "مسموح له باستلام النصوص"
+
+#~ msgid "Power"
+#~ msgstr "الطاقة"
+
+#~ msgid "Sleep"
+#~ msgstr "إسبات"
+
+#~ msgid "Start"
+#~ msgstr "بدء"
+
+#~ msgid "Join"
+#~ msgstr "انضمام"
+
+#~ msgid "Tablet"
+#~ msgstr "جهاز لوحي"
+
+#~ msgid "Model"
+#~ msgstr "الطراز"
+
+#~ msgid "Sample"
+#~ msgstr "العينة"
+
+#~ msgid "Image"
+#~ msgstr "صورة"
+
+#~ msgid "Layout"
+#~ msgstr "التخطيط"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "يتبع الخيار التلقائي لوحة مفاتيح النظام ولغته"
+
+#~ msgid "Add layout"
+#~ msgstr "إضافة تخطيط"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "لوحة مفاتيح للماوس، في لوحة يمكنك تحريكها وتغيير حجمها"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "قفل كلمات السر المرور أمن خصوصية"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "تخطيط لوحة المفاتيح على الشاشة"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "لغة إضافة عربية qwerty azerty qwertz"
+
+#~ msgid "Your Own Image"
+#~ msgstr "صورتك الخاصة"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "تطبيق أيقونة شريط الأيقونات"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "الاحتفاظ على القرص تخزين"
+
+#~ msgid "Shared"
+#~ msgstr "مشتركة"
+
+#~ msgid "Set"
+#~ msgstr "معيّنة"

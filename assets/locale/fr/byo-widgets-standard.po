@@ -1,0 +1,504 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr "Aucune lecture"
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "Aucune tâche"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] "{count} tâche"
+msgstr[1] "{count} tâches"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "Échec"
+
+#: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Terminé"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr "Rien n’a encore été copié"
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr "App {number, number}"
+
+#. Takes a picture of the whole screen
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "Écran"
+
+#. Takes a picture of a selected part of the screen
+#: services/widgets/standard/src/apps.rs
+msgctxt "area"
+msgid "Selection"
+msgstr "Sélection"
+
+#. Takes a picture of one window
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "Fenêtre"
+
+#. A button that starts recording a video of the screen
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "Enregistrer"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr "Enregistrement…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr "Les sauvegardes ne sont pas configurées"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr "Sauvegarde…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr "Échec de la sauvegarde"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr "La sauvegarde est ancienne"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr "Sauvegardé"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "Sauvegarder maintenant"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr "Choisissez une source de fonds d’écran dans Réglages"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "Nouvel événement"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "Jour entier"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr "Aucun événement à venir"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "Rappels"
+
+#. The state of one reminder
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "En retard"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr "Tout est fait"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr "Premier jour de la semaine"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "Lundi"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "Dimanche"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "Samedi"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr "Anchorage"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr "Los Angeles"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr "Denver"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr "Mexico"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr "Chicago"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr "New York"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr "Toronto"
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr "São Paulo"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr "Buenos Aires"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr "Reykjavik"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr "Lisbonne"
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr "Londres"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr "Lagos"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr "Paris"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr "Berlin"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr "Kyiv"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr "Le Caire"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr "Nairobi"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr "Istanbul"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr "Dubaï"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr "Delhi"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr "Dacca"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr "Bangkok"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr "Shanghai"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr "Singapour"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr "Séoul"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr "Tokyo"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr "Sydney"
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr "Le grand jour"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr "Nouvel An"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] "{count} jour restant"
+msgstr[1] "{count} jours restants"
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr "c’est aujourd’hui"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day since} other {days since}}"
+msgstr "{count, plural, one {jour depuis} other {jours depuis}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day until} other {days until}}"
+msgstr "{count, plural, one {jour avant} other {jours avant}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr "Heure locale"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "Afficher les secondes"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr "Ville {number, number}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr "Par exemple 2027-06-21"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "Orange"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "Bleu"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "Vert"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "Rose"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "Ville"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr "Cadran"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Ne pas déranger"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "Mode sombre"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "Microphone"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr "Aucune sortie audio"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "Luminosité"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr "Non connecté"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr "Le dossier n’existe pas"
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr "{name} est vide"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "Complètement chargée"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Branchée, pas en charge"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "Chargée dans {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "En charge"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "Reste {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "Sur batterie"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr "Cet ordinateur n’a pas de batterie"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr "Aucune batterie trouvée"
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr "Ajoutez un compte dans Mail"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr "{count, plural, one {E-mail non lu} other {E-mails non lus}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "Boîte de réception"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr "Boîte de réception · {count, plural, one {# non lu} other {# non lus}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr "Aucun e-mail"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr "{count, plural, one {Message non lu} other {Messages non lus}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "Aucun message"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] "Dans {count} jour"
+msgstr[1] "Dans {count} jours"
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr "Aucun anniversaire prochainement"
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr "{day} · fête ses {age} ans"
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "Anniversaires"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr "Fête ses {age} ans"
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{used} sur {total}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr "Aucun disque trouvé"
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr "libres sur {name}"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "{size} libres"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr "Le soleil ne se couche pas aujourd’hui"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr "Le soleil ne se lève pas aujourd’hui"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr "Heure du coucher du soleil inconnue ici"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "Lever du soleil"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr "Le soleil s’est couché à"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "Coucher du soleil"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr "Ouvrez Météo pour activer les prévisions"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr "La météo n’est pas disponible"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr "Ajoutez un lieu dans Météo"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr "Comme dans la barre des menus"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "Lieu"
+
+#~ msgid "Selection"
+#~ msgstr "Sélection"

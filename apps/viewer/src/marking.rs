@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::props::{get, has, number};
+use byo_kit::tr;
 use byo_kit::types;
 
 use super::{
@@ -272,17 +273,17 @@ impl Viewer {
         };
         let kind = |path: &Path| types::by_name(&name_of(path));
         if kind(&path) != kind(to) {
-            let why = format!(
-                "The copy must be the same type of file as “{}”.",
-                name_of(&path)
+            let why = tr!(
+                "The copy must be the same type of file as “{name}”.",
+                name = name_of(&path)
             );
-            return self.fail(n, "Couldn’t save the copy", &why);
+            return self.fail(n, tr!("Couldn’t save the copy"), &why);
         }
         if is_same_file(&path, to) {
             return;
         }
         if let Err(e) = write_over(&path, to) {
-            self.fail(n, "Couldn’t save the copy", &e.to_string());
+            self.fail(n, tr!("Couldn’t save the copy"), &e.to_string());
         }
     }
 
@@ -318,11 +319,11 @@ impl Viewer {
             (Some(path), None) => PathBuf::from(path),
             (_, error) => {
                 let why = match error {
-                    None | Some("unhandled") => "The markup service isn’t running.",
+                    None | Some("unhandled") => tr!("The markup service isn’t running."),
                     Some(why) => why,
                 };
                 self.draw(n);
-                return self.fail(n, "Couldn’t save the file", why);
+                return self.fail(n, tr!("Couldn’t save the file"), why);
             }
         };
         let is_over = is_same_file(&path, window.path());
@@ -444,8 +445,8 @@ impl Viewer {
         };
         let props = [
             val("parent", format!("w{n}")),
-            val("title", "Crop"),
-            val("accept", "Crop"),
+            val("title", tr!("Crop")),
+            val("accept", tr!("Crop")),
             val("path", path.to_string_lossy()),
             val("format", format_of(window.path()).unwrap_or("png")),
         ];
@@ -463,7 +464,7 @@ impl Viewer {
 
     pub(super) fn save_crop(&mut self, n: u64, picture: &Path, to: &Path) {
         if let Err(e) = write_over(picture, to) {
-            return self.fail(n, "Couldn’t save the image", &e.to_string());
+            return self.fail(n, tr!("Couldn’t save the image"), &e.to_string());
         }
         let _ = std::fs::remove_file(picture);
         let Some(window) = self.windows.get_mut(&n) else {

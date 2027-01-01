@@ -132,7 +132,7 @@ fn themes_can_want_other_scroll_bars() {
     assert_eq!(out, "", "nothing has changed");
     let out = t.send("@appearance settings:look scroll-bars=always scroll-arrows");
     has(&out, "@view app_-s-viewport");
-    has(&out, "mr-scroll-bar");
+    has(&out, "me-scroll-bar");
     has(&out, "@scrollbar app_-s-scrollbar-y style=classic arrows");
     let bar = "controls:app_-s-scrollbar-y kind=scrollbar style=classic scroll-position=0";
     let out = t.send(&format!("?expand 2 {bar} arrows"));
@@ -155,14 +155,14 @@ fn themes_can_want_other_scroll_bars() {
     // Without the theme, all is as before.
     let out = t.send("@appearance settings:look ~scroll-bars ~scroll-arrows");
     has(&out, "@scrollbar app_-s-scrollbar-y style=modern ~arrows");
-    has_not(&out, "mr-scroll-bar");
+    has_not(&out, "me-scroll-bar");
     // At the other side
     let out = t.send("@appearance settings:look scroll-bars=always scroll-bar-side=left");
-    has(&out, "ml-scroll-bar");
+    has(&out, "ms-scroll-bar");
     has(&out, "style=classic ~arrows mirrored");
     let bar = "controls:app_-s-scrollbar-y kind=scrollbar style=classic scroll-position=0";
     let out = t.send(&format!("?expand 3 {bar} mirrored"));
-    has(&out, "absolute left-0 top-0 bottom-0 w-scroll-bar");
+    has(&out, "absolute start-0 top-0 bottom-0 w-scroll-bar");
     let out = t.send("@appearance settings:look ~scroll-bars ~scroll-bar-side");
     has(&out, "style=modern ~arrows ~mirrored");
 }
@@ -236,7 +236,7 @@ fn bars_go_away_if_all_fits() {
     t.send("+appearance settings:look scroll-bars=always");
     let out = t.send("?expand 0 app:s kind=scroll-view");
     has(&out, " away");
-    has_not(&out, "mr-scroll-bar");
+    has_not(&out, "me-scroll-bar");
     let bar = "?expand 1 controls:app_-s-scrollbar-y kind=scrollbar style=classic";
     has(
         &t.send(&format!("{bar} away")),
@@ -244,7 +244,7 @@ fn bars_go_away_if_all_fits() {
     );
     let size = "!resize 0 app_-s-viewport width=100 height=100 content-width=100";
     let out = t.send(&format!("{size} content-height=1000"));
-    has(&out, "mr-scroll-bar");
+    has(&out, "me-scroll-bar");
     has(&out, "~away");
     // It waits before that is taken back.
     let out = t.send(&format!("{size} content-height=90"));
@@ -252,7 +252,7 @@ fn bars_go_away_if_all_fits() {
     has_not(&out, "@view app_-s-viewport");
     let out = t.send("!fire 0 app_-s-bars");
     has(&out, "@view app_-s-viewport");
-    has_not(&out, "mr-scroll-bar");
+    has_not(&out, "me-scroll-bar");
     has(&out, "@scrollbar app_-s-scrollbar-y style=classic");
     has(&out, " away");
     has(&t.send(bar), "skin-scroll-bar\"");
@@ -267,13 +267,13 @@ fn bars_wait_in_windows_as_high_as_their_content() {
     let size = "!resize 0 app_-s-viewport width=100 content-width=100 content-height=200";
     let out = t.send(&format!("{size} height=100"));
     has(&out, "+timer app_-s-bars delay=150");
-    has_not(&out, "mr-scroll-bar");
+    has_not(&out, "me-scroll-bar");
     // It did.
     t.send(&format!("{size} height=200"));
-    has_not(&t.send("!fire 0 app_-s-bars"), "mr-scroll-bar");
+    has_not(&t.send("!fire 0 app_-s-bars"), "me-scroll-bar");
     // It can't.
     has(&t.send(&format!("{size} height=150")), "+timer app_-s-bars");
-    has(&t.send("!fire 0 app_-s-bars"), "mr-scroll-bar");
+    has(&t.send("!fire 0 app_-s-bars"), "me-scroll-bar");
 }
 
 #[test]
@@ -342,10 +342,10 @@ fn steppers_can_have_arrows_above_each_other() {
 fn what_is_left_of_a_bar() {
     let mut t = Test::new();
     let out = t.send("?expand 0 app:p kind=progress-bar value=3 max=12");
-    has(&out, "skin-progress-rest\" left=25.0%");
+    has(&out, "skin-progress-rest\" start=25.0%");
     let out = t.send("?expand 1 app:s kind=slider min=0 max=100 value=30");
-    has(&out, "skin-slider-rest\" left=30.0%");
-    has(&out, "skin-slider-done\" right=70.0%");
+    has(&out, "skin-slider-rest\" start=30.0%");
+    has(&out, "skin-slider-done\" end=70.0%");
     let out = t.send("?expand 2 app:f kind=slider min=0 max=100 value=30 from=50");
     has(&out, "skin-slider-done skin-slider-done-plain");
     has(&out, "skin-slider-fill skin-slider-fill-part");
@@ -392,10 +392,10 @@ fn switches() {
     let mut t = Test::new();
     let out = t.send("?expand 0 app:w kind=switch label=Wi-Fi");
     has(&out, "content=Wi-Fi");
-    has(&out, "translate-x-0");
+    has(&out, "translate-start-0");
     let out = t.send("!pointerdown 0 app_-w-root seat=c:s");
     has(&out, "!change 0 app:w checked=true seat=c:s");
-    has(&out, "translate-x-4");
+    has(&out, "translate-start-4");
     has(&out, "!ack pointerdown 0 handled=true");
     has_not(&out, "capture");
     // The app decides, if it says anything.
@@ -403,7 +403,7 @@ fn switches() {
     t.send("!focus 0 app_-w-root");
     let out = t.send("!keydown 0 app_-w-root key=\" \"");
     has(&out, "!change 1 app:w checked=true");
-    has(&out, "translate-x-0");
+    has(&out, "translate-start-0");
     has(&out, "skin-focus-ring");
     t.send("?expand 2 app:w kind=switch disabled");
     let out = t.send("!pointerdown 1 app_-w-root");
@@ -558,7 +558,7 @@ fn rows_that_change_places() {
     has(&out, "skin-form-row");
     let out = t.send("?expand 10 app:p kind=form-group plain order=early");
     has(&out, "@view app_-early-line class=hidden");
-    has(&out, "py-1 gap-2 @max-2xs:gap-2 pr-8");
+    has(&out, "py-1 gap-2 @max-2xs:gap-2 pe-8");
     has(
         &out,
         "@view app_-early-root class=\"relative w-full shrink-0 flex flex-col   \" order=2",
@@ -695,7 +695,7 @@ fn progress() {
     let out = t.send("?expand 1 app:p kind=progress-bar");
     has(&out, "+timer app_-p-sweep");
     let out = t.send("!fire 0 app_-p-sweep");
-    has(&out, "left-[60%]");
+    has(&out, "start-[60%]");
     has(&out, "+timer app_-p-sweep");
     has(
         &t.send("?expand 2 app:p kind=progress-bar state=paused"),
@@ -731,7 +731,7 @@ fn navigation() {
     has(&out, "::sidebar {");
     has(
         &out,
-        "class=\"hidden translate-x-[-33.00%] @2xl:flex @2xl:w-[240px]",
+        "class=\"hidden translate-start-[-33.00%] @2xl:flex @2xl:w-[240px]",
     );
     has(&out, "+button app_-n-back");
     t.send("?expand 1 controls:app_-n-back kind=button variant=bubble label=Back");
@@ -822,14 +822,14 @@ fn pages_slide() {
     let out = t.send("?expand 1 app:n kind=navigation-view showing=sidebar");
     has(
         &out,
-        "translate-x-[100.00%] opacity-100 @2xl:opacity-100 h-full",
+        "translate-start-[100.00%] opacity-100 @2xl:opacity-100 h-full",
     );
-    has(&out, "transition=\"translate-x physics-spring(500,44)");
+    has(&out, "transition=\"translate-start physics-spring(500,44)");
     has(&out, "+timer app_-n-slid delay=450");
     let out = t.send("!fire 0 app_-n-slid");
     has(
         &out,
-        "@view app_-n-content class=\"hidden translate-x-[100.00%]",
+        "@view app_-n-content class=\"hidden translate-start-[100.00%]",
     );
     has(&out, "~transition");
     // Not if only the window changes
@@ -845,7 +845,7 @@ fn pages_slide() {
     let out = t.send("?expand 1 app:n kind=navigation-view showing=sidebar");
     has(
         &out,
-        "translate-x-[0.00%] opacity-0 @2xl:opacity-100 h-full",
+        "translate-start-[0.00%] opacity-0 @2xl:opacity-100 h-full",
     );
     has(&out, "transition=\"opacity 150ms ease-out\"");
     has_not(&out, "physics-spring");
@@ -859,12 +859,12 @@ fn swiping_back() {
     // It is as far as the fingers are.
     let out = t.send(&format!("!scroll 1 {root} delta-x=199 delta-y=0"));
     has(&out, "handled=true");
-    has(&out, "translate-x-[50.00%]");
+    has(&out, "translate-start-[50.00%]");
     has_not(&out, "physics-spring");
     has_not(&out, "!back");
     let out = t.send("!scroll 2 app_-n-shield phase=end seat=c:s");
     has(&out, "!back 0 app:n seat=c:s");
-    has(&out, "translate-x-[100.00%]");
+    has(&out, "translate-start-[100.00%]");
     // Everyone can see already what the app says then.
     let out = t.send("?expand 1 app:n kind=navigation-view showing=sidebar");
     has_not(&out, "+timer");
@@ -882,7 +882,7 @@ fn swiping_back() {
         "+timer app_-n-slid delay=1500",
     );
     let out = t.send("!fire 1 app_-n-slid");
-    has(&out, "translate-x-[0.00%]");
+    has(&out, "translate-start-[0.00%]");
     has_not(&out, "!back");
 }
 
@@ -895,7 +895,7 @@ fn not_every_movement_goes_back() {
     std::thread::sleep(std::time::Duration::from_millis(100));
     let out = t.send("!scroll 1 app_-n-root phase=end seat=c:s");
     has_not(&out, "!back");
-    has(&out, "translate-x-[0.00%]");
+    has(&out, "translate-start-[0.00%]");
     // Down first
     t.send(&format!("!scroll 2 {root} delta-x=2 delta-y=-20"));
     let out = t.send(&format!("!scroll 3 {root} delta-x=300 delta-y=0"));
@@ -965,7 +965,7 @@ fn swiping_back_over_what_scrolls_down() {
     t.send(&format!("!scroll 1 {root} delta-x=7"));
     let out = t.send(&format!("!scroll 2 {root} delta-x=200"));
     has(&out, "handled=true");
-    has(&out, "translate-x-[50.00%]");
+    has(&out, "translate-start-[50.00%]");
     // The page is drawn on its own as long as it moves, to be cut off at the corners of the window.
     has(&out, "clip-corners=true");
     has(
@@ -1010,7 +1010,7 @@ fn innermost_page_goes_back() {
     has(&out, "flex flex-row-reverse");
     let (content, side) = (out.find("app_-o-content"), out.find("app_-o-side"));
     assert!(content < side, "{out}");
-    has(&out, "bg-surface translate-x-[-33.00%]");
+    has(&out, "bg-surface translate-start-[-33.00%]");
 
     // Keys, and the button of a mouse
     let out = t.send("!keydown 0 app_-n-root key=[ mod-ctrl seat=c:s");
@@ -1026,7 +1026,7 @@ fn sidebars_can_be_resized_and_closed() {
     let out = t.send(&format!("?expand 0 app:n {props}"));
     has(&out, "+setting sides_-set-0 domain=sidebars key=org.a");
     has(&out, "flex w-[200px] flex-row");
-    has(&out, "safe-corners=\"0 inherit inherit inherit\"");
+    has(&out, "safe-corners=\"start 0 inherit inherit inherit\"");
     // What someone has chosen before
     let out = t.send("!change 0 controls:sides_-set-0 value=220");
     has(&out, "@view app_-n-inner class=\"flex w-[220px]");
@@ -1144,7 +1144,7 @@ fn tables() {
     has(&out, "capture=true");
     let out = t.send("!pointermove 0 app_-l-g0 client-x=130");
     has(&out, "@view app_-i-c0 width=230");
-    has(&out, "@view app_-l-g1 left=311");
+    has(&out, "@view app_-l-g1 start=311");
     let out = t.send("!pointerup 0 app_-l-g0");
     has(
         &out,
@@ -1628,16 +1628,19 @@ fn grids() {
     assert!(out.contains("height=300"), "{out}");
     let out = t.send("?expand 2 app:i kind=list-item in=app:g index=5");
     assert!(
-        out.contains("left=107.5") || out.contains("left=107"),
+        out.contains("start=107.5") || out.contains("start=107"),
         "{out}"
     );
     // One that comes out of another one, a row above it and next to that
-    let moves = "moves=\"left 280ms ease-out\" from=0";
+    let moves = "moves=\"start 280ms ease-out\" from=0";
     let out = t.send(&format!(
         "?expand 3 app:j kind=list-item in=app:g index=5 {moves}"
     ));
-    has(&out, "transition=\"left 280ms ease-out\"");
-    has(&out, "enter=\"translate-x-[-105px] translate-y-[-100px]");
+    has(&out, "transition=\"start 280ms ease-out\"");
+    has(
+        &out,
+        "enter=\"translate-start-[-105px] translate-y-[-100px]",
+    );
     let mut press = |key: &str| t.send(&format!("!keydown 0 app_-g-root key={key}"));
     assert!(press("ArrowRight").contains("selected=1"));
     assert!(press("ArrowDown").contains("selected=5"));
@@ -2039,8 +2042,8 @@ fn app_decides_about_tabs() {
     assert!(!out.contains("+view"), "nothing changes yet: {out}");
     // It moves from the end to the start.
     let out = t.send("!pointermove 0 app_-v-tv-i-a client-x=-200 client-y=12");
-    assert!(out.contains("translate-x=-200.00"), "{out}");
-    assert!(out.contains("translate-x=100.00"), "{out}");
+    assert!(out.contains("translate-start=-200.00"), "{out}");
+    assert!(out.contains("translate-start=100.00"), "{out}");
     let out = t.send("!pointerup 0 app_-v-tv-i-a");
     assert!(
         out.contains("!move 0 app:a index=0 order=\"a c b\""),
@@ -2108,13 +2111,19 @@ fn tabs_become_pictures_of_their_windows() {
     );
     has(&out, "$view(app_-b-tv-clip)");
     // The one after it closes the gap.
-    has(&line(&out, "+view app_-v-tv-i-c "), "translate-x=-100.00");
+    has(
+        &line(&out, "+view app_-v-tv-i-c "),
+        "translate-start=-100.00",
+    );
     has(&line(&out, "+view app_-v-tv-i-b "), "opacity-0");
 
     // Over another bar, it is a tab again, and there is space for it.
     let over = "drag=controls:app_-v-tv-drag x=10 width=96 seat=c:s";
     let out = t.send(&format!("!dragover 0 app_-w-tv-i-d {over}"));
-    has(&line(&out, "+view app_-w-tv-i-d "), "translate-x=100.00");
+    has(
+        &line(&out, "+view app_-w-tv-i-d "),
+        "translate-start=100.00",
+    );
     let card = line(&out, "+view app_-v-tv-card ");
     has(&card, "width=96.00 height=28.00");
     has_not(&card, "enter=");
@@ -2122,7 +2131,7 @@ fn tabs_become_pictures_of_their_windows() {
     let out = t.send(&format!("!dragover 1 app_-w-tv-tabs {over}"));
     has_not(&out, "+view");
     let out = t.send("!dragleave 0 app_-w-tv-i-d drag=controls:app_-v-tv-drag");
-    has(&line(&out, "+view app_-w-tv-i-d "), "translate-x=0.00");
+    has(&line(&out, "+view app_-w-tv-i-d "), "translate-start=0.00");
     has(&line(&out, "+view app_-v-tv-card "), "width=320.00");
 
     // Let go, it stays there until the app has taken the tab away.
@@ -2145,7 +2154,7 @@ fn tabs_become_pictures_of_their_windows() {
     assert_eq!(token(".opens"), token("!detach"));
     let out = t.send("-tab app:b");
     has(&out, "-view app_-v-tv-ghost");
-    has(&line(&out, "+view app_-v-tv-i-c "), "translate-x=0.00");
+    has(&line(&out, "+view app_-v-tv-i-c "), "translate-start=0.00");
 }
 
 #[test]
@@ -2302,7 +2311,7 @@ fn pages_become_pictures_and_back() {
     let out = t.send(".overview app:v");
     // The active one gets smaller, and the others are just there.
     let clip = "+view app_-a-tv-clip ";
-    has(last(&out, clip), "translate-x 280ms ease-out");
+    has(last(&out, clip), "translate-start 280ms ease-out");
     has(last(&out, clip), "width=800.00 height=400.00");
     has_not(last(&out, "+view app_-b-tv-clip "), "transition");
     has(last(&out, "+view app_-b-tv-root "), "opacity-100");
@@ -2310,7 +2319,7 @@ fn pages_become_pictures_and_back() {
     let out = t.send(".overview app:v");
     has(
         last(&out, clip),
-        "translate-x=0.00 translate-y=0.00 scale=1",
+        "translate-start=0.00 translate-y=0.00 scale=1",
     );
     has(last(&out, "+view app_-b-tv-root "), "opacity-0");
     has(&out, "!overview 1 app:v");
@@ -2320,11 +2329,11 @@ fn pages_become_pictures_and_back() {
     has_not(last(&out, clip), "transition");
     // If one is gone, the others move up.
     let out = t.send("-tab app:b");
-    has(last(&out, "+view app_-c-tv-root "), "translate-x 220ms");
+    has(last(&out, "+view app_-c-tv-root "), "translate-start 220ms");
     // A new one that the app wants to show becomes the page.
     let out = t.send("?expand 9 app:n kind=tab in=app:v label=New .step app:v to=n");
     let page = last(&out, "+view app_-n-tv-clip ");
-    has(page, "enter=\"translate-x-[352px]");
+    has(page, "enter=\"translate-start-[352px]");
     has(page, "scale=1");
     has(&out, "!overview 3 app:v");
     // The app thinks that it is still open.
@@ -2364,7 +2373,7 @@ fn tabs_next_to_a_toolbar() {
     );
     let out = t.send("!resize 0 app_-v-tv-tabs width=1000 height=28");
     let glider = "+view app_-v-tv-glider ";
-    has(last(&out, glider), "left=0.00 width=240.00");
+    has(last(&out, glider), "start=0.00 width=240.00");
     has_not(last(&out, glider), "transition");
     has(
         last(&out, "+view app_-v-tv-i-a "),
@@ -2372,11 +2381,11 @@ fn tabs_next_to_a_toolbar() {
     );
     let press = "button=0 client-x=10 client-y=10 width=240 height=28 seat=c:s";
     let out = t.send(&format!("!pointerdown 0 app_-v-tv-i-b {press}"));
-    has(last(&out, glider), "left=244.00 width=240.00");
-    has(last(&out, glider), "left 180ms ease-out");
+    has(last(&out, glider), "start=244.00 width=240.00");
+    has(last(&out, glider), "start 180ms ease-out");
     // It stays with the pointer.
     let out = t.send("!pointermove 0 app_-v-tv-i-b client-x=40 client-y=10");
-    has(last(&out, glider), "left=274.00");
+    has(last(&out, glider), "start=274.00");
     has_not(last(&out, glider), "transition");
     // The look is up to the theme.
     let out = t.send("+appearance a:look tab-look=folder");

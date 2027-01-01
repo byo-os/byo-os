@@ -1,0 +1,961 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "انتخاب"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "خودکار"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "ماژیک هایلایت"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "پاک‌کن"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "خط"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "پیکان"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "مستطیل"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "بیضی"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "متن"
+
+#: services/pickers/src/annotate.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "یادداشت"
+
+#: services/pickers/src/annotate.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "شماره"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "امضا"
+
+#. A tool that makes a part of a picture unreadable
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "محو کردن"
+
+#. A tool that hides a part of a picture under large squares
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "شطرنجی کردن"
+
+#. The verb: a tool that covers a part of a picture with black
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "سیاه کردن"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "مویی"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "نازک"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "متوسط"
+
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "ضخیم"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "بسیار ضخیم"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "نمی‌توان این پرونده را باز کرد: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "تصویرها را فقط به صورت PNG، JPEG یا WebP می‌توان ذخیره کرد"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "تصویرهای متحرک را فقط به صورت رونوشت می‌توان ذخیره کرد"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "نمی‌توان پرونده را ذخیره کرد: {error}"
+
+#. The activity, not a picture: a group of tools
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "ترسیم"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "شکل‌ها"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "پوشاندن اطلاعات"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "ضخامت خط"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "شکل‌های توپر"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "امضای جدید…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "اینجا امضا کنید"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "پرونده‌ای باز نیست"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "مسیر باید مطلق باشد"
+
+#. A circle with all colors to choose from
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "چرخ رنگ"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "لغزنده‌ها"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "پالت‌ها"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "تصویر"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "مداد شمعی‌ها"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgctxt "color model"
+msgid "Gray"
+msgstr "طیف خاکستری"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "بیشتر"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "فام و اشباع"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "طیف"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "باز کردن تصویر…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "باز نمی‌شود"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "مداد شمعی‌ای انتخاب کنید"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "جعبهٔ مداد شمعی جدیدی شروع شود؟"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "همهٔ مداد شمعی‌ها در همهٔ برنامه‌ها دوباره تمام‌قد می‌شوند."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "جعبهٔ جدید"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "افزودن رنگ به پالت"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "رنگ‌ها"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "رنگی نیست"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "برداشتن رنگ از صفحه"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "رنگ قبلی"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "ذخیرهٔ رنگ"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "پالت جدید"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "تغییر نام پالت"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "حذف پالت"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "جعبهٔ مداد شمعی جدید…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "رنگ‌های من"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "انتخاب تصویر"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "انتخاب"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "انتخاب رنگ"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "نمایش رنگ‌ها…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "ماشین آتش‌نشانی"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "پاپریکا"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "آتش اردو"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "مربای زردآلو"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "گل همیشه‌بهار"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "تاکسی"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "پوست لیمو"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "پوست گلابی"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "سیب سبز"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "زمین تنیس"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "نسترن"
+
+#. The name of a color, a strong pink like the berry
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "تمشک"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "فلامینگو"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "ماهی سالمون"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "کرک هلو"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "کاستارد"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "نوشابهٔ لیمویی"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "برگ بهاری"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "چای نعنا"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "برگ کاج"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "لبو"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "پرچین گل آویز"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "آدامس بادکنکی"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "ارکیده"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "گلیسین"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "دشت اسطوخودوس"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "گرگ‌ومیش بنفش"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "نوشابهٔ انگور"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "بادمجان"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "کیک آلو"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "قطار نیمه‌شب"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "لباس فرم مدرسه"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "نقشهٔ ساختمان"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "گل گندم"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "استخر شنا"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "آسمان صاف"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "یخچال طبیعی"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "مه بندر"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "تالاب"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "طاووس"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "تافی"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "سفال"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "چوب دارچین"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "پودر کاکائو"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "دانهٔ قهوه"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "بیسکویت"
+
+#. The name of a color, light yellow like sand
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "قلعهٔ شنی"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "کلاه حصیری"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "چادر خاکی‌رنگ"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "شیشهٔ زیتون"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "تختهٔ سیاه"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "انبار زغال"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "سنگ لوح خیس"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "مغز مداد"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "ابر بارانی"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "قوطی حلبی"
+
+#. The name of a color, as of a crayon
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "سنگ‌ریزه"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "چینی"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "برف تازه"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "موم شمع"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "آزاد"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "اصلی"
+
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "مربع"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "پوشه‌ها"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "تصویر اخیری نیست"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "قرینه کردن افقی"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "قرینه کردن عمودی"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "صاف کردن"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "بزرگ‌نمایی"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "در حال باز کردن…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "در حال ذخیره…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "انتخاب مورد دیگر…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "نمی‌توان تصویر را ذخیره کرد: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "چیزی برای چاپ نیست"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "نمی‌توان پرونده را باز کرد: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "این صفحه وجود ندارد"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "این تصویر وجود ندارد"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "لغو شد"
+
+#: services/pickers/src/lib.rs
+msgid "Images"
+msgstr "تصویرها"
+
+#: services/pickers/src/lib.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Basic"
+msgstr "پایه"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "پاستلی"
+
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr "تیره"
+
+#. Colors that were used lately
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "ذخیره‌شده"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "نمی‌توان صفحه را آماده کرد: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "نمی‌توان این صفحه را نمایش داد"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "نمایش PDF به «pdftoppm» نیاز دارد که بخشی از Poppler است"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "نمی‌توان این سند را باز کرد"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "این PDF معتبری نیست"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "این سند با گذرواژه محافظت شده است"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "این سند صفحهٔ {number} ندارد"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "حافظه کافی نیست"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "این سند از قابلیتی استفاده می‌کند که پشتیبانی نمی‌شود"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "این سند آسیب دیده است"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "پرونده وجود ندارد"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "این پرونده تصویر نیست، یا بیش از حد بزرگ است"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "نمی‌توان تصویر را باز کرد: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "از این قالب تصویر پشتیبانی نمی‌شود"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "شمارهٔ صفحه‌ها را وارد کنید، مانند 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "برگ {number, number} از {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "برگ قبلی"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "برگ بعدی"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "چاپگر"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "ذخیره به صورت PDF"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "چاپگری یافت نشد"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "پیش‌تنظیم"
+
+#. How many copies to print
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "تعداد نسخه"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "مرتب کردن نسخه‌ها"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "صفحه‌ها"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "صفحهٔ {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "بازه"
+
+#. Whether to print on one or both sides of the paper
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "طرف‌ها"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "یک‌رو"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "دورو، لبهٔ بلند"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "دورو، لبهٔ کوتاه"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "کاغذ"
+
+#: services/pickers/src/print.rs
+msgctxt "paper"
+msgid "Orientation"
+msgstr "جهت"
+
+#. The paper is higher than wide
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "عمودی"
+
+#. The paper is wider than high
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "افقی"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "در هر برگ"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} صفحه"
+msgstr[1] "{count} صفحه"
+
+#. How large the page is printed, in percent
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "مقیاس"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "هم‌اندازه با کاغذ"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "سیاه و سفید"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "نام پیش‌تنظیم"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "ذخیره به عنوان پیش‌تنظیم…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "حذف پیش‌تنظیم"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "ذخیره به صورت PDF…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "سند"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "نمی‌توان کار چاپ را آماده کرد: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "در حال چاپ «{name}»"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "در حال ذخیرهٔ «{name}»"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "اکنون نمی‌توان از چاپگرهای دستگاه‌های دیگر استفاده کرد"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "به چاپگر فرستاده شد"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "خدمت چاپ پاسخ نمی‌دهد"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "خدمت چاپ این کار را نپذیرفت"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "دوربینی یافت نشد."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "کدخوان"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "دوربین بعدی"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#. A size of paper (11 × 17 inches)
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#. A paper size
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "پاکت شمارهٔ ۱۰"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "«{part}» شمارهٔ صفحه یا بازه‌ای از صفحه‌ها نیست"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "فقط {count} صفحه وجود دارد"
+msgstr[1] "فقط {count} صفحه وجود دارد"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "این بازه صفحه‌های بیش از حد زیادی دارد"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "این بازه صفحه‌ای ندارد"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "قرمز"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "سبز"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "آبی"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "فام"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "اشباع رنگ"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "روشنایی"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "فیروزه‌ای"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "سرخابی"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "زرد"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "سیاه"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "ماتی"
+
+#~ msgid "Note"
+#~ msgstr "یادداشت"
+
+#~ msgid "Gray"
+#~ msgstr "خاکستری"
+
+#~ msgid "Orientation"
+#~ msgstr "جهت"
+
+#~ msgid "Basic"
+#~ msgstr "پایه"
+
+#~ msgid "Number"
+#~ msgstr "عدد"

@@ -1,0 +1,808 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "場所を追加…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "ストレージを提供…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "バックアップキーを保存…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "パスワードを選択…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "バックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "今すぐバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "1日間一時停止"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "場所を取り除く…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "履歴"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "ファイルを表示"
+
+#. Goes to the backup before this one
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "前へ"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "後へ"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "復元"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "復元先を選択…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "すべてのファイルを復元…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "バックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "場所を追加"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "バックアップ済みのファイル"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "ほかの人のバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "場所を取り除く"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "バックアップ中… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "バックアップ中…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "バックアップに失敗しました"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "バックアップなし"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "バックアップサービスが動作していません"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "強制的にバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "バックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "以前の状態のファイルを表示し、復元できます。"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "以前のバージョン"
+
+#. There has been no backup yet
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "まだありません"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "前回のバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "{time}まで一時停止中"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "手動で開始したときのみ"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "できるだけ早く"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "次回のバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "最も古いバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "自分のファイル"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "空き{free} / {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "空き"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "自分のデバイスでバックアップを開けます。キーでも開けます。"
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "バックアップを開けるのは、このコンピューターだけです。紛失した場合はキーが必要です。"
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "バックアップキー"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "ほかのユーザーまたはプログラムがアクセスを許可していません。"
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "バックアップされなかったファイル"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "このコンピューターではなく、保管先で削除されました。"
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "なくなったバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "誰かの確認が必要"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "すぐに許可"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "1日後に許可"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "3日後に許可"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "7日後に許可"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "14日後に許可"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "アカウントの復旧後"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "すべてのデバイスを紛失した場合、アカウントを復旧した新しいデバイスでこれらのバックアップを復元できます。"
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "「{device}」がこれらのバックアップの読み取りを求めています"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "このデバイスでアカウントが復旧されました。"
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "このコンピューターをバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "ファイルの暗号化されたコピーの保管先を選択してください。その後は自動で行われます。"
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "設定中…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "ディスク"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "空き{free} / {total}"
+
+#. A button that chooses this disk or device for backups
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "使用"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "このコンピューターに内蔵されていないディスクのほうが安全です。"
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "ほかのフォルダー"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "オフライン"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "空き領域が足りません"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "空き{size}"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "確認中…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}、{state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "バージョン0.17以降をインストールしてください。"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "デバイスへのバックアップには、新しいバージョンのresticが必要です"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "ほかのコンピューターから復元"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "ディスクまたはフォルダー"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "不明なコンピューター"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "「{device}」上、{size}、{time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "保管先でバックアップの復元をリクエストできます。"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "保管先でバックアップの復元をリクエストできます。{count}日かかります。"
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "{time}から利用可能"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "自分のデバイスの1つがこれを拒否しました。"
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "先に、保管先で誰かがこのコンピューターを確認する必要があります。"
+
+#: apps/backup/src/draw.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "依頼"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{count}個のファイル、{size}"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "計算中…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "バックアップの対象"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "ホームフォルダー"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "別のディスク上のフォルダーなど"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "ほかのフォルダー"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "追加でバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "キャッシュ、ゴミ箱、もう一度ダウンロードやビルドができるものはバックアップされません。"
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "バックアップの対象外"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "除外…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "ほかのデバイスや信頼する人が、このコンピューターにバックアップを保管できます。バックアップは暗号化されているため、中身を読むことはできません。"
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "ほかの人用のストレージ"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "「{name}」は接続されていません。"
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size}使用中"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "サイズを変更…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "提供を停止…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "バックアップなし"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "不明なデバイス"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}、最終接続：{time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "削除された項目を復元…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "以前のバージョンを探しています…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "このフォルダーのほかのバージョンはありません"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} / {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "「{name}」にバックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "バックアップ"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "自分で決める"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "強力なパスワードが作成されます。"
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "このコンピューターを紛失した場合、このパスワードでバックアップを開けます。別の場所に保管し、誰にも見せないでください。"
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "QRコード"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "バックアップキー"
+
+#. Label: the person who may store backups here
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "相手"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "上限"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "このコンピューター"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name}（空き{size}）"
+
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr "保存先ディスク"
+
+#. The verb: the button that lets others store backups here
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "提供"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "ストレージを提供"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "パスワード："
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "下のコードにのみ含まれます"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "コンピューターを紛失した場合、このページでバックアップを開けます。"
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "新しいコンピューターで「バックアップ」を開いて「場所を追加」を選択し、バックアップのあるディスクまたはデバイスを選択してください。その後、このパスワードを入力するか、コードを読み取ってください。"
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "このページとバックアップを持っている人は誰でもファイルを読めます。安全な場所に保管してください。"
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "自分のデバイス"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "バックアップサービスが応答していません。"
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "パスワードが正しくありません"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "このバックアップにはパスワードがあります"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "もう一方のコンピューターのバックアップキーに記載されたパスワードを入力してください。"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "バックアップを開けません"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "バックアップを設定できません"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "ファイルを復元できません"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "バックアップキーを表示できません"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "今後設定するすべてのバックアップに使用されます。これがないと誰もバックアップを開けないため、安全な場所に保管してください。"
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "パスワードを設定しました"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "このパスワードは使えません"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "デバイスはオフラインです。"
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "これはデバイス本体でのみ変更できます。"
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "もう一方のデバイスのBYO/OSのバージョンが古いです。"
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "デバイス接続サービスが動作していません。"
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "問題が発生しました。もう一度試してください。"
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "{count}個のファイルは復元の必要がありませんでした。"
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "同じ名前の別のファイルがあるため、{count}個のファイルに別の名前が付けられました。"
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "復元した設定を使うには、ログアウトしてからもう一度ログインしてください。"
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "{count}個のファイルを復元できませんでした。"
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "{count}個のファイルを復元しました"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "サイズを変更できません"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "1 GB以上の整数を入力してください。"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "バックアップ用のフォルダーを選択"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "バックアップのあるディスクまたはフォルダーを選択"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "フォルダーを除外"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "除外"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "フォルダーを追加"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "復元先"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "このフォルダーは使えません"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "このコンピューターのフォルダーを選択してください。"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "アカウントの復旧後の動作を変更できません"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "バックアップキーを保存"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "バックアップキーを印刷できません"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "バックアップキーを保存できません"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size}が使用されています。新しいサイズをGB単位で入力してください。"
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "「{name}」用のサイズを変更"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "サイズ（GB）"
+
+#. The verb, on a button
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "変更"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "自分のデバイスのバックアップの保管を停止しますか？"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "「{name}」へのストレージの提供を停止しますか？"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "このコンピューターにある相手のバックアップがすべて完全に削除されます。"
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "バックアップを削除"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "「{name}」の削除されたバックアップを復元しますか？"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "{time}以降に削除された{count}項目が元に戻ります。使用容量は増えますが、問題はありません。"
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "「{name}」のバックアップを削除しますか？"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "完全に削除されます。デバイスは新しいバックアップを最初から作成できます。"
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "通常は強力なパスワードが自動的に作成されます。自分で選択したパスワードを忘れると、誰もバックアップを開けません。12文字以上にしてください。"
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "バックアップのパスワードを選択"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "選択"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "「{name}」を取り除きますか？"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "何も削除されません。後でもう一度追加できます。"
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "ここへのバックアップは行われなくなります。すでにあるバックアップは削除されませんが、開くにはそのパスワードが必要です。"
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "「{name}」からすべてのファイルを復元しますか？"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "最新のバックアップがホームフォルダーにコピーされます。今あるファイルは残りますが、設定はバックアップのものに置き換えられます。"
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "バックアップをリクエストできません"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "拒否できません"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "ファイルを開けません"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "自動的にバックアップ"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "バッテリーでの動作中もバックアップ"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "残量が50%を超えている間"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "料金がかかる可能性のあるネットワークを使用"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "アップロード速度"
+
+#. How fast backups may be uploaded
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "無制限"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/秒"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/秒"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/秒"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/秒"
+
+#~ msgid "Ask"
+#~ msgstr "リクエスト"

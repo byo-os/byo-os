@@ -1,0 +1,1118 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "रिपोर्ट सेव करें…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "नाम, पते और सीरियल नंबर के साथ रिपोर्ट सेव करें…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "सेक्शन कॉपी करें"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "पिछला सेक्शन"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "अगला सेक्शन"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "डिवाइस जानकारी"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "खोज के नतीजे"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} नतीजा"
+msgstr[1] "{count} नतीजे"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "सेक्शन"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "जानकारी इकट्ठा की जा रही है…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "कोई जानकारी उपलब्ध नहीं"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "यह कंप्यूटर"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "सहायक सॉफ़्टवेयर"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "वर्चुअल मशीन"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "लैपटॉप"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "टैबलेट"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "ऑल-इन-वन"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "सर्वर"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "डेस्कटॉप कंप्यूटर"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "सिंगल-बोर्ड कंप्यूटर"
+
+#. The model of a computer or a part, such as a product name
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "मॉडल"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "प्रोसेसर"
+
+#. The graphics card of the computer
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "ग्राफ़िक्स"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "मदरबोर्ड"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "फ़र्मवेयर"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "सीरियल नंबर"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "सिस्टम"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "ऑपरेटिंग सिस्टम"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "कर्नेल"
+
+#. How long the computer has been running since it was started
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "कब से चालू"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "फ़ैमिली {family}, मॉडल {model}, स्टेपिंग {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "निर्माता"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "आर्किटेक्चर"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "माइक्रोकोड"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "प्रोसेसर"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "कोर"
+
+#. How many things a processor can do at once
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "थ्रेड"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "अधिकतम फ़्रीक्वेंसी"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "न्यूनतम फ़्रीक्वेंसी"
+
+#. What decides how fast the processor runs (Linux cpufreq)
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "गवर्नर"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "सुविधाएँ"
+
+#. What a processor can do
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "सपोर्ट किया जाता है"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} डेटा"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} इंस्ट्रक्शन"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "कैश"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "कैश की गई फ़ाइलें"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "लिखे जाने की प्रतीक्षा में"
+
+#. Memory that several programs use together
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "साझा"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "memory"
+msgid "Installed"
+msgstr "इंस्टॉल की गई"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "मॉड्यूल {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "गति"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "पार्ट नंबर"
+
+#. Software for hardware, not a person
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "ड्राइवर"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "ड्राइवर संस्करण"
+
+#. The share that is used, in percent
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgctxt "usage"
+msgid "In use"
+msgstr "उपयोग"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "उपयोग में मेमोरी"
+
+#. What connects the hardware in a computer
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "बस"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "बिल्ट-इन डिस्प्ले"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} इंच ({width} × {height} से॰मी॰)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "मूल रिज़ॉल्यूशन"
+
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "निर्माण"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "इससे कनेक्टेड"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "सिस्टम"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "होम फ़ोल्डर"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "बूट"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "मेमोरी कार्ड"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "ऑप्टिकल ड्राइव"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "वर्चुअल डिस्क"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "हटाने योग्य डिस्क"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "हार्ड डिस्क"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "पार्टीशन {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "ईथरनेट"
+
+#. A kind of network connection
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "ब्रिज"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN या वर्चुअल मशीन"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "वर्चुअल"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "पते"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "राउटर"
+
+#. How strong the Wi-Fi signal is
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "सिग्नल"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "प्राप्त"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "भेजा गया"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "MAC पता"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "DNS सर्वर"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "अडैप्टर {name}"
+
+#. A network interface, such as eth0
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "इंटरफ़ेस"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "चिप"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "अज्ञात डिवाइस"
+
+#. Electrical power, such as in watts
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "पावर"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "USB संस्करण"
+
+#. Where a USB device is plugged in
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "पोर्ट"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "कार्ड निर्माता"
+
+#: apps/device-info/src/linux.rs
+msgctxt "connection"
+msgid "Link"
+msgstr "कनेक्शन"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "ट्रैकपैड"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "टचस्क्रीन"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "गेम कंट्रोलर"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "माउस"
+
+#. An input device with a few buttons, such as the power button
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "बटन"
+
+#. How a device is connected
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "बिल्ट-इन"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "बिल्ट-इन (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "बिल्ट-इन (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "कनेक्शन"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "पावर सप्लाई ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "प्लग इन है, चार्ज नहीं हो रही"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "चार्ज हो रही है"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "डिस्चार्ज हो रही है"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "पूरी चार्ज"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "बैटरी ({name})"
+
+#. How full a battery is
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "स्तर"
+
+#. Whether a disk works as it should
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "हालत"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "पूरे चार्ज की क्षमता"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "साइकल की संख्या"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "वोल्टेज"
+
+#. The chemistry of a battery, such as lithium-ion
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "तकनीक"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "तापमान {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} rpm"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "पंखा {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "पावर {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "वोल्टेज {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "करंट {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "तापमान"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "कर्नेल बिल्ड"
+
+#. How many software packages are installed
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "पैकेज"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "प्रोसेसर ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "ग्राफ़िक्स ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "डिस्क ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "मदरबोर्ड ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} बाइट"
+msgstr[1] "{count} बाइट"
+
+#. How busy the processor is
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "गतिविधि"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "औसत लोड (1, 5, 15 मि॰)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "कोर का उपयोग"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "कोर {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "उपयोग"
+
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "उपयोग में"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "उपलब्ध"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "उपयोग में स्वैप"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "हटाने योग्य, सिर्फ़ पढ़ने के लिए"
+
+#. About a disk, such as a USB stick
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "हटाने योग्य"
+
+#. About a disk
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "सिर्फ़ पढ़ने के लिए"
+
+#: apps/device-info/src/live.rs
+msgctxt "file system"
+msgid "Format"
+msgstr "फ़ॉर्मैट"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "माउंट पॉइंट"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "मॉडल पहचान"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "मॉडल नंबर"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "हार्डवेयर UUID"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "परफ़ॉर्मेंस"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "एफ़िशिएंसी"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "स्तर {number}"
+
+#. How fast the processor runs
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "फ़्रीक्वेंसी"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "{name} कोर"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 इंस्ट्रक्शन"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 डेटा"
+
+#. A memory module
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "मॉड्यूल"
+
+#. Apple’s software for graphics. Don’t translate it
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "चालू, मुख्य डिस्प्ले"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "रिज़ॉल्यूशन"
+
+#. A label before the size that everything looks like, such as 1440 × 900
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "इस पर स्केल किया गया"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "डिस्क"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "आंतरिक"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "बाहरी"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "स्थान"
+
+#. The channel of a Wi-Fi network
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "चैनल"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "सिग्नल और नॉइज़"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "सुरक्षा"
+
+#. The Bluetooth hardware of the computer
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "अडैप्टर"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "चिप"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "बायाँ {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "दायाँ {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "केस {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "आउटपुट और इनपुट"
+
+#. For sound, such as loudspeakers
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "आउटपुट"
+
+#. For sound, such as a microphone
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "इनपुट"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "इनके लिए डिफ़ॉल्ट"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "आउटपुट चैनल"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "इनपुट चैनल"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "सैंपल रेट"
+
+#. Where a card is plugged in
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "स्लॉट"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "लिंक की गति"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "लिंक की चौड़ाई"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "माउस या ट्रैकपैड"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "टच या पेन"
+
+#. How worn the battery is
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "हालत"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "पावर सप्लाई"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "स्टार्टअप डिस्क"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "System Integrity Protection"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "यूज़र"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} बाक़ी"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "इस कंप्यूटर की जानकारी इकट्ठा की जा रही है"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "रिपोर्ट सेव करें"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "रिपोर्ट सेव नहीं की जा सकी"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "सारांश"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "डिस्प्ले"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "इनपुट डिवाइस"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "सेंसर"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "सॉफ़्टवेयर"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{total} में से {used}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} दिन"
+msgstr[1] "{count} दिन"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} घंटा"
+msgstr[1] "{count} घंटे"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} मिनट"
+msgstr[1] "{count} मिनट"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "एक मिनट से कम"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "डिवाइस जानकारी, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "संस्करण {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (सुझाया गया)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "स्केल"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "म्यूट किया गया"
+
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "उपयोग में"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Wi-Fi कनेक्शन"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "ईथरनेट कनेक्शन"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "VPN कनेक्शन"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "{name} कनेक्शन"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "सिग्नल की ताक़त"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "एन्क्रिप्ट किया गया"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "मौजूदा स्थिति"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "पूरी चार्ज होने में समय"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "बाक़ी समय"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "कम पावर"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "संतुलित"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "हाई परफ़ॉर्मेंस"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "पावर प्रोफ़ाइल"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "डेस्कटॉप के कॉम्पोनेंट"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "जवाब नहीं दे रहा"
+
+#. The state of a program
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "चल रहा है"
+
+#~ msgid "Installed"
+#~ msgstr "इंस्टॉल है"
+
+#~ msgid "Link"
+#~ msgstr "लिंक"
+
+#~ msgid "Received"
+#~ msgstr "प्राप्त"
+
+#~ msgid "Sent"
+#~ msgstr "भेजा गया"
+
+#~ msgid "Format"
+#~ msgstr "फ़ॉर्मैट"

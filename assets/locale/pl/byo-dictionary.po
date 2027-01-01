@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "Tezaurus: {language}"
+
+#: services/dictionary/src/main.rs
+#: services/dictionary/src/panel.rs
+msgid "Dictionary"
+msgstr "Słownik"
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary doesn’t exist."
+msgstr "Słownik nie istnieje."
+
+#: services/dictionary/src/main.rs
+msgid "This dictionary was installed by your system’s package manager."
+msgstr "Ten słownik zainstalował menedżer pakietów systemu."
+
+#: services/dictionary/src/main.rs
+msgid "The dictionary couldn’t be removed: {error}"
+msgstr "Nie udało się usunąć słownika: {error}"
+
+#: services/dictionary/src/panel.rs
+msgid "No dictionaries installed"
+msgstr "Brak zainstalowanych słowników"
+
+#: services/dictionary/src/panel.rs
+msgid "Get Dictionaries"
+msgstr "Pobierz słowniki"
+
+#: services/dictionary/src/panel.rs
+msgid "Open in Dictionary"
+msgstr "Otwórz w Słowniku"
+
+#: services/dictionary/src/panel.rs
+msgid "No results for “{text}”"
+msgstr "Brak wyników dla „{text}”"

@@ -6,15 +6,17 @@
 
 use byo::Prop;
 use byo_kit::dialog::{Actions, Dialog};
+use byo_kit::formats;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
 use byo_kit::wallpaper::Fit;
+use byo_kit::{tr, tr_later, tr_now, trn};
 
 use crate::devices;
 use crate::looks::{self, MADE, Made};
 use crate::mini::{self, Back, Source};
-use crate::parts::{card, label, plain_row, select_as_wide};
+use crate::parts::{card, label, later, plain_row, select_as_wide};
 use crate::settings::Settings;
 use crate::themes::STANDARD;
 
@@ -22,96 +24,101 @@ use crate::themes::STANDARD;
 static DESKTOP: [Made; 11] = [
     (
         ICONS,
-        "App and file icons",
-        &[("Nudge", "Nudge"), ("NudgeFlat", "Nudge Flat")],
+        tr_later!("App and file icons"),
+        &[("Nudge", "Nudge"), ("NudgeFlat", tr_later!("Nudge Flat"))],
     ),
     (
         ICON_SHAPE,
-        "App icon shape",
+        tr_later!("App icon shape"),
         &[
-            ("none", "Original"),
-            ("rounded", "Rounded"),
-            ("squircle", "Squircle"),
-            ("circle", "Circle"),
+            // Translators: App icons keep the shape that they have
+            ("none", tr_later!("Original")),
+            ("rounded", tr_later!("Rounded")),
+            ("squircle", tr_later!("Squircle")),
+            // Translators: The shape of app icons
+            ("circle", tr_later!("Circle")),
         ],
     ),
     (
         ICON_SHADING,
-        "App icon shading",
-        &[("on", "On"), ("off", "Off")],
+        tr_later!("App icon shading"),
+        &[("on", tr_later!("On")), ("off", tr_later!("Off"))],
     ),
     (
         SYMBOLS,
-        "Toolbar icons",
+        tr_later!("Toolbar icons"),
         &[
             ("Nudge", "Nudge"),
-            ("NudgeFlat", "Nudge Flat"),
-            ("NudgeMonochrome", "Nudge Monochrome"),
+            ("NudgeFlat", tr_later!("Nudge Flat")),
+            ("NudgeMonochrome", tr_later!("Nudge Monochrome")),
         ],
     ),
     (
         DOCK_LOOK,
-        "Dock style",
+        tr_later!("Dock style"),
         &[
-            ("dock", "Dock"),
-            ("taskbar", "Taskbar"),
-            ("icons", "Icons on desktop"),
+            ("dock", tr_later!("Dock")),
+            ("taskbar", tr_later!("Taskbar")),
+            ("icons", tr_later!("Icons on desktop")),
         ],
     ),
     (
         LAUNCHER_LOOK,
-        "Style of All Apps",
+        tr_later!("Style of All Apps"),
         &[
-            ("menu", "Menu"),
-            ("list", "List"),
-            ("two-columns", "Two columns"),
-            ("full-screen", "Full screen"),
+            ("menu", tr_later!("Menu")),
+            ("list", tr_later!("List")),
+            ("two-columns", tr_later!("Two columns")),
+            ("full-screen", tr_later!("Full screen")),
         ],
     ),
     (
         DOCK_SIDE,
-        "Dock position",
+        tr_later!("Dock position"),
         &[
-            ("bottom", "Bottom"),
-            ("left", "Left"),
-            ("right", "Right"),
-            ("top", "Top"),
+            ("bottom", tr_later!("Bottom")),
+            ("left", tr_later!("Left")),
+            ("right", tr_later!("Right")),
+            ("top", tr_later!("Top")),
         ],
     ),
     (
         MENU_BAR,
-        "App menus",
+        tr_later!("App menus"),
         &[
-            ("global", "Top of screen"),
-            ("window", "In windows"),
-            ("vertical", "Floating"),
+            ("global", tr_later!("Top of screen")),
+            // Translators: Where the menu bar of apps is
+            ("window", tr_later!("In windows")),
+            ("vertical", tr_later!("menu", "Floating")),
         ],
     ),
     (
         MENU_BAR_STYLE,
-        "App menu style",
+        tr_later!("App menu style"),
         &[
-            ("titles", "Titles"),
-            ("button", "Button"),
-            ("auto", "Automatic"),
+            // Translators: The menus of an app are shown as a row of titles, not as one button
+            ("titles", tr_later!("Titles")),
+            // Translators: The menus of an app are behind one button
+            ("button", tr_later!("Button")),
+            ("auto", tr_later!("Automatic")),
         ],
     ),
     (
         PANEL_LOOK,
-        "Clock and menu bar icons",
+        tr_later!("Clock and menu bar icons"),
         &[
-            ("bar", "In the menu bar"),
-            ("corner", "In the corner"),
-            ("taskbar", "In the taskbar"),
+            ("bar", tr_later!("In the menu bar")),
+            ("corner", tr_later!("In the corner")),
+            ("taskbar", tr_later!("In the taskbar")),
         ],
     ),
     (
         DESKTOP_LOOK,
-        "Desktop background",
+        tr_later!("Desktop background"),
         &[
-            ("picture", "Default wallpaper"),
-            ("plain", "Color"),
-            ("own", "Wallpaper of the theme"),
+            ("picture", tr_later!("Default wallpaper")),
+            ("plain", tr_later!("Color")),
+            ("own", tr_later!("Wallpaper of the theme")),
         ],
     ),
 ];
@@ -119,35 +126,39 @@ static DESKTOP: [Made; 11] = [
 static WINDOWS: [Made; 4] = [
     (
         APP_ACCENTS,
-        "App accent colors",
-        &[("off", "Same for all"), ("multicolor", "Different")],
+        tr_later!("App accent colors"),
+        &[
+            ("off", tr_later!("Same for all")),
+            // Translators: Each app has another accent color
+            ("multicolor", tr_later!("Different")),
+        ],
     ),
-    (BUTTONS, "Button position", &SIDES),
+    (BUTTONS, tr_later!("Button position"), &SIDES),
     (
         "sheet-look",
-        "Dialogs",
+        tr_later!("Dialogs"),
         &[
-            ("sheet", "Attached to window"),
-            ("window", "Separate window"),
-            ("box", "Middle of screen"),
+            ("sheet", tr_later!("Attached to window")),
+            ("window", tr_later!("Separate window")),
+            ("box", tr_later!("Middle of screen")),
         ],
     ),
     (
         "scroll-bar-side",
-        "Scroll bar position",
-        &[("right", "Right"), ("left", "Left")],
+        tr_later!("Scroll bar position"),
+        &[("right", tr_later!("Right")), ("left", tr_later!("Left"))],
     ),
 ];
 
 /// Where the buttons of windows can be
 pub const SIDES: [(&str, &str); 7] = [
-    ("left", "Left"),
-    ("right", "Right"),
-    ("split", "Both sides"),
-    ("split-minimize", "Minimize, close"),
-    ("split-zoom", "Close, maximize"),
-    ("menu", "Menu button"),
-    ("menu-only", "Menu only"),
+    ("left", tr_later!("Left")),
+    ("right", tr_later!("Right")),
+    ("split", tr_later!("Both sides")),
+    ("split-minimize", tr_later!("Minimize, close")),
+    ("split-zoom", tr_later!("Close, maximize")),
+    ("menu", tr_later!("Menu button")),
+    ("menu-only", tr_later!("Menu only")),
 ];
 
 pub const BUTTONS: &str = "window-buttons";
@@ -203,22 +214,22 @@ struct Group {
 static GROUPS: [Group; 5] = [
     Group {
         id: "icons",
-        title: "Colors and Icons",
+        title: tr_later!("Colors and Icons"),
         keys: &[APP_ACCENTS, ICONS, ICON_SHAPE, ICON_SHADING, SYMBOLS],
     },
     Group {
         id: "desktop",
-        title: "Desktop and Dock",
+        title: tr_later!("Desktop and Dock"),
         keys: &[DESKTOP_LOOK, DOCK_LOOK, DOCK_SIDE, LAUNCHER_LOOK],
     },
     Group {
         id: "menus",
-        title: "Menus",
+        title: tr_later!("Menus"),
         keys: &[MENU_BAR, MENU_BAR_STYLE, PANEL_LOOK],
     },
     Group {
         id: "windows",
-        title: "Windows",
+        title: tr_later!("Windows"),
         keys: &[
             BUTTONS,
             "titlebars",
@@ -231,7 +242,7 @@ static GROUPS: [Group; 5] = [
     },
     Group {
         id: "scrolling",
-        title: "Scrolling",
+        title: tr_later!("Scrolling"),
         keys: &["scroll-bars", "scroll-bar-side", "overscroll"],
     },
 ];
@@ -263,7 +274,7 @@ impl Scene<'_> {
 }
 
 fn name(theme: Theme<'_>) -> &str {
-    theme.map_or(STANDARD, |t| get(t, "name").unwrap_or_default())
+    theme.map_or(tr_now!(STANDARD), |t| get(t, "name").unwrap_or_default())
 }
 
 /// Whether nobody has chosen one color for everything
@@ -557,7 +568,8 @@ impl Matching {
         }
         self.stage = Stage::Asking;
         self.sources.clear();
-        let title = format!("Match other settings to “{}”?", name(theme));
+        // Translators: {theme} is the name of a theme.
+        let title = tr!("Match other settings to “{theme}”?", theme = name(theme));
         // Like an `alert`, which can't have pictures.
         let window = [
             val("title", title.as_str()),
@@ -583,9 +595,9 @@ impl Matching {
                 val("events", "resize"),
             ];
             let actions = Actions::new()
-                .also("match-ask-customize", "Customize…")
-                .cancel("match-ask-keep", KEEP)
-                .confirm("match-ask-match", MATCH);
+                .also("match-ask-customize", tr!("Customize…"))
+                .cancel("match-ask-keep", tr_now!(KEEP))
+                .confirm("match-ask-match", tr_now!(MATCH));
             let dialog = Dialog::new("match-ask-dialog", "", actions);
             let dialog = dialog.fills().question();
             let inside = |page: &mut Page| {
@@ -635,7 +647,8 @@ impl Matching {
             ..Heights::default()
         };
         let width = (width - 24.0).clamp(300.0, SIZE.0);
-        let title = format!("Match Settings to “{}”", name(theme));
+        // Translators: {theme} is the name of a theme.
+        let title = tr!("Match Settings to “{theme}”", theme = name(theme));
         let window = [
             val("title", title.as_str()),
             val("app-id", crate::APP),
@@ -655,8 +668,8 @@ impl Matching {
                 flag("autofocus"),
             ];
             let actions = Actions::new()
-                .extra("match-all", "Match All")
-                .confirm("match-done", "Done")
+                .extra("match-all", tr!("Match All"))
+                .confirm("match-done", tr!("Done"))
                 .all_with(&val("size", "sm"));
             let dialog = Dialog::new("match-dialog", &title, actions).fills();
             let inside = |page: &mut Page| {
@@ -858,8 +871,8 @@ fn answer<'a>((kind, id): (&str, &'a str), props: &[Prop]) -> Option<&'a str> {
     }
 }
 
-const KEEP: &str = "Keep Current Settings";
-const MATCH: &str = "Match Theme";
+const KEEP: &str = tr_later!("Keep Current Settings");
+const MATCH: &str = tr_later!("Match Theme");
 
 /// What the desktop is like with either answer. They can be pressed, too.
 fn pictures(theme: Theme, settings: &Settings, scene: &Scene, page: &mut Page) -> Vec<Source> {
@@ -885,7 +898,7 @@ fn pictures(theme: Theme, settings: &Settings, scene: &Scene, page: &mut Page) -
                 let is_light = scene.is_light;
                 let source = Source::new(&desktop, theme, value, &back, is_light, scene.out);
                 all.push(source);
-                page.text(&format!("{id}-label"), label, "text-xs text-fg");
+                page.text(&format!("{id}-label"), tr_now!(label), "text-xs text-fg");
             });
         }
     });
@@ -896,14 +909,24 @@ fn pictures(theme: Theme, settings: &Settings, scene: &Scene, page: &mut Page) -
 fn describe(different: &[&'static str]) -> String {
     let labels = all().filter(|(key, ..)| different.contains(key));
     // In the middle of a sentence
-    let labels: Vec<String> = labels.map(|(_, label, _)| in_sentence(label)).collect();
-    let text = match labels.as_slice() {
-        [a, b] => format!("{a} and {b}"),
-        [a, b, c] => format!("{a}, {b} and {c}"),
-        [a, b, rest @ ..] => format!("{a}, {b} and {} others", rest.len()),
-        _ => labels.concat(),
-    };
-    format!("This theme recommends different settings for {text}.")
+    let labels: Vec<String> = labels
+        .map(|(_, label, _)| in_sentence(tr_now!(label)))
+        .collect();
+    match labels.as_slice() {
+        [a, b, _, rest @ ..] if !rest.is_empty() => trn!(
+            // Translators: {a} and {b} are names of settings, such as “dock” and “icons”.
+            "This theme recommends different settings for {a}, {b} and {count} other.",
+            "This theme recommends different settings for {a}, {b} and {count} others.",
+            rest.len() + 1,
+            a,
+            b
+        ),
+        all => tr!(
+            // Translators: {settings} are names of some settings, such as “dock and icons”.
+            "This theme recommends different settings for {settings}.",
+            settings = formats::list(all)
+        ),
+    }
 }
 
 /// How much of a group is as the theme recommends. What was so from the beginning doesn't count, as nobody has to
@@ -948,11 +971,11 @@ fn draw_group(group: &Group, keys: &[&str], state: State, is_open: bool, page: &
     let labels = keys
         .iter()
         .filter_map(|key| all().find(|(k, ..)| k == key))
-        .map(|(_, label, _)| *label);
+        .map(|(_, label, _)| tr_now!(label));
     let class = "relative flex-1 min-w-0 flex-row items-center";
     page.view(&format!("match-head-{id}"), class, |page| {
         // It is below the text, which lets everything through.
-        let class = "absolute -left-2 right-0 inset-y-0 w-auto h-auto";
+        let class = "absolute -start-2 end-0 inset-y-0 w-auto h-auto";
         let props = [
             val("aria-label", group.title),
             val("variant", "row"),
@@ -967,7 +990,7 @@ fn draw_group(group: &Group, keys: &[&str], state: State, is_open: bool, page: &
             });
             label(
                 &format!("match-head-{id}"),
-                group.title,
+                tr_now!(group.title),
                 &listed(labels),
                 page,
             );
@@ -979,7 +1002,7 @@ fn draw_group(group: &Group, keys: &[&str], state: State, is_open: bool, page: &
         State::None => "false",
     };
     let mut props = vec![
-        val("label", "Match theme"),
+        val("label", tr!("Match theme")),
         val("checked", checked),
         val("events", "change"),
         val("class", "shrink-0"),
@@ -998,8 +1021,13 @@ fn listed<'a>(labels: impl Iterator<Item = &'a str>) -> String {
 }
 
 fn in_sentence(label: &str) -> String {
-    let (first, rest) = label.split_at(1);
-    first.to_lowercase() + rest
+    // German has capitals in the middle, too.
+    if byo_kit::localized::code().starts_with("de") {
+        return label.to_owned();
+    }
+    let mut letters = label.chars();
+    let first = letters.next().map(|c| c.to_lowercase().to_string());
+    first.unwrap_or_default() + letters.as_str()
 }
 
 fn draw_row(
@@ -1013,7 +1041,7 @@ fn draw_row(
     let wanted = recommended(key, theme);
     let word = |value: &str| {
         let found = values(key).iter().find(|(v, _)| *v == value);
-        found.map_or("", |(_, label)| *label)
+        found.map_or("", |(_, label)| tr_now!(label))
     };
     let options = values(key).iter().filter(|(value, _)| {
         // The dock itself can't be there.
@@ -1021,15 +1049,18 @@ fn draw_row(
         let is_possible = *key != DOCK_SIDE || *value != "top" || !is_dock;
         *value == now || (is_possible && can_have(key, value, theme))
     });
-    let options: Vec<String> = options.map(|(v, label)| format!("{v}={label}")).collect();
+    let options: Vec<_> = options.copied().collect();
     // Below the title of the group
-    let mut props = vec![val("label", *label), val("class", "pl-6")];
+    let mut props = vec![val("label", tr_now!(label)), val("class", "ps-6")];
     if now != wanted {
-        props.push(val("note", format!("Recommended: {}", word(wanted))));
+        props.push(val(
+            "note",
+            tr!("Recommended: {value}", value = word(wanted)),
+        ));
     }
     page.put_with("form-row", id, &props, |page| {
         let id = format!("match-set-{key}");
-        select_as_wide(&id, &options.join("\n"), now, "w-[180px]", page);
+        select_as_wide(&id, &later(&options), now, "w-[180px]", page);
     });
 }
 

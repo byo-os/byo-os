@@ -1,0 +1,273 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "เพิ่มคอมพิวเตอร์…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "เรียกใช้คำสั่ง…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "เอาคอมพิวเตอร์ออก…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "คอมพิวเตอร์"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "รีเฟรชแอป"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "ติดตั้งตัวช่วย…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "ใช้อุปกรณ์ที่เชื่อมโยงในเทอร์มินัล"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "แอประยะไกล"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "เพิ่มคอมพิวเตอร์"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "เรียกใช้คำสั่ง"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "ไม่ตอบสนอง"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "กำลังเชื่อมต่อใหม่…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "การเชื่อมต่อขาดหาย"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "เชื่อมต่อไม่ได้"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "บริการแอประยะไกลไม่ได้ทำงานอยู่"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "ไม่มีคอมพิวเตอร์"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "เพิ่มคอมพิวเตอร์เพื่อใช้แอปและไฟล์ผ่าน SSH"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "ไม่มีแอป"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "แสดงเฉพาะแอปที่ใช้กับ BYO/OS ได้"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "อุปกรณ์ที่เชื่อมโยง"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} มิลลิวินาที"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "เชื่อมต่อใหม่"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "กำลังติดตั้งตัวช่วย…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "ไม่ได้ติดตั้งตัวช่วยบนคอมพิวเตอร์เครื่องนี้"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "ตัวช่วยบนคอมพิวเตอร์เครื่องนี้เป็นคนละเวอร์ชัน"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "อัปเดต…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "ตัวช่วยจะแสดงรายการแอปที่นั่น และให้แอปทำงานต่อไปขณะที่การเชื่อมต่อขาดหาย"
+
+#. A small program that runs on the other computer
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "ตัวช่วย"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "แอปที่เปิดอยู่"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "กำลังเปิด…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "การเชื่อมต่อขาดหาย แอปยังทำงานอยู่บนคอมพิวเตอร์อีกเครื่อง"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "ไม่ได้ทำงานแล้ว"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "เปิดอีกครั้ง"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "มีแอปอื่นอีก {count} แอปที่ใช้กับ BYO/OS ไม่ได้"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "แอป"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "เอาออกจากตัวเปิดแอป"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "เพิ่มในตัวเปิดแอป"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "ไม่บังคับ"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "พอร์ต"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "อุปกรณ์ของผู้อื่น"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "การติดตั้งตัวช่วย"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "ไม่มีการเชื่อมต่อกับคอมพิวเตอร์เครื่องนี้"
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "ไม่มีรายการนี้แล้ว"
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "ไม่มีแอปที่เปิดรายการนี้ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "บริการแอประยะไกลไม่ตอบสนอง"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "เปลี่ยนแปลงตัวเปิดแอปไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "ติดตั้งตัวช่วยบน “{name}” ไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "เอาคอมพิวเตอร์เครื่องนี้ออกไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "เรียกใช้คำสั่งไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "เปลี่ยนการกำหนดค่า SSH ของคุณไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "เลิกเชื่อมต่อไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "รีเฟรชรายการไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "แสดงไฟล์ไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "เรียกใช้คำสั่งบน “{name}”"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "คำสั่งต้องเป็นแอปที่ใช้กับ BYO/OS ได้ แอปจะออกเมื่อการเชื่อมต่อขาดหาย"
+
+#. A button that starts a program
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "เรียกใช้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "เอา “{name}” ออกหรือไม่"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "แอปของคอมพิวเตอร์นี้จะถูกเอาออกจากตัวเปิดแอปและ Dock ของคอมพิวเตอร์เครื่องนี้ด้วย ไม่มีสิ่งใดเปลี่ยนแปลงบนคอมพิวเตอร์อีกเครื่อง"
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "ติดตั้งตัวช่วยบน “{name}” หรือไม่"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "ระบบจะคัดลอก byo-remote-helper ไปที่ ~/.local/bin บนคอมพิวเตอร์เครื่องนั้น ตัวช่วยจะแสดงรายการแอปที่นั่น และให้แอปทำงานต่อไปขณะที่การเชื่อมต่อขาดหาย หากยังไม่มีตัวช่วยสำหรับระบบนั้น จะสร้างขึ้นก่อน"
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "ระบบจะเพิ่มหนึ่งบรรทัดใน ~/.ssh/config เพื่อให้คำสั่ง เช่น “ssh laptop” ใช้ได้ในทุกเทอร์มินัล อุปกรณ์จะรวมอยู่ด้วยหลังจากที่คุณเชื่อมต่อจากที่นี่แล้ว"
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "ใช้อุปกรณ์ที่เชื่อมโยงในเทอร์มินัลหรือไม่"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "หยุดไม่ได้"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "เปิดแอปไม่ได้"

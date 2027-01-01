@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "{site} sitesinin kameranızı kullanmasına izin verilsin mi?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "{site} sitesinin mikrofonunuzu kullanmasına izin verilsin mi?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "{site} sitesinin konumunuzu kullanmasına izin verilsin mi?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "{site} sitesinin bildirim göstermesine izin verilsin mi?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "{site} sitesinin kısıtlı bir özelliği kullanmasına izin verilsin mi?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} sitesinin mesajı"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "{site} sitesine giriş yapın"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Bu sayfadan ayrılmak istiyor musunuz?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "{site} sitesinin başka bir uygulamayı açmasına izin verilsin mi?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "{site} sitesinin panoyu okumasına izin verilsin mi?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Renk seçin"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Saat seçin"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Ay seçin"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Hafta seçin"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Tarih seçin"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "Bu sayfa çöktü"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Parolalar"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Girdikleriniz şifrelenmez. Ağdaki diğer kişiler bunları okuyabilir."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Yaptığınız değişiklikler kaydedilmeyebilir."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "Diğer sayfalar etkilenmedi."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Kullanıcı adı"
+
+#. A button that stays on the page without closing it
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Sayfada Kal"
+
+#: services/webview/src/asks.rs
+msgctxt "page"
+msgid "Leave"
+msgstr "Sayfadan Ayrıl"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "İndirildiği site: {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "Kaynak: {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "Desteklenen dosyalar"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "Web motoru beklenmedik şekilde kapandı."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Bu sayfa görüntülenemiyor"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Bu web sitesi {site} adresine yönlendiriyor ve bu adres burada açılamıyor."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "“{words}” için Web’de Ara"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Web sitesi"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "Tarayıcı motoru birkaç kez çöktü."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Bu adres burada açılamıyor."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Bağlantıyı Tarayıcıda Aç"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Bağlantıyı Farklı Kaydet…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Görüntüyü Farklı Kaydet…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Görüntüyü Kopyala"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Tahmin Bulunamadı"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Yazımı Öğren"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Yazımı Yok Say"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Yazma Araçları’nı kullanmak istediğiniz metni seçin."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Seçili metin yok"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Yeni Metni Kopyala"
+
+#~ msgid "Leave"
+#~ msgstr "Ayrıl"

@@ -1,5 +1,7 @@
 //! Finding things by what someone types.
 
+use unicode_normalization::UnicodeNormalization;
+
 /// How well `text` fits `query`, which is in small letters. `None` if it doesn't.
 fn score(text: &str, query: &str) -> Option<u32> {
     let text = simplify(text);
@@ -29,22 +31,62 @@ fn score(text: &str, query: &str) -> Option<u32> {
     (query.len() > 1 && starts.starts_with(query)).then_some(60)
 }
 
-/// Without accents, so that `calculo` finds "Cálculo". Only those of Latin letters matter.
+/// A small letter without what is above, below or through it, if it is Latin or Greek: `a` for `ấ`. Also one for letters of other
+/// scripts that people type in place of each other.
+pub(crate) fn plain(letter: char) -> char {
+    match letter {
+        ..='\u{7f}' => letter,
+        'ß' => 's',
+        'ø' => 'o',
+        'æ' => 'a',
+        'œ' => 'o',
+        'ł' => 'l',
+        'đ' | 'ð' => 'd',
+        'þ' => 't',
+        'ħ' => 'h',
+        'ŧ' => 't',
+        'ı' => 'i',
+        'ə' => 'e',
+        'ς' => 'σ',
+        'ё' => 'е',
+        // Arabic: letters with a hamza or without, and those of Persian
+        'أ' | 'إ' | 'آ' | 'ٱ' => 'ا',
+        'ى' | 'ی' => 'ي',
+        'ک' => 'ك',
+        'ة' => 'ه',
+        // Katakana, such as フ, as hiragana
+        'ァ'..='ヶ' => char::from_u32(letter as u32 - 0x60).unwrap_or(letter),
+        // Wide Latin letters and digits
+        '！'..='～' => {
+            let narrow = char::from_u32(letter as u32 - 0xfee0).unwrap_or(letter);
+            narrow.to_ascii_lowercase()
+        }
+        _ => match letter.nfd().next() {
+            Some(base) if base.is_ascii() || ('α'..='ω').contains(&base) => base,
+            _ => letter,
+        },
+    }
+}
+
+/// Marks that most people don't write: points of Hebrew and Arabic, and what was left over from a capital such as `İ`
+fn is_mark(letter: char) -> bool {
+    matches!(letter, '\u{300}'..='\u{36f}' | '\u{591}'..='\u{5bd}' | '\u{5bf}'..='\u{5c7}' | '\u{640}' | '\u{64b}'..='\u{65f}' | '\u{670}')
+}
+
+/// Small letters, each with its accents in one character, however it was written. Names of files on a Mac have them apart.
+pub(crate) fn composed(text: &str) -> Vec<char> {
+    text.nfc()
+        .flat_map(char::to_lowercase)
+        .filter(|c| !is_mark(*c))
+        .collect()
+}
+
+/// In small letters, without accents and so on, so that `calculo` finds "Cálculo", and `ふぁいる` "ファイル"
 pub fn simplify(text: &str) -> String {
-    let plain = |c: char| match c {
-        'à'..='å' | 'ā' | 'ă' | 'ą' => 'a',
-        'ç' | 'ć' | 'č' => 'c',
-        'è'..='ë' | 'ē' | 'ę' | 'ě' => 'e',
-        'ì'..='ï' | 'ī' | 'ı' => 'i',
-        'ñ' | 'ń' | 'ň' => 'n',
-        'ò'..='ö' | 'ø' | 'ō' | 'ő' => 'o',
-        'ś' | 'š' | 'ş' => 's',
-        'ù'..='ü' | 'ū' | 'ů' | 'ű' => 'u',
-        'ý' | 'ÿ' => 'y',
-        'ź' | 'ż' | 'ž' => 'z',
-        c => c,
-    };
-    text.to_lowercase().chars().map(plain).collect()
+    if text.is_ascii() {
+        return text.to_ascii_lowercase();
+    }
+    composed(text).into_iter().map(plain).collect()
 }
 
 /// The words of `query` have to fit any of `texts`, the most important of which come first.
@@ -69,36 +111,33 @@ pub fn rank(texts: &[&str], query: &str) -> Option<u32> {
     (count > 0).then(|| total / count)
 }
 
-/// As people would sort them: `a2` before `A10`.
+/// As people would sort them, in the language that they have chosen: `a2` before `A10`, and “Äpfel” next to “Apfel” in German, but after “Z” in Swedish
 pub fn compare_names(a: &str, b: &str) -> std::cmp::Ordering {
-    let (mut x, mut y) = (a.chars().peekable(), b.chars().peekable());
-    loop {
-        let (Some(&c), Some(&d)) = (x.peek(), y.peek()) else {
-            let order = x.peek().is_some().cmp(&y.peek().is_some());
-            return order.then_with(|| a.cmp(b));
-        };
-        let order = if c.is_ascii_digit() && d.is_ascii_digit() {
-            let number = |chars: &mut std::iter::Peekable<std::str::Chars>| {
-                let digits = std::iter::from_fn(|| chars.next_if(char::is_ascii_digit));
-                let digits: String = digits.collect();
-                digits.trim_start_matches('0').to_owned()
-            };
-            let (m, n) = (number(&mut x), number(&mut y));
-            m.len().cmp(&n.len()).then(m.cmp(&n))
-        } else {
-            x.next();
-            y.next();
-            c.to_lowercase().cmp(d.to_lowercase())
-        };
-        if order.is_ne() {
-            return order;
-        }
-    }
+    crate::localized::alphabet().compare(a, b)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ways_to_write_the_same() {
+        let same = |a: &str, b: &str| assert_eq!(simplify(a), simplify(b), "{a} {b}");
+        same("Cálculo", "ca\u{301}lculo");
+        same("Đặt Lại", "dat lai");
+        same("İstanbul", "istanbul");
+        same("ISPARTA", "ısparta");
+        same("Άλφα", "αλφα");
+        same("ファイル", "ふぁいる");
+        same("ＡＢＣ１", "abc1");
+        same("إعدادات", "اعدادات");
+        same("مُحَمَّد", "محمد");
+        same("שָׁלוֹם", "שלום");
+        same("Ёлка", "елка");
+        // These are letters of their own.
+        assert_ne!(simplify("й"), simplify("и"));
+        assert_ne!(simplify("が"), simplify("か"));
+    }
 
     #[test]
     fn the_best_comes_first() {

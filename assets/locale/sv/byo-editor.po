@@ -1,0 +1,544 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "Det här är en mapp."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Det här är inte en vanlig fil."
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "Filens storlek är {size}. Textredigerare kan öppna filer på upp till {largest}."
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "Dokumentet har för mycket text för att visas med stilar."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "Det här är inte en textfil."
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "Filen finns inte längre."
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "Du har inte behörighet att komma åt filen."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "Skivan är full."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "Skivan är skrivskyddad."
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} – skrivskyddad"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} – redigerad"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "Gör om till oformaterad text"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "Rensa menyn"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "Brödtext"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "Fet"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "Kursiv"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "Understruken"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "Genomstruken"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "Punktlista"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "Numrerad lista"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "Textstil"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "Listor"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "Lägg till länk"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "Hittades inte"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number} av {all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} hittad"
+msgstr[1] "{count} hittade"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "Matcha versaler och gemener"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "Ersätt med"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr "Ersätt"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "Typsnitt för dokument"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "Typsnitt för oformaterad text"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "Filen är för stor för att redigeras. Endast de första {count, number} raderna visas."
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "Filen är för stor för att redigeras."
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "Rad {line, number}, kolumn {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "{words, plural, one {# ord} other {# ord}} och {characters, plural, one {# tecken} other {# tecken}} markerade"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} rad"
+msgstr[1] "{count} rader"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} ord"
+msgstr[1] "{count} ord"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} tecken"
+msgstr[1] "{count} tecken"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "Filen finns inte längre"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "Behåll min version"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "Läs in ny version"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "Spara ändå"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "Spara som UTF-8"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "Konvertera"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "Återgå"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "Ange länk"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "Ta bort länk"
+
+#. The button that goes to the line that was entered
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "Gå"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "Vill du spara ändringarna i ”{name}”?"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Ändringarna går förlorade om du inte sparar dem."
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "”{name}” ändrades av en annan app"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Om du läser in den nya versionen går dina ändringar förlorade."
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Du kan läsa in den nya versionen eller behålla din."
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "Filen har ändrats sedan du öppnade den. Vill du ersätta den med din version?"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "”{name}” har innehåll som inte kan sparas"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "Textredigerare kan inte spara: {things}. Spara dokumentet som en annan fil om du vill behålla originalet."
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "”{c}” kan inte sparas i den här filen"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "Filen använder {encoding}, som inte har det här tecknet. UTF-8 stöder alla tecken."
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "Vill du konvertera till oformaterad text?"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "Stilar, länkar, listor och ångrahistoriken går förlorade."
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Vill du återgå till den sparade versionen av ”{name}”?"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Ändringar som du har gjort sedan du senast sparade går förlorade."
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "Länk"
+
+#. A web address. The noun
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "Ange en webb- eller mejladress."
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "Gå till rad"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "Ange ett radnummer från 1 till {count, number}."
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "Formaterad text"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "Nytt textdokument"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "Nytt formaterat textdokument"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "Öppna senaste"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "Återgå till sparad version"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "Sök och ersätt …"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "Gå till rad …"
+
+#: apps/editor/src/lib.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "Kod"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "Lägg till länk …"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "Rubrik 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "Rubrik 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "Rubrik 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "Kodblock"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "Typsnitt …"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "Gör om till formaterad text"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "Radbryt"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "Typsnitt med fast bredd"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "Större"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "Mindre"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "Förvald storlek"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "Öppna filer i flikar"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "Textredigerare"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "Namnlös {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "Öppnar ”{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "Delad text"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Det gick inte att öppna ”{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "Sparar ”{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "Det gick inte att spara ”{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "Spara som"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "Det gick inte att öppna filen"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} kopia"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "djupt kapslade grupper"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "symboler"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "tecken i en äldre kodning"
+
+#. Colors of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "färger"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "upphöjd och nedsänkt text"
+
+#. In a list of what this file has that the app can’t keep
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "bilder"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "sidhuvuden och sidfötter"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "fotnoter"
+
+#. Comments in a document, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "kommentarer"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "raderad text"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "sidbrytningar"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "tabeller"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "allt efter storleksgränsen"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "listnivåer"
+
+#. Alignment of text, in a list of what is lost when saving
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "justering"
+
+#. In a list of what this file has that the app can’t keep. Space before lines
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "indrag"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "typsnitt och storlekar"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "Oformaterad text"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "Radbryt"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "Fönster"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "Öppna filer i flikar"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "I stället för i separata fönster"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "oläsliga tecken"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "blandade radslut"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "kontrolltecken"
+
+#~ msgid "Code"
+#~ msgstr "Kod"

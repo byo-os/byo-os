@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::context;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
 
 use crate::downloads::State;
 use crate::play::{Now, SLEEPS, SPEEDS, Sleep, What};
@@ -15,55 +16,64 @@ const LINE: Entry = ("-", "", "");
 
 pub const MENUS: [(&str, &[Entry]); 3] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("follow", "Follow a Podcast…", "Ctrl+N"),
-            ("free-books", "Find Free Audiobooks…", ""),
-            ("open", "Open Audiobook…", "Ctrl+O"),
+            ("follow", tr_later!("Follow a Podcast…"), "Ctrl+N"),
+            ("free-books", tr_later!("Find Free Audiobooks…"), ""),
+            ("open", tr_later!("Open Audiobook…"), "Ctrl+O"),
             LINE,
-            ("import", "Import Podcasts…", ""),
-            ("export", "Export Podcasts…", ""),
+            ("import", tr_later!("Import Podcasts…"), ""),
+            ("export", tr_later!("Export Podcasts…"), ""),
             LINE,
-            ("share", "Share…", ""),
+            ("share", tr_later!("Share…"), ""),
             LINE,
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Playback",
+        trc_later!("menu", "Playback"),
         &[
-            ("play", "Play", "Space"),
-            ("back", "Skip Back 15 Seconds", "Ctrl+Left"),
-            ("forward", "Skip Forward 30 Seconds", "Ctrl+Right"),
+            ("play", tr_later!("Play"), "Space"),
+            ("back", tr_later!("Skip Back 15 Seconds"), "Ctrl+Left"),
+            (
+                "forward",
+                tr_later!("Skip Forward 30 Seconds"),
+                "Ctrl+Right",
+            ),
             LINE,
-            ("previous", "Previous Chapter", "Ctrl+Shift+Left"),
-            ("next", "Next Chapter or Episode", "Ctrl+Shift+Right"),
+            ("previous", tr_later!("Previous Chapter"), "Ctrl+Shift+Left"),
+            (
+                "next",
+                tr_later!("Next Chapter or Episode"),
+                "Ctrl+Shift+Right",
+            ),
             LINE,
-            ("slower", "Slower", "Ctrl+["),
-            ("faster", "Faster", "Ctrl+]"),
-            ("speed", "Speed", ""),
-            ("sleep", "Sleep Timer", ""),
+            ("slower", tr_later!("Slower"), "Ctrl+["),
+            ("faster", tr_later!("Faster"), "Ctrl+]"),
+            ("speed", tr_later!("Speed"), ""),
+            ("sleep", tr_later!("Sleep Timer"), ""),
             LINE,
-            ("bookmark", "Add Bookmark", "Ctrl+D"),
-            ("now", "Go to Current Item", "Ctrl+L"),
+            ("bookmark", tr_later!("Add Bookmark"), "Ctrl+D"),
+            ("now", tr_later!("Go to Current Item"), "Ctrl+L"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("latest", "Latest", "Ctrl+1"),
-            ("queue", "Up Next", "Ctrl+2"),
-            ("shows", "Podcasts", "Ctrl+3"),
-            ("books", "Audiobooks", "Ctrl+4"),
-            ("downloads", "Downloads", "Ctrl+5"),
+            // Translators: The newest episodes
+            ("latest", tr_later!("Latest"), "Ctrl+1"),
+            ("queue", tr_later!("Up Next"), "Ctrl+2"),
+            ("shows", tr_later!("Podcasts"), "Ctrl+3"),
+            ("books", tr_later!("Audiobooks"), "Ctrl+4"),
+            ("downloads", tr_later!("Downloads"), "Ctrl+5"),
             LINE,
-            ("hide-played", "Hide Played Episodes", ""),
-            ("refresh", "Refresh", "Ctrl+R"),
+            ("hide-played", tr_later!("Hide Played Episodes"), ""),
+            ("refresh", tr_later!("Refresh"), "Ctrl+R"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Enter Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Enter Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -93,15 +103,20 @@ fn separator(id: &str, page: &mut Page) {
 pub fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, entry) in all.iter().enumerate() {
-                    if entry.0 == "-" {
-                        separator(&format!("line-{title}-{i}"), page);
-                    } else {
-                        item(app, title, entry, page);
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, entry) in all.iter().enumerate() {
+                        if entry.0 == "-" {
+                            separator(&format!("line-{title}-{i}"), page);
+                        } else {
+                            item(app, title, entry, page);
+                        }
                     }
-                }
-            });
+                },
+            );
         })
     });
     menus.collect()
@@ -109,9 +124,9 @@ pub fn titles(app: &App) -> Vec<Part> {
 
 fn item(app: &App, title: &str, (name, label, keys): &Entry, page: &mut Page) {
     let label = match *name {
-        "play" if app.now.as_ref().is_some_and(Now::is_playing) => "Pause",
-        "full" if app.is_full => "Exit Full Screen",
-        _ => label,
+        "play" if app.now.as_ref().is_some_and(Now::is_playing) => tr!("Pause"),
+        "full" if app.is_full => tr!("Exit Full Screen"),
+        _ => tr_now!(label),
     };
     let mut props = vec![val("label", label)];
     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
@@ -147,20 +162,20 @@ fn entries_of(app: &App, which: &str, start: &str, page: &mut Page) {
         return;
     }
     let sleep = app.sleep;
-    entry("sleep-off".into(), "Off".into(), sleep.is_none());
+    entry("sleep-off".into(), tr!("Off").into(), sleep.is_none());
     for minutes in SLEEPS {
         let is_on = matches!(sleep, Some(Sleep::At(_, m)) if m == minutes);
         entry(
             format!("sleep-{minutes}"),
-            format!("{minutes} Minutes"),
+            trn!("{count} Minute", "{count} Minutes", minutes),
             is_on,
         );
     }
     let is_part = matches!(sleep, Some(Sleep::Part(_)));
-    entry("sleep-part".into(), "End of Chapter".into(), is_part);
+    entry("sleep-part".into(), tr!("End of Chapter").into(), is_part);
     let end = match app.now.as_ref().map(|n| &n.what) {
-        Some(What::Book(_)) => "End of Book",
-        _ => "End of Episode",
+        Some(What::Book(_)) => tr!("End of Book"),
+        _ => tr!("End of Episode"),
     };
     entry("sleep-end".into(), end.into(), sleep == Some(Sleep::End));
 }
@@ -178,20 +193,20 @@ pub fn choices(app: &App, which: &str, at: &str, seat: &str, page: &mut Page) {
 pub fn of_episode(app: &App, id: &str) -> Vec<(&'static str, &'static str)> {
     let mark = app.library.mark(id);
     let is_queued = app.library.queue().iter().any(|i| i == id);
-    let mut all = vec![("play-next", "Play Next")];
+    let mut all = vec![("play-next", tr!("Play Next"))];
     all.push(match is_queued {
-        true => ("remove-queue", "Remove from Up Next"),
-        false => ("add-queue", "Add to Up Next"),
+        true => ("remove-queue", tr!("Remove from Up Next")),
+        false => ("add-queue", tr!("Add to Up Next")),
     });
     all.push(("-", ""));
     all.push(match (mark.file.is_empty(), app.downloads.of(id)) {
-        (false, _) => ("remove-download", "Remove Download"),
-        (true, Some(_)) => ("remove-download", "Cancel Download"),
-        (true, None) => ("download", "Download"),
+        (false, _) => ("remove-download", tr!("Remove Download")),
+        (true, Some(_)) => ("remove-download", tr!("Cancel Download")),
+        (true, None) => ("download", tr!("Download")),
     });
     all.push(match mark.is_played {
-        true => ("played", "Mark as Unplayed"),
-        false => ("played", "Mark as Played"),
+        true => ("played", tr!("Mark as Unplayed")),
+        false => ("played", tr!("Mark as Played")),
     });
     all
 }
@@ -199,8 +214,8 @@ pub fn of_episode(app: &App, id: &str) -> Vec<(&'static str, &'static str)> {
 /// The menu of the right button on something in a list
 pub fn context(app: &App, row: &Row, event: &[Prop], page: &mut Page) {
     let play = |what: What| match app.now.as_ref() {
-        Some(now) if now.what == what && now.is_playing() => "Pause",
-        _ => "Play",
+        Some(now) if now.what == what && now.is_playing() => tr!("Pause"),
+        _ => tr!("Play"),
     };
     let line = ("-", "");
     let mut all = Vec::new();
@@ -210,37 +225,37 @@ pub fn context(app: &App, row: &Row, event: &[Prop], page: &mut Page) {
             all.extend(of_episode(app, id));
             all.extend([
                 line,
-                ("show", "Go to Podcast"),
-                ("website", "Open Website"),
-                ("share", "Share…"),
+                ("show", tr!("Go to Podcast")),
+                ("website", tr!("Open Website")),
+                ("share", tr!("Share…")),
             ]);
         }
         Row::Show(_) => all.extend([
-            ("refresh", "Refresh"),
-            ("all-played", "Mark All as Played"),
+            ("refresh", tr!("Refresh")),
+            ("all-played", tr!("Mark All as Played")),
             line,
-            ("website", "Open Website"),
-            ("share", "Share…"),
+            ("website", tr!("Open Website")),
+            ("share", tr!("Share…")),
             line,
-            ("unfollow", "Unfollow…"),
+            ("unfollow", tr!("Unfollow…")),
         ]),
         Row::Book(path) => {
             all.push(("play", play(What::Book(path.clone()))));
             all.push(match app.books.mark(path).is_finished {
-                true => ("played", "Mark as Unfinished"),
-                false => ("played", "Mark as Finished"),
+                true => ("played", tr!("Mark as Unfinished")),
+                false => ("played", tr!("Mark as Finished")),
             });
             if app.books.is_other(path) {
-                all.extend([line, ("remove-book", "Remove from Audiobooks")]);
+                all.extend([line, ("remove-book", tr!("Remove from Audiobooks"))]);
             }
         }
         Row::Download(number) => {
             all.push(match app.downloads.find(*number).map(|d| &d.state) {
-                Some(State::Paused) => ("resume", "Resume"),
-                Some(State::Failed(_)) => ("resume", "Try Again"),
-                _ => ("pause", "Pause"),
+                Some(State::Paused) => ("resume", tr!("Resume")),
+                Some(State::Failed(_)) => ("resume", tr!("Try Again")),
+                _ => ("pause", tr!("Pause")),
             });
-            all.push(("cancel", "Cancel Download"));
+            all.push(("cancel", tr!("Cancel Download")));
         }
     }
     let has_link = app.link_of(row).is_some();

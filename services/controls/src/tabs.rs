@@ -13,6 +13,8 @@ use std::io;
 
 use byo::protocol::Prop;
 use byo_kit::find::simplify;
+use byo_kit::mirror;
+use byo_kit::tr;
 
 use crate::bars::{Answer, Em, Out, frame, get};
 use crate::state::{Daemon, expansion_prefix, number};
@@ -581,7 +583,7 @@ impl View {
         let ((width, height), (wide, high)) = (self.size, self.picture());
         let (x, y) = self.place(name);
         [
-            px("translate-x", x + (wide - width) / 2.0),
+            px("translate-start", x + (wide - width) / 2.0),
             px("translate-y", y - by + (high - height) / 2.0),
             Prop::val("scale", format!("{:.4}", wide / width.max(1.0))),
         ]
@@ -1460,39 +1462,43 @@ impl Tabs {
         let has_after = tabs[at + 1..].iter().any(|t| can_close(&t));
         let is_pinned = tab.is("pinned");
         let after = match view.is_vertical() {
-            true => "Close Tabs Below",
-            false => "Close Tabs to the Right",
+            true => tr!("Close Tabs Below"),
+            false => tr!("Close Tabs to the Right"),
         };
         // Each with whether there is such a thing here, and whether it can be done
         let items = [
-            ("new", "New Tab", view.is("new"), true),
+            ("new", tr!("New Tab"), view.is("new"), true),
             ("line1", "", view.is("new"), true),
             (
                 "pin",
-                if is_pinned { "Unpin Tab" } else { "Pin Tab" },
+                if is_pinned {
+                    tr!("Unpin Tab")
+                } else {
+                    tr!("Pin Tab")
+                },
                 view.is("pinnable"),
                 true,
             ),
             (
                 "mute",
                 if tab.get("sound") == "muted" {
-                    "Unmute Tab"
+                    tr!("Unmute Tab")
                 } else {
-                    "Mute Tab"
+                    tr!("Mute Tab")
                 },
                 !tab.get("sound").is_empty(),
                 true,
             ),
             (
                 "detach",
-                "Move Tab to New Window",
+                tr!("Move Tab to New Window"),
                 view.is("detachable"),
                 tabs.len() > 1,
             ),
-            ("all", "Show All Tabs", view.size.1 > 0.0, true),
+            ("all", tr!("Show All Tabs"), view.size.1 > 0.0, true),
             ("line2", "", true, true),
-            ("close", "Close Tab", true, can_close(&&tab)),
-            ("others", "Close Other Tabs", true, has_others),
+            ("close", tr!("Close Tab"), true, can_close(&&tab)),
+            ("others", tr!("Close Other Tabs"), true, has_others),
             ("after", after, true, has_after),
         ];
         let places = [("client-x", "x"), ("client-y", "y")].into_iter();
@@ -1809,7 +1815,8 @@ impl Tabs {
                 }
                 let at = view.index(name);
                 let place = |x, y| (side(x).unwrap_or(0.0), side(y).unwrap_or(0.0));
-                let (from, grip) = (place("client-x", "client-y"), place("x", "y"));
+                let from = place("client-x", "client-y");
+                let grip = (mirror::from_left(props).unwrap_or(0.0), place("x", "y").1);
                 let card = Card {
                     grip,
                     size: place("width", "height"),

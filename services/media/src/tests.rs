@@ -129,7 +129,9 @@ fn a_video() {
         "{out}"
     );
     assert!(
-        out.contains("!tracks 0 app:m tracks=\"audio 1 chosen en\\nsub 1 - Director (de)\""),
+        out.contains(
+            "!tracks 0 app:m tracks=\"audio 1 chosen English\\nsub 1 - Director (German)\""
+        ),
         "{out}"
     );
     assert!(out.contains("label=Share…"), "{out}");

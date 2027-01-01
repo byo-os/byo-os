@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused: {error}"
+msgstr "החיבור נדחה: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was refused."
+msgstr "החיבור נדחה."
+
+#: libs/rfb/src/client.rs
+msgid "Couldn’t sign in: {error}"
+msgstr "לא ניתן היה להתחבר: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "Incorrect password"
+msgstr "סיסמה שגויה"
+
+#: libs/rfb/src/client.rs
+msgid "The other side doesn’t use the VNC protocol."
+msgstr "הצד האחר לא משתמש בפרוטוקול VNC."
+
+#: libs/rfb/src/client.rs
+msgid "The other side requires a way to sign in that isn’t supported."
+msgstr "הצד האחר דורש דרך התחברות שאינה נתמכת."
+
+#: libs/rfb/src/client.rs
+msgid "The connection was lost: {error}"
+msgstr "החיבור אבד: {error}"
+
+#: libs/rfb/src/client.rs
+msgid "The connection was closed."
+msgstr "החיבור נסגר."
+
+#. {error} is technical, and in English
+#: libs/rfb/src/client.rs
+msgid "The connection was closed because of invalid data: {error}"
+msgstr "החיבור נסגר בגלל נתונים לא תקינים: {error}"

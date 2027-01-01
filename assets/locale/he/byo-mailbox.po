@@ -1,0 +1,832 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את הטיוטה"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "ההודעה הזו כבר נשלחה"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "״דואר״ מנסה שוב להוסיף אותה לתיקייה ״דואר שנשלח״."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "לא ניתן היה לשמור את הטיוטה"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "שירות הדואר אינו פועל. השינויים יישמרו כשהוא יהיה זמין."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "לא ניתן היה לשמור את השינויים. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "הזינו לפחות נמען אחד."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "בשליחה…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "שליחת ״{subject}״…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "דואר"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "ביטול השליחה"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "לא ניתן היה לשלוח את ההודעה"
+
+#. The verb, on a button: attach files to a message
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "צירוף"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "הודעה חדשה"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "קבלת דואר חדש"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "שמירת הקבצים המצורפים…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "הוספת חשבון…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "חשבונות"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "ריקון התיקייה"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "חיפוש בשרת"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "הודעה"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "עריכת הטיוטה"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "תשובה"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "תשובה לכולם"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "העברה"
+
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "נקראה"
+
+#: apps/mail/src/draw.rs
+msgctxt "message"
+msgid "Flagged"
+msgstr "מסומנת בדגל"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "סיכום"
+
+#. The verb: moves messages to the archive
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "העברה לארכיון"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Junk"
+msgstr "העברה לדואר זבל"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "לא דואר זבל"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "העברה אל"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "ארגון לפי שיחה"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "הודעות שלא נקראו בלבד"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "טעינת התמונות"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "הצגה כטקסט רגיל"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "הצגת כל הנמענים"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "טעינת ההודעה מחדש"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "תיקיות"
+
+#. The verb: mark a message with a flag
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "סימון בדגל"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "תשובה והעברה"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "ארכיון ומחיקה"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "כל תיבות הדואר הנכנס"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "דואר נכנס"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "מסומנות בדגל"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "טיוטות"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "דואר יוצא"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "לא מקוון"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "נדרשת התחברות"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "סיסמה…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "לא מאובטח"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "בדיקה…"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "נעול"
+
+#. Follows the name of an account whose passwords are locked: “Work: locked”
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "ביטול הנעילה"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "תוצאות בשרת"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "תוצאות"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "הצגת הכול"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "שירות הדואר אינו פועל, או שהיישום ״דואר״ אינו מורשה להשתמש בו."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "אין חשבונות"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "אין הודעות שלא נקראו"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "אין הודעות"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "אין נמענים"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "אל: {people}"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr "סימון כנקרא"
+
+#: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Unread"
+msgstr "סימון כלא נקרא"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "ללא נושא"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "בהמתנה לשליחה"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "לא נבחרה הודעה"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "הודעה אחת"
+msgstr[1] "שתי הודעות"
+msgstr[2] "{count} הודעות"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "סימון כלא נקרא"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "סימון כנקרא"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "לא ניתן היה לשלוח את ההודעה הזו. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "בהמתנה לשליחה. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "ביטול ועריכה"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "עותק: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "הצגת פחות"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "שם השולח נראה כמו כתובת דוא״ל, אבל ההודעה הזו נשלחה מ-{address}."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "הכתובת {address} מכילה תווים שנראים דומים לאחרים. ייתכן שהשולח אינו מי שאתם חושבים."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "תשובות נשלחות לדומיין שונה מזה של השולח."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "ההודעה הזו מוצפנת ולא ניתן להציג אותה."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "תמונה מרוחקת אחת לא נטענה. טעינתה עלולה לגלות לשולח שקראתם את ההודעה הזו."
+msgstr[1] "שתי תמונות מרוחקות לא נטענו. טעינתן עלולה לגלות לשולח שקראתם את ההודעה הזו."
+msgstr[2] "{count} תמונות מרוחקות לא נטענו. טעינתן עלולה לגלות לשולח שקראתם את ההודעה הזו."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "שמירת הכול…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, יכול לפעול כתוכנית"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "הפעולה מוחקת דואר מהמחשב הזה ומהשרת. לא ניתן לבטל את הפעולה הזו."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "לפתוח את הקישור הזה?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "הכתובת הזו מכילה תווים יוצאי דופן. ייתכן שהיא מתחזה לאתר שאתם מכירים."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "האתר הזה אינו מוצפן. אחרים ברשת יכולים לקרוא את מה שתזינו."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "שמירת הטיוטה"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "צירוף קבצים…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "מחיקת הטיוטה"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "טקסט עשיר"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "מודגש"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "נטוי"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "קו תחתון"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "רשימת תבליטים"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "רשימה ממוספרת"
+
+#. A paragraph style for text that someone else has written
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "ציטוט"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "הוספת קישור…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "הסרת קישור"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "הצגת ״עותק״ ו״עותק מוסתר״"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "צירוף קבצים"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "הוספת קישור"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "סגנון טקסט"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "רשימות"
+
+#. The name of a group of buttons that put something into an email
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "הוספה"
+
+#. The people who get an email
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "אל"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "עותק"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "עותק מוסתר"
+
+#. The subject line of an email
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "נושא"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "עותק, עותק מוסתר"
+
+#. Who sends an email, in front of the address
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "מאת"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "בצירוף…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "כתובת הקישור"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "נמחקה הודעה אחת"
+msgstr[1] "נמחקו שתי הודעות"
+msgstr[2] "נמחקו {count} הודעות"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "הודעה אחת הועברה לארכיון"
+msgstr[1] "שתי הודעות הועברו לארכיון"
+msgstr[2] "{count} הודעות הועברו לארכיון"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "הודעה אחת הועברה"
+msgstr[1] "שתי הודעות הועברו"
+msgstr[2] "{count} הודעות הועברו"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "הודעה אחת הועברה לדואר הזבל"
+msgstr[1] "שתי הודעות הועברו לדואר הזבל"
+msgstr[2] "{count} הודעות הועברו לדואר הזבל"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "הודעה אחת הועברה לדואר הנכנס"
+msgstr[1] "שתי הודעות הועברו לדואר הנכנס"
+msgstr[2] "{count} הודעות הועברו לדואר הנכנס"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "ההודעה עדיין לא כאן"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "ייתכן שהיישום ״דואר״ במכשיר הזה לא קיבל אותה, או שהחשבון לא מוגדר בו."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "לא ניתן היה לחפש בשרת"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "אין יישום שיכול לפתוח את הפריט הזה, או שהיישום ״דואר״ אינו מורשה לפתוח יישומים אחרים."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את הפריט הזה"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "הטקסט ארוך מדי."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "כלי הכתיבה כבויים בהגדרות."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "השירות לכלי הכתיבה אינו פועל, או שהיישום ״דואר״ אינו מורשה להשתמש בו."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "לא ניתן היה לסכם את ההודעה"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את הקובץ המצורף"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "לא ניתן היה לשמור את הקובץ המצורף"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "לא ניתן היה לצרף את הקובץ"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "לא ניתן היה להשלים את הפעולה"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "למחוק את ההודעה הזו?"
+msgstr[1] "למחוק את שתי ההודעות האלה?"
+msgstr[2] "למחוק את {count} ההודעות האלה?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "לא ניתן לפתוח את הקישור הזה"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "הוא לא מוביל לאתר אינטרנט."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "השירות שפותח קבצים וקישורים אינו פועל."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "שמירה כאן"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "לא ניתן להתחבר לשרת"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "למחוק את ההודעה שבתיקייה הזו?"
+msgstr[1] "למחוק את שתי ההודעות שבתיקייה הזו?"
+msgstr[2] "למחוק את כל {count} ההודעות שבתיקייה הזו?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "כל דקה"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "כל 5 דקות"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "כל 15 דקות"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "כל 30 דקות"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "כל שעה"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 שניות"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 שניות"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 שניות"
+
+#. An option in the settings: ask each time
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "לשאול"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "בדיקת דואר חדש"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "לשרתים שלא מודיעים על דואר חדש"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "עדכונים על דואר חדש"
+
+#. A heading above settings for reading mail
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "קריאה"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "ארגון לפי שיחה"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "טעינת תמונות מרוחקות"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "שולחים יכולים לדעת מתי אתם קוראים את ההודעות שלהם"
+
+#. Settings for writing messages
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "כתיבה"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "זמן לביטול שליחה"
+
+#: apps/mail/src/setup.rs
+msgid "None (only on this computer)"
+msgstr "ללא (רק במחשב הזה)"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "חשבון"
+
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "ללא שינוי"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "הצפנה"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "הוספת חשבון"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "בדיקת השרתים"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "לא ניתן לאמת את זהות השרת"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "להסיר את החשבון הזה?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "הזינו את הסיסמה של {address}. היא תישמר ב״סיסמאות״."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "בהסרה…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "מתן אמון בכל זאת"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "״דואר״ מאתר את השרתים לפי החלק של הכתובת שאחרי ה-״@״. תוכלו לבדוק אותם לפני שהסיסמה שלכם תישלח."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "מוצג לנמענים"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "כתובת דוא״ל"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "אלה השרתים המוכרים של הספק הזה."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "הספק מפרסם את השרתים האלה."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "הדומיין מפרסם את השרתים האלה."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "לא פורסמו שרתים לכתובת הזו. אלה שרתים משוערים, לכן בדקו אותם היטב."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "שאלו את הספק שלכם אילו שרתים להזין."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} הסיסמה שלכם נשלחת לשרתים האלה."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "פתיחת {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "דואר נכנס"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "דואר יוצא"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "שם משתמש"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "ללא הצפנה, כל אחד ברשת יכול לקרוא את הדואר והסיסמה שלכם. הדבר מותר רק לשרת במחשב הזה."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "המחשב הזה לא נותן אמון באישור של {server}. ייתכן שמישהו מיירט את החיבור, והוא יקבל את הסיסמה שלכם. המשיכו רק אם זה השרת שלכם וזו טביעת האצבע שלו (SHA-256):"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "בעבר נתתם אמון באישור אחר. אל תמשיכו, אלא אם ידוע לכם שהוא הוחלף."
+
+#. The text at the end of each email
+#: apps/mail/src/setup.rs
+msgctxt "mail"
+msgid "Signature"
+msgstr "חתימה"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "שם החשבון"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "הדואר של {address} יימחק מהמחשב הזה, כולל שינויים שעדיין לא הגיעו לשרת. הדואר בשרת יישמר."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "מחיקה גם של הסיסמה השמורה"
+
+#~ msgctxt "state"
+#~ msgid "Flagged"
+#~ msgstr "מסומנת בדגל"
+
+#~ msgid "Junk"
+#~ msgstr "דואר זבל"
+
+#~ msgid "Unread"
+#~ msgstr "לא נקרא"
+
+#~ msgid "Signature"
+#~ msgstr "חתימה"

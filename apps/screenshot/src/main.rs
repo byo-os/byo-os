@@ -8,11 +8,13 @@ use std::time::Duration;
 
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
+use byo_kit::tr;
 
 const APP: &str = "org.byo.Screenshot";
 
 const MODES: [&str; 5] = ["screen", "window", "area", "record-screen", "record-area"];
 
+// Not translated, as it is for the terminal
 const HELP: &str = "byo-screenshot [screen | window | area | record-screen | record-area]
 
 Opens the bar for pictures and videos of the screen, with what was used last if nothing is said.";
@@ -38,11 +40,11 @@ fn show(command: &Command, mode: Option<&str>, out: &SharedOut) -> bool {
 
 fn missing(out: &SharedOut) {
     let props = [
-        val("app", "Screenshot"),
+        val("app", tr!("Screenshot")),
         val("app-id", APP),
         val("icon", "dialog-warning"),
-        val("summary", "Screenshots aren’t available"),
-        val("body", "byo-capture isn’t running."),
+        val("summary", tr!("Screenshots aren’t available")),
+        val("body", tr!("byo-capture isn’t running.")),
     ];
     out.batch(|em| em.upsert("notification", "missing", &props));
 }
@@ -55,6 +57,7 @@ fn main() {
         std::process::exit(2);
     }
     let out = SharedOut::new(io::stdout());
+    byo_kit::formats::observe(&out);
     out.batch(|em| em.observe("capture-tool"));
     let (sender, commands) = mpsc::channel();
     std::thread::spawn(move || byo_kit::input::read(|all| drop(sender.send(all))));

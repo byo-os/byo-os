@@ -1,0 +1,6506 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "Bu bilgisayar"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "Donanım ayrıntıları"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "Aygıt Bilgileri"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "Yazılım lisansları"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "Lisanslar"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "İleri düzey ayarlar"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "Yapılandırma Düzenleyici"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "Daha Fazla"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "Bu aygıta ulaşılamıyor. Daha sonra yeniden deneyin."
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "Ayarlar şu anda paylaşılamıyor. Yeniden deneyin."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "Hesap"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "Hesap Ayarla"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "Aygıtlarınızı birbirine bağlayın"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "Dosya alma"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "Son iki dakika içinde başka bir aygıtta kopyalananları yapıştırın"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "Paylaşılan Pano"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "Başka bir aygıtta yaptıklarınız Dock’un sonunda görünür"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "Diğer Aygıtlarda Devam Et"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "Ortam denetimleri"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "Yazıcılar"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "Bildirimleri diğer aygıtlarımda göster"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Yalnızca Bu Aygıt İçin"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Tüm Aygıtlarda Aynı"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "“{name}” Aygıtıyla Aynı"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "Bu aygıtın şu anki ayarları 30 gün saklanır."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "Ayarlar ve temalar"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "{setting} Değişikliğini Geri Al"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "{setting} Değişikliğini Yinele"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "Pencereler ve düğmeler"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "Alanlar ve listeler"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "Başlık çubuğu"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "Etkin olmayan başlık çubuğu"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "Etkin olmayan başlık"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "Seçim"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "Seçili metin"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "İpuçları"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "Renk düzeni"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "Özelleştir…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "Etkin değil"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "Etkin"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "Seçili"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "Düğme"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "İpucu"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (Sağ)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "Renk Düzeni"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” silinsin mi?"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "Renk Düzenini Kaydet"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "Bileşenleri Yönet…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count} yüklü"
+msgstr[1] "{count} yüklü"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "Kullanılabilir Sözlükler"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "Kullanılabilir Sesler"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "Kullanılabilir Konuşma Modelleri"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "Kullanılabilir Fontlar"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "Kullanılabilir Programlar"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "Bileşenler"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "Yüklü olan yok"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "Bileşenler denetleniyor…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "Fontlarınızı gösterir, ekler ve kaldırır"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "Fontlar"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "Font Kitabı’nı Aç"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "Uygulamaların kullandığı programlar, sözlükler ve sesler"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "Eski sürüm"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}. Yüklemek için bu komutu bir terminalde çalıştırın: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "Daha Az Göster"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "Tümünü Göster"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} kullanılabilir"
+msgstr[1] "{count} kullanılabilir"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "Sol çubuk"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Sağ çubuk"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "Yön tuşları"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Sol çubuğu ters çevir"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Sağ çubuğu ters çevir"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Kumanda"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Alt düğme"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Sağ düğme"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Sol düğme"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Üst düğme"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Sol omuz düğmesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Sağ omuz düğmesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Sol tetik"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Sağ tetik"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Sol çubuk düğmesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Sağ çubuk düğmesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "Yön tuşu yukarı"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "Yön tuşu aşağı"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "Yön tuşu sol"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "Yön tuşu sağ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Kabloyla veya Bluetooth ayarlarından bir kumanda bağlayın"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Kumanda yok"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Oyuncu {player} · {charge}, şarj oluyor"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Oyuncu {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Oyuncu {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Kullanım"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "Yön tuşlarıyla veya sol çubukla denetimler arasında gezinin, sağ çubukla kaydırın"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Kumandalarla gezin"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Genellikle geri dönen düğmeyle onaylayın"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Onaylama ile geri dönmeyi değiştir"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Kaydırma hızı"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Titreşim"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Çubuğun tepki vermesi için ne kadar hareket ettirilmesi gerektiği"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Çubuk ölü bölgesi"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Kumandayla Aynı"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Genel"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Düğme etiketleri"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Telefonlar ve dokunmatik ekranlar için"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Ekran Kumandası"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "Bağlı kumanda yoksa, kumanda destekleyen oyunlarda"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Oyunların dışında da"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Oyunlar Belirler"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Kenara Sabit"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Bölünmüş"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Oyunun Üstünde"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Konum"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Opaklık"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Diğer Uygulamalar"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Ekran kumandasını tanımayan Linux ve Windows oyunları için"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Klavye ve Fare"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Hiçbir Şey"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Şunun gibi davran"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Çubuklar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Düğmeler"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Hangisi olduğunu görmek için bir düğmeye basın ve ne yapacağını seçin. Bitirdiğinizde Start düğmesini basılı tutun."
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "Web tarayıcısı"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "Takvim"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Görüntüler"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "PDF belgeleri"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "Metin dosyaları"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "Klasörler"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "Arşivler"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "Şunlar için varsayılan uygulama"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "Varsayılan Yap"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "Varsayılan uygulama değiştirilemedi"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "byo-apps çalışmadığı için uygulamalar listelenemiyor"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "Ekranı doldur"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "Ekrana sığdır"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "Döşe"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "Çok küçük"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "Çok büyük"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "Çok Büyük"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "Değiştirilme tarihi"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "Son açılma tarihi"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "Eklenme tarihi"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "Oluşturulma tarihi"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "Etiketler"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "Uygulama"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "Siyah"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "Beyaz"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "Gri"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "Mavi"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "Yeşil"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "Kırmızı"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "Grafit"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "Gümüş"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "Camgöbeği"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "Lacivert"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "Mor"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "Mürdüm"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "Turuncu"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "Sarı"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "Kahverengi"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "Bu Bilgisayarda"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "Koyu Mod ile değişir"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "Ekranınız için çizilir"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "Görüntünüz"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "Dosya Seç…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "Varsayılanı Kullan"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "Aynı görüntü"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "Koyu Modda Görüntü"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "Aynı Görüntüyü Kullan"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "Ölçekleme"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "Arka plan rengi"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "Duvar kâğıdı"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "{theme} temasıyla uyumlu"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "Renkler"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "Masaüstünde dosyaları göster"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "Simge boyutu"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "Sıralama ölçütü"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "Ters sıra"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "Genişletmek için bir yığına basın"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "Yığınlara gruplama ölçütü"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "Duvar Kâğıdı Seçin"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "Sözlükler"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "LibreOffice projesinden"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "Daha fazla dil"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (Önerilen)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} (önerilen: {own})"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "{width} × {height} gibi görünür"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "Daha fazla alan"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "Daha Büyük"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "Ölçek"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "Çok fazla piksel gerektirdiği için bu ölçekte kullanılamaz"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "Bu ölçekte etkisi yok"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "Her şey daha büyük çizilip sonra küçültülür, böylece çizgiler eşit görünür"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "Metinler ve denetimler nettir. Yalnızca uygulamaların kendi çizdikleri küçültülür."
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "Kesirli ölçekleme"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "Net"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "Eşit"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "Grafik İşlemcisi"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "Yazılım"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "Yazılım, Saydamlık Olmadan"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "Yazılım, Birleştirme Olmadan"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "Yazılım, Basitleştirilmiş"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "Milyonlarca"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "Binlerce"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 Gri Tonu"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 Gri Tonu"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "Siyah Beyaz"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "Normal"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "Çizim"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "Her şeyi daha az renkle göster"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "Renkleri sınırla"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "Eski ekranlardaki gibi daha az ve daha büyük piksel çiz"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "Piksel boyutu"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "Stil"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "Görev çubuğu"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "Masaüstünde simgeler"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "Görev çubuğunu otomatik olarak gizle"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "Görev çubuğunu göstermek için imleci ekranın ilgili kenarına götürün"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Dock’u otomatik olarak gizle"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Dock’u göstermek için imleci ekranın ilgili kenarına götürün"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "Pencereleri uygulama simgesine küçült"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "Arka planı göster"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "Pencere önizlemelerini göster"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "Bir uygulamanın pencerelerini görmek için imleci üzerinde tutun"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "Menü çubuğu"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "Uygulama menüleri"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "Ekranın üstünde"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "Pencerelerde"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "Kayan"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "Uygulama menülerini düğme olarak göster"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "Menü çubuğunu göstermek için imleci ekranın üstüne götürün"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "Menü çubuğunu otomatik olarak gizle"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "Tam ekranda"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "Logoyu renkli göster"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "Takvim uygulamasında ve menü çubuğundaki takvimde kullanılır"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "Menü"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "İki Sütun"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "Tüm Uygulamalar"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "Sabitlenmiş uygulamaları masaüstünde göster"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "Masaüstündeki dosyalar gizlenir"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "Sabitlenmiş uygulamalar"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "Haftanın ilk günü"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "Pazartesi"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "Pazar"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "Pencereleri uygulamaya göre grupla"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "Görev çubuğu dolduğunda"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "Görev çubuğunda tutulan uygulamaları göster"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "Disk neredeyse dolu olduğu için duraklatıldı"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "Bu sistemde dosyalar güvenle açılamadığı için yalnızca adlarda arama yapılır"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "Dizin dolu olduğu için yeni dosyaların yalnızca adlarında arama yapılır"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} dosya"
+msgstr[1] "{count} dosya"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "Bilgisayarınız daha az meşgulken devam eder"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "Bilgisayarınız şarj olurken devam eder"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "Dosyalar aranıyor…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "{count} dosya kaldı"
+msgstr[1] "{count} dosya kaldı"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "Daha Az Göster"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "Tümünü Göster ({count, number})"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "Parola yanlış"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "Bu güvenlik türü desteklenmiyor"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "Yanıt vermiyor"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "Eşleme reddedildi"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "Bağlanılamadı"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} dk"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} sa"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "Aygıt Ara"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "Aygıtlarım"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "Yakındaki aygıtlar"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "Pil {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "Ayrıntılar…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "Sesi kapalı"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "Ses yüksekliği"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "Sesi Aç"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "Çıkış"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "Giriş"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "Giriş düzeyi"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "Uygulamaların ses yüksekliği ve bağlantıları"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "Ses Karıştırıcı’yı Aç"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "Şarj oluyor, dolmasına {time} kaldı"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "Şarj oluyor"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "Tam dolu"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Takılı, şarj olmuyor"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} kaldı"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "Pille çalışıyor"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "Daha yavaş, pil ömrü daha uzun"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "Daha çok enerji kullanır"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "Güç modu"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "Düşük Güç"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Dengeli"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "Yüksek Başarım"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "Parlaklık"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "Dock’ta tutulan ilk uygulamalar gösterilir"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Dock’taki uygulamalar"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "Tüm uygulamaları geri taşır ve klasörleri kaldırır"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "Varsayılan yerleşim"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "Ana Ekranı Sıfırla"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "Ana ekran sıfırlansın mı?"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "Tüm uygulamalar ilk yerlerine döner ve klasörler kaldırılır. Uygulamalar yüklü kalır."
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "Donanım klavyesi"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "Kopyalamak için ⌘C, çıkmak için ⌘Q, uygulama değiştirmek için ⌘Tab"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Kopyalamak için Ctrl+C, çıkmak için Alt+F4, uygulama değiştirmek için Alt+Tab"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "Klavye kısayolları"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Cupertino stili"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Redmond stili"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab tuşu tüm denetimler arasında gezinir. Kapatmak için ⌃F7’ye basın."
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab tuşu yalnızca metin alanları ve listeler arasında gezinir. Açmak için ⌃F7’ye basın."
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "Klavyeyle gezinme"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "Kesmek için ⌃K, yapıştırmak için ⌃Y, işaret koymak için ⌃Boşluk"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "Tek satırlık alanlar ekleme modunda başlar"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "Metin düzenleme"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "Standart"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "Çok renkli"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "Pembe"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "Kaydırma çubukları"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "Kaydırırken"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "Kaydırma sonu etkisi"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "Sekme"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "Esneme"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "Parlama"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "Başlık çubukları"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "Yalnızca gerektiğinde"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "Araç çubukları"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "Yalnızca simgeler"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "Simgeler ve metin"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "Pencere animasyonları"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "Solma ve büyüme"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "Solma"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "Solma ve eğilme"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "Ana hatlar"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "Küçültürken ana hatlar"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "Hareketli başlık çubuğu"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "Pencereler taşınırken"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "İçeriği göster"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "Dış çizgiyi göster"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "Çerçeveyi göster"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "Ekranı kaplama düğmesi"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "Ekranı Kapla"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "İçeriğe Sığdır"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} temasının yalnızca açık görünüşü var"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} temasının yalnızca koyu görünüşü var"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "{name} tarafından ayarlandı"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "Vurgu rengi"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "Uygulama vurgu renkleri"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "Yeni simgeleri görmek için uygulamaları yeniden açın"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "Uygulama ve dosya simgeleri"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "Üzerinde gün yazan Takvim gibi"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "Canlı uygulama simgeleri"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "Araç çubuğu simgeleri"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "Renkli araç çubuğu simgeleri"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "Uygulama simgesi şekli"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "Uygulama simgesi arka planı"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "Simgeye göre"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "Işık ve gölge ekler"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "Uygulama simgesi gölgelendirmesi"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "LCD’lerde daha keskin"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "Yalnızca büyük metin"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "Metin boyutu"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "Metni yumuşat"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "{value} pikselden itibaren"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "Kontrastı artır"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "Hareketi azalt"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "byo-settings çalışmadığı için ayarlar kullanılamıyor"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Düz"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "Özgün"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "Yuvarlatılmış"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "Süper elips"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "Daire"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Tek Renk"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Dock stili"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "Tüm Uygulamalar stili"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "İki sütun"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "Tam ekran"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Dock konumu"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "Uygulama menüsü stili"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "Başlıklar"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "Saat ve menü çubuğu simgeleri"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "Menü çubuğunda"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "Köşede"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "Görev çubuğunda"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "Masaüstü arka planı"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "Varsayılan duvar kâğıdı"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "Temanın duvar kâğıdı"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "Tümü için aynı"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "Farklı"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "Düğme konumu"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "Sorgu Kutuları"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "Pencereye bağlı"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "Ayrı pencere"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "Ekranın ortası"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "Kaydırma çubuğu konumu"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "Her iki yanda"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "Küçült, kapat"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "Kapat, ekranı kapla"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "Menü düğmesi"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "Yalnızca menü"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "Renkler ve Simgeler"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "Masaüstü ve Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "Menüler"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "Pencereler"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "Kaydırma"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "Diğer ayarlar “{theme}” temasına uydurulsun mu?"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "Ayarları “{theme}” Temasına Uydur"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "Tümünü Uydur"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "Şu Anki Ayarları Koru"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "Temaya Uydur"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "Bu tema {a}, {b} ve {count} ayar daha için farklı değerler öneriyor."
+msgstr[1] "Bu tema {a}, {b} ve {count} ayar daha için farklı değerler öneriyor."
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "Bu tema şu ayarlar için farklı değerler öneriyor: {settings}."
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "Temaya uydur"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "Önerilen: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "Notlar"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "Gelen Kutusu"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "Fotoğraflar"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "Ana Klasör"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "Faturalar"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "Tarifler"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "Seyahat"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "Tüm Notlar"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "Alışveriş"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "Elma"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "Ekmek"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "Kahve"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "Zeytinyağı"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "Domates"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "Yanında Değil"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "Üstünde"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "Altında"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "Aynı ağda değil"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "Kilitli"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "Denetime izin vermiyor"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "Ekranın yanındaki aygıta geçmek için imleci ekranın kenarına doğru itin"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "Klavye ve İmleç"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "Tüm Aygıtlar için Tek Klavye ve İmleç"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "Ağlarda ara"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "Bilinen ağlar"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "Menzil dışındaki ağlar"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "Diğer ağlar"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "Gizli ağ"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "Başka Bir Ağa Katıl…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard veya OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "Dosyadan ekle"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "Menzilde değil"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "Kablo takılı değil"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "Güvenli değil: başkaları şifrelenmemiş verileri görebilir"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "Bu bir WireGuard veya OpenVPN dosyası değil"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "Önce dosyayı yeniden adlandırın: en fazla 15 harf, rakam ve tire, ardından .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "Bu VPN türünün desteği yüklü değil"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "VPN dosyaları bu bilgisayarda içe aktarılamıyor"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "Dosya içe aktarılamadı"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "Arşivleri açma"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "Arşivi Aç"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "İçindekileri göster"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Arama"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "Kapalıyken yalnızca dosya adlarında arama yapılır"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "Dosya içeriklerinde ara"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "Diğer aygıtlarınızda ara"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "Yalnızca çevrimiçi olduklarında"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "Dizin oluşturmayı duraklat"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "Dizin"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "Dizini Yeniden Oluştur"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "Ekran resimleri ve kayıtları"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "Kayıtlar masaüstüne kaydedilir"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "Kaydetme yeri"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "Pano"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "İmleci göster"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "Kayan küçük resmi göster"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "Birkaç saniye köşede görünür. Açmak için basın veya bir yere sürükleyin."
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "Pencere gölgelerini dahil et"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "Kayıtlar"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "Bilgisayarın sesini kaydet"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "Kare hızı"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "1 dakika sonra"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "5 dakika sonra"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "10 dakika sonra"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "30 dakika sonra"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "1 saat sonra"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "{count} dakika sonra"
+msgstr[1] "{count} dakika sonra"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "Kilit ekranı"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "Bilgisayar kullanılmadığında"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "Otomatik olarak kilitle"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "Uykudan önce kilitle"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "Parolalar"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "Kasa kullanılmadığında"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "Yalnızca acil bildirimler ekranda görünür. Diğerleri listeye eklenir."
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "Rahatsız Etme"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "Ana sistemle paylaş"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "BYO/OS bir pencerede çalışıyorsa, onunla çevresindeki sistem arasında kopyalayıp yapıştırabilirsiniz"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "Geçmiş"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Kapatılınca sabitlenen ögeler dahil geçmiş silinir"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "Pano geçmişini tut"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Kapalıyken seçtiğiniz öge yalnızca kopyalanır"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "Seçilen ögeyi hemen yapıştır"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "Diğer seçenekler"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "Ögeler"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "Sabitlenen ögeler sayılmaz"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "En fazla sayı"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "Saklama süresi"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 gün"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 gün"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 gün"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 yıl"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "Süresiz"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} gün"
+msgstr[1] "{count} gün"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "Görüntüleri dahil et"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Dosyalar şifrelenmez. Kapalıyken geçmiş, oturumu kapattığınızda silinir."
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "Geçmişi diske kaydet"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "Donanım"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "Sistem"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "ayarla kur giriş çıkış oturum aygıtlar cihazlar aile arkadaşlar kişiler gruplar eşzamanlama senkronizasyon paylaş paylaşılan klasörler kurtarma kurtar parola şifre kayıp eşle bağla"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "Giriş ve Kurtarma"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "kurtar kurtarma kayıp unutulan parola şifre e-posta parola öbeği kit güvenilen kişiler sunucu aygıtlar geri al"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "Aygıtlarım Arasında Paylaşılanlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "eşzamanlama senkronizasyon paylaş pano bildirimler devam et ayarlar temalar yazıcılar ortam medya telefon dizüstü diğer aygıtlar duraklat"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "Paylaşılan Klasörler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "eşzamanlama senkronizasyon paylaş dosyalar bağlantı kişiler aygıtlar"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "Aile"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "çocuklar çocuk ebeveyn denetimi yetişkinler üyeler düzenleyen aile"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "Kişiler ve Gruplar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "arkadaşlar kişiler liste listeler ekip ev halkı engellenen konuk misafir izinler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "tema görünüm koyu açık"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "duvar kağıdı pencereler menü çubuğu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "duvar kağıdı dosyalar arka plan"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "Çevrimiçi Duvar Kâğıtları"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "fotoğraflar resimler tablolar commons müze göz at indir arka plan"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "Ekran Koruyucu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "ekran koruyucu screensaver boşta animasyon borular uçan"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock ve Menü Çubuğu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "panel görev çubuğu"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "etkin köşeler ekran köşeleri"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "Ana Ekran"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "uygulamalar klasörler dock sıfırla"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "sessiz uyarılar mesajlar izinler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "kablosuz wlan wifi internet ağ parola şifre gizli"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "internet ethernet kablo vpn wireguard openvpn ip adresi dhcp dns yönlendirici modem vekil sunucu proxy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "aygıtlar cihazlar kulaklık"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "ses"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "ekran ekranlar monitör monitörler çözünürlük yerleşim"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Güç"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "enerji"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "yazma diller kısayollar"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "Ekran Klavyesi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "dokunmatik sanal telefon tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "Giriş Kaynakları"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "giriş yöntemleri diller düzen yazma japonca çince korece"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "Yazım"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "sözlükler sözlük hatalar yanlışlar metin imla"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "Dikte"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "ses konuşma dikte konuşmayı metne çevirme mikrofon whisper erişilebilirlik"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "Fare İmleci"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "imleç imleçler fare oku"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Kumandalar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "oyun kumandası oyun kolu gamepad joystick xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "yazdır yazdırma kuyruk işler tarayıcı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "sistem bilgisayar"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "Hakkında"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "sürüm bilgisayar işlemci bellek lisanslar"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "Dil ve Bölge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "ülke biçimler birimler santigrat fahrenhayt metrik yerel"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "Tarih ve Saat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "saat saat dilimi 24 saat takvim otomatik ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "disk alan yer boş dolu depolama birimler bölümler"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "Kullanıcılar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "hesaplar ad resim profil avatar"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "Dosyalar ve Arama"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "arşivler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "kopyala yapıştır geçmiş"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "Ekran Resimleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "kayıtlar videolar ekran görüntüsü yakalama"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "Yazma Araçları"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "yapay zeka yz ai dil modeli asistan düzelt yeniden yaz özetle çevir ollama lm studio aracılar"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "Yardım ve Yönetim"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "yardım al destek uzaktan yönetici yönet kurulum kod ekip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "programlar ayarlar izinler haritalar oynatıcı görüntüleyici anımsatıcılar hatırlatıcılar kişiler torrent sanal makineler aracılar uzak masaüstü ekran paylaşımı"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "Varsayılan Uygulamalar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "birlikte aç tarayıcı posta müzik resimler videolar metin PDF klasörler arşivler takvim"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "yükle yüklü kur kaldır sil bağımlılıklar paketler indirilenler indirilen depolama saklama alanı yer boyut isteğe bağlı eklentiler motor sözlük sözlükler sesler modeller konuşma dikte yazım fontlar ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "Gizlilik ve Güvenlik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "izinler uygulamalar korumalı alan kişiler takvimler bildirimler kayıt"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "Korumalı Alanlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "korumalı alan sandbox kısıtla dosyalar ağ erişim uygulamalar"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "Kilit Ekranı"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "kilitle kilit açma parolalar şifre pin desen parmak izi güvenlik anahtarı yubikey yüz tanıma gizlilik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "metin boyutu kontrast hareket büyütme imleç daha büyük klavye dikte"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "Seslendirilen Metin"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "ses sesler konuş seslendir sesli oku metni konuşmaya çevirme piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "Tema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "stil görünüm retro klasik redmond cupertino kağıt uydur"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "renkler tema birleşim özelleştir pencere düğmeler çöl tuğla yüksek kontrast"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "koyu açık renkler mod karanlık tema gece"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "vurgu rengi"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "Simge teması"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "simgeler ikonlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "simgeler ikonlar döşemeler yuvarlatılmış süper elips daire ios android kareler köşeler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "simgeler ikonlar döşemeler renk beyaz siyah"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "araç takımları widget dinamik takvim gün hava durumu saat değişen"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "simgeler ikonlar döşemeler ışık gölge derinlik geçiş düz"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "her zaman göster gizle kaydırma üstte"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "kaydırma sonunda sekme lastik yay esneme parlama ışık dur yok"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "pencereler her zaman başlık"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "aç kapat küçült efektler büyütme solma cam ana hatlar başlık çubuğu yok"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "taşı boyutlandır sürükle dış çizgi içerik canlı pencere wireframe"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "büyüt yeşil tam ekran sığdır içerik doldur boyut option pencere çift tıklama başlık çubuğu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "font yazı tipi daha büyük daha küçük ölçek büyütme"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "font yazı tipi kenar yumuşatma antialiasing yumuşatma pikseller keskin net cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "daha fazla yüksek erişilebilirlik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "daha az animasyon erişilebilirlik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "arka plan resim görüntü"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "Duvar kâğıdı kaynağı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "çevrimiçi web internet fotoğraflar tablolar müze wikimedia günün resmi"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "Duvar kâğıdı konusu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "manzaralar hayvanlar şehirler çevrimiçi görüntüler"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "Duvar kâğıdını otomatik olarak değiştir"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "her saat gün hafta sonraki dönüşümlü slayt gösterisi"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "Koyu Modda duvar kâğıdı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "her şey koyu karanlık iken arka plan resim görüntü"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "Duvar kâğıdı olarak düz renk"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "sade düz arka plan tek renk"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "Duvar kâğıdı ölçekleme"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "arka plan boyutu doldur sığdır ortala döşe uzat"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "Duvar kâğıdı arka plan rengi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "çevresi etrafı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "simgeler gizle"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "Masaüstü simge boyutu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "masaüstündeki simgelerin boyutu daha büyük daha küçük"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "Masaüstündeki dosyaları sırala"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "sıra düzenle"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "Dosyaları ters sırala"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "tersine azalan masaüstü"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "Dosyaları yığınlara grupla"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "yığınlar masaüstü tür"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "ana ekran sayı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "varsayılan yerleşim sıra klasörler düzenle"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Dock’un konumu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "yan sol sağ alt"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "göster otomatik gizle"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Dock’un stili"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "görev çubuğu çubuk düğmeler pencereler başlat görünüm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "üzerine gelince küçük resimler uygulamalar dock görev çubuğu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "dock uygulama program küçült"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Dock arka planını göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "simgelerin saydam"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "başlatıcı menü liste iki sütun tam ekran başlat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "başlatıcı ana ekran dosyalar yerine simgeler duvar kağıdı"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "Sabitlenmiş uygulamaları sıfırla"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "başlatıcı varsayılan klasörler sıra tümü"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "menü çubuğu konum genel pencerelerde kayan dikey panel koparma"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "menü çubuğu hamburger gizle başlıklar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "göster tam ekran panel otomatik gizle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "kendi renkleriyle menü çubuğu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "takvim pazartesi pazar"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Dock’taki uygulamaların sırası"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "taşı düzenle yeniden sırala simgeler"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "Menü çubuğu simgeleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "sistem tepsisi göster gizle sıra taşı pano hava durumu görevler ses pil"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "Pencere düğmelerinin konumu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "pencere düğmeleri yan sol sağ kapat küçült başlık çubuğu"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "Hareket çubuğu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "pencerelerin altında dokunma tutamaç parmak kaydırma ana ekran"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "Etkin köşeler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "ekranın köşesi genel bakış masaüstünü göster tüm pencereler"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "Rafı göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "sürükle bırak tut sürükleme bekletme kenar salla"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "Raf konumu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "sürükle bırak yan sol sağ ekranın kenarı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "bildirimler sessiz odak"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "Uygulamaları arka planda yenile"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "arka plan yenile güncelle al haberler pil veri kapalı background"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "Uygulama simgelerinde işaretleri göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "işaret rozet sayı sayaç okunmamış dock görev çubuğu kırmızı nokta badge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "tuşlar mac pc command control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab sekme odak düğmeler denetimler erişilebilirlik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "düzenleme emacs vim tuşlar"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "Yazımı denetle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "hatalar yanlışlar sözlük imla"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "Yazım denetimi dilleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "sözlüğün"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "Yazım denetimi sözlükleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "indir yükle diller hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "Ekran klavyesi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "göster dokunmatik sanal telefon tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "Ekran klavyesi ekle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "düzen dil qwerty q klavye f klavye azerty qwertz dvorak japonca çince korece"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "Ekran klavyesi tuş boyutu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "klavye daha büyük daha küçük"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "Otomatik büyük harf"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "büyük harfler cümleler ekran klavyesi shift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "Nokta kısayolu"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "nokta çift dokunma boşluk iki kez ekran klavyesi"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "Karakter önizlemeleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "beliren harfler tuşlar ekran klavyesi"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "Ekran klavyesinin konumu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "tek el sol sağ bölünmüş kayan yatay"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "Yazarken öneriler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "sözcükler kelimeler tahminli metin tamamlama ekran klavyesi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "Otomatik düzeltme"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "otomatik düzelt yazım hatası yanlış ekran klavyesi autocorrect"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "Kaydırarak yaz"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "kaydır kaydırma hareket swipe ekran klavyesi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "İfade öner"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "tahmin cümleler sözcükler kelimeler yapay zeka yz ai dil modeli ekran klavyesi"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "Akıllı noktalama"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "tırnak tire ekran klavyesi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "Sayı satırı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "rakamlar sayılar ekran klavyesi"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "Ekrandaki değiştirme tuşları"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "control option command ctrl alt escape tab terminal kod"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "Tuş sesleri"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "ekran klavyesinin sesi tıklama"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "Ekran klavyesinin titreşimi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "titreşim dokunsal geri bildirim dokunma haptic"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "Çıkartmalar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "ekran klavyesi resimler sticker"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "Klavye panelini göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "ekran klavyesi sanal masaüstü fare pencere erişilebilirlik"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "İşlev tuşları"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape ekran klavyesi panel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "oyun kolu gamepad yön tuşları d-pad çubuk analog konsol"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "kumanda oyun kolu düğmeler tuşlar a b çarpı daire"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Kumanda titreşimi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "titreşim titreme rumble haptik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "kumanda oyun kolu analog kayma drift"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Kumanda düğmesi etiketleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Ekran kumandası"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "sanal oyun kolu gamepad joystick dokunmatik oyunlar"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Ekran kumandasının konumu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "kenara sabit bölünmüş üstte"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Diğer uygulamalarda kumandalar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine klavye fare"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "Giriş dilleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "yazmak için giriş yöntemi düzen japonca çince korece"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "Seçimlerinizden öğren"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "seçilenleri hatırla japonca çince giriş"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "İmleç boyutu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "fare imleci daha büyük erişilebilirlik"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "İmleç rengi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "fare imlecinin"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "Bulmak için imleci salla"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "fare imlecini bulmak daha büyük"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "Sistem imleçlerini kullan"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "imleç teması fare"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "konuş ses konuşma tanıma metne mikrofon yazma whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "Dikte kısayolu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "tuşlar başlat control iki kez mikrofon"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "Dikte dili"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "konuşma tanıma"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "Konuşma tanıma"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "dikte motor canlı akış çevrimiçi openai sunucu whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "Dikte tanıma modeli"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "doğruluk whisper hızlı doğru dengeli"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "Seslendirilen metnin sesi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "sesli oku konuş metni konuşmaya çevirme"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Konuşma hızı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "sesin hızı daha hızlı daha yavaş sesli oku"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "Seslendirirken denetimleri göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "sesli oku duraklat durdur"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "kablosuz wlan internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "Gizli bir ağa katıl"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "diğer wi-fi kablosuz parola şifre"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "VPN ekle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "içe aktar wireguard openvpn dosya"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "yazdır kuyruk belgeler"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "Tarihi ve saati otomatik olarak ayarla"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp sunucu internet saat"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "Saat dilimi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "şehir zaman dilimi saat"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "Menü çubuğunda haftanın gününü göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "saat pazartesi"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "Menü çubuğunda tarihi göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "saat gün"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "Menü çubuğunda saniyeleri göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "saat zaman"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12 saat biçimi öö ös am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "yerel çeviri çevir"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "Sistemin dili"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "yerel çeviri"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "Kısa tarihler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "biçim yıl"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "Sayılar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "ondalık ayırıcı virgül nokta binlik"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "Para Birimi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "para lira euro dolar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "ülke biçimler yerel"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "Tarih biçimi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "gün ay önce sıra"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "Sıcaklık birimi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "santigrat fahrenhayt celsius hava durumu"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "Ölçü birimleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "metrik emperyal mil kilometre"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "Adınız"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "tam hesap kullanıcı"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "Neyin yer kapladığını görün"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "disk kullanımı boş dolu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "mikrofon yüksek test"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "Uygulama ses yüksekliği"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "ses karıştırıcı mikser bağlantılar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "kablosuz aygıtlar cihazlar"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "Çıkış aygıtı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "hoparlörler ve kulaklıklar ses"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "Giriş aygıtı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "mikrofon ses"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "Ekran ölçeği"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "her şeyin boyutu daha büyük daha küçük daha fazla alan ölçekleme büyütme çözünürlük yüzde önerilen retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "Ana ekran"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "ekranlar monitörler dock bulunan yerleşim tanımla numara çalışma alanları ayrı paylaşılan birlikte"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "fare izleme dörtgeni touchpad paylaş denetle kontrol dizüstü bilgisayar yanında kenar yerleşim"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "telefon masaüstü olarak kullan otomatik mod tablet mobil dokunmatik"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "ara boyutlar net keskin eşit bulanık"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "ekran monitör boyut pikseller yenileme hızı hz mod"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "ekran monitör renk derinliği bit 16 256 palet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "gpu grafik işlemcisi ekran kartı yazılım donanım hızlandırma birleştirme doğrudan basit yavaş hızlı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "ekran monitör renk derinliği 16 256 binlerce milyonlarca gri tonlama siyah beyaz tek renk palet retro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "ekran monitör büyük pikseller iki kat üç kat retro düşük çözünürlük tam sayı ölçekleme"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "Yüksek dinamik aralık"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr beyazdan parlak xdr edr geniş gamut renkler videolar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "şarj"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "hız düşük tasarruf yüksek başarım performans dengeli hızlı pil"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "ekran parlaklık ışık"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "Ekranı kapat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "ekran siyah karart boşta dakika süre enerji"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "Pille çalışırken uyut"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "uyku askıya al boşta dakika süre bekleme"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "Otomatik olarak uyut"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "uyku askıya al prize takılı boşta dakika süre bekleme"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "Ekran koruyucuyu başlat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "screensaver boşta dakika süre hiçbir zaman asla"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "Varsayılan web tarayıcısı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "web siteleri internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "Varsayılan e-posta uygulaması"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "posta mail"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "kopyala yapıştır diğer aygıtlar cihazlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "telefon dizüstü izin ver"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "Bu aygıtla paylaşımı duraklat"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "durdur tüm diğer aygıtlar çevrimdışı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "müzik video oynat duraklat diğer aygıtlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "devam et dock uygulamalar pencereler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "eşzamanlama senkronizasyon aynı duvar kağıdı görünüm diğer aygıtlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "paylaş yazdır diğer aygıtlar"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "arşiv zip arşivden çıkar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "dosyaların içinde ara içerik dizin"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "dizüstü telefondaki dosyalar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "dizin oluşturmayı durdur pil"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "yeniden oluştur arama eksik sonuçlar"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "Ekran resimlerini kaydetme yeri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "ekran görüntüleri nereye gider klasör pano"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "Ekran resimlerinde imleci göster"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "fare imleci"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "ekran resminden sonra küçük resim önizleme"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "Ekran resimlerine pencere gölgelerini dahil et"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "pencere gölgeleri"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "videolardaki sistem sesi"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "Kayıt kare hızı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "saniyedeki kare sayısı videolar fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "kopyalananlar"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "Pano geçmişinden hemen yapıştır"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "seçileni hemen"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "Pano geçmişi boyutu"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "ne kadarı tutulur öge sayısı"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "Pano geçmişini saklama süresi"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "ne kadar süre tutulur gün"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "Pano geçmişinde görüntüler"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "resimler"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "Pano geçmişini diske kaydet"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "sakla koru kaydet hatırla"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "Panoyu ana sistemle paylaş"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "dışarısı mac pencere kopyala yapıştır"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "Yazma Araçları sağlayıcısı"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "yapay zeka yz ai dil modeli kim yerel ollama aracı claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "Çevir menüsündeki diller"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "çevir çeviri dil ekle"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "Yakındaki herkesten al"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "dosyalar gönder yabancılar localsend bilinmeyen"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "Kilidi PIN ile aç"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "parola şifre rakamlar kod"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "Kilidi desenle aç"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "noktalar çiz hareket"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "Kilidi parmak iziyle aç"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "parmak okuyucu dokunma biyometrik"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "Kilidi güvenlik anahtarıyla aç"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "yubikey fido u2f usb geçiş anahtarı passkey nitrokey"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "Kilidi yüzünüzle açın"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "yüz tanıma kamera biyometrik"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "Ekranı otomatik olarak kilitle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "kendiliğinden dakika boşta süre"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "Uykudan önce ekranı kilitle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "uyku askıya alma"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "Parolaları otomatik olarak kilitle"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "kendiliğinden dakika anahtarlık süre"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "bu bilgisayarda ne var aygıt bilgileri donanım işlemci bellek"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "açık kaynak katkıda bulunanlar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "tümü yapılandırma düzenleyici varsayılanlar uzman"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "Fare imleci"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "Büyütmek için imleci hızla ileri geri hareket ettirin"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "Bulmak için salla"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "Boyutları ve renkleri değiştirilemez"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "Az önce kullanıldı"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "{count} dakika önce kullanıldı"
+msgstr[1] "{count} dakika önce kullanıldı"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "{count} saat önce kullanıldı"
+msgstr[1] "{count} saat önce kullanıldı"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "{count} gün önce kullanıldı"
+msgstr[1] "{count} gün önce kullanıldı"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "dosyalar"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "ağlar"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "diğer programlar"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "Uygulamalar bunları ilk kez gerektiğinde ister."
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "İzinler"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} uygulama"
+msgstr[1] "{count} uygulama"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "Bunu isteyen uygulama yok"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "Korumalı Alan"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "Korumalı alandaki uygulamalar, siz izin vermedikçe yalnızca kendi dosyalarına erişebilir."
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "Uygulama her açıldığında sorar"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "Bir dahaki sefere sorar"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "Yeniden Sor"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "Sizin erişebildiğiniz her şeye erişebilir"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "Korumalı alanda çalışıyor"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "Bu bilgisayar şunlara erişimi kısıtlayamıyor: {things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "Bu bilgisayar korumalı alanları desteklemediği için uygulama her şeye erişebilir"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "Uygulama bir daha açıldığında geçerli olur"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "Bu değişikliği uygulamak için uygulamadan çıkın."
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "Uygulamadan Çık"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Gezinme"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "Uygulamaların bölümlerini gösterdiği yer"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "Kenar çubukları"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "Uygulamaya göre"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "Altta sekmeler"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "Ayrı sayfa"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "İşaretler"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "Uygulama kapalıyken de okunmamış iletilerin sayısı gibi"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "Arka Planda Yenileme"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "Uygulamalar kapalıyken yeni içeriği denetler ama pil azken veya ağ sınırlıyken denetlemez"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "Uygulamalarda ara"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "{count} saat sonra"
+msgstr[1] "{count} saat sonra"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "Bilgisayar kullanılmadığında. Videolar ve sunumlar onu uyanık tutar."
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "Ekran ve Uyku"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "Prize takılıyken uyut"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "Uyku"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "Rastgele"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "Her seferinde başka biri."
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "Şimdi Başlat"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "Mesaj"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "Klasör Seç…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "Başlangıç"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "Klasör Seç"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "Art arda gelmeleri olasıysa birkaç sözcüğü bir arada gösterir"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "Öneriler"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "Sözcükleri tuşların üstünde gösterir. Kaldırmak için birine dokunup basılı tutun"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "Emoji öner"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "Dilleri birleştir"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "Eklediğiniz tüm dillerde sözcük önerir"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "Bir sözcüğü yazmak için harften harfe kaydırın"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "Yeni sözcükleri öğren"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "Sözcükler bu aygıtta kalır"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "Nokta eklemek için boşluk tuşuna iki kez basın"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "Tipografik tırnak ve tire kullanır"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "Ok tuşları"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "Dikte tuşu"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "Titreşebilen aygıtlarda"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "Tam Genişlik"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "Sol El"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "Sağ El"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Kayan"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "İngilizce (ABD)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "İngilizce (BK)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "Bulgarca (Fonetik)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "Sırpça (Latin)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "Çince, Basitleştirilmiş"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "Çince, Geleneksel"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "Japonca"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "Korece"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "Romaji"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "Dubeolsik"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "Tam Klavye"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 Tuş"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "Klavyeler"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "Adresler ve parolalar için her zaman oradadır"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "Klavye ekle"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "Tahminli"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "Art Arda Basma"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "9 tuşla yazma"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "Klavyeler arasında geçiş yapmak için küre tuşuna basın."
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "Telefonlarda, diğer aygıtlarda ise bir metin alanı seçtiğinizde"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "Metin girilecek bir yer olmasa da ekranda kalır"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Göster"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "Metin Alanlarında"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "Tuş boyutu"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "Telefon yan çevrilmişken"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "Yatay konumdaki yeri"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "Yazma"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "Yaklaşık 40 dilin en sık kullanılan sözcüklerini indirin"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "Sözcük listeleri"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "Al…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "Cümleye uyan sözcükler öneren bir dil modeli indirin. Yazdığınız hiçbir şey bu aygıttan çıkmaz"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "Daha akıllı öneriler"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "Öğrenilen sözcükler"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "Kaldırılan öneriler"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "Tuşlar"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "Terminallerde ve kod düzenleyicilerde"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "Değiştirme tuşları"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 Üstte"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 Üstte"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "Sayı klavyesi"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "İmleci parmağınızla hareket ettirir"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "İzleme Dörtgeni"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "Büyük ekranlarda"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "Gezinme Tuşları"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "Gezinme Tuşları ve Sayısal Tuş Takımı"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "Ek tuşlar"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "Klavye geri bildirimi"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "Fare veya dokunmatik ekran için bir bilgisayar klavyesi"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Masaüstü bilgisayar"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "Tüm Ekran"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "Panel konumu"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "Ek panel tuşları"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "Tuşların altında izleme dörtgeni"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "Panel kenara sabitken veya bir ekranı kaplarken"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "Yerleşim"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "Ekranları düzenlemek için sürükleyin"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "Ekranlar"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "Çalışma Alanları"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "Ortak olanlar tüm ekranlarda aynı anda değişir"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "Ayrı"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "Ortak"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "Her ekranın numarasını ve adını o ekranda gösterir"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "Ekran numaraları"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "Tanımla"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "Her ekran bir penceredir. Ekranı kaldırmak için pencereyi kapatın."
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "Ekran pencereleri"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "Ekran Ekle"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "Telefonlarda ana ekran ve ekranı dolduran uygulamalar bulunur"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "Kullanım biçimi"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "Telefonlarda ana ekran ve ekranı dolduran uygulamalar bulunur. Diğer ekranlarla birlikte yerleştirilmezler."
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "Dikey"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "Yatay"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "Yön"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "{display} yönü"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "Video ve resimlerin parlak kısımları beyazdan daha parlak görünür"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "Bunu içeren bir video veya resim varken kullanılır"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "Video ve resimlerin parlak kısımları beyazdan daha parlak görünmez"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "{display} ekranında yüksek dinamik aralık"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "Yeni çözünürlüğü tutmazsanız {count} saniye içinde önceki çözünürlük geri yüklenecek."
+msgstr[1] "Yeni çözünürlüğü tutmazsanız {count} saniye içinde önceki çözünürlük geri yüklenecek."
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "Bu Çözünürlük Tutulsun mu?"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "Tut"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "Şifreli, parola yok"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (güvenli değil)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Kurumsal"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "Zayıf"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "Orta"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "İyi"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "Mükemmel"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "IP adresi geçerli değil"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "Alt ağ maskesi geçerli değil"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "Yönlendirici adresi geçerli değil"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "DNS sunucuları IP adresi olmalıdır"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "Bir arama etki alanı geçerli değil"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "Vekil sunucu yapılandırması http:// veya https:// ile başlamalıdır"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "Ağ adı 1 - 32 karakter uzunluğunda olmalıdır"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "Kullanıcı adınızı girin"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "Kullanıcı adını ve parolayı denetleyin"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "Sunucunun etki alanını girin veya “Sunucuyu doğrula” seçeneğini kapatın"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "Bu ağı değiştirme izniniz yok"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "Bu ayarlarla bağlanılamadı. Önceki ayarlar geri yüklendi."
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "Önce önceki değişikliği onaylayın"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "Değişiklikler uygulanamadı"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "Otomatik (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "Elle"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "IPv4’ü yapılandır"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "IP adresi"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "Alt ağ maskesi"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "Yönlendirici"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "IPv6’yı yapılandır"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS ve vekil sunucu"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "DNS sunucuları"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "Arama etki alanları"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "Vekil sunucu yapılandırma URL’si"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "Ağ adı"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Kişisel"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Kişisel"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Kurumsal"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "Güvenlik"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "Kimlik doğrulama"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "Kullanıcı adı"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "Anonim kimlik"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "İsteğe bağlı"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "Başkaları bu ağmış gibi davranıp parolanızı alabilir"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "Sunucuyu doğrula"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "Sunucu etki alanı"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "En yakın şehir"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "Seç"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "Otomatik olarak bağlan"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "Uygulamalar sınırlı ağlarda daha az veri kullanabilir"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "Sınırlı ağ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "Bağlantı"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "Sinyal"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "Kanal"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/sn"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/sn"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "Hız"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "IPv6 adresi"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "Donanım adresi"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "Arabirim"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "VPN’i Kaldır…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "Bu Ağı Unut…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "Eşlemeyi Kaldır…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "Bağlan"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "Ayarla"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "“{name}” ağına katılın"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "Başka Bir Ağa Katılın"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "Saat Dilimi"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "Tarih ve Saati Ayarla"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "Yeni ayarları tutmazsanız {seconds} saniye sonra önceki ayarlar geri yüklenecek."
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "Yeni ağ ayarları tutulsun mu?"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "Ağa katılınamadı"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "Tarih veya saat geçerli değil"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "Eşlemeyi Kaldır"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "Yeniden kullanmak için yeniden eşlemeniz gerekir."
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "Ayarları silinecek."
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "Unut"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "Bu ağa yeniden katılmak için parola gerekir."
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "Mikrofonlu kulaklık"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "Kulaklık"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "Hoparlör"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "Fare"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "Oyun kumandası"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "Grafik tablet"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "Yazıcı"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "Önceki Sayfa"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "Sonraki Sayfa"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "Pijamalı hasta yağız şoföre çabucak güvendi. Sonra bir süre yaşlı bir ağacın gölgesinde dinlenip eve dönüş yolunu düşündü."
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Control’e İki Kez Bas"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Alt’a İki Kez Bas"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "Canlı"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "Çevrimiçi Hizmet"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "Hızlı"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Dengeli"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "Doğru"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "Söyledikleriniz {server} sunucusuna gönderilir"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "Söyledikleriniz bu bilgisayarda metne çevrilir ve hiçbir yere gönderilmez"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "Dikte için mikrofonu kullan"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "Kısayol"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "Sistem Dili"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "Otomatik Olarak Algıla"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "Siz konuşurken metin görünür"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "Hizmette bir hesap gerektirir"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "Bilgisayarınız yeterince hızlıysa metin siz konuşurken, değilse her cümleden sonra görünür"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Model"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "Hızlı yalnızca İngilizce, Almanca ve İspanyolca içindir. Diğer diller her zaman Doğru’yu kullanır."
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "Sunucu"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "Ayarla…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "Doğru seçeneği hızlı bir bilgisayar gerektirir"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "Ses"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "Yüklü Değil"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "Örnek"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "Yüklü sözlük yok. Aşağıdan bir tane indirin."
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "Sözlükte olmayan sözcüklerin altı çizilir"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "Diller"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "Siz başka dil ekleyene kadar sistem dilleriniz kullanılır"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "Dil ekle"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "Tarih ve saat"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "Ayarla…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "Menü çubuğu saati"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "Haftanın gününü göster"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "Tarihi göster"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "Saniyeleri göster"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "Biçimler"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "Bölgeye göre"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 saat"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 saat"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "Saat biçimi"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "Cumartesi"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "BYO/OS ve ona uyan uygulamalar için. Hemen değişirler"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "Sistemle aynı ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Değişiklikler bir sonraki oturum açışınızda geçerli olur"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "Dile göre"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "Önce gün"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "Önce ay"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "Rakamlar"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "Santigrat"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "Fahrenhayt"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "Sıcaklık"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "Metrik"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "ABD"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "BK"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "Ağınızdaki yazıcılar otomatik olarak görünür"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "Yazıcı bulunamadı"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "Yazdırılıyor"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "Hazır"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "{name} adlı kişinin belgesi"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "Yazdırmadan Vazgeç"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "Hesabım"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "Resmi Değiştir…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "Tam ad"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "Diğer kullanıcılar"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "Disk Kullanımı’nı Aç"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "Diskleri ve disk bölümlerini yönetin"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "Disk İzlencesi’ni Aç"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "Sistem Ayarları’nı Aç"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "VPN dosyaları"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "Giriş"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "Modern"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "İş istasyonları"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "Diğerleri"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}. Bu temanın dosyasındaki bazı bölümler geçersiz olduğu için yok sayıldı. {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "Ayarları Temaya Uydur…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "Yeterli alan yoksa önce üstteki simgeler gizlenir"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "Sıra"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "Göster"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "Gizle"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "“{name}” içinde"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "Yazarken sözcük öner"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "Japonca için"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "Tam genişlikte boşluklar"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "Japonca için. Normal bir boşluk yazmak için Shift’i basılı tutun."
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Shift ile İngilizceye geç"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "Çince yazarken yalnızca Shift’e basın"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "Çince noktalama"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr ",.? yerine ，。？"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "Esnek Pinyin"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "z ile zh veya n ile ng gibi benzer sesleri aynı sayar"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "Önceden seçtiğiniz sözcükler önce önerilir"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Boşluk önceki dile, ⌃⌥Boşluk sonraki dile geçer."
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "Japonca ve Çince"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "Şu dillerde yazmak için gerekir: {languages}"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "Vurgu Rengi"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "Metin Boyutu"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "Metin Yumuşatma"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "Uygulama ve Dosya Simgeleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "Araç Çubuğu Simgeleri"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "Uygulama Simgesi Şekli"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "Uygulama Simgesi Arka Planı"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "Uygulama Simgesi Gölgelendirmesi"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "Canlı Uygulama Simgeleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "Araç Çubuğu Simge Renkleri"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "Uygulama Vurgu Renkleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "Kontrast"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "Azaltılmış Hareket"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "İmleç Boyutu"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "İmleç Rengi"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "Bulmak için Salla"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "İmleçler"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "Kaydırma Çubukları"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "Kaydırma Çubuğu Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "Başlık Çubukları"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "Araç Çubuğu Stili"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "Pencere Animasyonları"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "Pencereler Taşınırken"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "Ekranı Kaplama Düğmesi"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "Düğme Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "Uygulama Menüleri"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "Uygulama Menüsü Stili"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "Saat Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Dock Stili"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "Tüm Uygulamalar Stili"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Dock Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "Masaüstü Arka Planı"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "Duvar Kâğıdı Ölçekleme"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "Masaüstü Rengi"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "Masaüstündeki Dosyalar"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "Simge Boyutu"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "Sıralama Düzeni"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "Yığınlar"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "Duvar Kâğıdı Kaynağı"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "Duvar Kâğıdı Konusu"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "Duvar Kâğıdı Aralığı"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "Kesirli Ölçekleme"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "Renkleri Sınırla"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "Piksel Boyutu"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "Yüksek Dinamik Aralık"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Dock’u Gizleme"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "Küçültme"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Dock Arka Planı"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "Görev Çubuğundaki Uygulamalar"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "Pencere Grupları"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "Pencere Önizlemeleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "Masaüstündeki Uygulamalar"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "Sabitlenmiş Uygulamalar"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Dock’taki Uygulamalar"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "Menü Çubuğu Simgeleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "Menü Çubuğunu Gizleme"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "Logo Rengi"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "Saat"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "Kısa Tarihler"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "Saat Biçimi"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "Tarih Biçimi"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "Sıcaklık Birimi"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "Ölçü Birimleri"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "Haftanın İlk Günü"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "Sekmeler"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Kumanda Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Kumanda Boyutu"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Kumanda Opaklığı"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Düğme Etiketleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Çubuk Ölü Bölgesi"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Onaylama Düğmesi"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Kumandayla Gezinme"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Kumanda Titreşimi"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Kaydırma Hızı"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Diğer Uygulamalarda Kumandalar"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Kumanda Düğmeleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "Klavye Düzenleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "Tuş Boyutu"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "Otomatik Büyük Harf"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "Nokta Kısayolu"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "Karakter Önizlemeleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "Klavye Paneli"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "Otomatik Düzeltme"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "Sözcük Öğrenme"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "Kaldırılan Öneriler"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "Emoji Önerileri"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "Dilleri Birleştirme"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "Kaydırarak Yazma"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "İfade Önerme"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "Akıllı Noktalama"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "Sayı Satırı"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "Değiştirme Tuşları"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "Ok Tuşları"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "Sayı Klavyesi"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "Dikte Tuşu"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "Yazma Araçları Tuşu"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "9 Tuşla Yazma"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "Klavye Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "Tuş Sesleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "Ek Tuşlar"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "Panel Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "Ek Panel Tuşları"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "Panel İzleme Dörtgeni"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "İşlev Tuşları"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "Klavye Kısayolları"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "Metin Düzenleme"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "Klavyeyle Gezinme"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "Raf"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "Raf Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "Hareket Çubuğu"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "Etkin Köşeler"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "Dikte Kısayolu"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "Dikte Dili"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "Konuşma Tanıma"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "Tanıma Modeli"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "Dikte Sunucusu"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Konuşma Hızı"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "Seslendirme Denetimleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "Arşivleri Açma"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "Diğer Aygıtlarınızda Arama"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "Dizin Oluşturmayı Duraklatma"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "Ekran Koruyucu Süresi"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "Ekran Koruyucu Mesajı"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "Ekran Koruyucu Klasörü"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "Ekranın Kapanma Süresi"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "Uyku Süresi"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "Kilitleme Süresi"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "Uykudan Önce Kilitleme"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "Parola Kilitleme Süresi"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "Ekran Resmi Konumu"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "Ekran Resimlerinde İmleç"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "Kayan Küçük Resim"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "Pencere Gölgeleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "Bilgisayar Sesi"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "Kare Hızı"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "Pano Geçmişi"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "Pano Paylaşımı"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "Bildirimleri Diğer Aygıtlarımda Gösterme"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "Ortam Denetimleri"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "Tam Genişlikte Boşluklar"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Shift ile Geçiş"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "Çince Noktalama"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "Öğrenme"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "Çaba"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4 - 16 rakam"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "Desen"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "PIN’den daha az güvenli"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "Parmak izi"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "Güvenlik anahtarı"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "USB ile bağlanan bir YubiKey gibi"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "Yüz tanıma"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "PIN’den daha az güvenli. İyi bir fotoğrafınız yeterli olabilir."
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "Parolanız da her zaman çalışır ve bunlardan herhangi birini eklemek için gerekir. 5 yanlış denemeden sonra yalnızca parola çalışır."
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "Kilidi açma yöntemi"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "Parmak izi okuyucu bulunamadı"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "Kamera bulunamadı"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Bu bilgisayarda parolalar denetlenemiyor"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "Saatte bir"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "Her gün"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "Her hafta"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "Elle"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "byo-wallpapers çalışmadığı için çevrimiçi duvar kâğıtları kullanılamıyor"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "Çevrimiçi kaynaklar IP adresinizi görebilir"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "Kaynak"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "Konu"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "Siz bu düğmeye basmadan hiçbir şey indirilmez"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "Görüntülerin kaynağı: {source}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "Görüntüleri Göster"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "İndiriliyor…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "Bu ekrana uyan görüntü yok"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "Duvar kâğıdınız olarak kullanmak için bir görüntü seçin"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "Daha Fazla Yükle"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "Web Sayfası"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "Görüntüler, IP adresinizi görebilen {server} sunucusundan gelir"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "Kendi Seçiminiz"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "Görüntüyü değiştir"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "Koyu Modda koyu görüntüler"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "Her ekranda farklı görüntü"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "Sonraki görüntü"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "Sonraki Resim"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "Lisans"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "Tüm pencereler"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "Uygulamanın pencereleri"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "Masaüstünü göster"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "Ekranı kapat"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "Tam ekranda tüm pencereleri göstermek için yukarı, çalışma alanı değiştirmek için yana kaydırın"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "Dokunmatik ekranlarda"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "İmleci ekranın bir köşesine götürdüğünüzde ne olacağı"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "Bir ögeyi orada tutmak için rafa bırakın, daha sonra sürüklemeye devam edin"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "Kenarda veya sürüklediğinizi salladığınızda"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "Kenara sürüklerken"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "Her sürüklemede"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "En Az"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "Düşük"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "Orta"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "Yüksek"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "En Çok"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "Modelleri bu bilgisayarda kullanmak için Ollama (ollama.com) veya LM Studio (lmstudio.ai) gibi bir uygulama yükleyip açın."
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "Bir metin alanının kısayol menüsünden metinleri düzeltin, yeniden yazın, özetleyin ve çevirin"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "Sunucu Adresi"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "API’si OpenAI’ınkine benzeyen herhangi bir sunucu"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "Modeller aranıyor…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "Bu sağlayıcı seçilebilecek model listelemiyor"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "Model seçmek için önce bu sağlayıcının metin almasına izin verin"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "İzin Ver…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "Yüksek düzeyler daha uzun sürer ve kısa metinlerde nadiren daha iyi sonuç verir"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "En düşük"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "Metin yalnızca siz bir yazma aracı seçtiğinizde gönderilir"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "Metin almasına izin verildi"
+
+#~ msgid "Power"
+#~ msgstr "Güç"
+
+#~ msgid "Sleep"
+#~ msgstr "Uyut"
+
+#~ msgid "Start"
+#~ msgstr "Başlat"
+
+#~ msgid "Join"
+#~ msgstr "Katıl"
+
+#~ msgid "Tablet"
+#~ msgstr "Tablet"
+
+#~ msgid "Model"
+#~ msgstr "Model"
+
+#~ msgid "Sample"
+#~ msgstr "Örnek"
+
+#~ msgid "Image"
+#~ msgstr "Görüntü"
+
+#~ msgid "Layout"
+#~ msgstr "Düzen"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "Otomatik seçeneği sistemin klavyesine ve diline uyar"
+
+#~ msgid "Add layout"
+#~ msgstr "Düzen ekle"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "Taşıyıp boyutlandırabileceğiniz bir panelde, fareyle kullanılan klavye"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "kilitleme parolalar şifreler güvenlik gizlilik"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "Ekran klavyesi düzeni"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "dil q klavye f klavye qwerty azerty qwertz ekle"
+
+#~ msgid "Your Own Image"
+#~ msgstr "Kendi Görüntünüz"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "uygulamanın dock"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "diskte tut"
+
+#~ msgid "Shared"
+#~ msgstr "Paylaşılan"
+
+#~ msgid "Set"
+#~ msgstr "Ayarlandı"

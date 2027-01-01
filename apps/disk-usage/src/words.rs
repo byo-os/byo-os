@@ -1,23 +1,14 @@
 //! Numbers as people read them
 
-/// With a comma after every three digits
+use byo_kit::{formats, tr, trn};
+
+/// With something between every three digits
 pub fn number(number: u64) -> String {
-    let digits = number.to_string();
-    let mut out = String::new();
-    for (i, digit) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            out.push(',');
-        }
-        out.push(digit);
-    }
-    out
+    formats::number(number as f64, 0)
 }
 
 pub fn files(count: u64) -> String {
-    match count {
-        1 => "1 file".to_owned(),
-        count => format!("{} files", number(count)),
-    }
+    trn!("{count} file", "{count} files", count)
 }
 
 /// How much one thing is of another, from 0 to 1
@@ -30,10 +21,10 @@ pub fn share(part: u64, all: u64) -> f64 {
 
 pub fn percent(share: f64) -> String {
     match share * 100.0 {
-        0.0 => "0%".to_owned(),
-        p if p < 0.1 => "<0.1%".to_owned(),
-        p if p > 99.94 => "100%".to_owned(),
-        p => format!("{p:.1}%"),
+        0.0 => formats::percent(0.0),
+        p if p < 0.1 => tr!("<{number}%", number = formats::fixed(0.1, 1)),
+        p if p > 99.94 => formats::percent(1.0),
+        p => tr!("{number}%", number = formats::fixed(p, 1)),
     }
 }
 

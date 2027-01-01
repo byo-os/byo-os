@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "새 피드백"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "파일로 저장…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "문제 보고"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "피드백 지원"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "관련 항목"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "보고서에 포함되는 내용입니다. 여기에서 무엇이든 변경하거나 삭제할 수 있습니다."
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "문제가 발생했을 때 하고 있던 작업"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "수행한 작업, 예상한 결과 및 실제로 발생한 결과"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "하고 싶은 작업 및 개선할 수 있는 점"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "문제"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "제안"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "세부사항 수집 중…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "‘{name}’ 서비스가 예기치 않게 종료되었습니다"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "‘{app}’ 앱이 예기치 않게 종료되었습니다"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "문제를 해결하는 데 도움이 되도록 발생한 상황을 설명하세요."
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "보고서를 파일로 저장할 때만 포함됩니다"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "스크린샷"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "스크린샷 제거"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "보고서가 GitHub에서 허용되는 길이를 초과합니다. 약 {count}자를 줄이거나 파일로 저장하세요."
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "확인할 때까지 아무것도 전송되지 않습니다."
+
+#. A button that opens the app again that has crashed
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "다시 열기"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "GitHub에서 보고"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "이 보고서를 버리겠습니까?"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "변경 사항이 손실됩니다."
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "버리기"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "앱을 열 수 없습니다."
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "페이지를 열 수 없습니다. 대신 보고서를 파일로 저장하세요."
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "브라우저에서 열었습니다. 그곳에서 보고서를 제출하세요."
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "‘{name}’ 파일로 저장했습니다."
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "브라우저에서 페이지가 열리면 제목, 설명 및 세부사항이 GitHub로 전송됩니다. 그곳에서 보고서를 제출하면 공개되며, 제출하려면 GitHub 계정이 필요합니다."
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "스크린샷은 포함되지 않습니다."
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "GitHub에서 이 보고서를 열겠습니까?"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "웹 사이트를 열 수 있는 앱이 없습니다. 대신 보고서를 파일로 저장하세요."
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "보고서 저장"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "스크린샷 추가"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "이미지"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "이미지만 추가할 수 있습니다."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "스크린샷이 이미지가 아닙니다."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "스크린샷이 더 이상 존재하지 않습니다."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "스크린샷이 너무 큽니다."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "스크린샷을 열 수 없습니다."
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "이 폴더에 저장할 권한이 없습니다."
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "보고서를 저장할 공간이 부족합니다."
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "보고서를 저장할 수 없습니다: {error}"

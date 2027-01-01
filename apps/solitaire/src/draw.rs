@@ -5,6 +5,7 @@ use byo_kit::alert::Alert;
 use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
 
 use super::{APP, App, Carried, Sheet, Shown};
 use crate::backs;
@@ -23,38 +24,43 @@ pub type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "Game",
+        trc_later!("menu", "Game"),
         &[
-            ("deal", "Deal", "Ctrl+N"),
-            ("same", "Restart This Game", "Ctrl+Shift+N"),
+            // Translators: The verb: deal the cards for a new game
+            ("deal", tr_later!("Deal"), "Ctrl+N"),
+            ("same", tr_later!("Restart This Game"), "Ctrl+Shift+N"),
             LINE,
-            ("backs", "Card Backs…", "Ctrl+Shift+B"),
-            ("settings", "Settings…", "Ctrl+,"),
+            ("backs", tr_later!("Card Backs…"), "Ctrl+Shift+B"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "Edit",
+        trc_later!("menu", "Edit"),
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
+            ("undo", tr_later!("Undo"), "Ctrl+Z"),
+            ("redo", tr_later!("Redo"), "Ctrl+Shift+Z"),
             LINE,
-            ("draw", "Draw from Stock", "Ctrl+D"),
-            ("home", "Move All to Foundations", "Ctrl+Shift+A"),
-            ("hint", "Hint", "Ctrl+Shift+H"),
+            ("draw", tr_later!("Draw from Stock"), "Ctrl+D"),
+            ("home", tr_later!("Move All to Foundations"), "Ctrl+Shift+A"),
+            // Translators: Shows a move that is possible in the game
+            ("hint", tr_later!("Hint"), "Ctrl+Shift+H"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "View"),
         &[
-            ("status-bar", "Status Bar", ""),
-            ("outline", "Outline Dragging", ""),
+            ("status-bar", tr_later!("Status Bar"), ""),
+            ("outline", tr_later!("Outline Dragging"), ""),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
         ],
     ),
-    ("Help", &[("help", "How to Play", "F1")]),
+    (
+        trc_later!("menu", "Help"),
+        &[("help", tr_later!("How to Play"), "F1")],
+    ),
 ];
 
 fn class(value: impl Into<String>) -> Prop {
@@ -67,7 +73,7 @@ fn number(name: &str, value: f64) -> Prop {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Solitaire"),
+        val("title", tr!("Solitaire")),
         val("app-id", APP),
         // What it can do is in its menus.
         val("menus", "bar"),
@@ -80,7 +86,9 @@ pub fn window(page: &mut Page) {
         number("min-height", LEAST.1),
     ];
     let body = [
-        class("w-full h-full flex-col skin-window-content rounded-concentric overflow-clip"),
+        class(
+            "w-full h-full flex-col skin-window-content dir-auto rounded-concentric overflow-clip",
+        ),
         val("events", "keydown"),
         flag("focusable"),
         flag("autofocus"),
@@ -95,7 +103,7 @@ pub fn window(page: &mut Page) {
             page.put("toolbar", "bar", &bar);
             let table = [
                 class(
-                    "w-full flex-1 min-h-0 overflow-clip bg-emerald-700 dark:bg-emerald-900 \
+                    "dir-ltr w-full flex-1 min-h-0 overflow-clip bg-emerald-700 dark:bg-emerald-900 \
                      rounded-b-concentric",
                 ),
                 val(
@@ -304,12 +312,12 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let past = {
         let [undo, redo] = [
-            ("undo", "sf:arrow.uturn.backward fd:edit-undo", "Undo"),
-            ("redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo"),
+            ("undo", "sf:arrow.uturn.backward fd:edit-undo", tr!("Undo")),
+            ("redo", "sf:arrow.uturn.forward fd:edit-redo", tr!("Redo")),
         ]
         .map(|(name, icon, label)| button(name, icon, label, &[]));
         Part::new("button-group", "past", |id, page| {
-            let props = [val("label", "Undo and Redo"), flag("separators")];
+            let props = [val("label", tr!("Undo and Redo")), flag("separators")];
             page.put_with("button-group", id, &props, |page| {
                 undo.draw(page);
                 redo.draw(page);
@@ -321,26 +329,27 @@ fn bar(app: &App) -> Vec<Part> {
     });
     let hidden = [flag("hidden")];
     vec![
-        button("deal", "sf:plus fd:document-new", "Deal", &[]),
+        // Translators: The verb: deal the cards for a new game
+        button("deal", "sf:plus fd:document-new", tr!("Deal"), &[]),
         past,
         space,
-        button("hint", "sf:lightbulb fd:help-hint", "Hint", &[]),
+        button("hint", "sf:lightbulb fd:help-hint", tr!("Hint"), &[]),
         button(
             "home",
             "sf:suit.spade fd:go-top",
-            "Move to Foundations",
+            tr!("Move to Foundations"),
             &hidden,
         ),
         button(
             "backs",
             "sf:paintpalette fd:preferences-desktop-theme",
-            "Card Backs",
+            tr!("Card Backs"),
             &[],
         ),
         button(
             "settings",
             "sf:gearshape fd:preferences-system",
-            "Settings",
+            tr!("Settings"),
             &[],
         ),
     ]
@@ -387,16 +396,16 @@ fn status(app: &mut App, page: &mut Page) {
     )];
     let field = "shrink-0";
     let look = "text-fg whitespace-nowrap";
-    parts.extend(score(app).map(|s| text("score", format!("Score: {s}"), field, look)));
+    parts.extend(score(app).map(|s| text("score", tr!("Score: {score}", score = s), field, look)));
     if app.game.rules.is_timed {
-        let time = format!("Time: {}", app.game.seconds);
+        let time = tr!("Time: {seconds}", seconds = app.game.seconds);
         parts.push(text("time", time, field, look));
     }
     app.parts.status.update("status", parts, page);
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         let is_on = match name {
             "status-bar" => Some(app.options.has_status),
@@ -439,7 +448,11 @@ pub fn space_of_backs(count: usize) -> u32 {
 
 /// Where the backs are there
 pub fn places_of_backs(app: &App, page: &mut Page) {
-    page.text("backs-title", "Card backs", "text-sm font-semibold text-fg");
+    page.text(
+        "backs-title",
+        tr!("Card backs"),
+        "text-sm font-semibold text-fg",
+    );
     let at = app.back_index().map_or(String::new(), |i| i.to_string());
     let grid = [
         val("count", app.backs.len().to_string()),
@@ -486,8 +499,8 @@ pub fn backs(app: &mut App, page: &mut Page) {
     let chosen = app.back_index().map(|i| &app.backs[i]);
     let tone = chosen.filter(|b| b.has_tones).map(|_| {
         let options = backs::TONES.map(|(tone, label)| match tone {
-            "" => format!("yellow={label}"),
-            tone => format!("{tone}={label}"),
+            "" => format!("yellow={}", tr_now!(label)),
+            tone => format!("{tone}={}", tr_now!(label)),
         });
         let back = app.back();
         let (_, tone) = app.split_back(&back);
@@ -499,7 +512,7 @@ pub fn backs(app: &mut App, page: &mut Page) {
         ];
         Part::new("view", "tone-row", |id, page| {
             page.view(id, "flex-row items-center gap-3", |page| {
-                page.text("tone-label", "Skin tone", "text-sm text-fg");
+                page.text("tone-label", tr!("Skin tone"), "text-sm text-fg");
                 page.put("select", "tone", &props);
             });
         })
@@ -511,46 +524,66 @@ pub fn backs(app: &mut App, page: &mut Page) {
 fn again(app: &App, page: &mut Page) {
     let game = &app.game;
     let mut lines = Vec::new();
-    lines.extend(score(app).map(|s| format!("Score: {s}")));
+    lines.extend(score(app).map(|s| tr!("Score: {score}", score = s)));
     if game.bonus > 0 {
-        lines.push(format!("Time bonus: {}", game.bonus));
+        lines.push(tr!("Time bonus: {points}", points = game.bonus));
     }
     if game.rules.is_timed {
-        lines.push(format!("Time: {} seconds", game.seconds));
+        lines.push(trn!(
+            "Time: {count} second",
+            "Time: {count} seconds",
+            game.seconds
+        ));
     }
-    Alert::new("You Won")
+    Alert::new(tr!("You Won"))
         .text(&lines.join("\n"))
-        .button("yes", "Deal Again")
-        .button("cancel", "Not Now")
+        .button("yes", tr!("Deal Again"))
+        .button("cancel", tr!("Not Now"))
         .with("app-id", APP)
         .parent("w")
         .put("again", page);
 }
 
 const HELP: [&str; 6] = [
-    "Move all cards to the four foundations at the upper right, each suit in order from ace to king.",
-    "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can \
-     move several cards together if they’re in order. Only a king can go to an empty column.",
-    "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click \
-     anywhere to move all cards that fit.",
-    "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a \
+    tr_later!(
+        "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+    ),
+    tr_later!(
+        "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can \
+     move several cards together if they’re in order. Only a king can go to an empty column."
+    ),
+    tr_later!(
+        "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click \
+     anywhere to move all cards that fit."
+    ),
+    tr_later!(
+        "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a \
      column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. \
      Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third \
-     if you draw three. You get a time bonus if you win.",
-    "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock \
-     only once, or three times if you draw three cards.",
-    "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to \
-     pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint.",
+     if you draw three. You get a time bonus if you win."
+    ),
+    tr_later!(
+        "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock \
+     only once, or three times if you draw three cards."
+    ),
+    tr_later!(
+        "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to \
+     pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+    ),
 ];
 
 fn help(page: &mut Page) {
     let content = |page: &mut Page| {
         for (i, line) in HELP.iter().enumerate() {
             let look = "text-sm text-fg w-full break-words shrink-0";
-            page.text(&format!("help-{i}"), line, look);
+            page.text(&format!("help-{i}"), tr_now!(line), look);
         }
     };
-    let sheet = byo_kit::page::Sheet::new(APP, "How to Play", 480);
-    sheet.draw(page, content, Actions::new().confirm("sheet-no", "Done"));
+    let sheet = byo_kit::page::Sheet::new(APP, tr!("How to Play"), 480);
+    sheet.draw(
+        page,
+        content,
+        Actions::new().confirm("sheet-no", tr!("Done")),
+    );
     page.focus("sheet-body", "");
 }

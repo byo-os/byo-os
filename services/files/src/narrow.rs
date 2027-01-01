@@ -3,6 +3,7 @@
 
 use byo::Prop;
 use byo_kit::device;
+use byo_kit::mirror;
 use byo_kit::out::{flag, val};
 use byo_kit::props::get;
 
@@ -165,13 +166,13 @@ impl View {
     ) -> bool {
         let number = |name| get(props, name)?.parse::<f64>().ok();
         let at = (
-            number("client-x").unwrap_or(0.0),
+            mirror::across(props).unwrap_or(0.0),
             number("client-y").unwrap_or(0.0),
         );
         let pointer = get(props, "pointer-id").unwrap_or_default();
         if kind == "pointerdown" {
             let is_first = matches!(get(props, "button"), None | Some("0"));
-            let is_at_edge = is_first && device::from_left(props).unwrap_or(0.0) < EDGE;
+            let is_at_edge = is_first && device::from_edge(props).unwrap_or(0.0) < EDGE;
             self.space.swipe = is_at_edge.then(|| Swipe {
                 pointer: pointer.to_owned(),
                 from: at,
@@ -232,8 +233,8 @@ impl View {
              items-center justify-center pointer-events-none {look}"
         );
         let main = format!("{}-main", self.prefix);
-        let left = x.clamp(0.0, FAR) - 52.0;
-        let props = [val("class", class), val("left", format!("{left:.0}"))];
+        let start = x.clamp(0.0, FAR) - 52.0;
+        let props = [val("class", class), val("start", format!("{start:.0}"))];
         page.patch_with("view", &main, |page| {
             page.put_with("view", &format!("{main}-back"), &props, |page| {
                 let icon = [

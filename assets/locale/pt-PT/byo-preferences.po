@@ -1,0 +1,6506 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "Este computador"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "Detalhes do hardware"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "Informações do dispositivo"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "Licenças de software"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "Licenças"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "Definições avançadas"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "Editor de configuração"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "Mais"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "Não é possível contactar este dispositivo. Tente novamente mais tarde."
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "De momento, não é possível partilhar as definições. Tente novamente."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "Conta"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "Configurar conta"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "Ligue os seus dispositivos"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "Receção de ficheiros"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "Cole o que foi copiado noutro dispositivo nos últimos dois minutos"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "Área de transferência partilhada"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "O que está a fazer noutro dispositivo aparece no fim da Dock"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "Continuar noutros dispositivos"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "Controlos multimédia"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "Impressoras"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "Mostrar notificações nos meus outros dispositivos"
+
+#: apps/preferences/src/account.rs
+msgid "Only for This Device"
+msgstr "Só para este dispositivo"
+
+#: apps/preferences/src/account.rs
+msgid "Same on All Devices"
+msgstr "Iguais em todos os dispositivos"
+
+#: apps/preferences/src/account.rs
+msgid "Same as “{name}”"
+msgstr "Como “{name}”"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "As definições atuais deste dispositivo são guardadas durante 30 dias."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "Definições e temas"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "Anular alteração de {setting}"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "Refazer alteração de {setting}"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "Janelas e botões"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "Texto"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "Campos e listas"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "Barra de título"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "Barra de título inativa"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "Título inativo"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "Seleção"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "Texto selecionado"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "Descrições de ajuda"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "Esquema de cores"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "Personalizar…"
+
+#. The title of a small window that doesn’t have the focus, to show its colors
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "Inativa"
+
+#. Title of a small picture of the active window
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "Ativa"
+
+#. An example of text that is selected
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "Selecionado"
+
+#. An example of a button in a window
+#. The menus of an app are behind one button
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "Botão"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "Descrição de ajuda"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (direita)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "Esquema de cores"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "Eliminar “{name}”?"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "Não é possível anular esta ação."
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "Guardar esquema de cores"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "Gerir componentes…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count} instalado"
+msgstr[1] "{count} instalados"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "Dicionários disponíveis"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "Vozes disponíveis"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "Modelos de fala disponíveis"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "Tipos de letra disponíveis"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "Programas disponíveis"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "Componentes"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "Nenhum instalado"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "A procurar componentes…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "Mostra, adiciona e remove os seus tipos de letra"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "Tipos de letra"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "Abrir Catálogo tipográfico"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "Programas, dicionários e vozes que as apps utilizam"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "Versão mais antiga"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}. Para instalar, execute este comando num terminal: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "Mostrar menos"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "Mostrar tudo"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} disponível"
+msgstr[1] "{count} disponíveis"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick"
+msgstr "Manípulo esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick"
+msgstr "Manípulo direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad"
+msgstr "Botão direcional"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert left stick"
+msgstr "Inverter manípulo esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Invert right stick"
+msgstr "Inverter manípulo direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "Controller"
+msgstr "Comando"
+
+#: apps/preferences/src/controllers.rs
+msgid "Bottom button"
+msgstr "Botão de baixo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right button"
+msgstr "Botão da direita"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left button"
+msgstr "Botão da esquerda"
+
+#: apps/preferences/src/controllers.rs
+msgid "Top button"
+msgstr "Botão de cima"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left bumper"
+msgstr "Bumper esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right bumper"
+msgstr "Bumper direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left trigger"
+msgstr "Gatilho esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right trigger"
+msgstr "Gatilho direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "Left stick button"
+msgstr "Botão do manípulo esquerdo"
+
+#: apps/preferences/src/controllers.rs
+msgid "Right stick button"
+msgstr "Botão do manípulo direito"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad up"
+msgstr "Botão direcional para cima"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad down"
+msgstr "Botão direcional para baixo"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad left"
+msgstr "Botão direcional para a esquerda"
+
+#: apps/preferences/src/controllers.rs
+msgid "D-pad right"
+msgstr "Botão direcional para a direita"
+
+#: apps/preferences/src/controllers.rs
+msgid "Connect one with a cable, or in Bluetooth settings"
+msgstr "Ligue um com um cabo ou nas definições de Bluetooth"
+
+#: apps/preferences/src/controllers.rs
+msgid "No controllers"
+msgstr "Nenhum comando"
+
+#. {charge} is how full its battery is, such as 80%
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}, charging"
+msgstr "Jogador {player} · {charge}, a carregar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player} · {charge}"
+msgstr "Jogador {player} · {charge}"
+
+#: apps/preferences/src/controllers.rs
+msgid "Player {player}"
+msgstr "Jogador {player}"
+
+#. A heading above how controllers are used outside of games
+#: apps/preferences/src/controllers.rs
+msgctxt "noun"
+msgid "Use"
+msgstr "Utilização"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+msgstr "Mova-se entre os controlos com o botão direcional ou o manípulo esquerdo e desloque com o manípulo direito"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Navigate with controllers"
+msgstr "Navegar com comandos"
+
+#: apps/preferences/src/controllers.rs
+msgid "Confirm with the button that usually goes back"
+msgstr "Confirmar com o botão que normalmente volta atrás"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Swap confirm and back"
+msgstr "Trocar confirmar e voltar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Scrolling speed"
+msgstr "Velocidade de deslocamento"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr "Vibração"
+
+#: apps/preferences/src/controllers.rs
+msgid "How far you have to move a stick before it responds"
+msgstr "Quanto é preciso mover um manípulo para que responda"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
+msgid "Stick dead zone"
+msgstr "Zona morta dos manípulos"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as Controller"
+msgstr "Igual ao comando"
+
+#: apps/preferences/src/controllers.rs
+msgid "Generic"
+msgstr "Genérico"
+
+#: apps/preferences/src/controllers.rs
+msgid "Button labels"
+msgstr "Etiquetas dos botões"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "Para telemóveis e ecrãs táteis"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Controller"
+msgstr "Comando no ecrã"
+
+#: apps/preferences/src/controllers.rs
+msgid "In games that support controllers, if none is connected"
+msgstr "Em jogos compatíveis com comandos, se nenhum estiver ligado"
+
+#: apps/preferences/src/controllers.rs
+msgid "Also outside of games"
+msgstr "Também fora dos jogos"
+
+#: apps/preferences/src/controllers.rs
+msgid "Chosen by Games"
+msgstr "Escolhida pelos jogos"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr "Ancorado"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr "Dividido"
+
+#: apps/preferences/src/controllers.rs
+msgid "On Top of the Game"
+msgstr "Por cima do jogo"
+
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "Posição"
+
+#: apps/preferences/src/controllers.rs
+msgid "Opacity"
+msgstr "Opacidade"
+
+#: apps/preferences/src/controllers.rs
+msgid "Other Apps"
+msgstr "Outras apps"
+
+#: apps/preferences/src/controllers.rs
+msgid "For Linux and Windows games that don’t know the on-screen controller"
+msgstr "Para jogos de Linux e Windows que não conhecem o comando no ecrã"
+
+#: apps/preferences/src/controllers.rs
+msgid "Keyboard and Mouse"
+msgstr "Teclado e rato"
+
+#. What a button of a controller does
+#: apps/preferences/src/controllers.rs
+msgctxt "button"
+msgid "Nothing"
+msgstr "Nada"
+
+#: apps/preferences/src/controllers.rs
+msgid "Act as"
+msgstr "Funcionar como"
+
+#: apps/preferences/src/controllers.rs
+msgid "Sticks"
+msgstr "Manípulos"
+
+#: apps/preferences/src/controllers.rs
+msgid "Buttons"
+msgstr "Botões"
+
+#: apps/preferences/src/controllers.rs
+msgid "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+msgstr "Prima um botão para ver qual é e escolha o que faz. Mantenha Start premido quando terminar."
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "Navegador web"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "Calendário"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "Imagens"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "Documentos PDF"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "Ficheiros de texto"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "Pastas"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "Arquivos comprimidos"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "App predefinida para"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "Definir como predefinição"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "Não foi possível alterar a app predefinida"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "Não é possível listar as apps porque o byo-apps não está em execução"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "Preencher ecrã"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "Ajustar ao ecrã"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "Mosaico"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "Muito pequeno"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "Muito grande"
+
+#. A size of icons
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "Enorme"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "Data de modificação"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "Data da última abertura"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "Data de adição"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "Data de criação"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "Etiquetas"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "Aplicação"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "Preto"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "Branco"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "Cinzento"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "Azul"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "Verde"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "Vermelho"
+
+#: apps/preferences/src/desktop.rs
+msgid "Graphite"
+msgstr "Grafite"
+
+#: apps/preferences/src/desktop.rs
+msgid "Silver"
+msgstr "Prata"
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr "Azul-petróleo"
+
+#. The color navy blue
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr "Azul-marinho"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "Roxo"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr "Ameixa"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "Laranja"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "Amarelo"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr "Castanho"
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr "Neste computador"
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr "Muda com o modo escuro"
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr "Desenhado para o seu monitor"
+
+#: apps/preferences/src/desktop.rs
+msgid "Your image"
+msgstr "A sua imagem"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr "Escolher ficheiro…"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "Utilizar predefinição"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "Mesma imagem"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "Imagem no modo escuro"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "Utilizar a mesma imagem"
+
+#. How the wallpaper fits the screen
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "Ajuste ao ecrã"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "Cor de fundo"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "Papel de parede"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr "Combina com {theme}"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "Cores"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "Mostrar ficheiros na secretária"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "Tamanho dos ícones"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "Ordem inversa"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "Prima uma pilha para a expandir"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "Agrupar em pilhas por"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "Escolher papel de parede"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "Dicionários"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "Do projeto LibreOffice"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "Mais idiomas"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr "{scale} (recomendado)"
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr "{scale} ({own} recomendado)"
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr "Equivale a {width} × {height}"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "Mais espaço"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "Maior"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "Escala"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "Não disponível com esta escala, pois requer demasiados píxeis"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "Não tem efeito com esta escala"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "Tudo é desenhado maior e depois reduzido, para que as linhas sejam uniformes"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "O texto e os controlos ficam nítidos. Só o que as próprias apps desenham é reduzido."
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "Escala fracionária"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "Nítida"
+
+#. How text is drawn at scales such as 125 %: as sharp as possible
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "Uniforme"
+
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr "Processador gráfico"
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "Software"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr "Software, sem transparência"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr "Software, sem composição"
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr "Software, simplificado"
+
+#. How many colors there are
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr "Milhões"
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr "Milhares"
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr "16 tons de cinzento"
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr "4 tons de cinzento"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr "Preto e branco"
+
+#. The size of pixels
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "Normal"
+
+#. What draws the screen: the graphics processor or software
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr "Composição gráfica"
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr "Mostrar tudo com menos cores"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr "Limitar cores"
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr "Desenhar menos píxeis, mas maiores, como nos monitores antigos"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr "Tamanho dos píxeis"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "Estilo"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "Barra de tarefas"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "Ícones na secretária"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "Ocultar automaticamente a barra de tarefas"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "Para mostrar a barra de tarefas, mova o ponteiro para a margem do ecrã onde ela se encontra"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "Ocultar automaticamente a Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "Para mostrar a Dock, mova o ponteiro para a margem do ecrã onde ela se encontra"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "Minimizar janelas para o ícone da app"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "Mostrar fundo"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "Mostrar pré-visualizações das janelas"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "Para ver as janelas de uma app, mantenha o ponteiro sobre ela"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "Barra de menus"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "Menus das apps"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "Na parte superior do ecrã"
+
+#. Where the menu bar of apps is
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "Nas janelas"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgctxt "menu"
+msgid "Floating"
+msgstr "Flutuantes"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "Mostrar os menus das apps como um botão"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "Para mostrar a barra de menus, mova o ponteiro para a parte superior do ecrã"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "Ocultar automaticamente a barra de menus"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "Em ecrã completo"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "Mostrar logótipo a cores"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "Utilizado no Calendário e no calendário da barra de menus"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "Menu"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "Duas colunas"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "Ecrã completo"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "Todas as apps"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "Mostrar apps afixadas na secretária"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "Os ficheiros na secretária estão ocultos"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "Apps afixadas"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "Primeiro dia da semana"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "Segunda-feira"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "Domingo"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "Agrupar janelas por app"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "Quando a barra de tarefas estiver cheia"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "Mostrar apps mantidas na barra de tarefas"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "Em pausa porque o disco está quase cheio"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "Só são pesquisados os nomes, pois não é possível abrir ficheiros em segurança neste sistema"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "O índice está cheio, pelo que só são pesquisados os nomes dos ficheiros novos"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ficheiro"
+msgstr[1] "{count} ficheiros"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "Continua quando o computador estiver menos ocupado"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "Continua quando o computador estiver a carregar"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "A procurar ficheiros…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "Falta {count} ficheiro"
+msgstr[1] "Faltam {count} ficheiros"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "Mostrar menos"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr "Mostrar todos ({count, number})"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "Palavra-passe incorreta"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "Este tipo de segurança não é suportado"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "Não responde"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "O emparelhamento foi recusado"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "Não foi possível ligar"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} h"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "Procurar dispositivos"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "Os meus dispositivos"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "Dispositivos próximos"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "Bateria {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "Detalhes…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "Silenciado"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "Repor som"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "Saída"
+
+#. For sound, such as a microphone
+#: apps/preferences/src/hardware.rs
+msgid "Input"
+msgstr "Entrada"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "Nível de entrada"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "Volume e ligações das apps"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "Abrir Misturador de áudio"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "A carregar, {time} até à carga completa"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "A carregar"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "Totalmente carregada"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Ligada à corrente, não está a carregar"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} restantes"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "A utilizar a bateria"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "Mais lento, para maior duração da bateria"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "Consome mais energia"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "Modo de energia"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "Baixo consumo"
+
+#: apps/preferences/src/hardware.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "Alto desempenho"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "Brilho"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "São mostradas as primeiras apps mantidas na Dock"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "Apps na Dock"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "Repõe todas as apps no lugar e remove as pastas"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "Disposição predefinida"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "Repor ecrã principal"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "Repor o ecrã principal?"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "Todas as apps voltam ao lugar onde estavam inicialmente e as pastas são removidas. As apps continuam instaladas."
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "Teclado físico"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C para copiar, ⌘Q para sair, ⌘Tab para alternar entre apps"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C para copiar, Alt+F4 para sair, Alt+Tab para alternar entre apps"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "Atalhos de teclado"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "Estilo Cupertino"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "Estilo Redmond"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab percorre todos os controlos. Prima ⌃F7 para desativar."
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab percorre apenas os campos de texto e as listas. Prima ⌃F7 para ativar."
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "Navegação por teclado"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K para cortar até ao fim da linha, ⌃Y para colar, ⌃Espaço para definir a marca"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "Os campos de uma linha começam no modo de inserção"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "Edição de texto"
+
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "Padrão"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "Multicolor"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "Rosa"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "Barras de deslocamento"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "Ao deslocar"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "Ao ultrapassar o fim"
+
+#. What happens when scrolling past the end
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "Ressaltar"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "Esticar"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "Iluminar"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "Barras de título"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "Apenas quando necessário"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "Barras de ferramentas"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "Apenas ícones"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "Ícones e texto"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "Animações das janelas"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "Desvanecer e ampliar"
+
+#. An animation: windows fade in and out
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "Desvanecer"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "Desvanecer e inclinar"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "Contornos"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "Contornos ao minimizar"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "Barra de título em movimento"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr "Ao mover janelas"
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr "Mostrar conteúdo"
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr "Mostrar contorno"
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr "Mostrar moldura"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "Botão de maximizar"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "Maximizar"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "Ajustar ao conteúdo"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} só tem um aspeto claro"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} só tem um aspeto escuro"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "Definido por {name}"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "Cor de destaque"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "Cores de destaque das apps"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "Reabra as apps para ver os novos ícones"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "Ícones de apps e ficheiros"
+
+#: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr "Por exemplo, o Calendário com o dia"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr "Ícones dinâmicos de apps"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "Ícones das barras de ferramentas"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "Ícones coloridos nas barras de ferramentas"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "Forma dos ícones das apps"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "Fundo dos ícones das apps"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "Com base no ícone"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "Adiciona luz e sombras"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "Sombreado dos ícones das apps"
+
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr "Mais nítido em LCD"
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr "Apenas texto grande"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "Tamanho do texto"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr "Suavizar texto"
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr "A partir de {value} píxeis"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "Aumentar contraste"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "Reduzir movimento"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "As definições não estão disponíveis porque o byo-settings não está em execução"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Plano"
+
+#. App icons keep the shape that they have
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "Original"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "Arredondada"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "Supercírculo"
+
+#. The shape of app icons
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "Círculo"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Monocromático"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "Estilo da Dock"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "Estilo de “Todas as apps”"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "Duas colunas"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "Ecrã completo"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "Posição da Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "Estilo dos menus das apps"
+
+#. The menus of an app are shown as a row of titles, not as one button
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "Títulos"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "Relógio e ícones da barra de menus"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "Na barra de menus"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "No canto"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "Na barra de tarefas"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "Fundo da secretária"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "Papel de parede predefinido"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "Papel de parede do tema"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "Igual para todos"
+
+#. Each app has another accent color
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "Diferente"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "Posição dos botões"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "Caixas de diálogo"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "Presa à janela"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "Janela separada"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "Meio do ecrã"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "Posição da barra de deslocamento"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "Ambos os lados"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "Minimizar, fechar"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "Fechar, maximizar"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "Botão de menu"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "Apenas menu"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "Cores e ícones"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "Secretária e Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "Menus"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "Janelas"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "Deslocamento"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "Adaptar outras definições a “{theme}”?"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "Adaptar definições a “{theme}”"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "Adaptar tudo"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "Manter definições atuais"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "Adaptar ao tema"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "Este tema recomenda definições diferentes para {a}, {b} e mais {count}."
+msgstr[1] "Este tema recomenda definições diferentes para {a}, {b} e mais {count}."
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "Este tema recomenda definições diferentes para {settings}."
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "Adaptar ao tema"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "Recomendado: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "Notas"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "Caixa de entrada"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "Fotografias"
+
+#. The folder with all files of a person
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "Pasta pessoal"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "Faturas"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "Receitas"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "Viagens"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "Todas as notas"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "Compras"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "Maçãs"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "Pão"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "Café"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "Azeite"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "Tomates"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "Não está ao lado"
+
+#. The other device is above this display
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "Acima"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "Abaixo"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "Não está na mesma rede"
+
+#. The state of another device, whose screen is locked
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "Bloqueado"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "Não permite o controlo"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "Empurre o ponteiro contra a margem do monitor para passar para um dispositivo ao lado"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "Teclado e ponteiro"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "Um teclado e um ponteiro para todos os dispositivos"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "Pesquisar redes"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "Redes conhecidas"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "Redes fora do alcance"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "Outras redes"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "Rede oculta"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "Aceder a outra rede…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard ou OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "Adicionar a partir de ficheiro"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "Fora do alcance"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "Cabo desligado"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "Não segura: outras pessoas podem ver dados não encriptados"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "Isto não é um ficheiro WireGuard ou OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "Mude primeiro o nome do ficheiro: até 15 letras, algarismos e hífenes, seguidos de .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "O suporte para este tipo de VPN não está instalado"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "Não é possível importar ficheiros de VPN neste computador"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "Não foi possível importar o ficheiro"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "Abertura de arquivos comprimidos"
+
+#. An option: archives are extracted when opened
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "Extrair"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "Mostrar conteúdo"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "Pesquisa"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "Quando desativado, só são pesquisados os nomes dos ficheiros"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "Pesquisar no conteúdo dos ficheiros"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "Pesquisar nos seus outros dispositivos"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "Apenas enquanto estiverem online"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "Pausar indexação"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "Índice"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "Reconstruir índice"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "Capturas e gravações de ecrã"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "As gravações são guardadas na secretária"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "Guardar em"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "Área de transferência"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "Mostrar ponteiro"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "Mostrar miniatura flutuante"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "Aparece no canto durante alguns segundos. Prima-a para a abrir ou arraste-a para algum lado."
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "Incluir sombras das janelas"
+
+#. A heading above settings for videos of the screen
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "Gravações"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "Gravar o áudio do computador"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "Taxa de fotogramas"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "Após 1 minuto"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "Após 5 minutos"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "Após 10 minutos"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "Após 30 minutos"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "Após 1 hora"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "Após {count} minuto"
+msgstr[1] "Após {count} minutos"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "Ecrã bloqueado"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use"
+msgstr "Quando o computador não está a ser utilizado"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "Bloquear automaticamente"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "Bloquear antes de suspender"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "Palavras-passe"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "Quando o cofre não está a ser utilizado"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "Só aparecem as notificações urgentes. Todas as outras vão para a lista."
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "Não incomodar"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "Partilhar com o sistema anfitrião"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "Se o BYO/OS for executado numa janela, pode copiar e colar entre ele e o sistema à volta"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "Histórico"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Se desativar esta opção, o histórico é eliminado, incluindo os itens afixados"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "Manter histórico da área de transferência"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Quando desativado, o item que escolher é apenas copiado"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "Colar imediatamente o item escolhido"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "Mais opções"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "Itens"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "Os itens afixados não são contados"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "Número máximo"
+
+#. For how long copied things are kept. A time follows, such as “7 days”
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "Manter durante"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 dia"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 dias"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 dias"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 ano"
+
+#. How long something is kept
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "Para sempre"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} dia"
+msgstr[1] "{count} dias"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "Incluir imagens"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "Os ficheiros não são encriptados. Quando desativado, o histórico é eliminado ao terminar sessão."
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "Guardar histórico no disco"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "Hardware"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "Sistema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "configurar iniciar terminar sessão dispositivos família amigos pessoas grupos sincronizar partilhar pastas partilhadas recuperação recuperar palavra-passe perdido emparelhar ligar conta"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "Início de sessão e recuperação"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "recuperar perdido perdida esqueci palavra-passe e-mail frase de acesso kit confiança pessoas servidor dispositivos"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "Partilhado entre os meus dispositivos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "sincronizar partilhar área de transferência notificações continuar definições temas impressoras multimédia telemóvel portátil outros dispositivos pausar"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "Pastas partilhadas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "sincronizar partilhar ficheiros ligação pessoas dispositivos"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "Família"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "crianças filhos controlo parental adultos membros organizador"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "Pessoas e grupos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "amigos contactos lista listas equipa casa agregado bloqueado convidado passe permissões"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "tema aspeto escuro claro aparência"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "papel de parede janelas barra de menus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "papel de parede ficheiros fundo área de trabalho ambiente de trabalho"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr "Papéis de parede online"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr "fotografias fotos pinturas commons museu explorar transferir descarregar download fundo de ecrã"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr "Proteção de ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr "proteção de ecrã protetor de ecrã screensaver inatividade animação canos voar"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock e barra de menus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "painel barra de tarefas"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "cantos ativos"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "Ecrã principal"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "apps pastas dock repor ecrã inicial"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "silêncio silencioso alertas mensagens permissões"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "sem fios wireless wlan internet rede palavra-passe oculta"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "internet ethernet cabo vpn wireguard openvpn endereço ip dhcp dns router proxy"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "dispositivos auscultadores auriculares"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "áudio volume"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "ecrã ecrãs monitor monitores resolução disposição"
+
+#: apps/preferences/src/pages.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "Energia"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "energia"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "escrever digitar idiomas atalhos"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "Teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "tátil toque virtual telemóvel tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "Fontes de introdução"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "métodos de introdução idiomas disposição escrever japonês chinês coreano"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "Ortografia"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "dicionários dicionário erros texto corretor"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "Ditado"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "voz falar fala para texto microfone whisper acessibilidade"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "Ponteiro do rato"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "cursor cursores"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers"
+msgstr "Comandos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad joystick game pad xbox playstation nintendo"
+msgstr "comando comandos gamepad joystick game pad xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "imprimir impressão fila trabalhos digitalizador scanner"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "sistema computador"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "Acerca"
+
+#. A page with information about this computer
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "versão computador processador memória licenças"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "Idioma e região"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "país formatos unidades celsius fahrenheit métrico língua"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "Data e hora"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "relógio fuso horário 24 horas calendário automático ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "espaço em disco livre cheio volumes"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "Utilizadores"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "contas nome imagem avatar fotografia"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "Ficheiros e pesquisa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "arquivos comprimidos zip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "copiar colar histórico"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "Capturas de ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "gravações vídeos captura de ecrã screenshot"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Writing Tools"
+msgstr "Ferramentas de escrita"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ia inteligência artificial modelo de linguagem assistente rever reescrever resumir traduzir ollama lm studio agentes"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "Ajuda e gestão"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "obter ajuda suporte assistência remota administrador gerir configurar código equipa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "programas definições permissões mapas leitor visualizador lembretes contactos torrents máquinas virtuais agentes ambiente de trabalho remoto partilha de ecrã"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "Apps predefinidas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "abrir com navegador browser correio e-mail música imagens vídeos texto PDF pastas arquivos calendário"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "instalar instalado desinstalar remover dependências pacotes transferências transferido armazenamento espaço tamanho opcional extensões motor dicionário dicionários vozes modelos fala ditado ortografia tipos de letra ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "Privacidade e segurança"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "permissões apps sandbox contactos calendários notificações gravação"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "Sandboxes"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "sandbox restringir isolar ficheiros rede acesso apps"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "Ecrã bloqueado"
+
+#. What is shown while the screen is locked. A noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr "bloquear desbloquear bloqueio palavras-passe senha pin padrão impressão digital chave de segurança yubikey rosto reconhecimento facial privacidade"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "tamanho do texto contraste movimento zoom ponteiro maior teclado ditado"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "Texto falado"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "voz vozes falar ler em voz alta texto para fala piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "Tema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "estilo skin retro clássico redmond cupertino paper adaptar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "cores tema combinação personalizar botões deserto tijolo alto contraste"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "cores escuras claras modo tema noite escuro claro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "realce destaque"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "Tema dos ícones"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "ícones"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "ícones mosaicos arredondados supercírculo círculo ios android quadrados cantos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "ícones mosaicos cor branco preto"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr "widgets dinâmico calendário dia meteorologia tempo relógio mudar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "ícones mosaicos luz sombras profundidade gradiente plano"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "sempre mostrar ocultar deslocar scroll sobreposição"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "no fim ao deslocar scroll ressaltar elástico esticar iluminar luz parar nenhum"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "janelas sempre legenda"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "abrir fechar minimizar efeitos zoom desvanecer vidro contornos barra de título nenhum"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr "mover redimensionar arrastar contorno conteúdo em direto janelas wireframe"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "zoom verde ecrã completo ecrã inteiro ajustar ao conteúdo preencher tamanho option janela duplo clique barra de título"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "tipo de letra maior menor escala zoom"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr "tipo de letra fonte antialiasing anti-aliasing suavização suavizar píxeis nítido nitidez cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "mais alto contraste acessibilidade"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "menos animações acessibilidade"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "fundo imagem"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "Fonte do papel de parede"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "online web internet fotografias pinturas museu wikimedia imagem do dia"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "Assunto do papel de parede"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "paisagens animais cidades imagens online"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "Mudar papel de parede automaticamente"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "a cada hora dia semana seguinte rodar apresentação"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "Papel de parede no modo escuro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "quando tudo está escuro fundo imagem"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr "Cor sólida como papel de parede"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr "fundo liso simples cor única"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "Escala do papel de parede"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "tamanho do fundo preencher ajustar centrar mosaico esticar"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "Cor de fundo do papel de parede"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "à volta"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "ícones ocultar"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "Tamanho dos ícones da secretária"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "tamanho dos ícones na secretária ambiente de trabalho maior menor"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "Ordenar ficheiros na secretária"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "ordem organizar dispor"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "Ordenar ficheiros por ordem inversa"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "ao contrário descendente decrescente secretária"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "Agrupar ficheiros em pilhas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "pilhas da secretária tipo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "ecrã principal número de"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "disposição predefinida ordem pastas organizar"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "Posição da Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "lado esquerda direita baixo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "mostrar ocultar automaticamente"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "Estilo da Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "barra de tarefas barra botões janelas iniciar aspeto"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "pequenas imagens ao apontar para apps dock barra de tarefas miniaturas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dock application program"
+msgstr "dock app aplicação programa ícone"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "Mostrar fundo da Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "transparente ícones"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "iniciador menu lista duas colunas ecrã completo iniciar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "iniciador ecrã principal ícones em vez de ficheiros papel de parede"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "Repor apps afixadas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "iniciador predefinição pastas ordem todas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "barra de menus posição global nas janelas flutuante painel vertical destacar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "barra de menus hambúrguer ocultar títulos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "mostrar ecrã completo painel ocultar automaticamente"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "com as suas cores barra de menus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "calendário segunda-feira domingo"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "Ordem das apps na Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "mover organizar reorganizar ícones"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "Ícones da barra de menus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "na bandeja mostrar ocultar ordem mover área de transferência meteorologia tarefas som bateria"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "Posição dos botões das janelas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "botões das janelas lado esquerda direita fechar minimizar barra de título"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "Barra de gestos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "na parte inferior das janelas toque pega dedo deslizar início"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "Cantos ativos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "do ecrã vista geral mostrar secretária todas as janelas"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "Mostrar a prateleira"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "arrastar e largar segurar margem agitar"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "Posição da prateleira"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "arrastar e largar lado esquerda direita margem do ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "notificações silêncio silencioso concentração"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr "Atualizar apps em segundo plano"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr "segundo plano atualizar atualização obter notícias bateria dados fechada background"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr "Mostrar emblemas nos ícones das apps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr "emblema contagem número não lidas dock barra de tarefas ponto vermelho bolinha badge"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "teclas mac pc comando control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab foco botões controlos acessibilidade"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "edição emacs vim teclas"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "Verificar ortografia"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "erros dicionário corretor"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "Idiomas da ortografia"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "do dicionário"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "Dicionários de ortografia"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "para a ortografia transferir instalar idiomas hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "Teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "mostrar tátil virtual telemóvel tablet"
+
+#: apps/preferences/src/pages.rs
+msgid "Add on-screen keyboard"
+msgstr "Adicionar teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr "disposição idioma língua layout qwerty azerty qwertz hcesar dvorak japonês chinês coreano"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "Tamanho das teclas no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "teclado maior menor"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "Maiúsculas automáticas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "letras maiúsculas frases teclado no ecrã shift"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "Atalho de ponto final"
+
+#. Pressing the space bar twice writes a period (.)
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "ponto final toque duplo espaço duas vezes teclado no ecrã"
+
+#. Each letter is shown larger while its key is pressed
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "Pré-visualização de caracteres"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "letras ampliadas teclas teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr "Posição do teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr "uma mão esquerda direita dividido flutuante horizontal"
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr "Sugestões ao escrever"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr "palavras texto preditivo previsão completar teclado no ecrã virtual"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr "Correção automática"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr "autocorreção corretor gralhas erros teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr "Deslizar para escrever"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr "deslizar arrastar gesto swipe teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr "Sugerir frases"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr "prever frases palavras ia inteligência artificial modelo de linguagem teclado no ecrã"
+
+#. Turns straight quotes into curly ones and two hyphens into a dash
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr "Pontuação inteligente"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr "aspas travessões hífenes teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr "Linha de números"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr "números algarismos dígitos teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr "Teclas modificadoras no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr "control option command ctrl alt escape tab terminal código"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr "Cliques das teclas"
+
+#. Sounds of the keyboard on the screen
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr "som barulho do teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr "Vibração do teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr "vibrar háptico tátil resposta ao toque haptic"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr "Autocolantes"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr "teclado no ecrã imagens figurinhas stickers"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "Mostrar painel do teclado"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "no ecrã virtual secretária rato janela acessibilidade"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "Teclas de função"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape painel do teclado no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gamepad d-pad stick console"
+msgstr "comando gamepad botão direcional d-pad manípulo analógico stick consola"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller buttons a b cross circle"
+msgstr "comando botões a b cruz círculo"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller vibration"
+msgstr "Vibração do comando"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rumble haptics"
+msgstr "vibração vibrar háptico rumble"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller drift"
+msgstr "drift comando manípulo analógico mexe sozinho"
+
+#: apps/preferences/src/pages.rs
+msgid "Controller button labels"
+msgstr "Etiquetas dos botões do comando"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "xbox playstation nintendo"
+msgstr "xbox playstation nintendo"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller"
+msgstr "Comando no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "virtual gamepad joystick touch games"
+msgstr "comando virtual gamepad joystick tátil toque jogos"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen controller position"
+msgstr "Posição do comando no ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "docked split overlay"
+msgstr "ancorado dividido sobreposto"
+
+#: apps/preferences/src/pages.rs
+msgid "Controllers in other apps"
+msgstr "Comandos noutras apps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wayland x11 wine keyboard mouse"
+msgstr "wayland x11 wine teclado rato"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "Idiomas de introdução"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "para escrever método de introdução disposição japonês chinês coreano"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "Aprender com as suas escolhas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "memorizar o que é escolhido introdução japonês chinês"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "Tamanho do ponteiro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "do cursor do rato maior acessibilidade"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "Cor do ponteiro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "do cursor do rato"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "Agitar o ponteiro para o localizar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "para encontrar o cursor do rato maior"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "Utilizar ponteiros do sistema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "do tema de cursores rato"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "falar voz reconhecimento de fala para texto microfone escrever whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "Atalho do ditado"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "teclas iniciar control duas vezes microfone"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "Idioma do ditado"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "do reconhecimento de fala"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "Reconhecimento de fala"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "ditado motor em direto online openai servidor whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "Modelo de reconhecimento do ditado"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "precisão whisper rápido preciso equilibrado"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "Voz do texto falado"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "ler em voz alta falar texto para fala"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "Velocidade da fala"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "velocidade da voz mais rápido mais lento ler em voz alta"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "Mostrar controlos durante a fala"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "ler em voz alta pausar parar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "sem fios wireless wlan internet"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "Aceder a uma rede oculta"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "outra wi-fi sem fios palavra-passe"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "Adicionar uma VPN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "importar ficheiro wireguard openvpn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "fila de impressão documentos imprimir"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "Definir data e hora automaticamente"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "servidor ntp internet relógio"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "Fuso horário"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "cidade fuso horário relógio"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "Mostrar dia da semana na barra de menus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "relógio segunda-feira"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "Mostrar data na barra de menus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "relógio dia"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "Mostrar segundos na barra de menus"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "relógio hora"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "formato de 12 horas relógio am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "língua tradução traduzir"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "Idioma do sistema"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "língua tradução"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "Datas curtas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "formato ano"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "Números"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "separador decimal vírgula ponto milhares"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "Moeda"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "dinheiro euro dólar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "país formatos região"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "Formato da data"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "ordem dia mês primeiro"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "Unidade de temperatura"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "celsius fahrenheit meteorologia"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "Unidades de medida"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "métrico imperial milhas quilómetros"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "O seu nome"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "completo conta utilizador"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "Ver o que ocupa espaço"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "utilização do disco livre cheio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "microfone alto teste"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "Volume das apps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "misturador de áudio ligações"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "dispositivos sem fios"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "Dispositivo de saída"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "altifalantes colunas auscultadores som"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "Dispositivo de entrada"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "microfone som"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "Escala do monitor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "tamanho de tudo maior menor mais espaço escala zoom resolução percentagem recomendado retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "Monitor principal"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "ecrãs monitores com a dock disposição identificar número espaços separados partilhados juntos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "rato trackpad partilhar controlar portátil computador ao lado margem disposição"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "utilizar como telemóvel secretária computador modo automático tablet móvel tátil"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "tamanhos intermédios nítido regular uniforme desfocado"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "Resolução"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr "monitor ecrã tamanho píxeis taxa de atualização frequência hz modo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr "monitor ecrã profundidade de cor bits 16 256 paleta"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr "gpu processador gráfico placa gráfica software aceleração por hardware composição direto simples lento rápido"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr "monitor ecrã profundidade de cor 16 256 milhares milhões tons de cinzento preto e branco monocromático paleta retro"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr "monitor ecrã píxeis grandes dobro triplo retro baixa resolução escala inteira"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "Grande alcance dinâmico"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr mais brilhante do que branco xdr edr gama alargada cores vídeos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "carga carregar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "velocidade baixo poupança alto desempenho equilibrado rápido bateria"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "ecrã monitor luz"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr "Desligar o monitor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr "ecrã preto apagar inatividade minutos tempo energia"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr "Suspender ao utilizar a bateria"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr "suspensão hibernar dormir inatividade minutos tempo espera"
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr "Suspender automaticamente"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr "suspensão hibernar dormir ligado à corrente inatividade minutos tempo espera"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr "Iniciar proteção de ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr "protetor de ecrã screensaver inatividade minutos tempo nunca"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "Navegador web predefinido"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "sites internet browser"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "App de e-mail predefinida"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "para correio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "copiar colar outros dispositivos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "telemóvel portátil permitir"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "Pausar a partilha com este dispositivo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "parar todos os outros dispositivos offline"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "música vídeo reproduzir pausar outros dispositivos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "continuar dock apps janelas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "sincronizar mesmo papel de parede aspeto outros dispositivos"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "partilhar imprimir outros dispositivos"
+
+#. What happens when someone opens an archive
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "arquivo comprimido zip extrair descompactar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "ver dentro dos ficheiros conteúdo índice"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "ficheiros no portátil telemóvel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "parar índice bateria"
+
+#. What makes finding files fast. The noun
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "reconstruir pesquisa resultados em falta"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "Guardar capturas de ecrã em"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "para onde vão as capturas de ecrã pasta área de transferência"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "Mostrar ponteiro nas capturas de ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "cursor do rato"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "imagem pequena após uma captura de ecrã pré-visualização"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "Incluir sombras das janelas nas capturas de ecrã"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "sombras das janelas"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "som dos vídeos sistema"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "Taxa de fotogramas da gravação"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "imagens por segundo em vídeos fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "o que é copiado"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "Colar imediatamente do histórico da área de transferência"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "o que é escolhido logo"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "Tamanho do histórico da área de transferência"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "quanto é guardado número de itens"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "Guardar histórico da área de transferência durante"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "quanto tempo é guardado dias"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "Imagens no histórico da área de transferência"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "imagens fotografias"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "Guardar histórico da área de transferência no disco"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep store remember"
+msgstr "manter conservar armazenar memorizar"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "Partilhar área de transferência com o sistema anfitrião"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "fora mac janela copiar colar"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "Fornecedor das Ferramentas de escrita"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ia modelo de linguagem quem local ollama agente claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "Idiomas no menu Traduzir"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "traduzir adicionar idioma"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "Receber de qualquer pessoa próxima"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "ficheiros enviar estranhos localsend desconhecido"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr "Desbloquear com um PIN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr "código algarismos números"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr "Desbloquear com um padrão"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr "pontos desenhar gesto"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr "Desbloquear com uma impressão digital"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr "dedo leitor toque biometria biométrico digital"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr "Desbloquear com uma chave de segurança"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr "yubikey fido u2f usb chave de acesso passkey nitrokey"
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr "Desbloquear com o rosto"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr "reconhecimento facial cara câmara biometria biométrico"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "Bloquear o ecrã automaticamente"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "sozinho minutos tempo de inatividade"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "Bloquear o ecrã antes de suspender"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "dormir suspender inativo"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "Bloquear palavras-passe automaticamente"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "sozinhas minutos porta-chaves tempo"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "o que há neste computador informações do dispositivo hardware processador memória"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "código aberto créditos open source"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "tudo editor de configuração predefinições perito"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "Ponteiro do rato"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "Mova rapidamente o ponteiro de um lado para o outro para o tornar maior"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "Agitar para localizar"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "Não é possível alterar o tamanho e a cor destes ponteiros"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "Utilizado agora mesmo"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "Utilizado há {count} minuto"
+msgstr[1] "Utilizado há {count} minutos"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "Utilizado há {count} hora"
+msgstr[1] "Utilizado há {count} horas"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "Utilizado há {count} dia"
+msgstr[1] "Utilizado há {count} dias"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "ficheiros"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "redes"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "outros programas"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "As apps pedem estas permissões quando necessitam delas pela primeira vez."
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "Permissões"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} app"
+msgstr[1] "{count} apps"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "Nenhuma app pediu isto"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "Sandbox"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "As apps numa sandbox só podem aceder aos seus próprios ficheiros e a nada mais, a menos que o permita."
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "Pergunta sempre que a app abre"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "Pergunta da próxima vez"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "Perguntar novamente"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "Pode aceder a tudo a que tem acesso"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "Em execução numa sandbox"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "Este computador não consegue restringir o acesso a {things}"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "Este computador não suporta sandboxes, pelo que a app pode aceder a tudo"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "Entra em vigor da próxima vez que a app abrir"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "Saia da app para aplicar esta alteração."
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "Sair da app"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "Navegação"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "Onde as apps mostram as suas secções"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "Barras laterais"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "Com base na app"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "Separadores na parte inferior"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "Página separada"
+
+#. The small numbers at the icons of apps
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr "Emblemas"
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr "Por exemplo, o número de mensagens não lidas, mesmo com a app fechada"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr "Atualização em segundo plano"
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr "As apps procuram conteúdo novo enquanto estão fechadas, mas não quando a bateria está fraca ou a rede tem tráfego limitado"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "Pesquisar apps"
+
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] "Após {count} hora"
+msgstr[1] "Após {count} horas"
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr "Quando o computador não está a ser utilizado. Os vídeos e as apresentações mantêm-no ativo."
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr "Monitor e suspensão"
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr "Suspender quando ligado à corrente"
+
+#. A label for how long it takes until the computer sleeps
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Sleep"
+msgstr "Suspensão"
+
+#. A different screen saver each time
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr "Aleatória"
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr "Uma diferente de cada vez."
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "Iniciar agora"
+
+#. The text that a screen saver shows. A noun
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "Mensagem"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr "Escolher pasta…"
+
+#. A label for how long it takes until the screen saver starts
+#: apps/preferences/src/saver.rs
+msgctxt "noun"
+msgid "Start"
+msgstr "Início"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "Escolher pasta"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr "Mostra várias palavras de uma vez se for provável que surjam a seguir"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "Sugestões"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr "Mostra palavras por cima das teclas. Toque sem soltar numa para a remover"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr "Sugerir emojis"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr "Combinar idiomas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr "Sugere palavras em todos os idiomas que adicionou"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr "Deslize de letra em letra para escrever uma palavra"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr "Aprender palavras novas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr "As palavras permanecem neste dispositivo"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "Prima a barra de espaços duas vezes para inserir um ponto final"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr "Utiliza aspas e travessões tipográficos"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr "Teclas de seta"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr "Tecla de ditado"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr "Em dispositivos que podem vibrar"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr "Largura total"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr "Mão esquerda"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr "Mão direita"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Flutuante"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "Inglês (EUA)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "Inglês (Reino Unido)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr "Búlgaro (fonético)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr "Sérvio (latino)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr "Chinês simplificado"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr "Chinês tradicional"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "Japonês"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "Coreano"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr "Romaji"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr "Dubeolsik"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr "Teclado completo"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr "9 teclas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr "Teclados"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr "Sempre disponível para endereços e palavras-passe"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr "Adicionar teclado"
+
+#. How words are typed on number keys: with one press for each letter (T9)
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr "Preditivo"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr "Toques repetidos"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr "Escrita com 9 teclas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr "Para alternar entre teclados, prima a tecla do globo."
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "Nos telemóveis e, noutros dispositivos, quando seleciona um campo de texto"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr "Permanece no ecrã, mesmo quando não há onde escrever"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Mostrar"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr "Em campos de texto"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "Tamanho das teclas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr "Enquanto o telemóvel está na horizontal"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr "Posição na horizontal"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr "Escrita"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr "Transfira as palavras mais comuns de cerca de 40 idiomas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr "Listas de palavras"
+
+#. The button that downloads word lists or a model
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr "Obter…"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr "Transfira um modelo de linguagem que sugere palavras adequadas à frase. Nada do que escreve sai deste dispositivo"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr "Sugestões mais inteligentes"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "Palavras memorizadas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr "Sugestões removidas"
+
+#. Lets the keyboard suggest the removed words again
+#: apps/preferences/src/screen_keys.rs
+msgid "Restore"
+msgstr "Restaurar"
+
+#. Keys of a keyboard
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "Teclas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr "Em terminais e editores de código"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr "Teclas modificadoras"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr "1 2 3 em cima"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr "7 8 9 em cima"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr "Teclado numérico"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr "Move um ponteiro com o dedo"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr "Em ecrãs grandes"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr "Teclas de navegação"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr "Teclas de navegação e teclado numérico"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr "Teclas adicionais"
+
+#. Sounds and vibration when keys are pressed
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr "Resposta do teclado"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr "Um teclado de computador para o rato ou um ecrã tátil"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr "Computador de secretária"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr "Ecrã inteiro"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr "Posição do painel"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr "Teclas adicionais do painel"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr "Trackpad por baixo das teclas"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr "Quando o painel está ancorado ou preenche um ecrã"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "Disposição"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "Arraste os monitores para os dispor"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "Monitores"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "Espaços de trabalho"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "Os partilhados mudam em todos os monitores ao mesmo tempo"
+
+#. Each display has its own workspaces; the other choice is “Shared”
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "Separados"
+
+#: apps/preferences/src/screens.rs
+msgctxt "one for all displays"
+msgid "Shared"
+msgstr "Partilhados"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "Mostra em cada monitor o respetivo número e nome"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "Números dos monitores"
+
+#. The button that shows on each display which one it is
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "Identificar"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "Cada monitor é uma janela. Feche-a para remover o monitor."
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "Janelas de monitores"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "Adicionar monitor"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "Os telemóveis têm um ecrã principal e apps que preenchem o ecrã"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "Utilizar como"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "Os telemóveis têm um ecrã principal e apps que preenchem o ecrã. Não são dispostos com outros monitores."
+
+#. The screen is higher than wide
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "Vertical"
+
+#. The screen is wider than high
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "Horizontal"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "Orientação"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "Orientação de {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "As partes claras de vídeos e imagens são mais brilhantes do que o branco"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "Utilizado enquanto houver um vídeo ou uma imagem que o tenha"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "As partes claras de vídeos e imagens não são mais brilhantes do que o branco"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "Grande alcance dinâmico em {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] "A resolução anterior será restaurada dentro de {count} segundo, a menos que mantenha a nova."
+msgstr[1] "A resolução anterior será restaurada dentro de {count} segundos, a menos que mantenha a nova."
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr "Manter esta resolução?"
+
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "Manter"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr "Repor"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "Encriptada, sem palavra-passe"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (não segura)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Empresarial"
+
+#. The Wi-Fi signal
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "Fraco"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "Razoável"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "Bom"
+
+#. How strong a Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "Excelente"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "O endereço IP não é válido"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "A máscara de sub-rede não é válida"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "O endereço do router não é válido"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "Os servidores DNS têm de ser endereços IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "Um domínio de pesquisa não é válido"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "A configuração de proxy tem de começar por http:// ou https://"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "O nome da rede tem de ter entre 1 e 32 caracteres"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "Introduza o seu nome de utilizador"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "Verifique o nome de utilizador e a palavra-passe"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "Introduza o domínio do servidor ou desative “Verificar servidor”"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "Não tem permissão para alterar esta rede"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "Não foi possível ligar com estas definições. Foram repostas as anteriores."
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "Confirme primeiro a alteração anterior"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "Não foi possível aplicar as alterações"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "Automático (DHCP)"
+
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "Manual"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "Configurar IPv4"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "Endereço IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "Máscara de sub-rede"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "Router"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "Configurar IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS e proxy"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "Servidores DNS"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "Domínios de pesquisa"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "URL de configuração de proxy"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "Nome da rede"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Pessoal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Pessoal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Empresarial"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "Segurança"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "Autenticação"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "Nome de utilizador"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "Identidade anónima"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "Opcional"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "Outros poderão fazer-se passar por esta rede e obter a sua palavra-passe"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "Verificar servidor"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "Domínio do servidor"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "Cidade mais próxima"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "Escolher"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "Ligar automaticamente"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "As apps podem utilizar menos dados em redes com tráfego limitado"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "Rede com tráfego limitado"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "Ligação"
+
+#. How strong the Wi-Fi signal is
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "Sinal"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#. The channel of a Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "Canal"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "Velocidade"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "Endereço IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "Endereço de hardware"
+
+#. A network interface, such as eth0
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "Interface"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "Remover VPN…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "Esquecer esta rede…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "Desemparelhar…"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "network"
+msgid "Join"
+msgstr "Ligar"
+
+#: apps/preferences/src/sheet.rs
+msgctxt "button"
+msgid "Set"
+msgstr "Definir"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "Aceder a “{name}”"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "Aceder a outra rede"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "Fuso horário"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "Definir data e hora"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "As definições anteriores serão repostas dentro de {seconds} segundos, a menos que mantenha as novas."
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "Manter as novas definições de rede?"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "Não foi possível aceder à rede"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "A data ou a hora não é válida"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "Desemparelhar"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "Para o utilizar novamente, terá de o emparelhar de novo."
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "As respetivas definições serão eliminadas."
+
+#. Removes a saved Wi-Fi network
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "Esquecer"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "Necessitará da palavra-passe para voltar a aceder a esta rede."
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "Auricular com microfone"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "Auscultadores"
+
+#. A loudspeaker, not a person
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "Altifalante"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "Rato"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "Comando de jogos"
+
+#. A graphics tablet with a pen, not a computer
+#: apps/preferences/src/sheet.rs
+msgctxt "drawing"
+msgid "Tablet"
+msgstr "Mesa digitalizadora"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "Impressora"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "Câmara"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "Página anterior"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "Página seguinte"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "A rápida raposa castanha salta por cima do cão preguiçoso. Depois descansa um pouco à sombra de uma árvore antiga e pensa no caminho para casa."
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "Premir Control duas vezes"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "Premir Alt duas vezes"
+
+#. A kind of dictation that writes words while someone speaks
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "Em direto"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "Serviço online"
+
+#. A speech model that is fast, but makes more mistakes
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "Rápido"
+
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#. A speech model that makes few mistakes
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "Preciso"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "O que diz é enviado para {server}"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "O que diz é convertido em texto neste computador e não é enviado para lado nenhum"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "Utilizar o microfone para ditado"
+
+#. The keys that start dictation
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "Atalho"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "Idioma do sistema"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "Detetar automaticamente"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "O texto aparece enquanto fala"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "Requer uma conta no serviço"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "O texto aparece enquanto fala, se o computador for suficientemente rápido; caso contrário, após cada frase"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgctxt "AI"
+msgid "Model"
+msgstr "Modelo"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "Rápido é apenas para inglês, alemão e espanhol. Os outros idiomas utilizam sempre Preciso."
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "Servidor"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
+msgid "Set Up…"
+msgstr "Configurar…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "Preciso necessita de um computador rápido"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "Voz"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "Não instalado"
+
+#. A label next to a button that plays how the voice sounds
+#: apps/preferences/src/speech.rs
+msgctxt "sound"
+msgid "Sample"
+msgstr "Amostra"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "Não há dicionários instalados. Transfira um em baixo."
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "As palavras que não constam de um dicionário são sublinhadas"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "Idiomas"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "São utilizados os idiomas do sistema até adicionar outros"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "Adicionar idioma"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "Data e hora"
+
+#. A button to change the date and time
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "Definir…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "Relógio da barra de menus"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "Mostrar dia da semana"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "Mostrar data"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "Mostrar segundos"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "Formatos"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "Com base na região"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 horas"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 horas"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "Formato da hora"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "Sábado"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "Para o BYO/OS e as apps que o seguem. Mudam de imediato"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "Igual ao sistema ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "As alterações entram em vigor da próxima vez que iniciar sessão"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "Com base no idioma"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "Dia primeiro"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "Mês primeiro"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "Algarismos"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "Celsius"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "Temperatura"
+
+#. Units such as kilometers
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "Métrico"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "EUA"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "Reino Unido"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "As impressoras da sua rede aparecem automaticamente"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "Nenhuma impressora encontrada"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "A imprimir"
+
+#. The state of a printer
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "Pronta"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "Documento de {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "Cancelar impressão"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "A minha conta"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "Alterar imagem…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "Nome completo"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "Outros utilizadores"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "Abrir Utilização do disco"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "Gerir discos e volumes"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "Abrir Utilitário de discos"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "Abrir Definições do sistema"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "Ficheiros de VPN"
+
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr "Entrada"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "Moderno"
+
+#. A group of themes that look like Windows, named after the city
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#. A group of themes that look like Unix workstations of the 1990s
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "Estações de trabalho"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "Outros"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}. Partes do ficheiro deste tema não são válidas e foram ignoradas. {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "Adaptar definições ao tema…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "Se não houver espaço suficiente, os ícones de cima são ocultados primeiro"
+
+#. Which icon comes after which
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "Ordem"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr "Mostrar"
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr "Ocultar"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "Em “{name}”"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "Sugerir palavras ao escrever"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "Para japonês"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "Espaços de largura total"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "Para japonês. Mantenha Shift premido para escrever um espaço normal."
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "Mudar para inglês com Shift"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "Prima apenas Shift enquanto escreve em chinês"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "Pontuação chinesa"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr "，。？ em vez de ,.?"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "Pinyin aproximado"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "Trata sons semelhantes como iguais, por exemplo, z e zh, ou n e ng"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "As palavras que escolheu anteriormente são sugeridas primeiro"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Espaço muda para o idioma anterior e ⌃⌥Espaço para o seguinte."
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "Japonês e chinês"
+
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "Necessário para escrever em {languages}"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "Cor de destaque"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "Tamanho do texto"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr "Suavização de texto"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "Ícones de apps e ficheiros"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "Ícones das barras de ferramentas"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "Forma dos ícones das apps"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "Fundo dos ícones das apps"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "Sombreado dos ícones das apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr "Ícones dinâmicos de apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "Cores dos ícones das barras de ferramentas"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "Cores de destaque das apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "Contraste"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "Movimento reduzido"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "Tamanho do ponteiro"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "Cor do ponteiro"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "Agitar para localizar"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "Ponteiros"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "Barras de deslocamento"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "Posição da barra de deslocamento"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "Barras de título"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "Estilo das barras de ferramentas"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "Animações das janelas"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr "Ao mover janelas"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "Botão de maximizar"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "Posição dos botões"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "Menus das apps"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "Estilo dos menus das apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "Posição do relógio"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "Estilo da Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "Estilo de “Todas as apps”"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "Posição da Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "Fundo da secretária"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "Escala do papel de parede"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "Cor da secretária"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "Ficheiros na secretária"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "Tamanho dos ícones"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "Ordenação"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "Pilhas"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "Fonte do papel de parede"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "Assunto do papel de parede"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "Intervalo do papel de parede"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "Escala fracionária"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr "Limitar cores"
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr "Tamanho dos píxeis"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "Grande alcance dinâmico"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "Ocultação da Dock"
+
+#. In “Undo Change of Minimizing”: where minimized windows go
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "Minimização"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "Fundo da Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "Apps na barra de tarefas"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "Grupos de janelas"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "Pré-visualizações das janelas"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "Apps na secretária"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "Apps afixadas"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "Apps na Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "Ícones da barra de menus"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "Ocultação da barra de menus"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "Cor do logótipo"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "Relógio"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "Datas curtas"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "Formato da hora"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "Formato da data"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "Unidade de temperatura"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "Unidades de medida"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "Primeiro dia da semana"
+
+#. Whether apps on a phone have a row of tabs at the bottom
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "Separadores"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Position"
+msgstr "Posição do comando"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Size"
+msgstr "Tamanho do comando"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Opacity"
+msgstr "Opacidade do comando"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Labels"
+msgstr "Etiquetas dos botões"
+
+#: apps/preferences/src/undo.rs
+msgid "Stick Dead Zone"
+msgstr "Zona morta dos manípulos"
+
+#: apps/preferences/src/undo.rs
+msgid "Confirm Button"
+msgstr "Botão de confirmar"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Navigation"
+msgstr "Navegação com comandos"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Vibration"
+msgstr "Vibração do comando"
+
+#: apps/preferences/src/undo.rs
+msgid "Scrolling Speed"
+msgstr "Velocidade de deslocamento"
+
+#: apps/preferences/src/undo.rs
+msgid "Controllers in Other Apps"
+msgstr "Comandos noutras apps"
+
+#: apps/preferences/src/undo.rs
+msgid "Controller Buttons"
+msgstr "Botões do comando"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "Disposições do teclado"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "Tamanho das teclas"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "Maiúsculas automáticas"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "Atalho de ponto final"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "Pré-visualização de caracteres"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "Painel do teclado"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr "Correção automática"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr "Aprendizagem de palavras"
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr "Sugestões removidas"
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr "Sugestões de emojis"
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr "Combinação de idiomas"
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr "Deslizar para escrever"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr "Sugerir frases"
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr "Pontuação inteligente"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr "Linha de números"
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr "Teclas modificadoras"
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr "Teclas de seta"
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr "Teclado numérico"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr "Tecla de ditado"
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr "Tecla das Ferramentas de escrita"
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr "Escrita com 9 teclas"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr "Posição do teclado"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr "Cliques das teclas"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr "Teclas adicionais"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr "Posição do painel"
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr "Teclas adicionais do painel"
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr "Trackpad do painel"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "Teclas de função"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "Atalhos de teclado"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "Edição de texto"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "Navegação por teclado"
+
+#. A small panel that holds files while they are dragged from one place to another
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "Prateleira"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "Posição da prateleira"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "Barra de gestos"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "Cantos ativos"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "Atalho do ditado"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "Idioma do ditado"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "Reconhecimento de fala"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "Modelo de reconhecimento"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "Servidor de ditado"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "Velocidade da fala"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "Controlos da fala"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "Abertura de arquivos comprimidos"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "Pesquisa nos seus outros dispositivos"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "Pausar indexação"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr "Tempo da proteção de ecrã"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr "Mensagem da proteção de ecrã"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr "Pasta da proteção de ecrã"
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr "Tempo para desligar o monitor"
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr "Tempo para suspender"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "Tempo até bloquear"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "Bloquear antes de suspender"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "Tempo até bloquear palavras-passe"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "Localização das capturas de ecrã"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "Ponteiro nas capturas de ecrã"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "Miniatura flutuante"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "Sombras das janelas"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "Áudio do computador"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "Taxa de fotogramas"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "Histórico da área de transferência"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "Partilha da área de transferência"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "Mostrar notificações nos meus outros dispositivos"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "Controlos multimédia"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "Espaços de largura total"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "Mudar com Shift"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "Pontuação chinesa"
+
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "Aprendizagem"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "Fornecedor"
+
+#. How long a language model thinks before it answers
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "Esforço"
+
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr "4 a 16 algarismos"
+
+#. What someone draws with a finger to unlock the screen
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr "Padrão"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr "Menos seguro do que um PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr "Impressão digital"
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr "Chave de segurança"
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr "Por exemplo, uma YubiKey, ligada por USB"
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr "Reconhecimento facial"
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr "Menos seguro do que um PIN. Uma boa fotografia sua pode ser suficiente."
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr "A sua palavra-passe também funciona sempre e é necessária para adicionar qualquer uma destas opções. Após 5 tentativas erradas, só a palavra-passe funciona."
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr "Desbloquear com"
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr "Não foi encontrado nenhum leitor de impressões digitais"
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr "Não foi encontrada nenhuma câmara"
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Não é possível verificar palavras-passe neste computador"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "A cada hora"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "Todos os dias"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "Todas as semanas"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "Manualmente"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr "Os papéis de parede online não estão disponíveis porque o byo-wallpapers não está em execução"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "As fontes online podem ver o seu endereço IP"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "Fonte"
+
+#. What the wallpapers show, such as landscapes
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "Assunto"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr "Nada é transferido antes de premir este botão"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr "Imagens de {source}"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr "Mostrar imagens"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "A transferir…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr "Nenhuma imagem se adequa a este monitor"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr "Escolha uma imagem para a utilizar como papel de parede"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr "Carregar mais"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "Página web"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "As imagens são obtidas de {server}, que pode ver o seu endereço IP"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr "À sua escolha"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "Mudar de imagem"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "Imagens escuras no modo escuro"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "Imagem diferente em cada monitor"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "Imagem seguinte"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "Imagem seguinte"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "Licença"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "Todas as janelas"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "Janelas da app"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "Mostrar secretária"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr "Desligar o monitor"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "Em ecrã completo, deslize-a para cima para mostrar todas as janelas ou para os lados para mudar de espaço de trabalho"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "Em ecrãs táteis"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "O que acontece quando move o ponteiro para um canto do ecrã"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "Largue algo na prateleira para o guardar lá e arraste-o para outro lado mais tarde"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "Junto à margem ou ao agitar o que está a arrastar"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "Ao arrastar para a margem"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "Sempre que arrastar"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "Mínimo"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "Baixo"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "Médio"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "Alto"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "Máximo"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "Para utilizar modelos neste computador, instale e abra uma app como o Ollama (ollama.com) ou o LM Studio (lmstudio.ai)."
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "Reveja, reescreva, resuma e traduza texto a partir do menu de atalhos de um campo de texto"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "Endereço do servidor"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "Qualquer servidor com uma API semelhante à da OpenAI"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "A procurar modelos…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "Este fornecedor não apresenta modelos à escolha"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "Para escolher um modelo, permita primeiro que este fornecedor receba texto"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "Permitir…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "Os níveis mais altos demoram mais tempo e raramente são melhores para textos curtos"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "O mais baixo"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "O texto só é enviado quando escolhe uma ferramenta de escrita"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "Com permissão para receber texto"
+
+#~ msgid "Power"
+#~ msgstr "Energia"
+
+#~ msgid "Sleep"
+#~ msgstr "Suspender"
+
+#~ msgid "Start"
+#~ msgstr "Iniciar"
+
+#~ msgid "Join"
+#~ msgstr "Aderir"
+
+#~ msgid "Tablet"
+#~ msgstr "Tablet"
+
+#~ msgid "Model"
+#~ msgstr "Modelo"
+
+#~ msgid "Sample"
+#~ msgstr "Amostra"
+
+#~ msgid "Image"
+#~ msgstr "Imagem"
+
+#~ msgid "Layout"
+#~ msgstr "Disposição"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "Automático segue o teclado e o idioma do sistema"
+
+#~ msgid "Add layout"
+#~ msgstr "Adicionar disposição"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "Um teclado para o rato, num painel que pode mover e redimensionar"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "bloqueio palavras-passe segurança privacidade"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "Disposição do teclado no ecrã"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "idioma qwerty azerty qwertz adicionar"
+
+#~ msgid "Your Own Image"
+#~ msgstr "A sua própria imagem"
+
+#~ msgctxt "search"
+#~ msgid "the of their dock application"
+#~ msgstr "dock aplicação minimizar"
+
+#~ msgctxt "search"
+#~ msgid "keep the on"
+#~ msgstr "guardar manter no disco"
+
+#~ msgid "Shared"
+#~ msgstr "Partilhada"
+
+#~ msgid "Set"
+#~ msgstr "Definida"

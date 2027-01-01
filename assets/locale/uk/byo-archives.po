@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "Архіви цього типу не можна створювати"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "Інша програма водночас змінила архів"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Папку не можна помістити в саму себе"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "Цей елемент — лише посилання на інший елемент"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "Недостатньо місця на диску. Вміст потребує {size}."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "«{name}» має лише {small}, але вміст потребує {size} або більше. Можливо, архів створено, щоб переповнити диск."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "Архів ZIP"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "Архів 7z"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "Архів tar"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "Архів tar, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "Стиснуто за допомогою {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "Архів {format}"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "Цей файл порожній"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "Цей тип архівів не підтримується"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "Цей архів містить забагато файлів"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "Для цього типу архівів потрібна libarchive, яку не встановлено"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "Архіви RAR, захищені паролем, не підтримуються"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "«{name}» не можна змінити"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "Цю назву не можна використати в архіві"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "Архів змінився. Спробуйте ще раз."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "Це не архів"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "Цей архів пошкоджено або він неповний"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "Для цього архіву потрібен пароль"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "Неправильний пароль"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "Не вдалося завершити операцію: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "Цей архів використовує функції, які не підтримуються"

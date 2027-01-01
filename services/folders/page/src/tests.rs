@@ -74,7 +74,7 @@ fn all_folders() {
     let out = test.drawn();
     for part in [
         "Photos",
-        "With Family, Family (children)",
+        "With Family and Family (children)",
         "Up to date",
         "1 conflict",
         "Trip",

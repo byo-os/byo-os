@@ -1,0 +1,679 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "Додати символ"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "Новий список…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Ключ Alpha Vantage…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "Прибрати символ"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Список"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "Перейменувати список…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "Видалити список"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "Перемістити символ угору"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "Перемістити символ униз"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "Біржа"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "Додайте ключ Alpha Vantage, щоб бачити курси акцій"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "Ввести ключ…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "Немає курсів"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "Курси надходять з онлайн-сервера. Спершу ви маєте це дозволити."
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "Отримати курси…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "Змінити ключ…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "Оновлення курсів вимкнено."
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "Дозволити…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "Для оновлення курсів потрібен ключ Alpha Vantage."
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}, останні 24 години"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}, останній тиждень"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}, останній місяць"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}, останні 3 місяці"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}, останній рік"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}, останні 5 років"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}, від {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "Період"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "Немає графіка"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "Цей графік скориговано з урахуванням дроблення акцій і дивідендів."
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "Лише для інформації, не для торгівлі."
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "Додайте символ, щоб бачити його курс"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "Додавання символу"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "Введіть валюту або пару, наприклад USD/EUR."
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "Введіть назву або символ. Нічого не надсилається, доки ви не натиснете Enter."
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "Назва або символ"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Шукати"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "Результати"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "Додано"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "Акції та фонди"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "Валюти"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "Криптовалюти"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1Д"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1Т"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1М"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3М"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1Р"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5Р"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "Список спостереження"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "Дозволено"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Не вдалося завершити дію"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "Не вдалося зберегти ваші зміни на диск."
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "Наступна спроба: {time}."
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "Курси актуальні."
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "Немає результатів для «{text}»"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "Введіть літери та цифри отриманого ключа."
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "Нічого не надіслано."
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "Видалити «{name}»?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "Цей список має {count} символ."
+msgstr[1] "Цей список має {count} символи."
+msgstr[2] "Цей список має {count} символів."
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "Новий список"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "Перейменування списку"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "Долар США"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "Євро"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "Британський фунт"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "Японська єна"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "Швейцарський франк"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "Австралійський долар"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "Бразильський реал"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "Канадський долар"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "Китайський юань"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "Чеська крона"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "Данська крона"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "Індійська рупія"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "Південнокорейська вона"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "Мексиканське песо"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "Норвезька крона"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "Польський злотий"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "Шведська крона"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "Зелений"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "Червоний"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "Спершу запитувати"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "Валюта"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "Для криптовалют і курсів валют"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "Колір зростання"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "Отримувати курси акцій онлайн"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "Надсилає до Alpha Vantage символи, за якими ви стежите"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "Отримувати курси валют онлайн"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "Не надсилає, за якими валютами ви стежите"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "Отримувати курси криптовалют онлайн"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "Надсилає до CoinGecko монети, за якими ви стежите"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Введіть свій ключ Alpha Vantage"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Для особистого некомерційного використання Alpha Vantage вимагає безкоштовний ключ. Він дозволяє 25 запитів на день."
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Ключ зберігається у файлі на цьому комп’ютері, який можете читати лише ви."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "Отримувати курси акцій онлайн?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "Якщо ви погодитеся, курси запитуватимуться в цього сервера, поки «Біржа» відкрита, щонайбільше раз на день для кожного символу. Запити містять назву цієї програми. Скільки акцій ви маєте, ніколи не запитується й не надсилається."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "Отримати курси"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "Отримувати курси валют онлайн?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "Якщо ви погодитеся, із цього сервера завантажуватиметься файл із курсами всіх валют, поки «Біржа» відкрита, зазвичай раз на день. Запити містять назву цієї програми."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "Отримати курси"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "Отримувати курси криптовалют онлайн?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "Якщо ви погодитеся, курси запитуватимуться в цього сервера, коли ви відкриваєте «Біржу» або користуєтеся нею, щонайбільше раз на кілька хвилин. Запити містять назву цієї програми та вибрану вами валюту."
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "Ключ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Ключ Alpha Vantage"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "Прибрати ключ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "Отримати безкоштовний ключ"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "Символи, за якими ви стежите або які шукаєте, ваш ключ і ваша IP-адреса надсилаються на {host}, сервер Alpha Vantage. Нічого не буде надіслано без вашої згоди."
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "Дані від Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "Відкриття"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Максимум"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "Мінімум"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "Попереднє закриття"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "Обсяг"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "від {day}"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "Монети, за якими ви стежите або які шукаєте, і ваша IP-адреса надсилаються на {host}, сервер CoinGecko. Нічого не буде надіслано без вашої згоди."
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "Працює на CoinGecko"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "Максимум за 24 години"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "Мінімум за 24 години"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "Обсяг за 24 години"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "Ринкова капіталізація"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "Історичний максимум"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "євро"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "Гонконгський долар"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "Угорський форинт"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "Індонезійська рупія"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "Ізраїльський шекель"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "Ісландська крона"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "Малайзійський рингіт"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "Новозеландський долар"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "Філіппінське песо"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "Румунський лей"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "Сінгапурський долар"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "Тайський бат"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "Турецька ліра"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "Південноафриканський ранд"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} до {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "Європейський центральний банк"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "Ваша IP-адреса, але не валюти, за якими ви стежите, надсилається на {host}, сервер Європейського центрального банку. Нічого не буде надіслано без вашої згоди."
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "Джерело: Європейський центральний банк"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "Обернений курс"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "Максимум за 90 днів"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "Мінімум за 90 днів"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "Попередній курс"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "Додайте символи в програмі «Біржа»"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number} трлн"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number} млрд"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number} млн"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "Станом на {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "Курс закриття, {day}"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "Довідковий курс, {day}"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "{label}: сервер недосяжний."
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} наразі обмежує кількість запитів."
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "На сьогодні вичерпано ліміт запитів до {label}."
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} не приймає ваш ключ."
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} відхиляє запит."
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} не має курсів для цього символу."
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label}: не вдалося прочитати відповідь."
+
+#~ msgid "Volume"
+#~ msgstr "Обсяг"
+
+#~ msgid "High"
+#~ msgstr "Висока"
+
+#~ msgid "Low"
+#~ msgstr "Низький"

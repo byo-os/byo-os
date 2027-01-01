@@ -1,0 +1,588 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "Tệp không tồn tại."
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "Bạn không có quyền."
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "Đĩa đã đầy."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Đây không phải là tệp thông thường."
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "Tệp quá lớn."
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "Tệp không phải là văn bản UTF-8. Trước tiên, hãy chuyển đổi tệp bằng msgconv."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "Đây không phải là tệp bản dịch."
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "Mới từ mẫu…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "Mở gần đây"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "Hoàn nguyên về bản đã lưu"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "Cập nhật từ mẫu…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "Cập nhật từ mã nguồn…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "Ngôn ngữ và dạng số nhiều…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "Chọn bảng thuật ngữ…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "Sao chép bản gốc"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "Xóa bản dịch"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "Cần xem lại"
+
+#. Shows only texts without a translation
+#: apps/translations/src/draw.rs
+msgctxt "filter"
+msgid "Untranslated"
+msgstr "Chưa dịch"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "Có vấn đề"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "Sắp xếp theo thứ tự trong tệp"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "Sắp xếp chưa dịch trước"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "Sắp xếp theo bảng chữ cái"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "Chấp thuận và tiếp tục"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "Mục chưa hoàn thành tiếp theo"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "Mục chưa hoàn thành trước"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Bản dịch"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "Dùng gợi ý thứ nhất"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "Dùng gợi ý thứ hai"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "Dùng gợi ý thứ ba"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "Gợi ý bản dịch"
+
+#. The verb: has mistakes in a text corrected
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "Sửa lỗi"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "Dịch các mục chưa dịch"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "Dừng dịch"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "Giao cho tác nhân…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Cài đặt Công cụ viết…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "Bản dịch"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — Đã sửa"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "Xóa menu"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "Chưa mở bản dịch"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "Mở tệp PO hoặc bắt đầu bản dịch từ một mẫu."
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number}/{count}"
+
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Hiển thị"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "Thứ tự trong tệp"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "Chưa dịch trước"
+
+#. How texts are sorted
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "Theo bảng chữ cái"
+
+#. A label for the order of the texts
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "Sắp xếp"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Chưa dịch"
+
+#. The state of a text
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "Đã dịch"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "Văn bản"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "Đang dịch {number}/{count}…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "Đã dịch {number}/{count}"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "Chưa chọn văn bản"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "Đây là một mẫu. Hãy tạo bản dịch từ mẫu này để dịch các văn bản."
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "Bản dịch mới…"
+
+#. The text that gets translated. A noun
+#: apps/translations/src/draw.rs
+msgctxt "text"
+msgid "Original"
+msgstr "Văn bản gốc"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "Số nhiều"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "Bản gốc trước đây"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "Ngữ cảnh: {context}"
+
+#. Places in the source where a text is used
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} mục khác"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "Chèn vào bản dịch"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "Bản dịch cho {numbers}"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "Bản dịch"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "Bảng thuật ngữ có “{translation}” cho “{term}”."
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "Đang dịch…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "Gợi ý"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "Tệp này"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "Không thể hiển thị bản dịch."
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "Chưa được dịch"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "Nhận xét của người dịch"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "Nhận xét cho những người dịch khác"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "Bản dịch mới"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "Ngôn ngữ và dạng số nhiều"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "Dạng số nhiều của từng số, theo cách viết của Gettext"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "Dạng số nhiều"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "Mẫu"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "Không thể mở “{name}”"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "Không thể lưu tệp"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "Bạn có muốn lưu các thay đổi cho “{name}” không?"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Các thay đổi của bạn sẽ bị mất nếu bạn không lưu."
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "Bạn có thay đổi chưa lưu và một chương trình khác cũng đã thay đổi tệp."
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "“{name}” đã bị thay đổi"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "Bỏ thay đổi của tôi"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "Giữ thay đổi của tôi"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Hoàn nguyên “{name}” về phiên bản đã lưu?"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "Tất cả thay đổi từ lúc đó sẽ bị mất."
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "Hoàn nguyên"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "Công cụ viết không khả dụng"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "Kiểm tra cài đặt của Công cụ viết."
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "Mở Cài đặt"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "Mở bản dịch"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "Chọn mẫu"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "Lưu bản dịch"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "Chọn thư mục của chương trình"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "Chọn bảng thuật ngữ"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "Bảng thuật ngữ"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "Không thể đọc bảng thuật ngữ"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "Bảng thuật ngữ là một tệp TOML chứa danh sách các thuật ngữ."
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "Không tìm thấy văn bản nào"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "Thư mục phải là của một chương trình Rust có văn bản trong tr!."
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "Không thể đọc thư mục"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count} văn bản mới"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count} văn bản tương tự, cần xem lại"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "Đã gỡ bỏ {count} văn bản"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "Bản dịch đã được cập nhật đầy đủ"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "Đã cập nhật bản dịch"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "{count} văn bản chưa được dịch"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "Chọn ngôn ngữ"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "Các dạng số nhiều không hợp lệ"
+
+#. A heading above the name and email of the person who translates
+#: apps/translations/src/settings.rs
+msgctxt "person"
+msgid "Translator"
+msgstr "Người dịch"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "Tên và email của bạn được lưu trong các tệp có trường dành cho người dịch gần nhất"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "Gợi ý từ các tệp khác"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "Tìm văn bản tương tự trong các tệp cùng ngôn ngữ ở gần tệp đang mở"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "Đang dịch “{name}”"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "Không thể dịch {count} văn bản"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "Các câu trả lời không giữ lại những gì chương trình chèn vào văn bản."
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "Không thể dịch văn bản"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "Dịch tệp {path} sang {language}."
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: it has no translation, or is marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "Còn {count} văn bản trong tệp chưa hoàn thành: những văn bản chưa có bản dịch và những văn bản được đánh dấu là cần xem lại (fuzzy)."
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "Giữ nguyên các đối số trong dấu ngoặc nhọn và tất cả các văn bản khác."
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "Dùng các thuật ngữ và văn phong của bảng thuật ngữ {path}."
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "Kiểm tra kết quả bằng lệnh này: {command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "Đánh dấu những chỗ bạn không chắc chắn là cần xem lại (fuzzy)."
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "Không thể mở Tác nhân"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "Hãy chắc chắn rằng ứng dụng Tác nhân đã được cài đặt."
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "Số dạng số nhiều là {found} thay vì {expected}."
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "Các dấu ngoặc nhọn không khớp."
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name} không có trong bản gốc."
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "Thiếu {name}."
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "Có dấu cách thừa ở đầu hoặc cuối."
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "Bản gốc có dấu cách ở đầu hoặc cuối."
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "Dấu “…” ở cuối không khớp với bản gốc."
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "Dùng “…” thay vì ba dấu chấm."
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "Bản gốc không kết thúc bằng dấu chấm."
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "Số dòng không khớp với bản gốc."
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "Có một ký tự ẩn."
+
+#~ msgid "Original"
+#~ msgstr "Bản gốc"
+
+#~ msgid "Translator"
+#~ msgstr "Trình dịch"
+
+#~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+#~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+#~ msgstr[0] "Còn {count} văn bản trong tệp chưa hoàn thành: những văn bản chưa có bản dịch và những văn bản được đánh dấu là cần xem lại (fuzzy)."

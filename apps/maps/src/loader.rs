@@ -12,6 +12,7 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
 use byo_kit::icons::Picture;
+use byo_kit::tr;
 use byo_kit::web::{Request, is_safe, quoted};
 
 use crate::cache::{self, Facts};
@@ -129,9 +130,9 @@ impl Answer {
     /// How long not to ask again, and what to tell people
     fn trouble(&self) -> Option<(Duration, &'static str)> {
         match self {
-            Self::Offline => Some((OFFLINE, "The map server can’t be reached")),
-            Self::Busy => Some((BUSY, "The map server is busy")),
-            Self::Refused => Some((REFUSED, "The map server refused access to this app")),
+            Self::Offline => Some((OFFLINE, tr!("The map server can’t be reached"))),
+            Self::Busy => Some((BUSY, tr!("The map server is busy"))),
+            Self::Refused => Some((REFUSED, tr!("The map server refused access to this app"))),
             _ => None,
         }
     }

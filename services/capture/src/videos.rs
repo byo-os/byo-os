@@ -1,6 +1,7 @@
 //! Videos that are being recorded, and what becomes of them: one that `ffmpeg` still writes is a `.mkv` in a folder of its own,
 //! which can be used up to its last seconds if anything crashes. Then it becomes an `.mp4` where it belongs.
 
+use byo_kit::tr;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
@@ -20,8 +21,13 @@ pub fn finish(file: &Path, folder: &Path, title: &str) -> Result<PathBuf, String
 }
 
 fn place(video: &Path, folder: &Path, title: &str) -> Result<PathBuf, String> {
-    names::place(video, folder, title, "mp4")
-        .map_err(|e| format!("Can’t write to “{}”: {e}", folder.display()))
+    names::place(video, folder, title, "mp4").map_err(|e| {
+        tr!(
+            "Can’t write to “{folder}”: {error}",
+            folder = folder.display(),
+            error = e
+        )
+    })
 }
 
 /// What is left from before a crash. Look for it before anything new is recorded, which would

@@ -25,12 +25,15 @@ pub struct Saved(HashMap<String, IndexMap<String, Props>>);
 fn text(value: &PropValue) -> Option<&str> {
     match value {
         PropValue::Str(text) => Some(text),
-        PropValue::Flag => None,
+        PropValue::Flag | PropValue::Refer(_) => None,
     }
 }
 
 fn size(id: &str, props: &Props) -> usize {
-    let value = |v| text(v).map_or(0, str::len);
+    let value = |v: &PropValue| match v {
+        PropValue::Str(text) | PropValue::Refer(text) => text.len(),
+        PropValue::Flag => 0,
+    };
     id.len() + props.iter().map(|(k, v)| k.len() + value(v)).sum::<usize>()
 }
 

@@ -1,6 +1,7 @@
 //! What people set in a window, in the domain `disk-usage`
 
 use byo_kit::settings::{Card, Control, setting};
+use byo_kit::tr_later;
 
 pub const DOMAIN: &str = "disk-usage";
 
@@ -10,15 +11,18 @@ pub static CARDS: [Card; 1] = [Card {
         setting(
             "size",
             "disk",
-            "Sizes",
+            tr_later!("Sizes"),
             "",
-            Control::Select(&[("disk", "Size on disk"), ("file", "File size")]),
+            Control::Select(&[
+                ("disk", tr_later!("Size on disk")),
+                ("file", tr_later!("File size")),
+            ]),
         ),
         setting(
             "other-volumes",
             "false",
-            "Include other volumes",
-            "Applies to the next scan",
+            tr_later!("Include other volumes"),
+            tr_later!("Applies to the next scan"),
             Control::Switch,
         ),
         // The toolbar and the menu change it.

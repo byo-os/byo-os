@@ -1,0 +1,984 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "已允许"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "设置中未设定用于此功能的服务器"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "正在获取路线…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "未发送任何内容"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}，由 OpenStreetMap 基金会运营的服务器"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}，由德国 OpenStreetMap 协会 FOSSGIS 运营的服务器。它会记录请求"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "在线搜索？"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "在线获取路线？"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}”会发送到 {server}。在你同意之前不会发送任何内容。"
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}”以及你正在查看的大致地图区域会发送到 {server}。在你同意之前不会发送任何内容。"
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "此精确位置会发送到 {server}。在你同意之前不会发送任何内容。"
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "精确的起点和终点会发送到 {server}。在你同意之前不会发送任何内容。"
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "全部 {count} 个地点的精确位置会发送到 {server}。在你同意之前不会发送任何内容。"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "如果你同意，之后的搜索以及“这里是哪里？”所用的精确位置也会发送到此服务器。每个请求都包含你的语言、以整度表示的地图区域、此应用的名称以及电脑的 IP 地址。键入时不会发送任何内容。"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "如果你同意，之后路线中的地点也会发送到此服务器。每个请求都包含你的出行方式、此应用的名称以及电脑的 IP 地址。不会发送地点的名称。"
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "搜索"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "获取路线"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "添加到个人收藏"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "清除最近的地点"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "复制链接"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "复制坐标"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "显示整个世界"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "增大倾斜"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "减小倾斜"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "还原旋转和倾斜"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "地图样式"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "兴趣点"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "深色地图"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "建筑物"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "标注"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "反转路线"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "添加途经点"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "开始导航"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "下一步"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "上一步"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "当前位置"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "标准"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "简约"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "经典"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "少量"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "自动"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "地图"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "边栏"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "收藏"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "路线"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "搜索地点或地址"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "你收藏的地点会显示在此处"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "你搜索过的地点会显示在此处"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "最近查看"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "从个人收藏中移除"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "起点"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "终点"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "途经点"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "途经 {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "路线由 OSRM 提供"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "报告地图问题"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "开始"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "现在"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "{distance}后"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "{distance}后"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "接下来：{instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "第 {number} 步，共 {count, number} 步"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "下一步"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "从此处重新规划路线"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "结束导航"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "指南针"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "这里是哪里？"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "从这里出发"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "在此处添加途经点"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "到这里去"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "无法获取你的位置。使用“下一步”和“上一步”查看各个步骤。"
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "你的位置仅为大致位置"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "你已偏离路线"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "服务器发送了无效的响应"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "无法保存你的地点"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} 英尺"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} 米"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} 英里"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} 公里"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} 分钟"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} 小时"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} 小时 {minutes} 分钟"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "无法连接到地图服务器"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "地图服务器正忙"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "地图服务器拒绝了此应用的访问"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "在此系统上，此应用无法获取你的位置"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "无法确定你的位置"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "此应用未获准使用你的位置"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "查找你的位置需要 GeoClue，但它尚未安装或无法正常工作"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "标准地图不可用，因此显示经典地图"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "然后行驶{distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "正在查找你的位置…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "调整面板大小"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "无法发送请求"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "公里"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "英里"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "移动地图"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "缩放"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "先询问"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "地图"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "地图样式"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap 可以看到你查看的地点。使用“经典”时，OpenStreetMap 基金会可以看到这些地点。"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "深色地图"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "兴趣点"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "“少量”会显示车站、医院和景点"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "放大时显示"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "距离"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "滚轮"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "按住 Ctrl 滚动始终会缩放"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "缓存大小"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "之前查看过的地点载入更快"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "在线搜索"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "将你的搜索内容发送到服务器"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "在线路线"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "将精确位置发送到服务器"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "机场"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "小型机场"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "车站"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "汽车站"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "轮渡"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "医院"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "博物馆"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "城堡"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "纪念碑"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "景点"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "观景点"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "体育场"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "剧院"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "山峰"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "公交站"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "电车站"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "图书馆"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "政府机关"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "宗教场所"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "学校"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "警察局"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "消防站"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "药店"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "诊所"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "电影院"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "美术馆"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "酒店"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "餐厅"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "咖啡馆"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "酒吧"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "超市"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "商店"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "邮局"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "银行"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "加油站"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "停车场"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "运动"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "游泳场所"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "游乐场"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "驾车"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "骑行"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "步行"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction}，往 {places} 方向"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "到达第 {stop} 个途经点"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "到达目的地"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "到达目的地，目的地在左侧"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "到达目的地，目的地在右侧"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "乘坐轮渡"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "乘坐轮渡“{road}”"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "下轮渡"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "下轮渡，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "推行自行车"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "在 {road} 上推行自行车"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "掉头"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "掉头，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "直行"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "沿 {road} 直行"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "向左前方行驶"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "向左前方行驶，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "向右前方行驶"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "向右前方行驶，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "向左急转弯"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "向左急转弯，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "向右急转弯"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "向右急转弯，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "左转"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "左转，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "右转"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "右转，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "从 {road} 出发"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "在环岛"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "在环岛 {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "在环岛，从第 {exit} 个出口驶出"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "在环岛，从第 {exit} 个出口驶出，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "在环岛 {name}，从第 {exit} 个出口驶出"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "在环岛 {name}，从第 {exit} 个出口驶出，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "驶出环岛"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "驶出环岛，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "在环岛左转"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "在环岛左转，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "在环岛右转"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "在环岛右转，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "在环岛掉头"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "在环岛掉头，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "在环岛直行"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "在环岛直行，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "并入主路"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "并入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "进入匝道"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "经匝道进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "从出口驶出"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "从出口驶出，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "从 {number} 出口驶出"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "从 {number} 出口驶出，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "靠左行驶"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "靠左行驶，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "靠右行驶"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "靠右行驶，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "继续前行"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "沿 {road} 继续前行"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "在道路尽头左转"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "在道路尽头左转，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "在道路尽头右转"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "在道路尽头右转，进入 {road}"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "未找到路线"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "路线过长，服务器无法处理"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "服务器地址未加密"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "无法连接到服务器"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "服务器已不在此地址"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "服务器拒绝了此应用的访问"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "服务器繁忙。请稍后重试。"
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "服务器报告了错误（{status}）"
+
+#~ msgid "Standard"
+#~ msgstr "标准"
+
+#~ msgid "From"
+#~ msgstr "起点"
+
+#~ msgid "Zoom"
+#~ msgstr "缩放"
+
+#~ msgid "Library"
+#~ msgstr "图书馆"
+
+#~ msgid "Quiet"
+#~ msgstr "素雅"
+
+#~ msgid "To"
+#~ msgstr "收件人"
+
+#~ msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+#~ msgstr "OpenFreeMap 可以看到你查看的地点。使用“经典”时，OpenStreetMap 基金会可以看到"
+
+#~ msgid "Merge"
+#~ msgstr "合并"

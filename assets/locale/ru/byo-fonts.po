@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Путь должен быть абсолютным"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "No font was specified"
+msgstr "Шрифт не указан"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/lib.rs
+msgid "This font isn’t installed"
+msgstr "Этот шрифт не установлен"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Без засечек"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "С засечками"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Моноширинные"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Рукописные"
+
+#: services/fonts/src/choice.rs
+msgctxt "font"
+msgid "Display"
+msgstr "Акцидентные"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Символы"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Эмодзи"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Шрифт системы"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Моноширинный шрифт системы"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Все шрифты"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Недавно использованные"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style}, курсив"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Обычный"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Курсив"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Жирный"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Жирный курсив"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Нет шрифтов"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Файл неполный"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Этот файл — не шрифт"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "В файле нет шрифтов или их слишком много"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Веб-шрифты (WOFF) нельзя установить. Используйте версию этого шрифта в формате TTF или OTF"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Файл слишком большой"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Шрифт поврежден или не поддерживается"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "В шрифте нет символов"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "В шрифте нет символов, которые можно ввести"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "У шрифта нет имени"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Один из шрифтов в этом файле поврежден"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "В файле нет этого шрифта"
+
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Шрифты еще загружаются"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Слишком много запросов одновременно. Повторите попытку через некоторое время"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Файлы не указаны"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Пути должны быть абсолютными"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Количество файлов, которые можно установить за раз: не больше {count}"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Установка шрифтов"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Имя файла содержит неподдерживаемые символы"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "«{name}» уже существует"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "«{name}» больше нет в Корзине"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "У файла нет имени"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Файлы, имена которых начинаются с точки, нельзя установить"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "«{font}» — шрифт системы, и его нельзя изменить"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "Файл «{name}» не перемещен в Корзину"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "«{file}» — символическая ссылка, и ее нельзя переместить"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Шрифты"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Выбрать"

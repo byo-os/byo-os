@@ -1,0 +1,803 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "כלל חדש…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "החלת השינויים"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "ביטול השינויים"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "חיפוש תוכניות"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "כלל חדש"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "ביטול פעולה וביצוע שוב"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "חזרה לגרסה השמורה"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "לא מגיב"
+
+#. What was allowed and blocked recently
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "פעילות"
+
+#. The name of a page where one can try out which rule applies
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "בדיקה"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "חיבורים נכנסים"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "חיבורים של יישומים"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "כללים ליישומים"
+
+#. The verb: hide a message
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "סגירה"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "השינויים שלכם יחולו לאחר שתאפשרו אותם."
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "בהמתנה לאישור…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "האפשרות ״log-only״ פעילה ב-system.toml. הכללים נבדקים ומוצגים תחת ״פעילות״, אבל אינם נאכפים."
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "דבר לא נחסם"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "ההפעלה התחילה עם --safe. הכללים שלכם יחולו שוב לאחר ההפעלה הרגילה הבאה."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "הכללים שלכם כבויים"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "לא ניתן היה לקרוא חלק מהכללים שלכם, והם אינם בשימוש"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "אין כללים"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "אין פעילות"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "פעולות שהכללים חוסמים מופיעות כאן."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "אין תוצאות עבור ״{query}״"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "הכללים שלכם"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "הכללים שלכם לפרופיל ״{name}״"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "חלים על כל התוכניות עם הפרופיל הזה"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "כללים לתוכנית הזו"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "מתוך system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "הפרופיל ״{name}״"
+
+#. The state of a program
+#: apps/rules/src/draw.rs
+msgid "Running"
+msgstr "פועל"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "לא פועל"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "ב-system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "פרופילים שהוקצו לפי שם: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "כולל את הפרופילים {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "לא בשימוש של אף תוכנית"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "בשימוש של {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "כללים גבוהים יותר ברשימה קודמים לאחרים."
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "שולחן העבודה תלוי בתוכנית הזו, ולכן הכללים שלכם לא יכולים למנוע ממנה דבר."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Deny"
+msgstr "דחייה"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "לכל התוכניות בשם {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "אין השפעה על התוכנית הזו"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "עוד"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "כלל חדש לכל התוכניות בשם {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "כלל לכל התוכניות בשם {name}"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "כלל חדש עבור ״{name}״"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "כלל עבור ״{name}״"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "כלל חדש לכל התוכניות עם הפרופיל ״{name}״"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "כלל לכל התוכניות עם הפרופיל ״{name}״"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "צריך לפתוח מחדש תוכניות שכבר פועלות כדי שהכלל הזה יחול עליהן."
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "חל רק על {program}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "מותר"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "נרשם ביומן בלבד"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "חסום"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "תוכנית"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "פעולה"
+
+#. The title of a column that says whether something was allowed or blocked
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Result"
+msgstr "תוצאה"
+
+#. Column: how often something has happened
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Count"
+msgstr "כמות"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "דחייה…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "לאפשר…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "כלל: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "הצגת הכללים"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "הכללת פעולות שהותרו"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "מציג איזה כלל מחליט על פעולה. שינויים שעדיין לא החלתם נכללים."
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "מציג איזה כלל מחליט על פעולה."
+
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr "בדיקה"
+
+#. The program that gets a message, event or request
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "נמען"
+
+#. In an empty field: objects of any program
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "כלשהו"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "השתמשו ב-* עבור הכול"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "עריכת כלל"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "כלל"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "סוג הכלל"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "חומת אש"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "פרוטוקול שולחן העבודה"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr "פועלות"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "לא פועלות"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "פרופילים"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "לא ניתן היה לקרוא את הכללים"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "פתחו את ״חומת אש״ מהמשגר או מה-Dock. כשהיישום מופעל ממסוף, הוא אינו מורשה לראות את הכללים."
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "המתזמר לא מגיב."
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "לא ניתן היה לטעון את הכללים"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "כלל לא יכול לתאר את הפעולה הזו במדויק."
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "רק system.toml יכול לאפשר זאת."
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "להחיל את השינויים לפני הסגירה?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "אם לא תחילו את השינויים בכללים, הם יאבדו."
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "לא להחיל"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "לא ניתן היה לבצע את הבדיקה"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "המתזמר דיווח: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "מבקש הרשאה"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "לא מותר"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "מתן אפשרות לשירות או לפתחה"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "השירות של חומת האש לרשת אינו פועל."
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "פתחו את ״חומת אש״ מהמשגר או מה-Dock ונסו שוב."
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "הזינו שם של שירות, או פתחה כמו 8080/tcp."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "להסיר את הכלל עבור SSH?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "ייתכן שלא תוכלו עוד להתחבר למחשב הזה ממחשב אחר."
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "למחוק את ״{name}״?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "למחוק את הכלל עבור ״{program}״?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "תישאלו שוב בפעם הבאה שזה יידרש."
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "לא ניתן היה לבצע את השינוי"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "בהתקנה: {name}…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "חומת האש לא זמינה"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "לא ניתן היה לטעון את הכללים של חומת האש"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "מנוהלת על ידי {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "חיבורים נכנסים אחרים"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "לרשתות שלא הוקצו לאזור אחר"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "אזור ברירת המחדל"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "חסימת כל החיבורים הנכנסים"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "מצב חשאי"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "פתיחת ״הגדרות המערכת״…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "יישומים"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "כללים"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "מותר באזור ״{zone}״"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "נדרשת סיסמה של מנהל מערכת."
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "אין יישומים"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "מתן אפשרות לשירות או לפתחה…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "לכל הרשתות"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "באזור ״{zone}״"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "שירות או פתחה"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh או 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch כבוי"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "הפעילו אותו כדי לשלוט במה שיישומים מתחברים אליו."
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "צאו מהיישום OpenSnitch כדי לראות כאן את החיבורים והכללים שלו."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch פתוח"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "התצורה שלו מכילה כתובת של מחשב אחר."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch מנוהל מרחוק"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "אין חיבורים"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "חיבורים שיישומים יוצרים מופיעים כאן."
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "התשובות שלכם לשאלות על חיבורים מופיעות כאן."
+
+#: apps/rules/src/network_draw.rs
+msgid "App"
+msgstr "יישום"
+
+#: apps/rules/src/network_draw.rs
+msgid "Server"
+msgstr "שרת"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "לדחות תמיד"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "לאפשר תמיד"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "אין כלל"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "כל יישום"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "עד ההפעלה מחדש"
+
+#: apps/rules/src/network_draw.rs
+msgid "Remove the rule for “{app}”"
+msgstr "הסרת הכלל עבור ״{app}״"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "מאפשר הכול, כולל הקלדה ביישומים אחרים וצפייה במסך שלכם."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "מאפשר לקרוא את הסיסמאות שלכם כשהן לא נעולות."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "מאפשר לקרוא או לדמות את ההקלדות והלחיצות שלכם."
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "מאפשר לראות את מה שמוצג במסך שלכם."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "מאפשר לקרוא את מה שהעתקתם."
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "מאפשר להפעיל, לסגור או לשנות תוכניות אחרות."
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "מאפשר לשנות למה אחרים יכולים להתחבר במחשב הזה."
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "חל על יותר מתוכנית אחת."
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "ייתכן שחלקים משולחן העבודה יפסיקו לפעול."
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "יצירת אובייקטים"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "סוג האובייקט"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "צפייה באובייקטים"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "עיבוד אובייקטים"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "שליחת אירועים"
+
+#: apps/rules/src/words.rs
+msgctxt "program"
+msgid "Event"
+msgstr "אירוע"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "קריאת אירועים"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "שליחת בקשות"
+
+#. The kind of request that a program sends to another one
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "בקשה"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "מענה לבקשות"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "הפעלת תוכניות"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "סיום תוכניות"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "הגדרת משתני סביבה"
+
+#. An environment variable of a program
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "משתנה"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "הכול"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {יצירת אובייקטים מכל הסוגים} other {יצירת אובייקטים מסוג {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {צפייה באובייקטים מכל הסוגים} other {צפייה באובייקטים מסוג {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {עיבוד אובייקטים מכל הסוגים} other {עיבוד אובייקטים מסוג {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {שליחת כל האירועים} other {שליחת אירועי {names}}} אל {objects, select, all {כל הסוגים} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {קריאת כל האירועים} other {קריאת אירועי {names}}} של {objects, select, all {כל הסוגים} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {שליחת כל הבקשות} other {שליחת בקשות {names}}} אל {objects, select, all {כל הסוגים} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {מענה לכל הבקשות} other {מענה לבקשות {names}}} עבור {objects, select, all {כל הסוגים} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {הפעלת כל התוכניות} other {הפעלת {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {סיום כל התוכניות} other {סיום {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {הגדרת כל משתני הסביבה} other {הגדרת {objects}}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "{action} בכל התוכניות"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{action} ב-{programs}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "הכלל הזה אינו תקין: {error}."
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "השינויים לא הותרו"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "שינוי אחר ממתין לאישור."
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "הכללים השתנו בינתיים. בדקו את השינויים שלכם והחילו אותם שוב."
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "לא ניתן לכתוב את הקובץ עם הכללים שלכם."
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "צריך לאשר שינויים, אבל byo-permissions אינו פועל."
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "לא ניתן היה להחיל את השינויים"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "תוכניות תמיד יכולות לשלוח זאת לאובייקטים של עצמן."
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "ההרשאה ״{name}״ בהגדרות מחליטה."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "הוחלט לפי ״{rule}״, שמוגדר ב-system.toml לתוכנית הזו."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "הוחלט לפי ״{rule}״ בפרופיל ״{name}״."
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "הוחלט לפי הכלל שלכם ״{rule}״."
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "אין כלל שחל על כך."
+
+#~ msgid "Event"
+#~ msgstr "אירוע"
+
+#~ msgid "the rule for “{app}”"
+#~ msgstr "הכלל עבור ״{app}״"

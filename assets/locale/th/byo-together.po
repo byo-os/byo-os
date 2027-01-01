@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/together/src/continuing.rs
+msgid "Its files can’t be reached."
+msgstr "เข้าถึงไฟล์ของรายการนี้ไม่ได้"
+
+#: services/together/src/continuing.rs
+msgid "“{title}” can’t be opened on this device."
+msgstr "เปิด “{title}” บนอุปกรณ์เครื่องนี้ไม่ได้"
+
+#: services/together/src/continuing.rs
+msgid "It can’t be opened on this device."
+msgstr "เปิดรายการนี้บนอุปกรณ์เครื่องนี้ไม่ได้"
+
+#: services/together/src/continuing.rs
+msgid "Can’t continue from “{device}”"
+msgstr "ทำต่อจาก “{device}” ไม่ได้"
+
+#: services/together/src/continuing.rs
+msgid "The device didn’t respond, or it isn’t open there any more."
+msgstr "อุปกรณ์ไม่ตอบสนอง หรือรายการนี้ไม่ได้เปิดอยู่ที่นั่นแล้ว"
+
+#: services/together/src/cx.rs
+msgid "Another Device"
+msgstr "อุปกรณ์เครื่องอื่น"
+
+#. What is printed, if it has no title
+#: services/together/src/lp.rs
+msgid "Document"
+msgstr "เอกสาร"
+
+#: services/together/src/notifications.rs
+msgid "New message"
+msgstr "ข้อความใหม่"
+
+#: services/together/src/notifications.rs
+msgid "New notification"
+msgstr "การแจ้งเตือนใหม่"
+
+#: services/together/src/printers.rs
+msgid "The document is too large to be sent"
+msgstr "เอกสารใหญ่เกินกว่าจะส่งได้"
+
+#: services/together/src/printers.rs
+msgid "The document isn’t a PDF"
+msgstr "เอกสารไม่ใช่ PDF"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t have this printer any more"
+msgstr "“{device}” ไม่มีเครื่องพิมพ์นี้แล้ว"
+
+#: services/together/src/printers.rs
+msgid "“{device}” doesn’t share its printers any more"
+msgstr "“{device}” เลิกแชร์เครื่องพิมพ์แล้ว"
+
+#: services/together/src/printers.rs
+msgid "“{device}” was restarted. It may have been printed"
+msgstr "“{device}” เริ่มระบบใหม่ เอกสารอาจพิมพ์ไปแล้ว"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be read"
+msgstr "อ่านเอกสารไม่ได้"
+
+#: services/together/src/printers.rs
+msgid "“{device}” couldn’t print it"
+msgstr "“{device}” พิมพ์เอกสารไม่ได้"
+
+#: services/together/src/printers.rs
+msgid "The printer isn’t there any more"
+msgstr "ไม่มีเครื่องพิมพ์นี้แล้ว"
+
+#: services/together/src/printers.rs
+msgid "The document can’t be printed like this"
+msgstr "พิมพ์เอกสารแบบนี้ไม่ได้"
+
+#: services/together/src/printers.rs
+msgid "Too many documents are waiting to be printed"
+msgstr "มีเอกสารรอพิมพ์มากเกินไป"
+
+#: services/together/src/printers.rs
+msgid "“{title}” wasn’t printed"
+msgstr "ไม่ได้พิมพ์ “{title}”"
+
+#: services/together/src/printers.rs
+msgid "“{title}” may not be printed"
+msgstr "“{title}” อาจไม่ได้พิมพ์"
+
+#: services/together/src/printers.rs
+msgid "Waiting for “{device}”"
+msgstr "กำลังรอ “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Printing on “{device}”"
+msgstr "กำลังพิมพ์บน “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Sending to “{device}”"
+msgstr "กำลังส่งไปยัง “{device}”"
+
+#: services/together/src/printers.rs
+msgid "Printing “{title}”"
+msgstr "กำลังพิมพ์ “{title}”"
+
+#: services/together/src/settings.rs
+msgid "“{key}” in “{name}” keeps changing back, so it isn’t the same on all devices for now."
+msgstr "“{key}” ใน “{name}” เปลี่ยนกลับอยู่เรื่อยๆ ขณะนี้ค่าจึงไม่เหมือนกันบนทุกอุปกรณ์"
+
+#: services/together/src/settings.rs
+msgid "A setting isn’t synchronized"
+msgstr "การตั้งค่าหนึ่งรายการไม่ได้ซิงค์"
+
+#: services/together/src/settings.rs
+msgid "The settings of this computer couldn’t be backed up, so nothing was changed."
+msgstr "สำรองข้อมูลการตั้งค่าของคอมพิวเตอร์เครื่องนี้ไม่ได้ จึงไม่มีการเปลี่ยนแปลงใดๆ"
+
+#: services/together/src/settings.rs
+msgid "Can’t use the settings of another device"
+msgstr "ใช้การตั้งค่าของอุปกรณ์เครื่องอื่นไม่ได้"
+
+#: services/together/src/settings.rs
+msgid "The clock of this computer isn’t right"
+msgstr "นาฬิกาของคอมพิวเตอร์เครื่องนี้ไม่ตรง"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is ahead of that of this computer"
+msgstr "นาฬิกาของ “{device}” เร็วกว่าคอมพิวเตอร์เครื่องนี้"
+
+#: services/together/src/settings.rs
+msgid "The clock of “{device}” is behind that of this computer"
+msgstr "นาฬิกาของ “{device}” ช้ากว่าคอมพิวเตอร์เครื่องนี้"
+
+#: services/together/src/settings.rs
+msgid "Getting settings of “{from}”"
+msgstr "กำลังรับการตั้งค่าของ “{from}”"
+
+#: services/together/src/settings.rs
+msgid "Waiting for “{from}”"
+msgstr "กำลังรอ “{from}”"
+
+#: services/together/src/settings.rs
+msgid "Large pictures are waiting for a network that isn’t metered"
+msgstr "รูปภาพขนาดใหญ่กำลังรอเครือข่ายที่ไม่คิดค่าบริการตามปริมาณข้อมูล"
+
+#: services/together/src/settings.rs
+msgid "Getting pictures of other devices"
+msgstr "กำลังรับรูปภาพของอุปกรณ์เครื่องอื่น"

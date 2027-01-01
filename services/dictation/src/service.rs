@@ -11,9 +11,11 @@ use byo_kit::address::Address;
 use byo_kit::alert::{Alert, Answer};
 use byo_kit::component::list::{self, Entry};
 use byo_kit::floating;
+use byo_kit::localized::Domain;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has};
+use byo_kit::tr;
 use byo_speech::language::{self, LANGUAGES, main_part};
 use byo_speech::setup::{self, Outcome, Setup};
 
@@ -310,6 +312,7 @@ impl Service {
     }
 
     pub fn start(&mut self) {
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             for (key, default) in SETTINGS {
                 let mut props = vec![
@@ -409,7 +412,7 @@ impl Service {
     fn tell(&mut self) {
         let languages = LANGUAGES
             .iter()
-            .map(|(code, name)| format!("{code}={name}"));
+            .map(|(code, _)| format!("{code}={}", language::shown(code)));
         let mut props = vec![val("languages", languages.collect::<Vec<_>>().join("\n"))];
         flag_if(&mut props, "listening", self.is_listening());
         props.extend(self.who_hears().map(|who| val("who", who)));
@@ -449,13 +452,13 @@ impl Service {
             self.waiting = Some(seat.to_owned());
             let mut page = Page::new(());
             let text = match self.who_hears() {
-                None => "What you say is turned into text on this computer. It isn’t recorded or sent anywhere.".to_owned(),
-                Some(who) => format!("What you say is sent to {who}, which turns it into text."),
+                None => tr!("What you say is turned into text on this computer. It isn’t recorded or sent anywhere.").to_owned(),
+                Some(who) => tr!("What you say is sent to {who}, which turns it into text.", who),
             };
-            let mut alert = Alert::new("Allow Dictation to use the microphone?")
+            let mut alert = Alert::new(tr!("Allow Dictation to use the microphone?"))
                 .text(&text)
-                .button("deny", "Don’t Allow")
-                .button("allow", "Allow");
+                .button("deny", tr!("Don’t Allow"))
+                .button("allow", tr!("Allow"));
             if !seat.is_empty() {
                 alert = alert.with("seat", seat);
             }
@@ -525,10 +528,10 @@ impl Service {
             return setup.show(seat, &self.out);
         }
         let tell = self.work.tell();
-        self.setup = Setup::open("Dictation", APP, needed, tell, seat, &self.out);
+        self.setup = Setup::open(tr!("Dictation"), APP, needed, tell, seat, &self.out);
         if self.setup.is_none() && matches!(self.with(), Err(Missing::Parts(_))) {
             self.waiting = None;
-            self.fail("The speech recognizer can’t be found.");
+            self.fail(tr!("The speech recognizer can’t be found."));
         }
     }
 
@@ -600,7 +603,7 @@ impl Service {
         if !key.is_empty()
             && let Err(e) = self.work.set_key(&address, &key)
         {
-            return self.fail(&format!("The key can’t be stored: {e}"));
+            return self.fail(&tr!("The key can’t be stored: {error}", error = e));
         }
         let begins = self.close_form().and_then(|f| f.seat);
         self.finish();
@@ -626,7 +629,7 @@ impl Service {
             return;
         };
         if let Err(e) = self.work.set_key(&address, "") {
-            self.fail(&format!("The key can’t be removed: {e}"));
+            self.fail(&tr!("The key can’t be removed: {error}", error = e));
         }
         let who = who(&address);
         let rest = self.setting("allowed").lines().filter(|w| *w != who);
@@ -658,7 +661,7 @@ impl Service {
 
     fn fail(&self, why: &str) {
         let mut page = Page::new(());
-        let alert = Alert::new("Dictation isn’t available").text(why);
+        let alert = Alert::new(tr!("Dictation isn’t available")).text(why);
         alert.put("problem", &mut page);
         page.send(&self.out);
     }
@@ -1120,8 +1123,10 @@ impl Service {
         self.finish();
         if is_dead {
             self.fail(match cfg!(target_os = "macos") {
-                true => sound::PERMISSION,
-                false => "The microphone is silent. Check that it’s connected and not muted.",
+                true => Domain("byo-capture").of(sound::PERMISSION),
+                false => {
+                    tr!("The microphone is silent. Check that it’s connected and not muted.")
+                }
             });
         }
     }
@@ -1257,6 +1262,9 @@ impl Service {
     }
 
     pub fn update(&mut self, commands: Vec<Command>) {
+        if byo_kit::formats::is_new(&commands) {
+            self.tell();
+        }
         for command in commands {
             match command {
                 Command::Event {
@@ -1310,11 +1318,13 @@ impl Service {
         let current = session.current;
         let is_writing = session.pending.keys().any(|i| Some(*i) != current);
         let text = match (session.is_ending, &session.target, is_on) {
-            (true, ..) => "Writing…",
-            (_, None, _) => "Select a text field",
-            (_, Some(_), false) => "Starting…",
-            (_, Some(_), true) if is_writing => "Writing…",
-            _ => "Listening",
+            // Translators: What was said is being written as text
+            (true, ..) => tr!("Writing…"),
+            (_, None, _) => tr!("Select a text field"),
+            (_, Some(_), false) => tr!("Starting…"),
+            (_, Some(_), true) if is_writing => tr!("Writing…"),
+            // Translators: The computer hears what someone says, for dictation
+            _ => tr!("Listening"),
         };
         let shown = Shown {
             text,

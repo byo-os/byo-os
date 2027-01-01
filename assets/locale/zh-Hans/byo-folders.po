@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "共享文件夹"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "无法保存文件夹列表：{error}。"
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "此文件夹与“{folder}”重叠。"
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "另一项服务已在同步此文件夹。"
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "没有使用该名称的人。"
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "这是另一台设备上的文件夹的副本。请共享原始文件夹。"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "未安装 Syncthing。"
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "与他人共享文件夹需要 Syncthing 2.2 或更高版本。"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "无法启动 Syncthing。"
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "无法读取加密副本的密码：{error}。"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "对方不需要该加密副本。"
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "对方的空间不足，无法存放加密副本。"
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "对方不允许存放该加密副本。"
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing 未运行"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "找不到文件夹。其所在磁盘是否已连接？"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "此加密副本的空间已用完。"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "正在等待“{device}”"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "“{device}”已不再共享此文件夹。此处的文件会保留。"
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "该设备已不再共享此文件夹。此处的文件会保留。"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "正在等待设备"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "正在等待已离线的“{device}”"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "正在等待已离线的设备"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "此文件夹不存在。"
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "这不是文件夹。"
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "你的个人文件夹包含应用的私有文件。请选取其中的某个文件夹。"
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "此文件夹包含应用的私有文件。"
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "此文件夹属于系统。"
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "此文件夹的路径包含不支持的字符。"
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "文件已恢复"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "{count} 个文件已恢复到“{folder}”。"
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "无法恢复文件"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "文件仍在“{folder}”中的“.stversions”文件夹内：{error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "没有此文件夹。"
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "{name} 的加密副本"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "正在更新“{name}”"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "用户不能执行此操作。"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "此文件夹不在这台电脑上。"
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "此文件夹已不再共享。"
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "此设备已不再关联。"
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "你自己的设备可以直接保留该文件夹。"
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "此设备上尚无加密副本。"
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "此文件夹无法执行该操作。"
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "此文件夹只能远程打开。"
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "此文件夹已在此设备上。"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "无法创建文件夹：{error}。"
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "此文件夹中已有内容。请选取空文件夹。"
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "{name} 与你共享了“{folder}”"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "你可以打开和更改。"
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "你可以打开和添加文件。"
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "你可以打开。"
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "保留在此设备上"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "{name} 与你共享了 {count} 个文件夹"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "已从“{folder}”中删除 {count} 个文件"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "有人在另一台设备上删除了这些文件。可在 30 天内恢复。"
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "恢复"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "共享文件夹"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "无法暂停文件夹"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "无法在此处保留该文件夹"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"“{folder}”的恢复页\n"
+"\n"
+"此文件夹的加密副本位于“{device}”。如果你丢失所有设备，此页是读取该副本的唯一方法。请将其保管在他人找不到的地方，且不要放在同一台设备上。\n"
+"\n"
+"文件夹 ID：  {id}\n"
+"密码：       {password}\n"
+"\n"
+"如需找回文件，请将加密文件夹复制到装有 Syncthing 的电脑，然后在终端中运行以下命令。无需提供其他信息。请将 <password> 替换为上方的密码（不含空格），将 <new folder> 替换为新文件夹，将 <encrypted folder> 替换为加密文件夹：\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "为 {name} 保留加密副本？"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "它目前需要 {size}，最多可使用 {largest}。你无法读取其内容，{name} 也无法看到你的任何内容。"
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "该文件夹不是原来的文件夹。其所在磁盘是否已连接？"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "此磁盘空间不足。"
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "你没有权限更改此文件夹。"
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing 无法继续：{error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "使用移动数据时已暂停"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "正在启动…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "正在查找更改"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "{count} 个项目无法更新"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "尚未在其他设备上"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} 已离线"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "上次更新：{time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "正在下载 {count} 个项目"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "{count} 个文件有两个版本"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "已是最新"

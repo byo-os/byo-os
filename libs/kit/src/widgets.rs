@@ -21,6 +21,7 @@
 //! }
 //! ```
 
+use crate::{tr, trc};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
@@ -63,6 +64,16 @@ impl Size {
             Self::Small => "small",
             Self::Medium => "medium",
             Self::Large => "large",
+        }
+    }
+
+    /// For people
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Mini => trc!("size", "Mini"),
+            Self::Small => trc!("size", "Small"),
+            Self::Medium => trc!("size", "Medium"),
+            Self::Large => trc!("size", "Large"),
         }
     }
 
@@ -446,7 +457,7 @@ fn now() -> i64 {
 
 /// The buttons of the dialog with settings
 fn done() -> Actions {
-    Actions::new().confirm("settings-done", "Done")
+    Actions::new().confirm("settings-done", tr!("Done"))
 }
 
 impl<P: Provider> Running<P> {
@@ -688,7 +699,10 @@ pub fn run(io: Io, name: &str, provider: impl Provider) -> i32 {
     std::thread::spawn(move || {
         crate::input::read_from(input, |commands| drop(tell.send(commands)));
     });
-    let mut running = Running::new(SharedOut::new(io.output), name, provider);
+    let out = SharedOut::new(io.output);
+    // If someone chooses another language, `byo-widgets` asks again.
+    crate::formats::observe(&out);
+    let mut running = Running::new(out, name, provider);
     loop {
         let now = Instant::now();
         let next = running.next().unwrap_or(now + Duration::from_secs(3600));

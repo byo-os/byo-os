@@ -8,6 +8,7 @@ use byo_kit::linked::icon_of;
 use byo_kit::out::val;
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
+use byo_kit::tr;
 
 use crate::{Launcher, Object, draw, is, text};
 
@@ -46,12 +47,16 @@ impl Launcher {
         let device = text(window, "from-device");
         if !device.is_empty() {
             let name = cut(text(window, "app"), 22);
-            return Some(format!("{name} — From {}", cut(device, 30)));
+            return Some(tr!(
+                "{app} — From {device}",
+                app = name,
+                device = cut(device, 30)
+            ));
         }
         let name = self.app_of(window).map_or("", |a| text(a, "name"));
         let all = [name, text(window, "title"), text(window, "app-id")];
         let name = cut(all.into_iter().find(|n| !n.is_empty())?, 22);
-        Some(format!("{name} — From Phone"))
+        Some(tr!("{app} — From Phone", app = name))
     }
 
     /// Its icon, with the sign. `size` is that of the icon in pixels.
@@ -69,7 +74,7 @@ impl Launcher {
         page.view(&format!("{id}-box"), &class, |page| {
             let class = format!("w-[{size}px] h-[{size}px] {round}");
             draw::icon(&format!("{id}-icon"), pictured, &class, page);
-            let class = format!("absolute right-[-7px] bottom-[-3px] w-[{sign}px] h-[{sign}px]");
+            let class = format!("absolute end-[-7px] bottom-[-3px] w-[{sign}px] h-[{sign}px]");
             let props = [
                 val("name", icon_of(kind)),
                 val("size", sign.to_string()),

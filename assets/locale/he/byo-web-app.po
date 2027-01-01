@@ -1,0 +1,206 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "לא ניתן לעדכן את היישום"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "לא ניתן למחוק את הנתונים של היישום: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "לא ניתן לפתוח זאת ביישום"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "יש בו יותר מדי טקסט."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "פתיחה בדפדפן"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "הסרת היישום…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "דף הבית"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "טעינת הדף מחדש"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "הצגת כפתורי הניווט"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "הסתרת שורת הכותרת"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "פתיחת אתרים אחרים כאן"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "חזרה וקדימה"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "חיפוש בדף"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "לא נמצא"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} מתוך {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "האתר {site} אינו חלק מ-{name}, ולכן הוא נפתח בדפדפן."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} ממשיך באתר {site}, אולי לצורך התחברות."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "פתיחה כאן"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "האתר {site} מקבל עותק של מה שתפתחו ביישום הזה."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "לא לשאול שוב"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "לשנות את השם של ״{name}״ ל-״{new}״?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "לשנות את הצלמית של ״{name}״?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "האתר {host} מבקש לשנות את השם ואת הצלמית של היישום הזה."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "האתר {host} מבקש לשנות את השם של היישום הזה."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "לאתר {host} יש צלמית חדשה ליישום הזה."
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "שינוי"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "לא לשנות"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "אתר האינטרנט לא מושפע, ותוכלו להתקין את היישום שוב מהדפדפן. הנתונים שלו כוללים, למשל, את העובדה שאתם מחוברים."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "להסיר את ״{name}״?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "מחיקה גם של נתוני היישום"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "החיבור לאתר אינו מוצפן."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "לא ניתן ליצור קשר עם האתר."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "לאתר לקח יותר מדי זמן להגיב."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "האתר לא שלח את הנתונים המבוקשים."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "האתר שלח תגובה לא תקינה."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "ניתן להתקין רק אתרי אינטרנט כיישומים."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "ניתן להתקין כיישומים רק אתרי אינטרנט מוצפנים (https)."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "לפתוח את ״{file}״ ב-״{app}״?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "לפתוח פריט אחד ב-״{app}״?"
+msgstr[1] "לפתוח שני פריטים ב-״{app}״?"
+msgstr[2] "לפתוח {count} פריטים ב-״{app}״?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "לא ניתן לפתוח את ״{file}״"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "לא ניתן לפתוח פריט אחד"
+msgstr[1] "לא ניתן לפתוח שני פריטים"
+msgstr[2] "לא ניתן לפתוח {count} פריטים"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "ניתן לפתוח עד קובץ אחד בבת אחת."
+msgstr[1] "ניתן לפתוח עד שני קבצים בבת אחת."
+msgstr[2] "ניתן לפתוח עד {count} קבצים בבת אחת."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "לא ניתן לקרוא את ״{name}״: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "יישומי אינטרנט יכולים לפתוח עד {most} MB בבת אחת."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "מאת {site}"
+
+#~ msgid "Home"
+#~ msgstr "תיקיית הבית"

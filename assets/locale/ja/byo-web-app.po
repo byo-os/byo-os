@@ -1,0 +1,200 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "アプリをアップデートできません"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "アプリのデータを削除できません：{error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "アプリで開けません"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "テキストが多すぎます。"
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "ブラウザで開く"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "アプリを取り除く…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgctxt "page"
+msgid "Home"
+msgstr "ホーム"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "ページを再読み込み"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "ナビゲーションボタンを表示"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "タイトルバーを非表示"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "ほかのウェブサイトをここで開く"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "戻る/進む"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "ページ内を検索"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "見つかりません"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} / {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site}は{name}の一部ではないため、ブラウザで開きました。"
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name}は{site}に移動しました。サインインのためである可能性があります。"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "ここで開く"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "このアプリで開いたもののコピーが{site}に送信されます。"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "今後確認しない"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "「{name}」を「{new}」に名称変更しますか？"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "「{name}」のアイコンを変更しますか？"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host}がこのアプリの名前とアイコンの変更を求めています。"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host}がこのアプリの名前の変更を求めています。"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host}にこのアプリの新しいアイコンがあります。"
+
+#. The verb, on a button
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "変更"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "変更しない"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "ウェブサイトに影響はなく、アプリはブラウザからもう一度インストールできます。データには、サインインの状態などが含まれます。"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "「{name}」を取り除きますか？"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "アプリのデータも削除"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "ウェブサイトへの接続が暗号化されていません。"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "ウェブサイトに接続できません。"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "ウェブサイトの応答に時間がかかりすぎました。"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "リクエストしたデータがウェブサイトから送信されませんでした。"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "ウェブサイトから正しくない応答がありました。"
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "アプリとしてインストールできるのはウェブサイトだけです。"
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "アプリとしてインストールできるのは、暗号化されたウェブサイト（https）だけです。"
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "「{file}」を「{app}」で開きますか？"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "{count}項目を「{app}」で開きますか？"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "「{file}」を開けません"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "{count}項目を開けません"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "一度に開けるファイルは{count}個までです。"
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "「{name}」を読み取れません：{error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "ウェブアプリが一度に開けるのは{most} MBまでです。"
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "{site}から"
+
+#~ msgid "Home"
+#~ msgstr "ホーム"

@@ -2,6 +2,7 @@
 //! screen vanishes, what is on it goes to the main one, and back once it is there again. What is special about phones is
 //! in `devices.rs`.
 
+use byo_kit::tr;
 use std::io;
 
 use byo::emitter::Emitter;
@@ -611,7 +612,11 @@ impl Daemon {
         let here = &self.display(self.windows[id].space).key;
         let others = self.displays.iter().filter(|d| d.key != *here);
         others
-            .map(|d| (format!("screen-{}", d.key), format!("Move to {}", d.name)))
+            .map(|d| {
+                // Translators: {screen} is the name of a screen that a window goes to
+                let label = tr!("Move to {screen}", screen = d.name);
+                (format!("screen-{}", d.key), label)
+            })
             .collect()
     }
 

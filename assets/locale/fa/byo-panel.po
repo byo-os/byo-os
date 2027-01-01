@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "تمام روز"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "رویداد"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "رویدادی نیست"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "باز کردن تقویم"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} دقیقه"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} ساعت"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ساعت و {minutes} دقیقه"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time} تا شارژ کامل"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "در حال شارژ"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "شارژ کامل"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "متصل به برق، بدون شارژ شدن"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "{time} باقی مانده"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "کار با باتری"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "در حال اتصال به {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "بلوتوث"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "مزاحم نشوید"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "نمایش همیشگی صفحه‌کلید"
+
+#: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "دستهٔ روی صفحه"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "کم‌مصرف"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "متعادل"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "کارایی"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "دوربینی در حال استفاده است"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "«{name}» در حال استفاده است"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "اعلانی نیست"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "چیزی پخش نمی‌شود"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "برنامه"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "منو"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "منوهای {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "حالت تیره"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "بی‌صدا"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "دستهٔ بازی"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "چرخاندن"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "افقی"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "نماگرفت"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "ضبط"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "خواب"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "راه‌اندازی دوباره…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "خاموش کردن…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "خروج از حساب…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "دربارهٔ این رایانه"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "خروج اجباری…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "قفل کردن صفحه"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "رایانه دوباره راه‌اندازی شود؟"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "همهٔ برنامه‌ها بسته می‌شوند. تغییرات ذخیره‌نشده از دست می‌روند."
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "راه‌اندازی دوباره"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "رایانه خاموش شود؟"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "خاموش کردن"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "از حساب خارج می‌شوید؟"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "خروج از حساب"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "نصب {system}…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "همهٔ پرونده‌ها و تنظیمات این نشست از دست می‌روند."
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "خروج اجباری"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "اگر برنامه‌ای پاسخ نمی‌دهد، آن را انتخاب کنید و «خروج اجباری» را بزنید."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (پاسخ نمی‌دهد)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "انجام شد"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} از {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} از {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "مکث‌شده"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "در انتظار"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "وظیفه‌ای نیست"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "باز کردن مدیر وظایف"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "در حال پخش"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "وظایف"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "فضاهای کاری"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "پنجره‌ها"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "تنظیمات سریع"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "فعالیت‌های زنده"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "آب‌وهوا"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "بریده‌دان"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "روش ورودی"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "باز کردن آب‌وهوا"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "کمینه {low}، بیشینه {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "به‌روزشده {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "نمایش همهٔ پنجره‌ها"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "نمایش پنجره‌های این برنامه"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "نمایش میزکار"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "فضای کاری جدید"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#~ msgid "Restart"
+#~ msgstr "راه‌اندازی دوباره"
+
+#~ msgid "Balanced"
+#~ msgstr "متعادل"
+
+#~ msgid "Performance"
+#~ msgstr "کارایی"
+
+#~ msgid "Lock Screen"
+#~ msgstr "قفل کردن صفحه"

@@ -1,0 +1,341 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr "דיסק חיצוני"
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "דיסק"
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "בשימוש"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr "קטן מדי"
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr "הכנת הדיסק"
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr "התקנת המערכת"
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr "העתקת המערכת"
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr "הגדרת החשבון שלכם"
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr "הכנת הדיסק להפעלת המחשב"
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr "הזינו שם חשבון"
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr "השתמשו רק באותיות אנגליות קטנות, בספרות ובסימנים - או _, והתחילו באות"
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr "שם החשבון ארוך מדי"
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr "המערכת משתמשת בשם החשבון הזה"
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr "בשם המחשב השתמשו רק באותיות אנגליות, בספרות ובסימן -"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr "השם לא יכול להכיל ״:״, ״,״ או ״=״"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr "הזינו סיסמה"
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr "הדיסק כבר לא מחובר"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr "לא ניתן להשתמש ב-״{name}״: {why}"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr "הדיסק ״{name}״ השתנה מאז שבחרתם בו. לא נכתב אליו דבר."
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr "אין יותר מספיק שטח פנוי בדיסק"
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr "התקנת {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr "ברוכים הבאים אל {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Time Zone"
+msgstr "אזור זמן"
+
+#: apps/installer/src/window/draw.rs
+msgid "Your Account"
+msgstr "החשבון שלכם"
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr "הכול מוכן להתקנה"
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr "{system} בהתקנה"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr "המערכת {system} הותקנה"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr "לא ניתן היה להתקין את {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr "התנסות ב-{system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr "המשך ההתנסות"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr "הפעלה מחדש עכשיו"
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "פתיחת כלי הדיסקים"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr "השאירו את המחשב דלוק ומחובר לחשמל. בינתיים אפשר להשתמש ביישומים אחרים."
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr "הפעילו מחדש את המחשב כדי להשתמש בה. הוציאו את הדיסק או את כונן ה-USB כשהמסך מחשיך."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr "אפשר גם להמשיך להתנסות במערכת. שינויים שתבצעו יאבדו בהפעלה מחדש."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+msgstr "אפשר להתנסות ב-{system} בלי לשנות דבר במחשב הזה, או להתקין אותה בדיסק. כל מה שתעשו בזמן ההתנסות יאבד בהפעלה מחדש."
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr "השפה של המערכת ושל היישומים שלה, והאופן שבו נכתבים תאריכים ומספרים"
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr "שפה ואזור"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr "בחרו את הפריסה שתואמת את מה שמודפס על המקלדת שלכם."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr "חיפוש פריסות"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr "בחרו עיר באזור הזמן שלכם."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr "חיפוש ערים"
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr "הקלידו כאן כדי לנסות את הפריסה הנוכחית"
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr "מחיקת {name}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr "{name}, יימחק"
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr "{size} של שטח פנוי ב-{name}"
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr "אין מחיצות ב-{path}."
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr "פעולה זו מוחקת את כל מה שנמצא ב-{path}: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr "מה שנמצא ב-{path} יישאר שם: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr "אין דיסק שאפשר להשתמש בו. נדרש דיסק של 26 GB לפחות, ששום דבר בו אינו בשימוש. חברו דיסק אחר ובחרו ״רענון״."
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr "איפה להתקין את {system}"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr "אף אחד לא יוכל לקרוא את הקבצים בלי הסיסמה, גם אם הדיסק יועבר למחשב אחר."
+
+#: apps/installer/src/window/draw.rs
+msgid "Security"
+msgstr "אבטחה"
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr "הצפנת הדיסק"
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr "מזינים אותה בכל פעם שהמחשב מופעל. אם תשכחו אותה, לא ניתן יהיה לשחזר את הקבצים שלכם."
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr "הסיסמה שוב"
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "שם מלא"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr "זה גם השם של תיקיית הבית שלכם"
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "שם החשבון"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr "כך מכשירים אחרים רואים את המחשב הזה"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr "שם המחשב"
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr "בלי לבקש את הסיסמה כשהמחשב מופעל"
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr "התחברות אוטומטית"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr "עדיין לא שונה דבר בדיסק."
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr "בהפעלה"
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr "לא ניתן להפעיל את המתקין: {reason}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr "ההתקנה הסתיימה באופן לא צפוי."
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr "הסיסמאות לא תואמות"
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr "לא ניתן היה לשנות את פריסת המקלדת."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "לא ניתן היה לפתוח את כלי הדיסקים."
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr "שולחן העבודה יופעל מחדש עם הפריסה הזו. שמרו קודם את העבודה שלכם ביישומים אחרים. לאחר מכן ההתקנה תמשיך מכאן."
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr "להשתמש בפריסת המקלדת הזו?"
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr "שימוש בפריסה"
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr "למחוק את ״{name}״ ולהתקין את {system}?"
+
+#: apps/installer/src/window.rs
+msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgstr "כל הקבצים והמערכות בדיסק הזה יימחקו. לא ניתן לבטל את הפעולה הזו."
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr "מחיקה והתקנה"
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr "להתקין את {system} ב-״{name}״?"
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr "מחיצות חדשות ייווצרו בשטח הפנוי. כל מה שכבר נמצא בדיסק יישאר שם."
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "אזור זמן"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "הצפנה"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "חשבון"
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr "הפעילו את המחשב מדיסק או מכונן USB כדי להתקין את המערכת."

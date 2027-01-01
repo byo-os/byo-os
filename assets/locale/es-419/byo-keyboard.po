@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "Ocultar teclado"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "Mostrar teclado"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "Teclado en pantalla"
+
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Go"
+msgstr "Ir"
+
+#. The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
+#: services/keyboard/src/draw.rs
+msgctxt "enter key"
+msgid "Next"
+msgstr "Siguiente"
+
+#. The verb: has mistakes in a text corrected
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Corregir"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Reescribir"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Hacer más conciso"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Hacer más cercano"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Hacer más profesional"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr "Sticker"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr "No volver a sugerir"
+
+#. The keyboard on the screen is as wide as the screen
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr "Ancho completo"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr "Para zurdos"
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr "Para diestros"
+
+#. The on-screen keyboard in two halves, one for each hand
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr "Dividido"
+
+#. The on-screen keyboard floats above everything else
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "Flotante"
+
+#~ msgctxt "key"
+#~ msgid "Go"
+#~ msgstr "Ir"
+
+#~ msgctxt "key"
+#~ msgid "Next"
+#~ msgstr "Siguiente"
+
+#~ msgid "Go"
+#~ msgstr "Ir"

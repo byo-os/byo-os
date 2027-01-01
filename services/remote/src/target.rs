@@ -1,5 +1,6 @@
 //! The systems that the helper can be built for from here.
 
+use byo_kit::{tr_later, tr_now};
 /// One of those. All of it is from the list below, whatever the other computer calls itself.
 #[derive(Debug, PartialEq, Eq)]
 pub struct Target {
@@ -18,35 +19,39 @@ pub static ALL: [Target; 5] = [
         system: "linux",
         kind: "x86_64",
         triple: "x86_64-unknown-linux-musl",
-        name: "Linux on x86-64",
+        name: tr_later!("Linux on x86-64"),
     },
     Target {
         system: "linux",
         kind: "aarch64",
         triple: "aarch64-unknown-linux-musl",
-        name: "Linux on 64-bit ARM",
+        name: tr_later!("Linux on 64-bit ARM"),
     },
     Target {
         system: "linux",
         kind: "armv7",
         triple: "armv7-unknown-linux-musleabihf",
-        name: "Linux on 32-bit ARM",
+        name: tr_later!("Linux on 32-bit ARM"),
     },
     Target {
         system: "macos",
         kind: "x86_64",
         triple: "x86_64-apple-darwin",
-        name: "macOS on Intel",
+        name: tr_later!("macOS on Intel"),
     },
     Target {
         system: "macos",
         kind: "aarch64",
         triple: "aarch64-apple-darwin",
-        name: "macOS on Apple silicon",
+        name: tr_later!("macOS on Apple silicon"),
     },
 ];
 
 impl Target {
+    /// Its name for people
+    pub fn shown(&self) -> &'static str {
+        tr_now!(self.name)
+    }
     /// From what `uname -sm` says there
     pub fn of(uname: &str) -> Option<&'static Self> {
         // The shell there may have said something before.

@@ -1,6 +1,7 @@
 //! Which folders can be shared or synchronized at all. Some have things in them that nobody else may see or change, also if
 //! someone chooses them by mistake.
 
+use byo_kit::tr;
 use std::path::{Path, PathBuf};
 
 /// Where the system keeps its own things
@@ -12,15 +13,16 @@ const SYSTEM: [&str; 9] = [
 pub fn check(path: &Path, home: &Path) -> Result<PathBuf, String> {
     let path = path
         .canonicalize()
-        .map_err(|_| "This folder doesn’t exist.")?;
+        .map_err(|_| tr!("This folder doesn’t exist."))?;
     if !path.is_dir() {
-        return Err("This isn’t a folder.".into());
+        return Err(tr!("This isn’t a folder.").into());
     }
     let home = home.canonicalize().unwrap_or_else(|_| home.to_owned());
     if home.starts_with(&path) {
-        return Err(
-            "Your home folder has private files of apps in it. Choose a folder in it.".into(),
-        );
+        return Err(tr!(
+            "Your home folder has private files of apps in it. Choose a folder in it."
+        )
+        .into());
     }
     if let Ok(inside) = path.strip_prefix(&home) {
         let first = inside.iter().next().unwrap_or_default().to_string_lossy();
@@ -28,13 +30,15 @@ pub fn check(path: &Path, home: &Path) -> Result<PathBuf, String> {
         if first.starts_with('.')
             || (cfg!(target_os = "macos") && first.eq_ignore_ascii_case("library"))
         {
-            return Err("This folder has private files of apps in it.".into());
+            return Err(tr!("This folder has private files of apps in it.").into());
         }
     } else if SYSTEM.iter().any(|s| path.starts_with(s)) {
-        return Err("This folder belongs to the system.".into());
+        return Err(tr!("This folder belongs to the system.").into());
     }
     if path.to_str().is_none_or(|p| p.contains(['\n', '\0'])) {
-        return Err("The path of this folder has characters in it that aren’t supported.".into());
+        return Err(
+            tr!("The path of this folder has characters in it that aren’t supported.").into(),
+        );
     }
     Ok(path)
 }
@@ -46,7 +50,7 @@ pub fn check_not_synchronized(path: &Path) -> Result<(), String> {
         name == "Mobile Documents" || name == "CloudStorage" || folder.join(".dropbox").exists()
     };
     match path.ancestors().any(is_other) {
-        true => Err("Another service already synchronizes this folder.".into()),
+        true => Err(tr!("Another service already synchronizes this folder.").into()),
         false => Ok(()),
     }
 }

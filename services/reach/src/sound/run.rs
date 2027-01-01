@@ -13,6 +13,7 @@ use std::sync::{Arc, Mutex};
 use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant};
 
+use byo_kit::tr;
 use byo_kit::{component, folders};
 use rustix::process::{Pid, Signal, kill_process};
 
@@ -49,10 +50,12 @@ pub struct Running {
 pub fn problem() -> Option<&'static str> {
     if cfg!(target_os = "macos") {
         // Sound of other programs needs an app that was signed, and permission for it, which can't be seen to be missing.
-        return Some("Sound can only be shared between computers with Linux.");
+        return Some(tr!(
+            "Sound can only be shared between computers with Linux."
+        ));
     }
     let is_there = component::program("pipewire").is_some();
-    (!is_there).then_some("Sharing sound needs PipeWire, which isn’t installed.")
+    (!is_there).then_some(tr!("Sharing sound needs PipeWire, which isn’t installed."))
 }
 
 fn folder() -> io::Result<PathBuf> {

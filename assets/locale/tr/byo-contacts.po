@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "Ayrıca: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Takma ad"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Şirket"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Departman"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Unvan"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "Doğum günü: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "Doğum günü şu biçimlerden birinde olmalıdır: 1985-04-12 veya --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Bu görüntü çok büyük."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "Bu dosya desteklenen bir görüntü değil."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Kişiler"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "Kişi yok."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "Bu kişinin fotoğrafı yok."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "Fotoğraf okunamadı."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "Değiştirilebilecek adres defteri yok."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Birleştirmek için en az iki kişi seçin."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "Grup yok."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Dosya yok."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "Adres defteri yok."

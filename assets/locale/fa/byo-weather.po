@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "سرور تغییر کرده است. دوباره تلاش کنید."
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "سرور در دسترس نیست."
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "سرور پاسخ نامعتبری فرستاد."
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "سرور درخواست را نپذیرفت."
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "سرور مشغول است. بعداً دوباره تلاش کنید."
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "سرور خطایی گزارش کرد."
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "مکانی وجود ندارد."
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "این مکان وجود ندارد."
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "چیزی برای واگرد وجود ندارد."
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "مختصات معتبر نیست."
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "نام وارد نشده است."
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "متن جستجو وارد نشده است."
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "داده‌های آب‌وهوا از MET Norway"
+
+#: services/weather/src/symbols.rs
+msgctxt "sky"
+msgid "Clear"
+msgstr "صاف"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "بیشتر صاف"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "نیمه‌ابری"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "ابری"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "مه"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "باران"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "باران و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "رگبار باران"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "رگبار باران و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "باران سبک"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "باران سبک و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "رگبار سبک باران"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "رگبار سبک باران و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "باران شدید"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "باران شدید و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "رگبار شدید باران"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "رگبار شدید باران و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "برف و باران"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "برف و باران و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "رگبار برف و باران"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "رگبار برف و باران و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "برف و باران سبک"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "برف و باران سبک و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "رگبار سبک برف و باران"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "رگبار سبک برف و باران و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "برف و باران شدید"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "برف و باران شدید و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "رگبار شدید برف و باران"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "رگبار شدید برف و باران و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "برف"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "برف و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "رگبار برف"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "رگبار برف و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "برف سبک"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "برف سبک و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "رگبار سبک برف"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "رگبار سبک برف و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "برف سنگین"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "برف سنگین و رعدوبرق"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "رگبار شدید برف"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "رگبار شدید برف و رعدوبرق"

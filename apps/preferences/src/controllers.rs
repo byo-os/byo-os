@@ -9,6 +9,7 @@ use byo_kit::dialog::Actions;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, Sheet};
 use byo_kit::props::{get, has, patch};
+use byo_kit::{formats, tr, tr_later, tr_now, trc};
 use byo_pads::changes::Changes;
 use byo_pads::names::{Brand, Button, Input};
 
@@ -28,14 +29,14 @@ const HOLD: Duration = Duration::from_millis(800);
 
 /// Sticks and so on, which can also do what another one does
 const STICKS: [(Input, &str); 3] = [
-    (Input::LeftStick, "Left stick"),
-    (Input::RightStick, "Right stick"),
-    (Input::Dpad, "D-pad"),
+    (Input::LeftStick, tr_later!("Left stick")),
+    (Input::RightStick, tr_later!("Right stick")),
+    (Input::Dpad, tr_later!("D-pad")),
 ];
 
 const AXES: [(&str, &str); 2] = [
-    ("Invert left stick", "left-y"),
-    ("Invert right stick", "right-y"),
+    (tr_later!("Invert left stick"), "left-y"),
+    (tr_later!("Invert right stick"), "right-y"),
 ];
 
 #[derive(Default)]
@@ -52,7 +53,8 @@ pub struct Controllers {
 }
 
 fn name_of(pad: &[Prop]) -> &str {
-    get(pad, "name").unwrap_or("Controller")
+    let name = get(pad, "name").filter(|n| !n.is_empty());
+    name.unwrap_or_else(|| tr!("Controller"))
 }
 
 fn brand_of(pad: &[Prop]) -> Brand {
@@ -64,20 +66,20 @@ fn brand_of(pad: &[Prop]) -> Brand {
 /// What people call a button: where it is, and what is written on it
 fn title(button: Button, brand: Brand) -> String {
     let place = match button {
-        Button::South => "Bottom button",
-        Button::East => "Right button",
-        Button::West => "Left button",
-        Button::North => "Top button",
-        Button::LeftTrigger => "Left bumper",
-        Button::RightTrigger => "Right bumper",
-        Button::LeftTrigger2 => "Left trigger",
-        Button::RightTrigger2 => "Right trigger",
-        Button::LeftThumb => "Left stick button",
-        Button::RightThumb => "Right stick button",
-        Button::DPadUp => return "D-pad up".to_owned(),
-        Button::DPadDown => return "D-pad down".to_owned(),
-        Button::DPadLeft => return "D-pad left".to_owned(),
-        Button::DPadRight => return "D-pad right".to_owned(),
+        Button::South => tr!("Bottom button"),
+        Button::East => tr!("Right button"),
+        Button::West => tr!("Left button"),
+        Button::North => tr!("Top button"),
+        Button::LeftTrigger => tr!("Left bumper"),
+        Button::RightTrigger => tr!("Right bumper"),
+        Button::LeftTrigger2 => tr!("Left trigger"),
+        Button::RightTrigger2 => tr!("Right trigger"),
+        Button::LeftThumb => tr!("Left stick button"),
+        Button::RightThumb => tr!("Right stick button"),
+        Button::DPadUp => return tr!("D-pad up").to_owned(),
+        Button::DPadDown => return tr!("D-pad down").to_owned(),
+        Button::DPadLeft => return tr!("D-pad left").to_owned(),
+        Button::DPadRight => return tr!("D-pad right").to_owned(),
         _ => return brand.label(button).to_owned(),
     };
     format!("{place} ({})", brand.label(button))
@@ -103,6 +105,15 @@ fn save(new: &Changes, settings: &mut Settings, out: &SharedOut) {
         lines.push(new.text());
     }
     settings.set(CHANGES, &lines.join("\n"), out);
+}
+
+/// The `options` of a menu
+fn choices(all: &[(&str, &str)]) -> String {
+    let all: Vec<String> = all
+        .iter()
+        .map(|(name, label)| format!("{name}={label}"))
+        .collect();
+    all.join("\n")
 }
 
 fn choice(key: &str, label: &str, note: &str, options: &str, settings: &Settings, page: &mut Page) {
@@ -157,91 +168,134 @@ impl Controllers {
     }
 
     pub fn draw(&self, settings: &Settings, page: &mut Page) {
-        card("pads-all", "Connected", page, |page| {
+        card("pads-all", tr!("Connected"), page, |page| {
             if self.all.is_empty() {
-                let note = "Connect one with a cable, or in Bluetooth settings";
-                row("pads-none", "No controllers", note, page, |_| ());
+                let note = tr!("Connect one with a cable, or in Bluetooth settings");
+                row("pads-none", tr!("No controllers"), note, page, |_| ());
             }
             for (id, pad) in &self.all {
                 let local = byo_kit::objects::local(id);
                 let player = get(pad, "player").unwrap_or("1");
-                let mut note = format!("Player {player}");
-                if let Some(charge) = get(pad, "battery") {
-                    let is_charging = has(pad, "charging");
-                    note += &format!(
-                        " · {charge}%{}",
-                        if is_charging { ", charging" } else { "" }
-                    );
-                }
+                let charge = get(pad, "battery").and_then(|c| c.parse::<f64>().ok());
+                let charge = charge.map(|c| formats::percent(c / 100.0));
+                let note = match charge {
+                    // Translators: {charge} is how full its battery is, such as 80%
+                    Some(charge) if has(pad, "charging") => {
+                        tr!("Player {player} · {charge}, charging", player, charge)
+                    }
+                    Some(charge) => tr!("Player {player} · {charge}", player, charge),
+                    None => tr!("Player {player}", player),
+                };
                 row(
                     &format!("pads-row-{local}"),
                     name_of(pad),
                     &note,
                     page,
                     |page| {
-                        button(&format!("pads-try-{local}"), "Customize…", "", page);
+                        button(&format!("pads-try-{local}"), tr!("Customize…"), "", page);
                     },
                 );
             }
         });
-        card("pads-use", "Use", page, |page| {
-            let note = "Move between controls with the D-pad or left stick, and scroll with the right stick";
+        // Translators: A heading above how controllers are used outside of games
+        card("pads-use", trc!("noun", "Use"), page, |page| {
+            let note = tr!(
+                "Move between controls with the D-pad or left stick, and scroll with the right stick"
+            );
             toggle(
                 "navigate",
-                "Navigate with controllers",
+                tr!("Navigate with controllers"),
                 note,
                 settings,
                 page,
             );
-            let note = "Confirm with the button that usually goes back";
+            let note = tr!("Confirm with the button that usually goes back");
             toggle(
                 "swap-confirm",
-                "Swap confirm and back",
+                tr!("Swap confirm and back"),
                 note,
                 settings,
                 page,
             );
             range(
                 "speed",
-                "Scrolling speed",
+                tr!("Scrolling speed"),
                 "",
                 (0.2, 3.0, 0.1),
                 settings,
                 page,
             );
-            range("rumble", "Vibration", "", (0.0, 1.0, 0.1), settings, page);
-            let note = "How far you have to move a stick before it responds";
+            range(
+                "rumble",
+                tr!("Vibration"),
+                "",
+                (0.0, 1.0, 0.1),
+                settings,
+                page,
+            );
+            let note = tr!("How far you have to move a stick before it responds");
             range(
                 "rest",
-                "Stick dead zone",
+                tr!("Stick dead zone"),
                 note,
                 (0.0, 0.5, 0.02),
                 settings,
                 page,
             );
-            let options = "auto=Same as Controller\ngeneric=Generic\nxbox=Xbox\nplaystation=PlayStation\nnintendo=Nintendo";
-            choice("labels", "Button labels", "", options, settings, page);
+            let options = &choices(&[
+                ("auto", tr!("Same as Controller")),
+                ("generic", tr!("Generic")),
+                ("xbox", "Xbox"),
+                ("playstation", "PlayStation"),
+                ("nintendo", "Nintendo"),
+            ]);
+            choice("labels", tr!("Button labels"), "", options, settings, page);
         });
-        let note = "For phones and touchscreens";
-        card_with_note("pads-screen", "On-Screen Controller", note, page, |page| {
-            let note = match settings.get("controllers-show") {
-                "auto" => "In games that support controllers, if none is connected",
-                "always" => "Also outside of games",
-                _ => "",
-            };
-            let options = "auto=Automatic\nalways=Always\nnever=Never";
-            choice("show", "Show", note, options, settings, page);
-            let options =
-                "auto=Chosen by Games\ndocked=Docked\nsplit=Split\noverlay=On Top of the Game";
-            choice("place", "Position", "", options, settings, page);
-            range("size", "Size", "", (0.6, 1.6, 0.1), settings, page);
-            range("opacity", "Opacity", "", (0.2, 1.0, 0.1), settings, page);
-        });
-        card("pads-others", "Other Apps", page, |page| {
-            let note = "For Linux and Windows games that don’t know the on-screen controller";
-            let options =
-                "auto=Automatic\ncontroller=Controller\nkeys=Keyboard and Mouse\noff=Nothing";
-            choice("others", "Act as", note, options, settings, page);
+        let note = tr!("For phones and touchscreens");
+        card_with_note(
+            "pads-screen",
+            tr!("On-Screen Controller"),
+            note,
+            page,
+            |page| {
+                let note = match settings.get("controllers-show") {
+                    "auto" => tr!("In games that support controllers, if none is connected"),
+                    "always" => tr!("Also outside of games"),
+                    _ => "",
+                };
+                let options = &choices(&[
+                    ("auto", tr!("Automatic")),
+                    ("always", tr!("Always")),
+                    ("never", tr!("Never")),
+                ]);
+                choice("show", tr!("Show"), note, options, settings, page);
+                let options = &choices(&[
+                    ("auto", tr!("Chosen by Games")),
+                    ("docked", tr!("Docked")),
+                    ("split", tr!("Split")),
+                    ("overlay", tr!("On Top of the Game")),
+                ]);
+                choice("place", tr!("Position"), "", options, settings, page);
+                range("size", tr!("Size"), "", (0.6, 1.6, 0.1), settings, page);
+                range(
+                    "opacity",
+                    tr!("Opacity"),
+                    "",
+                    (0.2, 1.0, 0.1),
+                    settings,
+                    page,
+                );
+            },
+        );
+        card("pads-others", tr!("Other Apps"), page, |page| {
+            let note = tr!("For Linux and Windows games that don’t know the on-screen controller");
+            let options = &choices(&[
+                ("auto", tr!("Automatic")),
+                ("controller", tr!("Controller")),
+                ("keys", tr!("Keyboard and Mouse")),
+                ("off", trc!("button", "Nothing")),
+            ]);
+            choice("others", tr!("Act as"), note, options, settings, page);
         });
     }
 
@@ -283,30 +337,32 @@ impl Controllers {
                 );
             });
         };
-        let of_sticks = STICKS.map(|(input, label)| format!("{}={label}", input.name()));
-        let of_sticks = format!("{}\nnone=Nothing", of_sticks.join("\n"));
+        // Translators: What a button of a controller does
+        let nothing = trc!("button", "Nothing");
+        let of_sticks = STICKS.map(|(input, label)| format!("{}={}", input.name(), tr_now!(label)));
+        let of_sticks = format!("{}\nnone={}", of_sticks.join("\n"), nothing);
         let of_buttons = buttons.iter().map(|b| format!("{b}={}", title(*b, brand)));
         let of_buttons: Vec<String> = of_buttons.collect();
-        let of_buttons = format!("{}\nnone=Nothing", of_buttons.join("\n"));
+        let of_buttons = format!("{}\nnone={}", of_buttons.join("\n"), nothing);
         let sticks = Part::new("view", "pad-sticks", |id, page| {
             page.view(id, "w-full flex flex-col gap-4", |page| {
-                card("pad-sticks-card", "Sticks", page, |page| {
+                card("pad-sticks-card", tr!("Sticks"), page, |page| {
                     let count = get(pad, "sticks").and_then(|s| s.parse().ok()).unwrap_or(2);
                     let all = STICKS
                         .iter()
                         .enumerate()
                         .filter(|(i, _)| *i < count || *i == 2);
                     for (_, (input, label)) in all {
-                        line(*input, label, &of_sticks, page);
+                        line(*input, tr_now!(label), &of_sticks, page);
                     }
                     for (i, (label, axis)) in AXES.iter().enumerate().take(count) {
                         let is_on = changes.flipped[i * 2 + 1];
-                        row(&format!("pad-{axis}-r"), label, "", page, |page| {
+                        row(&format!("pad-{axis}-r"), tr_now!(label), "", page, |page| {
                             switch(&format!("pad-flip-{axis}"), is_on, page);
                         });
                     }
                 });
-                card("pad-buttons-card", "Buttons", page, |page| {
+                card("pad-buttons-card", tr!("Buttons"), page, |page| {
                     for button in &buttons {
                         let input = Input::Button(*button);
                         line(input, &title(*button, brand), &of_buttons, page);
@@ -338,10 +394,12 @@ impl Controllers {
             ..Sheet::new("", &title, 520)
         };
         let actions = Actions::new()
-            .extra("pad-usual", "Restore Defaults")
-            .confirm("pad-done", "Done");
+            .extra("pad-usual", tr!("Restore Defaults"))
+            .confirm("pad-done", tr!("Done"));
         let content = |page: &mut Page| {
-            let note = "Press a button to see which one it is, and choose what it does. Hold Start when you’re done.";
+            let note = tr!(
+                "Press a button to see which one it is, and choose what it does. Hold Start when you’re done."
+            );
             page.text("pad-note", note, "text-sm text-fg-muted w-full shrink-0");
             page.view("pad-rows", "w-full flex flex-col shrink-0", |_| ());
         };

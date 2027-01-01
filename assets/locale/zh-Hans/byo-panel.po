@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "全天"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "日程"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "无日程"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "打开日历"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} 分钟"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} 小时"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} 小时 {minutes} 分钟"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time}后充满"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "正在充电"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "已充满"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "已接通电源，未充电"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "还剩{time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "正在使用电池供电"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "正在连接到 {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "勿扰模式"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "始终显示键盘"
+
+#: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "屏幕控制器"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "低电量"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "平衡"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "高性能"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "有相机正在使用中"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "“{name}”正在使用中"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "无通知"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "未在播放"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "应用程序"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "菜单"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "“{app}”的菜单"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "深色模式"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "勿扰"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "控制器"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "旋转"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "横向"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "截图"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "录制"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "睡眠"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "重新启动…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "关机…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "退出登录…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "关于本机"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "强制退出…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "锁定屏幕"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "重新启动电脑？"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "所有应用都将关闭。未保存的更改将丢失。"
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "重新启动"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "将电脑关机？"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "关机"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "退出登录？"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "退出登录"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "安装 {system}…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "此会话的所有文件和设置都将丢失。"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "强制退出"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "如果应用无响应，请选择该应用，然后选取“强制退出”。"
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app}（无响应）"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "已完成"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done}/{total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done}/{total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "已暂停"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "正在等待"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/秒"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "无任务"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "打开任务管理器"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "正在播放"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "任务"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "工作区"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "窗口"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "快速设置"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "实时活动"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "天气"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "输入法"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "打开天气"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "最低 {low}，最高 {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "更新于 {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "显示所有窗口"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "显示此应用的窗口"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "显示桌面"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "新建工作区"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#~ msgid "Restart"
+#~ msgstr "重新启动"
+
+#~ msgid "Balanced"
+#~ msgstr "平衡"
+
+#~ msgid "Performance"
+#~ msgstr "性能"
+
+#~ msgid "Lock Screen"
+#~ msgstr "锁定屏幕"

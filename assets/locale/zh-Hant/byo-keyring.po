@@ -1,0 +1,337 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "分享網站…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "新增密碼"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "新增密碼庫…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "打開 KeePass 檔案…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "匯入密碼…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "更改密碼庫的密碼…"
+
+#. The verb, such as on a button
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "鎖定"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "複製使用者名稱"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "複製密碼"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "複製驗證碼"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "打開網站"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "密碼"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "含驗證碼"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "強度低或重複使用"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "已刪除"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "將密碼集中保管"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "你的密碼會保留在這部電腦上只有你可以解鎖的加密檔案中。其他支援 KeePass 檔案的 App 也可以使用。"
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "建立密碼庫"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "打開現有檔案…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "「{name}」已鎖定"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "解鎖"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "沒有密碼"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "未選取密碼"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "此密碼很容易猜到。請在網站或 App 中更改，然後在這裡更新。"
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "你也在其他地方使用此密碼。如果有人得知此密碼，所有這些帳號都會有風險。"
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "使用者名稱"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "網站"
+
+#: apps/keyring/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "備註"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "你可以在 30 秒內貼上。"
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "更改於 {time}"
+
+#. A one-time code to sign in
+#: apps/keyring/src/draw.rs
+msgctxt "one-time code"
+msgid "Code"
+msgstr "驗證碼"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} 秒"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "編輯密碼"
+
+#. The button that makes a random password
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "產生"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "例如{group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "例如「工作」"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "網站或 App"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "或電子郵件地址"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "設定金鑰"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "由網站與 QR 碼一起顯示"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "群組"
+
+#. A placeholder in a field for a value that is hidden, such as a PIN
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "機密"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "值"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "加入欄位"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "加入機密欄位"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "復原刪除"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "重做刪除"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "要永久刪除此密碼嗎？"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "此動作無法復原。"
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "你有尚未儲存的更動"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "請先儲存或取消更動。"
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "CSV 檔案"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "匯入密碼"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "打開 KeePass 檔案"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "密碼 {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "密碼服務未執行，或不允許「密碼」使用它。"
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "該項目已不存在。"
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "該項目不包含此資訊。"
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "密碼庫已不存在。"
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "無法完成此動作"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "已匯入 {count} 個密碼"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "請刪除原始檔案。任何人都可以讀取其中的密碼。"
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 分鐘"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 分鐘"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 分鐘"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 分鐘"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 小時"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 個字元"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 個字元"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 個字元"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 個字元"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 個字元"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "自動鎖定時間"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "新密碼"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "長度"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "包含符號"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "避免相似字元"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "例如 0 和 O"
+
+#~ msgid "Notes"
+#~ msgstr "備忘錄"
+
+#~ msgid "Code"
+#~ msgstr "代碼"

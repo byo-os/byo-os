@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "名前を入力してください"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "コマンドが不完全か、引用符が閉じられていません"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "「{line}」は正しい変数ではありません。NAME=valueの形式で入力してください。"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "「{name}」は変数名として使えません"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "「{name}」は秘密情報のようですが、変数は暗号化されていないファイルに保存されます。代わりにエージェント自体でサインインしてください。"
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "レジストリにエージェントがありません"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "curlが必要ですが、インストールされていません"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "リストが大きすぎます"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "今後許可しない：{choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "常に許可：{choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "{command}を実行"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "{file}を読み取る"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "{file}を変更"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "常に許可"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "今後許可しない"
+
+#: libs/acp/src/asks.rs
+msgctxt "data"
+msgid "Input"
+msgstr "入力"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "「{title}」は必須です"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "「{title}」が短すぎます"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "「{title}」が長すぎます"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "「{title}」は正しい数値ではありません"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "「{title}」は{least}以上にしてください"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "「{title}」は{most}以下にしてください"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "「{title}」は{least}個以上選択してください"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "「{title}」で選択できるのは{most}個までです"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "ペーストした画像"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "新規セッション"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "実行元のサービスが終了したため、エージェントが中断されました。"
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent}が中断されました"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "エージェントのリストを保存できません"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "エージェント"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "このエージェントはもうリストにありません。"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name}はインストールされていません。"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name}はインストールされていません。入手するには、{website}にアクセスしてください"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "フォルダー「{folder}」がありません。"
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "以前のメッセージを表示できません"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "このエージェントでは、以前のセッションを続けられません。"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "このエージェントは画像に対応していません。"
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "以前のセッションを一覧表示できません"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent}が動作を停止しました"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "エージェントを起動できません：{error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "サインアウトしました"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "サインアウトできませんでした"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent}へのサインインが必要です"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "エージェントはプロトコルのバージョン{version}を使用していますが、このアプリはバージョン{supported}にしか対応していません。"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "エージェントは不明なバージョンのプロトコルを使用していますが、このアプリはバージョン{supported}にしか対応していません。"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "エージェントが出力の上限に達しました"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "エージェントがリクエストの上限に達しました"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "エージェントが続行を拒否しました"
+
+#. Someone has stopped the agent
+#: libs/acp/src/link.rs
+msgctxt "canceled"
+msgid "Stopped"
+msgstr "停止しました"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent}は完了できませんでした"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent}が完了しました"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "このエージェントは対応していません。"
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "以前のセッションなし"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "エージェントが再起動されました"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "サインインに失敗したか、キャンセルされました"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent}が回答を待っています"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "問題が発生しました"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "エージェントが終了しました。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "エージェントのプログラムが見つかりません。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "エージェントが状態{code}で終了しました。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "エージェントがシグナル{signal}でクラッシュしました。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "エージェントがクラッシュしました。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "エージェントが終了しました：{error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "メッセージが長すぎます"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "エージェントの応答を読み取れません：{error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "（オーディオ、{kind}）"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "モード"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "画像"
+
+#~ msgid "Input"
+#~ msgstr "入力"
+
+#~ msgid "Stopped"
+#~ msgstr "停止しました"

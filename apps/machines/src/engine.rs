@@ -13,6 +13,7 @@ use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use byo_kit::tr;
 use byo_kit::trash;
 use serde_json::Value;
 
@@ -144,7 +145,11 @@ pub fn run(wished: &Receiver<Wish>, say: impl Fn(Said) + Send + Sync + 'static) 
             Ok(Wish::Trash(folder)) => {
                 if let Err(e) = trash::put(&folder) {
                     let name = machine::name_of(&folder);
-                    engine.error(format!("Couldn’t move “{name}” to the trash: {e}"));
+                    engine.error(tr!(
+                        "Couldn’t move “{name}” to the trash: {error}",
+                        name,
+                        error = e
+                    ));
                 }
             }
             Ok(wish) => {
@@ -245,7 +250,7 @@ impl Engine {
 
     fn create(&self, new: &New, tool: &Tool) -> Result<PathBuf, String> {
         let folder = machine::new_folder(&new.place, &new.machine.name);
-        let folder = folder.map_err(|e| format!("Couldn’t create the folder: {e}"))?;
+        let folder = folder.map_err(|e| tr!("Couldn’t create the folder: {error}", error = e))?;
         let disk = folder.join(&new.machine.disk);
         let result = match &new.from {
             Source::Empty(gigabytes) => tool.create(&disk, *gigabytes),
@@ -329,7 +334,7 @@ impl Engine {
         {
             let mut running = lock(&self.running);
             if running.contains_key(folder) {
-                return Err("It’s already running.".to_owned());
+                return Err(tr!("It’s already running.").to_owned());
             }
             running.insert(folder.to_owned(), None);
         }
@@ -344,14 +349,14 @@ impl Engine {
         qemu::check(machine, folder)?;
         let sockets = sockets(folder).map_err(|e| e.to_string())?;
         if UnixStream::connect(sockets.join(CONTROL)).is_ok() {
-            return Err("It’s already running.".to_owned());
+            return Err(tr!("It’s already running.").to_owned());
         }
         for name in [CONTROL, SCREEN] {
             let _ = fs::remove_file(sockets.join(name));
         }
         if machine.is_uefi {
             make_firmware(folder, program)
-                .map_err(|e| format!("Couldn’t set up the firmware: {e}"))?;
+                .map_err(|e| tr!("Couldn’t set up the firmware: {error}", error = e))?;
         }
         let words = qemu::arguments(machine, folder, &sockets, program)?;
         tracing::debug!("{} {words:?}", program.path.display());
@@ -367,7 +372,7 @@ impl Engine {
                 .process_group(0)
                 .spawn()
         };
-        let mut child = spawn().map_err(|e| format!("Couldn’t start QEMU: {e}"))?;
+        let mut child = spawn().map_err(|e| tr!("Couldn’t start QEMU: {error}", error = e))?;
         let end = Instant::now() + STARTING;
         loop {
             if let Ok(Some(_)) = child.try_wait() {
@@ -379,7 +384,7 @@ impl Engine {
                 Err(_) => {
                     let _ = child.kill();
                     let _ = child.wait();
-                    return Err("QEMU isn’t responding.".to_owned());
+                    return Err(tr!("QEMU isn’t responding.").to_owned());
                 }
             }
         }
@@ -389,7 +394,7 @@ impl Engine {
             let mut child = lock(&child);
             let _ = child.kill();
             let _ = child.wait();
-            return Err(format!("Couldn’t connect to QEMU: {e}"));
+            return Err(tr!("Couldn’t connect to QEMU: {error}", error = e));
         }
         self.wait(folder, &log, &child);
         Ok(())
@@ -487,13 +492,13 @@ fn explain(why: &str) -> String {
     if has("host forwarding rule")
         && let Some(port) = port()
     {
-        return format!("Port {port} on this computer is already in use.");
+        return tr!("Port {port} on this computer is already in use.", port);
     }
     if has("Failed to get") && has("lock") {
-        return "Its disk is in use by another program.".to_owned();
+        return tr!("Its disk is in use by another program.").to_owned();
     }
     if has("Cannot allocate memory") || has("cannot set up guest memory") {
-        return "There isn’t enough free memory.".to_owned();
+        return tr!("There isn’t enough free memory.").to_owned();
     }
     why.to_owned()
 }
@@ -525,13 +530,21 @@ fn look_at_disk(folder: &Path, tool: &Tool) -> Result<Info, String> {
 
 fn change_disk(folder: &Path, change: &Change, tool: &Tool) -> Result<(), String> {
     let path = disk_of(folder)?;
-    let (result, what) = match change {
-        Change::Take(name) => (tool.take_snapshot(&path, name), "take the snapshot"),
-        Change::Restore(id) => (tool.restore(&path, id), "restore the snapshot"),
-        Change::Delete(name) => (tool.delete_snapshot(&path, name), "delete the snapshot"),
-        Change::Grow(size) => (tool.grow(&path, *size), "enlarge the disk"),
+    let result = match change {
+        Change::Take(name) => tool.take_snapshot(&path, name),
+        Change::Restore(id) => tool.restore(&path, id),
+        Change::Delete(name) => tool.delete_snapshot(&path, name),
+        Change::Grow(size) => tool.grow(&path, *size),
     };
-    result.map_err(|why| format!("Couldn’t {what}: {}", explain(&why)))
+    result.map_err(|why| {
+        let error = explain(&why);
+        match change {
+            Change::Take(_) => tr!("Couldn’t take the snapshot: {error}", error),
+            Change::Restore(_) => tr!("Couldn’t restore the snapshot: {error}", error),
+            Change::Delete(_) => tr!("Couldn’t delete the snapshot: {error}", error),
+            Change::Grow(_) => tr!("Couldn’t enlarge the disk: {error}", error),
+        }
+    })
 }
 
 #[cfg(test)]

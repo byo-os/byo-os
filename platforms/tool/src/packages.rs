@@ -1,5 +1,6 @@
 //! Our crates: where they are, and which programs they have.
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use toml::{Table, Value};
@@ -65,6 +66,28 @@ impl Packages {
             });
         }
         Ok(Self { all, workspace })
+    }
+
+    /// The crates of ours that these are made of, including themselves, by name
+    pub fn parts(&self, names: impl IntoIterator<Item = String>) -> Result<BTreeSet<String>> {
+        let mut found = BTreeSet::new();
+        let mut left: Vec<String> = names.into_iter().collect();
+        while let Some(name) = left.pop() {
+            let Some(package) = self.all.iter().find(|p| p.name == name) else {
+                continue;
+            };
+            if !found.insert(name) {
+                continue;
+            }
+            let manifest: Table = crate::parse(&package.folder.join("Cargo.toml"))?;
+            // Those for one system are in tables of their own.
+            let systems = manifest.get("target").and_then(Value::as_table);
+            let tables = systems.into_iter().flat_map(|t| t.values());
+            let tables = tables.filter_map(Value::as_table).chain([&manifest]);
+            let needed = tables.filter_map(|t| t.get("dependencies")?.as_table());
+            left.extend(needed.flat_map(|t| t.keys().cloned()));
+        }
+        Ok(found)
     }
 
     pub fn find(&self, name: &str) -> Result<&Package> {

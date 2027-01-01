@@ -1,0 +1,158 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "לא ניתן היה לשמור את ההודעה במכשיר הזה."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "המכשיר הזה עדיין לא מחובר לחשבון."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "אין עדיין אף אחד אחר בקבוצה הזו."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "אתם כבר לא בקבוצה הזו."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "חסמתם את {person}."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "אנשי הקשר שלכם לא כוללים את {person}."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "השיחה הזו לא קיימת."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "ההודעה ריקה."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "הודעה יכולה לכלול עד קובץ אחד."
+msgstr[1] "הודעה יכולה לכלול עד שני קבצים."
+msgstr[2] "הודעה יכולה לכלול עד {count} קבצים."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "ניתן לשנות רק הודעות שלכם."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "ההודעה הזו כבר לא קיימת."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "זו לא יכולה להיות תגובה."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "שיחה לשעבר"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "האדם הזה חסום."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "האדם הזה כבר לא אחד מאנשי הקשר שלכם."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "המכשיר ״{device}״ לא קיבל אותה."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "המכשיר האחר לא קיבל אותה."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "לא ניתן היה למסור אותה בתוך 30 יום."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "ההודעה ארוכה מדי. שלחו אותה כקובץ במקום זאת."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "ההודעה נמחקה"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "קובץ אחד"
+msgstr[1] "שני קבצים"
+msgstr[2] "{count} קבצים"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "לא ניתן היה לשנות את השיחה: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "לא ניתן היה לחפש בהודעות."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "המכשיר ״{device}״ כבר לא מציע את הקובץ הזה."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "המכשיר האחר כבר לא מציע את הקובץ הזה."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "הודעה קודמת אחת"
+msgstr[1] "שתי הודעות קודמות"
+msgstr[2] "{count} הודעות קודמות"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "צ׳אט"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "תשובה"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "סימון כנקרא"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "לא ניתן לקרוא את ״{name}״."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "״{name}״ אינו קובץ. דחסו תיקיות כדי לשלוח אותן."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "מכשיר ללא שם"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "אדם ללא שם"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "קבוצה ללא שם"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "חבר לשעבר"

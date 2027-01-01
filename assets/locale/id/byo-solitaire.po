@@ -1,0 +1,255 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "Kuning"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr "Terang"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "Agak terang"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr "Sedang"
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "Agak gelap"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr "Gelap"
+
+#: apps/solitaire/src/backs.rs
+msgctxt "picture"
+msgid "Castle"
+msgstr "Kastel"
+
+#. A pattern on the back of playing cards, not the suit
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "Wajik"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "Ikan"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "Daun"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "Malam"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "Robot"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "Ombak"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Permainan"
+
+#. The verb: deal the cards for a new game
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "Bagikan Kartu"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "Mulai Ulang Permainan Ini"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "Bagian Belakang Kartu…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "Ambil dari Stok"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "Pindahkan Semua ke Fondasi"
+
+#. Shows a move that is possible in the game
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "Petunjuk"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "Bar Status"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "Seret Garis Tepi"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "Cara Bermain"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "Solitaire"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Urungkan dan Ulangi"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "Pindahkan ke Fondasi"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "Bagian Belakang Kartu"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "Skor: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "Waktu: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "Bagian belakang kartu"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "Warna kulit"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "Bonus waktu: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "Waktu: {count} detik"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "Anda Menang"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "Bagikan Lagi"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "Pindahkan semua kartu ke empat fondasi di kanan atas, setiap jenis kartu secara berurutan dari as hingga raja."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "Di tujuh kolom, letakkan kartu di atas kartu yang nilainya satu tingkat lebih tinggi dan berbeda warna. Anda dapat memindahkan beberapa kartu bersama-sama jika berurutan. Hanya raja yang dapat dipindahkan ke kolom kosong."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "Tekan stok untuk mengambil kartu. Klik dua kali kartu untuk memindahkannya ke fondasinya, atau klik kanan di mana saja untuk memindahkan semua kartu yang cocok."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "Penilaian standar: 10 poin untuk kartu yang dipindahkan ke fondasi, dan 5 untuk memindahkan kartu dari stok ke kolom atau membalikkan kartu. Mengambil kembali kartu dari fondasi mengurangi 15 poin, dan setiap 10 detik mengurangi 2 poin. Putaran tambahan melalui stok mengurangi 100 poin setelah yang pertama jika Anda mengambil satu kartu, dan 20 poin setelah yang ketiga jika Anda mengambil tiga. Anda mendapat bonus waktu jika menang."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Penilaian Vegas: satu permainan berbiaya $52, dan setiap kartu di fondasi menghasilkan $5. Anda hanya dapat melalui stok sekali, atau tiga kali jika Anda mengambil tiga kartu."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "Papan ketik: gunakan tombol panah untuk memilih kartu, dan Atas untuk memilih lebih banyak kartu di kolom. Tekan Spasi atau Enter untuk mengambil atau meletakkannya, D untuk mengambil dari stok, F untuk memindahkan kartu ke fondasinya, A untuk memindahkan semuanya, dan H untuk petunjuk."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "Tidak ada langkah tersisa. Bagikan lagi, atau urungkan langkah."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "Kartu ini tidak dapat diletakkan di sana."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "Mulai dari permainan berikutnya"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "Ambil dari stok"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "Satu kartu"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "Tiga kartu"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "Penilaian"
+
+#. The ordinary way to count points, next to “Vegas”
+#: apps/solitaire/src/settings.rs
+msgctxt "scoring"
+msgid "Standard"
+msgstr "Standar"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "Permainan dengan waktu"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "Skor Vegas kumulatif"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "Dibawa dari permainan ke permainan"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "Balikkan kartu secara otomatis"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "Saat tidak tertutup kartu lain"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "Tampilkan bar status"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "Seret garis tepi"
+
+#~ msgid "Castle"
+#~ msgstr "Kastel"
+
+#~ msgid "Standard"
+#~ msgstr "Standar"

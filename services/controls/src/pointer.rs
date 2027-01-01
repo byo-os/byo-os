@@ -7,6 +7,8 @@ use byo::protocol::{EventKind, Prop};
 use byo::{byo_read_props, byo_write};
 use tracing::debug;
 
+use byo_kit::mirror;
+
 use crate::expand::resolve_scrollbar_style;
 use crate::scrolling::{FIRST_AGAIN, ScrollbarTarget, emit_scroll_to};
 use crate::state::{ControlKind, KindState};
@@ -187,10 +189,10 @@ impl StdinHandler {
                 ScrollbarTarget::Thumb => {
                     byo_read_props!(props,
                         cy: f64 = "client-y",
-                        cx: f64 = "client-x",
                         height: f64 = "height" | 1.0,
                         width: f64 = "width" | 1.0,
                     );
+                    let cx = mirror::across(props).unwrap_or(0.0);
                     let is_vertical = state.is_vertical();
                     let scroll_pos = get_f64(&state.props, "scroll-position", 0.0);
                     let thumb_pixels = if is_vertical { height } else { width };

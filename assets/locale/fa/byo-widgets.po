@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/widgets/src/board.rs
+msgid "Change Size"
+msgstr "تغییر اندازه"
+
+#: services/widgets/src/board.rs
+msgid "Add Widgets"
+msgstr "افزودن ابزارک‌ها"
+
+#: services/widgets/src/board.rs
+#: services/widgets/src/lib.rs
+msgid "Edit Widgets"
+msgstr "ویرایش ابزارک‌ها"
+
+#: services/widgets/src/board.rs
+msgid "Add Widget"
+msgstr "افزودن ابزارک"
+
+#: services/widgets/src/board.rs
+msgid "Add {name}"
+msgstr "افزودن {name}"
+
+#: services/widgets/src/lib.rs
+msgid "Not Available"
+msgstr "در دسترس نیست"
+
+#: services/widgets/src/lib.rs
+msgid "No Data"
+msgstr "داده‌ای نیست"
+
+#: services/widgets/src/lib.rs
+msgid "Edit “{name}”…"
+msgstr "ویرایش «{name}»…"
+
+#: services/widgets/src/lib.rs
+msgid "Remove Widget"
+msgstr "برداشتن ابزارک"
+
+#: services/widgets/src/ui.rs
+msgid "{minutes} min"
+msgstr "{minutes} دقیقه"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h"
+msgstr "{hours} ساعت"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ساعت و {minutes} دقیقه"
+
+#: services/widgets/src/ui.rs
+msgid "1 day {hours} h"
+msgstr "۱ روز و {hours} ساعت"
+
+#: services/widgets/src/ui.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} روز"
+msgstr[1] "{count} روز"

@@ -2,6 +2,7 @@
 
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut};
+use byo_kit::tr;
 
 use crate::{Commands, Entry, ROWS};
 
@@ -21,7 +22,7 @@ pub fn frame(page: &mut Page) {
         let props = [val("class", class), val("events", "pointerdown, scroll")];
         page.put_with("layer", "box", &props, |page| {
             let props = [
-                val("placeholder", "Search commands"),
+                val("placeholder", tr!("Search commands")),
                 val("purpose", "search"),
                 val("spelling", "off"),
                 val("events", "input"),
@@ -37,7 +38,7 @@ pub fn rows(commands: &Commands, found: &[Entry]) -> Vec<Part> {
     if found.is_empty() {
         return vec![Part::new("view", "none", |id, page| {
             page.view(id, "px-item py-2", |page| {
-                page.text("none-text", "No results", "text-sm text-fg-faint");
+                page.text("none-text", tr!("No results"), "text-sm text-fg-faint");
             });
         })];
     }

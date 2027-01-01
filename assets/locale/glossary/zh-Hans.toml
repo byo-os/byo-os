@@ -1,0 +1,1307 @@
+# Glossary: 简体中文
+# Sources used:
+# - https://support.apple.com/zh-cn/guide/mac-help/mchlp1093/mac (macOS UI names)
+# - https://mozilla-l10n.github.io/styleguides/zh-CN/sumo.html
+
+language = "zh-Hans"
+name = "简体中文"
+
+[style]
+address = "“你”, not “您”, as on macOS. Buttons and menu items are short verbs: “保存”, “删除”, “打开”. Leave out “请” except where something must be done"
+capitals = "No capitals. Keep the capitals of Latin names"
+quotes = "“ ”, with ‘ ’ inside"
+punctuation = "Full width ，。？！：（） in Chinese text, no space next to them; “…” as one character in labels (not “……”); no period after labels, buttons and titles"
+numbers = "1,234.5; 50%; 12 MB"
+spacing = "A space between Chinese and Latin letters or digits (“在 Mac 上”, “3 个项目”), none next to full-width punctuation"
+other = "Use measure words (个项目, 个文件). No plural 们 for things. Leave out 你的 where it is clear. Avoid long 的 chains and passive 被. Use mainland terms, not Taiwanese ones"
+plural_forms = "nplurals=1; plural=0;"
+
+[[term]]
+en = "File"
+to = "文件"
+
+[[term]]
+en = "Edit"
+to = "编辑"
+
+[[term]]
+en = "View"
+to = "显示"
+
+[[term]]
+en = "Window"
+to = "窗口"
+
+[[term]]
+en = "Help"
+to = "帮助"
+
+[[term]]
+en = "Go"
+to = "前往"
+
+[[term]]
+en = "Folder"
+to = "文件夹"
+
+[[term]]
+en = "Document"
+to = "文档"
+
+[[term]]
+en = "Desktop"
+to = "桌面"
+
+[[term]]
+en = "Dock"
+to = "程序坞"
+
+[[term]]
+en = "Taskbar"
+to = "任务栏"
+
+[[term]]
+en = "Menu"
+to = "菜单"
+
+[[term]]
+en = "Menu bar"
+to = "菜单栏"
+
+[[term]]
+en = "Toolbar"
+to = "工具栏"
+
+[[term]]
+en = "Sidebar"
+to = "边栏"
+
+[[term]]
+en = "Tab"
+to = "标签页"
+
+[[term]]
+en = "Button"
+to = "按钮"
+
+[[term]]
+en = "Checkbox"
+to = "复选框"
+
+[[term]]
+en = "Slider"
+to = "滑块"
+
+[[term]]
+en = "Field"
+to = "输入框"
+
+[[term]]
+en = "Dialog"
+to = "对话框"
+
+[[term]]
+en = "Notification"
+to = "通知"
+
+[[term]]
+en = "Alert"
+to = "提醒"
+
+[[term]]
+en = "Shortcut"
+to = "快捷键"
+
+[[term]]
+en = "Setting"
+to = "设置"
+
+[[term]]
+en = "Settings"
+to = "设置"
+
+[[term]]
+en = "Defaults"
+to = "默认设置"
+
+[[term]]
+en = "Preferences"
+to = "偏好设置"
+
+[[term]]
+en = "Appearance"
+to = "外观"
+
+[[term]]
+en = "Theme"
+to = "主题"
+
+[[term]]
+en = "Accent color"
+to = "强调色"
+
+[[term]]
+en = "Wallpaper"
+to = "壁纸"
+avoid = ["墙纸"]
+
+[[term]]
+en = "Icon"
+to = "图标"
+
+[[term]]
+en = "Font"
+to = "字体"
+
+[[term]]
+en = "Typeface"
+to = "字样"
+
+[[term]]
+en = "Bold"
+to = "粗体"
+
+[[term]]
+en = "Italic"
+to = "斜体"
+
+[[term]]
+en = "Underline"
+to = "下划线"
+
+[[term]]
+en = "Clipboard"
+to = "剪贴板"
+
+[[term]]
+en = "Cut"
+to = "剪切"
+
+[[term]]
+en = "Copy"
+to = "复制"
+avoid = ["拷贝"]
+note = "macOS says 拷贝"
+
+[[term]]
+en = "Paste"
+to = "粘贴"
+
+[[term]]
+en = "Undo"
+to = "撤销"
+
+[[term]]
+en = "Redo"
+to = "重做"
+
+[[term]]
+en = "Select"
+to = "选择"
+
+[[term]]
+en = "Select All"
+to = "全选"
+
+[[term]]
+en = "Find"
+to = "查找"
+
+[[term]]
+en = "Replace"
+to = "替换"
+
+[[term]]
+en = "Search"
+to = "搜索"
+
+[[term]]
+en = "Filter"
+to = "筛选"
+
+[[term]]
+en = "Sort"
+to = "排序"
+
+[[term]]
+en = "Delete"
+to = "删除"
+
+[[term]]
+en = "Remove"
+to = "移除"
+
+[[term]]
+en = "Move to Trash"
+to = "移到回收站"
+
+[[term]]
+en = "Trash"
+to = "回收站"
+avoid = ["废纸篓"]
+note = "macOS says 废纸篓"
+
+[[term]]
+en = "Empty Trash"
+to = "清空回收站"
+
+[[term]]
+en = "Restore"
+to = "恢复"
+
+[[term]]
+en = "Rename"
+to = "重命名"
+
+[[term]]
+en = "Duplicate"
+to = "制作副本"
+
+[[term]]
+en = "New"
+to = "新建"
+
+[[term]]
+en = "Open"
+to = "打开"
+
+[[term]]
+en = "Open With"
+to = "打开方式"
+
+[[term]]
+en = "Close"
+to = "关闭"
+
+[[term]]
+en = "Save"
+to = "保存"
+avoid = ["存储"]
+note = "macOS says 存储"
+
+[[term]]
+en = "Save As…"
+to = "另存为…"
+
+[[term]]
+en = "Don't Save"
+to = "不保存"
+
+[[term]]
+en = "Cancel"
+to = "取消"
+
+[[term]]
+en = "OK"
+to = "确定"
+note = "macOS says 好"
+
+[[term]]
+en = "Done"
+to = "完成"
+
+[[term]]
+en = "Apply"
+to = "应用"
+
+[[term]]
+en = "Add"
+to = "添加"
+
+[[term]]
+en = "Create"
+to = "创建"
+
+[[term]]
+en = "Continue"
+to = "继续"
+
+[[term]]
+en = "Skip"
+to = "跳过"
+
+[[term]]
+en = "Back"
+to = "返回"
+
+[[term]]
+en = "Next"
+to = "下一步"
+
+[[term]]
+en = "Previous"
+to = "上一个"
+
+[[term]]
+en = "Quit"
+to = "退出"
+
+[[term]]
+en = "Force Quit"
+to = "强制退出"
+
+[[term]]
+en = "Restart"
+to = "重新启动"
+
+[[term]]
+en = "Shut Down"
+to = "关机"
+
+[[term]]
+en = "Sleep"
+to = "睡眠"
+
+[[term]]
+en = "Lock Screen"
+to = "锁定屏幕"
+
+[[term]]
+en = "Log In"
+to = "登录"
+
+[[term]]
+en = "Log Out"
+to = "退出登录"
+
+[[term]]
+en = "User"
+to = "用户"
+
+[[term]]
+en = "Account"
+to = "账户"
+
+[[term]]
+en = "Administrator"
+to = "管理员"
+
+[[term]]
+en = "Guest"
+to = "访客"
+
+[[term]]
+en = "Password"
+to = "密码"
+
+[[term]]
+en = "Passkey"
+to = "通行密钥"
+
+[[term]]
+en = "Username"
+to = "用户名"
+
+[[term]]
+en = "Email"
+to = "电子邮件"
+
+[[term]]
+en = "Email address"
+to = "电子邮件地址"
+
+[[term]]
+en = "Mailbox"
+to = "邮箱"
+
+[[term]]
+en = "Inbox"
+to = "收件箱"
+
+[[term]]
+en = "Drafts"
+to = "草稿"
+
+[[term]]
+en = "Sent"
+to = "已发送"
+
+[[term]]
+en = "Junk"
+to = "垃圾邮件"
+
+[[term]]
+en = "Attachment"
+to = "附件"
+
+[[term]]
+en = "Reply"
+to = "回复"
+
+[[term]]
+en = "Forward"
+to = "转发"
+
+[[term]]
+en = "Message"
+to = "消息"
+
+[[term]]
+en = "Chat"
+to = "聊天"
+
+[[term]]
+en = "Contact"
+to = "联系人"
+
+[[term]]
+en = "Group"
+to = "群组"
+
+[[term]]
+en = "Invite"
+to = "邀请"
+
+[[term]]
+en = "Share"
+to = "共享"
+
+[[term]]
+en = "Shared"
+to = "已共享"
+
+[[term]]
+en = "Link"
+to = "链接"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "关联"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "设备"
+
+[[term]]
+en = "Computer"
+to = "电脑"
+
+[[term]]
+en = "Phone"
+to = "手机"
+
+[[term]]
+en = "Tablet"
+to = "平板电脑"
+
+[[term]]
+en = "Display"
+to = "显示器"
+
+[[term]]
+en = "Screen"
+to = "屏幕"
+
+[[term]]
+en = "Resolution"
+to = "分辨率"
+
+[[term]]
+en = "Brightness"
+to = "亮度"
+
+[[term]]
+en = "Battery"
+to = "电池"
+
+[[term]]
+en = "Charging"
+to = "正在充电"
+
+[[term]]
+en = "Power"
+to = "电源"
+
+[[term]]
+en = "Network"
+to = "网络"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "蓝牙"
+
+[[term]]
+en = "Connect"
+to = "连接"
+
+[[term]]
+en = "Disconnect"
+to = "断开连接"
+
+[[term]]
+en = "Connected"
+to = "已连接"
+
+[[term]]
+en = "Offline"
+to = "离线"
+
+[[term]]
+en = "Airplane mode"
+to = "飞行模式"
+
+[[term]]
+en = "Hotspot"
+to = "热点"
+
+[[term]]
+en = "Router"
+to = "路由器"
+
+[[term]]
+en = "Server"
+to = "服务器"
+
+[[term]]
+en = "Address"
+to = "地址"
+
+[[term]]
+en = "Port"
+to = "端口"
+
+[[term]]
+en = "Proxy"
+to = "代理"
+
+[[term]]
+en = "Firewall"
+to = "防火墙"
+
+[[term]]
+en = "Permission"
+to = "权限"
+
+[[term]]
+en = "Allow"
+to = "允许"
+
+[[term]]
+en = "Don't Allow"
+to = "不允许"
+
+[[term]]
+en = "Allow Once"
+to = "允许一次"
+
+[[term]]
+en = "Block"
+to = "阻止"
+
+[[term]]
+en = "Privacy"
+to = "隐私"
+
+[[term]]
+en = "Security"
+to = "安全性"
+
+[[term]]
+en = "Encryption"
+to = "加密"
+
+[[term]]
+en = "Encrypted"
+to = "已加密"
+
+[[term]]
+en = "Certificate"
+to = "证书"
+
+[[term]]
+en = "Key"
+to = "密钥"
+
+[[term]]
+en = "Fingerprint"
+to = "指纹"
+
+[[term]]
+en = "Update"
+to = "更新"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "更新"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "安装"
+
+[[term]]
+en = "Uninstall"
+to = "卸载"
+
+[[term]]
+en = "Version"
+to = "版本"
+
+[[term]]
+en = "Download"
+to = "下载项"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "下载"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "上传"
+
+[[term]]
+en = "Downloads"
+to = "下载"
+
+[[term]]
+en = "Sync"
+to = "同步"
+
+[[term]]
+en = "Backup"
+to = "备份"
+
+[[term]]
+en = "Back Up"
+to = "备份"
+
+[[term]]
+en = "Disk"
+to = "磁盘"
+
+[[term]]
+en = "Drive"
+to = "驱动器"
+
+[[term]]
+en = "Volume"
+to = "卷"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "音量"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "分区"
+
+[[term]]
+en = "Format"
+to = "格式化"
+
+[[term]]
+en = "Erase"
+to = "抹掉"
+
+[[term]]
+en = "Mount"
+to = "挂载"
+
+[[term]]
+en = "Eject"
+to = "推出"
+
+[[term]]
+en = "Storage"
+to = "存储空间"
+
+[[term]]
+en = "Memory"
+to = "内存"
+
+[[term]]
+en = "Processor"
+to = "处理器"
+
+[[term]]
+en = "Graphics"
+to = "图形"
+
+[[term]]
+en = "Process"
+to = "进程"
+
+[[term]]
+en = "Task"
+to = "任务"
+
+[[term]]
+en = "App"
+to = "应用"
+
+[[term]]
+en = "Application"
+to = "应用程序"
+
+[[term]]
+en = "Service"
+to = "服务"
+
+[[term]]
+en = "Component"
+to = "组件"
+
+[[term]]
+en = "Extension"
+to = "扩展"
+
+[[term]]
+en = "Browser"
+to = "浏览器"
+
+[[term]]
+en = "Website"
+to = "网站"
+
+[[term]]
+en = "Web page"
+to = "网页"
+
+[[term]]
+en = "Bookmark"
+to = "书签"
+
+[[term]]
+en = "History"
+to = "历史记录"
+
+[[term]]
+en = "Private window"
+to = "无痕浏览窗口"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+
+[[term]]
+en = "Reload"
+to = "重新载入"
+
+[[term]]
+en = "Home page"
+to = "主页"
+
+[[term]]
+en = "Address bar"
+to = "地址栏"
+
+[[term]]
+en = "Terminal"
+to = "终端"
+
+[[term]]
+en = "Command"
+to = "命令"
+
+[[term]]
+en = "Console"
+to = "控制台"
+
+[[term]]
+en = "Log"
+to = "日志"
+
+[[term]]
+en = "Error"
+to = "错误"
+
+[[term]]
+en = "Warning"
+to = "警告"
+
+[[term]]
+en = "Crash"
+to = "崩溃"
+
+[[term]]
+en = "Report"
+to = "报告"
+
+[[term]]
+en = "Feedback"
+to = "反馈"
+
+[[term]]
+en = "License"
+to = "许可证"
+
+[[term]]
+en = "Source code"
+to = "源代码"
+
+[[term]]
+en = "Repository"
+to = "仓库"
+
+[[term]]
+en = "Branch"
+to = "分支"
+
+[[term]]
+en = "Commit"
+to = "提交"
+
+[[term]]
+en = "Merge"
+to = "合并"
+
+[[term]]
+en = "Conflict"
+to = "冲突"
+
+[[term]]
+en = "Container"
+to = "容器"
+
+[[term]]
+en = "Virtual machine"
+to = "虚拟机"
+
+[[term]]
+en = "Image"
+to = "镜像"
+note = "of a container or disk"
+
+[[term]]
+en = "Snapshot"
+to = "快照"
+
+[[term]]
+en = "Photo"
+to = "照片"
+
+[[term]]
+en = "Picture"
+to = "图片"
+
+[[term]]
+en = "Image"
+to = "图像"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "视频"
+
+[[term]]
+en = "Album"
+to = "相册"
+
+[[term]]
+en = "Camera"
+to = "相机"
+
+[[term]]
+en = "Microphone"
+to = "麦克风"
+
+[[term]]
+en = "Screenshot"
+to = "截图"
+
+[[term]]
+en = "Screen recording"
+to = "录屏"
+
+[[term]]
+en = "Record"
+to = "录制"
+
+[[term]]
+en = "Recording"
+to = "录制内容"
+
+[[term]]
+en = "Crop"
+to = "裁剪"
+
+[[term]]
+en = "Rotate"
+to = "旋转"
+
+[[term]]
+en = "Flip"
+to = "翻转"
+
+[[term]]
+en = "Zoom In"
+to = "放大"
+
+[[term]]
+en = "Zoom Out"
+to = "缩小"
+
+[[term]]
+en = "Full Screen"
+to = "全屏"
+
+[[term]]
+en = "Play"
+to = "播放"
+
+[[term]]
+en = "Pause"
+to = "暂停"
+
+[[term]]
+en = "Stop"
+to = "停止"
+
+[[term]]
+en = "Mute"
+to = "静音"
+
+[[term]]
+en = "Playlist"
+to = "播放列表"
+
+[[term]]
+en = "Episode"
+to = "单集"
+
+[[term]]
+en = "Podcast"
+to = "播客"
+
+[[term]]
+en = "Audiobook"
+to = "有声书"
+
+[[term]]
+en = "Chapter"
+to = "章节"
+
+[[term]]
+en = "Feed"
+to = "订阅源"
+
+[[term]]
+en = "Article"
+to = "文章"
+
+[[term]]
+en = "Book"
+to = "图书"
+
+[[term]]
+en = "Dictionary"
+to = "词典"
+
+[[term]]
+en = "Translation"
+to = "翻译"
+
+[[term]]
+en = "Calendar"
+to = "日历"
+
+[[term]]
+en = "Event"
+to = "日程"
+
+[[term]]
+en = "Reminder"
+to = "提醒事项"
+
+[[term]]
+en = "Due date"
+to = "截止日期"
+
+[[term]]
+en = "List"
+to = "列表"
+
+[[term]]
+en = "Note"
+to = "备忘录"
+
+[[term]]
+en = "Spreadsheet"
+to = "电子表格"
+
+[[term]]
+en = "Table"
+to = "表格"
+
+[[term]]
+en = "Row"
+to = "行"
+
+[[term]]
+en = "Column"
+to = "列"
+
+[[term]]
+en = "Cell"
+to = "单元格"
+
+[[term]]
+en = "Page"
+to = "页面"
+
+[[term]]
+en = "Print"
+to = "打印"
+
+[[term]]
+en = "Printer"
+to = "打印机"
+
+[[term]]
+en = "Scanner"
+to = "扫描仪"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "位置"
+
+[[term]]
+en = "Map"
+to = "地图"
+
+[[term]]
+en = "Directions"
+to = "路线"
+
+[[term]]
+en = "Weather"
+to = "天气"
+
+[[term]]
+en = "Forecast"
+to = "预报"
+
+[[term]]
+en = "Temperature"
+to = "温度"
+
+[[term]]
+en = "Language"
+to = "语言"
+
+[[term]]
+en = "Region"
+to = "地区"
+
+[[term]]
+en = "Time zone"
+to = "时区"
+
+[[term]]
+en = "Keyboard"
+to = "键盘"
+
+[[term]]
+en = "Keyboard layout"
+to = "键盘布局"
+
+[[term]]
+en = "Input method"
+to = "输入法"
+
+[[term]]
+en = "Mouse"
+to = "鼠标"
+
+[[term]]
+en = "Trackpad"
+to = "触控板"
+
+[[term]]
+en = "Pointer"
+to = "指针"
+
+[[term]]
+en = "Scroll"
+to = "滚动"
+
+[[term]]
+en = "Scroll bar"
+to = "滚动条"
+
+[[term]]
+en = "Click"
+to = "点击"
+
+[[term]]
+en = "Double-click"
+to = "双击"
+
+[[term]]
+en = "Drag"
+to = "拖动"
+
+[[term]]
+en = "Drop"
+to = "放下"
+
+[[term]]
+en = "Accessibility"
+to = "辅助功能"
+
+[[term]]
+en = "Contrast"
+to = "对比度"
+
+[[term]]
+en = "Dark"
+to = "深色"
+
+[[term]]
+en = "Light"
+to = "浅色"
+
+[[term]]
+en = "Automatic"
+to = "自动"
+
+[[term]]
+en = "On"
+to = "开"
+
+[[term]]
+en = "Off"
+to = "关"
+
+[[term]]
+en = "Enabled"
+to = "已启用"
+
+[[term]]
+en = "Disabled"
+to = "已停用"
+
+[[term]]
+en = "None"
+to = "无"
+
+[[term]]
+en = "All"
+to = "全部"
+
+[[term]]
+en = "Other"
+to = "其他"
+
+[[term]]
+en = "Unknown"
+to = "未知"
+
+[[term]]
+en = "Untitled"
+to = "未命名"
+
+[[term]]
+en = "Loading…"
+to = "正在载入…"
+
+[[term]]
+en = "Waiting…"
+to = "正在等待…"
+
+[[term]]
+en = "Progress"
+to = "进度"
+
+[[term]]
+en = "Agent"
+to = "智能体"
+
+[[term]]
+en = "Assistant"
+to = "助手"
+
+[[term]]
+en = "Model"
+to = "模型"
+
+[[term]]
+en = "Prompt"
+to = "提示词"
+
+[[term]]
+en = "Provider"
+to = "提供商"
+
+[[term]]
+en = "API key"
+to = "API 密钥"
+
+[[term]]
+en = "Plug-in"
+to = "插件"
+
+[[term]]
+en = "Pin"
+to = "固定"
+
+[[term]]
+en = "Archive"
+to = "压缩文件"
+
+[[term]]
+en = "Extract"
+to = "解压缩"
+
+[[term]]
+en = "Compress"
+to = "压缩"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+
+[[term]]
+en = "Seed"
+to = "做种"
+
+[[term]]
+en = "Peer"
+to = "节点"
+
+[[term]]
+en = "Shelf"
+to = "暂存架"
+
+[[term]]
+en = "Workspace"
+to = "工作区"
+
+[[term]]
+en = "Gallery"
+to = "图库"
+
+[[term]]
+en = "Draft"
+to = "草稿"
+
+[[term]]
+en = "Template"
+to = "模板"
+
+[[term]]
+en = "Glossary"
+to = "术语表"
+
+[[term]]
+en = "String"
+to = "字符串"
+
+[[term]]
+en = "Fuzzy"
+to = "模糊"

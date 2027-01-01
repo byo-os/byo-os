@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/components/src/look.rs
+msgid "It’s part of your system."
+msgstr "Ini bagian dari sistem Anda."
+
+#: services/components/src/look.rs
+msgid "It isn’t installed."
+msgstr "Belum diinstal."
+
+#: services/components/src/look.rs
+msgid "It wasn’t installed by a known package manager."
+msgstr "Tidak diinstal oleh pengelola paket yang dikenal."
+
+#: services/components/src/look.rs
+msgid "Other software requires it: {name}."
+msgstr "Perangkat lunak lain memerlukannya: {name}."
+
+#: services/components/src/look.rs
+#: services/components/src/main.rs
+msgid "Run this command in a terminal: {command}"
+msgstr "Jalankan perintah ini di terminal: {command}"
+
+#: services/components/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} lainnya"
+
+#: services/components/src/main.rs
+msgid "The package manager can’t be found."
+msgstr "Pengelola paket tidak dapat ditemukan."
+
+#: services/components/src/main.rs
+msgid "Removing…"
+msgstr "Menghapus…"
+
+#: services/components/src/main.rs
+msgid "There is no version for this computer."
+msgstr "Tidak ada versi untuk komputer ini."
+
+#: services/components/src/main.rs
+msgid "It’s used by {app} to {purpose}. You can install it again at any time."
+msgstr "Digunakan oleh {app} untuk {purpose}. Anda dapat menginstalnya lagi kapan saja."
+
+#: services/components/src/main.rs
+msgid "This also removes {name}."
+msgstr "Ini juga menghapus {name}."
+
+#: services/components/src/main.rs
+msgid "Packages that were installed with it aren’t removed."
+msgstr "Paket yang diinstal bersamanya tidak dihapus."
+
+#: services/components/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: services/components/src/main.rs
+msgid "It isn’t one of the components that can be installed here, so you can’t get it back here."
+msgstr "Ini bukan salah satu komponen yang dapat diinstal di sini, jadi Anda tidak dapat mendapatkannya kembali di sini."
+
+#: services/components/src/main.rs
+msgid "Couldn’t install “{name}”"
+msgstr "Tidak dapat menginstal “{name}”"
+
+#: services/components/src/main.rs
+msgid "Couldn’t remove “{name}”"
+msgstr "Tidak dapat menghapus “{name}”"
+
+#: services/components/src/main.rs
+msgid "Wait until the current installation has finished."
+msgstr "Tunggu hingga penginstalan saat ini selesai."
+
+#: services/components/src/main.rs
+msgid "Removing {name}"
+msgstr "Menghapus {name}"
+
+#: services/components/src/main.rs
+msgid "The program that uses it isn’t running."
+msgstr "Program yang menggunakannya tidak berjalan."
+
+#: services/components/src/managers.rs
+msgid "Couldn’t check whether other software requires it: {manager} isn’t responding."
+msgstr "Tidak dapat memeriksa apakah perangkat lunak lain memerlukannya: {manager} tidak merespons."

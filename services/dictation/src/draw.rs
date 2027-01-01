@@ -3,6 +3,7 @@
 use byo_kit::floating::{self, Floating};
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part};
+use byo_kit::tr;
 
 /// How many of the last levels can be seen
 pub const BARS: usize = 14;
@@ -28,7 +29,7 @@ const WIDTH: f64 = 340.0;
 /// Put the panel on the screen, without anything in it.
 pub fn frame(page: &mut Page) {
     let place = Floating {
-        title: "Dictation",
+        title: tr!("Dictation"),
         width: WIDTH,
         place: "bottom",
         ..Floating::default()
@@ -67,12 +68,12 @@ pub fn panel(shown: &Shown) -> Part {
                 page.text("status", shown.text, "w-full text-sm text-fg truncate");
                 // It has to be clear at any time that someone else hears it.
                 if let Some(who) = shown.who {
-                    let text = format!("Sent to {who}");
+                    let text = tr!("Sent to {who}", who);
                     page.text("who", &text, "w-full text-xs text-fg-muted truncate");
                 }
             });
             if shown.can_end {
-                let props = [val("label", "Done"), val("size", "sm")];
+                let props = [val("label", tr!("Done")), val("size", "sm")];
                 page.put("button", "done", &props);
             }
         });

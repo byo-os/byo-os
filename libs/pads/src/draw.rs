@@ -67,8 +67,10 @@ fn label(control: &Control, look: &Look) -> String {
 }
 
 fn size_in(text: &str, width: f64, high: f64) -> f64 {
-    let count = text.chars().count().max(1) as f64;
-    ((width - 12.0) / (count * 0.62)).min(high).max(8.0)
+    // Letters such as those of Chinese, Japanese and Korean are as wide as high.
+    let wide = |c: char| if c >= '\u{1100}' { 1.0 } else { 0.62 };
+    let all: f64 = text.chars().map(wide).sum();
+    ((width - 12.0) / all.max(0.62)).min(high).max(8.0)
 }
 
 /// Everything that one can touch. If it isn't in a pane, it hears of fingers itself: its views are called `area-` and the number of
@@ -427,4 +429,16 @@ pub fn geometry(layout: &Layout, wants: &Wants, (x, y): (f64, f64)) -> String {
         format!("{id} {shape} {left:.0} {top:.0} {w:.0} {h:.0}")
     });
     lines.collect::<Vec<_>>().join("\n")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn labels_fit_in_all_languages() {
+        assert_eq!(size_in("A", 54.0, 29.0), 29.0);
+        let (latin, korean) = (size_in("Jump", 54.0, 29.0), size_in("점프하기", 54.0, 29.0));
+        assert!(korean < latin && korean * 4.0 <= 54.0, "{latin} {korean}");
+    }
 }

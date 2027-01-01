@@ -1,0 +1,306 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/capture/src/draw.rs
+msgid "Capture Entire Screen"
+msgstr "पूरी स्क्रीन कैप्चर करें"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Window"
+msgstr "चुनी गई विंडो कैप्चर करें"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Portion"
+msgstr "चुना गया हिस्सा कैप्चर करें"
+
+#: services/capture/src/draw.rs
+msgid "Record Entire Screen"
+msgstr "पूरी स्क्रीन रिकॉर्ड करें"
+
+#: services/capture/src/draw.rs
+msgid "Record Selected Portion"
+msgstr "चुना गया हिस्सा रिकॉर्ड करें"
+
+#: services/capture/src/draw.rs
+msgid "Manage Components…"
+msgstr "कॉम्पोनेंट प्रबंधित करें…"
+
+#. A button that starts recording a video of the screen
+#: services/capture/src/draw.rs
+msgid "Record"
+msgstr "रिकॉर्ड करें"
+
+#. The verb, on a button: take a picture of the screen
+#: services/capture/src/draw.rs
+msgid "Capture"
+msgstr "कैप्चर करें"
+
+#: services/capture/src/draw.rs
+msgid "Capture in {seconds} s"
+msgstr "{seconds} से॰ में कैप्चर"
+
+#: services/capture/src/draw.rs
+msgid "Save To"
+msgstr "यहाँ सेव करें"
+
+#: services/capture/src/draw.rs
+msgid "Clipboard"
+msgstr "क्लिपबोर्ड"
+
+#: services/capture/src/draw.rs
+msgid "Other Folder…"
+msgstr "दूसरा फ़ोल्डर…"
+
+#. Waits some seconds before the picture is taken
+#: services/capture/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "टाइमर"
+
+#: services/capture/src/draw.rs
+msgid "5 Seconds"
+msgstr "5 सेकंड"
+
+#: services/capture/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 सेकंड"
+
+#: services/capture/src/draw.rs
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"
+
+#: services/capture/src/draw.rs
+msgid "Default Microphone"
+msgstr "डिफ़ॉल्ट माइक्रोफ़ोन"
+
+#: services/capture/src/draw.rs
+msgid "Record Computer Audio"
+msgstr "कंप्यूटर का ऑडियो रिकॉर्ड करें"
+
+#: services/capture/src/draw.rs
+msgid "Show Pointer"
+msgstr "पॉइंटर दिखाएँ"
+
+#: services/capture/src/draw.rs
+msgid "Include Window Shadows"
+msgstr "विंडो की छाया शामिल करें"
+
+#: services/capture/src/draw.rs
+msgid "Show Floating Thumbnail"
+msgstr "फ़्लोटिंग थंबनेल दिखाएँ"
+
+#: services/capture/src/draw.rs
+#: services/capture/src/main.rs
+msgid "Stop Recording"
+msgstr "रिकॉर्डिंग रोकें"
+
+#: services/capture/src/draw.rs
+msgid "Discard Recording"
+msgstr "रिकॉर्डिंग छोड़ दें"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg शुरू नहीं किया जा सका: {error}"
+
+#: services/capture/src/encoder.rs
+msgid "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+msgstr "ffmpeg का इंस्टॉल किया गया संस्करण H.264 या MPEG-4 एन्कोड नहीं कर सकता"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg doesn’t accept input"
+msgstr "ffmpeg इनपुट स्वीकार नहीं कर रहा है"
+
+#: services/capture/src/encoder.rs
+#: services/capture/src/record.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "वीडियो सेव नहीं किया जा सका: {error}"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be saved: {error}"
+msgstr "स्क्रीनशॉट सेव नहीं किया जा सका: {error}"
+
+#: services/capture/src/main.rs
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be taken"
+msgstr "स्क्रीनशॉट नहीं लिया जा सका"
+
+#: services/capture/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "इस फ़ाइल को खोलने वाला कोई ऐप इंस्टॉल नहीं है"
+
+#: services/capture/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "“फ़ाइलें” ऐप नहीं खोला जा सका"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be copied"
+msgstr "स्क्रीनशॉट कॉपी नहीं किया जा सका"
+
+#: services/capture/src/main.rs
+msgid "The file couldn’t be moved to the Trash"
+msgstr "फ़ाइल रद्दी में नहीं डाली जा सकी"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be copied"
+msgstr "रिकॉर्डिंग कॉपी नहीं की जा सकी"
+
+#: services/capture/src/main.rs
+msgid "A recording is already in progress"
+msgstr "एक रिकॉर्डिंग पहले से चल रही है"
+
+#: services/capture/src/main.rs
+msgid "Stop it before you start a new one."
+msgstr "नई शुरू करने से पहले उसे रोकें।"
+
+#: services/capture/src/main.rs
+msgid "Screen recording"
+msgstr "स्क्रीन रिकॉर्डिंग"
+
+#: services/capture/src/main.rs
+msgid "The screen can’t be recorded"
+msgstr "स्क्रीन रिकॉर्ड नहीं की जा सकती"
+
+#: services/capture/src/main.rs
+msgid "The recording was stopped"
+msgstr "रिकॉर्डिंग रोकी गई"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be saved"
+msgstr "रिकॉर्डिंग सेव नहीं की जा सकी"
+
+#: services/capture/src/main.rs
+msgid "Recording Paused"
+msgstr "रिकॉर्डिंग पॉज़ की गई"
+
+#: services/capture/src/main.rs
+msgid "A program sees what is on the screen"
+msgstr "एक प्रोग्राम देख रहा है कि स्क्रीन पर क्या है"
+
+#: services/capture/src/main.rs
+msgid "Choose a Folder for Screenshots and Recordings"
+msgstr "स्क्रीनशॉट और रिकॉर्डिंग के लिए फ़ोल्डर चुनें"
+
+#: services/capture/src/main.rs
+msgid "“{name}” contains everything up to the interruption."
+msgstr "“{name}” में रुकावट तक का सब कुछ है।"
+
+#: services/capture/src/main.rs
+msgid "Screen recording recovered"
+msgstr "स्क्रीन रिकॉर्डिंग रिकवर की गई"
+
+#: services/capture/src/main.rs
+msgid "Saving screen recording"
+msgstr "स्क्रीन रिकॉर्डिंग सेव हो रही है"
+
+#: services/capture/src/names.rs
+msgid "{what} {date} at {time}"
+msgstr "{what} {date}, {time}"
+
+#: services/capture/src/picture.rs
+msgid "The screen is locked"
+msgstr "स्क्रीन लॉक है"
+
+#: services/capture/src/picture.rs
+msgid "The window is no longer open"
+msgstr "विंडो अब खुली नहीं है"
+
+#: services/capture/src/picture.rs
+msgid "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+msgstr "byo-capture को स्क्रीन कैप्चर करने की अनुमति नहीं है। इसके लिए प्रोफ़ाइल “screen” ज़रूरी है।"
+
+#: services/capture/src/picture.rs
+#: services/capture/src/record.rs
+msgid "The screen couldn’t be captured: {error}"
+msgstr "स्क्रीन कैप्चर नहीं की जा सकी: {error}"
+
+#: services/capture/src/picture.rs
+msgid "The screen couldn’t be captured: invalid response"
+msgstr "स्क्रीन कैप्चर नहीं की जा सकी: अमान्य जवाब"
+
+#: services/capture/src/picture.rs
+msgid "the image is incomplete"
+msgstr "इमेज अधूरी है"
+
+#: services/capture/src/record.rs
+#: services/capture/src/videos.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "“{folder}” में नहीं लिखा जा सकता: {error}"
+
+#: services/capture/src/record.rs
+msgid "The recording ended early. {error}"
+msgstr "रिकॉर्डिंग जल्दी समाप्त हो गई। {error}"
+
+#: services/capture/src/record.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "ध्वनि अब रिकॉर्ड नहीं हो रही है। {why}"
+
+#: services/capture/src/record.rs
+msgid "Computer audio isn’t being recorded."
+msgstr "कंप्यूटर का ऑडियो रिकॉर्ड नहीं हो रहा है।"
+
+#: services/capture/src/record.rs
+msgid "The microphone isn’t being recorded."
+msgstr "माइक्रोफ़ोन रिकॉर्ड नहीं हो रहा है।"
+
+#: services/capture/src/sound.rs
+msgid "macOS asks only once whether the app that started this one, such as Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > Microphone."
+msgstr "macOS सिर्फ़ एक बार पूछता है कि इसे शुरू करने वाला ऐप, जैसे Terminal, माइक्रोफ़ोन का उपयोग कर सकता है या नहीं। आप इसे System Settings > Privacy & Security > Microphone में बदल सकते हैं।"
+
+#: services/capture/src/sound.rs
+msgid "No microphone found. Connect one and try again."
+msgstr "कोई माइक्रोफ़ोन नहीं मिला। कोई कनेक्ट करें और फिर से कोशिश करें।"
+
+#: services/capture/src/sound.rs
+msgid "Computer audio"
+msgstr "कंप्यूटर का ऑडियो"
+
+#: services/capture/src/sound.rs
+msgid "The microphone"
+msgstr "माइक्रोफ़ोन"
+
+#: services/capture/src/sound.rs
+msgid "{what} is no longer available"
+msgstr "{what} अब उपलब्ध नहीं है"
+
+#: services/capture/src/sound.rs
+msgid "{what} can’t be recorded. Sound may not be working on this computer."
+msgstr "{what} रिकॉर्ड नहीं किया जा सकता। हो सकता है कि इस कंप्यूटर पर ध्वनि काम न कर रही हो।"
+
+#: services/capture/src/sound.rs
+msgid "This input device is no longer available"
+msgstr "यह इनपुट डिवाइस अब उपलब्ध नहीं है"
+
+#: services/capture/src/sound.rs
+msgid "Recording computer audio requires PipeWire"
+msgstr "कंप्यूटर का ऑडियो रिकॉर्ड करने के लिए PipeWire ज़रूरी है"
+
+#: services/capture/src/sound.rs
+msgid "This input device can’t be used: {error}"
+msgstr "इस इनपुट डिवाइस का उपयोग नहीं किया जा सकता: {error}"
+
+#: services/capture/src/sound.rs
+msgid "The audio format {format} isn’t supported"
+msgstr "ऑडियो फ़ॉर्मैट {format} सपोर्ट नहीं किया जाता"
+
+#: services/capture/src/sound.rs
+msgid "The microphone isn’t responding"
+msgstr "माइक्रोफ़ोन जवाब नहीं दे रहा है"
+
+#: services/capture/src/sound.rs
+msgid "Sound isn’t available because PipeWire isn’t running"
+msgstr "ध्वनि उपलब्ध नहीं है, क्योंकि PipeWire नहीं चल रहा है"
+
+#: services/capture/src/sound.rs
+msgid "PipeWire couldn’t start recording: {error}"
+msgstr "PipeWire रिकॉर्डिंग शुरू नहीं कर सका: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "टाइमर"

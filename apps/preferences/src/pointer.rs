@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::looks::percent;
 use crate::parts::{card, row, slider, swatch, switch, wide_row};
@@ -12,44 +13,50 @@ pub const SIZES: (f64, f64, f64) = (1.0, 4.0, 0.25);
 
 /// Without a color, it is black.
 const COLORS: [(&str, &str); 6] = [
-    ("", "Black"),
-    ("#ffffff", "White"),
-    ("#ef4444", "Red"),
-    ("#f59e0b", "Orange"),
-    ("#22c55e", "Green"),
-    ("#3b82f6", "Blue"),
+    ("", tr_later!("Black")),
+    ("#ffffff", tr_later!("White")),
+    ("#ef4444", tr_later!("Red")),
+    ("#f59e0b", tr_later!("Orange")),
+    ("#22c55e", tr_later!("Green")),
+    ("#3b82f6", tr_later!("Blue")),
 ];
 const BLACK: &str = "#18181b";
 
 pub fn draw(look: &[Prop], page: &mut Page) {
     let get = |name| get(look, name).unwrap_or_default();
-    card("pointer", "Mouse pointer", page, |page| {
+    card("pointer", tr!("Mouse pointer"), page, |page| {
         let is_ours = get("pointer-theme") != "system";
         // Those of the system are as they are.
         if is_ours {
             let size = get("pointer-size").parse().unwrap_or(1.0);
-            row("pointer-size", "Size", &percent(size), page, |page| {
+            row("pointer-size", tr!("Size"), &percent(size), page, |page| {
                 slider("pointer-size", SIZES, size, page);
             });
             let chosen = get("pointer-color");
             let name = COLORS.iter().find(|(c, _)| *c == chosen);
-            let name = name.map_or(chosen, |(_, name)| name);
-            wide_row("pointer-color-r", "Color", name, page, |page| {
+            let name = name.map_or(chosen, |(_, name)| tr_now!(name));
+            wide_row("pointer-color-r", tr!("Color"), name, page, |page| {
                 page.view("pointer-colors", "flex flex-row gap-2", |page| {
                     for (i, (color, name)) in COLORS.iter().enumerate() {
                         let fill = if color.is_empty() { BLACK } else { color };
                         let id = format!("pointer-color-{i}");
-                        swatch(&id, name, fill, *color == chosen, page, |_| ());
+                        swatch(&id, tr_now!(name), fill, *color == chosen, page, |_| ());
                     }
                 });
             });
         }
-        let note = "Quickly move the pointer back and forth to make it larger";
-        row("pointer-shake-r", "Shake to locate", note, page, |page| {
-            switch("pointer-shake", get("pointer-shake") != "off", page);
-        });
-        let note = "Their size and color can’t be changed";
-        let label = "Use system pointers";
+        let note = tr!("Quickly move the pointer back and forth to make it larger");
+        row(
+            "pointer-shake-r",
+            tr!("Shake to locate"),
+            note,
+            page,
+            |page| {
+                switch("pointer-shake", get("pointer-shake") != "off", page);
+            },
+        );
+        let note = tr!("Their size and color can’t be changed");
+        let label = tr!("Use system pointers");
         row("pointer-theme-r", label, note, page, |page| {
             switch("pointer-theme", !is_ours, page);
         });

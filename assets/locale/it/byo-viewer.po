@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "Vuoi salvare le modifiche a “{name}”?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "Se non le salvi, le annotazioni andranno perse."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "Sostituire “{name}”?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "Tutto ciò che è fuori dal ritaglio verrà eliminato. Non puoi annullare questa azione."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "Salva una copia…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "Navigazione"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "Pagina {number, number} di {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} di {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "Livello di zoom"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "Zoom"
+
+#. Drawing and writing on a picture or PDF
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "Annotazioni"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "Barra laterale"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "Ritaglia…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "Schermo intero"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "Immagini e documenti"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "Tutti i file"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "Elimina annotazione"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "Griglia di trasparenza"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "Forme piene"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "Nuova firma…"
+
+#. Goes to the first page
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "Prima pagina"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "Ultima pagina"
+
+#. The name of the app for pictures and PDFs, not a person
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "Visualizzatore"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "Apri immagini o documenti per vederli"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "Salva una copia"
+
+#. The name of a copy of a file
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} copia"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "La copia deve essere dello stesso tipo di file di “{name}”."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "Impossibile salvare la copia"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "Il servizio per le annotazioni non è in esecuzione."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "Impossibile salvare il file"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "Ritaglia"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "Impossibile salvare l’immagine"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "Adatta alla finestra"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "Dimensioni reali"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "Zoom predefinito"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "Mostra le pagine dei documenti nella barra laterale"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "Mostra una griglia dietro le immagini trasparenti"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "Seleziona"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "Penna"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "Evidenziatore"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "Gomma"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "Linea"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "Freccia"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "Rettangolo"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "Ovale"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "Testo"
+
+#: apps/viewer/src/tools.rs
+msgctxt "annotation"
+msgid "Note"
+msgstr "Nota"
+
+#: apps/viewer/src/tools.rs
+msgctxt "mark"
+msgid "Number"
+msgstr "Numero"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "Firma"
+
+#. A tool that makes a part of a page unreadable
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "Sfoca"
+
+#. A tool that hides a part of a picture under large squares
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "Pixela"
+
+#. The verb: a tool that covers a part of a page with black
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "Oscura"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "Sottilissima"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "Sottile"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Media"
+
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "Spessa"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "Molto spessa"
+
+#. The activity, not a picture: a group of tools
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "Disegno"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "Forme"
+
+#. Tools that hide parts of a picture or document, such as with a black bar
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "Oscuramento"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "Spessore della linea"
+
+#~ msgid "Note"
+#~ msgstr "Nota"
+
+#~ msgid "Number"
+#~ msgstr "Numero"

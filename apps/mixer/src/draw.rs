@@ -5,6 +5,7 @@ use byo_kit::empty::Empty;
 use byo_kit::form::{self, select_as_wide};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
+use byo_kit::{tr, tr_later, trc_later, trn};
 
 use super::{APP, App, Mode};
 use crate::board::{self, Board};
@@ -16,32 +17,36 @@ type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 4] = [
     (
-        "File",
+        trc_later!("menu", "File"),
         &[
-            ("settings", "Settings…", "Ctrl+,"),
+            ("settings", tr_later!("Settings…"), "Ctrl+,"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
-        ],
-    ),
-    ("Edit", &[("delete", "Disconnect", "")]),
-    (
-        "Sound",
-        &[
-            ("louder", "Increase Volume", "Ctrl+Up"),
-            ("quieter", "Decrease Volume", "Ctrl+Down"),
-            ("mute", "Mute", "Ctrl+Alt+Down"),
+            ("close", tr_later!("Close"), "Ctrl+W"),
         ],
     ),
     (
-        "View",
+        trc_later!("menu", "Edit"),
+        &[("delete", tr_later!("Disconnect"), "")],
+    ),
+    (
+        trc_later!("menu", "Sound"),
         &[
-            ("mixer", "Mixer", "Ctrl+1"),
-            ("switchboard", "Switchboard", "Ctrl+2"),
+            ("louder", tr_later!("Increase Volume"), "Ctrl+Up"),
+            ("quieter", tr_later!("Decrease Volume"), "Ctrl+Down"),
+            ("mute", tr_later!("Mute"), "Ctrl+Alt+Down"),
+        ],
+    ),
+    (
+        trc_later!("menu", "View"),
+        &[
+            ("mixer", tr_later!("Mixer"), "Ctrl+1"),
+            // Translators: Where people connect apps and devices with cables, as in an old telephone exchange
+            ("switchboard", tr_later!("Switchboard"), "Ctrl+2"),
             LINE,
-            ("channels", "Show Channels", "Ctrl+Shift+E"),
+            ("channels", tr_later!("Show Channels"), "Ctrl+Shift+E"),
             LINE,
-            ("toolbar", "Customize Toolbar…", ""),
-            ("full", "Enter Full Screen", "Ctrl+Alt+F"),
+            ("toolbar", tr_later!("Customize Toolbar…"), ""),
+            ("full", tr_later!("Enter Full Screen"), "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -63,7 +68,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Audio Mixer"),
+        val("title", tr!("Audio Mixer")),
         val("app-id", APP),
         val("width", "780"),
         val("height", "620"),
@@ -103,12 +108,12 @@ pub fn window(page: &mut Page) {
 /// Where the cables are. Nothing in it gets the pointer, so all places are those in the table.
 fn table(page: &mut Page) {
     let table = [
-        val("class", "relative w-full flex-1 shrink-0"),
+        val("class", "relative dir-ltr w-full flex-1 shrink-0"),
         val(
             "events",
             "resize,pointerdown,pointermove,pointerup,lostpointercapture",
         ),
-        val("aria-label", "Switchboard"),
+        val("aria-label", tr!("Switchboard")),
     ];
     page.put_with("view", "table", &table, |page| {
         let layer = "absolute inset-0 pointer-events-none";
@@ -154,10 +159,10 @@ fn icon(id: &str, names: &str, size: &str, page: &mut Page) {
 
 fn toolbar(app: &App) -> Vec<Part> {
     let title = Part::new("toolbar-item", "title", |id, page| {
-        let props = [val("label", "Title"), flag("flexible"), flag("always")];
+        let props = [val("label", tr!("Title")), flag("flexible"), flag("always")];
         page.put_with("toolbar-item", id, &props, |page| {
-            let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0 pl-1";
-            page.text("title-text", "Audio Mixer", class);
+            let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0 ps-1";
+            page.text("title-text", tr!("Audio Mixer"), class);
         });
     });
     // There is nothing to choose if the system has no cables.
@@ -166,7 +171,11 @@ fn toolbar(app: &App) -> Vec<Part> {
     }
     let mode = app.mode();
     let modes = Part::new("toolbar-item", "modes", |id, page| {
-        let props = [val("name", "mode"), val("label", "Mode"), flag("always")];
+        let props = [
+            val("name", "mode"),
+            val("label", tr!("Mode")),
+            flag("always"),
+        ];
         page.put_with("toolbar-item", id, &props, |page| {
             let options = Mode::ALL.map(|m| format!("{}={}", m.name(), m.label()));
             let props = [
@@ -190,8 +199,8 @@ fn toolbar(app: &App) -> Vec<Part> {
     };
     vec![
         title,
-        button("delete", DISCONNECT, "Disconnect"),
-        button("channels", CHANNELS, "Show Channels"),
+        button("delete", DISCONNECT, tr!("Disconnect")),
+        button("channels", CHANNELS, tr!("Show Channels")),
         modes,
     ]
 }
@@ -202,23 +211,23 @@ fn mixer(app: &App) -> Vec<Part> {
     let model = &app.model;
     if !model.is_there() {
         let text = match cfg!(target_os = "macos") {
-            true => "The sound service isn’t responding.",
-            false => "Audio Mixer requires PipeWire.",
+            true => tr!("The sound service isn’t responding."),
+            false => tr!("Audio Mixer requires PipeWire."),
         };
         return vec![
-            Empty::new("Sound Isn’t Available")
+            Empty::new(tr!("Sound Isn’t Available"))
                 .note(text)
                 .part("nothing"),
         ];
     }
     let mut all = vec![device_card(app, true), device_card(app, false)];
     let (playing, recording) = (model.groups(true), model.groups(false));
-    all.push(group_card(app, "playing", "Apps", &playing));
+    all.push(group_card(app, "playing", tr!("Apps"), &playing));
     if !recording.is_empty() {
         all.push(group_card(
             app,
             "recording",
-            "Apps using the microphone",
+            tr!("Apps using the microphone"),
             &recording,
         ));
     }
@@ -229,7 +238,7 @@ fn mixer(app: &App) -> Vec<Part> {
 const LINE_CLASS: &str = "w-full flex-col gap-2 @xl:flex-row @xl:items-center @xl:gap-3";
 
 fn percent(volume: f64) -> String {
-    format!("{:.0}%", volume * 100.0)
+    byo_kit::formats::percent((volume * 100.0).round() / 100.0)
 }
 
 /// The sliders of all rows are below each other. `scope` says what they are for, see [`Model::meant`].
@@ -242,7 +251,7 @@ fn volume(scope: &str, volume: f64, is_muted: bool, page: &mut Page) {
 
 fn controls(scope: &str, volume: f64, is_muted: bool, page: &mut Page) {
     let mute = [
-        val("label", if is_muted { "Unmute" } else { "Mute" }),
+        val("label", if is_muted { tr!("Unmute") } else { tr!("Mute") }),
         val("size", "sm"),
         val("class", "w-16 shrink-0"),
     ];
@@ -254,7 +263,7 @@ fn controls(scope: &str, volume: f64, is_muted: bool, page: &mut Page) {
         val("max", most),
         val("step", "0.01"),
         val("value", volume.to_string()),
-        val("aria-label", "Volume"),
+        val("aria-label", tr!("Volume")),
         val("events", "input,change"),
         flag("plain"),
     ];
@@ -270,7 +279,7 @@ fn controls(scope: &str, volume: f64, is_muted: bool, page: &mut Page) {
     } else {
         "text-fg-muted"
     };
-    let class = format!("w-10 shrink-0 text-xs text-right {look}");
+    let class = format!("w-10 shrink-0 text-xs text-end {look}");
     page.text(&format!("percent-{scope}"), &percent(volume), &class);
 }
 
@@ -288,8 +297,10 @@ fn meter(name: &str, page: &mut Page) {
 
 fn device_card(app: &App, is_output: bool) -> Part {
     let (name, title, sign) = match is_output {
-        true => ("output", "Output", OUTPUT),
-        false => ("input", "Input", INPUT),
+        // Translators: For sound, such as loudspeakers
+        true => ("output", tr!("Output"), OUTPUT),
+        // Translators: For sound, such as a microphone
+        false => ("input", tr!("Input"), INPUT),
     };
     let model = &app.model;
     Part::new("form-group", name, |id, page| {
@@ -298,9 +309,9 @@ fn device_card(app: &App, is_output: bool) -> Part {
             let chosen = model.usual(is_output).or(devices.first().copied());
             let Some(chosen) = chosen else {
                 let text = if is_output {
-                    "No output devices"
+                    tr!("No output devices")
                 } else {
-                    "No input devices"
+                    tr!("No input devices")
                 };
                 form::plain_row(&format!("{name}-none"), page, |page| {
                     page.text(&format!("{name}-none-text"), text, "text-sm text-fg-muted");
@@ -310,7 +321,7 @@ fn device_card(app: &App, is_output: bool) -> Part {
             form::row_with_icon(
                 &format!("{name}-device"),
                 sign,
-                "Device",
+                tr!("Device"),
                 "",
                 page,
                 |page| {
@@ -325,8 +336,8 @@ fn device_card(app: &App, is_output: bool) -> Part {
                 },
             );
             if chosen.is_fixed {
-                let note = "This device has no volume control";
-                form::row(&format!("{name}-volume"), "Volume", note, page, |_| ());
+                let note = tr!("This device has no volume control");
+                form::row(&format!("{name}-volume"), tr!("Volume"), note, page, |_| ());
                 return;
             }
             form::plain_row(&format!("{name}-volume"), page, |page| {
@@ -337,7 +348,7 @@ fn device_card(app: &App, is_output: bool) -> Part {
                         |page| {
                             page.text(
                                 &format!("{name}-label"),
-                                "Volume",
+                                tr!("Volume"),
                                 "text-sm skin-form-label",
                             );
                             if app.hears(is_output) {
@@ -361,12 +372,15 @@ fn options<'a>(devices: impl Iterator<Item = &'a Device>) -> String {
 /// Where an app plays to or records from. `choice` is `None` if that isn't the same for all that it plays.
 fn device_menu(model: &Model, scope: &str, is_output: bool, choice: Option<&str>, page: &mut Page) {
     let default = match model.usual(is_output) {
-        Some(device) => format!("Default ({})", device.name.replace(char::is_control, " ")),
-        None => "Default".to_owned(),
+        Some(device) => tr!(
+            "Default ({device})",
+            device = device.name.replace(char::is_control, " ")
+        ),
+        None => tr!("Default").to_owned(),
     };
     let mut lines = format!("default={default}\n{}", options(model.devices(is_output)));
     if choice.is_none() {
-        lines.push_str("\nmixed=Multiple Devices");
+        lines += &format!("\nmixed={}", tr!("Multiple Devices"));
     }
     let choice = choice.unwrap_or("mixed");
     select_as_wide(
@@ -381,7 +395,9 @@ fn device_menu(model: &Model, scope: &str, is_output: bool, choice: Option<&str>
 fn group_card(app: &App, id: &str, title: &str, groups: &[Group]) -> Part {
     let is_fixed = groups.iter().any(|g| g.first().is_fixed);
     let note = match is_fixed {
-        true => "Changing the volume and device of individual apps isn’t supported on macOS yet.",
+        true => {
+            tr!("Changing the volume and device of individual apps isn’t supported on macOS yet.")
+        }
         false => "",
     };
     // All names begin at the same place.
@@ -392,7 +408,7 @@ fn group_card(app: &App, id: &str, title: &str, groups: &[Group]) -> Part {
                 form::plain_row("nobody", page, |page| {
                     page.text(
                         "nobody-text",
-                        "No apps are playing audio",
+                        tr!("No apps are playing audio"),
                         "text-sm text-fg-muted",
                     );
                 });
@@ -416,7 +432,7 @@ fn group_row(app: &App, group: &Group, has_more: bool, is_open: bool, page: &mut
     let count = group.streams.len();
     let note = match count {
         1 => cut(&first.detail, 100),
-        count if !first.is_fixed => format!("{count} streams"),
+        count if !first.is_fixed => trn!("{count} stream", "{count} streams", count),
         _ => String::new(),
     };
     form::plain_row(&format!("app-{id}"), page, |page| {
@@ -452,7 +468,7 @@ fn stream_row(app: &App, stream: &Stream, page: &mut Page) {
         &stream.detail
     };
     form::plain_row(&format!("one-{id}"), page, |page| {
-        let row = format!("{LINE_CLASS} pl-6 @xl:pl-14");
+        let row = format!("{LINE_CLASS} ps-6 @xl:ps-14");
         page.view(&format!("one-{id}-line"), &row, |page| {
             let head = "w-full @xl:flex-1 min-w-0 flex-row";
             page.view(&format!("one-{id}-head"), head, |page| {
@@ -540,8 +556,10 @@ fn cards(app: &App) -> Vec<Part> {
     let board = &app.board;
     let target = app.pull.as_ref().and_then(|p| p.target);
     let titles = [
-        ("left", "Sources", board::SIDE),
-        ("right", "Destinations", 0.0),
+        // Translators: Where sound comes from: apps and microphones
+        ("left", tr!("Sources"), board::SIDE),
+        // Translators: Where sound goes, such as loudspeakers
+        ("right", tr!("Destinations"), 0.0),
     ];
     let titles = titles.map(|(side, title, x)| {
         let x = if side == "left" {
@@ -674,10 +692,10 @@ pub fn can(app: &App, name: &str) -> bool {
 }
 
 fn titles(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = match name {
-            "full" if app.is_full => "Exit Full Screen",
+            "full" if app.is_full => tr!("Exit Full Screen"),
             _ => item.label,
         };
         if let Some(is_on) = is_on(app, name) {

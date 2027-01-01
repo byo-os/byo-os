@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Log in"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Ontgrendel"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "Pincode"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "Gebruik pincode"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "Gebruik patroon"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "Gebruik wachtwoord"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "Gebruik gezicht"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Kies een gebruiker"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Wissel van gebruiker"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Andere gebruiker…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Verberg toetsenbord"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Toon toetsenbord"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Sluimerstand"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Herstart"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Zet uit"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "Er is geen camera gevonden."
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "De gezichtsmodellen zijn niet geïnstalleerd."
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "Kijk naar de camera."
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "Er mag maar één persoon voor de camera zijn."
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "Kom dichter bij de camera."
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "Je bent moeilijk te zien. Probeer meer licht voor je en minder achter je."
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "Draai langzaam je hoofd."
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "Je gezicht kan niet worden vastgelegd. Probeer het opnieuw met meer licht."
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "Rechterwijsvinger"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "Rechterduim"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "Rechtermiddelvinger"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "Rechterringvinger"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "Rechterpink"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "Linkerwijsvinger"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "Linkerduim"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "Linkermiddelvinger"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "Linkerringvinger"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "Linkerpink"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "Er is geen vingerafdruklezer gevonden."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "De vingerafdruklezer kent geen vingers."
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "Je mag de vingerafdruklezer niet gebruiken."
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "Een ander programma gebruikt de vingerafdruklezer."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "De vingerafdruklezer werkt niet."
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "Probeer het opnieuw."
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "Veeg je vinger iets langer over de lezer."
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "Leg je vinger op het midden van de lezer."
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "Til je vinger op en probeer het opnieuw."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "De vingerafdruklezer kent deze vinger al."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "De vingerafdruklezer heeft geen ruimte voor nog een vinger."
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "De verbinding met de vingerafdruklezer is verbroken."
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Inloggen mislukt"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "De sessie kon niet worden gestart"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Het scherm kan niet worden vergrendeld"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Wachtwoorden kunnen op deze computer niet worden gecontroleerd."
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "Schermvergrendeling"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "Onjuist wachtwoord"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "Een pincode bestaat alleen uit cijfers"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "Onjuist patroon"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "Onjuiste pincode"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "Te veel pogingen. Voer je wachtwoord in."
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "Vergrendelscherm"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "Te veel pogingen. Voer je pincode in."
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "Te veel pogingen. Teken je patroon."
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "Gezicht niet herkend"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "Vingerafdruk niet herkend"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "Gezicht zoeken…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "Raak de vingerafdruklezer of je beveiligingssleutel aan"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "Raak de vingerafdruklezer aan"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "Raak je beveiligingssleutel aan"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Wachtwoorden kunnen op deze computer niet worden gecontroleerd"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Wachtwoorden kunnen op deze computer niet worden gecontroleerd ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Te veel pogingen. Probeer het later opnieuw."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Authenticatie mislukt ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "Patroon"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Veeg omhoog om te ontgrendelen"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "Stel pincode in"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "Stel patroon in"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "Voeg vingerafdruk toe"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "Voeg beveiligingssleutel toe"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "Stel gezichtsherkenning in"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "Het werkt niet op deze computer."
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "Dit kan niet worden bewaard ({reason})."
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "Je account heeft geen wachtwoord. Stel er eerst een in."
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "De pincodes komen niet overeen. Probeer het opnieuw."
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "Verbind minstens 4 punten."
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "De patronen komen niet overeen. Probeer het opnieuw."
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "Voeg nog een vinger toe…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "Voeg nog een sleutel toe…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "Voeg vinger toe"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "Gebruik bekende vingers"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "Start"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "Voer je wachtwoord in om te wijzigen hoe het scherm wordt ontgrendeld."
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "Deze computer controleren…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "Kies een pincode van 4 tot 16 cijfers."
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "Nieuwe pincode"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "Na 5 onjuiste pogingen kan het scherm alleen met je wachtwoord worden ontgrendeld."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "Voer de pincode nogmaals in."
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "Teken een patroon dat minstens 4 punten verbindt."
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "Teken het patroon nogmaals."
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "Anderen kunnen een patroon makkelijk zien terwijl je het tekent. Een pincode is veiliger."
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger}: raak de vingerafdruklezer aan en til je vinger weer op, totdat dit klaar is."
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "De lezer kent deze al: {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "Vinger"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "Alle vingers die de lezer kent, ontgrendelen het scherm."
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "Sluit je beveiligingssleutel aan en raak die aan zodra hij knippert."
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "Wie deze sleutel heeft, kan er het scherm mee ontgrendelen."
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "Voer de pincode van je beveiligingssleutel in."
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "De camera kijkt naar je gezicht en zet het om in getallen die op deze computer blijven. Er worden geen foto’s bewaard."
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "Dit is minder veilig dan een pincode: met een goede foto van je, of door iemand die op je lijkt, kan het scherm mogelijk worden ontgrendeld."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "Je kunt het scherm nu met je vingerafdruk ontgrendelen."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "Je kunt het scherm nu met je beveiligingssleutel ontgrendelen."
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "Je kunt het scherm nu met je gezicht ontgrendelen."
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "Beveiligingssleutel"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "Sluit alleen de beveiligingssleutel aan die je wilt toevoegen."
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "Deze beveiligingssleutel is al toegevoegd."
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "Deze beveiligingssleutel is geblokkeerd omdat de pincode te vaak onjuist was."
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "De pincode was te vaak onjuist. Koppel de beveiligingssleutel los en sluit die daarna weer aan."
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "De beveiligingssleutel werkt niet."
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "Gebruik alleen cijfers."
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "Gebruik minstens 4 cijfers."
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "Gebruik maximaal 16 cijfers."
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "Deze pincode is te makkelijk te raden."
+
+#~ msgid "Restart"
+#~ msgstr "Herstart"
+
+#~ msgid "Lock"
+#~ msgstr "Vergrendel"

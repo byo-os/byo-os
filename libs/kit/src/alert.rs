@@ -13,6 +13,7 @@ use crate::out::{flag, val};
 use crate::page::Page;
 use crate::plain::marked;
 use crate::props::{get, has};
+use crate::tr;
 
 #[must_use]
 pub struct Alert {
@@ -63,7 +64,7 @@ impl Alert {
 
     /// The answer is `cancel`, as with Escape.
     pub fn cancel(self) -> Self {
-        self.button("cancel", "Cancel")
+        self.button("cancel", tr!("Cancel"))
     }
 
     /// The window that it is about

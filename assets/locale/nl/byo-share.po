@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} bestand"
+msgstr[1] "{count} bestanden"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "Geen inhoud"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgctxt "done"
+msgid "Shared"
+msgstr "Gedeeld"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "Het bestand kon niet worden gelezen"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "Er is een fout opgetreden: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "Er is geen app geïnstalleerd die dit kan doen."
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "De app kon niet worden geopend: {error}"
+
+#. The name of the service, above a message that something couldn’t be shared
+#: services/share/src/give.rs
+msgctxt "noun"
+msgid "Share"
+msgstr "Delen"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "Bewaar {count} bestand"
+msgstr[1] "Bewaar {count} bestanden"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "Bewaar hier"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "‘{name}’ bewaren"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "{count} bestand bewaren"
+msgstr[1] "{count} bestanden bewaren"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "‘{name}’ kon niet worden bewaard"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "{count} bestand kon niet worden bewaard"
+msgstr[1] "{count} bestanden konden niet worden bewaard"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "De achtergrond kon niet worden gewijzigd"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "‘{action}’ kon niet worden voltooid"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "Kan niet delen met ‘{name}’"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "In de buurt"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend, niet versleuteld"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "Wijzig acties…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "Sleep onderdelen om ze anders te rangschikken"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "Wijzig acties"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "Stuur naar"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "Contacten…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "Alle apps…"
+
+#. A heading above apps that can open the file
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "Open met"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "Toon recent gebruikte eerst"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "Acties"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "Zet bestanden in ~/.config/byo-os/share om meer toe te voegen"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "Naam of e-mailadres"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "Kopieer link"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "Deel map…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "Stuur met een link…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "Bewaar in Bestanden…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "Stel in als achtergrond"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "De tekst is te lang."
+
+#~ msgid "Shared"
+#~ msgstr "Gedeeld"

@@ -13,6 +13,7 @@ use crate::making::{Here, LONG, PROGRAM, SOURCE};
 use crate::ssh::{self, PATHS};
 use crate::target::Target;
 use crate::work::{Ask, End, Input, Said, Step, Work};
+use byo_kit::tr;
 
 /// Where it goes, and where its source is while it is built there
 const TO: &str = "${HOME:?}/.local/bin";
@@ -75,8 +76,10 @@ impl There<'_> {
     fn ask(&self, script: &str, input: Input, limit: Duration) -> Result<Said, End> {
         let said = self.work.run(self.command(script), input, limit)?;
         match said.code {
-            Some(LOST) => Err(End::Failed("The connection was lost.".into())),
-            None => Err(End::Failed("The other computer isn’t responding.".into())),
+            Some(LOST) => Err(End::Failed(tr!("The connection was lost.").into())),
+            None => Err(End::Failed(
+                tr!("The other computer isn’t responding.").into(),
+            )),
             Some(_) => Ok(said),
         }
     }
@@ -97,15 +100,16 @@ impl There<'_> {
                     let system = system.lines().last().unwrap_or_default().trim();
                     let system = byo_kit::out::clean(system, 60);
                     why = match system.is_empty() {
-                        true => "The other computer doesn’t say which system it has.".into(),
-                        false => format!("The helper can’t be built here for “{system}”."),
+                        true => tr!("The other computer doesn’t say which system it has.").into(),
+                        false => tr!("The helper can’t be built here for “{system}”.", system),
                     };
                 }
             }
         }
         if !self.has_cargo()? {
-            return Err(End::Failed(format!(
-                "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+            return Err(End::Failed(tr!(
+                "{why} It can’t be built on the other computer either, as Rust isn’t installed there.",
+                why
             )));
         }
         if !agreed.to_build_there {
@@ -118,7 +122,7 @@ impl There<'_> {
         match self.accept()? {
             true => self.see(),
             false => Err(End::Failed(
-                "The helper was built on the other computer, but it doesn’t run there.".into(),
+                tr!("The helper was built on the other computer, but it doesn’t run there.").into(),
             )),
         }
     }
@@ -153,12 +157,13 @@ impl There<'_> {
             Err(end) => return Err(end),
         };
         let data = std::fs::read(path);
-        let data = data.map_err(|e| End::Failed(format!("The helper couldn’t be read: {e}.")))?;
+        let data =
+            data.map_err(|e| End::Failed(tr!("The helper couldn’t be read: {error}.", error = e)))?;
         let runs = self.put(data)?;
         if !runs {
-            *why = format!(
-                "The helper for {} doesn’t run on the other computer.",
-                target.name
+            *why = tr!(
+                "The helper for {system} doesn’t run on the other computer.",
+                system = target.shown()
             );
         }
         Ok(runs)
@@ -181,7 +186,7 @@ impl There<'_> {
         let count = said.text.split_whitespace().last();
         if !said.is_fine() || count != Some(&*size.to_string()) {
             return Err(End::Failed(
-                "The helper couldn’t be copied. Make sure that there is enough space on the other computer.".into(),
+                tr!("The helper couldn’t be copied. Make sure that there is enough space on the other computer.").into(),
             ));
         }
         self.accept()
@@ -208,7 +213,7 @@ impl There<'_> {
         match connection::ask_helper((self.run)(&ssh::helper(&["apps"]))) {
             Helper::There(listed) => Ok(Helper::There(listed)),
             _ => Err(End::Failed(
-                "The helper was copied to ~/.local/bin, but it doesn’t run there.".into(),
+                tr!("The helper was copied to ~/.local/bin, but it doesn’t run there.").into(),
             )),
         }
     }
@@ -228,7 +233,7 @@ impl There<'_> {
         let script = format!("rm -rf \"{SOURCE_THERE}\"; mkdir -p \"{SOURCE_THERE}/src\"");
         let said = self.ask(&script, Input::Nothing, SHORT)?;
         let not_copied =
-            || End::Failed("The source couldn’t be copied to the other computer.".into());
+            || End::Failed(tr!("The source couldn’t be copied to the other computer.").into());
         if !said.is_fine() {
             return Err(not_copied());
         }
@@ -248,14 +253,14 @@ impl There<'_> {
             Some(0) => Ok(()),
             Some(NO_FOLDER) => Err(no_folder()),
             _ => Err(End::Failed(
-                "The helper couldn’t be built on the other computer.".into(),
+                tr!("The helper couldn’t be built on the other computer.").into(),
             )),
         }
     }
 }
 
 fn no_folder() -> End {
-    End::Failed("The other computer doesn’t allow files in ~/.local/bin.".into())
+    End::Failed(tr!("The other computer doesn’t allow files in ~/.local/bin.").into())
 }
 
 /// Builds the helper there. Nobody tells it to stop if the connection ends, so it waits for the end of its input meanwhile.

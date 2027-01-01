@@ -1,0 +1,746 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "دیسک «{name}» موجود نیست."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "دیسک «{name}» باز نشد: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "«{name}» تصویر دیسکی در قالب QCOW2 نیست."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "دیسک «{name}» به پروندهٔ دیگری وابسته است که پشتیبانی نمی‌شود."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "قالب دیسک ناشناخته"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "چند تصویر لحظه‌ای این نام را دارند. برای حذف یکی از آن‌ها، ماشین را شروع کنید."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "این تصویر به پرونده‌هایی در پوشه‌های دیگر وابسته است که پشتیبانی نمی‌شود."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "از تصویرهای قالب «{format}» پشتیبانی نمی‌شود."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "دلیلی ذکر نشده است."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "تصویرهای دیسک نوری"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "تصویرهای دیسک"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "ماشین جدید…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "انتقال به زباله‌دان…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "ماشین"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "شروع"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "خاموش کردن"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "راه‌اندازی دوباره…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "توقف اجباری…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "انتخاب تصویر دیسک نوری…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "بیرون دادن تصویر دیسک نوری"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "گرفتن تصویر لحظه‌ای…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "فرستادن Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "نمایش تنظیمات ماشین"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "ماشین‌های مجازی"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "نمایش صفحه"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "تنظیمات ماشین"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "ماشین جدید"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "در حال جستجوی ماشین‌ها…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "ماشینی انتخاب نشده است"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "ماشینی نیست"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "ماشینی ایجاد کنید، یا تصویر دیسک یا دیسک نوری را اینجا رها کنید."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "در حال شروع…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "نمی‌توان این ماشین را باز کرد"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "برای آزاد کردن صفحه‌کلید، {keys} را بزنید"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "برای استفاده از ماشین، صفحهٔ آن را انتخاب کنید"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "نوع پردازندهٔ این ماشین با این رایانه متفاوت است، بنابراین کند خواهد بود."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "این ماشین کند خواهد بود. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "برای اجرای این ماشین، QEMU را برای {arch} نصب کنید."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "تغییرات از شروع بعدی اعمال می‌شوند."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "دستگاه‌هایی را انتخاب می‌کند که سامانه راه‌انداز آن‌ها را دارد"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "سامانه"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "سخت‌افزار"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "معماری"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "پردازنده‌ها"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "سامانه‌های نصب‌شده معمولاً فقط با همان موردی که با آن نصب شده‌اند شروع می‌شوند."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "میان‌افزار"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "واضح‌تر در نمایشگرهای با وضوح بالا، اما کندتر"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "وضوح کامل"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}، {used} استفاده‌شده"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "دیسک"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "بزرگ کردن…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "تصویر دیسک نوری"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "بیرون دادن"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "شروع از تصویر دیسک نوری"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "تصویرهای لحظه‌ای دیسک را در بر دارند، اما نه آنچه را در حافظه باز است."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "تصویرهای لحظه‌ای"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "بازیابی…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "درگاه این رایانه و سپس درگاه ماشین. فقط این رایانه می‌تواند از آن‌ها استفاده کند."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "درگاه‌های هدایت‌شده"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "هم‌رسانی"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "به «spice-vdagent» در ماشین نیاز دارد"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "این نسخهٔ QEMU از آن پشتیبانی نمی‌کند."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "بریده‌دان مشترک"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "پوشهٔ مشترک"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "اجازهٔ تغییر"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "برای باز کردن آن در «/mnt»، این را در ماشین اجرا کنید: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "فرمان"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "تصویر دیسک نوری"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "تصویر دیسک"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "دیسک خالی"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "سامانه‌ای را از پروندهٔ ISO نصب می‌کند."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "از دیسکی که سامانه دارد رونوشت می‌گیرد. نسخهٔ اصلی تغییر نمی‌کند."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "ماشینی بدون سامانه ایجاد می‌کند."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "تصویر دیسک"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "فقط پس از استفاده روی این رایانه فضا می‌گیرد"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "اندازهٔ دیسک"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 به TPM نیاز دارد که این ماشین‌ها ندارند."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "ماشین مجازی جدید"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "در حال ایجاد «{name}»…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "گرفتن تصویر لحظه‌ای"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "می‌توانید بعداً دیسک را به این وضعیت بازگردانید. بهتر است ابتدا ماشین را خاموش کنید."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "«{name}» بازیابی شود؟"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "همه‌چیز روی دیسک «{name}» مانند آن زمان خواهد شد. تغییرات پس از آن از دست می‌رود."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "بازیابی"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "تصویر لحظه‌ای «{name}» حذف شود؟"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "خود «{name}» تغییر نمی‌کند. این کار قابل واگرد نیست."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "بزرگ کردن دیسک"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "اندازهٔ جدید را به GB وارد کنید. بعداً نمی‌توان آن را کم کرد. سامانهٔ درون ماشین باید خودش پارتیشن‌هایش را بزرگ کند."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "اندازه به GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "بزرگ کردن"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "«{name}» به اجبار متوقف شود؟"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "این کار مانند کشیدن دوشاخهٔ آن است. کارهای ذخیره‌نشده از دست می‌رود."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "توقف اجباری"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "«{name}» بدون خاموش کردن دوباره راه‌اندازی شود؟"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "کارهای ذخیره‌نشده از دست می‌رود."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "راه‌اندازی دوباره"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "«{name}» به زباله‌دان منتقل شود؟"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "دیسک و همهٔ تصویرهای لحظه‌ای آن هم منتقل می‌شوند."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "«{name}» در حال اجرا بماند؟"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "{count} ماشین در حال اجرا بماند؟"
+msgstr[1] "{count} ماشین در حال اجرا بمانند؟"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "ماشین‌هایی که در حال اجرا می‌مانند، وقتی دوباره برنامهٔ ماشین‌های مجازی را باز کنید اینجا خواهند بود."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "دیگر پرسیده نشود"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "ادامهٔ اجرا"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "«{name}» به زباله‌دان منتقل نشد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "پوشه ایجاد نشد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "از قبل در حال اجراست."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "میان‌افزار راه‌اندازی نشد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "QEMU شروع نشد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU پاسخ نمی‌دهد."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "اتصال به QEMU برقرار نشد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "درگاه {port} روی این رایانه از قبل در حال استفاده است."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "برنامهٔ دیگری از دیسک آن استفاده می‌کند."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "حافظهٔ آزاد کافی نیست."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "تصویر لحظه‌ای گرفته نشد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "تصویر لحظه‌ای بازیابی نشد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "تصویر لحظه‌ای حذف نشد: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "دیسک بزرگ نشد: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel یا AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "«{key}» در «{file}» معتبر نیست. مقدارهای ممکن: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "«{key}» در «{file}» باید نام پرونده‌ای در همان پوشه باشد."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "«{key}» در «{file}» باید فهرستی مانند {list} باشد."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "«{file}» خوانده نشد: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "«{file}» ذخیره نشد: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "«{key}» در «{file}» باید متن باشد."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "«{key}» در «{file}» باید true یا false باشد."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "«{key}» در «{file}» باید عددی از {least} تا {most} باشد."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "«{key}» در «{file}» باید مسیر کامل باشد."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "«{file}» معتبر نیست: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "ماشین"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "باز نمی‌شود"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "در حال خاموش شدن…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "در حال اجرا"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "«{name}» خاموش نشده است. اگر پاسخ نمی‌دهد، «ماشین > توقف اجباری» را انتخاب کنید."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "برخی ماشین‌ها هنوز خاموش نشده‌اند."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "«{name}» شروع نشد: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "«{name}» به طور نامنتظر متوقف شد: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "«{name}» نتوانست تصویرهای لحظه‌ای را تغییر دهد: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "«{name}» نتوانست تصویر دیسک نوری را وارد کند: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "«{name}» نتوانست تصویر دیسک نوری را بیرون دهد: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "«{name}» مکث نشد: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "«{name}» خاموش نشد: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "برای ایجاد ماشین، QEMU را نصب کنید."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "در حال ایجاد ماشین مجازی"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "ماشین ایجاد نشد: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "«{name}» تصویر دیسک یا دیسک نوری نیست."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "تصویر لحظه‌ای"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "اندازهٔ جدید باید از اندازهٔ کنونی بزرگ‌تر باشد."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "انتخاب تصویر دیسک نوری"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "انتخاب پوشهٔ مشترک"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "از هر درگاه این رایانه فقط یک بار می‌توان استفاده کرد."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "«{text}» معتبر نیست. درگاه‌ها را مانند «2222:22» یا «5353:53/udp» وارد کنید."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "پوشه نمایش داده نشد: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "این نسخهٔ QEMU از مجازی‌سازی سخت‌افزاری پشتیبانی نمی‌کند."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "نمی‌توان از «{path}» به دلیل نامش استفاده کرد."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "میان‌افزار UEFI برای این معماری نصب نیست."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "تصویر دیسک نوری «{name}» موجود نیست. آن را بیرون دهید یا تصویر دیگری انتخاب کنید."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "پوشهٔ مشترک «{path}» موجود نیست."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "پوشهٔ ماشین‌ها"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "پوشهٔ پیش‌فرض برای ماشین‌های جدید"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "بستن پنجره هنگام اجرای ماشین‌ها"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "پرسیدن"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "آن‌ها را در حال اجرا نگه می‌دارد"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "آن‌ها را خاموش می‌کند"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "فرستادن ⌘ به ماشین‌ها به صورت"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "کلید Command یا Windows"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "افراد دیگر می‌توانند «{path}» را باز کنند"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "این Mac از مجازی‌سازی سخت‌افزاری پشتیبانی نمی‌کند."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "اجازهٔ استفاده از KVM را ندارید. حسابتان را به گروه «kvm» اضافه کنید و دوباره وارد شوید."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM در دسترس نیست. شاید مجازی‌سازی سخت‌افزاری در تنظیمات میان‌افزار این رایانه خاموش باشد."
+
+#~ msgid "Restart"
+#~ msgstr "راه‌اندازی دوباره"
+
+#~ msgid "Sharing"
+#~ msgstr "هم‌رسانی"
+
+#~ msgid "Image"
+#~ msgstr "تصویر"
+
+#~ msgid "Choose Image"
+#~ msgstr "انتخاب تصویر"
+
+#~ msgid "Usual folder"
+#~ msgstr "پوشهٔ معمول"

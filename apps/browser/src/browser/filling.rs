@@ -4,6 +4,7 @@ use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo_kit::out::val;
+use byo_kit::tr;
 
 use super::{Asked, Browser, Entry, lines};
 use crate::asks::Ask;
@@ -18,7 +19,7 @@ impl Browser {
         };
         let window = format!("{}:w-{}", self.client, tab.window);
         let site = address::site(&tab.url).to_owned();
-        let props = [val("parent", window), val("who", "Browser")];
+        let props = [val("parent", window), val("who", tr!("Browser"))];
         tracing::debug!("looking for passwords of {site}");
         self.request(
             "unlock",
@@ -47,7 +48,10 @@ impl Browser {
         match self.entries.len() {
             0 => self.wonder(
                 t,
-                Ask::Note(format!("No passwords saved for {}", address::site(&url))),
+                Ask::Note(tr!(
+                    "No passwords saved for {site}",
+                    site = address::site(&url)
+                )),
             ),
             1 => self.use_entry(t, 0),
             _ => {
@@ -93,7 +97,7 @@ impl Browser {
         if !tab.takes_text() {
             return self.wonder(
                 t,
-                Ask::Note("Select the user name or password field first".into()),
+                Ask::Note(tr!("Select the user name or password field first").into()),
             );
         }
         // It takes the place of what was there. The password goes into the next field, if that is for one.

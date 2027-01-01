@@ -1,0 +1,81 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "Juga: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Nama panggilan"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Perusahaan"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Departemen"
+
+#. The job title of a person
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Jabatan"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "Ulang tahun: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "Ulang tahun harus berbentuk seperti 1985-04-12 atau --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Gambar ini terlalu besar."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "File ini bukan gambar yang didukung."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Kontak"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "Kontak tidak ada."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "Kontak ini tidak memiliki foto."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "Foto tidak dapat dibaca."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "Tidak ada buku alamat yang dapat diubah."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Pilih setidaknya dua kontak untuk digabungkan."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "Grup tidak ada."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "File tidak ada."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "Buku alamat tidak ada."

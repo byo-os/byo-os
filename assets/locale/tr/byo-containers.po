@@ -1,0 +1,965 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "“container” programının yanıtı okunamadı."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, her konteyner için bir sanal makine"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "Bu konteyner artık yok."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "Bu motor konteynerleri duraklatamaz."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "Bu konteynerde kabuk yok."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "Motor yanıt vermiyor."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "Motorla bağlantı kesildi: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "Motor çalışmıyor."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "Motoru kullanma izniniz yok."
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "Durduruldu"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Compose projelerini kullanmak için “docker-compose” paketini yükleyin."
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "Belleği tükendiği için sona erdi"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "Motor {status} hatasını verdi."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "Bu soket bir konteyner motoruna ait değil."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "Motorun yanıtı okunamadı."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "İmajı Çalıştır…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "İmaj Çek…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Compose Dosyası Aç…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "Yeni Birim…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "Yeni Ağ…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "Temizle…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "Adı Kopyala"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "Kimliği Kopyala"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "Konteyner"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "Başlat"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "Yeniden Başlat"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "Durmaya Zorla"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "Günlükleri Göster"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "Terminal Aç"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "Tarayıcıda Aç"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "Konteynerler"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "İmajlar"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "Birimler"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "Ağlar"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "Motor Ara"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "Bilgi"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "Günlükler"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "Çalışıyor"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "Çalışmıyor"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "Kullanılamıyor"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "Desteklenmiyor"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "Motorlar"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "Motor"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "İmajı Çalıştır"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "Çalıştır"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "İmaj Çek"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "Yeni Birim"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "Yeni Ağ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "Temizle"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "{name} başlatılıyor…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "Bu birkaç dakika sürebilir."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "{name} Motorunu Başlat"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "Konteyner motorları aranıyor…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "Çalışan konteyner motoru yok"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "{name} motoruna bağlanılıyor…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} çalışmıyor"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "{name} motorunu kullanma izniniz yok"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "Yalnızca yöneticiler ve “docker” grubunun üyeleri kullanabilir. Bu grubun üyeleri bu bilgisayara tam erişime sahiptir. Eklendikten sonra oturumu kapatıp yeniden açın."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} kullanılamıyor"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "Oluşturulma"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "Kullananlar"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "Durum"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "Sürücü"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "Alt ağ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "İmaj"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "Portlar"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "İmaj Yok"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "İndirmek için bir imaj çekin."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "Birim Yok"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "Birimler konteynerlerin verilerini saklar."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "Ağ Yok"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "Konteyner Yok"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "Konteyner oluşturmak için bir imaj çalıştırın."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” için sonuç yok"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "Adsız ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, dahili"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{running}/{total} çalışıyor"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "Çalışıyor…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "Bellek {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "Tümünü Kopyala"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "En Alta Kaydır"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "Konteyner çalışmıyor."
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "Durdurulmadıysa"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "Hata durumunda"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, {code} koduyla"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "Kimlik"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "Komut"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "Çalışma klasörü"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "Kullanıcı"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "Başlatılma"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "Bitiş"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "Yeniden başlatma"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "Yeniden başlatılma"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} kez"
+msgstr[1] "{count} kez"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "Bellek sınırı"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "CPU sınırı"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} CPU"
+msgstr[1] "{count} CPU"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "Ayrıcalıklı"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "Evet, konteynerin ana bilgisayara tam erişimi var"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Compose projesi"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "Yalnızca diğer konteynerler için"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "Yalnızca bu bilgisayarda"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "Bağlama noktaları"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "Adsız birim ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "“{name}” birimi"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "Bellekte"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, salt okunur"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Boş"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "Ortam"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "Değerleri Gizle"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "Değerleri Göster"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "Sistem"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU’lar"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "Bağlantı"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "Veriler"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "Çalıştır…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "Bu bilgisayarın adresi geçerli değil."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "TLS ile bağlantılar desteklenmiyor. Bunun yerine ssh kullanın."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "Bu tür bağlantı desteklenmiyor."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "Başlatılacak bir şey yok"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "Adlar en az 2 karakterdir: harf, rakam, “_”, “.” ve “-”. Harf veya rakamla başlarlar."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "Bir imaj adı girin."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "“{image}” geçerli bir imaj adı değil."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "{number}. değişken geçerli değil. Her satıra bir tane girin, örneğin NAME=value."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "Komuttaki bir tırnak işareti kapatılmamış."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "“{text}” geçerli bir port değil. Portları 8080:80 gibi girin."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "“{text}” geçerli bir birim değil. Birimleri data:/data veya ~/Sites:/srv gibi girin."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "Bağlantı için klasör oluşturulamadı: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "ssh başlatılamadı: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "Bağlantı kapandı."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "“{host}” bilgisayarına bağlanılamadı: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "“{host}” yanıt vermiyor."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "“{name}” başlatılamadı: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "“{name}” durdurulamadı: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "“{name}” yeniden başlatılamadı: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "“{name}” duraklatılamadı: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "“{name}” sürdürülemedi: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "“{name}” silinemedi: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "{name} başlatılamadı: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "“{name}” çekiliyor"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "“{name}” çalışıyor."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "“{name}” çekildi."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "“{name}” çekilemedi"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "Konteyner başlatılıyor…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "“{name}” başlatılıyor"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "“{name}” başlatılamadı"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "“{name}” oluşturulamadı: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Compose Dosyası Aç"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Compose dosyaları"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "“{project}” projesinin Compose dosyaları bulunamadı."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "Bu motor Compose dosyalarını açamaz."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "Tarayıcı açılamadı: {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "Sağlıksız"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "Başlatılıyor"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "Yeniden başlatılıyor"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "Oluşturuldu"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "Siliniyor…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "Başarısız"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "Çıktı ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "Etiketsiz ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "Derleme önbelleği"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "Yüklenecek satırlar"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "Zaman damgalarını göster"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "Font boyutu"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "Durdurulmuş konteynerler"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "Kullanılmayan imajlar"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "Kullanılmayan birimler"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "Kullanılmayan ağlar"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} konteyner"
+msgstr[1] "{count} konteyner"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} imaj"
+msgstr[1] "{count} imaj"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} birim"
+msgstr[1] "{count} birim"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} ağ"
+msgstr[1] "{count} ağ"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "derleme önbelleği"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "Hiçbir şey silinmedi."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "Silinenler: {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "Silinenler: {items}. Toplam {size}."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "{count} öge silinemedi. {error}"
+msgstr[1] "{count} öge silinemedi. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "Bu geçerli bir imaj adı değil."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "İmaj çekin"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "Çek"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "Yeni birim"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "Yeni ağ"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "Konteyner çalışıyor ve durdurulacak."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "Konteynerin içinde yapılan değişiklikler kaybolacak."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "{names} birimi korunacak."
+msgstr[1] "Şu birimler korunacak: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "Adsız birimini ve içindeki verileri de sil"
+msgstr[1] "{count} adsız birimini ve içlerindeki verileri de sil"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "İmaj şu adlarla da silinecek: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "Birimdeki tüm veriler silinecek."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” silinsin mi?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "Bu işlem şu konteynerleri durdurur ve siler: {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "Bu işlem şu konteynerleri durdurur ve siler: {containers}. Şu ağ da silinir: {networks}."
+msgstr[1] "Bu işlem şu konteynerleri durdurur ve siler: {containers}. Şu ağlar da silinir: {networks}."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "Konteynerlerin içinde yapılan değişiklikler kaybolacak. Birimler korunacak."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "“{project}” projesinin konteynerleri silinsin mi?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose bu dosyalardaki her şeyi oluşturup başlatır. Bu, konteynerlere bilgisayarınıza erişim verebilir:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "“{name}” başlatılsın mı?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "Motor seçer"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "İmajınki"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "Diğer aygıtlardan bağlantılara izin ver"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "Her satıra bir tane"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "Otomatik olarak yeniden başlat"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "Kullanılmayan ögeler aranıyor…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "Kullanılmayan öge yok."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ve {count} tane daha"
+msgstr[1] "ve {count} tane daha"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "Günlük girdisi yok"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "Oturum sona erdi."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "Yeni bir oturum başlatmak için Enter’a basın."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "Bilinmeyen hata"
+
+#~ msgid "Ended"
+#~ msgstr "Sona erdi"
+
+#~ msgid "Restarted"
+#~ msgstr "Yeniden başlatılma"
+
+#~ msgid "Empty"
+#~ msgstr "Boş"
+
+#~ msgid "Images"
+#~ msgstr "Görüntüler"
+
+#~ msgid "Image"
+#~ msgstr "Görüntü"

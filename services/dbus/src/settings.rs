@@ -56,7 +56,7 @@ impl Appearance {
             let (key, value) = match prop {
                 Prop::Value { key, value } => (key, Some(value.as_ref())),
                 Prop::Boolean { key } => (key, Some("true")),
-                Prop::Remove { key } => (key, None),
+                Prop::Remove { key } | Prop::Refer { key, .. } => (key, None),
             };
             match key.as_ref() {
                 "color-scheme" => self.is_dark = value.unwrap_or("dark") != "light",

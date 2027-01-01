@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "Over deze afbeelding"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Volgende afbeelding"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Behoud deze afbeelding"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "Toon niet meer"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "Nieuw Bestanden-venster"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Comprimeer"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Kopieer als pad"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Verplaats onderdeel hierheen"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Stapels"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Vergroot pictogrammen"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Verklein pictogrammen"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Standaardgrootte van pictogrammen"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Toon verborgen bestanden"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Handmatig"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Wijzigingsdatum"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Datum laatst geopend"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Datum toegevoegd"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Aanmaakdatum"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Tags"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Programma"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Wijzig achtergrond…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Thuismap"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Toon webpagina"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Toon licentie"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "Bestanden kunnen niet worden geopend omdat byo-apps niet actief is"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Online afbeeldingen zijn niet beschikbaar"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "De afbeelding is bij je afbeeldingen bewaard"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Er is geen app geïnstalleerd die dit bestand kan openen"

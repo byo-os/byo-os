@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Bàn di chuột"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "Tay cầm chơi game"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "Trường văn bản"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "Phím"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "Con trỏ chậm"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "Con trỏ bình thường"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "Con trỏ nhanh"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "Chọn thiết bị"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "Không có thiết bị"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "Thêm thiết bị để điều khiển từ đây."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Đang kết nối lại…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "Kết nối chậm"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "Nhập hoặc đọc chính tả văn bản"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "Trái"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "Xuống"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "Lên"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "Phải"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "Trước"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "Phát hoặc tạm dừng"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "Tiếp theo"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "Tắt tiếng"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "Giảm âm lượng"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "Tăng âm lượng"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "Chọn một thiết bị"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "Đang đợi sự cho phép từ “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "“{device}” đang khóa"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "Mở khóa thiết bị để tiếp tục."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "“{device}” không cho phép việc này"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "Cho phép thiết bị này điều khiển trong phần cài đặt ở đó."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "Đã dừng trên “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "Một thiết bị khác đang điều khiển “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "Đang đợi “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "Không thể kết nối với “{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "Đang kết nối với “{device}”…"

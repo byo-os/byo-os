@@ -1,0 +1,471 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "Pensel"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "Kalligrafipenna"
+
+#. A thick pen to draw with
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "Märkpenna"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "Krita"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "Rensa menyn"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "Ändra storlek …"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "Zooma"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "Beskär till markering"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "Flytta allt"
+
+#. When moving a selection, its background is moved, too
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "Ogenomskinlig"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "Utelämna färg 2"
+
+#. Color 2 is left out when drawing
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "Genomskinlig"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "Fyll bara den här färgen"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "Fyll även liknande färger"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "Typsnitt …"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} px"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "Färg {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "Byt plats på färger"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} pixlar"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "Vill du spara ändringarna i ”{name}”?"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Ändringarna går förlorade om du inte sparar dem."
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "”{name}” ändrades av en annan app"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Om du läser in den nya versionen går dina ändringar förlorade."
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Du kan läsa in den nya versionen eller behålla din."
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "Vill du ersätta filen med din version?"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "Vill du ersätta den?"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Vill du återgå till den sparade versionen av ”{name}”?"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Ändringar som du har gjort sedan du senast sparade går förlorade."
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "Behåll min version"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "Läs in ny version"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "Återgå"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "Arbetsytans storlek"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "Ändra bildens storlek"
+
+#. The verb, on a button: change the size of the canvas
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "Ändra"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "Ändra storlek"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "Bredd"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "Höjd"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "Pixlar"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "Procent"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "Behåll proportioner"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "Filen finns inte längre."
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "Du har inte behörighet att komma åt filen."
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "Skivan är full."
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "Skivan är skrivskyddad."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "Det är inte en bild som Måla kan öppna."
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "Bilden är för stor: {width} × {height} pixlar."
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "Bilden är skadad."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "Det är inte en fil."
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "Filen är för stor."
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "Det gick inte att konvertera bilden till {format}: {error}."
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "Ny från urklipp"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "Öppna senaste"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "Återgå till sparad version"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "Avmarkera"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "Bild"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "Arbetsytans storlek …"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "Rotera 180°"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "Vänd horisontellt"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "Vänd vertikalt"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "Invertera färger"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "Genomskinlig bakgrund"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "Pixelrutnät"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "Det finns ingen bild i urklipp."
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "Måla"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "Namnlös {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Öppnar ”{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Det gick inte att öppna ”{name}”"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "Sparar ”{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "Det gick inte att spara ”{name}”"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "Spara som"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "Förbereder bild"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "Det gick inte att dela bilden"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "Bild"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "Kopierar bild"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "Klistrar in bild"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "Det gick inte att klistra in bilden"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "Det gick inte att öppna filen"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr "Medel"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "High"
+msgstr "Hög"
+
+#. The best quality of a saved image
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "Högsta"
+
+#. The activity, not a picture
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "Rita"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "Jämna kanter"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "När det är av har varje pixel exakt den färg som du valde"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "Visa pixelrutnät"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "Vid 600 % och däröver"
+
+#. A heading above settings for how images are saved
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "Spara"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "JPEG-kvalitet"
+
+#. Only the edge of a shape is drawn. A noun
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "Kontur"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "Fylld med kontur"
+
+#. Shapes are filled and have no outline
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "Fylld"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "Frihandsmarkering"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "Rektangulär markering"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "Suddgummi"
+
+#. The verb: a tool that fills an area with a color
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "Fyll"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "Hämta färg"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "Förstoringsglas"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "Blyertspenna"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "Airbrush"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "Linje"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "Kurva"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "Rektangel"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "Polygon"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "Ellips"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "Rundad rektangel"
+
+#. Only areas of exactly the same color are filled
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "Exakt"
+
+#: apps/paint/src/tools.rs
+msgctxt "colors"
+msgid "Similar"
+msgstr "Liknande"
+
+#~ msgid "High"
+#~ msgstr "Hög"
+
+#~ msgid "Similar"
+#~ msgstr "Liknande"

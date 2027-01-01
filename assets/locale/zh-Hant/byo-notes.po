@@ -1,0 +1,344 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "New Note"
+msgstr "新增備忘錄"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "匯出為 Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "匯出為文字…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "復原刪除"
+
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr "大標題"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "標題"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "子標題"
+
+#. The style of ordinary text, as opposed to headings
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "內文"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "引言"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "程式碼區塊"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "項目符號列表"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "編號列表"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "粗體"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "斜體"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "底線"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "刪除線"
+
+#: apps/notes/src/draw.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "程式碼"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "加入連結…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "備忘錄"
+
+#. A menu item with a check mark: whether the note stays at the top
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "已釘選"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "移到"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "放回原處"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "依編輯日期排序"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "依標題排序"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "全螢幕"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "永久刪除"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
+msgid "Notes"
+msgstr "備忘錄"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "資料夾"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "樣式"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "文字樣式"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "列表"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "加入連結"
+
+#. The list of deleted notes
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "最近刪除"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "結果"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "所有備忘錄"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "全部刪除"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "無法顯示"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "沒有其他文字"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "未選取備忘錄"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "此檔案不是文字檔，或是太大而無法打開"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "此備忘錄會在移到這裡的 30 天後永久刪除。"
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "開始撰寫"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "連結網址"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "移除連結"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "此動作無法復原。"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "無法打開備忘錄"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "無法儲存備忘錄"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "此備忘錄也在其他地方更動過"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "兩個版本已分別保留為不同的備忘錄。"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "無法建立備忘錄"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "無法完成此動作"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "要永久刪除此備忘錄嗎？"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "部分備忘錄無法刪除"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "有備忘錄無法放回原處"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "無法建立資料夾"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "無法重新命名資料夾"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "無法刪除資料夾"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "無法打開「{name}」"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "這不是文字檔。"
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "匯出備忘錄"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "匯出"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "無法匯出備忘錄"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "匯入備忘錄"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "文字"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "要永久刪除「最近刪除」中的所有備忘錄嗎？"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "編輯日期"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "排序方式"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "新的備忘錄"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "預設資料夾"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "未選取資料夾時"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "開頭使用"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "這不是備忘錄。"
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "只有已刪除的備忘錄可以永久刪除。"
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "無法刪除此資料夾。"
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "沒有附註"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr "最新的備忘錄"
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "附註"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "沒有備忘錄"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} 則備忘錄"
+
+#~ msgid "Code"
+#~ msgstr "代碼"

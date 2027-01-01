@@ -1,0 +1,471 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "فرشاة"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "قلم خط"
+
+#. A thick pen to draw with
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "قلم تحديد عريض"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "قلم شمعي"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "مسح القائمة"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "تغيير الحجم…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "التكبير"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "اقتصاص إلى التحديد"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "نقل كل شيء"
+
+#. When moving a selection, its background is moved, too
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "معتم"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "استبعاد اللون 2"
+
+#. Color 2 is left out when drawing
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "شفاف"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "تعبئة هذا اللون فقط"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "تعبئة الألوان المشابهة أيضًا"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "الخط…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} بكسل"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "اللون {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "تبديل اللونين"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} بكسل"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "هل تريد حفظ التغييرات في \"{name}\"؟"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "ستُفقد تغييراتك إذا لم تحفظها."
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "غيّر تطبيق آخر \"{name}\""
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "إذا حمّلت الإصدار الجديد، فستُفقد تغييراتك."
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "يمكنك تحميل الإصدار الجديد أو الاحتفاظ بإصدارك."
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "هل تريد استبدال الملف بنسختك؟"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "هل تريد استبداله؟"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "هل تريد استرجاع الإصدار المحفوظ من \"{name}\"؟"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "ستُفقد التغييرات التي أجريتها منذ آخر حفظ."
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "الاحتفاظ بإصداري"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "تحميل الإصدار الجديد"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "استرجاع"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "حجم اللوحة"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "تغيير حجم الصورة"
+
+#. The verb, on a button: change the size of the canvas
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "تغيير"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "تغيير الحجم"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "العرض"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "الارتفاع"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "بكسل"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "نسبة مئوية"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "الحفاظ على التناسب"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "لم يعد الملف موجودًا."
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "ليس لديك إذن بالوصول إلى هذا الملف."
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "القرص ممتلئ."
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "القرص للقراءة فقط."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "ليست صورة يمكن للرسام فتحها."
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "الصورة كبيرة جدًا: {width} × {height} بكسل."
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "الصورة تالفة."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "ليس ملفًا."
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "الملف كبير جدًا."
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "تعذر تحويل الصورة إلى {format}: {error}."
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "الصور"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "جميع الملفات"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "جديد من الحافظة"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "فتح الأحدث"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "استرجاع المحفوظ"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "إلغاء التحديد"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "الصورة"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "حجم اللوحة…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "تدوير 180°"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "قلب أفقي"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "قلب عمودي"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "عكس الألوان"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "خلفية شفافة"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "شبكة البكسلات"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "لا توجد صورة في الحافظة."
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "الرسام"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "بدون عنوان {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "جارٍ فتح \"{name}\""
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "تعذر فتح \"{name}\""
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "جارٍ حفظ \"{name}\""
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "تعذر حفظ \"{name}\""
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "حفظ باسم"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "جارٍ تحضير الصورة"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "تعذرت مشاركة الصورة"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "صورة"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "جارٍ نسخ الصورة"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "جارٍ لصق الصورة"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "تعذر لصق الصورة"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "تعذر فتح الملف"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr "متوسطة"
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "High"
+msgstr "عالية"
+
+#. The best quality of a saved image
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "القصوى"
+
+#. The activity, not a picture
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "الرسم"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "تنعيم الحواف"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "إذا كان هذا متوقفًا، يكون لكل بكسل اللون الذي اخترته تمامًا"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "إظهار شبكة البكسلات"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "عند 600% وما فوق"
+
+#. A heading above settings for how images are saved
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "الحفظ"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "جودة JPEG"
+
+#. Only the edge of a shape is drawn. A noun
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "حدود"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "معبأ مع حدود"
+
+#. Shapes are filled and have no outline
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "معبأ"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "تحديد حر"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "تحديد مستطيل"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "ممحاة"
+
+#. The verb: a tool that fills an area with a color
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "تعبئة"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "انتقاء لون"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "عدسة مكبرة"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "قلم رصاص"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "بخاخ"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "نص"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "خط"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "منحنى"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "مستطيل"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "مضلع"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "قطع ناقص"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "مستطيل بزوايا مستديرة"
+
+#. Only areas of exactly the same color are filled
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "مطابق تمامًا"
+
+#: apps/paint/src/tools.rs
+msgctxt "colors"
+msgid "Similar"
+msgstr "مشابه"
+
+#~ msgid "High"
+#~ msgstr "عالية"
+
+#~ msgid "Similar"
+#~ msgstr "مشابه"

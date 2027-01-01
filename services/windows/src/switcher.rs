@@ -227,7 +227,7 @@ impl Daemon {
         let mut around = vec![val("class", class), val("order", "1500000")];
         around.extend(self.desk_screen());
         page.put_with("view", "switcher", &around, |page| {
-            let class = "flex-row flex-wrap justify-center max-w-[90%] p-switcher gap-1 \
+            let class = "dir-auto flex-row flex-wrap justify-center max-w-[90%] p-switcher gap-1 \
                          skin-switcher";
             page.view("switcher-all", class, |page| {
                 for (i, w) in switcher.windows.iter().enumerate() {

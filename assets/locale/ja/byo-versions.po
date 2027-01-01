@@ -1,0 +1,230 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "ファイルではありません。"
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "不明な作成者"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – バージョン"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "バージョン"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "バージョンをブラウズ"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "コピーを復元"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "復元"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "最新の{count}個のバージョンだけが表示されています。"
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "現在のバージョン"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "未コミット"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "説明なし"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "「{name}」から名称変更"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state}（元の名前：「{name}」）"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "内容の変更なし"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "このファイルの変更を表示できません。"
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "このバージョンでファイルが削除されました。"
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "このフォルダー内のすべての項目は新しいものです。"
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "前回のコミット以降の変更"
+
+#. A noun: what was changed in a file
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "変更"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "{number}行目"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "ほか{count}行は表示されていません"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "選択項目なし"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "変更なし"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "「{name}」のすべての変更はコミット済みです。"
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "バージョンなし"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "「{name}」はまだコミットされていません。"
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "バージョンを利用できません"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "その間にファイルが変更されました。もう一度試してください。"
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "このフォルダーを変更する権限がありません。"
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "このディスクは読み出し専用です。"
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "ディスクの空き領域が足りません。"
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "フォルダーはもうありません。"
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "ファイルを保存できません：{error}"
+
+#. The state of a file that differs from the last version
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "変更済み"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "未追跡"
+
+#. The state of a file
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "名称変更済み"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Deleted"
+msgstr "削除済み"
+
+#: services/versions/src/state.rs
+msgctxt "file"
+msgid "Added"
+msgstr "追加済み"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "競合"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "この項目はバージョン管理されていません。"
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app}がインストールされていません。"
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "{app} {version}以降が必要です。"
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "このフォルダーは別のユーザーのものであるため、Gitに信頼されていません。"
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "バージョン履歴の読み込みに時間がかかりすぎています。"
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "このバージョンは大きすぎて表示できません。"
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "このバージョンの内容は、このコンピューターではなくサーバーに保存されています。"
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "バージョン履歴を読み取れません。"
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "「{name}」を以前のバージョンに置き換えますか？"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "{author}による{day}のバージョンが現在のバージョンと置き換わります。コミットしていない変更は失われます。この操作は取り消せません。"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "{author}による{day}のバージョンが現在のバージョンと置き換わります。現在のバージョンはバージョン履歴に残ります。"
+
+#. The file is as it was in an older version
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "復元しました"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "「{name}」として保存しました"
+
+#~ msgid "Deleted"
+#~ msgstr "削除済み"
+
+#~ msgid "Added"
+#~ msgstr "追加済み"

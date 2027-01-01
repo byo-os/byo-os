@@ -1,0 +1,40 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/about/src/lib.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. The model of a computer or a part, such as a product name
+#: apps/about/src/lib.rs
+msgid "Model"
+msgstr "الطراز"
+
+#: apps/about/src/lib.rs
+msgid "Processor"
+msgstr "المعالج"
+
+#: apps/about/src/lib.rs
+msgid "Base system"
+msgstr "النظام الأساسي"
+
+#: apps/about/src/lib.rs
+msgid "Kernel"
+msgstr "النواة"
+
+#: apps/about/src/lib.rs
+msgid "Version {number}"
+msgstr "الإصدار {number}"
+
+#: apps/about/src/main.rs
+msgid "About This Computer"
+msgstr "حول هذا الكمبيوتر"
+
+#: apps/about/src/main.rs
+msgid "More Info…"
+msgstr "مزيد من المعلومات…"

@@ -1,0 +1,306 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/capture/src/draw.rs
+msgid "Capture Entire Screen"
+msgstr "画面全体を取り込む"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Window"
+msgstr "選択したウィンドウを取り込む"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Portion"
+msgstr "選択した部分を取り込む"
+
+#: services/capture/src/draw.rs
+msgid "Record Entire Screen"
+msgstr "画面全体を収録"
+
+#: services/capture/src/draw.rs
+msgid "Record Selected Portion"
+msgstr "選択した部分を収録"
+
+#: services/capture/src/draw.rs
+msgid "Manage Components…"
+msgstr "コンポーネントを管理…"
+
+#. A button that starts recording a video of the screen
+#: services/capture/src/draw.rs
+msgid "Record"
+msgstr "収録"
+
+#. The verb, on a button: take a picture of the screen
+#: services/capture/src/draw.rs
+msgid "Capture"
+msgstr "取り込む"
+
+#: services/capture/src/draw.rs
+msgid "Capture in {seconds} s"
+msgstr "{seconds}秒後に取り込み"
+
+#: services/capture/src/draw.rs
+msgid "Save To"
+msgstr "保存先"
+
+#: services/capture/src/draw.rs
+msgid "Clipboard"
+msgstr "クリップボード"
+
+#: services/capture/src/draw.rs
+msgid "Other Folder…"
+msgstr "ほかのフォルダー…"
+
+#. Waits some seconds before the picture is taken
+#: services/capture/src/draw.rs
+msgctxt "camera"
+msgid "Timer"
+msgstr "タイマー"
+
+#: services/capture/src/draw.rs
+msgid "5 Seconds"
+msgstr "5秒"
+
+#: services/capture/src/draw.rs
+msgid "10 Seconds"
+msgstr "10秒"
+
+#: services/capture/src/draw.rs
+msgid "Microphone"
+msgstr "マイク"
+
+#: services/capture/src/draw.rs
+msgid "Default Microphone"
+msgstr "デフォルトのマイク"
+
+#: services/capture/src/draw.rs
+msgid "Record Computer Audio"
+msgstr "コンピューターの音声を収録"
+
+#: services/capture/src/draw.rs
+msgid "Show Pointer"
+msgstr "ポインタを表示"
+
+#: services/capture/src/draw.rs
+msgid "Include Window Shadows"
+msgstr "ウィンドウの影を含める"
+
+#: services/capture/src/draw.rs
+msgid "Show Floating Thumbnail"
+msgstr "フローティングサムネイルを表示"
+
+#: services/capture/src/draw.rs
+#: services/capture/src/main.rs
+msgid "Stop Recording"
+msgstr "収録を停止"
+
+#: services/capture/src/draw.rs
+msgid "Discard Recording"
+msgstr "収録を破棄"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpegを起動できませんでした：{error}"
+
+#: services/capture/src/encoder.rs
+msgid "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+msgstr "インストールされているffmpegのバージョンは、H.264またはMPEG-4のエンコードに対応していません"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg doesn’t accept input"
+msgstr "ffmpegが入力を受け付けません"
+
+#: services/capture/src/encoder.rs
+#: services/capture/src/record.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "ビデオを保存できませんでした：{error}"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be saved: {error}"
+msgstr "スクリーンショットを保存できませんでした：{error}"
+
+#: services/capture/src/main.rs
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be taken"
+msgstr "スクリーンショットを撮れませんでした"
+
+#: services/capture/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "このファイルを開けるアプリがインストールされていません"
+
+#: services/capture/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "「ファイル」を開けませんでした"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be copied"
+msgstr "スクリーンショットをコピーできませんでした"
+
+#: services/capture/src/main.rs
+msgid "The file couldn’t be moved to the Trash"
+msgstr "ファイルをゴミ箱に入れられませんでした"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be copied"
+msgstr "収録をコピーできませんでした"
+
+#: services/capture/src/main.rs
+msgid "A recording is already in progress"
+msgstr "すでに収録中です"
+
+#: services/capture/src/main.rs
+msgid "Stop it before you start a new one."
+msgstr "新しい収録を開始する前に停止してください。"
+
+#: services/capture/src/main.rs
+msgid "Screen recording"
+msgstr "画面収録"
+
+#: services/capture/src/main.rs
+msgid "The screen can’t be recorded"
+msgstr "画面を収録できません"
+
+#: services/capture/src/main.rs
+msgid "The recording was stopped"
+msgstr "収録が停止しました"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be saved"
+msgstr "収録を保存できませんでした"
+
+#: services/capture/src/main.rs
+msgid "Recording Paused"
+msgstr "収録を一時停止中"
+
+#: services/capture/src/main.rs
+msgid "A program sees what is on the screen"
+msgstr "プログラムが画面の内容を見ています"
+
+#: services/capture/src/main.rs
+msgid "Choose a Folder for Screenshots and Recordings"
+msgstr "スクリーンショットと収録の保存先フォルダーを選択"
+
+#: services/capture/src/main.rs
+msgid "“{name}” contains everything up to the interruption."
+msgstr "「{name}」には、中断されるまでのすべてが含まれています。"
+
+#: services/capture/src/main.rs
+msgid "Screen recording recovered"
+msgstr "画面収録を復旧しました"
+
+#: services/capture/src/main.rs
+msgid "Saving screen recording"
+msgstr "画面収録を保存中"
+
+#: services/capture/src/names.rs
+msgid "{what} {date} at {time}"
+msgstr "{what} {date} {time}"
+
+#: services/capture/src/picture.rs
+msgid "The screen is locked"
+msgstr "画面がロックされています"
+
+#: services/capture/src/picture.rs
+msgid "The window is no longer open"
+msgstr "ウィンドウはもう開いていません"
+
+#: services/capture/src/picture.rs
+msgid "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+msgstr "byo-captureには画面の取り込みが許可されていません。プロファイル「screen」が必要です。"
+
+#: services/capture/src/picture.rs
+#: services/capture/src/record.rs
+msgid "The screen couldn’t be captured: {error}"
+msgstr "画面を取り込めませんでした：{error}"
+
+#: services/capture/src/picture.rs
+msgid "The screen couldn’t be captured: invalid response"
+msgstr "画面を取り込めませんでした：正しくない応答です"
+
+#: services/capture/src/picture.rs
+msgid "the image is incomplete"
+msgstr "画像が不完全です"
+
+#: services/capture/src/record.rs
+#: services/capture/src/videos.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "「{folder}」に書き込めません：{error}"
+
+#: services/capture/src/record.rs
+msgid "The recording ended early. {error}"
+msgstr "録画が途中で終了しました。{error}"
+
+#: services/capture/src/record.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "音声は録音されていません。{why}"
+
+#: services/capture/src/record.rs
+msgid "Computer audio isn’t being recorded."
+msgstr "コンピューターの音声は収録されていません。"
+
+#: services/capture/src/record.rs
+msgid "The microphone isn’t being recorded."
+msgstr "マイクの音声は収録されていません。"
+
+#: services/capture/src/sound.rs
+msgid "macOS asks only once whether the app that started this one, such as Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > Microphone."
+msgstr "macOSは、このアプリを起動したアプリ（「ターミナル」など）にマイクの使用を許可するかどうかを一度だけ確認します。「システム設定」＞「プライバシーとセキュリティ」＞「マイク」で変更できます。"
+
+#: services/capture/src/sound.rs
+msgid "No microphone found. Connect one and try again."
+msgstr "マイクが見つかりません。マイクを接続してから、もう一度試してください。"
+
+#: services/capture/src/sound.rs
+msgid "Computer audio"
+msgstr "コンピューターの音声"
+
+#: services/capture/src/sound.rs
+msgid "The microphone"
+msgstr "マイク"
+
+#: services/capture/src/sound.rs
+msgid "{what} is no longer available"
+msgstr "{what}はもう利用できません"
+
+#: services/capture/src/sound.rs
+msgid "{what} can’t be recorded. Sound may not be working on this computer."
+msgstr "{what}を収録できません。このコンピューターでサウンドが動作していない可能性があります。"
+
+#: services/capture/src/sound.rs
+msgid "This input device is no longer available"
+msgstr "この入力デバイスはもう利用できません"
+
+#: services/capture/src/sound.rs
+msgid "Recording computer audio requires PipeWire"
+msgstr "コンピューターの音声の収録にはPipeWireが必要です"
+
+#: services/capture/src/sound.rs
+msgid "This input device can’t be used: {error}"
+msgstr "この入力デバイスは使えません：{error}"
+
+#: services/capture/src/sound.rs
+msgid "The audio format {format} isn’t supported"
+msgstr "オーディオ形式{format}には対応していません"
+
+#: services/capture/src/sound.rs
+msgid "The microphone isn’t responding"
+msgstr "マイクが応答していません"
+
+#: services/capture/src/sound.rs
+msgid "Sound isn’t available because PipeWire isn’t running"
+msgstr "PipeWireが動作していないため、サウンドを利用できません"
+
+#: services/capture/src/sound.rs
+msgid "PipeWire couldn’t start recording: {error}"
+msgstr "PipeWireが収録を開始できませんでした：{error}"
+
+#~ msgid "Timer"
+#~ msgstr "タイマー"

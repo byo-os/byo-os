@@ -508,7 +508,7 @@ fn keys_and_pointer() {
     t.send("!activate 1 to-spelling");
     let out = t.send("!change 2 spell-add value=de_DE");
     has(&out, ".set set-text-spelling value=de_DE");
-    has(&out, "label=\"German (DE)\"");
+    has(&out, "label=\"German (Germany)\"");
     let out = t.send("!change 3 spelling checked=false");
     has(&out, ".set set-text-spelling value=off");
     has(&out, "-button spell-remove-0");
@@ -1569,7 +1569,7 @@ fn tabs_on_a_phone() {
 #[test]
 fn speech() {
     let mut t = Test::with_settings();
-    t.send("+speech speech:main voices='say:Anna=Anna – German (DE)'");
+    t.send("+speech speech:main voices='say:Anna=Anna – German (Germany)'");
     let out = t.send("!activate 0 to-speech");
     has(&out, ".look speech:main");
     has(&out, "auto=Automatic\\n-\\nsay:Anna=Anna");
@@ -1833,6 +1833,11 @@ fn the_system() {
     );
     has(&out, ".set set-region-locale value=und_PT");
     has(&out, ".set h:language language=en_US.UTF-8");
+    let out = t.send(
+        "!change 4 opt-region-language value=ja !change 5 opt-region-numbers value=\"1.234,5\"",
+    );
+    has(&out, ".set set-region-language value=ja");
+    has(&out, ".set set-region-numbers value=\"1.234,5\"");
 
     has(&t.send("!activate 2 to-printers"), "No printers found");
     let out = t.send(

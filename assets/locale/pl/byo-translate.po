@@ -1,0 +1,335 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "Historia"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "Zwroty"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Tłumaczenie"
+
+#: apps/translate/src/draw.rs
+msgctxt "button"
+msgid "Translate"
+msgstr "Przetłumacz"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "Zamień języki"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "Kopiuj tłumaczenie"
+
+#. Adds this to the favorites, or removes it
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "Ulubione"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "Usuń z historii"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "Wyczyść historię…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Ustawienia narzędzi pisania…"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Tłumacz"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "Tłumaczenia"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr "Pokaż"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (wykryty)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "Wykryj język"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "Tłumacz z"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "Tłumacz na"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "Wpisz tekst"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "Tłumaczenie"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Przestań czytać"
+
+#. A button that reads the text aloud
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "Przeczytaj na głos"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Usuń z ulubionych"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Dodaj do ulubionych"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "Tłumaczenie…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "Aby tłumaczyć, wybierz dostawcę narzędzi pisania."
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "Tłumaczony tekst jest wysyłany do {who}."
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "Tego modelu nie ma na tym komputerze."
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "Otwórz Ustawienia…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "Tłumaczenie jest niedostępne."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "To nie jest plik."
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "Rozmiar przekracza 1 MB."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "To nie jest zwykły tekst."
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "Nie można otworzyć „{name}”: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "Wyczyścić historię?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "Ulubione zostaną zachowane."
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "Wyczyść historię"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "Wszystkie pliki"
+
+#: apps/translate/src/words.rs
+msgctxt "phrases"
+msgid "Basics"
+msgstr "Podstawowe zwroty"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "Dzień dobry."
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "Do widzenia."
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "Proszę."
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "Bardzo dziękuję."
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "Przepraszam."
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "Przykro mi."
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "Nie rozumiem."
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "Czy ktoś tu mówi po polsku?"
+
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "Czy można powtórzyć to wolniej po polsku?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "W drodze"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "Gdzie jest dworzec kolejowy?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "Jak dojechać na lotnisko?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "Poproszę bilet do centrum miasta."
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "Kiedy odjeżdża następny autobus?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "Proszę mnie zawieźć pod ten adres."
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "Nie wiem, gdzie jestem. Czy mogę prosić o pomoc?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "Jedzenie i picie"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "Poproszę stolik dla dwóch osób."
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "Czy mogę prosić o menu?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "Mam alergię na orzechy."
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "Nie jem mięsa."
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "Poproszę szklankę wody."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "Poproszę rachunek."
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "Zakupy"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "Ile to kosztuje?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "Czy mogę zapłacić kartą?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "Czy jest to w większym rozmiarze?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "Dziękuję, tylko się rozglądam."
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "Nocleg"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "Mam rezerwację."
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "Czy jest wolny pokój na dzisiejszą noc?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "O której jest śniadanie?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Jakie jest hasło do Wi-Fi?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "Nagłe wypadki"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "Pomocy!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "Proszę wezwać karetkę."
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "Potrzebuję lekarza."
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "Gdzie jest najbliższa apteka?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "Ukradziono mi torbę."
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "Proszę wezwać policję."
+
+#~ msgid "Basics"
+#~ msgstr "Podstawy"

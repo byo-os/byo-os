@@ -1,0 +1,720 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "Nowy projekt"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "Otwórz projekt…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "Zachowaj projekt"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "Zachowaj projekt jako…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "Dodaj wideo lub dźwięk…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "Eksportuj tylko dźwięk…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "Udostępnij ostatni eksport…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "Podziel w miejscu głowicy"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "Przytnij początek do głowicy"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "Przytnij koniec do głowicy"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "Klip"
+
+#. The verb: cut off the edges of a picture
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "Przytnij"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "Odwróć w poziomie"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "Odwróć w pionie"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "Znajdź brakujący plik…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "Dodaj dźwięk…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "Usuń dodany dźwięk"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "Oryginalny dźwięk"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Odtwarzanie"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "Odtwarzaj lub wstrzymaj"
+
+#. Plays the video backwards
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "Przewiń do tyłu"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "Przewiń do przodu"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "Poprzednia klatka"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "Następna klatka"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "Poprzednie cięcie"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "Następne cięcie"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "Idź na początek"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "Idź na koniec"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "Pokaż szczegóły"
+
+#. Any proportions when cropping
+#: apps/video-editor/src/draw.rs
+msgctxt "crop"
+msgid "Free"
+msgstr "Dowolne"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Oryginalny"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9 (panorama)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16 (pionowo)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1 (kwadrat)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "Edytor wideo"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "Eksportuj"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "Dodaj wideo lub dźwięk"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "Usuń klip"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "Plik mógł zostać przeniesiony, usunięty lub mieć zmienioną nazwę albo nie można go odczytać."
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "Podgląd niedostępny"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "Być może nadal możesz go wyeksportować."
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "Tylko dźwięk"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "W tym miejscu obraz jest czarny."
+
+#. Lets someone choose a file that can’t be found any more
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "Znajdź…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "Otwieranie…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "Brak filmów"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "Upuść tu wideo"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "Tnij, łącz i przycinaj wideo oraz konwertuj je do innych formatów. Oryginalne pliki nie są zmieniane."
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "Dodaj wideo…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} pikseli"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "Proporcje"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "Zastosuj do wszystkich klipów"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} kl./s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "Zmień przycięcie…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "Przytnij…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "Dźwięk klipu"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "Głośność"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "Głośność powyżej 100% słychać tylko w wyeksportowanym pliku."
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "Ścieżka dźwiękowa"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "Pojawianie"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "Zanikanie"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Normal"
+msgstr "Normalna"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "Szybkość"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "Dźwięk projektu"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "Eksportuj dźwięk…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "Odczytywanie plików…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "Wyeksportowano „{name}” ({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "Eksportowanie „{name}”"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "Zachować ten projekt?"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "Jeśli nie zachowasz projektu, Twoje zmiany zostaną utracone. Oryginalne wideo nie są zmieniane."
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "Około {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "Niektóre klipy są w HDR, którego ta wersja ffmpeg nie konwertuje dobrze (brak zscale). Kolory będą bledsze."
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "Mniej opcji"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "Więcej opcji"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "Przepływność dźwięku"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "Format"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr "Oryginalny"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "Rozdzielczość"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
+msgstr "Oryginalna"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "Liczba klatek na sekundę"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "Kodek"
+
+#. What the exported video should have: a certain quality or a certain file size
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "Cel"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "Jakość"
+
+#. How good the exported video looks
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "Rozmiar pliku"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "Używaj kodowania sprzętowego, jeśli jest dostępne"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "Znacznie szybciej, ale plik jest nieco większy."
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM używa dźwięku Opus."
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "Wysoka jakość, prawie bez widocznych strat"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "Internet, odtwarzanie wszędzie"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "Najmniejszy rozmiar pliku"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "Animowany GIF, bez dźwięku"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "Bez kodowania, szybko i bezstratnie"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264 (największa zgodność)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC (około połowy rozmiaru)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1 (jeszcze mniejszy, ale wolny)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime (MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska (MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC (bezstratny)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV (bezstratny)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "Jak oryginał"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "Nie ma nic do wyeksportowania."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "Łączenie klipów z różnych plików wymaga kodowania."
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "Klipy używają różnych ścieżek dźwiękowych."
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "Przycinanie, obracanie, zanikanie oraz zmiany prędkości lub głośności wymagają kodowania."
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "Dodany dźwięk wymaga kodowania."
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "Ten projekt nie ma obrazu. Wybierz „Tylko dźwięk”."
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "Tego formatu nie można dokładnie ciąć bez kodowania."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "Łączenie klipów z obróconego wideo wymaga kodowania."
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "Nadal trwa sprawdzanie, gdzie można ciąć to wideo."
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "Wszystkie cięcia są dokładne."
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "Wideo zacznie się {much} s {way, select, earlier {wcześniej} other {później}}: {there} zamiast {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "Jeden klip zacznie się {much} s {way, select, earlier {wcześniej} other {później}}: {there} zamiast {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will not start where you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will not start where you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "{count} klip nie zacznie się w miejscu cięcia. Pierwszy zacznie się {much} s {way, select, earlier {wcześniej} other {później}}: {there} zamiast {wanted}."
+msgstr[1] "{count} klipy nie zaczną się w miejscu cięcia. Pierwszy zacznie się {much} s {way, select, earlier {wcześniej} other {później}}: {there} zamiast {wanted}."
+msgstr[2] "{count} klipów nie zacznie się w miejscu cięcia. Pierwszy zacznie się {much} s {way, select, earlier {wcześniej} other {później}}: {there} zamiast {wanted}."
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "Dokładne cięcia wymagają kodowania."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "Łączenie kilku klipów wymaga kodowania."
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "Zanikanie oraz zmiany prędkości lub głośności wymagają kodowania."
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "Dźwięk projektu różni się od dźwięku pliku."
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "Ten klip nie ma dźwięku."
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "Żaden format dźwięku nie obsługuje {codec}."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "„{name}” już nie istnieje."
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "Możesz wyeksportować naraz najwyżej {most} klipów. Wyeksportuj projekt w częściach, a potem je połącz."
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "Nazwa tego folderu zawiera nieobsługiwane znaki."
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "Żaden format pliku nie obsługuje tego dźwięku."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "Ten projekt nie ma dźwięku."
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "Ta wersja ffmpeg nie zawiera „{encoder}”."
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{size} MB to za mało na wideo o długości {length}."
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "Ten plik jest używany w projekcie. Wybierz inną nazwę."
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "Ta wersja ffmpeg nie potrafi kodować wideo {codec}."
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "Nie ma odpowiedniego kodera."
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "Nie można zapisać pliku: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "Nie udało się zachować projektu: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "Nie udało się otworzyć „{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "Nie udało się dodać „{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "Nie powiodło się też z {count} innym plikiem."
+msgstr[1] "Nie powiodło się też z {count} innymi plikami."
+msgstr[2] "Nie powiodło się też z {count} innymi plikami."
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "Wideo"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "Wideo i dźwięk"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "Wszystkie pliki"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "Otwórz projekt"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "Projekty"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "Dodaj dźwięk"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "Dźwięk"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name} (edytowany)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "Znajdź „{name}”"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "Sprawdzanie ffmpeg…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "Wyeksportowano „{name}”"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Nie udało się wyeksportować „{name}”. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "Eksport nie powiódł się"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "Nie udało się otworzyć innej aplikacji: {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "Ten plik nie zawiera wideo ani dźwięku."
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "Czas trwania jest nieznany. Plik może być niekompletny lub nadal nagrywany."
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "Ścieżka {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "Ten projekt utworzono w nowszej wersji Edytora wideo."
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "To nie jest projekt Edytora wideo."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpeg nie jest zainstalowany"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "Zainstaluj wersję z Homebrew: brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "Niektóre dystrybucje Linuksa to pomijają. Zawierają to wersje z RPM Fusion (Fedora) i Packman (openSUSE)."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpeg jest zainstalowany, ale nie działa. Spróbuj zainstalować go ponownie."
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "Nie udało się uruchomić ffmpeg: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "Nie można znaleźć pliku."
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "Odczytywanie pliku trwało zbyt długo."
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "Dysk jest pełny."
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "Nie masz uprawnień do odczytu lub zapisu jednego z plików."
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "Ta wersja ffmpeg tego nie obsługuje."
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "Jeden z plików jest uszkodzony lub niekompletny."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg zgłosił: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg zakończył się niepowodzeniem bez komunikatu o błędzie."
+
+#~ msgid "Free"
+#~ msgstr "Wolne"
+
+#~ msgid "Original"
+#~ msgstr "Oryginał"
+
+#~ msgid "Normal"
+#~ msgstr "Normalny"
+
+#~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+#~ msgstr[0] "{count} klip zacznie się wcześniej, niż go przycięto. Pierwszy zaczyna się {much} s {way, select, earlier {wcześniej} other {później}}: {there} zamiast {wanted}."
+#~ msgstr[1] "{count} klipy zaczną się wcześniej, niż je przycięto. Pierwszy zaczyna się {much} s {way, select, earlier {wcześniej} other {później}}: {there} zamiast {wanted}."
+#~ msgstr[2] "{count} klipów zacznie się wcześniej, niż je przycięto. Pierwszy zaczyna się {much} s {way, select, earlier {wcześniej} other {później}}: {there} zamiast {wanted}."

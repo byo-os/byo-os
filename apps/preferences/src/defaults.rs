@@ -7,6 +7,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
+use byo_kit::{tr, tr_later, tr_now};
 
 use crate::parts::{app_icon, button, card, row, select_with_icons};
 
@@ -38,7 +39,7 @@ const COUNT: usize = 10;
 static KINDS: [Kind; COUNT] = [
     kind(
         "web",
-        "Web browser",
+        tr_later!("Web browser"),
         "x-scheme-handler/https",
         &[
             "x-scheme-handler/http",
@@ -46,20 +47,25 @@ static KINDS: [Kind; COUNT] = [
             "application/xhtml+xml",
         ],
     ),
-    kind("mail", "Email", "x-scheme-handler/mailto", &[]),
+    kind("mail", tr_later!("Email"), "x-scheme-handler/mailto", &[]),
     kind(
         "calendar",
-        "Calendar",
+        tr_later!("Calendar"),
         "text/calendar",
         &["x-scheme-handler/webcal"],
     ),
-    kind("pictures", "Images", "image/png", &["image/"]),
-    kind("music", "Music", "audio/mpeg", &["audio/"]),
-    kind("videos", "Videos", "video/mp4", &["video/"]),
-    kind("documents", "PDF documents", "application/pdf", &[]),
+    kind("pictures", tr_later!("Images"), "image/png", &["image/"]),
+    kind("music", tr_later!("Music"), "audio/mpeg", &["audio/"]),
+    kind("videos", tr_later!("Videos"), "video/mp4", &["video/"]),
+    kind(
+        "documents",
+        tr_later!("PDF documents"),
+        "application/pdf",
+        &[],
+    ),
     kind(
         "text",
-        "Text files",
+        tr_later!("Text files"),
         "text/plain",
         &[
             "text/markdown",
@@ -72,10 +78,10 @@ static KINDS: [Kind; COUNT] = [
             "application/yaml",
         ],
     ),
-    kind("folders", "Folders", "inode/directory", &[]),
+    kind("folders", tr_later!("Folders"), "inode/directory", &[]),
     kind(
         "archives",
-        "Archives",
+        tr_later!("Archives"),
         "application/zip",
         &[
             "application/x-7z-compressed",
@@ -290,31 +296,37 @@ impl Defaults {
         if all.is_empty() {
             return;
         }
-        card("app-defaults", "Default app for", page, |page| {
+        card("app-defaults", tr!("Default app for"), page, |page| {
             for (i, kind, is_default) in all {
                 let note = self.trouble(i);
                 let id = format!("app-default-{}", kind.name);
-                row(&format!("{id}-r"), kind.label, note, page, |page| {
-                    if is_default {
-                        return page.text(&id, "Default", "text-sm text-fg-muted");
-                    }
-                    let id = format!("make-default-{}--{app}", kind.name);
-                    button(&id, "Set as Default", "default", page);
-                });
+                row(
+                    &format!("{id}-r"),
+                    tr_now!(kind.label),
+                    note,
+                    page,
+                    |page| {
+                        if is_default {
+                            return page.text(&id, tr!("Default"), "text-sm text-fg-muted");
+                        }
+                        let id = format!("make-default-{}--{app}", kind.name);
+                        button(&id, tr!("Set as Default"), "default", page);
+                    },
+                );
             }
         });
     }
 
     fn trouble(&self, i: usize) -> &'static str {
         match self.failed[i] {
-            true => "The default app couldn’t be changed",
+            true => tr!("The default app couldn’t be changed"),
             false => "",
         }
     }
 
     pub fn draw(&self, page: &mut Page) {
         if self.opener.is_none() {
-            let text = "Apps can’t be listed because byo-apps isn’t running";
+            let text = tr!("Apps can’t be listed because byo-apps isn’t running");
             return page.text("nobody", text, "text-sm text-fg-muted");
         }
         let known = KINDS.iter().enumerate().filter_map(|(i, kind)| {
@@ -330,15 +342,22 @@ impl Defaults {
                 let first = apps[0].0;
                 let id = format!("default-{}", kind.name);
                 let note = self.trouble(i);
-                row(&format!("{id}-r"), kind.label, note, page, |page| {
-                    let options = apps
-                        .iter()
-                        .map(|(id, name)| format!("{id}={}", one_line(name)));
-                    let options: Vec<_> = options.collect();
-                    let icons: Vec<_> = apps.iter().map(|(id, _)| app_icon(local(id))).collect();
-                    let (options, icons) = (options.join("\n"), icons.join("\n"));
-                    select_with_icons(&id, &options, &icons, first, page);
-                });
+                row(
+                    &format!("{id}-r"),
+                    tr_now!(kind.label),
+                    note,
+                    page,
+                    |page| {
+                        let options = apps
+                            .iter()
+                            .map(|(id, name)| format!("{id}={}", one_line(name)));
+                        let options: Vec<_> = options.collect();
+                        let icons: Vec<_> =
+                            apps.iter().map(|(id, _)| app_icon(local(id))).collect();
+                        let (options, icons) = (options.join("\n"), icons.join("\n"));
+                        select_with_icons(&id, &options, &icons, first, page);
+                    },
+                );
             }
         });
     }

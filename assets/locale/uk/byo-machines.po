@@ -1,0 +1,747 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "Диск «{name}» відсутній."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "Не вдалося відкрити диск «{name}»: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "«{name}» не є образом диска у форматі QCOW2."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "Диск «{name}» залежить від іншого файлу, що не підтримується."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "Невідомий формат диска"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "Кілька знімків стану мають цю назву. Запустіть машину, щоб видалити один із них."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "Цей образ залежить від файлів в інших папках, що не підтримується."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "Образи у форматі «{format}» не підтримуються."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "Причини не вказано."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "Образи оптичних дисків"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "Образи дисків"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "Нова машина…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "Перемістити у Смітник…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "Машина"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "Запустити"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "Вимкнути"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "Перезапустити…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "Примусово зупинити…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "Вибрати образ оптичного диска…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "Вийняти образ оптичного диска"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "Зробити знімок стану…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Надіслати Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "Показати параметри машини"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "Віртуальні машини"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "Показати екран"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "Параметри машини"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "Нова машина"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "Пошук машин…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "Машину не вибрано"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "Немає машин"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "Створіть машину або перетягніть сюди образ диска."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "Запуск…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "Не вдалося відкрити цю машину"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "Натисніть {keys}, щоб вивільнити клавіатуру"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "Виберіть екран, щоб користуватися машиною"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} МБ"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} ГБ"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "ГБ"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "Процесор цієї машини іншого типу, ніж у цього комп’ютера, тому вона працюватиме повільно."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "Ця машина працюватиме повільно. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "Установіть QEMU для {arch}, щоб запустити цю машину."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "Зміни почнуть діяти після наступного запуску."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "Вибирає пристрої, для яких система має драйвери"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "Система"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "Обладнання"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "Архітектура"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "Процесори"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "Установлені системи зазвичай запускаються лише з тим, з яким їх установлено."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "Мікропрограма"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "Чіткіше на дисплеях високої роздільності, але повільніше"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "Повна роздільність"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, використано {used}"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "Збільшити…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "Образ оптичного диска"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "Вийняти"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "Запускати з образу оптичного диска"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "Знімки стану містять диск, але не те, що відкрито в пам’яті."
+
+#. Saved states of a virtual machine; not photos
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "Знімки стану"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "Відновити…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "Порт на цьому комп’ютері, потім порт у машині. Ними може користуватися лише цей комп’ютер."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "Переспрямовані порти"
+
+#. What a virtual machine shares with this computer: the clipboard and a folder
+#: apps/machines/src/draw.rs
+msgctxt "machine"
+msgid "Sharing"
+msgstr "Спільний доступ"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "Потребує «spice-vdagent» у машині"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "Ця версія QEMU цього не підтримує."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "Спільний буфер обміну"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "Спільна папка"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "Дозволити зміни"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "Виконайте це в машині, щоб відкрити її в «/mnt»: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "Команда"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "Образ оптичного диска"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "Образ диска"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "Порожній диск"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "Установлює систему з файлу ISO."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "Копіює диск, на якому вже є система. Оригінал залишається без змін."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "Створює машину без системи."
+
+#: apps/machines/src/draw.rs
+msgctxt "disc"
+msgid "Image"
+msgstr "Образ"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "Займає місце на цьому комп’ютері лише в міру використання"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "Розмір диска"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 потребує TPM, якого ці машини не мають."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "Нова віртуальна машина"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "Створення «{name}»…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "Зробити знімок стану"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "Згодом ви зможете відновити диск до цього стану. Найкраще спершу вимкнути машину."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "Відновити «{name}»?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "На диску «{name}» усе стане таким, яким було тоді. Пізніші зміни буде втрачено."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "Відновити"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "Видалити знімок стану «{name}»?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "Сама машина «{name}» залишиться без змін. Цю дію не можна відмінити."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "Збільшення диска"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "Введіть новий розмір у ГБ. Згодом його не можна буде зменшити. Система в машині має сама збільшити свої розділи."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "Розмір у ГБ"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "Збільшити"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "Примусово зупинити «{name}»?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "Це те саме, що витягнути штепсель із розетки. Незбережену роботу буде втрачено."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "Примусово зупинити"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "Перезапустити «{name}» без вимкнення?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "Незбережену роботу буде втрачено."
+
+#: apps/machines/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Перезавантажити"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "Перемістити «{name}» у Смітник?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "Разом із диском і всіма знімками стану."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "Залишити «{name}» працювати?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "Залишити {count} машину працювати?"
+msgstr[1] "Залишити {count} машини працювати?"
+msgstr[2] "Залишити {count} машин працювати?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "Машини, які продовжать працювати, будуть тут, коли ви знову відкриєте «Віртуальні машини»."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Більше не запитувати"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "Залишити працювати"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "Не вдалося перемістити «{name}» у Смітник: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "Не вдалося створити папку: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "Уже працює."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "Не вдалося налаштувати мікропрограму: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "Не вдалося запустити QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU не відповідає."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "Не вдалося з’єднатися з QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "Порт {port} на цьому комп’ютері вже використовується."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "Диск використовується іншою програмою."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "Недостатньо вільної пам’яті."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "Не вдалося зробити знімок стану: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "Не вдалося відновити знімок стану: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "Не вдалося видалити знімок стану: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "Не вдалося збільшити диск: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel або AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "«{key}» у «{file}» має неприпустиме значення. Можливі значення: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "«{key}» у «{file}» має бути назвою файлу в тій самій папці."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "«{key}» у «{file}» має бути списком, наприклад {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "Не вдалося прочитати «{file}»: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "Не вдалося зберегти «{file}»: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "«{key}» у «{file}» має бути текстом."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "«{key}» у «{file}» має бути true або false."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "«{key}» у «{file}» має бути числом від {least} до {most}."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "«{key}» у «{file}» має бути повним шляхом."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "Файл «{file}» неприпустимий: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "Машина"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "Неможливо відкрити"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "Вимкнення…"
+
+#. The state of a virtual machine
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "Виконується"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "«{name}» ще не вимкнено. Якщо машина не відповідає, виберіть Машина > Примусово зупинити."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "Деякі машини ще не вимкнено."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Не вдалося запустити «{name}»: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "«{name}» неочікувано зупинено: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "«{name}»: не вдалося змінити знімки стану: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "«{name}»: не вдалося вставити образ оптичного диска: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "«{name}»: не вдалося вийняти образ оптичного диска: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "«{name}»: не вдалося призупинити: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "«{name}»: не вдалося вимкнути: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "Установіть QEMU, щоб створити машину."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "Створення віртуальної машини"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "Не вдалося створити машину: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "«{name}» не є образом диска."
+
+#. The name of a saved state of a virtual machine; not a photo
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "Знімок стану"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "Новий розмір має бути більшим за поточний."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "Вибір образу оптичного диска"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "Вибір спільної папки"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "Кожен порт цього комп’ютера можна використати лише один раз."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "«{text}» — неприпустиме значення. Вводьте порти у вигляді «2222:22» або «5353:53/udp»."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "Не вдалося показати папку: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "Ця версія QEMU не підтримує апаратної віртуалізації."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "«{path}» не можна використати через назву."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "Мікропрограму UEFI для цієї архітектури не встановлено."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "Образ оптичного диска «{name}» відсутній. Вийміть його або виберіть інший."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "Спільна папка «{path}» відсутня."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "Папка машин"
+
+#: apps/machines/src/settings.rs
+msgid "Default folder for new machines"
+msgstr "Типова папка для нових машин"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "Закриття вікна із запущеними машинами"
+
+#. An option in the settings: ask each time
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "Запитувати"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "Вони продовжують працювати"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "Вони вимикаються"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "Надсилати ⌘ машинам як"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Клавіша Command або Windows"
+
+#. The key Ctrl on a keyboard
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "«{path}» можуть відкривати інші люди"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Цей Mac не підтримує апаратної віртуалізації."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "У вас немає дозволу користуватися KVM. Додайте свій обліковий запис до групи «kvm» і ввійдіть у систему знову."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM недоступна. Можливо, апаратну віртуалізацію вимкнено в параметрах мікропрограми цього комп’ютера."
+
+#~ msgid "Restart"
+#~ msgstr "Перезапустити"
+
+#~ msgid "Sharing"
+#~ msgstr "Поширення"
+
+#~ msgid "Image"
+#~ msgstr "Зображення"
+
+#~ msgid "Choose Image"
+#~ msgstr "Вибір образу"
+
+#~ msgid "Usual folder"
+#~ msgstr "Типова папка"

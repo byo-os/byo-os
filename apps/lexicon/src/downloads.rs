@@ -9,6 +9,7 @@ use byo_kit::dictionary::Installed;
 use byo_kit::form;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
+use byo_kit::{tr, trc};
 
 /// The one to start with
 const FIRST: &str = "wordnet-en";
@@ -207,19 +208,25 @@ impl Downloads {
             shown.extend(others);
         }
         shown.retain(|i| !is_there(i));
-        form::card("downloads", "Available", page, |page| {
+        form::card("downloads", trc!("downloads", "Available"), page, |page| {
             for i in shown {
                 self.draw_row(i, page);
             }
             let label = match self.shows_all {
-                true => "Show Fewer",
-                false => "Show All",
+                true => tr!("Show Fewer"),
+                false => tr!("Show All"),
             };
-            form::row("downloads-manage", "Other downloads", "", page, |page| {
-                let props = [val("label", "Manage Components…")];
-                page.put("button", "do-show-components", &props);
-            });
-            form::row("downloads-more", "More languages", "", page, |page| {
+            form::row(
+                "downloads-manage",
+                tr!("Other downloads"),
+                "",
+                page,
+                |page| {
+                    let props = [val("label", tr!("Manage Components…"))];
+                    page.put("button", "do-show-components", &props);
+                },
+            );
+            form::row("downloads-more", tr!("More languages"), "", page, |page| {
                 let props = [val("label", label), val("variant", "ghost")];
                 page.put("button", "downloads-show", &props);
             });

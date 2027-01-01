@@ -10,6 +10,7 @@ use byo_peers::Error;
 
 use crate::ask;
 use crate::computers::Computer;
+use byo_kit::tr;
 
 /// Where people often put programs that a shell without a terminal doesn't find
 const PATHS: &str = "$PATH:$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/bin:/opt/byo-os/bin";
@@ -240,28 +241,32 @@ impl Why {
     /// For people. `name` is what they call the computer.
     pub fn text(&self, name: &str, is_vnc: bool) -> String {
         match self {
-            Self::NoSsh => "OpenSSH isn’t installed on this computer".into(),
-            Self::NoHost => format!(
-                "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+            Self::NoSsh => tr!("OpenSSH isn’t installed on this computer").into(),
+            Self::NoHost => tr!(
+                "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC.",
+                name
             ),
-            Self::Unknown => format!("Can’t find “{name}”. Check the address."),
-            Self::Refused if is_vnc => format!(
-                "“{name}” refused the connection. Make sure screen sharing is turned on there."
+            Self::Unknown => tr!("Can’t find “{name}”. Check the address.", name),
+            Self::Refused if is_vnc => tr!(
+                "“{name}” refused the connection. Make sure screen sharing is turned on there.",
+                name
             ),
-            Self::Refused => format!(
-                "“{name}” refused the connection. Make sure an SSH server is running there."
+            Self::Refused => tr!(
+                "“{name}” refused the connection. Make sure an SSH server is running there.",
+                name
             ),
-            Self::Silent => format!("“{name}” isn’t responding"),
-            Self::Unreachable => format!("“{name}” can’t be reached from this network"),
-            Self::OtherKey => format!(
+            Self::Silent => tr!("“{name}” isn’t responding", name),
+            Self::Unreachable => tr!("“{name}” can’t be reached from this network", name),
+            Self::OtherKey => tr!(
                 "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer \
-                 was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+                 was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts.",
+                name
             ),
-            Self::NotTrusted => format!("The identity of “{name}” wasn’t confirmed"),
-            Self::Rejected => format!("“{name}” rejected the user name, password or key"),
+            Self::NotTrusted => tr!("The identity of “{name}” wasn’t confirmed", name),
+            Self::Rejected => tr!("“{name}” rejected the user name, password or key", name),
             Self::Vnc(why) | Self::Said(why, _) => why.clone(),
             Self::Linked(e) => e.text(name),
-            Self::Other => format!("Can’t connect to “{name}”"),
+            Self::Other => tr!("Can’t connect to “{name}”", name),
         }
     }
 }

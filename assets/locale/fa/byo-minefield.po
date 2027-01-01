@@ -1,0 +1,147 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "مبتدی"
+
+#. How difficult a game is, between Beginner and Expert
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "متوسط"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "حرفه‌ای"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "بازی"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "بازی جدید"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "علامت سؤال"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "بهترین زمان‌ها…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "روش بازی"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover"
+msgstr "باز کردن"
+
+#. What a button does: put a flag on a cell
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Flag"
+msgstr "پرچم گذاشتن"
+
+#. What a button does: start a new game. It has to be short.
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "New"
+msgstr "جدید"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "میدان مین"
+
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Level"
+msgstr "سطح دشواری"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "بهترین زمان‌ها"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "زمین سفارشی"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count} ثانیه. نام خود را وارد کنید."
+msgstr[1] "{level}: {count} ثانیه. نام خود را وارد کنید."
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "بهترین زمان جدید"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "ناشناس"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "ارتفاع"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "پهنا"
+
+#. How many mines there are in the game
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "مین‌ها"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} ثانیه"
+msgstr[1] "{count} ثانیه"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "همهٔ خانه‌های بدون مین را باز کنید. عدد نشان می‌دهد در هشت خانهٔ پیرامون آن چند مین هست. خانهٔ اول همیشه امن است."
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "برای باز کردن خانه، آن را بزنید. برای پرچم گذاشتن روی خانه‌ای که فکر می‌کنید مین دارد راست‌کلیک کنید، و برای علامت سؤال یا هیچ‌چیز دوباره راست‌کلیک کنید. با صفحهٔ لمسی، Ctrl یا ⌘ را نگه دارید و کلیک کنید."
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "اگر به تعداد یک عدد پیرامون آن پرچم باشد، برای باز کردن همهٔ خانه‌های دیگر پیرامونش، هر دو دکمهٔ موشی را روی آن بزنید، یا کلیک وسط، کلیک با Shift یا دوبار کلیک کنید. اگر پرچمی اشتباه باشد، می‌بازید."
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "در صفحهٔ لمسی، برای باز کردن خانه آن را بزنید، برای باز کردن خانه‌های پیرامون عدد آن عدد را بزنید، و برای پرچم گذاشتن، خانه را نگه دارید."
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "شمارندهٔ چپ نشان می‌دهد چند مین هنوز پرچم ندارند و شمارندهٔ راست ثانیه‌های گذشته را نشان می‌دهد. برای شروع بازی جدید، چهره را بزنید."
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "صفحه‌کلید: برای حرکت از کلیدهای جهت‌نما استفاده کنید. برای باز کردن خانه یا همهٔ خانه‌های پیرامون عدد، فاصله یا Enter، برای پرچم گذاشتن F، و برای شروع بازی جدید F2 را بزنید."
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "علامت سؤال"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "برای خانه‌هایی که دربارهٔ آن‌ها مطمئن نیستید"
+
+#~ msgid "Level"
+#~ msgstr "سطح"

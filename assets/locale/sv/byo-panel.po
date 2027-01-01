@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Hela dagen"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Händelse"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Inga händelser"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Öppna Kalender"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} tim"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} tim {minutes} min"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time} tills fulladdat"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "Laddar"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Fulladdat"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Inkopplad, laddar inte"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "{time} återstår"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "Batteridrift"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "Ansluter till {name} …"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Stör ej"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "Visa alltid tangentbordet"
+
+#: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "Spelkontroll på skärmen"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Låg strömförbrukning"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Balanserat"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "Prestanda"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "En kamera används"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "”{name}” används"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Inga notiser"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Inget spelas"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Program"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Meny"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "Menyer för {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Mörkt läge"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Stör ej"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "Spelkontroll"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Rotera"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Liggande"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Skärmavbild"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Spela in"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Vila"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Starta om …"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Stäng av …"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Logga ut …"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "Om den här datorn"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Tvångsavsluta …"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "Lås skärmen"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "Vill du starta om datorn?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Alla appar stängs. Osparade ändringar går förlorade."
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Starta om"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "Vill du stänga av datorn?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Stäng av"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Vill du logga ut?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Logga ut"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "Installera {system} …"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "Alla filer och inställningar i den här sessionen går förlorade."
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Tvångsavsluta"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Om en app inte svarar markerar du den och väljer Tvångsavsluta."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (svarar inte)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Klart"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} av {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} av {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "pausad"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "väntar"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Inga uppgifter"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Öppna Aktivitetshanterare"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Spelas nu"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Uppgifter"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Arbetsytor"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Fönster"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Snabbinställningar"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "Liveaktiviteter"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Väder"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Urklipp"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Inmatningsmetod"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Öppna Väder"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Lägst {low}, högst {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Uppdaterades {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Visa alla fönster"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Visa appens fönster"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Visa skrivbordet"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Ny arbetsyta"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#~ msgid "Restart"
+#~ msgstr "Starta om"
+
+#~ msgid "Balanced"
+#~ msgstr "Balanserat"
+
+#~ msgid "Performance"
+#~ msgstr "Prestanda"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Lås skärmen"

@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Hele dag"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Activiteit"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Geen activiteiten"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Open Agenda"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} u"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} u {minutes} min"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time} tot vol"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "Laadt op"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Volledig opgeladen"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Aangesloten, laadt niet op"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "nog {time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "Op batterijstroom"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "Verbinden met {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Niet storen"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "Toon toetsenbord altijd"
+
+#: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "Schermcontroller"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Energiebesparing"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Gebalanceerd"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "Prestaties"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "Er is een camera in gebruik"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "‘{name}’ is in gebruik"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Geen meldingen"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Er speelt niets"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Programma"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Menu"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "Menu’s van {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Donkere modus"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Niet storen"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "Controller"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Roteer"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Liggend"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Schermafbeelding"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Neem op"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Sluimerstand"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Herstart…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Zet uit…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Log uit…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "Over deze computer"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Stop geforceerd…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "Vergrendel scherm"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "De computer herstarten?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Alle apps worden gesloten. Niet-bewaarde wijzigingen gaan verloren."
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Herstart"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "De computer uitzetten?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Zet uit"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Uitloggen?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Log uit"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "Installeer {system}…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "Alle bestanden en instellingen van deze sessie gaan verloren."
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Stop geforceerd"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Als een app niet reageert, selecteer je de app en kies je ‘Stop geforceerd’."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (reageert niet)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Gereed"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} van {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} van {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "gepauzeerd"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "wacht"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Geen taken"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Open Taakbeheer"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Speelt nu"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Taken"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Werkruimten"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Vensters"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Snelle instellingen"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "Live-activiteiten"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Weer"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Klembord"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Invoermethode"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Open Weer"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Min. {low}, max. {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Bijgewerkt: {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Toon alle vensters"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Toon vensters van deze app"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Toon bureaublad"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Nieuwe werkruimte"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#~ msgid "Restart"
+#~ msgstr "Herstart"
+
+#~ msgid "Balanced"
+#~ msgstr "Gebalanceerd"
+
+#~ msgid "Performance"
+#~ msgstr "Prestaties"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Vergrendel scherm"

@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. An effect that makes the colors stronger
+#: libs/cameras/src/effects.rs
+msgid "Vivid"
+msgstr ""
+
+#. An effect that makes the picture more yellow
+#: libs/cameras/src/effects.rs
+msgid "Warm"
+msgstr ""
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: libs/cameras/src/effects.rs
+msgid "Cool"
+msgstr ""
+
+#: libs/cameras/src/effects.rs
+msgid "Mono"
+msgstr ""
+
+#: libs/cameras/src/effects.rs
+msgid "Sepia"
+msgstr ""
+
+#: libs/cameras/src/source/avfoundation.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr ""
+
+#: libs/cameras/src/source/mod.rs
+msgid "This camera is no longer available."
+msgstr ""
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera isn’t responding."
+msgstr ""
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera is no longer available."
+msgstr ""
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager."
+msgstr ""
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” couldn’t be turned on."
+msgstr ""
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”."
+msgstr ""
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” is being used by another app."
+msgstr ""
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” couldn’t be turned on: {error}"
+msgstr ""
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” doesn’t have a supported format."
+msgstr ""

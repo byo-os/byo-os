@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "การติดตั้งถูกยกเลิก"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "ไม่ได้ติดตั้งแพ็กเกจเนื่องจากระบบไม่เชื่อถือลายเซ็นของแพ็กเกจ"
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "แพ็กเกจนี้ต้องให้คุณยอมรับใบอนุญาต ให้ติดตั้งในเทอร์มินัลแทน"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit แจ้งข้อผิดพลาดที่ไม่รู้จัก"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "ไม่ได้ติดตั้งแพ็กเกจเนื่องจากจะทำให้ “{name}” ถูกเอาออก"
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "กำลังอ่านแหล่งแพ็กเกจ"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "กำลังดาวน์โหลด"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "กำลังติดตั้ง"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "กำลังจัดการแพ็กเกจที่ต้องใช้ร่วมกัน"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "กำลังตรวจสอบลายเซ็น"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "กำลังรอให้การติดตั้งอื่นเสร็จ"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "กำลังรอรหัสผ่านของคุณ"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} แพ็กเกจ"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} แพ็กเกจ, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit ไม่ตอบสนอง: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit หยุดทำงานกะทันหัน"
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr "ไม่พบ “{name}” ในแหล่งแพ็กเกจของระบบ"
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "เชื่อมต่อกับ D-Bus ของระบบไม่ได้: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "แอป"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "รหัสผ่าน"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "ไม่พบ “{name}” ในแหล่งแพ็กเกจของระบบ รีเฟรชแหล่งแพ็กเกจแล้วลองอีกครั้ง"

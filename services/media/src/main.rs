@@ -21,6 +21,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
+use byo_kit::tr;
 use mpv::{Event, Mpv};
 use view::{Engine, Light, Maker, Settings, View};
 
@@ -109,6 +110,7 @@ impl<E: Engine> Media<E> {
     }
 
     fn start(&self) {
+        byo_kit::formats::observe(&self.out);
         self.out.batch(|em| {
             em.claim("media-view")?;
             em.observe_many(&["screen", "sound-link", "audio-device"])?;
@@ -304,7 +306,7 @@ fn options(state: &str) -> Vec<(&'static str, String)> {
         ("vo", "libmpv"),
         // With the GPU, if it can.
         ("hwdec", "auto-copy"),
-        ("audio-client-name", "Media"),
+        ("audio-client-name", tr!("Media")),
         ("audio-fallback-to-null", "yes"),
         ("keep-open", "yes"),
         ("idle", "yes"),
@@ -344,6 +346,11 @@ fn main() {
         let wait = media.tick();
         match inputs.recv_timeout(wait) {
             Ok(Input::Commands(commands)) => {
+                if byo_kit::formats::is_new(&commands) {
+                    let mut page = Page::new(());
+                    media.views.values_mut().for_each(|v| v.update(&mut page));
+                    page.send(&media.out);
+                }
                 commands.into_iter().for_each(|c| media.command(c));
             }
             Ok(Input::Player(number, event)) => media.player_event(number, event),

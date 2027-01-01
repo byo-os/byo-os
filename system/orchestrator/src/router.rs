@@ -28,6 +28,7 @@ use crate::permissions::{ASKER, Answered, App, Permissions, QUESTION};
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use crate::saved::Saved;
 use crate::state::{Author, Changes, Kind, ObjectTree, Props, Removed, Touch, apply_patch};
+use crate::texts::{TEXT, Texts, refers_to_any};
 use crate::view::View;
 
 /// How long a daemon may take to answer `?expand` before the app it holds up is
@@ -166,6 +167,8 @@ pub struct Router {
     devices: Devices,
     /// The newest `?expand` for each object. Answers to older ones are ignored.
     latest_expand: HashMap<QualifiedId, (ProcessId, u64)>,
+    /// What `$t(…)` stands for
+    texts: Texts,
     /// Incremented whenever claims change.
     claims_epoch: u64,
     /// Types that a daemon has just claimed, whose objects aren't expanded yet
@@ -230,6 +233,7 @@ impl Default for Router {
             pending_batches: Vec::new(),
             devices: Devices::default(),
             latest_expand: HashMap::new(),
+            texts: Texts::default(),
             claims_epoch: 0,
             claimed: Vec::new(),
             unclaimed: HashMap::new(),
@@ -442,6 +446,7 @@ impl Router {
                     body,
                 } => {
                     self.localize_references(from, &mut props, &HashSet::new());
+                    self.state.say(&mut props);
                     self.handle_response(from, &kind_name, seq, &props, &body);
                 }
                 _ => unreachable!(),
@@ -1105,9 +1110,29 @@ impl Router {
 
     /// Request the expansions a batch needs, or finish it if there are none.
     fn start_batch(&mut self, mut batch: PendingBatch, client: &str) {
-        for planned in self.plan_expansions(&batch, client) {
+        let all = self.plan_expansions(&batch, client);
+        let texts = all.iter().filter(|p| p.kind == TEXT);
+        let mut texts: HashSet<QualifiedId> = texts.map(|p| p.source.clone()).collect();
+        if !self.claims.contains_key(TEXT)
+            && let Some(from) = batch.from
+        {
+            let author = self.author(from, client);
+            texts.extend(batch.commands.iter().filter_map(|cmd| match cmd {
+                Command::Upsert { kind, id, .. } | Command::Patch { kind, id, .. }
+                    if kind == TEXT =>
+                {
+                    author.own_id(id)
+                }
+                _ => None,
+            }));
+        }
+        for planned in all {
             if planned.replaced {
                 self.tell_replaced(&planned.source);
+            }
+            if !texts.is_empty() && refers_to_any(&planned.props, &texts) {
+                batch.referring.push(planned.source);
+                continue;
             }
             self.request_expansion(&mut batch, planned, 0);
         }
@@ -1305,7 +1330,8 @@ impl Router {
         request.extend(inside.map(|id| Prop::val("in", id.as_str())));
         request.extend(device.map(|device| Prop::val("device", device)));
         request.extend(
-            map_to_props(&props)
+            self.state
+                .said(&props)
                 .into_iter()
                 .filter(|p| !matches!(p.key(), "kind" | "in" | "device")),
         );
@@ -1490,7 +1516,8 @@ impl Router {
         }
 
         // What a daemon draws around something of others can say what that is on. Nobody should see it as it was.
-        let again = self.on_another_device(&batch, &changes);
+        let mut again = self.on_another_device(&batch, &changes);
+        self.with_other_texts(&mut batch, &mut changes, &mut again);
         if batch.rounds < MOST_ROUNDS && !again.is_empty() {
             batch.rounds += 1;
             batch.changes = changes;
@@ -1552,6 +1579,39 @@ impl Router {
                 }
             }
         }
+    }
+
+    /// Add the objects to `again` whose daemons have to know that a text in their props is another one.
+    fn with_other_texts(
+        &mut self,
+        batch: &mut PendingBatch,
+        changes: &mut Changes,
+        again: &mut Vec<Planned>,
+    ) {
+        let mut ids = self.texts.update(&self.state, changes);
+        ids.extend(std::mem::take(&mut batch.referring));
+        ids.retain(|id| !again.iter().any(|p| p.source == *id));
+        let planned = |id: QualifiedId| {
+            let object = self.state.get(&id)?;
+            let kind = object.kind.as_type()?;
+            let daemon = *self.claims.get(kind)?;
+            // See `expand_existing`.
+            if object.owner == daemon && object.scope.is_none() {
+                return None;
+            }
+            Some(Planned {
+                daemon,
+                kind: kind.to_owned(),
+                props: object.props.clone(),
+                replaced: false,
+                inside: self.inside(&id, daemon, &HashMap::new()),
+                device: (self.devices).of_object(&self.state, &id, &HashMap::new()),
+                source: id,
+            })
+        };
+        let mut found: Vec<Planned> = ids.into_iter().filter_map(planned).collect();
+        found.sort_by_cached_key(|p| self.state.depth(&p.source));
+        again.append(&mut found);
     }
 
     /// The objects whose daemons were told that they are on another device than they are, after a batch. What such a daemon
@@ -1644,7 +1704,8 @@ impl Router {
 
     /// Route a command that refers to an object, rather than changing it.
     fn deliver(&mut self, from: ProcessId, client: &str, cmd: &Command) {
-        match cmd {
+        let cmd = self.state.said_in(cmd);
+        match &*cmd {
             Command::Request {
                 kind: RequestKind::Other(kind_name),
                 seq,
@@ -1672,10 +1733,13 @@ impl Router {
     }
 
     /// Tell everyone concerned about changes to the tree by `actor`.
-    fn publish(&mut self, changes: Changes, actor: Option<ProcessId>) {
+    fn publish(&mut self, mut changes: Changes, actor: Option<ProcessId>) {
         if changes.is_empty() {
             return;
         }
+        // Batches have done this already, and then there is nothing. It is for what happens without one, such as the end of
+        // the daemon that translates.
+        let with_others = self.texts.update(&self.state, &mut changes);
         // What is held back is in the tree already, so next to it one can't tell only a part of all that.
         let tops = match self.pending_batches.iter().any(|b| !b.changes.is_empty()) {
             true => self.state.tops(&changes),
@@ -1696,6 +1760,7 @@ impl Router {
         };
         all.push((changes, actor));
         self.publish_all(&all);
+        self.expand_existing(with_others.iter(), |_| true);
     }
 
     /// Tell everyone about batches that are in the tree, but wait for daemons that were asked again.
@@ -2158,8 +2223,10 @@ fn allocate(next: &mut u32) -> u32 {
 /// The images referred to in props.
 fn images_in(props: &Props) -> HashSet<u32> {
     let mut ids = HashSet::new();
-    for value in props.values() {
-        if let PropValue::Str(value) = value {
+    for (key, value) in props {
+        if let PropValue::Str(value) = value
+            && byo::vars::may_refer(key)
+        {
             byo::vars::replace(value, |var| {
                 if var.name == "img" {
                     let entries = byo::vars::parse_img_args(var.args).unwrap_or_default();

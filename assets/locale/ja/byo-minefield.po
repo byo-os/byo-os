@@ -1,0 +1,145 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "初級"
+
+#. How difficult a game is, between Beginner and Expert
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "中級"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "上級"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "ゲーム"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "新規ゲーム"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "疑問符"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "ベストタイム…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "遊び方"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover"
+msgstr "開く"
+
+#. What a button does: put a flag on a cell
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Flag"
+msgstr "旗"
+
+#. What a button does: start a new game. It has to be short.
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "New"
+msgstr "新規"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "マインフィールド"
+
+#: apps/minefield/src/draw.rs
+msgctxt "game"
+msgid "Level"
+msgstr "レベル"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "ベストタイム"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "カスタムフィールド"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}：{count}秒。名前を入力してください。"
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "ベストタイム更新"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "名無し"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "高さ"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "幅"
+
+#. How many mines there are in the game
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "地雷"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count}秒"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "地雷のないマスをすべて開けます。数字は、周囲の8マスにある地雷の数を示します。最初のマスは必ず安全です。"
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "マスを押すと開きます。地雷がありそうなマスを右クリックすると旗が立ち、もう一度右クリックすると疑問符、または何もない状態に変わります。トラックパッドでは、Ctrlキーか⌘キーを押しながらクリックします。"
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "数字の周囲に同じ数の旗が立っている場合、その数字をマウスの両ボタンで押すか、中クリック、Shiftクリック、またはダブルクリックすると、周囲の残りのマスがすべて開きます。旗が間違っていると負けになります。"
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "タッチスクリーンでは、マスを押すと開き、数字を押すと周囲のマスが開き、マスを長押しすると旗が立ちます。"
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "左のカウンターはまだ旗を立てていない地雷の数、右のカウンターは経過秒数を示します。顔を押すと新しいゲームが始まります。"
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "キーボード：矢印キーで移動します。スペースキーまたはEnterキーでマスまたは数字の周囲のマスをすべて開き、Fキーで旗を立て、F2キーで新しいゲームを始めます。"
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "疑問符"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "確信が持てないマスに使います"
+
+#~ msgid "Level"
+#~ msgstr "残量"

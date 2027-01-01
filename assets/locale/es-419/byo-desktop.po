@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "Acerca de esta imagen"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Imagen siguiente"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Conservar esta imagen"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "No volver a mostrar"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "Nueva ventana de Archivos"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Comprimir"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Copiar como ruta"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Mover elemento aquí"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Pilas"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Aumentar tamaño de los íconos"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Reducir tamaño de los íconos"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Tamaño predeterminado de los íconos"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Mostrar archivos ocultos"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Manual"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Fecha de modificación"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Fecha de última apertura"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Fecha en que se agregó"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Fecha de creación"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Etiquetas"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Aplicación"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Cambiar fondo de pantalla…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Inicio"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Mostrar página web"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Mostrar licencia"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "No se pueden abrir archivos porque byo-apps no se está ejecutando"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Las imágenes en línea no están disponibles"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "La imagen se guardó en tu carpeta de imágenes"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "No hay ninguna app instalada que pueda abrir este archivo"
