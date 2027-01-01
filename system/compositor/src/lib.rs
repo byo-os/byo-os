@@ -13,6 +13,11 @@ pub mod engine;
 mod events;
 mod font;
 mod frame;
+#[cfg(feature = "gpu")]
+mod gpu;
+#[cfg(not(feature = "gpu"))]
+#[path = "no_gpu.rs"]
+mod gpu;
 mod hdr;
 mod id_map;
 mod idle;
@@ -49,17 +54,15 @@ use std::f32::consts::FRAC_PI_6;
 
 use bevy::asset::AssetPlugin;
 use bevy::camera::CameraMainTextureUsages;
-use bevy::camera::Hdr;
-use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
-use bevy::light::GlobalAmbientLight;
-use bevy::pbr::ScreenSpaceTransmission;
-use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
-use bevy::render::render_resource::TextureUsages;
 use bevy::window::ExitCondition;
 use bevy::winit::{WinitPlugin, WinitSettings};
-
-use components::LayerPlane;
+#[cfg(feature = "gpu")]
+use bevy::{
+    camera::Hdr, light::GlobalAmbientLight, pbr::ScreenSpaceTransmission,
+    post_process::bloom::Bloom,
+};
+use wgpu_types::TextureUsages;
 
 /// Vertical field of view for the 3D compositing camera (30°).
 /// Narrow enough for near-orthographic behavior at Z≈0, wide enough
@@ -91,6 +94,11 @@ pub fn main() {
     }
     let software = match software::Software::from_args(&args, software::has_gpu) {
         Ok(software) => software,
+        #[cfg(not(feature = "gpu"))]
+        Err(software::WrongFlag(flag)) if flag == "--gpu" => {
+            eprintln!("byo-compositor: I was built without GPU support, see SOFTWARE.md");
+            std::process::exit(2);
+        }
         Err(software::WrongFlag(flag)) => {
             eprintln!("byo-compositor: I don't know {flag}, see SOFTWARE.md");
             std::process::exit(2);
@@ -120,13 +128,11 @@ pub fn main() {
             ..default()
         },
     };
-    let plugins = DefaultPlugins
-        .build()
-        .set(windows)
-        .set(AssetPlugin {
-            file_path: font::assets_dir().to_string_lossy().into_owned(),
-            ..default()
-        });
+    let plugins = DefaultPlugins.build().set(windows).set(AssetPlugin {
+        file_path: font::assets_dir().to_string_lossy().into_owned(),
+        ..default()
+    });
+    #[cfg(feature = "gpu")]
     let plugins = match software {
         Some(_) => plugins.set(software::Software::no_gpu()),
         None => plugins,
@@ -152,6 +158,7 @@ pub fn main() {
         app.insert_resource(native::Types(vec!["window".to_owned()]))
             .add_systems(First, (native::read_shapes, native::read_theme));
     }
+    #[cfg(feature = "gpu")]
     if std::env::var_os("BYO_GPU_TIMES").is_some() {
         // How long each pass takes, now and then. See `RenderDiagnosticsPlugin` for where this works.
         app.add_plugins((
@@ -166,11 +173,13 @@ pub fn main() {
         .add_plugins(plugin::ByoPlugin)
         .add_systems(Startup, setup)
         .add_systems(Update, screens::frame_layers);
-    match software {
-        Some(software) => software.build(&mut app),
-        None => {
-            app.add_systems(Update, update_effects);
-        }
+    #[cfg(feature = "gpu")]
+    if software.is_none() {
+        app.add_systems(Startup, setup_light)
+            .add_systems(Update, update_effects);
+    }
+    if let Some(software) = software {
+        software.build(&mut app);
     }
     in_order::run_in_order(&mut app);
     app.run();
@@ -182,15 +191,12 @@ fn setup(mut commands: Commands) {
     // Positioned so a plane at Z=0 maps 1:1 with logical pixels — objects
     // near Z=0 look orthographic, but layers spread in Z get natural
     // perspective foreshortening.
-    // Tonemapping::None preserves exact UI texture colors.
     commands.spawn((
         screens::MainCamera,
         // Its picture is kept, see `render/keep.rs`.
         CameraMainTextureUsages::default().with(TextureUsages::COPY_DST),
         Camera3d::default(),
-        Tonemapping::None,
-        DebandDither::Disabled,
-        Msaa::Off, // see `update_effects`
+        gpu::only_ui(), // see `update_effects`
         Projection::from(PerspectiveProjection {
             fov: CAMERA_3D_FOV,
             near: 0.01,
@@ -203,7 +209,11 @@ fn setup(mut commands: Commands) {
         },
         Transform::from_xyz(0.0, 0.0, 1.0), // updated by `frame_layers`
     ));
+}
 
+/// Without a GPU, there is none.
+#[cfg(feature = "gpu")]
+fn setup_light(mut commands: Commands) {
     // Directional light for PBR materials on layers.
     // Hardcoded for now — future: configurable via protocol props.
     commands.spawn((
@@ -224,9 +234,10 @@ fn setup(mut commands: Commands) {
 /// Bloom makes HDR emissive layers glow, those with `transmission-*` show what is behind
 /// them, and tilted ones have smooth edges. All of that is slow, so it is only done while
 /// there are any.
+#[cfg(feature = "gpu")]
 fn update_effects(
     mut commands: Commands,
-    planes: Query<(), With<LayerPlane>>,
+    planes: Query<(), With<components::LayerPlane>>,
     cameras: Query<(Entity, Has<Bloom>), With<Camera3d>>,
 ) {
     let has_planes = !planes.is_empty();

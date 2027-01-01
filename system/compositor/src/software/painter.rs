@@ -9,19 +9,19 @@ use bevy::ecs::entity::EntityHashMap;
 use bevy::ecs::system::SystemState;
 use bevy::math::Affine2;
 use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
-use bevy::render::view::screenshot::{Screenshot, ScreenshotCaptured};
 use bevy::window::RequestRedraw;
 use byo_raster::{
     Capture, IRect, Item, Look, Options, Paper, Pixmap, Region, Surfaces, blur, changes, flip,
     paint, reduce,
 };
+use wgpu_types::{Extent3d, TextureDimension, TextureFormat};
 
 use super::Software;
 use super::collect::{Kept, Parts, Placed, Target, collect};
 use super::pictures::{Pictures, bytes, unmultiplied};
 use super::present::Windows;
 use crate::buffer::software::{Sources, convert};
+use crate::gpu::{Screenshot, ScreenshotCaptured};
 use crate::render::detail::{Drawing, Raster};
 use crate::render::group::ShadowBlur;
 use crate::render::layer::LayerRender;

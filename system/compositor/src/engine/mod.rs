@@ -100,12 +100,8 @@ pub(crate) fn parts(app: &mut App, assets: PathBuf, primary: Option<Window>) {
         bevy::a11y::AccessibilityPlugin,
         bevy::picking::DefaultPickingPlugins,
     ));
+    render::init_materials(app);
     app.init_asset::<TextureAtlasLayout>()
-        .init_asset::<StandardMaterial>()
-        .init_asset::<render::group::GroupMaterial>()
-        .init_asset::<render::relief::ReliefMaterial>()
-        .init_asset::<render::edges::EdgesMaterial>()
-        .init_asset::<render::splash::SplashMaterial>()
         .insert_resource(plugin::WorldScale(crate::WORLD_SCALE))
         .init_resource::<crate::id_map::IdMap>()
         .init_resource::<kitty_gfx::store::KittyGfxImageStore>()

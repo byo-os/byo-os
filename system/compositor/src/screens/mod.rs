@@ -23,7 +23,6 @@ use std::collections::HashMap;
 
 use bevy::camera::ImageRenderTarget;
 use bevy::prelude::*;
-use bevy::render::renderer::RenderDevice;
 use bevy::window::{Monitor, PrimaryWindow};
 use byo::screens::{self, Place, settle_apart};
 use byo::{FromProps, Prop};
@@ -35,10 +34,13 @@ pub use monitors::{
 pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
 pub use remote::{RemoteHand, RemoteInput, RemoteStep};
-#[cfg(test)]
+#[cfg(feature = "gpu")]
+pub use turn::Going;
+#[cfg(all(test, feature = "gpu"))]
 pub use turn::Old;
-pub use turn::{Going, OrientationProps, Turned, Turns, to_content, turned_size};
+pub use turn::{OrientationProps, Turned, Turns, to_content, turned_size};
 
+use crate::gpu::{self, RenderDevice};
 use crate::hdr::{Light, Lights};
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
@@ -714,7 +716,7 @@ pub fn arrange(
     }
     let mut new = put(found);
 
-    let limit = device.map_or(MAX_TEXTURE_SIZE, |d| d.limits().max_texture_dimension_2d);
+    let limit = device.map_or(MAX_TEXTURE_SIZE, |d| gpu::max_texture_size(&d));
     let is_hdr = new.iter().any(|s| s.light.is_on);
     // One of a view has a picture anyway.
     let is_of_screen = |copy: &output::CopyProps| {

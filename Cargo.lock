@@ -2494,6 +2494,7 @@ dependencies = [
  "wayland-client",
  "wayland-protocols",
  "wgpu",
+ "wgpu-types",
  "x11rb",
  "xcursor",
 ]

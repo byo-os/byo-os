@@ -14,27 +14,28 @@ use bevy::camera::primitives::{CascadesFrusta, Frustum};
 use bevy::camera::visibility::{
     CascadesVisibleEntities, CubemapVisibleEntities, VisibleEntities, VisibleMeshEntities,
 };
-use bevy::core_pipeline::prepass::PreviousViewData;
 use bevy::ecs::archetype::Archetype;
 use bevy::ecs::change_detection::Tick;
 use bevy::ecs::component::ComponentId;
 use bevy::ecs::observer::{ObservedBy, Observer};
 use bevy::ecs::resource::IsResource;
-use bevy::light::Cascades;
-use bevy::light::cluster::Clusters;
 use bevy::picking::hover::PickingInteraction;
 use bevy::picking::pointer::{PointerInteraction, PointerLocation};
 use bevy::platform::collections::HashSet;
 use bevy::prelude::*;
-use bevy::render::pipelined_rendering::RenderExtractApp;
-use bevy::render::view::screenshot::{Captured, Capturing, Screenshot};
 use bevy::time::TimeReceiver;
 use bevy::transform::components::TransformTreeChanged;
 use bevy::ui::{ComputedUiRenderTargetInfo, ComputedUiTargetCamera};
 use bevy::window::{CursorIcon, RequestRedraw, WindowOccluded};
+#[cfg(feature = "gpu")]
+use bevy::{
+    core_pipeline::prepass::PreviousViewData, light::Cascades, light::cluster::Clusters,
+    render::pipelined_rendering::RenderExtractApp,
+};
 
 use crate::buffer::Conversions;
 use crate::frame::FrameRequests;
+use crate::gpu::{Captured, Capturing, Screenshot, StandardMaterial};
 use crate::render::edges::EdgesMaterial;
 use crate::render::group::GroupMaterial;
 use crate::render::keep::{Changes, Keeper};
@@ -77,18 +78,17 @@ impl Plugin for SkipPlugin {
     fn finish(&self, app: &mut App) {
         // The time would come from the renderer, which doesn't always run.
         app.world_mut().remove_resource::<TimeReceiver>();
-        let Some(render_app) = app.get_sub_app_mut(RenderExtractApp) else {
-            return;
-        };
-        let Some(mut extract) = render_app.take_extract() else {
-            return;
-        };
-        let mut last = Last::default();
-        render_app.set_extract(move |world, render_world| {
-            if last.needs_frame(world) {
-                extract(world, render_world);
-            }
-        });
+        #[cfg(feature = "gpu")]
+        if let Some(render_app) = app.get_sub_app_mut(RenderExtractApp)
+            && let Some(mut extract) = render_app.take_extract()
+        {
+            let mut last = Last::default();
+            render_app.set_extract(move |world, render_world| {
+                if last.needs_frame(world) {
+                    extract(world, render_world);
+                }
+            });
+        }
     }
 }
 
@@ -184,15 +184,18 @@ impl Last {
         };
         let this = world.change_tick();
         // Bevy writes these every time.
-        self.ignore::<PreviousViewData>(world);
+        #[cfg(feature = "gpu")]
+        {
+            self.ignore::<PreviousViewData>(world);
+            self.ignore::<Cascades>(world);
+            self.ignore::<Clusters>(world);
+        }
         self.ignore::<Inherited<ComputedUiRenderTargetInfo>>(world);
         self.ignore::<Inherited<ComputedUiTargetCamera>>(world);
         self.ignore::<Propagate<ComputedUiRenderTargetInfo>>(world);
         self.ignore::<Propagate<ComputedUiTargetCamera>>(world);
-        self.ignore::<Cascades>(world);
         self.ignore::<CascadesFrusta>(world);
         self.ignore::<CascadesVisibleEntities>(world);
-        self.ignore::<Clusters>(world);
         self.ignore::<CubemapVisibleEntities>(world);
         self.ignore::<Frustum>(world);
         self.ignore::<VisibleEntities>(world);
@@ -273,7 +276,17 @@ fn take_wish(world: &World) -> bool {
     let needs_frame = &world.resource::<NeedsFrame>().0;
     needs_frame.swap(false, Ordering::Relaxed)
         || has_messages::<WindowOccluded>(world)
-        || has_messages::<AssetEvent<Shader>>(world)
+        || has_new_shader(world)
+}
+
+#[cfg(feature = "gpu")]
+fn has_new_shader(world: &World) -> bool {
+    has_messages::<AssetEvent<Shader>>(world)
+}
+
+#[cfg(not(feature = "gpu"))]
+fn has_new_shader(_: &World) -> bool {
+    false
 }
 
 fn has_screenshots(world: &World) -> bool {

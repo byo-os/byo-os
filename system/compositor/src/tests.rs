@@ -15,6 +15,7 @@ use byo_orchestrator::state::{Author, Changes, ObjectTree};
 use byo_orchestrator::view::View;
 
 use crate::components::LayerPlane;
+use crate::gpu::StandardMaterial;
 use crate::id_map::IdMap;
 use crate::io::ByoBatch;
 use crate::kitty_gfx::store::KittyGfxImageStore;
@@ -1170,7 +1171,7 @@ fn removed_props_are_reset() {
         Transform::IDENTITY
     );
     let material = &world
-        .get::<MeshMaterial3d<StandardMaterial>>(layer.plane)
+        .get::<crate::gpu::MeshMaterial3d<StandardMaterial>>(layer.plane)
         .unwrap()
         .0;
     let material = world
@@ -3601,7 +3602,7 @@ fn classes_depend_on_the_appearance() {
 
 /// The material of what has edges
 fn edges_of(app: &App, id: &str) -> Handle<render::edges::EdgesMaterial> {
-    type Node = bevy::ui_render::prelude::MaterialNode<render::edges::EdgesMaterial>;
+    type Node = crate::gpu::MaterialNode<render::edges::EdgesMaterial>;
     get::<Node>(app, id).0.clone()
 }
 
@@ -3805,8 +3806,8 @@ fn edges_come_and_go() {
 
 #[test]
 fn ink_spreads_from_where_it_is_pressed() {
+    use crate::gpu::MaterialNode;
     use ButtonState::{Pressed, Released};
-    use bevy::ui_render::prelude::MaterialNode;
     use render::splash::{SplashMaterial, Spreading};
     let (mut app, output) = app_with_output();
     send(
@@ -4896,7 +4897,7 @@ fn the_size_of_everything() {
 #[test]
 fn a_screen_shows_hdr_while_there_is_some() {
     use bevy::camera::Hdr;
-    use bevy::render::render_resource::TextureFormat;
+    use wgpu_types::TextureFormat;
     let (mut app, output) = app_with_output();
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
@@ -5695,7 +5696,7 @@ fn a_view_can_be_copied() {
     assert_eq!(hidden, [Rect::new(10.0, 20.0, 60.0, 50.0)]);
     let image = app.world().resource::<Assets<Image>>().get(&mirror.image);
     let usage = image.unwrap().texture_descriptor.usage;
-    assert!(usage.contains(bevy::render::render_resource::TextureUsages::COPY_SRC));
+    assert!(usage.contains(wgpu_types::TextureUsages::COPY_SRC));
 
     // Where the pointer is on it, unless something else is in front
     let point = |app: &mut App, at: &str| {

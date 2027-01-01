@@ -9,7 +9,7 @@ use std::collections::HashMap;
 
 use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
-use bevy::render::render_resource::TextureFormat;
+use wgpu_types::TextureFormat;
 
 use super::tailwind::any_color;
 use super::theme;

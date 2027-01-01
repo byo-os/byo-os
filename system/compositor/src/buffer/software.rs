@@ -142,7 +142,7 @@ impl Converter<'_> {
         }
         let is_opaque = source.format.model == Model::Rgbx;
         let is_plain = self.toning.curve == 0;
-        use bevy::render::render_resource::TextureFormat;
+        use wgpu_types::TextureFormat;
         match source.format.planes[0].texture {
             TextureFormat::Bgra8Unorm | TextureFormat::Rgba8Unorm if is_plain => {
                 let is_rgb = source.format.planes[0].texture == TextureFormat::Rgba8Unorm;

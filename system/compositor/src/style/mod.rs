@@ -28,6 +28,7 @@ use crate::buffer::Picture;
 use crate::components::LayerPlane;
 use crate::events::config::EventSubscriptions;
 use crate::font::{FontQuery, FontStore, FontStyleRequest, optical_size, parse_variations};
+use crate::gpu::{MeshMaterial3d, StandardMaterial};
 use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
 use crate::measure::FitWatch;

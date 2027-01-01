@@ -9,7 +9,6 @@ use bevy::ecs::entity::EntityHashMap;
 use bevy::ecs::system::SystemParam;
 use bevy::image::ImageSampler;
 use bevy::math::{Affine2, FloatOrd};
-use bevy::pbr::StandardMaterial;
 use bevy::prelude::*;
 use bevy::text::{
     ComputedTextBlock, Strikethrough, StrikethroughColor, TextLayoutInfo, Underline, UnderlineColor,
@@ -20,7 +19,6 @@ use bevy::ui::{
     ComputedUiTargetCamera, InterpolationColorSpace, ResolvedBorderRadius, UiGlobalTransform,
     VisualBox,
 };
-use bevy::ui_render::prelude::MaterialNode;
 use byo_raster::{
     Border, Clip, ClipShape, Corners, Fill, Glyph, Glyphs, Gradient, Group as DrawnGroup, IRect,
     Item, Look, Mask, Mix, Opaque, Picture, Ramp, RoundBox, Shadow, Way,
@@ -29,6 +27,7 @@ use byo_raster::{
 use super::Software;
 use super::pictures::Pictures;
 use crate::engine::collect::{sliced, tiled};
+use crate::gpu::{MaterialNode, MeshMaterial3d, StandardMaterial};
 use crate::props::view::ViewProps;
 use crate::render::detail::Raster;
 use crate::render::edges::EdgesMaterial;

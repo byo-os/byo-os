@@ -12,9 +12,9 @@
 use bevy::ecs::lifecycle::HookContext;
 use bevy::ecs::world::DeferredWorld;
 use bevy::prelude::*;
-use bevy::ui_render::prelude::MaterialNode;
 
 use crate::events::engine::{EngineHandle, EngineInput};
+use crate::gpu::MaterialNode;
 use crate::id_map::IdMap;
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;

@@ -5,8 +5,8 @@ use std::sync::Arc;
 
 use bevy::asset::AssetId;
 use bevy::prelude::*;
-use bevy::render::render_resource::TextureFormat;
 use byo_raster::Pixmap;
+use wgpu_types::TextureFormat;
 
 /// The pixels of something, whose colors aren't multiplied by alpha, and whether one can't see through it anywhere
 pub type Pixels = (Arc<Pixmap>, bool);

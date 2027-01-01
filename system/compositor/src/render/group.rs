@@ -29,30 +29,31 @@ use std::collections::{HashMap, HashSet};
 use bevy::app::Propagate;
 use bevy::asset::RenderAssetUsages;
 use bevy::camera::{Hdr, ImageRenderTarget, RenderTarget, RenderTargetInfo};
-use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::ecs::lifecycle::HookContext;
 use bevy::ecs::world::DeferredWorld;
 use bevy::math::Affine2;
 use bevy::prelude::*;
 use bevy::reflect::structs::Struct;
-use bevy::render::render_resource::{
-    AsBindGroup, BlendFactor, BlendState, Extent3d, RenderPipelineDescriptor, ShaderType,
-    TextureDimension, TextureFormat, TextureUsages,
-};
-use bevy::render::renderer::RenderDevice;
-use bevy::render::settings::WgpuFeatures;
-use bevy::shader::ShaderRef;
 use bevy::ui::{
     CalculatedClip, ComputedStackIndex, ComputedUiRenderTargetInfo, ComputedUiTargetCamera,
     UiGlobalTransform, UiStack,
 };
-use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::render_resource::{
+        AsBindGroup, BlendFactor, BlendState, RenderPipelineDescriptor, ShaderType,
+    },
+    shader::ShaderRef,
+    ui_render::prelude::{UiMaterial, UiMaterialKey},
+};
+use wgpu_types::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
 
 use super::detail::{self, Drawing, Raster, TEXTURE_STEP};
 use super::layer::MAX_TEXTURE_SIZE;
 use super::mirror::Mirrored;
 use super::splash::Splash;
 use crate::capture::{self, Alone};
+use crate::gpu::{self, MaterialNode, RenderDevice, only_ui};
 use crate::props::layer::LayerProps;
 use crate::props::types::ByoTextureFormat;
 use crate::props::view::ViewProps;
@@ -382,24 +383,20 @@ pub struct ShadowBlur {
 }
 
 /// Puts a group into the drawing of its parent.
-#[derive(Asset, TypePath, AsBindGroup, Clone)]
-#[bind_group_data(GroupKey)]
+#[cfg_attr(feature = "gpu", derive(AsBindGroup), bind_group_data(GroupKey))]
+#[derive(Asset, TypePath, Clone)]
 pub struct GroupMaterial {
     shadow_atop: bool,
-    #[uniform(0)]
+    #[cfg_attr(feature = "gpu", uniform(0))]
     params: GroupParams,
-    #[texture(1)]
-    #[sampler(2)]
+    #[cfg_attr(feature = "gpu", texture(1), sampler(2))]
     content: Handle<Image>,
-    #[texture(3)]
-    #[sampler(4)]
+    #[cfg_attr(feature = "gpu", texture(3), sampler(4))]
     backdrop: Option<Handle<Image>>,
-    #[texture(5)]
-    #[sampler(6)]
+    #[cfg_attr(feature = "gpu", texture(5), sampler(6))]
     shadow: Option<Handle<Image>>,
     /// What is mirrored, which is the backdrop or another one of the same size
-    #[texture(7)]
-    #[sampler(8)]
+    #[cfg_attr(feature = "gpu", texture(7), sampler(8))]
     reflection: Option<Handle<Image>>,
 }
 
@@ -474,11 +471,13 @@ impl GroupMaterial {
 }
 
 /// What needs another pipeline
+#[cfg(feature = "gpu")]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct GroupKey {
     shadow_atop: bool,
 }
 
+#[cfg(feature = "gpu")]
 impl From<&GroupMaterial> for GroupKey {
     fn from(material: &GroupMaterial) -> Self {
         Self {
@@ -488,7 +487,8 @@ impl From<&GroupMaterial> for GroupKey {
 }
 
 /// All in physical pixels of the window. The same as in `group.wesl`.
-#[derive(ShaderType, Clone, Copy, Debug, Default, PartialEq)]
+#[cfg_attr(feature = "gpu", derive(ShaderType))]
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct GroupParams {
     /// What the stand-in covers.
     quad: Vec4,
@@ -536,6 +536,7 @@ struct GroupParams {
     glass_tint: Vec4,
 }
 
+#[cfg(feature = "gpu")]
 impl UiMaterial for GroupMaterial {
     fn fragment_shader() -> ShaderRef {
         "embedded://byo_compositor/render/group.wesl".into()
@@ -656,11 +657,7 @@ pub fn update_groups(
         let camera = commands
             .spawn((
                 Camera2d,
-                // The camera that everything ends up in does it, if at all.
-                Tonemapping::None,
-                DebandDither::Disabled,
-                // The UI doesn't use it, but its textures would be there.
-                Msaa::Off,
+                only_ui(),
                 Camera {
                     clear_color: ClearColorConfig::Custom(Color::NONE),
                     is_active: false,
@@ -1289,9 +1286,9 @@ pub fn arrange_groups(
         }
         let is_shaped = shadow.is_some();
         // Without this, it falls on everything.
-        let can_be_atop = device.as_ref().map_or(software.is_some(), |d| {
-            d.features().contains(WgpuFeatures::DUAL_SOURCE_BLENDING)
-        });
+        let can_be_atop = device
+            .as_ref()
+            .map_or(software.is_some(), |d| gpu::can_be_atop(d));
         let shadow_atop = can_be_atop && effects.drop_shadow.is_some_and(|s| s.atop);
         let line = |line: Option<Line>| match line.filter(|_| is_shaped) {
             Some(line) => (as_linear(line.color), line.width.physical(scale)),

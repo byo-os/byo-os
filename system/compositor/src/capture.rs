@@ -13,12 +13,12 @@ use std::time::{Duration, Instant};
 
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
-use bevy::render::render_resource::TextureFormat;
-use bevy::render::view::screenshot::Screenshot;
 use bevy::ui::{CalculatedClip, ComputedStackIndex, UiGlobalTransform};
 use bevy::window::RequestRedraw;
 use byo::Prop;
+use wgpu_types::TextureFormat;
 
+use crate::gpu::Screenshot;
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
 use crate::pointer::Pointer;

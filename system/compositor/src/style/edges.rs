@@ -3,11 +3,11 @@
 //! them, and patterns of lines and checks along with them.
 
 use bevy::prelude::*;
-use bevy::ui_render::prelude::MaterialNode;
 
 use super::gradient::{self, Pattern};
 use super::shadow::{split_respecting_parens, tokenize_shadow};
 use super::tailwind::any_color;
+use crate::gpu::MaterialNode;
 use crate::props::view::ViewProps;
 use crate::render::edges::EdgesMaterial;
 

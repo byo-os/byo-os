@@ -5,14 +5,19 @@
 
 use bevy::picking::pointer::{PointerAction, PointerButton, PointerId, PointerInput};
 use bevy::prelude::*;
-use bevy::render::render_resource::*;
-use bevy::shader::ShaderRef;
 use bevy::ui::UiGlobalTransform;
-use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
 use bevy::window::RequestRedraw;
 use byo::protocol::EventKind;
 
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::render_resource::*,
+    shader::ShaderRef,
+    ui_render::prelude::{UiMaterial, UiMaterialKey},
+};
+
 use crate::events::config::EventSubscriptions;
+use crate::gpu::MaterialNode;
 use crate::style::theme;
 
 /// How long it takes until all has the color, in seconds
@@ -100,14 +105,16 @@ impl Spreading {
     }
 }
 
-#[derive(Asset, TypePath, AsBindGroup, Clone, Debug)]
+#[cfg_attr(feature = "gpu", derive(AsBindGroup))]
+#[derive(Asset, TypePath, Clone, Debug)]
 pub struct SplashMaterial {
-    #[uniform(0)]
+    #[cfg_attr(feature = "gpu", uniform(0))]
     params: Params,
 }
 
 /// The same as in `splash.wgsl`. Lengths are in physical pixels.
-#[derive(ShaderType, Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "gpu", derive(ShaderType))]
+#[derive(Clone, Copy, Debug, PartialEq)]
 struct Params {
     color: Vec4,
     at: Vec2,
@@ -127,6 +134,7 @@ impl SplashMaterial {
     }
 }
 
+#[cfg(feature = "gpu")]
 impl UiMaterial for SplashMaterial {
     fn fragment_shader() -> ShaderRef {
         "embedded://byo_compositor/render/splash.wgsl".into()

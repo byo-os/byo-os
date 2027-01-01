@@ -6,15 +6,16 @@ use std::ops::Range;
 
 use bevy::math::Affine2;
 use bevy::prelude::*;
-use bevy::render::{Extract, ExtractSchedule, RenderApp};
 use bevy::text::{ComputedTextBlock, PositionedGlyph, TextBrush, TextLayoutInfo};
-use bevy::ui::{
-    CalculatedClip, ComputedStackIndex, ComputedUiTargetCamera, ResolvedBorderRadius,
-    UiGlobalTransform, UiSystems,
-};
-use bevy::ui_render::{
-    ExtractedUiItem, ExtractedUiNode, ExtractedUiNodes, NodeType, RenderUiSystems, UiCameraMap,
-    stack_z_offsets,
+use bevy::ui::{UiGlobalTransform, UiSystems};
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::{Extract, ExtractSchedule, RenderApp},
+    ui::{CalculatedClip, ComputedStackIndex, ComputedUiTargetCamera, ResolvedBorderRadius},
+    ui_render::{
+        ExtractedUiItem, ExtractedUiNode, ExtractedUiNodes, NodeType, RenderUiSystems, UiCameraMap,
+        stack_z_offsets,
+    },
 };
 use parley::{Affinity, BoundingBox, Cursor, Layout, Selection};
 
@@ -34,6 +35,7 @@ impl Plugin for MarksPlugin {
             PostUpdate,
             (shorten, place_marks, answer_requests).after(UiSystems::PostLayout),
         );
+        #[cfg(feature = "gpu")]
         if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
             render_app.add_systems(
                 ExtractSchedule,
@@ -502,6 +504,7 @@ impl Mark {
     }
 }
 
+#[cfg(feature = "gpu")]
 #[allow(clippy::type_complexity)]
 fn extract_marks(
     mut commands: Commands,

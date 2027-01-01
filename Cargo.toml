@@ -163,8 +163,8 @@ byo-rfb = { path = "libs/rfb" }
 byo-remote-frames = { path = "libs/remote-frames" }
 byo-remote-objects = { path = "libs/remote-objects" }
 byo-macros = { path = "libs/byo-macros" }
-# Only what we need, and not its default features: no sound, models, animation, gamepads and so on. The last ones draw with a
-# GPU.
+# Only what we need, and not its default features: no sound, models, animation, gamepads and so on. What draws with a GPU
+# is in the feature `gpu` of byo-compositor.
 bevy = { version = "0.20", default-features = false, features = [
     "async_executor",
     "bevy_asset",
@@ -185,11 +185,6 @@ bevy = { version = "0.20", default-features = false, features = [
     "ui_picking",
     "wayland",
     "x11",
-    "bevy_core_pipeline",
-    "bevy_pbr",
-    "bevy_post_process",
-    "bevy_render",
-    "bevy_ui_render",
 ] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
@@ -229,6 +224,18 @@ opt-level = 3
 [profile.dev.package.smithay]
 debug-assertions = false
 overflow-checks = false
+
+# For computers with little memory: `cargo build --profile small`. What isn't needed is left out, and the rest is small
+# instead of fast, except for what goes through all pixels. Takes long to build.
+[profile.small]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.small.package.byo-raster]
+opt-level = 3
 
 # See third_party/README.md.
 [patch.crates-io]
