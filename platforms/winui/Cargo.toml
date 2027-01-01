@@ -31,3 +31,7 @@ windows = { version = "0.101", features = [
     "Win32_UI_Shell",
     "Win32_UI_WindowsAndMessaging",
 ] }
+
+# What is only about numbers is tested everywhere.
+[dev-dependencies]
+byo-host-win32 = { path = "../win32" }
