@@ -21,13 +21,14 @@ use gtk::prelude::*;
 use gtk::{gdk, glib};
 
 use crate::content::Content;
-use crate::inbox;
+use crate::{inbox, menus};
 
 pub use bars::{note, settle};
 
 /// All that this host has, for `types`
-pub const TYPES: [&str; 15] = [
+pub const TYPES: [&str; 16] = [
     "window",
+    "menu",
     "menu-button",
     "button",
     "checkbox",
@@ -287,6 +288,10 @@ pub fn tidy() {
 
 /// GTK takes rings away after some seconds, which the engine doesn't know about.
 pub fn show_rings() {
+    // It would close if the focus went elsewhere. This comes again after that.
+    if menus::is_open() {
+        return;
+    }
     let all: Vec<_> = NATIVES.with_borrow(|all| all.values().cloned().collect());
     for native in all {
         native.show_ring();

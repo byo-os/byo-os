@@ -11,6 +11,7 @@ use byo_compositor::engine::{Element, Engine, Frame, Look, NodeId, Options};
 use gtk::glib;
 
 use crate::element::ByoElement;
+use crate::menus::Menus;
 use crate::shot::Shot;
 use crate::window::{self, Window};
 use crate::{inbox, resources, surroundings, widgets};
@@ -24,6 +25,7 @@ pub struct Host {
     /// The first window, and those after it
     order: Vec<NodeId>,
     elements: HashMap<NodeId, ByoElement>,
+    menus: Menus,
     cursor: Option<String>,
     pub shot: Option<Shot>,
     end: glib::MainLoop,
@@ -77,6 +79,7 @@ pub fn run() {
         windows: HashMap::new(),
         order: Vec::new(),
         elements: HashMap::new(),
+        menus: Menus::default(),
         cursor: None,
         shot: Shot::wanted(),
         end: end.clone(),
@@ -203,6 +206,12 @@ impl Host {
             window.set_has_header(headers.contains(&window.content));
         }
         widgets::tidy();
+        self.menus.remove(&frame.menus_gone);
+        for menu in frame.menus.iter().filter(|m| !m.is_bar) {
+            if let Some(window) = self.windows.get(&menu.window) {
+                self.menus.show(menu, window);
+            }
+        }
         widgets::show_rings();
         for id in frame.unused {
             resources::remove_image(id);

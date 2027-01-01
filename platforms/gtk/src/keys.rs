@@ -222,6 +222,57 @@ pub fn key(name: &str, letter: Option<char>) -> String {
     }
 }
 
+/// The other way around: the name that GDK has for a key, such as `Page_Up` for `PageUp`
+pub fn gdk_name(key: &str) -> &str {
+    match key {
+        "Enter" => "Return",
+        " " | "Space" => "space",
+        "Backspace" => "BackSpace",
+        "ArrowLeft" => "Left",
+        "ArrowRight" => "Right",
+        "ArrowUp" => "Up",
+        "ArrowDown" => "Down",
+        "PageUp" => "Page_Up",
+        "PageDown" => "Page_Down",
+        "ContextMenu" => "Menu",
+        "PrintScreen" => "Print",
+        "!" => "exclam",
+        "\"" => "quotedbl",
+        "#" => "numbersign",
+        "$" => "dollar",
+        "%" => "percent",
+        "&" => "ampersand",
+        "'" => "apostrophe",
+        "(" => "parenleft",
+        ")" => "parenright",
+        "*" => "asterisk",
+        "+" => "plus",
+        "," => "comma",
+        "-" => "minus",
+        "." => "period",
+        "/" => "slash",
+        ":" => "colon",
+        ";" => "semicolon",
+        "<" => "less",
+        "=" => "equal",
+        ">" => "greater",
+        "?" => "question",
+        "@" => "at",
+        "[" => "bracketleft",
+        "\\" => "backslash",
+        "]" => "bracketright",
+        "^" => "asciicircum",
+        "_" => "underscore",
+        "`" => "grave",
+        "{" => "braceleft",
+        "|" => "bar",
+        "}" => "braceright",
+        "~" => "asciitilde",
+        // Letters, digits and all others have the same.
+        key => key,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -244,5 +295,13 @@ mod tests {
         assert_eq!(key("Page_Up", None), "PageUp");
         assert_eq!(key("dead_acute", None), "Dead");
         assert_eq!(key("Something", None), "Unidentified");
+    }
+
+    #[test]
+    fn there_and_back() {
+        for name in ["Enter", "Backspace", "ArrowUp", "PageDown", "Delete", "F5"] {
+            assert_eq!(key(gdk_name(name), None), name);
+        }
+        assert_eq!((gdk_name("N"), gdk_name(",")), ("N", "comma"));
     }
 }

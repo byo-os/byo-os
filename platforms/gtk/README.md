@@ -15,6 +15,7 @@ cargo build -p byo-host-gtk --features gtk
 | `window.rs`, `content.rs` | An `AdwWindow` for each window, with its title bar, and what is below it |
 | `element.rs`, `draw.rs`, `text.rs` | A widget for each element, which places what is in it, and draws itself with GSK |
 | `input.rs`, `keys.rs` | Pointers, fingers and keys |
+| `menus.rs` | Menus, with what is in them as a `GMenu` and its actions |
 | `widgets/` | The controls, one file for each kind. `bars.rs` has the styles of toolbars and groups of buttons, and `source_item.rs` the rows of sidebars |
 | `shapes.rs`, `outlines.rs`, `props.rs` | What can be tested without a display |
 | `shot.rs` | `BYO_HOST_SHOT` |
@@ -24,6 +25,8 @@ cargo build -p byo-host-gtk --features gtk
   or the scale change.
 - **Input** is caught on its way down. A widget gets the buttons and fingers that go down on it. The engine gets all others, all scrolling and all keys, and also knows where the pointer is over a widget.
 - **The focus** is the engine's. GTK's is put on the same widget for screen readers, and the ring is shown for as long as the engine says so.
+- **Menus** are `GtkPopoverMenu`s. Those of a button have an arrow, and their submenus slide in. Those at the pointer have no arrow, and their submenus are next to them. If something in one changes, only that is made again, so it stays open. There is no menu bar: all menus of
+  an app are in the button of its title bar, as in other programs of GNOME.
 - **Toolbars** are elements with style classes, without a widget of their own, as header bars have no background. One at the top of a window with `decorations=overlay` is its title bar: it is faint while another window is in use,
   like the buttons of the window. Moving the window and pressing twice is up to `byo-windows`. How high title bars are is measured, and told as `toolbar-size` and `tool-size` of the palette.
 - **Icons** are the symbolic ones of the theme, if it has them, and then those in colors. Without any, a button has words, and a row of a sidebar only its space.
@@ -36,4 +39,5 @@ cargo build -p byo-host-gtk --features gtk
 - Wayland doesn't say whether a window is minimized, so that only comes with X11.
 - A `GtkScale` is only filled from its start. A slider with another `from` isn't filled, and has a line there.
 - Pressing a title bar twice does what our settings say, not `gtk-titlebar-double-click`.
+- Menus have no icons, as in all of GNOME, and nothing in them is red for `danger`.
 - In the menu of a `select`, only `icons` that the theme has are shown, no pictures such as `$img(3)`.

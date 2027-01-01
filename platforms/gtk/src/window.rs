@@ -242,6 +242,11 @@ impl Window {
         }
     }
 
+    /// Something else gets what the pointer does now.
+    pub fn let_go(&self) {
+        self.hands.let_go();
+    }
+
     /// The window goes with the pointer that is down, or only an edge of it.
     fn drag(&self, edge: Option<gdk::SurfaceEdge>) {
         let Some(press) = self.hands.last_press() else {
@@ -281,12 +286,18 @@ fn tell_state(window: NodeId, state: gdk::ToplevelState, told: &Cell<[bool; 3]>)
     }
 }
 
-/// The button with the menus of the app, as in other programs of GNOME. What opens there isn't ours.
+/// The button with the menus of the app, as in other programs of GNOME. What opens there comes from the engine, see `menus.rs`.
 fn menu_button(content: &Content) -> gtk::Button {
     let button = gtk::Button::from_icon_name("open-menu-symbolic");
     button.add_css_class("flat");
     button.set_valign(gtk::Align::Center);
-    button.set_tooltip_text(Some("Main Menu"));
+    button.update_property(&[gtk::accessible::Property::Label("Main Menu")]);
+    button.set_has_tooltip(true);
+    button.connect_query_tooltip(|_, _, _, _, tooltip| {
+        tooltip.set_text(Some("Main Menu"));
+        // It would cover the menu.
+        !crate::menus::is_open()
+    });
     let content = content.downgrade();
     button.connect_clicked(move |button| {
         let Some(content) = content.upgrade() else {

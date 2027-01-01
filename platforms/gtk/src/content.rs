@@ -50,9 +50,17 @@ mod imp {
         }
 
         fn size_allocate(&self, width: i32, height: i32, _: i32) {
-            if let Some(root) = self.obj().first_child() {
+            if let Some(root) = self.obj().root() {
                 root.measure(gtk::Orientation::Horizontal, -1);
                 root.allocate(width, height, -1, None);
+            }
+            // Menus are in it, too, but have a surface of their own, which has to be told that it may have moved.
+            let mut next = self.obj().first_child();
+            while let Some(child) = next {
+                if let Some(menu) = child.downcast_ref::<gtk::Popover>() {
+                    menu.present();
+                }
+                next = child.next_sibling();
             }
             self.obj().tell(width as f32, height as f32);
         }
@@ -99,7 +107,8 @@ impl Content {
         if root.parent().is_some() {
             root.unparent();
         }
-        root.set_parent(self);
+        // Before a menu that is open
+        root.insert_before(self, self.first_child().as_ref());
     }
 
     /// The buttons of the window are on top of it, so a toolbar there is its title bar.

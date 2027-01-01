@@ -14,7 +14,7 @@ use gtk::{gdk, glib, graphene};
 
 use crate::content::Content;
 use crate::element::ByoElement;
-use crate::inbox;
+use crate::{inbox, menus};
 
 /// The last button that went down
 #[derive(Clone)]
@@ -54,6 +54,15 @@ impl Hands {
         let Some(window) = self.0.content.upgrade().map(|c| c.id()) else {
             return;
         };
+        for finger in self.0.fingers.take() {
+            inbox::push(Input::Touch {
+                window,
+                finger,
+                phase: Phase::Cancel,
+                x: 0.0,
+                y: 0.0,
+            });
+        }
         for button in self.0.buttons.take() {
             inbox::push(Input::Button {
                 window,
@@ -87,6 +96,10 @@ fn pointer(content: &Content) {
     motion.set_propagation_phase(gtk::PropagationPhase::Capture);
     let window = content.id();
     let moved = move |x: f64, y: f64| {
+        // It is over the menu, or what is below doesn't matter as long as that is there.
+        if menus::is_open() {
+            return;
+        }
         inbox::push(Input::Pointer {
             window,
             x: x as f32,
@@ -138,6 +151,11 @@ fn others(content: &Content, held: Rc<Held>) {
 /// Where something happened, in the content
 fn place(content: &Content, event: &gdk::Event) -> Option<(f64, f64)> {
     let (x, y) = event.position()?;
+    in_content(content, x, y)
+}
+
+/// The same for a place in the surface of the window
+pub fn in_content(content: &Content, x: f64, y: f64) -> Option<(f64, f64)> {
     let native = content.native()?;
     let (left, top) = native.surface_transform();
     let point = graphene::Point::new((x - left) as f32, (y - top) as f32);

@@ -6,6 +6,7 @@ mod element;
 mod host;
 mod inbox;
 mod input;
+mod menus;
 mod resources;
 mod shot;
 mod surroundings;
