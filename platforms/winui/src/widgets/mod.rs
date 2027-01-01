@@ -21,6 +21,7 @@ use windows_collections::IMap;
 use windows_core::{IInspectable, Interface, Result};
 
 use crate::host::host;
+use crate::signs::Pictures;
 use crate::xaml::{Xaml, text};
 
 pub use sizes::{Bench, Sizes};
@@ -64,6 +65,7 @@ pub fn takes_pointers(name: &str) -> bool {
 pub struct Env {
     /// It knows which symbols the font of Windows has.
     pub theme: Rc<Theme>,
+    pub pictures: Rc<Pictures>,
     pub is_dark: bool,
     pub accent: [u8; 3],
 }

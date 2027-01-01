@@ -2,7 +2,7 @@
 
 use byo_compositor::engine::{Input, KeyLeft, NodeId};
 use byo_host_win32::input::{ONLY_ASK, letter};
-use byo_host_win32::keys;
+use byo_host_win32::keys as names;
 use byo_winui_bindings::*;
 use windows::Win32::Foundation::{LPARAM, WPARAM};
 use windows::Win32::UI::Input::KeyboardAndMouse::*;
@@ -15,6 +15,17 @@ use crate::xaml::{OrSay, Xaml};
 
 /// Hear about all keys in a window.
 pub fn listen(root: &Canvas, window: NodeId) -> Result<Vec<EventRevoker>> {
+    let ui = root.ui()?;
+    let letters = ui.CharacterReceived(move |_, args| {
+        if let (Some(host), Some(args)) = (host(), args.as_ref()) {
+            host.letter(window, args).or_say("take a letter");
+        }
+    })?;
+    Ok(keys(&ui, window)?.into_iter().chain([letters]).collect())
+}
+
+/// Hear about the keys in something before it does.
+pub fn keys(ui: &IUIElement, window: NodeId) -> Result<[EventRevoker; 2]> {
     let hear = move |down: bool| {
         move |_: Ref<IInspectable>, args: Ref<KeyRoutedEventArgs>| {
             if let (Some(host), Some(args)) = (host(), args.as_ref()) {
@@ -22,15 +33,9 @@ pub fn listen(root: &Canvas, window: NodeId) -> Result<Vec<EventRevoker>> {
             }
         }
     };
-    let ui = root.ui()?;
-    Ok(vec![
+    Ok([
         ui.PreviewKeyDown(hear(true))?,
         ui.PreviewKeyUp(hear(false))?,
-        ui.CharacterReceived(move |_, args| {
-            if let (Some(host), Some(args)) = (host(), args.as_ref()) {
-                host.letter(window, args).or_say("take a letter");
-            }
-        })?,
     ])
 }
 
@@ -43,7 +48,7 @@ fn is_down(vk: VIRTUAL_KEY) -> bool {
 fn writes(vk: u16, place: u32) -> Writes {
     let (has_ctrl, has_alt) = (is_down(VK_CONTROL), is_down(VK_MENU));
     // Both together are AltGr.
-    if keys::named(vk).is_some() || has_ctrl != has_alt {
+    if names::named(vk).is_some() || has_ctrl != has_alt {
         return Writes::Nothing;
     }
     let mut held = [0u8; 256];
@@ -60,7 +65,7 @@ fn writes(vk: u16, place: u32) -> Writes {
     }
     let count = usize::try_from(count).unwrap_or(0).min(units.len());
     let text = String::from_utf16_lossy(&units[..count]);
-    match keys::written(&text) {
+    match names::written(&text) {
         None => Writes::Nothing,
         // A control that has the focus must not see this one. After an accent, it writes something else.
         Some(" ") => Writes::Now(" ".to_owned()),
@@ -70,9 +75,11 @@ fn writes(vk: u16, place: u32) -> Writes {
 
 impl Host {
     fn key(&self, window: NodeId, args: &KeyRoutedEventArgs, down: bool) -> Result<()> {
-        let has_menu = self.has_menu();
-        if has_menu && down {
-            // It has all keys as long as it is open. The engine only hears that the one is released that has opened it.
+        self.read_writer(window);
+        // A menu or an input method has all keys as long as it has something open.
+        let is_for_others = self.has_menu() || self.writing.is_composing();
+        if is_for_others && down {
+            // The engine only hears that the one is released that has opened it.
             return Ok(());
         }
         let args: IKeyRoutedEventArgs = args.cast()?;
@@ -95,7 +102,7 @@ impl Host {
             true => writes(vk, u32::from(place)),
             false => Writes::Nothing,
         };
-        let name = match (keys::named(vk), &writes) {
+        let name = match (names::named(vk), &writes) {
             (Some(name), _) => name.to_owned(),
             (None, Writes::Now(text) | Writes::Soon(text)) => text.clone(),
             (None, Writes::Nothing | Writes::Dead) => letter(VIRTUAL_KEY(vk), u32::from(place)),
@@ -106,11 +113,11 @@ impl Host {
         let key = Key {
             vk,
             key: name,
-            code: keys::code(place),
+            code: names::code(place),
             repeat: down && status.was_key_down,
         };
         // XAML only says what it writes if nobody has taken it.
-        let waits = has_menu || matches!(writes, Writes::Soon(_) | Writes::Dead);
+        let waits = is_for_others || matches!(writes, Writes::Soon(_) | Writes::Dead);
         let said = match down {
             true => self.typist.borrow_mut().down(key, writes),
             false => self.typist.borrow_mut().up(key),
@@ -132,7 +139,7 @@ impl Host {
         args.SetHandled(true)
     }
 
-    fn type_out(&self, window: NodeId, said: Vec<Said>) {
+    pub fn type_out(&self, window: NodeId, said: Vec<Said>) {
         for said in said {
             match said {
                 Said::Key {
@@ -149,7 +156,7 @@ impl Host {
                     down,
                     repeat,
                 }),
-                Said::Text(text) if self.takes_text.get() => self.input(Input::Text { text }),
+                Said::Text(text) if self.writing.takes_text() => self.input(Input::Text { text }),
                 Said::Text(text) => {
                     for down in [true, false] {
                         self.input(Input::Key {

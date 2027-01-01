@@ -79,6 +79,14 @@ impl Panel {
         }
     }
 
+    /// One of its buttons, such as `PrimaryButton`. Colors only count for it before it is shown.
+    pub fn button(&self, name: &str) -> Result<UIElement> {
+        let control = self.dialog.control()?;
+        control.ApplyTemplate()?;
+        let part = control.cast::<IControlProtected>()?;
+        part.GetTemplateChild(name)?.cast()
+    }
+
     pub fn show(&self) -> Result<()> {
         // `Closed` says the rest.
         self.dialog.ShowAsync().map(|_| ())

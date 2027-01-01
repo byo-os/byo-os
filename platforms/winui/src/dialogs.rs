@@ -6,6 +6,7 @@
 mod color;
 mod panel;
 mod question;
+mod texts;
 
 use std::cell::{Cell, RefCell};
 use std::sync::Arc;
@@ -17,6 +18,7 @@ use windows::Win32::Foundation::HWND;
 use self::color::ColorPanel;
 use self::question::Question;
 use crate::host::{Happened, Host, host};
+use crate::widgets::Env;
 use crate::window::Window;
 use crate::xaml::OrSay;
 
@@ -78,8 +80,10 @@ impl Open {
                 link.change(asked.clone());
                 true
             }
-            (Shown::Question(question), Asked::Alert(alert)) => {
-                question.set(alert.clone()).or_say("change a question");
+            (Shown::Question(question), Asked::Alert(alert)) if question.fits(dialog) => {
+                question
+                    .set(alert.clone(), dialog)
+                    .or_say("change a question");
                 true
             }
             (Shown::Color(color), Asked::Color(_)) => {
@@ -261,7 +265,11 @@ impl Host {
         let is_dark = window.look.is_some_and(|(is_dark, _)| is_dark);
         let shown = match asked {
             Asked::Alert(alert) if has_space(SPACE[0]) => {
-                let question = Question::new(window, is_dark, number, alert.clone());
+                let env = Env {
+                    is_dark,
+                    ..self.env.borrow().clone()
+                };
+                let question = Question::new(window, env, number, alert.clone(), dialog);
                 let question = question.and_then(|q| q.panel.show().map(|()| q));
                 Shown::Question(Box::new(question.or_say("ask a question in a window")?))
             }

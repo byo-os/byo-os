@@ -2,13 +2,14 @@
 
 use std::collections::HashMap;
 
+use byo_compositor::engine::Look;
 use byo_winui_bindings::*;
 use windows_core::{Interface, Result};
 use windows_numerics::{Vector2, Vector3};
 
 use crate::ink::{Ink, Subject};
 use crate::look::Changed;
-use crate::plan::{Frame, Rect, Run};
+use crate::plan::{Frame, Item, Rect, Run};
 use crate::tiles::{self, Drawn, Pixels};
 use crate::xaml::{Xaml, canvas, nothing};
 
@@ -26,6 +27,8 @@ pub struct Sheet {
     tiles: HashMap<tiles::Key, Tile>,
     at: Option<[f32; 2]>,
     plates: Vec<Rect>,
+    /// What one can read in it
+    words: String,
 }
 
 impl Sheet {
@@ -44,6 +47,7 @@ impl Sheet {
             tiles: HashMap::new(),
             at: None,
             plates: Vec::new(),
+            words: String::new(),
         })
     }
 
@@ -91,6 +95,9 @@ impl Sheet {
                 children.Remove(&tile.sprite.cast::<Visual>()?)?;
             }
         }
+        if !next.draw.is_empty() {
+            self.set_words(&run.items, visible, subject)?;
+        }
         for key in next.draw {
             let Some(place) = next.drawn.tiles.get(&key).copied() else {
                 continue;
@@ -134,6 +141,35 @@ impl Sheet {
             self.at = Some(next.at);
         }
         self.drawn = Some(next.drawn);
+        Ok(())
+    }
+
+    /// Screen readers can’t read pictures, but what has a name is a group for them.
+    fn set_words(&mut self, items: &[Item], visible: Rect, subject: &Subject) -> Result<()> {
+        let all = items.iter().filter_map(|item| {
+            let element = subject.scene.get(item.id)?;
+            if element.aria.get("aria-hidden").is_some_and(|v| v == "true") {
+                return None;
+            }
+            let label = element.aria.get("aria-label").map(String::as_str);
+            label.or(match &element.look {
+                Look::Text(text) => Some(text.content.as_str()),
+                _ => None,
+            })
+        });
+        let all: Vec<&str> = all.map(str::trim).filter(|text| !text.is_empty()).collect();
+        let words = all.join(" ");
+        if self.words == words {
+            return Ok(());
+        }
+        let element = self.host.element()?;
+        AutomationProperties::SetName(&element, &words)?;
+        // They leave out what has no size. All that is in it stays where it is.
+        let [x, y, w, h] = visible.map(f64::from);
+        let size = element.framework()?;
+        size.SetWidth((x + w).max(0.0))?;
+        size.SetHeight((y + h).max(0.0))?;
+        self.words = words;
         Ok(())
     }
 

@@ -51,6 +51,7 @@ Microsoft.UI.Xaml.Controls.ContentDialogResult
 Microsoft.UI.Xaml.Controls.Control
 Microsoft.UI.Xaml.Controls.FontIcon
 Microsoft.UI.Xaml.Controls.Grid
+Microsoft.UI.Xaml.Controls.ImageIcon
 Microsoft.UI.Xaml.Controls.ItemCollection
 Microsoft.UI.Xaml.Controls.ItemContainer
 Microsoft.UI.Xaml.Controls.ItemsControl
@@ -88,6 +89,10 @@ Microsoft.UI.Xaml.Controls.Slider
 Microsoft.UI.Xaml.Controls.StackPanel
 Microsoft.UI.Xaml.Controls.TextBlock
 Microsoft.UI.Xaml.Controls.TextBox
+Microsoft.UI.Xaml.Controls.TextBoxTextChangingEventArgs
+Microsoft.UI.Xaml.Controls.TextCompositionChangedEventArgs
+Microsoft.UI.Xaml.Controls.TextCompositionEndedEventArgs
+Microsoft.UI.Xaml.Controls.TextCompositionStartedEventArgs
 Microsoft.UI.Xaml.Controls.ToggleMenuFlyoutItem
 Microsoft.UI.Xaml.Controls.ToggleSwitch
 Microsoft.UI.Xaml.Controls.ToolTipService
@@ -101,6 +106,9 @@ Microsoft.UI.Xaml.Hosting.ElementCompositionPreview
 Microsoft.UI.Xaml.IApplication3
 Microsoft.UI.Xaml.IApplicationOverrides
 Microsoft.UI.Xaml.Input.CharacterReceivedRoutedEventArgs
+Microsoft.UI.Xaml.Input.InputScope
+Microsoft.UI.Xaml.Input.InputScopeName
+Microsoft.UI.Xaml.Input.InputScopeNameValue
 Microsoft.UI.Xaml.Input.KeyRoutedEventArgs
 Microsoft.UI.Xaml.Input.Pointer
 Microsoft.UI.Xaml.Input.PointerEventHandler
@@ -109,6 +117,7 @@ Microsoft.UI.Xaml.Markup.IXamlMetadataProvider
 Microsoft.UI.Xaml.Media.Animation.TransitionCollection
 Microsoft.UI.Xaml.Media.CompositionTarget
 Microsoft.UI.Xaml.Media.FontFamily
+Microsoft.UI.Xaml.Media.Imaging.WriteableBitmap
 Microsoft.UI.Xaml.Media.MatrixTransform
 Microsoft.UI.Xaml.Media.MicaBackdrop
 Microsoft.UI.Xaml.Media.RectangleGeometry
@@ -126,5 +135,6 @@ Microsoft.UI.Xaml.WindowActivationState
 Microsoft.UI.Xaml.XamlRoot
 Microsoft.UI.Xaml.XamlTypeInfo.XamlControlsXamlMetaDataProvider
 Windows.Foundation.PropertyValue
+Windows.Storage.Streams.IBuffer
 Windows.UI.ViewManagement.UIColorType
 Windows.UI.ViewManagement.UISettings

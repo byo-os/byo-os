@@ -58,12 +58,32 @@ fn named(colors: &[(&str, Color)]) -> Colors {
         .collect()
 }
 
-/// `SystemFillColorCritical`, with black text in the dark as on the accent color
-pub fn danger(is_dark: bool) -> Colors {
-    let [r, g, b] = match is_dark {
+/// `SystemFillColorCritical`
+pub fn critical(is_dark: bool) -> [u8; 3] {
+    match is_dark {
         true => [0xff, 0x99, 0xa4],
         false => [0xc4, 0x2b, 0x1c],
-    };
+    }
+}
+
+/// `SystemFillColorCaution`
+pub fn caution(is_dark: bool) -> [u8; 3] {
+    match is_dark {
+        true => [0xfc, 0xe1, 0x00],
+        false => [0x9d, 0x5d, 0x00],
+    }
+}
+
+/// For the text of what destroys something, with the name of its usual color
+pub fn red_text(name: &str, is_dark: bool) -> Colors {
+    let red = solid(critical(is_dark));
+    let states = ["", "PointerOver", "Pressed"];
+    states.map(|state| (format!("{name}{state}"), red)).into()
+}
+
+/// `SystemFillColorCritical`, with black text in the dark as on the accent color
+pub fn danger(is_dark: bool) -> Colors {
+    let [r, g, b] = critical(is_dark);
     let back = |a: u8| Color { a, r, g, b };
     let front = |a: u8| Color {
         a,

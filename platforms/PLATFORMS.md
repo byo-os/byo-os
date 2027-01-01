@@ -32,11 +32,12 @@ everywhere, and what others are compared with.
 | Bevy | `system/compositor` | wgpu |
 | GTK | `platforms/gtk` | GTK 4, GSK, Pango |
 | Win32 | `platforms/win32` | Direct2D, DirectWrite, UxTheme, UI Automation |
+| WinUI | `platforms/winui` | WinUI 3, with Direct2D and DirectWrite of the Win32 backend for what we draw, see [there](winui/README.md) |
 | Apple | `platforms/apple` | SwiftUI, with AppKit and UIKit where that isn't enough |
 | Qt | `platforms/qt` | Qt 6 |
 | Web | `platforms/web` | HTML and CSS. It has no engine in it, as browsers do layout themselves, see [there](web/README.md). |
 
-WinUI, Jetpack Compose and effects such as relief and glass come later.
+Jetpack Compose and effects such as relief and glass come later.
 
 ## The two looks
 

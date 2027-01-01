@@ -218,10 +218,13 @@ impl Host {
         if window.holder.has_open_menu().unwrap_or(false) {
             return;
         }
+        let gives_text = self.writing.is_wanted_in(scene, active);
         let wanted = scene
             .focused()
             .filter(|id| scene.window_of(*id) == Some(active));
-        let native = wanted.and_then(|id| window.view.native(id));
+        // While something takes text, that is what Windows gives it to.
+        let native = wanted.filter(|_| !gives_text);
+        let native = native.and_then(|id| window.view.native(id));
         let give = |element: Result<UIElement>, state: FocusState| {
             let ui = element?.ui()?;
             // XAML also takes it away by itself, such as from what isn't there any more.
@@ -237,7 +240,10 @@ impl Host {
             .and_then(|native| give(native.focused(), state).or_say("give a control the focus"));
         if done != Some(true) {
             // One that isn't in the window yet can't have it. The next step tries again, and until then, the window has it.
-            let root = window.view.root.element();
+            let root = match gives_text {
+                true => window.holder.writer.element(),
+                false => window.view.root.element(),
+            };
             give(root, FocusState::Programmatic).or_say("give a window the focus");
         }
     }

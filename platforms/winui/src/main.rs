@@ -27,6 +27,9 @@ mod menus;
 
 #[cfg(any(windows, test))]
 #[cfg_attr(not(windows), allow(dead_code))]
+mod draft;
+#[cfg(any(windows, test))]
+#[cfg_attr(not(windows), allow(dead_code))]
 mod order;
 #[cfg(any(windows, test))]
 #[cfg_attr(not(windows), allow(dead_code))]
@@ -44,15 +47,21 @@ mod values;
 #[cfg(windows)]
 mod sheet;
 #[cfg(windows)]
+mod signs;
+#[cfg(windows)]
 mod start;
 #[cfg(windows)]
 mod surroundings;
 #[cfg(windows)]
 mod view;
 #[cfg(windows)]
+mod waker;
+#[cfg(windows)]
 mod widgets;
 #[cfg(windows)]
 mod window;
+#[cfg(windows)]
+mod writer;
 #[cfg(windows)]
 mod xaml;
 
