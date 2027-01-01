@@ -8,6 +8,9 @@ system/boot/install.sh               # build it and install to /usr, as root
 byo-session                          # from a text console
 ```
 
+Without cage, or with `BYO_KMS=1`, the compositor has the screen and the keyboard itself. It draws without a GPU then, which is for
+old and weak computers, see [`KMS.md`](../compositor/KMS.md).
+
 To have it start with the machine, as the user `byo`:
 
 ```sh
@@ -48,6 +51,7 @@ made. Besides what it copies, that needs
 
 - `cage`, and systemd with logind, or `seatd` instead
 - a Vulkan driver, e.g. `mesa-vulkan-drivers`
+- or, instead of both, for computers without a good GPU: `libseat`, `libinput` and `udev`
 - the libraries `libxkbcommon`, `libwayland-client`, `libfontconfig`, `libasound` and
   `libudev`
 - `xwayland`, for X11 apps
@@ -67,5 +71,4 @@ Wayland and X11 apps can be started from a terminal that was itself started by
 WAYLAND_DISPLAY=byo-0 DISPLAY=:1 firefox
 ```
 
-cage merges all keyboards into one, so several people can't type with one each yet.
-That needs a compositor that opens the display and the input devices by itself.
+cage merges all keyboards into one, and so does `BYO_KMS`, so several people can't type with one each yet.

@@ -5,8 +5,8 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use bevy::asset::RenderAssetUsages;
 use bevy::image::{Image, ImageFormat, ImageType};
 use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
 use byo::kitty_gfx::{self, Action, Compression, DeleteTarget, Format, Transmission};
+use wgpu_types::{Extent3d, TextureDimension, TextureFormat};
 
 use super::store::{
     DeletePlacementRequest, KittyGfxImage, KittyGfxImageStore, PendingUpload, PlacementRequest,

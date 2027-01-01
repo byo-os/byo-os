@@ -188,12 +188,13 @@ pub const SEVERAL: &str = "Settings";
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 161] = [
+const LABELS: [(&str, &str); 166] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", "Accent Color"),
     ("appearance-accent", "Accent Color"),
     ("appearance-color-scheme", "Appearance"),
     ("appearance-text-scale", "Text Size"),
+    ("appearance-text-smoothing", "Text Smoothing"),
     ("appearance-icon-theme", "App and File Icons"),
     ("appearance-symbol-theme", "Toolbar Icons"),
     ("appearance-app-icon-shape", "App Icon Shape"),
@@ -214,6 +215,7 @@ const LABELS: [(&str, &str); 161] = [
     ("appearance-titlebars", "Title Bars"),
     ("appearance-toolbar-look", "Toolbar Style"),
     ("appearance-window-animation", "Window Animations"),
+    ("appearance-window-drag", "Moving Windows"),
     ("appearance-window-zoom", "Maximize Button"),
     ("appearance-window-buttons", "Button Position"),
     ("appearance-sheet-look", "Dialogs"),
@@ -242,6 +244,9 @@ const LABELS: [(&str, &str); 161] = [
     ("wallpapers-per-screen", "Wallpaper"),
     ("display-scale", "Scale"),
     ("display-rendering", "Fractional Scaling"),
+    ("display-renderer", "Rendering"),
+    ("display-colors", "Limit Colors"),
+    ("display-pixel-size", "Pixel Size"),
     ("display-hdr", "High Dynamic Range"),
     ("display-screens", "Displays"),
     ("dock-position", "Dock Position"),

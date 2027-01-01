@@ -721,6 +721,26 @@ A `buffer` says what its numbers stand for with `color`, such as `bt2020-pq`. Wh
 floating-point numbers, where 1 is the white of everything else. Otherwise, all is converted to sRGB. New passes of the compositor must not cut off
 what is above 1. See [`system/compositor/COLOR.md`](system/compositor/COLOR.md).
 
+### Without a GPU, and e-ink
+
+`byo-compositor --software` draws everything without a GPU, with `libs/raster`, also by itself if there is none. `--software=plain` has no
+blur and reflections, `--software=direct` draws right into the picture of the screen without compositing, as desktops once did, and `--eink` is for
+paper with few colors, which can be a list of inks (`--eink=inks:black,white,orange`). `--colors=565`, `256`, `16` and so on are for old screens: with 256, a part of
+the palette follows what is shown. Photos, videos and plain areas each get another kind of dots. Reverse video is `backdrop-invert`
+for areas and `edges="inverted"` for lines. Letters of whole pixels are made from any font, also with a GPU if
+`text-smoothing` of `appearance` says so, and single ones can be drawn by hand, see
+[`TUNED.md`](https://github.com/byo-os/tuned-fonts/blob/main/tuned/TUNED.md). A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
+[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md). What draws and how many colors there are can change
+while it runs (`renderer` and `colors` in the domain `display`). Each `screen` says so, and classes such as `few-colors:`, `mono:` and `software:` follow. It can be built without the feature
+`gpu`, so types of Bevy's renderer come from `crate::gpu` there, and only what draws with a GPU may use it directly. How to keep components small is in
+[`MEMORY.md`](system/compositor/MEMORY.md).
+
+### Without another desktop
+
+`byo-compositor --kms` has the whole screen of a Linux console by itself, without winit, a GPU, cage or Wayland: screens on KMS or `/dev/fb0`, input from libinput or the
+kernel, and changing consoles. A screen has `mode` and `depth`, which can change while it runs. What draws only knows an `Output` (`software/output.rs`), which windows
+are, too. `kms-test/run.py` tries all of it in QEMU. See [`system/compositor/KMS.md`](system/compositor/KMS.md).
+
 ### Several screens
 
 Each is a `screen` object, and shows a part of one plane, whose 0 is the corner of the main one. What is at the top level is on the main one, unless it says `screen=<id>`.

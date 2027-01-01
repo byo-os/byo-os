@@ -24,7 +24,7 @@ struct Edges {
     check: f32,
     ring_count: u32,
     line_count: u32,
-    // A bit for each ring that is
+    // A bit for each ring that is, and from the 17th one, for each that is inverted
     dotted: u32,
     // How far along the pattern the node begins
     shift: f32,
@@ -92,13 +92,19 @@ fn look(start: vec2<f32>, end: vec2<f32>, soft: f32, in: VertexOutput) -> vec4<f
     let nearest = u32(max(depth - reach, 0.0) / edges.width);
     for (var ring = nearest; ring < min(nearest + 2u, edges.ring_count); ring++) {
         // Dots are at the corners, and every other pixel from there.
-        if ((edges.dotted >> ring) & 1u) == 1u && is_gap {
+        let is_inverted = ((edges.dotted >> (16u + ring)) & 1u) == 1u;
+        if ((edges.dotted >> ring) & 1u) == 1u && is_gap && !is_inverted {
             continue;
         }
         let inside = (depth - f32(ring) * edges.width) / soft + 0.5;
         let share = clamp(inside, 0.0, 1.0) - clamp(inside - edges.width / soft, 0.0, 1.0);
-        let light = edges.rings[2u * ring];
-        let dark = edges.rings[2u * ring + 1u];
+        var light = edges.rings[2u * ring];
+        var dark = edges.rings[2u * ring + 1u];
+        if is_inverted {
+            // What is behind it isn't known here. One can see black and white on everything.
+            light = vec4<f32>(vec3<f32>(select(1.0, 0.0, is_gap)), 1.0);
+            dark = light;
+        }
         let color = mix(vec4<f32>(dark.rgb * dark.a, dark.a), vec4<f32>(light.rgb * light.a, light.a), lit);
         sum += color * share;
     }

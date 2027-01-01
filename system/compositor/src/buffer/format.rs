@@ -1,7 +1,7 @@
 //! Pixel formats, by the names that `drm_fourcc.h` and Wayland have for them.
 
 use bevy::math::UVec2;
-use bevy::render::render_resource::TextureFormat;
+use wgpu_types::TextureFormat;
 
 /// What the numbers in the textures mean. The same as in `convert.wgsl`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -61,7 +61,7 @@ const YUV420: &[Plane] = &[
 ];
 
 impl Format {
-    #[cfg(target_os = "linux")]
+    #[cfg(all(target_os = "linux", feature = "gpu"))]
     pub const NAMES: &[&str] = &[
         "argb8888",
         "xrgb8888",

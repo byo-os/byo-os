@@ -303,7 +303,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 158] = [
+pub static SETTINGS: [Setting; 165] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -317,8 +317,10 @@ pub static SETTINGS: [Setting; 158] = [
     ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stretch glow light stop none"),
     ("looks", "titlebars-r", "Title bars", "windows always caption"),
     ("looks", "window-animation-r", "Window animations", "open close minimize effects zoom fade glass outlines title bar none"),
+    ("looks", "window-drag-r", "Moving windows", "move resize drag outline content live wireframe"),
     ("looks", "window-zoom-r", "Maximize button", "zoom green full screen fullscreen fit content fill size option window double-click title bar"),
     ("looks", "scale", "Text size", "font larger smaller scale zoom"),
+    ("looks", "text-smoothing-r", "Smooth text", "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"),
     ("looks", "contrast-r", "Increase contrast", "more high accessibility"),
     ("looks", "reduced-motion-r", "Reduce motion", "less animations accessibility"),
     ("desktop", "wall", "Wallpaper", "background picture image"),
@@ -413,6 +415,11 @@ pub static SETTINGS: [Setting; 158] = [
     ("display", "neighbors-r", "One Keyboard and Pointer for All Devices", "mouse trackpad share control laptop computer next to edge arrangement"),
     ("display", "device-r", "Device", "use as phone desktop automatic mode tablet mobile touch"),
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
+    ("display", "display-mode-r", "Resolution", "display screen size pixels refresh rate hz mode"),
+    ("display", "display-depth-r", "Colors", "display screen color depth bits 16 256 palette"),
+    ("display", "display-renderer-r", "Rendering", "gpu graphics processor card software hardware acceleration composited direct simple slow fast"),
+    ("display", "display-colors-r", "Limit colors", "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"),
+    ("display", "display-pixel-size-r", "Pixel size", "display screen large pixels double triple retro low resolution integer scaling"),
     ("display", "display-hdr-r", "High dynamic range", "hdr brighter than white xdr edr wide gamut colors videos"),
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Power mode", "speed low saving high performance balanced fast battery"),

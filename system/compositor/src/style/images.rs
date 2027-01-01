@@ -11,7 +11,7 @@ use bevy::prelude::*;
 
 use super::look::SkinProps;
 use super::{build_slicer, gradient, parse_slice_border, theme};
-use crate::props::view::ViewProps;
+use crate::props::view::ViewFields;
 
 /// Larger files and images aren't parts of controls. The same as in `byo-settings`.
 const MOST_BYTES: u64 = 256 * 1024;
@@ -42,10 +42,11 @@ impl SkinImage {
 
 /// On a view that shows the image of a skin
 #[derive(Component, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Skinned(pub Arc<SkinImage>);
 
 /// The image is there instead of all that the classes before it have drawn.
-pub fn replace_background(props: &mut ViewProps, skin: &str) {
+pub fn replace_background(props: &mut ViewFields, skin: &str) {
     props.skin_image = Some(skin.to_owned());
     props.background_color = None;
     props.background_gradient = None;
@@ -231,7 +232,7 @@ mod tests {
 
     #[test]
     fn an_image_replaces_what_is_drawn() {
-        let mut props = ViewProps::default();
+        let mut props = ViewFields::default();
         let classes = "p-2 border-2 border-red-500 bg-red-500 bg-linear-to-b from-white shadow-md edge-raised";
         super::super::tailwind::apply_classes(&mut props, classes);
         replace_background(&mut props, "button");

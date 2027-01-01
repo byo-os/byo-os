@@ -15,6 +15,7 @@ use byo_orchestrator::state::{Author, Changes, ObjectTree};
 use byo_orchestrator::view::View;
 
 use crate::components::LayerPlane;
+use crate::gpu::StandardMaterial;
 use crate::id_map::IdMap;
 use crate::io::ByoBatch;
 use crate::kitty_gfx::store::KittyGfxImageStore;
@@ -24,7 +25,7 @@ use crate::tree::ByoNode;
 use crate::*;
 
 /// The compositor, minus what needs a display: Bevy's layout only.
-fn app() -> App {
+pub fn app() -> App {
     app_with_emitter(io::StdoutEmitter::new())
 }
 
@@ -119,13 +120,13 @@ fn queue(app: &mut App, payload: &str) {
     app.world_mut().write_message(ByoBatch(commands));
 }
 
-fn send(app: &mut App, payload: &str) {
+pub fn send(app: &mut App, payload: &str) {
     queue(app, payload);
     app.update();
     app.update();
 }
 
-fn find(app: &App, id: &str) -> Option<Entity> {
+pub fn find(app: &App, id: &str) -> Option<Entity> {
     app.world().resource::<IdMap>().get_entity(id)
 }
 
@@ -1170,7 +1171,7 @@ fn removed_props_are_reset() {
         Transform::IDENTITY
     );
     let material = &world
-        .get::<MeshMaterial3d<StandardMaterial>>(layer.plane)
+        .get::<crate::gpu::MeshMaterial3d<StandardMaterial>>(layer.plane)
         .unwrap()
         .0;
     let material = world
@@ -1296,7 +1297,7 @@ fn order_at_the_top_level_decides_what_is_on_top() {
     // In a parent, siblings are sorted instead.
     send(&mut app, "@view p { +view a order=10 +view d order=20 }");
     let a = app.world().resource::<IdMap>().get_entity("a").unwrap();
-    assert!(!app.world().entity(a).contains::<ZIndex>());
+    assert_eq!(app.world().entity(a).get::<ZIndex>().map(|z| z.0), Some(0));
 }
 
 #[test]
@@ -1307,11 +1308,11 @@ fn in_front_of_siblings() {
         let entity = app.world().resource::<IdMap>().get_entity(id).unwrap();
         app.world().get::<ZIndex>(entity).map(|z| z.0)
     };
-    assert_eq!((z(&app, "a"), z(&app, "b")), (Some(1), None));
+    assert_eq!((z(&app, "a"), z(&app, "b")), (Some(1), Some(0)));
     // It is still the first one in the layout.
     assert_eq!(show(&app, "p"), "p(a b l)");
     send(&mut app, "@view a ~z");
-    assert_eq!(z(&app, "a"), None);
+    assert_eq!(z(&app, "a"), Some(0));
     send(&mut app, "@view a z=3 +view q { +view a z=3 }");
     assert_eq!(z(&app, "a"), Some(3));
 }
@@ -1398,7 +1399,7 @@ fn pointer_events_are_inherited() {
     );
     let ignored = |app: &App| {
         let ids = ["a", "b", "c", "d", "e"];
-        ids.map(|id| has::<Pickable>(app, id))
+        ids.map(|id| !get::<Pickable>(app, id).is_hoverable)
     };
     assert_eq!(ignored(&app), [true, true, true, false, false]);
     // Into it, out of it, and changed.
@@ -3601,7 +3602,7 @@ fn classes_depend_on_the_appearance() {
 
 /// The material of what has edges
 fn edges_of(app: &App, id: &str) -> Handle<render::edges::EdgesMaterial> {
-    type Node = bevy::ui_render::prelude::MaterialNode<render::edges::EdgesMaterial>;
+    type Node = crate::gpu::MaterialNode<render::edges::EdgesMaterial>;
     get::<Node>(app, id).0.clone()
 }
 
@@ -3805,8 +3806,8 @@ fn edges_come_and_go() {
 
 #[test]
 fn ink_spreads_from_where_it_is_pressed() {
+    use crate::gpu::MaterialNode;
     use ButtonState::{Pressed, Released};
-    use bevy::ui_render::prelude::MaterialNode;
     use render::splash::{SplashMaterial, Spreading};
     let (mut app, output) = app_with_output();
     send(
@@ -4896,7 +4897,7 @@ fn the_size_of_everything() {
 #[test]
 fn a_screen_shows_hdr_while_there_is_some() {
     use bevy::camera::Hdr;
-    use bevy::render::render_resource::TextureFormat;
+    use wgpu_types::TextureFormat;
     let (mut app, output) = app_with_output();
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
@@ -4962,6 +4963,34 @@ fn a_screen_shows_hdr_while_there_is_some() {
 }
 
 /// Open one more window next to the first one, and have the camera draw both.
+/// Each pixel that is drawn is four of the window, and pointers are still where they are seen.
+#[test]
+fn larger_pixels() {
+    let mut app = app();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera>>();
+    let camera = cameras.iter(world).next().unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    send(&mut app, "+display-settings d pixel-size=2");
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    let only = screens.main().unwrap();
+    assert_eq!((only.pixels, only.shown), (UVec2::new(640, 360), 1.0));
+    assert_eq!((only.place.width, only.place.height), (640.0, 360.0));
+    assert!(screens.plane().is_some_and(|p| p.density == 1.0));
+    let world = app.world_mut();
+    let mut windows = world.query::<&Window>();
+    assert_eq!(windows.single(world).unwrap().scale_factor(), 2.0);
+    let mut shows = world.query::<&screens::Shows>();
+    let parts = &shows.single(world).unwrap().parts;
+    assert_eq!((parts[0].ratio, parts[0].offset), (0.5, Vec2::ZERO));
+    send(&mut app, "@display-settings d ~pixel-size");
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    assert_eq!(screens.main().unwrap().pixels, UVec2::new(1280, 720));
+    assert!(screens.plane().is_none());
+}
+
 fn second_screen(app: &mut App) -> Entity {
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
@@ -4999,8 +5028,10 @@ fn several_screens() {
     // Nothing is new about the first one.
     let told = output.take_now();
     assert_eq!(told.matches("+screen ").count(), 1, "{told}");
-    let second = "x=1280 y=0 width=800 height=600 scale=1 pixel-ratio=1 pixels=\"800 600\" window";
+    let second =
+        "x=1280 y=0 width=800 height=600 scale=1 pixel-ratio=1 pixels=\"800 600\" renderer=gpu";
     assert!(told.contains(second), "{told}");
+    assert!(told.contains(" colors=all window"), "{told}");
     let place = |app: &App, id: &str| {
         let middle = get::<bevy::ui::UiGlobalTransform>(app, id).translation;
         (middle, get::<ComputedNode>(app, id).size())
@@ -5695,7 +5726,7 @@ fn a_view_can_be_copied() {
     assert_eq!(hidden, [Rect::new(10.0, 20.0, 60.0, 50.0)]);
     let image = app.world().resource::<Assets<Image>>().get(&mirror.image);
     let usage = image.unwrap().texture_descriptor.usage;
-    assert!(usage.contains(bevy::render::render_resource::TextureUsages::COPY_SRC));
+    assert!(usage.contains(wgpu_types::TextureUsages::COPY_SRC));
 
     // Where the pointer is on it, unless something else is in front
     let point = |app: &mut App, at: &str| {

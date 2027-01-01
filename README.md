@@ -12,6 +12,8 @@ A terminal-protocol-based desktop environment. All communication happens via ECM
 - For X11 apps, `xwayland`
 - `assets/fonts/fetch.sh` gets fonts for emoji and for scripts such as Chinese or Arabic
   (70 MB). Without it, they depend on the fonts of the system
+- `assets/fonts/fetch-tuned.sh` gets [letters in whole pixels](https://github.com/byo-os/tuned-fonts) for small text on screens with
+  few colors (22 MB), which the tests of the compositor need
 
 ## Building
 
@@ -44,6 +46,9 @@ examples/ime          simple input methods and an on-screen keyboard, in Python
 ./build.sh     # build everything
 ./run.sh       # start the desktop
 ```
+
+Without a GPU, everything is drawn by the processor, which happens by itself on Linux. `./run.sh --software=plain` is faster, and `--eink`
+is for e-ink, see [SOFTWARE.md](system/compositor/SOFTWARE.md).
 
 `./try-devices.sh` opens two desktops with homes of their own and a server on this computer, to try accounts, devices and families.
 

@@ -110,6 +110,7 @@ function compositorLayout(el: HTMLElement, props: Props) {
     const filters = [];
     if (blur !== undefined) filters.push(`blur(${Math.max(0, blur)}px)`);
     if (saturation !== undefined) filters.push(`saturate(${Math.max(0, saturation)})`);
+    if (props["backdrop-invert"] !== undefined) filters.push(`invert(${String(props["backdrop-invert"]) === "false" ? 0 : 1})`);
     if (filters.length) style.backdropFilter = filters.join(" ");
     layoutTransform(style, props, el.dataset.kind !== "view");
     if (typeof props.cursor === "string" && /^[a-z-]+$/.test(props.cursor)) style.cursor = props.cursor;

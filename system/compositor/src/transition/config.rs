@@ -325,7 +325,8 @@ impl TransitionConfig {
                 | AnimatableProp::BackdropBlur
                 | AnimatableProp::BoxShadow
         );
-        if !is_fade && crate::style::theme::current().has_reduced_motion {
+        let theme = crate::style::theme::current();
+        if theme.is_still || (!is_fade && theme.has_reduced_motion) {
             return None;
         }
         self.rules.iter().find(|r| match &r.property {

@@ -15,13 +15,12 @@ use parley::{FontFamily, FontFamilyName, Alignment, AlignmentOptions, Layout, Po
 use swash::FontRef;
 
 use crate::{
-    add_glyph_to_atlas,
     error::TextError,
     get_glyph_atlas_info,
     parley_context::{FontCx, LayoutCx, ScaleCx},
     ComputedTextBlock, Font, FontAtlasKey, FontAtlasSet, FontHinting, FontSmoothing, FontSource,
     Justify, LetterSpacing, LineBreak, LineHeight, PositionedGlyph, TextBounds, TextEntity,
-    TextFont, TextLayout,
+    FontFeatureTag, FontFeatures, TextFont, TextLayout,
 };
 use crate::{RemSize, TextBrush};
 
@@ -188,6 +187,11 @@ impl TextPipeline {
                 }
             }
 
+            // BYO/OS: see `hard`.
+            layout_cx.0.has_whole_advances = sections.iter().any(|s| match s.text_item {
+                TextElement::Text { font, .. } => font.font_smoothing == FontSmoothing::None,
+                TextElement::Box(_) => false,
+            });
             let text = self.text_buffer.as_str();
             let layout = &mut computed.layout;
 
@@ -213,6 +217,11 @@ impl TextPipeline {
             // BYO/OS: see `ComputedTextBlock::line_box`.
             let mut probes: Vec<(u32, FontFamily<'static>, f32, &TextFont)> = Vec::new();
 
+            let plain = FontFeatures::builder()
+                .set(FontFeatureTag::STANDARD_LIGATURES, 0)
+                .set(FontFeatureTag::CONTEXTUAL_LIGATURES, 0)
+                .set(FontFeatureTag::CONTEXTUAL_ALTERNATES, 0)
+                .build();
             let mut start = 0;
             for section in sections.drain(..) {
                 match section.text_item {
@@ -270,10 +279,14 @@ impl TextPipeline {
                             StyleProperty::FontStyle(text_font.style.into()),
                             range.clone(),
                         );
-                        builder.push(
-                            StyleProperty::FontFeatures((&text_font.font_features).into()),
-                            range.clone(),
-                        );
+                        // BYO/OS: letters that are joined, or change next to others, have no drawing of their own, and no space for what makes
+                        // them special. Other scripts can't do without that.
+                        let is_hard = text_font.font_smoothing == FontSmoothing::None;
+                        let features = match is_hard && text.chars().all(|c| c < '\u{590}' || !c.is_alphabetic()) {
+                            true => &plain,
+                            false => &text_font.font_features,
+                        };
+                        builder.push(StyleProperty::FontFeatures(features.into()), range.clone());
                         builder.push(
                             StyleProperty::FontVariations((&text_font.font_variations).into()),
                             range,
@@ -473,13 +486,33 @@ impl TextPipeline {
                                                 .build(),
                                         );
                                     }
-                                    let added = add_glyph_to_atlas(
-                                        font_atlases,
-                                        textures,
-                                        maybe_scaler.as_mut().unwrap(),
-                                        font_smoothing,
+                                    let scaler = maybe_scaler.as_mut().unwrap();
+                                    // BYO/OS: see `hard`. What has colors stays as it is.
+                                    let mut texture = crate::font_atlas::get_outlined_glyph_texture(
+                                        scaler,
                                         glyph_id,
+                                        font_smoothing,
                                     );
+                                    if font_smoothing == FontSmoothing::None
+                                        && matches!(texture, Ok((_, _, true)))
+                                        && let Some(glyph) = scale_cx.1.glyph(
+                                            (font.data.as_ref(), font.data.id(), font.index),
+                                            font_size,
+                                            coords,
+                                            glyph_id,
+                                        )
+                                    {
+                                        texture = Ok(crate::font_atlas::hard_glyph_texture(&glyph));
+                                    }
+                                    let added = texture.and_then(|texture| {
+                                        crate::font_atlas::add_texture_to_atlas(
+                                            font_atlases,
+                                            textures,
+                                            texture,
+                                            font_smoothing,
+                                            glyph_id,
+                                        )
+                                    });
                                     match added {
                                         // BYO/OS: fonts with pictures have none for their space.
                                         Err(TextError::FailedToGetGlyphImage(_)) => continue,
@@ -494,7 +527,8 @@ impl TextPipeline {
                             layout_info.glyphs.push(PositionedGlyph {
                                 position: size / 2.
                                     + if font_smoothing == FontSmoothing::None {
-                                        glyph_pos.floor()
+                                        // BYO/OS: what is nearly whole is.
+                                        (glyph_pos + 0.01).floor()
                                     } else {
                                         glyph_pos
                                     }

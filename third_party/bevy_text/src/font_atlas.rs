@@ -142,8 +142,18 @@ pub fn add_glyph_to_atlas(
     font_smoothing: FontSmoothing,
     glyph_id: u16,
 ) -> Result<GlyphAtlasInfo, TextError> {
-    let (glyph_texture, offset, is_alpha_mask) =
-        get_outlined_glyph_texture(scaler, glyph_id, font_smoothing)?;
+    let texture = get_outlined_glyph_texture(scaler, glyph_id, font_smoothing)?;
+    add_texture_to_atlas(font_atlases, textures, texture, font_smoothing, glyph_id)
+}
+
+/// BYO/OS: the second half of [`add_glyph_to_atlas`]
+pub(crate) fn add_texture_to_atlas(
+    font_atlases: &mut Vec<FontAtlas>,
+    textures: &mut Assets<Image>,
+    (glyph_texture, offset, is_alpha_mask): (Image, Vec2, bool),
+    font_smoothing: FontSmoothing,
+    glyph_id: u16,
+) -> Result<GlyphAtlasInfo, TextError> {
     let mut add_char_to_font_atlas = |atlas: &mut FontAtlas| -> Result<(), TextError> {
         atlas.add_glyph(
             textures,
@@ -185,6 +195,23 @@ pub fn add_glyph_to_atlas(
 
     get_glyph_atlas_info(font_atlases, GlyphCacheKey { glyph_id })
         .ok_or(TextError::InconsistentAtlasState)
+}
+
+/// BYO/OS: the same for a glyph whose pixels are all or nothing
+pub(crate) fn hard_glyph_texture(glyph: &crate::hard::HardGlyph) -> (Image, Vec2, bool) {
+    let pixel = |is_on: &bool| [255, 255, 255, if *is_on { 255 } else { 0 }];
+    let image = Image::new(
+        Extent3d {
+            width: glyph.width,
+            height: glyph.height,
+            depth_or_array_layers: 1,
+        },
+        TextureDimension::D2,
+        glyph.pixels.iter().flat_map(pixel).collect(),
+        TextureFormat::Rgba8UnormSrgb,
+        RenderAssetUsages::MAIN_WORLD,
+    );
+    (image, Vec2::new(glyph.left as f32, glyph.top as f32), true)
 }
 
 /// Get the texture of the glyph as a rendered image, and its offset

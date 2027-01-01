@@ -20,6 +20,11 @@ The compositor has a `screen` object for each one, also if there is only one:
 | `device`                      | What it is used as, such as `phone`. There is nothing for a desktop, see [`DEVICES.md`](../../services/DEVICES.md) |
 | `hdr-capable`, `hdr`, `headroom`, `gamut` | Whether it can show more than white, and does, see [`COLOR.md`](COLOR.md#what-programs-hear) |
 | `cutout`                      | Where a camera is: `x y width height`, in logical pixels on this screen        |
+| `mode`, `modes`, `depth`, `depths` | How many pixels and colors it shows, and could show. Only if that can be changed, see [`KMS.md`](KMS.md#screens) |
+| `pixel-size`                  | How many pixels of the display are one of `pixels`, in each direction, if that is [more than one](SCALE.md#larger-pixels) |
+| `renderer`, `renderers`       | What draws now, `gpu`, `software`, `plain`, `direct` or `simple`, and what [someone could choose](SOFTWARE.md#while-it-runs) |
+| `colors`                      | With how many colors: a name of [`--colors`](SOFTWARE.md#few-colors), or `all`. In Rust, `screen.palette()` has the number |
+| `paper`                       | The screen is e-ink, see [`SOFTWARE.md`](SOFTWARE.md#e-ink). Everything is light then, unless someone chooses dark |
 
 Others see the ID with the name of the compositor, as in `compositor:dp-1`, and use it like that. In Rust, `byo::screens::Screens` knows
 them all, with one line for each command.
@@ -79,8 +84,9 @@ and makes an object of each, which the compositor observes:
 Only where they are to each other matters. They are moved so that there is no gap, and none covers another one
 (`byo::screens::settle`). One that isn't in the list is to the right of the others. `scale` is as in [`SCALE.md`](SCALE.md), instead of that for all, and so is `hdr` (see [`COLOR.md`](COLOR.md#the-setting)).
 
-An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130,40`, with commas as it can have no spaces. Without `device`, `byo-settings` says that a
-screen is a phone if its shorter side has less than 500 px, also for those that have no entry.
+An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130,40`, with commas as it can have no spaces. `mode=1024x768@60` and `depth=16` are for
+[screens of our own](KMS.md#screens). Without `device`, `byo-settings` says that a
+screen is a phone if its shorter side has less than 500 px, also for those that have no entry. A monitor with 640 × 480 on [KMS](KMS.md) isn't.
 The name is that of the plug, as we don't get to know which monitor it is: two that are swapped get the settings of each other.
 
 ## Orientation

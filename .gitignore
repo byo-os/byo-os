@@ -18,6 +18,10 @@ __pycache__/
 # Got by assets/fonts/fetch.sh
 /assets/fonts/noto/
 
+# Got by assets/fonts/fetch-tuned.sh
+/assets/fonts/tuned/
+/assets/fonts/tuned.new/
+
 # Got by assets/nudge/fetch.sh
 /assets/nudge/icons/
 /assets/nudge/icons.new/

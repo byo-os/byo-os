@@ -131,6 +131,23 @@ Open [Display](byo-settings:display) and drag the Scale slider. The recommended 
 
 To make only text larger, use Text size in [Appearance](byo-settings:looks).
 
+If letters look blurry on a display with large pixels, turn off Smooth text in [Appearance](byo-settings:looks), or choose Only large text. Letters are then made of whole
+pixels. With Sharper on LCDs, they use the red, green and blue strips of the display instead, if nothing is drawn with a GPU.
+
+## Change the resolution
+
+If BYO/OS runs right on the computer and not in a window or with a graphics card of its own, [Display](byo-settings:display) also has Resolution and Colors. The first resolution in the menu is the best one for your display. After choosing another one, choose Keep within 15 seconds. If you can’t see anything, wait, and the previous one comes back.
+
+Fewer colors are for old computers. What is in between is made of small dots then.
+
+## Choose how everything is drawn
+
+Everything is drawn by your graphics card if there is one. In [Display](byo-settings:display), Rendering lets the processor do it instead, for example if the graphics card has problems. “Software, without Transparency” and the ones below it are faster on slow computers.
+
+With Limit Colors, everything has only as many colors as old computers had, or is black and white. Both change at once, and nothing has to be restarted.
+
+With a larger Pixel Size, each pixel is a square of 2 × 2, 3 × 3 or 4 × 4 of the display. That looks like an old display, and is faster on a slow computer with a large one. Everything also gets larger, unless the display has very small pixels.
+
 ## See videos in high dynamic range
 
 If your display can show it, [Display](byo-settings:display) has High dynamic range. With Automatic, it is on while there is a video or picture that has it. Its bright parts are brighter than white then, and everything else stays as it is.

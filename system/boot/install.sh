@@ -14,6 +14,7 @@ case $profile in
   *) cargo build --workspace ;;
 esac
 assets/fonts/fetch.sh
+assets/fonts/fetch-tuned.sh || echo "Without tuned letters, small ones without smooth edges are less good"
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
 for name in orchestrator attach compositor controls text clipboard windows files archives devices devices-pipe remote remote-run remote-helper remote-shell transfer folders backup store buffer-feeds remote-host reach together remote-apps remote-desktop icons widgets widgets-standard hardware search capture contacts permissions pickers share shelf mail mailbox messages chat preview media characters dictionary input keyboard speech dictation conversion-build wayland dbus install-package calendar weather network-firewall wallpapers versions components assistant passwords lock screensaver fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast stocks reader feedback address-book clipboard-history torrents containers disk-utility backup-browser device-center machines maps color-meter trackpad video-editor agents screenshot audio-recorder camera browser webview web-app keyring calculator photos solitaire minefield mixer editor notes paint font-book help icon-browser character-map lexicon task-manager disk-usage config-editor rules device-info licenses open; do

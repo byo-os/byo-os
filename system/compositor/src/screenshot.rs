@@ -6,15 +6,13 @@ use std::time::Duration;
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
-use bevy::render::render_resource::PollType;
-use bevy::render::renderer::RenderDevice;
-use bevy::render::view::screenshot::{Screenshot, ScreenshotCaptured};
 use bevy::ui::{UiGlobalTransform, UiSystems};
 use bevy::window::{CursorIcon, CursorOptions, PrimaryWindow, RequestRedraw};
 
 use crate::capture::{
     self, AloneRequest, AloneRequests, Job, Part, Recording, Secrets, Step, Worker, rect_prop,
 };
+use crate::gpu::{self, RenderDevice, Screenshot, ScreenshotCaptured};
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
 use crate::pointer::Pointer;
@@ -327,7 +325,7 @@ pub fn take(
         if let Some(device) = device {
             // Waiting for the GPU with a timeout can fail an assertion in wgpu.
             std::thread::sleep(WAIT);
-            let _ = device.poll(PollType::Poll);
+            gpu::poll(&device);
         }
         redraw.write(RequestRedraw);
     }

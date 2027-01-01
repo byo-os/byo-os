@@ -25,6 +25,13 @@ pub struct ForMonitor {
     pub name: String,
 }
 
+impl ForMonitor {
+    #[cfg_attr(not(all(target_os = "linux", feature = "kms")), allow(dead_code))]
+    pub fn new(monitor: Entity, name: String) -> Self {
+        Self { monitor, name }
+    }
+}
+
 /// More windows than this are a mistake.
 const MOST: usize = 8;
 
@@ -243,6 +250,7 @@ fn wanted_size(args: &[String]) -> Option<(u32, u32)> {
 }
 
 /// Whether one of them has the keyboard
+#[cfg(feature = "windows")]
 pub fn has_focus<'a>(windows: impl IntoIterator<Item = &'a Window>) -> bool {
     windows.into_iter().any(|w| w.focused)
 }

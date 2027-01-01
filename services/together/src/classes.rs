@@ -50,10 +50,10 @@ static DOMAINS: [Domain; 66] = [
          colors-mountain-view-studio colors-workstation-classic colors-redwood-classic colors-menlo-classic colors-ceramic \
          titlebars toolbar-look window-buttons titlebar-shape titlebar-raise menu-bar menu-bar-style menu-bar-height panel-look \
          launcher-look scroll-bar-side window-frame-bottom dock-side window-title search-sign panel-logo window-signs \
-         window-frame-corners sheet-look button-order dialog-buttons window-animation window-zoom titlebar-height window-button-width window-button-gap \
+         window-frame-corners sheet-look button-order dialog-buttons window-animation window-drag window-zoom titlebar-height window-button-width window-button-gap \
          window-close-width window-button-height window-frame-width window-frame-top window-box-width scroll-bars overscroll \
          scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look",
-        "text-scale pointer-size", "device"),
+        "text-scale text-smoothing pointer-size", "device"),
     domain("audio-recorder", "quality", "", "input folder"),
     // Turned off on one device, it must not end the backups of the others.
     domain("backup", "", "", "automatic on-battery on-metered upload-limit include exclude folders"),
@@ -72,7 +72,7 @@ static DOMAINS: [Domain; 66] = [
     domain("dictation", "language", "shortcut", "enabled engine model live-model address online-model allowed"),
     domain("dictionary", "", "", "order off"),
     domain("disk-usage", "size other-volumes view", "", ""),
-    domain("display", "", "", "scale rendering hdr screens"),
+    domain("display", "", "", "scale rendering renderer colors pixel-size hdr screens"),
     domain("dock", "",
         "style position autohide minimize-into-app background previews taskbar-pinned taskbar-group apps", ""),
     domain("editor", "wrap font-family open-in-tabs", "font-size", "recent"),

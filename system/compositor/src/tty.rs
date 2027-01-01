@@ -357,7 +357,12 @@ pub fn update_tty_fonts(
             .and_then(|h| font_store.digit_width(h, &fonts))
             .unwrap_or(DEFAULT_ADVANCE);
         let size = resolved.font_size;
-        let cell = Vec2::new(size * advance, size * 1.2);
+        let mut cell = Vec2::new(size * advance, size * 1.2);
+        let theme = crate::style::theme::current();
+        if theme.smoothing(size) == bevy::text::FontSmoothing::None {
+            // Letters are a whole number of pixels wide then.
+            cell.x = (cell.x * theme.density).round().max(1.0) / theme.density;
+        }
         if state.font.handles != handles || state.font.size != size || state.font.cell != cell {
             let first = handle.clone();
             state.font = TtyFont {
@@ -821,6 +826,7 @@ fn spawn_runs(
 
             let mut text_font = TextFont {
                 font_size: FontSize::Px(font.size),
+                font_smoothing: crate::style::theme::current().smoothing(font.size),
                 ..default()
             };
             if !run.text.is_ascii()
