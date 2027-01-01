@@ -172,6 +172,33 @@ impl Row {
     }
 }
 
+/// How far a value is on the way from the least to the most
+pub fn way_to([min, max]: [f64; 2], value: f64) -> f64 {
+    match max > min {
+        true => ((value - min) / (max - min)).clamp(0.0, 1.0),
+        false => 0.0,
+    }
+}
+
+/// How much of a slider is before the part that is filled, in it, and after it, if that goes from `from` to the value
+pub fn filled(range: [f64; 2], from: f64, value: f64) -> [f64; 3] {
+    let (from, value) = (way_to(range, from), way_to(range, value));
+    let (start, end) = (from.min(value), from.max(value));
+    [start, end - start, 1.0 - end]
+}
+
+/// `x y width height` in the content of a window, in the pixels of all of the window. `above` is the height of what is above the
+/// content, which has pixels already.
+pub fn in_pixels(rect: [f32; 4], scale: f32, above: i32) -> [f32; 4] {
+    let [x, y, width, height] = rect.map(|v| v * scale);
+    [x, y + above as f32, width, height]
+}
+
+/// The other way around, for a point
+pub fn in_content([x, y]: [f32; 2], scale: f32, above: i32) -> (f32, f32) {
+    (x / scale, (y - above as f32) / scale)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -288,5 +315,24 @@ mod tests {
             ..both
         };
         assert_eq!(heading.back(), Back::Nothing);
+    }
+
+    #[test]
+    fn knows_where_things_are_in_the_window() {
+        let [x, y, width, height] = in_pixels([10.0, 20.0, 30.0, 40.0], 1.5, 48);
+        assert_eq!([x, y, width, height], [15.0, 78.0, 45.0, 60.0]);
+        assert_eq!(in_content([x, y], 1.5, 48), (10.0, 20.0));
+        // On the title bar
+        assert!(in_content([0.0, 10.0], 1.0, 32).1 < 0.0);
+    }
+
+    #[test]
+    fn fills_a_slider_from_anywhere() {
+        assert_eq!(filled([-10.0, 10.0], 0.0, 5.0), [0.5, 0.25, 0.25]);
+        assert_eq!(filled([-10.0, 10.0], 0.0, -5.0), [0.25, 0.25, 0.5]);
+        assert_eq!(filled([0.0, 1.0], 0.5, 0.5), [0.5, 0.0, 0.5]);
+        // Out of its range, and without one
+        assert_eq!(filled([0.0, 1.0], -3.0, 9.0), [0.0, 1.0, 0.0]);
+        assert_eq!(way_to([1.0, 1.0], 1.0), 0.0);
     }
 }

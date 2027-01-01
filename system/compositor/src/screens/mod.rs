@@ -32,9 +32,10 @@ pub use edge::EdgeProps;
 #[cfg(feature = "windows")]
 pub use monitors::has_focus;
 pub use monitors::{
-    FollowsMonitors, ForMonitor, StartScreens, first_will_fill, first_window, full_window,
-    wanted_windows, window_of_mouse,
+    FollowsMonitors, StartScreens, first_will_fill, first_window, wanted_windows, window_of_mouse,
 };
+#[cfg(all(target_os = "linux", feature = "kms"))]
+pub use monitors::{ForMonitor, full_window};
 pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
 pub use remote::{RemoteHand, RemoteInput, RemoteStep};

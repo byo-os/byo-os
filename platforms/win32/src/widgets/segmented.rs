@@ -38,7 +38,9 @@ pub fn draw(d: &mut Drawing) {
             (HOT, true) => 6,
             (state, _) => state,
         };
-        d.part(Class::Toolbar, (1, state), [x, 0, width, height]);
+        if let Some((class, part)) = tool::flat(d, 1, state) {
+            d.part(class, part, [x, 0, width, height]);
+        }
         let inner = [x + line, line, width - 2 * line, height - 2 * line];
         d.text(label, d.ink(), Align::Center, inner);
         if is_chosen {

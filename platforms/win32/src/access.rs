@@ -1,11 +1,11 @@
 //! What screen readers get to know: all of a window that means something, in the order in which it is drawn, and what one
 //! can do with it.
 
-mod what;
+pub mod what;
 
 use std::collections::HashMap;
 
-use byo_compositor::engine::{Input, Look, NodeId};
+use byo_compositor::engine::{Input, NodeId};
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, WPARAM};
 use windows::Win32::Graphics::Gdi::{ClientToScreen, ScreenToClient};
 use windows::Win32::System::Com::SAFEARRAY;
@@ -112,13 +112,13 @@ pub fn changed(host: &Host, changed: &[NodeId]) {
     let mut news = Vec::new();
     {
         let mut state = host.state.borrow_mut();
-        let now = what::focused(&state);
+        let now = what::focused(&*state);
         if now != state.told.focused {
             state.told.focused = now;
             focused = now.and_then(|id| provider(&state, id, Item::Node(id)));
         }
         for id in changed {
-            let Some(new) = shows(&state, *id) else {
+            let Some(new) = shows(&*state, *id) else {
                 continue;
             };
             let old = state.told.shown.insert(*id, new);
@@ -268,10 +268,9 @@ impl Provider {
 
     /// What is less important in a row, or next to its name: the first of these props that it has
     fn row_text(&self, names: &[&str]) -> VARIANT {
-        let all = names.iter().filter_map(|name| self.prop(name));
-        let mut all = all.filter(|text| !text.is_empty());
-        all.next()
-            .map_or_else(VARIANT::default, |text| VARIANT::from(text.as_str()))
+        let text =
+            self.with(|state| Some(VARIANT::from(what::row_text(state, self.node()?, names)?)));
+        text.unwrap_or_default()
     }
 
     /// It is the window of a dialog.
@@ -294,23 +293,14 @@ impl Provider {
 
     /// A prop of the widget, or for screen readers
     fn prop(&self, name: &str) -> Option<String> {
-        self.with(|state| {
-            let element = state.scene.get(self.node()?)?;
-            match &element.look {
-                Look::Widget(widget) => widget.props.get(name).cloned(),
-                _ => element.aria.get(name).cloned(),
-            }
-        })
-        .ok()
+        self.with(|state| what::prop(state, self.node()?, name).map(str::to_owned))
+            .ok()
     }
 
-    /// `name` is that of a widget. ARIA has the same numbers with other names.
-    fn number(&self, name: &str) -> Option<f64> {
-        let number = match self.is_widget() {
-            true => self.prop(name),
-            false => self.prop(&format!("aria-value{name}")),
-        };
-        number?.parse().ok()
+    /// The least, the most, and what one step is
+    fn range(&self) -> Result<[f64; 3]> {
+        let what = self.what()?;
+        self.with(|state| Some(what::range(state, self.node()?, what)))
     }
 
     fn shows(&self) -> Option<Shows> {
@@ -332,13 +322,7 @@ impl Provider {
                 false => self.tool_menu(),
             };
         }
-        match self.prop("aria-expanded") {
-            Some(expanded) => Some(expanded == "true"),
-            None => self
-                .prop("aria-haspopup")
-                .filter(|v| v != "false")
-                .map(|_| false),
-        }
+        self.with(|state| what::is_open(state, self.node()?)).ok()
     }
 
     /// One of several that can be chosen
@@ -361,8 +345,8 @@ impl Provider {
     }
 
     fn is_enabled(&self) -> bool {
-        let is_off = |name| self.prop(name).is_some_and(|v| v != "false");
-        !is_off("disabled") && !is_off("aria-disabled")
+        self.with(|state| Some(what::is_enabled(state, self.node()?)))
+            .unwrap_or(true)
     }
 
     /// What we draw has nothing that would take a value.
@@ -381,11 +365,8 @@ impl Provider {
 
     /// Nobody may read what is in it.
     fn is_password(&self) -> bool {
-        self.with(|state| {
-            let is_it = state.typing.is_on && state.typing.node == self.node();
-            Some(is_it && state.typing.purpose.as_deref() == Some("password"))
-        })
-        .unwrap_or(false)
+        self.with(|state| Some(what::is_password(state, self.node()?)))
+            .unwrap_or(false)
     }
 
     fn choices(&self) -> Result<Vec<(String, String)>> {
@@ -414,15 +395,7 @@ impl Provider {
 
     /// What we draw only knows pointers, so one presses its middle.
     fn click(&self, id: NodeId) -> Result<()> {
-        let at = self.with(|state| {
-            let at = state
-                .scene
-                .visible(id)
-                .map(|[x, y, w, h]| (x + w / 2.0, y + h / 2.0));
-            let front = at.and_then(|(x, y)| state.scene.at(self.root, x, y));
-            // Something else can be on top of it.
-            Some(at.filter(|_| front.is_some_and(|front| state.scene.is_in(front, id))))
-        })?;
+        let at = self.with(|state| Some(what::middle(&state.scene, self.root, id)))?;
         let (x, y) = at.ok_or_else(unsupported)?;
         let host = host().ok_or_else(gone)?;
         let window = self.root;
@@ -533,15 +506,8 @@ impl IRawElementProviderSimple_Impl for Provider_Impl {
         let what = self.what()?;
         let is_widget = self.is_widget();
         let has = match pattern {
-            UIA_InvokePatternId => {
-                matches!(what, Is::Button | Is::Link)
-                    || what == Is::MenuItem && self.shows().is_none()
-            }
-            // Nobody knows of a button that isn't down whether it could stay there.
-            UIA_TogglePatternId => match self.shows() {
-                Some(Shows::Checked(state)) => what != Is::Button || state == ToggleState_On,
-                _ => false,
-            },
+            UIA_InvokePatternId => what::can_invoke(what, self.shows()),
+            UIA_TogglePatternId => what::can_toggle(what, self.shows()),
             UIA_RangeValuePatternId => matches!(self.shows(), Some(Shows::Number(_))),
             UIA_ValuePatternId => what.has_text_as_value() && !self.is_password(),
             UIA_SelectionPatternId => match is_widget {
@@ -586,21 +552,17 @@ impl IRawElementProviderSimple_Impl for Provider_Impl {
             }
             UIA_IsPasswordPropertyId => VARIANT::from(self.is_password()),
             UIA_IsDialogPropertyId => {
-                let role = self.prop("role");
-                let is_it = matches!(role.as_deref(), Some("dialog" | "alertdialog"));
-                VARIANT::from(is_it || self.is_dialog())
+                let is_it = self.with(|state| Some(what::is_dialog(state, self.node()?)));
+                VARIANT::from(is_it.unwrap_or(false) || self.is_dialog())
             }
             UIA_HeadingLevelPropertyId if what == Is::Heading => {
-                // Without a level, ARIA has the second one.
-                let level = self.prop("aria-level").and_then(|v| v.parse::<i32>().ok());
-                VARIANT::from(HeadingLevel1.0 + level.unwrap_or(2).clamp(1, 9) - 1)
+                let level = self.with(|state| Some(what::heading_level(state, self.node()?)))?;
+                VARIANT::from(HeadingLevel1.0 + level - 1)
             }
             UIA_ItemStatusPropertyId if what == Is::Row => self.row_text(&["badge", "count"]),
             UIA_FullDescriptionPropertyId if what == Is::Row => self.row_text(&["detail"]),
             UIA_LevelPropertyId if what == Is::Row => {
-                // The first level is 1 here.
-                let level = self.prop("level").and_then(|v| v.parse::<f64>().ok());
-                VARIANT::from(level.unwrap_or(0.0).clamp(0.0, 100.0) as i32 + 1)
+                VARIANT::from(self.with(|state| Some(what::row_level(state, self.node()?)))?)
             }
             UIA_HelpTextPropertyId => match self.prop("tooltip") {
                 Some(text) => VARIANT::from(text.as_str()),
@@ -744,7 +706,7 @@ impl IRangeValueProvider_Impl for Provider_Impl {
         if self.is_read_only()? {
             return Err(unsupported());
         }
-        let (min, max) = (self.Minimum()?, self.Maximum()?);
+        let [min, max, _] = self.range()?;
         self.choose(value.max(min).min(max).to_string())
     }
 
@@ -760,21 +722,11 @@ impl IRangeValueProvider_Impl for Provider_Impl {
     }
 
     fn Maximum(&self) -> Result<f64> {
-        let without = if self.what()? == Is::Stepper {
-            f64::from(i32::MAX)
-        } else {
-            1.0
-        };
-        Ok(self.number("max").unwrap_or(without))
+        Ok(self.range()?[1])
     }
 
     fn Minimum(&self) -> Result<f64> {
-        let without = if self.what()? == Is::Stepper {
-            f64::from(i32::MIN)
-        } else {
-            0.0
-        };
-        Ok(self.number("min").unwrap_or(without))
+        Ok(self.range()?[0])
     }
 
     fn LargeChange(&self) -> Result<f64> {
@@ -782,12 +734,7 @@ impl IRangeValueProvider_Impl for Provider_Impl {
     }
 
     fn SmallChange(&self) -> Result<f64> {
-        let step = self.number("step").filter(|step| *step > 0.0);
-        let without = match self.what()? {
-            Is::Stepper => 1.0,
-            _ => (self.Maximum()? - self.Minimum()?) / 100.0,
-        };
-        Ok(step.unwrap_or(without))
+        Ok(self.range()?[2])
     }
 }
 

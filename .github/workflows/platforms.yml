@@ -158,6 +158,85 @@ jobs:
           name: ios
           path: shots
 
+  android:
+    if: ${{ inputs.only == 'android' }}
+    runs-on: ubuntu-24.04
+    env:
+      # Small, and without services of Google. Our apps use nothing of those.
+      IMAGE: system-images;android-36;google_atd;x86_64
+      # Nobody debugs here, and four apps with all that take too much space.
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: rustup toolchain install && rustup target add x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('platforms/android/platform.toml', 'platforms/android/gradle/libs.versions.toml') }}
+      # The SDK and NDK are on this computer already, as are the licenses that GitHub has agreed to.
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 cargo run -p byo-native -- build android $APPS --target x86_64-linux-android
+      - name: Look at the APKs
+        run: |
+          tools=$ANDROID_HOME/build-tools/36.0.0
+          for apk in target/native/android/*/*.apk; do
+            ls -lh "$apk"
+            # Newer phones have larger pages of memory.
+            "$tools/zipalign" -c -P 16 4 "$apk"
+          done
+          "$ANDROID_HOME"/ndk/30.*/toolchains/llvm/prebuilt/*/bin/llvm-readelf -lW target/x86_64-linux-android/debug/libbyo_app.so | grep LOAD > parts
+          cat parts
+          ! grep -vE '0x(4000|10000)$' parts
+      - name: Start a phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          mkdir shots
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin
+          # If one of these had a license that nobody has agreed to, this would fail, and that is right.
+          "$tools/sdkmanager" --install emulator "$IMAGE" < /dev/null
+          "$tools/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7 < /dev/null
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > shots/emulator.log 2>&1 &
+          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 1; done'
+      - name: Start them
+        run: |
+          for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $scale 0; done
+          for apk in target/native/android/*/*.apk; do adb install -r "$apk"; done
+          for mode in light dark; do
+            adb shell cmd uimode night $([ $mode = dark ] && echo yes || echo no)
+            for shown in $SHOWN; do
+              name=$mode-${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
+              id=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump packagename target/native/android/$app/*.apk)
+              adb logcat -c || true
+              adb shell am start -W -n "$id/org.byo.host.MainActivity" ${page:+--esa args $page}
+              for i in $(seq 60); do adb logcat -d -s byo > shots/log; grep -q drawn shots/log && break; sleep 1; done
+              # What the picture has to have can come after that.
+              sleep 4
+              adb exec-out screencap -p > shots/$name.png
+              pid=$(adb shell pidof -s "$id" || true)
+              # If it has ended, everything says more.
+              adb logcat -d ${pid:+--pid=$pid} > shots/$name.log
+              if [ -z "$pid" ] || ! grep -q drawn shots/log; then
+                is_bad=1; echo "== $name"
+                adb logcat -d -b main,crash > shots/$name-all.log || true
+                tail -n 60 shots/$name-all.log | cut -c1-500
+              fi
+              adb shell am force-stop "$id"
+            done
+          done
+          rm -f shots/log
+          [ -z "${is_bad:-}" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android
+          path: shots
+
   windows:
     if: ${{ !inputs.only || inputs.only == 'windows' }}
     runs-on: windows-latest
@@ -292,6 +371,8 @@ jobs:
           mkdir -p dumps
           # Programs that this shell starts would inherit that nobody is told if they crash.
           start() { MSYS_NO_PATHCONV=1 python -c 'import ctypes, subprocess, sys; ctypes.windll.kernel32.SetErrorMode(0); subprocess.run(["cmd", "/c"] + sys.argv[1:])' "$@"; }
+          # What screen readers get to know, from the first argument on
+          spoken() { powershell -ExecutionPolicy Bypass -File "$GITHUB_WORKSPACE\\.github\\uia.ps1" "${@:2}" > shots/$1.txt 2>&1 || echo "== $1: $(tail -n 3 shots/$1.txt)"; }
           is_good=true
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
@@ -302,13 +383,15 @@ jobs:
             screen $name
             grep -q "is shown" shots/$name.log || is_good=false
             case $shown in
-              gallery) hands 'press 843 241' 'press 829 446' 'picture gallery-1' 'press 25 52' 'picture gallery-2' 'keys {ESC}' 'press 815 395' 'picture gallery-3' 'keys {DOWN}{ENTER}' 'picture gallery-4' 'move 500 500' 'wheel -600' 'picture gallery-5' 'keys %v' 'picture gallery-6' 'keys {RIGHT}' 'picture gallery-7' 'keys {ESC}{ESC}' ;;
-              gallery/fields) hands 'press 750 188' 'keys ^aHello, world{!}' 'press 750 290' 'keys secret{TAB}' 'picture fields-1' 'press 840 609' 'picture fields-2' 'keys {ESC}' 'wait 500' 'press 803 658' 'picture fields-3' 'keys {ESC}' 'wait 500' 'right 760 190' 'picture fields-4' 'keys {ESC}' 'wait 500' 'press 840 609' 'wait 500' 'keys {ESC}' ;;
+              gallery) hands 'press 843 241' 'press 829 446' 'picture gallery-1' 'press 25 52' 'picture gallery-2' 'keys {ESC}' 'press 815 395' 'picture gallery-3' 'keys {DOWN}{ENTER}' 'picture gallery-4' 'move 500 500' 'wheel -600' 'picture gallery-5' 'keys %v' 'picture gallery-6' 'keys {RIGHT}' 'picture gallery-7' 'keys {ESC}{ESC}'
+                spoken gallery-spoken -Watch 3; spoken gallery-press -Press Buttons -Watch 3; hands 'picture gallery-8' ;;
+              gallery/fields) spoken fields-spoken; hands 'press 750 188' 'keys ^aHello, world{!}' 'press 750 290' 'keys secret{TAB}' 'picture fields-1' 'press 840 609' 'picture fields-2' 'keys {ESC}' 'wait 500' 'press 803 658' 'picture fields-3' 'keys {ESC}' 'wait 500' 'right 760 190' 'picture fields-4' 'keys {ESC}' 'wait 500' 'press 840 609' 'wait 500' 'keys {ESC}' ;;
               gallery/dialogs) hands 'press 823 189' 'picture dialogs-1' 'keys {ESC}' 'wait 500' 'press 823 238' 'picture dialogs-2' 'keys {ESC}' 'wait 500' 'press 823 389' 'picture dialogs-3' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dialogs-4' 'keys {ESC}' 'wait 500' 'press 823 238' 'wait 500' 'press 877 15' 'picture dialogs-5' 'keys %{F4}' 'picture dialogs-6' 'keys {ESC}' 'wait 500' 'keys ^w' 'wait 1000' 'picture dialogs-7' ;;
               notes) hands 'keys ^n' 'wait 800' 'keys Hello{ENTER}This is text.' 'picture notes-1' 'right 530 185' 'wait 1000' 'picture notes-7' 'keys {ESC}' 'wait 500' 'press 25 52' 'picture notes-2' 'keys {ESC}' 'press 78 52' 'picture notes-3' 'keys {UP}{RIGHT}' 'picture notes-4' 'keys {ESC}{ESC}{ESC}' 'right 600 200' 'picture notes-5' 'keys {ESC}' 'press 412 84' 'picture notes-6' 'keys {ESC}'
                 # Again and again, as some things only go wrong sometimes
                 again() { all=(); for i in $(seq $1); do all+=('press 130 52' 'wait 300' 'keys {ESC}{ESC}' 'right 600 200' "${@:2}" 'keys {ESC}'); done; hands "${all[@]}"; }
-                again 24 'wait 700' ;;
+                again 24 'wait 700'
+                spoken notes-spoken -Watch 3 ;;
               gallery/buttons) hands 'keys {TAB}{TAB}{TAB}' 'picture buttons-1' 'press 840 15' 'picture buttons-2' ;;
               gallery/lists) hands 'press 400 300' 'keys {DOWN}{DOWN}' 'picture lists-1' 'down 400 15' 'move 380 30' 'move 360 60' 'up 340 80' 'picture lists-2' ;;
               calculator) hands 'keys 12{+}3' 'keys {ENTER}' 'picture calculator-1' ;;
@@ -317,12 +400,26 @@ jobs:
             sleep 1
             echo "== $name"; tail -n 40 shots/$name.log
           done
+          # A picture that it takes itself
+          (cd target/native/winui/gallery && BYO_HOST_SHOT="$(cygpath -w "$GITHUB_WORKSPACE/shots/own.png")" start gallery.cmd) > shots/own.log 2>&1 < /dev/null
+          sleep 12; taskkill //F //IM byo-orchestrator.exe || true
           # In the dark
           reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' //v AppsUseLightTheme //t REG_DWORD //d 0 //f
           (cd target/native/winui/gallery && cmd //c gallery.cmd) > shots/dark.log 2>&1 < /dev/null
           sleep 15
           screen dark
           hands 'press 25 52' 'picture dark-1' 'keys {ESC}' 'press 60 212' 'wait 500' 'picture dark-2' 'press 840 609' 'picture dark-3' 'keys {ESC}' 'wait 500' 'press 60 278' 'wait 500' 'press 823 238' 'picture dark-4' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dark-5'
+          # Everything gets larger while it runs, as if the window went to another screen, and it starts like that.
+          # Windows offers only as much as fits on the screen.
+          powershell -Command "Set-DisplayResolution -Width 1920 -Height 1080 -Force" || true
+          hands 'press 60 278' 'scale 1' 'picture large-1' 'scale 2' 'picture large-2' 'press 90 318' 'wait 500' 'picture large-3' 'scale 0' 'picture large-4'
+          taskkill //F //IM byo-orchestrator.exe || true
+          reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' //v AppsUseLightTheme //t REG_DWORD //d 1 //f
+          hands 'scale 2'
+          (cd target/native/winui/notes && start notes.cmd) > shots/large.log 2>&1 < /dev/null
+          sleep 15
+          hands 'picture large' 'keys ^n' 'wait 800' 'keys Hello' 'win 190' 'wait 2500' 'picture emoji-1' 'keys {ENTER}' 'wait 500' 'keys {ESC}' 'wait 500' 'picture emoji-2' 'scale 0' 'press 302 52' 'picture full-1' 'keys {ESC}{F11}' 'wait 1500' 'picture full-2' 'keys {F11}' 'wait 1500' 'picture full-3'
+          powershell -Command "Set-DisplayResolution -Width 1024 -Height 768 -Force" || true
           taskkill //F //IM byo-orchestrator.exe || true
           # They are started again right away, so nobody would notice.
           if grep "has crashed" shots/*.log; then is_good=false; fi

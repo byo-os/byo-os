@@ -53,20 +53,21 @@ pub fn draw(d: &mut Drawing) {
     if state != DISABLED && d.props.has("pressed") {
         state = PRESSED;
     }
-    let class = if is_plain {
-        Class::Toolbar
-    } else {
-        Class::Button
-    };
     // The one that is pressed by Return, and the most important one
     let is_main = d.props.has("default") || d.props.get("variant") == Some("primary");
     if state == NORMAL && is_main && !is_plain {
         state = 5;
     }
-    d.part(class, (1, state), [0, 0, width, height]);
+    let back = match is_plain {
+        true => tool::flat(d, 1, state),
+        false => Some((Class::Button, (1, state))),
+    };
+    if let Some((class, part)) = back {
+        d.part(class, part, [0, 0, width, height]);
+    }
     let color = match is_plain {
         true => d.ink(),
-        false => d.ink_on(class, (1, state)),
+        false => d.ink_on(Class::Button, (1, state)),
     };
     let arrow = arrow(d);
     let inside = d.px(3.0);

@@ -54,6 +54,7 @@ pub fn style(props: Props, env: &Env) -> String {
         return match props.get("tone") {
             Some("accent") => format!("accent {light}{more}"),
             Some("danger") => format!("danger {light}{more}"),
+            Some("quiet") if !props.has("solid") => format!("quiet {light}{more}"),
             _ if props.has("solid") || is_bubble(props) => format!("covering {light}{more}"),
             _ => format!("subtle {light}{more}"),
         };
@@ -72,6 +73,7 @@ fn own_colors(style: &str, env: &Env) -> Option<Colors> {
     let is_selected = style.split(' ').any(|word| word == "selected");
     match style.split(' ').next()? {
         "danger" => Some(colors::danger(env.is_dark)),
+        "quiet" => Some(colors::quiet(env.is_dark, is_selected)),
         "covering" => Some(colors::covering(env.is_dark, is_selected)),
         "subtle" => Some(colors::subtle("Button", env.is_dark, is_selected)),
         _ => None,

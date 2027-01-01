@@ -14,9 +14,9 @@ pub enum Memory {
 impl Memory {
     pub fn open(&self) -> io::Result<Source> {
         let file = match self {
-            #[cfg(target_os = "linux")]
+            #[cfg(any(target_os = "linux", target_os = "android"))]
             Self::Shm(name) => open_file(&format!("/dev/shm/{}", name.trim_start_matches('/')))?,
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(not(any(target_os = "linux", target_os = "android")))]
             Self::Shm(name) => open_shm(name)?,
             Self::Path(path) => open_file(path)?,
         };
@@ -54,9 +54,9 @@ impl Source {
         self.check(offset, into.len() as u64)?;
         // This isn't mapped, because access to what has been cut off in the meantime
         // would end the process.
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", target_os = "android"))]
         return std::os::unix::fs::FileExt::read_exact_at(&self.file, into, offset);
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(not(any(target_os = "linux", target_os = "android")))]
         return read_mapped(&self.file, self.size, offset, into);
     }
 }
@@ -74,7 +74,7 @@ fn open_file(path: &str) -> io::Result<std::fs::File> {
     Ok(file)
 }
 
-#[cfg(all(unix, not(target_os = "linux")))]
+#[cfg(all(unix, not(any(target_os = "linux", target_os = "android"))))]
 fn open_shm(name: &str) -> io::Result<std::fs::File> {
     use std::os::fd::FromRawFd;
     let name = std::ffi::CString::new(name)?;
@@ -89,7 +89,7 @@ fn open_shm(name: &str) -> io::Result<std::fs::File> {
 }
 
 /// Shared memory can't be read like a file everywhere.
-#[cfg(all(unix, not(target_os = "linux")))]
+#[cfg(all(unix, not(any(target_os = "linux", target_os = "android"))))]
 fn read_mapped(file: &std::fs::File, size: u64, offset: u64, into: &mut [u8]) -> io::Result<()> {
     use std::os::fd::AsRawFd;
     if into.is_empty() {

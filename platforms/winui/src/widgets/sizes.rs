@@ -9,7 +9,7 @@ use byo_host_win32::widgets::Props;
 use byo_winui_bindings::*;
 use windows_core::{EventRevoker, Interface, Result};
 
-use super::{Env, Native, button, is_native, style};
+use super::{Env, Native, button, group, is_native, style};
 use crate::host::{Happened, host};
 use crate::xaml::{OrSay, Xaml, canvas};
 
@@ -18,6 +18,8 @@ pub struct Bench {
     place: Canvas,
     controls: RefCell<HashMap<String, Native>>,
     words: TextBlock,
+    /// It knows what its arrows are called in the language of Windows, which is asked once.
+    numbers: RefCell<Option<NumberBox>>,
     /// It was said once that there are no templates yet.
     has_said: Cell<bool>,
     _loaded: EventRevoker,
@@ -40,13 +42,49 @@ impl Bench {
                 host.happened(Happened::CanMeasure);
             }
         })?;
+        let numbers = NumberBox::new().and_then(|numbers| {
+            numbers.SetSpinButtonPlacementMode(NumberBoxSpinButtonPlacementMode::Inline)?;
+            numbers.ui()?.SetIsTabStop(false)?;
+            place.children()?.Append(&numbers.element()?)?;
+            Ok(numbers)
+        });
         Ok(Self {
+            numbers: RefCell::new(numbers.or_say("make a field for numbers")),
             place,
             controls: RefCell::default(),
             words: TextBlock::new()?,
             has_said: Cell::new(false),
             _loaded: loaded,
         })
+    }
+
+    /// What screen readers call the two arrows of a field for numbers. It is known once controls have their templates.
+    pub fn arrows(&self) -> Option<[String; 2]> {
+        let numbers = self.numbers.take()?;
+        let element = numbers.element().ok()?;
+        // It names them while it gets its template.
+        let has_template = numbers
+            .control()
+            .and_then(|control| control.ApplyTemplate());
+        has_template.or_say("give a field for numbers its template");
+        let name = |part: &str| {
+            let button = part_of(&element, part).ok()??;
+            let name = AutomationProperties::GetName(&button).ok()?;
+            Some(name).filter(|name| !name.is_empty())
+        };
+        let found = name("UpSpinButton").zip(name("DownSpinButton"));
+        let children = self.place.children().and_then(|all| {
+            let mut at = 0;
+            match all.IndexOf(&element, &mut at)? {
+                true => all.RemoveAt(at),
+                false => Ok(()),
+            }
+        });
+        children.or_say("put a field for numbers away");
+        if found.is_none() {
+            eprintln!("WinUI doesn’t say what the arrows of a field for numbers are called");
+        }
+        found.map(|(up, down)| [up, down])
     }
 
     /// Put it into a window, or into another one.
@@ -110,6 +148,22 @@ impl Bench {
     }
 }
 
+/// A part of the template of something
+fn part_of(element: &UIElement, name: &str) -> Result<Option<UIElement>> {
+    for i in 0..VisualTreeHelper::GetChildrenCount(element)? {
+        let Ok(child) = VisualTreeHelper::GetChild(element, i)?.cast::<UIElement>() else {
+            continue;
+        };
+        if child.framework()?.Name()? == name {
+            return Ok(Some(child));
+        }
+        if let Some(found) = part_of(&child, name)? {
+            return Ok(Some(found));
+        }
+    }
+    Ok(None)
+}
+
 pub struct Sizes {
     pub bench: Rc<Bench>,
     pub env: Env,
@@ -117,10 +171,10 @@ pub struct Sizes {
 
 impl Widgets for Sizes {
     fn measure(&mut self, widget: &Asking) -> Measured {
-        if !is_native(widget.name) {
+        let props = Props(&widget.props.0);
+        if !is_native(widget.name, props) {
             return Measured::default();
         }
-        let props = Props(&widget.props.0);
         let size = self.bench.measure(widget.name, props, &self.env);
         let Some(size) = size.or_say("measure a control") else {
             return Measured::default();
@@ -139,6 +193,11 @@ impl Widgets for Sizes {
             width,
             height,
             min_width: can_shrink.then_some(width.min(40.0)),
+            // The name of a group is below what is in it.
+            insets: match widget.name {
+                "button-group" => [0.0, 0.0, group::CAPTION, 0.0],
+                _ => [0.0; 4],
+            },
             ..Default::default()
         }
     }

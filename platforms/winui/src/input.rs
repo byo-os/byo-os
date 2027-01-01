@@ -187,6 +187,7 @@ impl Host {
                 continue;
             }
             self.uses_keys.set(false);
+            self.pane.untouched();
             // What is unfinished stays where it is.
             self.finish_writing(window);
             let native = self.native_at(window, at);
@@ -326,6 +327,9 @@ impl Host {
                 let Some(known) = known else {
                     return false;
                 };
+                if matches!(phase, Phase::End) {
+                    self.pane.touched(window, at);
+                }
                 if let Some(node) = known.native {
                     if matches!(phase, Phase::End) {
                         self.give_focus(node);

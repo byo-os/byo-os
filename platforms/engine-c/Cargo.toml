@@ -12,3 +12,7 @@ byo-compositor = { path = "../../system/compositor" }
 serde_json = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true
+
+# Bevy brings it, and it insists on one of two kinds of activities, which nothing here uses. The host has its own.
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
