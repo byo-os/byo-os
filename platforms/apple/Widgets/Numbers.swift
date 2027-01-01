@@ -118,15 +118,22 @@ struct StepperWidget: View {
       if !text.isEmpty {
         Text(verbatim: text).monospacedDigit().lineLimit(1).accessibilityHidden(true)
       }
+      buttons
+        .accessibilityLabel(Text(verbatim: widget.spoken))
+        .accessibilityValue(Text(verbatim: text.isEmpty ? String(value) : text))
+    }
+  }
+
+  @ViewBuilder private var buttons: some View {
+    #if os(macOS)
       Stepper(
         label: { Text(verbatim: widget.spoken) }, onIncrement: change(1), onDecrement: change(-1)
       )
       .labelsHidden()
-      // Otherwise, it isn't in the middle of the row on iOS.
       .fixedSize()
-      .accessibilityLabel(Text(verbatim: widget.spoken))
-      .accessibilityValue(Text(verbatim: text.isEmpty ? String(value) : text))
-    }
+    #else
+      StepperButtons(less: change(-1), more: change(1))
+    #endif
   }
 
   private var value: Double { chosen.flatMap { Double($0) } ?? widget.number("value") ?? 0 }
@@ -142,6 +149,52 @@ struct StepperWidget: View {
     return { act.change("value", String(next)) }
   }
 }
+
+#if !os(macOS)
+  /// That of UIKit: the one of SwiftUI isn't where its own size says that it is.
+  private struct StepperButtons: UIViewRepresentable {
+    /// Nothing for one that can't be pressed
+    let less: (() -> Void)?
+    let more: (() -> Void)?
+
+    final class Coordinator: NSObject {
+      var buttons: StepperButtons
+
+      init(_ buttons: StepperButtons) { self.buttons = buttons }
+
+      /// It is always in the middle, if it can, so this says which one it was.
+      @MainActor @objc func changed(_ stepper: UIStepper) {
+        let way: Double = stepper.value
+        stepper.value = 0
+        if way < 0 { buttons.less?() } else if way > 0 { buttons.more?() }
+      }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UIStepper {
+      let stepper = UIStepper()
+      stepper.stepValue = 1
+      stepper.addTarget(
+        context.coordinator, action: #selector(Coordinator.changed(_:)), for: .valueChanged)
+      return stepper
+    }
+
+    func updateUIView(_ stepper: UIStepper, context: Context) {
+      context.coordinator.buttons = self
+      stepper.minimumValue = less == nil ? 0 : -1
+      stepper.maximumValue = more == nil ? 0 : 1
+      stepper.value = 0
+      stepper.isEnabled = context.environment.isEnabled
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIStepper, context: Context)
+      -> CGSize?
+    {
+      uiView.intrinsicContentSize
+    }
+  }
+#endif
 
 struct ProgressWidget: View {
   let widget: Widget
