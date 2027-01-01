@@ -83,7 +83,7 @@ Only where they are to each other matters. They are moved so that there is no ga
 
 An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130,40`, with commas as it can have no spaces. `mode=1024x768@60` and `depth=16` are for
 [screens of our own](KMS.md#screens). Without `device`, `byo-settings` says that a
-screen is a phone if its shorter side has less than 500 px, also for those that have no entry.
+screen is a phone if its shorter side has less than 500 px, also for those that have no entry. A monitor with 640 × 480 on [KMS](KMS.md) isn't.
 The name is that of the plug, as we don't get to know which monitor it is: two that are swapped get the settings of each other.
 
 ## Orientation

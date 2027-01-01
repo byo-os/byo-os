@@ -54,7 +54,10 @@ fn usual_device(screen: &Screen) -> Option<&'static str> {
     if is_window_there && std::env::var_os(DEVICE_THERE).is_none_or(|d| d != "auto") {
         return None;
     }
-    (screen.place.width.min(screen.place.height) < PHONE_WIDTH).then_some("phone")
+    // Old monitors show 640 × 480. Phones have their display built in, and it is high.
+    let is_monitor = screen.mode.is_some() && !screen.key().starts_with("dsi") && screen.is_wide();
+    let is_small = screen.place.width.min(screen.place.height) < PHONE_WIDTH;
+    (is_small && !is_monitor).then_some("phone")
 }
 
 /// Whether Tab goes to buttons and other controls, too
@@ -1013,7 +1016,11 @@ mod tests {
             !out.contains(" device=") && !out.contains("screen-settings"),
             "{out}"
         );
-        let out = send("+screen c:dsi-1 width=390 height=844");
+        // An old monitor is none, either.
+        let out = send("+screen c:vga-1 width=640 height=480 mode=640x480@60");
+        assert!(!out.contains("screen-settings"), "{out}");
+        send("-screen c:vga-1");
+        let out = send("+screen c:dsi-1 width=390 height=844 mode=390x844@60");
         has(
             &out,
             "+screen-settings screen-dsi-1 name=dsi-1 device=phone",
