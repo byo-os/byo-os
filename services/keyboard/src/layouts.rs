@@ -371,7 +371,10 @@ impl Layout {
         for one in found.flat_map(|(_, all)| all.chars()) {
             // What has a key of its own doesn't have to be here, too.
             let has_key = self.is_plain() && self.rows.iter().any(|r| r.contains(one));
-            if one != small && !all.contains(&one) && (!has_key || self.own.iter().any(|(_, o)| o.contains(one))) {
+            if one != small
+                && !all.contains(&one)
+                && (!has_key || self.own.iter().any(|(_, o)| o.contains(one)))
+            {
                 all.push(one);
             }
         }
@@ -400,7 +403,8 @@ impl Layout {
     pub fn decimal(&self) -> char {
         let language = self.id.split('+').next().unwrap_or_default();
         match language {
-            "en" | "en-gb" | "es-419" | "de-ch" | "fr-ch" | "he" | "ar" | "fa" | "ur" | "hi" | "th" => '.',
+            "en" | "en-gb" | "es-419" | "de-ch" | "fr-ch" | "he" | "ar" | "fa" | "ur" | "hi"
+            | "th" => '.',
             _ if !self.is_plain() => '.',
             _ => ',',
         }
@@ -436,9 +440,17 @@ pub fn label(character: char) -> String {
         '\u{200c}' => "⎸⎹".to_owned(),
         '\u{200d}' => "⁀".to_owned(),
         // They are written above, below or next to a letter.
-        '\u{300}'..='\u{36f}' | '\u{64b}'..='\u{65f}' | '\u{670}' | '\u{591}'..='\u{5c7}'
-        | '\u{900}'..='\u{903}' | '\u{93a}'..='\u{93c}' | '\u{93e}'..='\u{94f}' | '\u{962}'..='\u{963}'
-        | '\u{e31}' | '\u{e34}'..='\u{e3a}' | '\u{e47}'..='\u{e4e}' => format!("◌{character}"),
+        '\u{300}'..='\u{36f}'
+        | '\u{64b}'..='\u{65f}'
+        | '\u{670}'
+        | '\u{591}'..='\u{5c7}'
+        | '\u{900}'..='\u{903}'
+        | '\u{93a}'..='\u{93c}'
+        | '\u{93e}'..='\u{94f}'
+        | '\u{962}'..='\u{963}'
+        | '\u{e31}'
+        | '\u{e34}'..='\u{e3a}'
+        | '\u{e47}'..='\u{e4e}' => format!("◌{character}"),
         _ => character.to_string(),
     }
 }
@@ -531,8 +543,8 @@ fn of_xkb(name: &str) -> Option<&'static str> {
         "us(colemak_dh)" => "en+colemak-dh",
         "fr(bepo)" => "fr+bepo",
         // These are languages, or countries that are called like other languages.
-        "de" | "fr" | "es" | "pt" | "it" | "nl" | "fi" | "no" | "is" | "pl" | "sk" | "hu" | "ro" | "hr" | "tr"
-        | "lv" | "lt" | "ru" | "bg" | "mk" | "th" => find(name)?.id,
+        "de" | "fr" | "es" | "pt" | "it" | "nl" | "fi" | "no" | "is" | "pl" | "sk" | "hu"
+        | "ro" | "hr" | "tr" | "lv" | "lt" | "ru" | "bg" | "mk" | "th" => find(name)?.id,
         _ => return None,
     })
 }
@@ -663,7 +675,12 @@ mod tests {
             assert_eq!(layout.marks.chars().count(), 5, "{}", layout.id);
             assert_eq!(layout.digits.chars().count(), 10, "{}", layout.id);
             for (row, shifted) in layout.rows.iter().zip(layout.shifted) {
-                assert_eq!(row.chars().count(), shifted.chars().count(), "{}", layout.id);
+                assert_eq!(
+                    row.chars().count(),
+                    shifted.chars().count(),
+                    "{}",
+                    layout.id
+                );
             }
         }
         // What a key of its own has in one arrangement can be held in the others.
@@ -722,7 +739,11 @@ mod tests {
         assert_eq!(all.iter().filter(|c| **c == 'é').count(), 1);
         for layout in LAYOUTS.iter() {
             for letter in layout.rows.concat().chars() {
-                assert!(layout.variants(letter).len() <= 11, "{} {letter}", layout.id);
+                assert!(
+                    layout.variants(letter).len() <= 11,
+                    "{} {letter}",
+                    layout.id
+                );
             }
         }
     }
@@ -750,7 +771,10 @@ mod tests {
         assert_eq!(of_language("uk_UA.UTF-8"), Some("uk"));
         assert_eq!(ids(guess("us,ru", "")), ["en", "ru"]);
         // Belarusian and Belgium, and Ukrainian and the United Kingdom
-        assert_eq!(ids(guess("by,be,ua,uk", "")), ["be", "nl-be", "uk", "en-gb"]);
+        assert_eq!(
+            ids(guess("by,be,ua,uk", "")),
+            ["be", "nl-be", "uk", "en-gb"]
+        );
         assert_eq!(ids(parse("fr+dvorak fr").unwrap()), ["fr+dvorak", "fr"]);
         assert_eq!(ids(parse("fr\nde\nxx\nfr").unwrap()), ["fr", "de"]);
         assert!(parse("auto").is_none() && parse("").is_none());

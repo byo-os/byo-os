@@ -17,7 +17,11 @@ pub fn emoji_for<'a>(data: &'a str, word: &str, count: usize) -> Vec<&'a str> {
         }
     }
     found.sort_by_key(|(far, _)| *far);
-    found.into_iter().take(count).map(|(_, emoji)| emoji).collect()
+    found
+        .into_iter()
+        .take(count)
+        .map(|(_, emoji)| emoji)
+        .collect()
 }
 
 #[cfg(test)]

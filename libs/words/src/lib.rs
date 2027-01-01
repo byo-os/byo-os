@@ -6,6 +6,7 @@ mod affixes;
 mod emoji;
 mod guess;
 mod learned;
+pub mod packed;
 mod swipe;
 
 pub use affixes::expand;
@@ -186,7 +187,11 @@ impl Words {
     fn narrow_all(&self, letters: &[char]) -> Range<usize> {
         let all = 0..self.len();
         letters.iter().enumerate().fold(all, |range, (depth, c)| {
-            if range.is_empty() { range } else { self.narrow(range, depth, *c) }
+            if range.is_empty() {
+                range
+            } else {
+                self.narrow(range, depth, *c)
+            }
         })
     }
 
@@ -216,7 +221,9 @@ impl Words {
         let range = self.narrow_all(&key);
         let all = self.next(range, key.len());
         let sum: f64 = all.iter().map(|(_, r)| self.share(r)).sum();
-        let all = all.into_iter().map(|(c, r)| (c, self.share(&r) / sum.max(1e-12)));
+        let all = all
+            .into_iter()
+            .map(|(c, r)| (c, self.share(&r) / sum.max(1e-12)));
         all.collect()
     }
 
@@ -304,13 +311,20 @@ fn is_mark(c: char) -> bool {
 /// The word that someone is typing, at the end of a text
 pub fn last_word(before: &str) -> &str {
     let is_part = |c: char| c.is_alphabetic() || is_mark(c) || matches!(c, '\'' | '’' | '-');
-    let start = before.char_indices().rev().take_while(|(_, c)| is_part(*c)).last();
-    start.map_or("", |(at, _)| before[at..].trim_start_matches(['\'', '’', '-']))
+    let start = before
+        .char_indices()
+        .rev()
+        .take_while(|(_, c)| is_part(*c))
+        .last();
+    start.map_or("", |(at, _)| {
+        before[at..].trim_start_matches(['\'', '’', '-'])
+    })
 }
 
 /// The word before that, if it is in the same sentence
 pub fn word_before(before: &str) -> &str {
-    let rest = before[..before.len() - last_word(before).len()].trim_end_matches([' ', '\u{a0}', ',']);
+    let rest =
+        before[..before.len() - last_word(before).len()].trim_end_matches([' ', '\u{a0}', ',']);
     last_word(rest)
 }
 
@@ -351,7 +365,11 @@ pub(crate) mod tests {
         assert!(words.has("teh") && !words.has("'s") && !words.has("monday1"));
         assert!(words.has("don’t") && words.has("don't") && !words.has("dont"));
         assert!(words.has("zyzzyva"));
-        let top: Vec<&str> = words.top(0..words.len(), 3).into_iter().map(|i| words.text(i)).collect();
+        let top: Vec<&str> = words
+            .top(0..words.len(), 3)
+            .into_iter()
+            .map(|i| words.text(i))
+            .collect();
         assert_eq!(top, ["the", "to", "I"]);
         assert_eq!(words.narrow_all(&['h', 'e']).len(), 3);
     }

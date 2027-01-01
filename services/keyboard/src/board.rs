@@ -63,10 +63,9 @@ const SURE: f64 = 0.28;
 const BLUR: f64 = 0.42;
 
 /// Categories of a `character-view`, and what stands for them
-pub const CATEGORIES: [(&str, &str); 10] = [
+pub const CATEGORIES: [(&str, &str); 9] = [
     ("recent", "🕘"),
     ("emoji-smileys", "😀"),
-    ("emoji-people", "👋"),
     ("emoji-nature", "🐻"),
     ("emoji-food", "🍔"),
     ("emoji-activities", "⚽"),
@@ -75,6 +74,10 @@ pub const CATEGORIES: [(&str, &str); 10] = [
     ("emoji-signs", "🔣"),
     ("emoji-flags", "🏁"),
 ];
+
+/// The same as one list, for `sideways` of a `character-view`. People come right after faces, as on phones of others.
+pub const SIDEWAYS: &str = "recent, emoji-smileys+emoji-people, emoji-nature, emoji-food, emoji-activities, \
+                            emoji-travel, emoji-objects, emoji-signs, emoji-flags";
 
 /// The same for what isn't an emoji
 pub const CHARACTERS: [(&str, &str); 10] = [
@@ -138,7 +141,10 @@ impl Page {
     }
 
     pub fn has_grid(self) -> bool {
-        matches!(self, Self::Emoji | Self::Characters | Self::Stickers | Self::Track)
+        matches!(
+            self,
+            Self::Emoji | Self::Characters | Self::Stickers | Self::Track
+        )
     }
 }
 
@@ -958,11 +964,7 @@ impl Board {
             quiet(id, side + STRIP_KEY * i as f64, act);
         }
         for (i, (id, act)) in end.into_iter().enumerate() {
-            quiet(
-                id,
-                self.width - side - STRIP_KEY * (i + 1) as f64,
-                act,
-            );
+            quiet(id, self.width - side - STRIP_KEY * (i + 1) as f64, act);
         }
     }
 
@@ -1043,7 +1045,11 @@ impl Board {
                 }];
             }
             Spot::Left | Spot::Right => {
-                self.x = if spot == Spot::Left { 0.0 } else { wide - self.width };
+                self.x = if spot == Spot::Left {
+                    0.0
+                } else {
+                    wide - self.width
+                };
                 // On a phone, what is left is at the other side, with a key to change that.
                 let x = if is_beside { 0.0 } else { -self.x };
                 self.panes = vec![Pane {
@@ -1133,7 +1139,11 @@ impl Board {
         }
         let is_below = y >= self.rows_end;
         let is_move = |k: &Key| matches!(k.act, Act::Move(_));
-        if let Some(key) = self.keys.iter().find(|k| is_move(k) && k.at.distance(x, y) <= 6.0) {
+        if let Some(key) = self
+            .keys
+            .iter()
+            .find(|k| is_move(k) && k.at.distance(x, y) <= 6.0)
+        {
             return Some(key);
         }
         let in_rows = |k: &&Key| k.at.y < self.rows_end && !is_move(k);
@@ -1237,7 +1247,10 @@ impl Board {
             Some((one, (across * across + down * down) / (BLUR * BLUR) / 2.0))
         };
         let mut all: Vec<(char, f64)> = self.keys.iter().filter_map(cost).collect();
-        let own = all.iter().filter(|(c, _)| *c == letter).map(|(_, far)| *far);
+        let own = all
+            .iter()
+            .filter(|(c, _)| *c == letter)
+            .map(|(_, far)| *far);
         let least = own.fold(f64::MAX, f64::min);
         // It was held, or comes from elsewhere.
         if least > MOST {

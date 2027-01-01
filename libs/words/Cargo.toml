@@ -6,3 +6,4 @@ license.workspace = true
 
 [dependencies]
 unicode-normalization = "0.1"
+flate2 = "1"

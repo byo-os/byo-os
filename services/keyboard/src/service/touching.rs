@@ -68,7 +68,11 @@ impl Service {
             level: self.level(),
             has_globe: self.choices.len() > 1,
             above,
-            spot: if is_sideways { self.options.spot_sideways } else { self.options.spot },
+            spot: if is_sideways {
+                self.options.spot_sideways
+            } else {
+                self.options.spot
+            },
             moved: self.carried.or(self.options.moved),
             has_few: self.has_few(),
             has_digits: self.options.has_digits,
@@ -140,7 +144,16 @@ impl Service {
                 self.options.show = Show::Auto;
             }
             Act::Hide => self.is_dismissed = true,
-            Act::Category(index) => self.category = *index,
+            Act::Category(index) => {
+                self.category = *index;
+                if let (Page::Emoji, Some((name, _))) =
+                    (self.page, self.page.categories().get(*index))
+                {
+                    let to = [val("category", *name)];
+                    self.out
+                        .batch(|em| em.message("navigate", "characters", &to));
+                }
+            }
             Act::Caps => {
                 self.shift = match self.shift {
                     Shift::Locked => Shift::Off,
@@ -164,7 +177,11 @@ impl Service {
     /// Have it somewhere else, also the next time.
     pub(super) fn put(&mut self, spot: Spot) {
         let is_sideways = self.screen.1 < 500.0;
-        let key = if is_sideways { "place-sideways" } else { "place" };
+        let key = if is_sideways {
+            "place-sideways"
+        } else {
+            "place"
+        };
         self.options.set(key, spot.name());
         self.choose_setting(key, spot.name());
         self.drop_fingers();
@@ -391,7 +408,9 @@ impl Service {
                 Doing::Shifting { is_used: false }
             }
             // Emoji come once it is released, as their view would be below the finger.
-            Some(Act::Page(page)) if !page.has_grid() && !key.as_ref().is_some_and(|k| k.is_quiet) => {
+            Some(Act::Page(page))
+                if !page.has_grid() && !key.as_ref().is_some_and(|k| k.is_quiet) =>
+            {
                 back_to = Some(std::mem::replace(&mut self.page, *page));
                 Doing::Paging
             }
@@ -415,7 +434,8 @@ impl Service {
             Some(Act::Named(name)) => {
                 let name = *name;
                 self.press_other(name, false);
-                let repeats = name.starts_with("Arrow") || name.starts_with("Page") || name == "Delete";
+                let repeats =
+                    name.starts_with("Arrow") || name.starts_with("Page") || name == "Delete";
                 match repeats {
                     true => Doing::Repeating {
                         name,
@@ -476,13 +496,16 @@ impl Service {
                     };
                 } else if is_other && !(can_draw && gone < DRAWS * size) {
                     // Those that count when they are pressed weren't.
-                    let counts = |k: &Key| matches!(k.act, Act::Shift | Act::Backspace | Act::Named(_));
+                    let counts =
+                        |k: &Key| matches!(k.act, Act::Shift | Act::Backspace | Act::Named(_));
                     *key = below.filter(|k| !counts(k));
                     *held_at = Some(now + HOLD);
                 }
             }
             Doing::Drawing { path } => {
-                let is_new = path.last().is_none_or(|l| (l.0 - at.0).hypot(l.1 - at.1) > 2.0);
+                let is_new = path
+                    .last()
+                    .is_none_or(|l| (l.0 - at.0).hypot(l.1 - at.1) > 2.0);
                 if is_new && path.len() < 2000 {
                     path.push(at);
                 }
@@ -594,7 +617,10 @@ impl Service {
                 }
             }
             Act::Word(index) => {
-                let Some(offer) = self.offers.get(*index).filter(|o| o.kind != writing::Kind::Typed)
+                let Some(offer) = self
+                    .offers
+                    .get(*index)
+                    .filter(|o| o.kind != writing::Kind::Typed)
                 else {
                     return;
                 };
@@ -639,7 +665,13 @@ impl Service {
     /// Where it can be on this screen
     fn spots(&self) -> Vec<Spot> {
         let is_wide = self.screen.0 >= 600.0;
-        let all = [Spot::Full, Spot::Left, Spot::Right, Spot::Split, Spot::Floating];
+        let all = [
+            Spot::Full,
+            Spot::Left,
+            Spot::Right,
+            Spot::Split,
+            Spot::Floating,
+        ];
         let fits = |s: &Spot| match s {
             Spot::Split => is_wide,
             Spot::Floating => is_wide && self.screen.1 >= 500.0,
@@ -697,15 +729,26 @@ impl Service {
         let down = if field.has_lines { down } else { 0 };
         // A finger goes where the caret should go, whichever way the text runs.
         let steps = [
-            (across, "character", ["left", "right"], ["ArrowLeft", "ArrowRight"]),
-            (down, "row", ["backward", "forward"], ["ArrowUp", "ArrowDown"]),
+            (
+                across,
+                "character",
+                ["left", "right"],
+                ["ArrowLeft", "ArrowRight"],
+            ),
+            (
+                down,
+                "row",
+                ["backward", "forward"],
+                ["ArrowUp", "ArrowDown"],
+            ),
         ];
         for (count, by, ways, keys) in steps {
             let to = usize::from(count > 0);
             for _ in 0..count.unsigned_abs() {
                 match has_verbs {
                     true => {
-                        let mut props = vec![val("by", by), val("to", ways[to]), val("seat", &*seat)];
+                        let mut props =
+                            vec![val("by", by), val("to", ways[to]), val("seat", &*seat)];
                         flag_if(&mut props, "extend", extends);
                         self.out.batch(|em| em.message("move", &target, &props));
                     }

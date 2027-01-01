@@ -81,7 +81,11 @@ impl Learned {
             .map(|((_, word), seen)| (word.as_str(), *seen))
             .collect();
         found.sort_by(|a, b| b.1.count.cmp(&a.1.count).then(b.1.last.cmp(&a.1.last)));
-        found.into_iter().take(count).map(|(word, _)| word.to_owned()).collect()
+        found
+            .into_iter()
+            .take(count)
+            .map(|(word, _)| word.to_owned())
+            .collect()
     }
 
     // -- What is never offered ---------------------------------------------------------
@@ -107,7 +111,11 @@ impl Learned {
     pub fn write(&self) -> String {
         let mut lines: Vec<String> = Vec::new();
         let count = |seen: &Seen| format!("{}\t{}", seen.count, seen.last);
-        lines.extend(self.words.iter().map(|(word, seen)| format!("w\t{word}\t{}", count(seen))));
+        lines.extend(
+            self.words
+                .iter()
+                .map(|(word, seen)| format!("w\t{word}\t{}", count(seen))),
+        );
         let pairs = self.pairs.iter();
         lines.extend(pairs.map(|((one, two), seen)| format!("p\t{one}\t{two}\t{}", count(seen))));
         lines.sort_unstable();
@@ -182,6 +190,10 @@ mod tests {
             learned.see("", &format!("word{i}"));
         }
         assert!(learned.words.len() <= MOST_WORDS && learned.words.len() > MOST_WORDS / 2);
-        assert!(learned.words.contains_key(&format!("word{}", MOST_WORDS + 9)));
+        assert!(
+            learned
+                .words
+                .contains_key(&format!("word{}", MOST_WORDS + 9))
+        );
     }
 }

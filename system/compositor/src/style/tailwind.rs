@@ -139,6 +139,11 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.text_align = Some(ByoTextAlign::Right);
             return;
         }
+        // Where one begins to read it, which is at the right in Arabic or Hebrew
+        "text-start" => {
+            props.text_align = Some(ByoTextAlign::Start);
+            return;
+        }
         "text-justify" => {
             props.text_align = Some(ByoTextAlign::Justified);
             return;

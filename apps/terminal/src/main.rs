@@ -235,8 +235,6 @@ struct Window {
     is_for_consoles: bool,
     /// All tabs are shown at once, and a field to search them has the focus.
     has_overview: bool,
-    /// Ctrl was pressed in the row of keys, and is for the next one.
-    has_control: bool,
     /// What to close if someone says so
     asking: Option<Close>,
 }
@@ -299,6 +297,8 @@ impl Session {
                 "keydown, textinput, composition, pointerdown, pointermove, pointerup, pointercancel, \
                  scroll, focus, blur, dragover",
             ),
+            // The keyboard on the screen has Escape, Control and so on for it.
+            val("input-purpose", "terminal"),
             val("touch-action", "scroll"),
             val("cursor", "text"),
             flag("focusable"),
@@ -518,7 +518,6 @@ impl Terminal {
             is_phone: device::is_phone(&format!("w{n}")),
             is_for_consoles,
             has_overview: false,
-            has_control: false,
             asking: None,
         };
         self.page(|page| {
@@ -1286,7 +1285,7 @@ impl Terminal {
         let is_secret = self.is_secure || self.sessions.get(&id).is_some_and(|s| s.is_secret);
         let purpose = match is_secret {
             true => val("input-purpose", "password"),
-            false => Prop::remove("input-purpose"),
+            false => val("input-purpose", "terminal"),
         };
         let class = match is_secret {
             true => {
@@ -1584,15 +1583,6 @@ impl Terminal {
             self.scroll(id, if key == "PageUp" { rows } else { -rows });
             return true;
         }
-        let is_held = !matches!(key, "Shift" | "Control" | "Alt" | "Meta")
-            && self.window(n).is_some_and(|w| w.has_control);
-        if is_held {
-            self.set_control(n, false);
-        }
-        let mods = Mods {
-            ctrl: mods.ctrl || is_held,
-            ..mods
-        };
         match keys::encode(key, mods, modes) {
             Some(data) => {
                 self.type_in(id, data, now);
@@ -1601,37 +1591,6 @@ impl Terminal {
             // The rest is text, or not for programs.
             None => false,
         }
-    }
-
-    /// One of the row above the keyboard of a phone
-    fn row_key(&mut self, n: u64, name: &str, seat: &str, now: Instant) -> bool {
-        let Some((id, is_on)) = self.window(n).map(|w| (w.active, w.has_control)) else {
-            return false;
-        };
-        let Some((.., key)) = touch::KEYS.iter().find(|(k, ..)| *k == name) else {
-            return false;
-        };
-        if key.is_empty() {
-            self.set_control(n, !is_on);
-        } else if !self.key(id, &[val("key", *key)], seat, now) {
-            self.type_in(id, key.as_bytes().to_vec(), now);
-        }
-        true
-    }
-
-    /// The keyboard of a phone has only sent a text, but ctrl was pressed before that.
-    fn with_control(&mut self, id: u64, text: &str) -> Option<Vec<u8>> {
-        let session = self.sessions.get(&id)?;
-        let (n, modes) = (session.window, session.modes);
-        if text.is_empty() || !self.window(n)?.has_control {
-            return None;
-        }
-        self.set_control(n, false);
-        let mods = Mods {
-            ctrl: true,
-            ..Mods::default()
-        };
-        keys::encode(text, mods, modes).filter(|_| text.chars().count() == 1)
     }
 
     fn wheel(&mut self, id: u64, props: &[Prop], cell: (u16, u16)) {
@@ -1877,10 +1836,6 @@ impl Terminal {
             self.perform(n.parse().unwrap_or(0), name, &seat, now);
             return handled(true);
         }
-        if let Some((n, name)) = id.strip_prefix("key").and_then(|i| i.split_once('-')) {
-            let n = n.parse().unwrap_or(0);
-            return handled(kind == "pointerdown" && self.row_key(n, name, &seat, now));
-        }
         if let (Some((n, name)), "press") =
             (id.strip_prefix("top").and_then(|i| i.split_once('-')), kind)
         {
@@ -1974,11 +1929,6 @@ impl Terminal {
                 let text = get(props, "text").unwrap_or_default();
                 if self.typed_after_end(n, text.contains(['\n', '\r'])) {
                     self.show_composition(n, "");
-                    return handled(true);
-                }
-                if let Some(held) = self.with_control(n, text) {
-                    self.show_composition(n, "");
-                    self.type_in(n, held, now);
                     return handled(true);
                 }
                 // Enter is a key here, even if it comes from an input method.

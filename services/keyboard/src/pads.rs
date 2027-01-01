@@ -21,8 +21,19 @@ pub enum Pad {
 type Cells = Vec<(f64, &'static str, Act)>;
 
 const LATIN: [&str; 8] = ["abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"];
-const RUSSIAN: [&str; 8] = ["абвг", "дежз", "ийкл", "мноп", "рсту", "фхцч", "шщъы", "ьэюя"];
-const UKRAINIAN: [&str; 8] = ["абвгґ", "дежзє", "ийклії", "мноп", "рсту", "фхцч", "шщ", "ьюя"];
+const RUSSIAN: [&str; 8] = [
+    "абвг", "дежз", "ийкл", "мноп", "рсту", "фхцч", "шщъы", "ьэюя",
+];
+const UKRAINIAN: [&str; 8] = [
+    "абвгґ",
+    "дежзє",
+    "ийклії",
+    "мноп",
+    "рсту",
+    "фхцч",
+    "шщ",
+    "ьюя",
+];
 const BULGARIAN: [&str; 8] = ["абвг", "дежз", "ийкл", "мноп", "рсту", "фхцч", "шщъ", "ьюя"];
 const GREEK: [&str; 8] = ["αβγ", "δεζ", "ηθι", "κλμ", "νξο", "πρσς", "τυφ", "χψω"];
 const HEBREW: [&str; 8] = ["דהו", "אבג", "מםנן", "יכךל", "זחט", "רשת", "צץק", "סעפף"];
@@ -99,8 +110,20 @@ pub fn rows(layout: &Layout, has_globe: bool) -> Vec<(f64, Cells)> {
             let kana = |i: usize| key(Pad::Flick(KANA[i]));
             vec![
                 vec![other(), kana(0), kana(1), kana(2), backspace()],
-                vec![typed(1.0, "ー", "ー"), kana(3), kana(4), kana(5), space(1.0)],
-                vec![globe(), kana(6), kana(7), kana(8), (1.0, "next", Act::Pad(Pad::Next))],
+                vec![
+                    typed(1.0, "ー", "ー"),
+                    kana(3),
+                    kana(4),
+                    kana(5),
+                    space(1.0),
+                ],
+                vec![
+                    globe(),
+                    kana(6),
+                    kana(7),
+                    kana(8),
+                    (1.0, "next", Act::Pad(Pad::Next)),
+                ],
                 vec![
                     (1.0, "", Act::Pad(Pad::Turns("（）・〜"))),
                     (1.4, "change", Act::Pad(Pad::Change)),
@@ -114,7 +137,13 @@ pub fn rows(layout: &Layout, has_globe: bool) -> Vec<(f64, Cells)> {
             let turns = |all| key(Pad::Turns(all));
             let stroke = |one| typed(1.4, one, one);
             vec![
-                vec![other(), stroke("ㅣ"), stroke("ㆍ"), stroke("ㅡ"), backspace()],
+                vec![
+                    other(),
+                    stroke("ㅣ"),
+                    stroke("ㆍ"),
+                    stroke("ㅡ"),
+                    backspace(),
+                ],
                 vec![
                     (1.0, "", Act::Pad(Pad::Turns(".,?!"))),
                     turns("ㄱㅋㄲ"),
@@ -280,7 +309,13 @@ mod tests {
 
     #[test]
     fn directions() {
-        let all = [(0.0, 5.0), (-30.0, 4.0), (3.0, -20.0), (25.0, 9.0), (1.0, 40.0)];
+        let all = [
+            (0.0, 5.0),
+            (-30.0, 4.0),
+            (3.0, -20.0),
+            (25.0, 9.0),
+            (1.0, 40.0),
+        ];
         assert_eq!(all.map(|(x, y)| direction(x, y)), [0, 1, 2, 3, 4]);
     }
 }

@@ -2872,6 +2872,80 @@ fn moving_in_text() {
 }
 
 #[test]
+fn moving_where_text_changes_its_direction() {
+    let (mut app, output) = app_with_output();
+    // Hebrew in Latin text, and the other way around
+    send(
+        &mut app,
+        "+view v width=300 height=200 class=\"flex-col items-stretch\" {
+            +text a class=\"text-sm text-start\" content=\"abc אבג def\" marks=\"2-6 bg-selected\"
+            +text b class=\"text-sm text-start\" content=\"אבג abc דה\"
+        }",
+    );
+    for _ in 0..60 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let mut ask = |payload: &str| {
+        queue(&mut app, payload);
+        app.update();
+        output.take()
+    };
+    let mut place = |text: &str, (index, more): (usize, &str)| {
+        value(
+            &ask(&format!("?measure 0 {text} index={index} {more}")),
+            "x",
+        )
+    };
+    // The start of a paragraph is where one begins to read it.
+    assert!(place("a", (0, "")) < 5.0);
+    assert!(place("b", (0, "")) > 295.0);
+    let mut walk = |text: &str, from: (usize, &'static str), to: &str, count: usize| {
+        let mut at = from;
+        let mut places = vec![];
+        for _ in 0..count {
+            let (index, more) = at;
+            let out = ask(&format!(
+                "?text-move 0 v text={text} index={index} by=character to={to} {more}"
+            ));
+            assert!(out.contains(&format!("target={text}")), "{out}");
+            let more = if out.contains(" upstream") {
+                "upstream"
+            } else {
+                ""
+            };
+            at = (value(&out, "index") as usize, more);
+            let out = ask(&format!("?measure 0 {text} index={} {more}", at.0));
+            places.push(value(&out, "x"));
+        }
+        (at, places)
+    };
+    for text in ["a", "b"] {
+        let length = if text == "a" { 11 } else { 10 };
+        let (left, right) = match text {
+            "a" => ((0, ""), (11, "")),
+            _ => ((10, ""), (0, "")),
+        };
+        let (end, places) = walk(text, left, "right", length);
+        assert!(places.is_sorted_by(|a, b| a < b), "{text}: {places:?}");
+        assert_eq!(end.0, right.0);
+        let (end, places) = walk(text, end, "left", length);
+        assert!(places.is_sorted_by(|a, b| a > b), "{text}: {places:?}");
+        assert_eq!(end.0, left.0);
+    }
+    // To the next one where it ends
+    let out = ask("?text-move 0 v text=a index=11 by=character to=right");
+    assert!(out.contains("target=b index=0"), "{out}");
+    let out = ask("?text-move 0 v text=b index=0 by=character to=right");
+    assert!(out.contains("target=a index=11"), "{out}");
+    // `c `, and two letters that are at the other end of the word
+    let a = find(&app, "a").unwrap();
+    let drawn = &app.world().get::<text::DrawnMarks>(a).unwrap().0;
+    assert_eq!(drawn.len(), 2, "{drawn:?}");
+    assert!(drawn[0].rect.max.x + 3.0 < drawn[1].rect.min.x, "{drawn:?}");
+}
+
+#[test]
 fn reveal_scrolls_as_little_as_possible() {
     let (mut app, output) = app_with_output();
     send(

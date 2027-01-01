@@ -403,12 +403,7 @@ impl Shape {
         }
         let taken: f64 = after.iter().map(|k| k.0).sum();
         let arrows = if is_compact { 3.0 } else { 0.0 };
-        rows.add(
-            self.rest(rows) - taken - arrows,
-            "Space",
-            Act::Space,
-            "",
-        );
+        rows.add(self.rest(rows) - taken - arrows, "Space", Act::Space, "");
         for (units, code, act, label) in after {
             rows.add(units, code, act, label);
         }
@@ -422,8 +417,7 @@ impl Shape {
             if let Some(up) = rows.keys.last_mut() {
                 up.at.h = (up.at.h - 2.0) / 2.0;
                 let mut down = up.clone();
-                (down.code, down.act, down.label) =
-                    ("ArrowDown", Act::Named("ArrowDown"), "↓");
+                (down.code, down.act, down.label) = ("ArrowDown", Act::Named("ArrowDown"), "↓");
                 down.at.y += up.at.h + 2.0;
                 rows.keys.push(down);
             }
@@ -476,7 +470,9 @@ mod tests {
                 let space = keys.iter().find(|k| k.code == "Space").unwrap();
                 assert!(space.at.w > 90.0, "{name} {:?}", space.at);
                 let end = shape.main_units() * 40.0 - 10.0;
-                let ends = keys.iter().filter(|k| k.at.x < end && k.at.x + k.at.w > end);
+                let ends = keys
+                    .iter()
+                    .filter(|k| k.at.x < end && k.at.x + k.at.w > end);
                 let rows = 5 + usize::from(is_mac);
                 let high = usize::from(shape.full.form.has_high_enter());
                 assert_eq!(ends.count(), rows - high, "{name}");

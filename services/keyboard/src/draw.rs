@@ -5,7 +5,7 @@ use byo_kit::motion::FIRM;
 use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page as Out, Part};
 
-use crate::board::{Act, Board, Enter, Key, Page, Pane, Rect, Spot};
+use crate::board::{Act, Board, Enter, Key, Page, Pane, Rect, SIDEWAYS, Spot};
 use crate::mods::{Held, Mod, Mods};
 use crate::track;
 
@@ -163,12 +163,19 @@ fn symbol_of(act: &Act) -> Option<Symbol> {
     Some(match act {
         Act::Globe => Symbol("sf:globe", "🌐"),
         Act::Page(Page::Emoji) => Symbol("sf:face.smiling fd:face-smile", "☺"),
-        Act::Page(Page::Characters) => Symbol("sf:character.magnify fd:accessories-character-map", "Ω"),
+        Act::Page(Page::Characters) => {
+            Symbol("sf:character.magnify fd:accessories-character-map", "Ω")
+        }
         Act::Page(Page::Stickers) => Symbol("sf:face.smiling.inverse fd:insert-image", "▣"),
-        Act::Page(Page::Track) => Symbol("sf:rectangle.and.hand.point.up.left fd:input-touchpad", "▭"),
+        Act::Page(Page::Track) => {
+            Symbol("sf:rectangle.and.hand.point.up.left fd:input-touchpad", "▭")
+        }
         Act::Dictate => Symbol("sf:mic fd:audio-input-microphone", "🎤"),
         Act::Tools => Symbol("sf:pencil.and.outline fd:document-edit", "✎"),
-        Act::Move(Spot::Full) => Symbol("sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen", "⤢"),
+        Act::Move(Spot::Full) => Symbol(
+            "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen",
+            "⤢",
+        ),
         Act::Move(Spot::Left) => Symbol("sf:chevron.left fd:go-previous", "‹"),
         Act::Move(Spot::Right) => Symbol("sf:chevron.right fd:go-next", "›"),
         _ => return None,
@@ -202,7 +209,13 @@ fn label_of(key: &Key, look: &Look) -> String {
     let word = match &key.act {
         Act::Type(sign) => return sign.label.clone(),
         Act::Pad(pad) => return pad.label(look.shift != ShiftLook::Off),
-        Act::Word(i) => return look.words.get(*i).map(|w| clean(&w.0, 60)).unwrap_or_default(),
+        Act::Word(i) => {
+            return look
+                .words
+                .get(*i)
+                .map(|w| clean(&w.0, 60))
+                .unwrap_or_default();
+        }
         Act::Backspace if look.is_forward => "⌦",
         // Large keys have names as on computers.
         _ if !key.label.is_empty() && !matches!(key.act, Act::Space) => key.label,
@@ -313,7 +326,8 @@ fn key(key: &Key, look: &Look) -> Part {
                 _ => "text-[15px] text-fg",
             };
             if has_two {
-                let class = "text-[13px] leading-[16px] text-fg-muted whitespace-nowrap select-none";
+                let class =
+                    "text-[13px] leading-[16px] text-fg-muted whitespace-nowrap select-none";
                 page.text(&format!("{id}-over"), &key.other, class);
             }
             if !label.is_empty() {
@@ -344,16 +358,20 @@ pub fn grid(board: &Board, page: Page, category: usize, stickers: &[String]) -> 
         return Some(crate::stickers::grid(&place, stickers));
     }
     let (category, _) = page.categories().get(category)?;
+    let is_sideways = page == Page::Emoji;
     Some(Part::new("view", "emoji", |id, page| {
         let props = [val("class", place), flag("focus-over")];
         page.put_with("view", id, &props, |page| {
-            let props = [
-                val("category", *category),
+            let mut props = vec![
                 val("size", "44"),
                 flag("picks"),
-                flag("sideways"),
                 val("class", "w-full h-full"),
             ];
+            // All emoji are next to each other, so what it begins with doesn't change. `.navigate` goes elsewhere.
+            props.extend(match is_sideways {
+                true => [val("category", "recent"), val("sideways", SIDEWAYS)],
+                false => [val("category", *category), Prop::remove("sideways")],
+            });
             page.put("character-view", "characters", &props);
         });
     }))
@@ -466,7 +484,11 @@ impl Popup {
         let way = if self.is_list { "flex-col" } else { "flex-row" };
         Part::new("view", id, |id, page| {
             let place = within(self.at);
-            let events = if stays { "pointer-events-auto" } else { "pointer-events-none" };
+            let events = if stays {
+                "pointer-events-auto"
+            } else {
+                "pointer-events-none"
+            };
             let class = format!("{place} {way} p-[{PADDING}px] {events} skin-keyboard-preview");
             page.view(id, &class, |page| {
                 for (i, item) in self.items.iter().enumerate() {

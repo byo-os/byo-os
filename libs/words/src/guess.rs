@@ -80,7 +80,13 @@ struct State {
 
 impl Words {
     /// What the keys can have been for, the most likely first. `typed` is what it looks like now, with its accents.
-    pub fn guess(&self, touches: &[Touch], typed: &str, most_mistakes: usize, count: usize) -> Vec<Guess> {
+    pub fn guess(
+        &self,
+        touches: &[Touch],
+        typed: &str,
+        most_mistakes: usize,
+        count: usize,
+    ) -> Vec<Guess> {
         if touches.is_empty() || self.is_empty() {
             return Vec::new();
         }
@@ -114,7 +120,10 @@ impl Words {
             }
         };
         for state in &ends {
-            let whole = state.range.clone().take_while(|i| self.key(*i).len() == state.depth);
+            let whole = state
+                .range
+                .clone()
+                .take_while(|i| self.key(*i).len() == state.depth);
             whole.for_each(|i| add(i, state));
             // A word that is still wrong isn't finished for anyone.
             if state.mistakes < 2 {
@@ -254,7 +263,9 @@ mod tests {
     fn best(typed: &str) -> (String, How) {
         let words = english();
         let found = words.guess_text(typed, 2, 5);
-        let first = found.first().unwrap_or_else(|| panic!("nothing for {typed}"));
+        let first = found
+            .first()
+            .unwrap_or_else(|| panic!("nothing for {typed}"));
         (first.text.clone(), first.how)
     }
 

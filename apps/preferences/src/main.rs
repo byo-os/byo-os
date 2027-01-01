@@ -15,6 +15,9 @@ mod finding;
 mod hardware;
 mod home;
 mod keys;
+#[allow(dead_code)]
+#[path = "../../../services/keyboard/src/layouts.rs"]
+mod layouts;
 mod looks;
 mod matching;
 mod mini;
@@ -26,6 +29,7 @@ mod parts;
 mod pointer;
 mod privacy;
 mod programs;
+mod screen_keys;
 mod screens;
 mod settings;
 mod sheet;
@@ -684,7 +688,7 @@ impl App {
                     keys::draw(&self.keys.props, page);
                 }
             }
-            pages::SCREEN_KEYS => home::draw_keyboard(&self.settings, page),
+            pages::SCREEN_KEYS => screen_keys::draw(&self.settings, page),
             pages::INPUT => {
                 self.typing.draw(page);
                 self.components.draw_used("Keyboard", page);
@@ -1002,6 +1006,7 @@ impl App {
             || self.neighbors.event(kind, id, props, out)
             || self.screens.event(kind, id, props, &mut self.settings, out)
             || home::event(kind, id, props, &mut self.settings, out)
+            || screen_keys::event(kind, id, props, &mut self.settings, out)
             || desktop::event(kind, id, props, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
             || self.lists.event(kind, id, props, &mut self.settings, out)

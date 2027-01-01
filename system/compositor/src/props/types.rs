@@ -438,6 +438,7 @@ byo_enum! {
         Left => "left" => bevy::text::Justify::Left,
         Center => "center" => bevy::text::Justify::Center,
         Right => "right" => bevy::text::Justify::Right,
+        Start => "start" => bevy::text::Justify::Start,
         Justified => "justify" => bevy::text::Justify::Justified,
     }
 }

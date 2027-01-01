@@ -112,7 +112,11 @@ pub fn expand(aff: &str, dic: &str) -> Vec<String> {
             ["FLAG", "num", ..] => flags = Flags::Numbers,
             ["AF", names, ..] => aliases.push(flags.read(names)),
             // These aren't words alone, or nobody wants to be offered them.
-            ["FORBIDDENWORD" | "NOSUGGEST" | "ONLYINCOMPOUND" | "NEEDAFFIX", flag, ..] => {
+            [
+                "FORBIDDENWORD" | "NOSUGGEST" | "ONLYINCOMPOUND" | "NEEDAFFIX",
+                flag,
+                ..,
+            ] => {
                 never.insert(flag.to_owned());
             }
             [kind @ ("SFX" | "PFX"), name, crosses @ ("Y" | "N"), count]
@@ -128,7 +132,13 @@ pub fn expand(aff: &str, dic: &str) -> Vec<String> {
             ["SFX" | "PFX", name, strip, add, ref rest @ ..] => {
                 // What can follow another ending is left out.
                 let add = add.split('/').next().unwrap_or_default();
-                let none = |text: &str| if text == "0" { String::new() } else { text.to_owned() };
+                let none = |text: &str| {
+                    if text == "0" {
+                        String::new()
+                    } else {
+                        text.to_owned()
+                    }
+                };
                 let rule = Rule {
                     strip: none(strip),
                     add: none(add),
@@ -196,13 +206,18 @@ mod tests {
                    SFX D 0 ed [^ey]\nSFX D 0 ed [aeiou]y\n";
         let dic = "5\ntie/AD\ntry/D\nplay/D\ndamn/!\nrain\tpo:noun\n";
         let found = expand(aff, dic);
-        let expected = ["play", "played", "rain", "retie", "retied", "tie", "tied", "tried", "try"];
+        let expected = [
+            "play", "played", "rain", "retie", "retied", "tie", "tied", "tried", "try",
+        ];
         assert_eq!(found, expected);
     }
 
     #[test]
     fn numbers_as_flags() {
         let aff = "FLAG num\nAF 2\nAF 10,20\nAF 20\nSFX 10 N 1\nSFX 10 0 s .\nSFX 20 N 1\nSFX 20 0 er/10 .\n";
-        assert_eq!(expand(aff, "2\nwalk/1\ntalk/2\n"), ["talk", "talker", "walk", "walker", "walks"]);
+        assert_eq!(
+            expand(aff, "2\nwalk/1\ntalk/2\n"),
+            ["talk", "talker", "walk", "walker", "walks"]
+        );
     }
 }

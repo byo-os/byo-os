@@ -614,7 +614,7 @@ fn emoji() {
     let out = t.tap("emoji");
     has(&out, "+view emoji");
     has(&out, "focus-over");
-    has(&out, "category=emoji-smileys");
+    has(&out, "category=recent sideways=");
     has(&t.tap("🍔"), "category=emoji-food");
     let out = t.send("!open 0 characters text=🍕 name=Pizza");
     has(&out, ".text text:f1-root text=🍕 seat=c:s");
@@ -793,7 +793,8 @@ fn addresses_have_latin_letters() {
 fn with_words() -> Test<impl Fn() -> String> {
     let mut t = start();
     let words = [
-        "the", "hello", "help", "held", "good", "home", "gone", "morning", "world", "pizza", "word", "in",
+        "the", "hello", "help", "held", "good", "home", "gone", "morning", "world", "pizza",
+        "word", "in",
     ];
     let counts: String = (words.iter().enumerate())
         .map(|(i, w)| format!("{w} {}\n", 1_000_000 / (i + 1)))
@@ -961,7 +962,10 @@ fn selecting_with_another_finger() {
     for by in ["word", "line", "paragraph", "all"] {
         t.pointer("down", 2, other);
         t.wait(50);
-        has(&t.pointer("up", 2, other), &format!(".select text:f1-root by={by}"));
+        has(
+            &t.pointer("up", 2, other),
+            &format!(".select text:f1-root by={by}"),
+        );
         t.wait(50);
     }
 }

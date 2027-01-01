@@ -20,7 +20,10 @@ impl Service {
     /// Shift is held, not only on for the start of a sentence.
     fn holds_shift(&self) -> bool {
         matches!(self.shift, Shift::Once)
-            || self.fingers.iter().any(|f| matches!(f.doing, Doing::Shifting { .. }))
+            || self
+                .fingers
+                .iter()
+                .any(|f| matches!(f.doing, Doing::Shifting { .. }))
     }
 
     fn press(&mut self, key: &str, sign: &Sign, repeats: bool, releases: bool) {
@@ -154,11 +157,18 @@ impl Service {
         let before = self.field()?.before.clone()?;
         let last = before.chars().next_back();
         let opens = last.is_none_or(|c| c.is_whitespace() || "([{“‘„«–—".contains(c));
-        let language = self.layout().id.split(['-', '+']).next().unwrap_or_default();
+        let language = self
+            .layout()
+            .id
+            .split(['-', '+'])
+            .next()
+            .unwrap_or_default();
         let [open, close] = match language {
             "de" | "cs" | "sk" | "sl" | "bg" | "is" | "et" | "lt" | "ka" => ["„", "“"],
             "pl" | "ro" | "hu" | "hr" | "sr" | "mk" | "nl" => ["„", "”"],
-            "fr" | "ru" | "uk" | "be" | "no" | "el" | "es" | "it" | "pt" | "hy" | "kk" => ["«", "»"],
+            "fr" | "ru" | "uk" | "be" | "no" | "el" | "es" | "it" | "pt" | "hy" | "kk" => {
+                ["«", "»"]
+            }
             "sv" | "fi" => ["”", "”"],
             "en" | "tr" | "da" | "ca" | "id" | "lv" | "sq" | "hi" | "th" => ["“", "”"],
             _ => return None,
@@ -285,7 +295,8 @@ impl Service {
     /// Terminals have their own ideas about these.
     pub(super) fn is_forward(&self) -> bool {
         let is_terminal = self.field().is_some_and(|f| f.purpose == Purpose::Terminal);
-        let has_alt = self.mods.has(Mod::Alt) && !self.mods.has(Mod::Ctrl) && !self.mods.has(Mod::Meta);
+        let has_alt =
+            self.mods.has(Mod::Alt) && !self.mods.has(Mod::Ctrl) && !self.mods.has(Mod::Meta);
         !self.board.is_large && !is_terminal && (self.holds_shift() || has_alt)
     }
 
@@ -386,7 +397,10 @@ impl Service {
     /// The first letter of a key, or the next one if it is pressed again soon
     fn turn_key(&mut self, all: &str) {
         let letters: Vec<char> = all.chars().filter(|c| *c != ' ').collect();
-        let again = self.turning.take().filter(|t| t.all == all && t.until > self.now);
+        let again = self
+            .turning
+            .take()
+            .filter(|t| t.all == all && t.until > self.now);
         let (index, is_large) = match &again {
             Some(turn) => ((turn.index + 1) % letters.len().max(1), turn.is_large),
             None => (0, self.shift != Shift::Off),

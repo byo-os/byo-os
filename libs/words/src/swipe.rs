@@ -50,7 +50,9 @@ fn even(path: &[Point]) -> [Point; POINTS] {
 /// The same shape around 0, as large as all others
 fn shape(path: &[Point; POINTS], size: f64) -> [Point; POINTS] {
     let count = POINTS as f64;
-    let middle = path.iter().fold((0.0, 0.0), |m, p| (m.0 + p.0 / count, m.1 + p.1 / count));
+    let middle = path
+        .iter()
+        .fold((0.0, 0.0), |m, p| (m.0 + p.0 / count, m.1 + p.1 / count));
     let spread = path.iter().map(|p| far(*p, middle)).fold(0.0, f64::max);
     // Small ones stay small, or trembling would be a shape.
     let scale = 1.0 / spread.max(size);
@@ -109,7 +111,8 @@ impl Words {
                 }
                 let more = length(&ideal) - drawn_length;
                 // Fingers cut corners, and make loops, but not that much.
-                if more > 1.5 * key + 0.35 * drawn_length || -more > 2.0 * key + 0.45 * drawn_length {
+                if more > 1.5 * key + 0.35 * drawn_length || -more > 2.0 * key + 0.45 * drawn_length
+                {
                     continue;
                 }
                 let ideal = even(&ideal);
@@ -164,7 +167,8 @@ mod tests {
         let round = |i: usize| {
             let part = &path[i.saturating_sub(3)..(i + 4).min(path.len())];
             let count = part.len() as f64;
-            part.iter().fold((0.0, 0.0), |s, p| (s.0 + p.0 / count, s.1 + p.1 / count))
+            part.iter()
+                .fold((0.0, 0.0), |s, p| (s.0 + p.0 / count, s.1 + p.1 / count))
         };
         (0..path.len()).map(round).collect()
     }
@@ -172,7 +176,9 @@ mod tests {
     #[test]
     fn words_that_are_drawn() {
         let words = english();
-        for word in ["hello", "world", "because", "this", "that", "there", "home", "quite", "work"] {
+        for word in [
+            "hello", "world", "because", "this", "that", "there", "home", "quite", "work",
+        ] {
             for off in [0.0, 6.0, 10.0] {
                 let found = words.guess_path(&draw(word, off), &center, 39.0, 3);
                 let texts: Vec<&str> = found.iter().map(|g| g.text.as_str()).collect();

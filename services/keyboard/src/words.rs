@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use byo_kit::component::list::own_folder;
 use byo_kit::{files, folders, spelling};
 use byo_words::{Guess, Learned, Touch, Words};
 
@@ -66,24 +67,40 @@ fn names(language: &str) -> Vec<String> {
     vec![exact, short]
 }
 
-/// Read the words of a language: how common they are, which the settings can download, and those of the dictionary for
-/// spelling. Each of them is enough.
-pub fn read(language: &str) -> Option<Words> {
-    let names = names(language);
-    let counts = folders::data().join("byo-os/words");
-    let counts = names.iter().find_map(|name| {
-        let path = counts.join(format!("{name}.txt"));
+/// Where the lists are that the settings can download, see `services/components/scripts/words.sh`
+pub fn folder() -> PathBuf {
+    own_folder().join("words")
+}
+
+/// How common the words of a language are. People can also have files of their own, with a word and a number in each line.
+fn counts(language: &str, names: &[String]) -> Option<String> {
+    let own = folders::data().join("byo-os/words");
+    let own = names.iter().find_map(|name| {
+        let path = own.join(format!("{name}.txt"));
         std::fs::read_to_string(path).ok()
     });
+    own.or_else(|| {
+        let name = match language.split('-').next()? {
+            "no" => "nb",
+            "hr" | "bs" => "sh",
+            "sr" if language == "sr-latn" => "sh",
+            short => short,
+        };
+        let file = std::fs::read(folder().join(format!("small_{name}.msgpack.gz"))).ok()?;
+        byo_words::packed::unpack(&file)
+    })
+}
+
+/// Read the words of a language: how common they are, and those of the dictionary for spelling. Each of them is enough.
+pub fn read(language: &str) -> Option<Words> {
+    let names = names(language);
+    let counts = counts(language, &names);
     let dictionary = spelling::files_of(&names);
     let dictionary = dictionary.map(|(aff, dic)| byo_words::expand(&aff, &dic));
     if counts.is_none() && dictionary.is_none() {
         return None;
     }
-    let words = Words::new(
-        &counts.unwrap_or_default(),
-        &dictionary.unwrap_or_default(),
-    );
+    let words = Words::new(&counts.unwrap_or_default(), &dictionary.unwrap_or_default());
     (!words.is_empty()).then_some(words)
 }
 
@@ -169,7 +186,13 @@ impl Library {
         all
     }
 
-    pub fn guess(&self, touches: &[Touch], typed: &str, before: &str, mistakes: usize) -> Vec<Guess> {
+    pub fn guess(
+        &self,
+        touches: &[Touch],
+        typed: &str,
+        before: &str,
+        mistakes: usize,
+    ) -> Vec<Guess> {
         self.merge(before, 8, |w| w.guess(touches, typed, mistakes, 8))
     }
 

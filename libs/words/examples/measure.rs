@@ -20,7 +20,10 @@ struct Chance(u64);
 
 impl Chance {
     fn next(&mut self) -> f64 {
-        self.0 = self.0.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+        self.0 = self
+            .0
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
         (self.0 >> 33) as f64 / f64::from(1u32 << 31)
     }
 
@@ -45,7 +48,11 @@ fn touch(at: Point) -> Touch {
 
 fn main() {
     let files: Vec<String> = std::env::args().skip(1).collect();
-    let read = |at: usize| files.get(at).map(|f| std::fs::read_to_string(f).unwrap_or_default());
+    let read = |at: usize| {
+        files
+            .get(at)
+            .map(|f| std::fs::read_to_string(f).unwrap_or_default())
+    };
     let counts = read(0).unwrap_or_default();
     let start = Instant::now();
     let dictionary = match (read(1), read(2)) {
@@ -65,9 +72,18 @@ fn main() {
         let start = Instant::now();
         for word in &wanted {
             let points = word.chars().filter_map(center);
-            let points = points.map(|(x, y)| (x + chance.around() * off * 39.0, y + chance.around() * off * 39.0));
+            let points = points.map(|(x, y)| {
+                (
+                    x + chance.around() * off * 39.0,
+                    y + chance.around() * off * 39.0,
+                )
+            });
             let touches: Vec<Touch> = points.map(touch).collect();
-            let typed: String = touches.iter().filter_map(|t| t.letters.iter().min_by(|a, b| a.1.total_cmp(&b.1))).map(|l| l.0).collect();
+            let typed: String = touches
+                .iter()
+                .filter_map(|t| t.letters.iter().min_by(|a, b| a.1.total_cmp(&b.1)))
+                .map(|l| l.0)
+                .collect();
             keys += usize::from(typed == **word);
             let found = words.guess(&touches, &typed, 2, 3);
             first += usize::from(found.first().is_some_and(|g| fold(&g.text) == fold(word)));
@@ -76,7 +92,10 @@ fn main() {
         let of = |n: usize| 100.0 * n as f64 / wanted.len() as f64;
         println!(
             "fingers off by {off} keys: {:.1} % right as typed, {:.1} % corrected, {:.1} % in the first three, {:?} each",
-            of(keys), of(first), of(three), start.elapsed() / wanted.len() as u32
+            of(keys),
+            of(first),
+            of(three),
+            start.elapsed() / wanted.len() as u32
         );
     }
     for off in [0.0, 0.2, 0.35] {
@@ -84,12 +103,22 @@ fn main() {
         let start = Instant::now();
         for word in &wanted {
             let corners = word.chars().filter_map(center);
-            let corners: Vec<Point> = corners.map(|(x, y)| (x + chance.around() * off * 39.0, y + chance.around() * off * 39.0)).collect();
+            let corners: Vec<Point> = corners
+                .map(|(x, y)| {
+                    (
+                        x + chance.around() * off * 39.0,
+                        y + chance.around() * off * 39.0,
+                    )
+                })
+                .collect();
             let mut path = Vec::new();
             for pair in corners.windows(2) {
                 for i in 0..10 {
                     let part = f64::from(i) / 10.0;
-                    path.push((pair[0].0 + (pair[1].0 - pair[0].0) * part, pair[0].1 + (pair[1].1 - pair[0].1) * part));
+                    path.push((
+                        pair[0].0 + (pair[1].0 - pair[0].0) * part,
+                        pair[0].1 + (pair[1].1 - pair[0].1) * part,
+                    ));
                 }
             }
             path.extend(corners.last());
@@ -100,7 +129,9 @@ fn main() {
         let of = |n: usize| 100.0 * n as f64 / wanted.len() as f64;
         println!(
             "paths off by {off} keys: {:.1} % right, {:.1} % in the first three, {:?} each",
-            of(first), of(three), start.elapsed() / wanted.len() as u32
+            of(first),
+            of(three),
+            start.elapsed() / wanted.len() as u32
         );
     }
 }

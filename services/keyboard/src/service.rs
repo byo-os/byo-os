@@ -23,8 +23,8 @@ use crate::full;
 use crate::layouts::{self, Layout};
 use crate::mods::{Held, Mod, Mods};
 use crate::pads::{self, Pad};
-use crate::stickers;
 use crate::settings::{self, Modifiers, Options, SETTINGS, Show};
+use crate::stickers;
 use crate::track::Track;
 use crate::words::{self, Library};
 
@@ -196,6 +196,8 @@ pub struct Service {
     layouts: Option<Vec<&'static Layout>>,
     /// Words that someone doesn't want to see again, one per line
     never: String,
+    /// Who makes a sound or has the phone vibrate
+    feedback: Option<String>,
     // What someone does
     /// What has the focus, the last one on top
     fields: Vec<Field>,
@@ -343,6 +345,7 @@ impl Service {
             options: Options::default(),
             layouts: None,
             never: String::new(),
+            feedback: None,
             fields: Vec::new(),
             was_touched: false,
             has_keys: false,
@@ -403,6 +406,11 @@ impl Service {
         }
     }
 
+    /// Dictionaries or lists of words have come or gone.
+    pub fn reload(&mut self) {
+        self.library.reload();
+    }
+
     pub fn start(&mut self) {
         self.out.batch(|em| {
             em.observe_many(&[
@@ -414,6 +422,7 @@ impl Service {
                 "window-info",
                 "key-bindings",
                 "typing-hints",
+                "key-feedback",
                 "dictation",
                 "writing-tools",
             ])?;
@@ -543,7 +552,8 @@ impl Service {
             return layout;
         }
         let mut all = self.choices.iter().map(|c| c.layout);
-        all.find(|l| l.has_latin()).unwrap_or(&layouts::languages()[0])
+        all.find(|l| l.has_latin())
+            .unwrap_or(&layouts::languages()[0])
     }
 
     /// Have Latin letters for an address or password, and what there was before for anything else.
@@ -963,7 +973,11 @@ impl Service {
         };
         // Each part has the keys that are in it.
         if let Some(index) = (0..2).find(|i| draw::pane_id(*i) == id) {
-            let pane = self.board.panes.get(index).map_or((0.0, 0.0), |p| (p.at.x, p.at.y));
+            let pane = self
+                .board
+                .panes
+                .get(index)
+                .map_or((0.0, 0.0), |p| (p.at.x, p.at.y));
             let (x, y) = place();
             let at = (x + pane.0, y + pane.1);
             match kind {
@@ -1010,6 +1024,14 @@ impl Service {
             (_, "click" | "pointerdown") if id.starts_with("sticker-") => {
                 if kind == "click" {
                     self.stick(id);
+                }
+            }
+            // Someone has scrolled to other emoji.
+            ("characters", "navigate") if self.page == Page::Emoji => {
+                let now = get(props, "category").unwrap_or_default();
+                let all = self.page.categories();
+                if let Some(index) = all.iter().position(|(name, _)| *name == now) {
+                    self.category = index;
                 }
             }
             ("characters", "open") => {
@@ -1069,8 +1091,10 @@ impl Service {
                     self.hear_source(source);
                 }
             }
+            "key-feedback" => self.feedback = Some(id.to_owned()),
             "typing-hints" => {
-                let of = |name| get(props, name).map(|all| all.lines().map(str::to_owned).collect());
+                let of =
+                    |name| get(props, name).map(|all| all.lines().map(str::to_owned).collect());
                 if let Some(target) = get(props, "for") {
                     self.hints_of.insert(id.to_owned(), target.to_owned());
                 }
@@ -1138,7 +1162,9 @@ impl Service {
                 } if kind.as_str() == "measure" => self.hear_place(seq, &props),
                 Command::Request { kind, seq, .. } if kind.as_str() == "paste" => {
                     let answer = match &self.stuck {
-                        Some(path) => vec![val("type", stickers::type_of(path)), val("path", &**path)],
+                        Some(path) => {
+                            vec![val("type", stickers::type_of(path)), val("path", &**path)]
+                        }
                         None => vec![val("error", "gone")],
                     };
                     self.out.batch(|em| em.response("paste", seq, &answer));
@@ -1146,6 +1172,11 @@ impl Service {
                 Command::Request { kind, seq, .. } => {
                     let error = [val("error", "unhandled")];
                     self.out.batch(|em| em.response(kind.as_str(), seq, &error));
+                }
+                // Of our `keyboard`: the settings have it forget what it has learned.
+                Command::Message { kind, .. } if kind.as_str() == "forget" => {
+                    self.library.forget_all();
+                    self.update_words();
                 }
                 Command::Upsert { kind, id, props } => self.object(&kind, &id, &props, true),
                 Command::Patch { kind, id, props } => self.object(&kind, &id, &props, false),
@@ -1161,6 +1192,7 @@ impl Service {
                             self.update_words();
                         }
                     }
+                    "key-feedback" => self.feedback = None,
                     "dictation" => self.can_dictate = false,
                     "writing-tools" => self.has_tools = false,
                     _ => {}
@@ -1358,7 +1390,10 @@ impl Service {
         let new = self.is_shown.then(|| {
             // Windows keep their size, and have that much less of it that isn't covered.
             let takes = self.board.takes;
-            let mut props = vec![val("bottom", format!("{:.0}", takes.bottom)), flag("keyboard")];
+            let mut props = vec![
+                val("bottom", format!("{:.0}", takes.bottom)),
+                flag("keyboard"),
+            ];
             for (name, size) in [("left", takes.left), ("right", takes.right)] {
                 if size > 0.0 {
                     props.push(val(name, format!("{size:.0}")));
@@ -1369,7 +1404,11 @@ impl Service {
             if self.board.has_candidates {
                 props.push(val("candidates", format!("{CANDIDATES:.0}")));
                 // It isn't always as wide as the screen.
-                let width = self.board.panes.first().map_or(self.board.width, |p| p.at.w);
+                let width = self
+                    .board
+                    .panes
+                    .first()
+                    .map_or(self.board.width, |p| p.at.w);
                 let (x, y) = (self.board.x, self.board.y);
                 let at = format!("{x:.0} {y:.0} {width:.0}");
                 props.push(val("candidates-at", at));
@@ -1460,7 +1499,8 @@ impl Service {
             let look = self.look(&words);
             let keys = [0, 1].map(|i| draw::keys(&self.board, i, &look));
             let count = self.board.panes.len();
-            self.panes.update("board", draw::panes(&self.board), &mut page);
+            self.panes
+                .update("board", draw::panes(&self.board), &mut page);
             for (i, keys) in keys.into_iter().enumerate() {
                 match i < count {
                     true => self.keys[i].update(&draw::pane_id(i), keys, &mut page),

@@ -15,7 +15,7 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 140] = [
+const KEYS: [(&str, &str, &str); 167] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -110,14 +110,42 @@ const KEYS: [(&str, &str, &str); 140] = [
     // A list. It is only of interest whether there is one.
     ("home", "pages", ""),
     ("home", "dock-size", "4"),
+    // A list of input methods, which the page “Input Sources” changes
+    ("input", "sources", "abc"),
     ("keyboard", "show", "auto"),
     ("keyboard", "layouts", "auto"),
     ("keyboard", "size", "normal"),
     ("keyboard", "capitals", "true"),
     ("keyboard", "full-stops", "true"),
     ("keyboard", "previews", "true"),
-    ("keyboard", "panel", "false"),
+    ("keyboard", "suggestions", "true"),
+    ("keyboard", "corrections", "true"),
+    ("keyboard", "learn", "true"),
+    ("keyboard", "never", ""),
+    ("keyboard", "emoji-suggestions", "true"),
+    ("keyboard", "multilingual", "true"),
+    ("keyboard", "swipe", "true"),
+    ("keyboard", "smart-punctuation", "true"),
+    ("keyboard", "number-row", "false"),
+    ("keyboard", "modifiers", "auto"),
+    ("keyboard", "arrows", "false"),
+    ("keyboard", "number-pad", "phone"),
+    ("keyboard", "dictation-key", "true"),
+    ("keyboard", "writing-tools", "false"),
+    ("keyboard", "trackpad", "false"),
+    ("keyboard", "pads", ""),
+    ("keyboard", "pad-typing", "predictive"),
+    ("keyboard", "place", "full"),
+    ("keyboard", "place-sideways", "full"),
+    ("keyboard", "haptics", "false"),
+    ("keyboard", "sounds", "false"),
+    ("keyboard", "large-keys", ""),
     ("keyboard", "function-keys", "false"),
+    ("keyboard", "panel", "false"),
+    ("keyboard", "panel-place", "floating"),
+    ("keyboard", "panel-keys", ""),
+    ("keyboard", "panel-trackpad", "false"),
+    ("keyboard", "stickers", "true"),
     ("shelf", "show", "edge"),
     ("shelf", "side", "auto"),
     ("windows", "buttons", "left"),

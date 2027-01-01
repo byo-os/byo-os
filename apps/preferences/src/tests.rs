@@ -1765,6 +1765,14 @@ fn the_keyboard_on_the_screen() {
     let out = t.send("!change 0 screen-add value=en !press 0 screen-remove-de");
     has(&out, ".set set-keyboard-layouts value=\"de en\"");
     has(&out, ".set set-keyboard-layouts value=en");
+    // Other places for the letters, or a few large keys
+    let out = t.send("!change 0 screen-keys-of-en value=dvorak");
+    has(&out, ".set set-keyboard-layouts value=en+dvorak");
+    let out = t.send("!change 0 screen-keys-of-en value=pad");
+    has(&out, ".set set-keyboard-layouts value=en");
+    has(&out, ".set set-keyboard-pads value=en");
+    has(&out, "opt-keyboard-pad-typing");
+    has(&t.send("!press 0 screen-forget"), ".forget keyboard:screen-keys");
     has(&t.send("!press 0 screen-remove-en"), "value=auto");
     let out = t.send("!change 0 opt-keyboard-previews checked=false");
     has(&out, ".set set-keyboard-previews value=false");

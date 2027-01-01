@@ -12,6 +12,7 @@ use crate::categories::{self, FAVORITES, SMILEYS};
 use crate::data::{DATA, Item, codes};
 use crate::details::{self, Look};
 use crate::search::search;
+use crate::sideways::Sheet;
 use crate::used::Used;
 
 /// How many cells there are before the grid has said which it needs
@@ -38,6 +39,8 @@ pub struct Settings {
     pub is_shared: bool,
     /// Whether a single click is enough to choose one
     pub is_quick: bool,
+    /// Categories next to each other
+    pub sideways: Option<String>,
     pub autofocus: Option<Prop>,
     /// For the view around it, as they are
     pub outside: Vec<Prop>,
@@ -63,6 +66,9 @@ impl Settings {
             is_draggable: true,
             is_shared: has(props, "can-share"),
             is_quick: has(props, "picks"),
+            sideways: get(props, "sideways")
+                .filter(|s| !s.is_empty())
+                .map(str::to_owned),
             autofocus: props.iter().find(|p| p.key() == "autofocus").cloned(),
             outside: outside.chain([class]).collect(),
             inside: inside.join(" "),
@@ -99,6 +105,8 @@ pub struct View {
     pub selected: Option<usize>,
     /// What the menu is about
     pub asked: Option<Item>,
+    /// While there are several categories next to each other. What was searched for is in a grid.
+    sheet: Option<Sheet>,
     /// Cells that the grid wants, without the last
     range: (usize, usize),
     /// What is in the cells that there are
@@ -118,6 +126,7 @@ impl View {
             items: Vec::new(),
             selected: None,
             asked: None,
+            sheet: None,
             range: (0, FIRST),
             cells: BTreeMap::new(),
             is_picker,
@@ -141,6 +150,18 @@ impl View {
     /// Find out what is in it. What is found is there to be chosen.
     fn load(&mut self, used: &Used) {
         let is_search = !self.text.trim().is_empty();
+        let list = self.settings.sideways.as_ref().filter(|_| !is_search);
+        if let Some(list) = list {
+            let old = self.sheet.take();
+            let (mut sheet, items) = Sheet::new(list, f64::from(self.size()), used);
+            if let Some(old) = old {
+                sheet.take_view(&old);
+            }
+            self.range = sheet.range();
+            (self.items, self.sheet, self.selected) = (items, Some(sheet), None);
+            return;
+        }
+        self.sheet = None;
         self.items = match is_search {
             true => search(&self.text),
             false => categories::items(&self.category, used),
@@ -168,7 +189,8 @@ impl View {
         {
             self.category.clone_from(category);
         }
-        if has_other_text || has_other_category {
+        let has_other_sheet = old.sideways != self.settings.sideways;
+        if has_other_text || has_other_sheet || has_other_category && self.sheet.is_none() {
             self.load(used);
         }
         has_other_text || has_other_category
@@ -180,7 +202,9 @@ impl View {
             category.clone_into(&mut self.category);
         }
         text.clone_into(&mut self.text);
-        self.load(used);
+        if self.sheet.is_none() || !text.trim().is_empty() {
+            self.load(used);
+        }
         self.update(used, page);
         self.scroll(page);
     }
@@ -205,6 +229,13 @@ impl View {
 
     /// Have the grid mark what is selected, and scroll there, or to the start.
     pub fn scroll(&self, page: &mut Page) {
+        if let Some(sheet) = &self.sheet {
+            if let Some(x) = sheet.place_of(&self.category) {
+                let to = [val("x", format!("{x:.0}"))];
+                page.message("scroll-to", &self.id("sheet"), &to);
+            }
+            return;
+        }
         let grid = self.id("grid");
         let selected = self.selected.map_or(String::new(), |s| s.to_string());
         page.message("select", &grid, &[val("selected", selected)]);
@@ -239,6 +270,9 @@ impl View {
         let mut root = self.settings.outside.clone();
         root.push(val("events", "keydown"));
         self.cells.clear();
+        if self.sheet.is_some() {
+            return self.draw_sheet(&root, used, page);
+        }
         page.put_with("view", &self.id("root"), &root, |page| {
             page.put_with("grid-view", &self.id("grid"), &self.grid(), |page| {
                 self.draw_cells(used, page);
@@ -248,6 +282,73 @@ impl View {
                 page.text(&self.id("note"), self.note(), class);
             });
         });
+    }
+
+    fn draw_sheet(&mut self, root: &[Prop], used: &Used, page: &mut Page) {
+        let Some(sheet) = self.sheet.clone() else {
+            return;
+        };
+        page.put_with("view", &self.id("root"), root, |page| {
+            let props = [
+                val("class", "w-full flex-1 min-h-0 flex-row overflow-x-scroll"),
+                val("events", "scroll,resize"),
+            ];
+            page.put_with("view", &self.id("sheet"), &props, |page| {
+                page.put_with("view", &self.id("all"), &sheet.content(), |page| {
+                    sheet.draw_titles(&self.prefix, page);
+                    self.draw_cells(used, page);
+                });
+            });
+        });
+    }
+
+    fn sheet_event(
+        &mut self,
+        kind: &str,
+        props: &[Prop],
+        used: &Used,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        let Some(sheet) = &mut self.sheet else {
+            return false;
+        };
+        let number = |name| get(props, name)?.parse::<f64>().ok();
+        match kind {
+            "resize" => {
+                let (width, height) = (number("width"), number("height"));
+                let is_other = sheet.resize(width.unwrap_or(0.0), height.unwrap_or(0.0));
+                if is_other {
+                    page.patch_with("view", &format!("{}-all", self.prefix), |page| {
+                        sheet.draw_titles(&self.prefix, page);
+                    });
+                    page.patch("view", &format!("{}-all", self.prefix), &sheet.content());
+                    self.cells.clear();
+                }
+                self.range = sheet.range();
+                self.update_cells(used, page);
+                if is_other {
+                    self.scroll(page);
+                }
+            }
+            "scroll" => {
+                let Some(x) = number("scroll-x") else {
+                    return false;
+                };
+                let is_other = sheet.scrolled(x);
+                let range = sheet.range();
+                if is_other {
+                    sheet.category().clone_into(&mut self.category);
+                    told.push(Told::Shown);
+                }
+                if range != self.range {
+                    self.range = range;
+                    self.update_cells(used, page);
+                }
+            }
+            _ => return false,
+        }
+        true
     }
 
     fn note(&self) -> &'static str {
@@ -294,6 +395,20 @@ impl View {
             val("events", events),
         ];
         let size = f64::from(self.size());
+        if let Some(sheet) = &self.sheet {
+            let place = sheet.cell(index);
+            let props = [
+                val(
+                    "class",
+                    format!("{place} flex-row items-center justify-center"),
+                ),
+                val("events", events),
+            ];
+            page.put_with("view", &self.id(&format!("c{index}")), &props, |page| {
+                draw_look(&self.id(&format!("t{index}")), look, size * 0.7, page);
+            });
+            return;
+        }
         page.put_with("list-item", &self.id(&format!("i{index}")), &item, |page| {
             page.put_with("view", &self.id(&format!("c{index}")), &cell, |page| {
                 draw_look(&self.id(&format!("t{index}")), look, size * 0.6, page);
@@ -303,6 +418,9 @@ impl View {
 
     /// Change what is there to what it should be.
     pub fn update(&mut self, used: &Used, page: &mut Page) {
+        if self.sheet.is_some() {
+            return self.update_cells(used, page);
+        }
         page.patch("grid-view", &self.id("grid"), &self.grid());
         self.update_cells(used, page);
         page.patch("view", &self.id("empty"), &self.empty());
@@ -327,13 +445,17 @@ impl View {
     fn update_cells(&mut self, used: &Used, page: &mut Page) {
         let end = self.range.1.min(self.items.len());
         let mut cells = std::mem::take(&mut self.cells);
+        let (kind, name) = match self.sheet {
+            Some(_) => ("view", "c"),
+            None => ("list-item", "i"),
+        };
         cells.retain(|index, old| {
             // One with a frame has something else in it, which would stay.
             let had_frame = matches!(old, Look::Label(_));
             let stays = (self.range.0..end).contains(index)
                 && !(had_frame && details::look(self.items[*index], used.tone) != *old);
             if !stays {
-                page.remove("list-item", &self.id(&format!("i{index}")));
+                page.remove(kind, &self.id(&format!("{name}{index}")));
             }
             stays
         });
@@ -341,7 +463,11 @@ impl View {
         let mut inside = Page::new(());
         self.draw_cells(used, &mut inside);
         if !inside.commands.is_empty() {
-            page.patch_with("grid-view", &self.id("grid"), |page| {
+            let (kind, name) = match self.sheet {
+                Some(_) => ("view", "all"),
+                None => ("grid-view", "grid"),
+            };
+            page.patch_with(kind, &self.id(name), |page| {
                 page.commands.extend(inside.commands);
             });
         }
@@ -431,6 +557,7 @@ impl View {
                 self.asked = number("index").and_then(|i| self.items.get(i)).copied();
                 told.push(Told::Drag(seat()));
             }
+            ("sheet", _) => return self.sheet_event(kind, props, used, page, told),
             ("root", "keydown") => return self.key(props, told),
             _ => {
                 let index = part.strip_prefix('c').and_then(|i| i.parse::<usize>().ok());
@@ -536,9 +663,10 @@ impl View {
 
     /// What `!navigate` says
     pub fn place(&self) -> Vec<Prop> {
-        let label = categories::find(&self.category).map(|c| c.label);
+        let category = self.sheet.as_ref().map_or(&*self.category, Sheet::category);
+        let label = categories::find(category).map(|c| c.label);
         let mut props = vec![
-            val("category", &*self.category),
+            val("category", category),
             val("name", label.unwrap_or_default()),
             val("count", self.items.len().to_string()),
         ];

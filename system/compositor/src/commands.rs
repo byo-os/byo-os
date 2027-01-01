@@ -178,6 +178,7 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                         target: target.as_ref().to_string(),
                         seq: *seq,
                         index: prop_f32(props, "index").map(|i| i as usize),
+                        is_upstream: props.iter().any(|p| p.key() == "upstream"),
                         is_fit: props.iter().any(|p| p.key() == "fit"),
                     });
                 }

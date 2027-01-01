@@ -172,10 +172,12 @@ impl Service {
         if !self.options.vibrates && !self.options.clicks {
             return;
         }
+        let Some(who) = &self.feedback else {
+            return;
+        };
         let mut props = Vec::new();
         flag_if(&mut props, "haptics", self.options.vibrates);
         flag_if(&mut props, "sound", self.options.clicks);
-        self.out
-            .batch(|em| em.message("feedback", "hardware:hardware", &props));
+        self.out.batch(|em| em.message("tap", who, &props));
     }
 }

@@ -114,7 +114,9 @@ impl Service {
 
     /// Words are written here, and may be looked at.
     fn is_writing(&self) -> bool {
-        let is_text = self.field().is_some_and(|f| f.purpose.has_words() && f.spells);
+        let is_text = self
+            .field()
+            .is_some_and(|f| f.purpose.has_words() && f.spells);
         is_text && self.choice().is_plain()
     }
 
@@ -176,7 +178,8 @@ impl Service {
                 text,
                 kind: Kind::Word,
             }));
-            self.offers.truncate(count - usize::from(!before.is_empty()).min(count - 1));
+            self.offers
+                .truncate(count - usize::from(!before.is_empty()).min(count - 1));
             self.offers.extend(emoji);
             self.offers.truncate(count);
             return;
@@ -188,7 +191,9 @@ impl Service {
         let is_known = self.library.has(&word);
         let was_declined = self.word.declined.as_deref() == Some(&word);
         let mistakes = if is_known || was_declined { 1 } else { 2 };
-        let mut found = self.library.guess(&self.word.touches, &word, &before, mistakes);
+        let mut found = self
+            .library
+            .guess(&self.word.touches, &word, &before, mistakes);
         self.add_learned(&word, &before, &mut found);
         let correction = self.correction(&word, is_known || was_declined, &found);
         let shown = |guess: &Guess| in_case(&guess.text, &word, is_start && is_large(&word));
@@ -331,7 +336,11 @@ impl Service {
 
     /// Put another word there, as keys. What both begin with stays.
     fn replace_word(&mut self, old: &str, new: &str) {
-        let same = old.chars().zip(new.chars()).take_while(|(a, b)| a == b).count();
+        let same = old
+            .chars()
+            .zip(new.chars())
+            .take_while(|(a, b)| a == b)
+            .count();
         self.delete_back(old.chars().count() - same);
         let rest: String = new.chars().skip(same).collect();
         if !rest.is_empty() {
@@ -444,7 +453,10 @@ impl Service {
         let Some(first) = found.first() else {
             return false;
         };
-        let text = self.field().and_then(|f| f.before.clone()).unwrap_or_default();
+        let text = self
+            .field()
+            .and_then(|f| f.before.clone())
+            .unwrap_or_default();
         let is_after = text.ends_with(|c: char| ".,?!:;)…»”".contains(c));
         if last {
             self.learn_word();
@@ -492,8 +504,9 @@ impl Service {
         let found = self.library.guess(&self.nine.keys, "", &before, 0);
         let length = self.nine.keys.len();
         // Those that are as long as what was typed come first, as one has to see that it is right.
-        let (same, longer): (Vec<_>, Vec<_>) =
-            found.into_iter().partition(|g| fold(&g.text).len() == length);
+        let (same, longer): (Vec<_>, Vec<_>) = found
+            .into_iter()
+            .partition(|g| fold(&g.text).len() == length);
         let all = same.into_iter().chain(longer).map(|g| g.text);
         let all: Vec<String> = all.map(|t| in_case(&t, "", self.nine.is_large)).collect();
         let has_same = all.first().is_some_and(|t| fold(t).len() == length);
@@ -525,7 +538,11 @@ impl Service {
         self.offers = all
             .map(|(i, text)| Offer {
                 text: text.clone(),
-                kind: if i == chosen { Kind::Correction } else { Kind::Word },
+                kind: if i == chosen {
+                    Kind::Correction
+                } else {
+                    Kind::Word
+                },
             })
             .collect();
     }
