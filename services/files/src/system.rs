@@ -1,5 +1,7 @@
 //! What each system knows about files in its own way: who may do what with them, links, and which disks there are.
 
+#[cfg(not(any(unix, windows)))]
+pub use plain::*;
 #[cfg(unix)]
 pub use unix::*;
 #[cfg(windows)]
@@ -332,5 +334,92 @@ mod windows {
 
     pub fn disks() -> Vec<PathBuf> {
         byo_kit::folders::drives()
+    }
+}
+
+/// A page on the web, where all files are ours
+#[cfg(not(any(unix, windows)))]
+mod plain {
+    use std::fs::{self, File, Metadata, Permissions};
+    use std::io;
+    use std::path::{Path, PathBuf};
+    use std::time::SystemTime;
+
+    use super::Right;
+
+    pub fn attribute(_: &Path, _: &str) -> Option<Vec<u8>> {
+        None
+    }
+
+    pub fn touched(_: &Metadata) -> Option<SystemTime> {
+        None
+    }
+
+    pub fn number_of(_: &Path, _: &Metadata, _may_look: bool) -> u64 {
+        0
+    }
+
+    pub fn is_hidden(_: &Metadata) -> bool {
+        false
+    }
+
+    /// What is different once someone has changed a file
+    pub fn state_of(info: &Metadata) -> [i64; 4] {
+        let since = |time: SystemTime| time.duration_since(SystemTime::UNIX_EPOCH).ok();
+        let changed = info.modified().ok().and_then(since).unwrap_or_default();
+        let (seconds, rest) = (changed.as_secs().cast_signed(), changed.subsec_nanos());
+        [0, info.len().cast_signed(), seconds, rest.into()]
+    }
+
+    pub fn rights(_: &Metadata) -> Vec<Right> {
+        Vec::new()
+    }
+
+    pub fn may_change_rights(_: &Metadata) -> bool {
+        false
+    }
+
+    pub fn with_right(info: &Metadata, _: &str, _: bool) -> Permissions {
+        info.permissions()
+    }
+
+    pub fn only_to_read(info: &Metadata) -> Permissions {
+        info.permissions()
+    }
+
+    pub fn copy_link(_: &Path, _: &Path) -> io::Result<()> {
+        Err(io::ErrorKind::Unsupported.into())
+    }
+
+    /// Nothing is kept here about where a file is from.
+    pub fn copy_origin(_: &Path, _: &Path) {}
+
+    pub fn set_time(path: &Path, time: SystemTime) -> io::Result<()> {
+        File::open(path)?.set_modified(time)
+    }
+
+    pub fn remove_file(path: &Path) -> io::Result<()> {
+        fs::remove_file(path)
+    }
+
+    pub fn remove_folder(folder: &Path) -> io::Result<()> {
+        fs::remove_dir_all(folder)
+    }
+
+    pub fn open_folder(folder: &Path) -> io::Result<File> {
+        File::open(folder)
+    }
+
+    pub fn sync_file(path: &Path) -> io::Result<()> {
+        File::open(path)?.sync_all()
+    }
+
+    /// The folder that all others are in
+    pub fn root() -> Option<PathBuf> {
+        Some("/".into())
+    }
+
+    pub fn disks() -> Vec<PathBuf> {
+        Vec::new()
     }
 }

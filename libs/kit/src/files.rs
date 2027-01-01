@@ -320,6 +320,18 @@ impl From<&Metadata> for Identity {
     }
 }
 
+/// Nobody can say that here.
+#[cfg(not(any(unix, windows)))]
+impl Identity {
+    pub fn of(_: &Path) -> io::Result<Self> {
+        Err(io::ErrorKind::Unsupported.into())
+    }
+
+    pub fn of_link(path: &Path) -> io::Result<Self> {
+        Self::of(path)
+    }
+}
+
 #[cfg(windows)]
 impl Identity {
     /// Links count as what they lead to.

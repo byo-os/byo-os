@@ -104,6 +104,12 @@ pub fn is_there(process: i32) -> bool {
     process.is_some_and(|p| test_kill_process(p) != Err(rustix::io::Errno::SRCH))
 }
 
+/// There are no others.
+#[cfg(not(any(unix, windows)))]
+pub fn is_there(process: i32) -> bool {
+    u32::try_from(process) == Ok(std::process::id())
+}
+
 #[cfg(windows)]
 pub fn is_there(process: i32) -> bool {
     use windows::Win32::Foundation::{CloseHandle, ERROR_INVALID_PARAMETER, STILL_ACTIVE};
