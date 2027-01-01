@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "Папки"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Нет заметок"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "Стиль"
 
@@ -318,10 +323,6 @@ msgstr "Навсегда можно удалить только удаленны
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Эту папку нельзя удалить."
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "Нет заметок"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

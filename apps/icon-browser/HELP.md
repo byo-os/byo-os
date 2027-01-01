@@ -5,7 +5,7 @@ Browse the icons and symbols that apps can use, and find their names. This is mo
 
 ## Find an icon
 
-Press ⌘F, and type what the icon shows, such as “folder”. Or select a category in the sidebar: symbols, the icons of your theme, file types or apps.
+Press ⌘F, and type what the icon shows, such as “folder”. Or select a category in the sidebar: symbols, the icons of your theme, file types or apps. You can also browse symbols by their names in Material Symbols (Android) and Fluent Icons (Windows). These work in apps, too, and look like the symbols of your theme.
 
 To make the icons larger or smaller, press ⌘+ or ⌘-.
 

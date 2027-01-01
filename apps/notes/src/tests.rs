@@ -506,3 +506,16 @@ fn routes_lead_back() {
     assert!(out.contains("!ack continue 0 handled=true"), "{out}");
     assert_eq!(t.open(), "Bread");
 }
+
+/// On a phone, there is no note next to the list that could say it.
+#[test]
+fn nothing_in_a_narrow_list() {
+    let mut t = Test::new("nothing", &[]);
+    let out = t.send("!resize 0 body width=400 height=600");
+    assert!(
+        out.contains("+text none-title content=\"No Notes\""),
+        "{out}"
+    );
+    let out = t.send("!resize 1 body width=1000 height=600");
+    assert!(out.contains("-view none"), "{out}");
+}

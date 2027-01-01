@@ -12,7 +12,7 @@ use bevy::ui::UiSystems;
 use byo::Prop;
 
 pub use widgets::{
-    Aria, Known, Measured, Measures, NativeProps, Placed, Slot, Widget, Widgets, keep_aria,
+    Aria, Known, Measured, Measures, NativeProps, Placed, Room, Slot, Widget, Widgets, keep_aria,
 };
 pub use windows::{Ask, Asked, Shape, Told, WindowOf, WindowProps, is_ask};
 #[cfg(feature = "windows")]
@@ -74,7 +74,7 @@ pub fn build(app: &mut App) {
         .add_systems(First, windows::tell)
         .add_systems(
             PostUpdate,
-            (widgets::measure, widgets::place)
+            (widgets::measure, widgets::place, widgets::make_room)
                 .chain()
                 .after(ObjectsSet)
                 .before(UiSystems::Prepare),

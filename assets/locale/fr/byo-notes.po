@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "Dossiers"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Aucune note"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "Style"
 
@@ -318,10 +323,6 @@ msgstr "Seules les notes supprimées peuvent être supprimées définitivement."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Ce dossier ne peut pas être supprimé."
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "Aucune note"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

@@ -19,7 +19,7 @@ internal class Folders(context: Context) {
 
     /** What comes with the app, as ordinary files. There is none of it in tests. */
     private var share = File(unpacked, "share")
-    val symbols get() = File(share, "byo-os/assets/symbols/Material/symbolic")
+    val symbols get() = File(share, "symbols/Material/symbolic")
 
     /** Unpack what comes with the app, if this version hasn't done so yet. That takes a while, so not on the main thread. */
     fun unpack() {

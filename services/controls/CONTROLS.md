@@ -331,6 +331,7 @@ A button that `toggles` it opens and closes it, without the app doing anything:
 !change 0 split collapsed=true seat=compositor:seat
 ```
 
+In a toolbar, it isn't there while there is only space for one page, as the button to go back leads to the sidebar then.
 `.toggle split` does the same, for menus. The app gets `!change` for both, and also if someone closes it with the
 line. The content is laid out along while it opens and closes, unless someone wants reduced motion, and what is in the sidebar
 doesn't get narrower, but moves out of sight. With `panes`, the content gets the upper corner of the window as its
