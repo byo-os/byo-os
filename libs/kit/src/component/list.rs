@@ -18,14 +18,17 @@ macro_rules! files {
 /// The name of each is the ID of what is in it, unless there are several.
 const FILES: &[(&str, &str)] = files![
     "espeak-ng",
+    "face-models",
     "ffmpeg",
     "firewalld",
+    "fprintd",
     "git",
     "go-fonts",
     "input-dictionaries",
     "jujutsu",
     "ladybird",
     "lexicon",
+    "libfido2",
     "man",
     "mercurial",
     "mpv",
@@ -46,6 +49,7 @@ const FILES: &[(&str, &str)] = files![
     "syncthing",
     "transmission",
     "udisks",
+    "wenquanyi",
     "whisper",
     "xwayland",
 ];
@@ -73,6 +77,10 @@ const SCRIPTS: &[(&str, &str)] = &[
         include_str!("../../../../services/components/scripts/spelling.sh"),
     ),
     (
+        "wenquanyi",
+        include_str!("../../../../services/components/scripts/wenquanyi.sh"),
+    ),
+    (
         "lexicon",
         include_str!("../../../../services/components/scripts/lexicon.sh"),
     ),
@@ -91,7 +99,7 @@ pub const KINDS: [(&str, &str); 5] = [
     ("program", "Programs"),
     ("dictionary", "Dictionaries"),
     ("voice", "Voices"),
-    ("model", "Speech Models"),
+    ("model", "Models"),
     ("font", "Fonts"),
 ];
 
@@ -123,6 +131,40 @@ pub struct Entry {
 /// Where our downloads are
 pub fn own_folder() -> PathBuf {
     folders::data().join("byo")
+}
+
+/// Where a distribution or whoever runs the computer has put the same for everyone, with the same names in it. Nobody removes
+/// anything there but them.
+pub fn shared_folders() -> Vec<PathBuf> {
+    let mut all: Vec<PathBuf> = vec!["/usr/local/lib/byo".into(), "/usr/lib/byo".into()];
+    let data = crate::types::data_folders().into_iter().rev();
+    let own = own_folder();
+    for folder in data.map(|f| f.join("byo")).filter(|f| *f != own) {
+        if !all.contains(&folder) {
+            all.push(folder);
+        }
+    }
+    all.retain(|f| f.is_dir());
+    all
+}
+
+/// Our folder, and then those for everyone
+pub fn all_folders() -> Vec<PathBuf> {
+    let mut all = vec![own_folder()];
+    all.extend(shared_folders());
+    all
+}
+
+/// Where a file or folder of a download is: that of the user, or else the one for everyone. If there is none, it is where that of
+/// the user would be.
+pub fn place(path: impl AsRef<Path>) -> PathBuf {
+    place_in(&all_folders(), path.as_ref())
+}
+
+fn place_in(folders: &[PathBuf], path: &Path) -> PathBuf {
+    let mut all = folders.iter().map(|f| f.join(path));
+    let found = all.find(|p| p.exists());
+    found.unwrap_or_else(|| folders.first().map_or_else(PathBuf::new, |f| f.join(path)))
 }
 
 pub fn all() -> &'static [Entry] {
@@ -161,16 +203,19 @@ impl Entry {
     }
 
     pub fn is_there(&self) -> bool {
-        self.is_downloaded(&own_folder()) || self.path().is_some()
+        all_folders().iter().any(|f| self.is_downloaded(f)) || self.path().is_some()
     }
 
-    /// `folder` is [`own_folder`].
+    /// `folder` is one of [`all_folders`].
     pub fn is_downloaded(&self, folder: &Path) -> bool {
         !self.there.is_empty() && folder.join(self.there).exists()
     }
 
-    /// One of its programs or libraries, wherever that is from
+    /// One of its programs or libraries, wherever that is from, or the font, if the system comes with it
     pub fn path(&self) -> Option<PathBuf> {
+        if self.kind == "font" && !self.there.is_empty() {
+            return font_of_system(self.there);
+        }
         let brew = self.component.packages.iter();
         let brew = brew.filter(|p| p.manager == Manager::Brew);
         let brew = brew.map(|p| p.name).next();
@@ -182,6 +227,13 @@ impl Entry {
         });
         programs.or_else(|| self.libraries.iter().find_map(|name| library(name)))
     }
+}
+
+/// A font that a system comes with is in `byo` in one of its folders, such as `/usr/share/byo`, as it would be in [`own_folder`].
+fn font_of_system(there: &str) -> Option<PathBuf> {
+    let folders = folders::shared("XDG_DATA_DIRS", "/usr/local/share:/usr/share");
+    let mut paths = folders.into_iter().map(|f| f.join("byo").join(there));
+    paths.find(|p| p.exists())
 }
 
 /// Where a library is, in the folders that systems and Homebrew have for them

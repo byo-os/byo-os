@@ -75,7 +75,7 @@ impl Work for Worker {
     fn load(&mut self, is_fuzzy: bool) {
         let (number, inputs) = (next(&self.counts.loads), self.inputs.clone());
         std::thread::spawn(move || {
-            let folder = data().join("byo/input");
+            let folder = byo_kit::component::list::place("input");
             let opened = Opened::from_folder(&folder, &learned(), is_fuzzy);
             // Nobody listens any more if everything ends.
             let _ = inputs.send(Input::Opened(number, Box::new(opened)));

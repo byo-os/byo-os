@@ -32,6 +32,7 @@ struct GroupParams {
     bubble: f32,
     ripple: f32,
     unit: f32,
+    invert: f32,
     is_light: f32,
     emerge: f32,
     clip_corners: f32,
@@ -51,6 +52,28 @@ struct GroupParams {
 @group(1) @binding(6) var shadow_sampler: sampler;
 @group(1) @binding(7) var reflection: texture_2d<f32>;
 @group(1) @binding(8) var reflection_sampler: sampler;
+
+fn from_light(c: vec3<f32>) -> vec3<f32> {
+    return select(1.055 * pow(c, vec3<f32>(1.0 / 2.4)) - 0.055, c * 12.92, c <= vec3<f32>(0.0031308));
+}
+
+fn to_light(c: vec3<f32>) -> vec3<f32> {
+    return select(pow((c + 0.055) / 1.055, vec3<f32>(2.4)), c / 12.92, c <= vec3<f32>(0.04045));
+}
+
+// The color that one can always tell from this one, multiplied by alpha. What is brighter than white counts as white. The same as
+// `inverted` in `libs/raster/src/color.rs`.
+fn opposite(behind: vec4<f32>) -> vec4<f32> {
+    if behind.a <= 0.0 {
+        return behind;
+    }
+    let seen = round(from_light(clamp(behind.rgb / behind.a, vec3<f32>(0.0), vec3<f32>(1.0))) * 255.0);
+    // The opposite of a gray in the middle would be nearly the same.
+    let is_middle = all(seen >= vec3<f32>(64.0)) && all(seen < vec3<f32>(192.0));
+    let near = select(seen - 64.0, seen + 64.0, seen < vec3<f32>(128.0));
+    let other = select(255.0 - seen, near, is_middle);
+    return vec4<f32>(to_light(other / 255.0) * behind.a, behind.a);
+}
 
 // What is drawn in the group, which is nothing outside of its texture.
 fn content_at(window: vec2<f32>) -> vec4<f32> {
@@ -321,6 +344,9 @@ fn drawn(in: VertexOutput) -> vec4<f32> {
         behind = vec4<f32>(max(mix(vec3<f32>(gray), behind.rgb, params.saturate), least), behind.a);
 
         behind = vec4<f32>(behind.rgb * max(1.0 + 3.0 * shine, 0.0), behind.a);
+        if params.invert > 0.0 {
+            behind = opposite(behind);
+        }
 
         // Distances are those of the node, which may be scaled.
         let scale = max(length(to_node[0]), 0.0001);

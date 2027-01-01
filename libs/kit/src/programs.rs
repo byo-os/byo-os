@@ -14,7 +14,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, channel};
 use std::time::{Duration, Instant};
 
 #[cfg(unix)]
-use rustix::process::{Pid, Signal, kill_process_group, test_kill_process};
+use rustix::process::{Pid, Signal, kill_process, kill_process_group, test_kill_process};
 
 /// More than that is an error.
 const LARGEST: usize = 256 << 20;
@@ -94,6 +94,66 @@ pub fn become_one(command: &mut Command) -> io::Error {
     match command.status() {
         Ok(status) => std::process::exit(status.code().unwrap_or(1)),
         Err(e) => e,
+    }
+}
+
+/// Have a program of ours stop where it is, or go on. Nothing happens if it has ended.
+pub fn pause(child: &mut Child, is_paused: bool) {
+    // One that has ended but wasn't waited for still has its number, so nobody else can get this.
+    if let Ok(None) = child.try_wait() {
+        pause_process(child.id(), is_paused);
+    }
+}
+
+#[cfg(unix)]
+fn pause_process(process: u32, is_paused: bool) {
+    let signal = match is_paused {
+        true => Signal::STOP,
+        false => Signal::CONT,
+    };
+    let process = i32::try_from(process).ok().and_then(Pid::from_raw);
+    if let Some(process) = process {
+        let _ = kill_process(process, signal);
+    }
+}
+
+#[cfg(not(any(unix, windows)))]
+fn pause_process(_: u32, _: bool) {}
+
+/// Windows can only do that with threads.
+#[cfg(windows)]
+fn pause_process(process: u32, is_paused: bool) {
+    use windows::Win32::Foundation::CloseHandle;
+    use windows::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, TH32CS_SNAPTHREAD, THREADENTRY32, Thread32First, Thread32Next,
+    };
+    use windows::Win32::System::Threading::{
+        OpenThread, ResumeThread, SuspendThread, THREAD_SUSPEND_RESUME,
+    };
+
+    // SAFETY: The handles are only used here, and closed at the end.
+    unsafe {
+        let Ok(all) = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0) else {
+            return;
+        };
+        let mut thread = THREADENTRY32 {
+            dwSize: size_of::<THREADENTRY32>() as u32,
+            ..Default::default()
+        };
+        let mut next = Thread32First(all, &mut thread);
+        while next.is_ok() {
+            if thread.th32OwnerProcessID == process
+                && let Ok(handle) = OpenThread(THREAD_SUSPEND_RESUME, false, thread.th32ThreadID)
+            {
+                match is_paused {
+                    true => SuspendThread(handle),
+                    false => ResumeThread(handle),
+                };
+                let _ = CloseHandle(handle);
+            }
+            next = Thread32Next(all, &mut thread);
+        }
+        let _ = CloseHandle(all);
     }
 }
 
@@ -253,6 +313,19 @@ mod tests {
         assert_eq!(done.errors.len() as u64, ERRORS);
         let large = run_up_to(&mut shell(script), LONG, 1000).unwrap_err();
         assert_eq!(large.kind(), io::ErrorKind::FileTooLarge);
+    }
+
+    #[test]
+    fn one_can_pause() {
+        let mark = std::env::temp_dir().join(format!("byo-paused-{}", std::process::id()));
+        let script = format!("sleep 0.3; touch '{}'", mark.display());
+        let mut child = shell(&script).spawn().unwrap();
+        pause(&mut child, true);
+        std::thread::sleep(Duration::from_millis(800));
+        assert!(!mark.exists());
+        pause(&mut child, false);
+        assert!(child.wait().unwrap().success() && mark.exists());
+        std::fs::remove_file(mark).unwrap();
     }
 
     #[test]

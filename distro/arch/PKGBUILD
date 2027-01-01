@@ -1,0 +1,54 @@
+# Packages out of a folder with everything, which make.sh has made. It isn't for the AUR: that would build it by itself.
+pkgname=(byo-os byo-os-components byo-os-desktop byo-os-branding byo-os-live)
+pkgver=@VERSION@
+pkgrel=1
+arch=(x86_64)
+url="@URL@"
+license=(MIT Apache-2.0)
+options=(!strip !debug)
+mapfile -t needed <needed
+mapfile -t optional <optional
+
+package_byo-os() {
+  pkgdesc="@NAME@: the desktop and its apps"
+  depends=(gcc-libs glibc systemd-libs alsa-lib libxkbcommon wayland fontconfig vulkan-icd-loader seatd libinput)
+  backup=(etc/pam.d/byo-lock)
+  cp -a "$STAGE/." "$pkgdir/"
+}
+
+package_byo-os-components() {
+  pkgdesc="@NAME@: programs and data that have no package"
+  depends=(libpulse libpipewire)
+  mkdir -p "$pkgdir/usr/lib"
+  cp -a "$PARTS" "$pkgdir/usr/lib/byo"
+}
+
+package_byo-os-desktop() {
+  pkgdesc="@NAME@: a whole desktop"
+  depends=(byo-os dracut "${needed[@]}")
+  optdepends=("${optional[@]}")
+  # Both would make an initramfs.
+  conflicts=(mkinitcpio)
+  backup=(etc/byo-os/greetd.toml)
+  install=desktop.install
+  cp -a "$DISTRO/common/system/." "$DISTRO/arch/system/." "$pkgdir/"
+}
+
+package_byo-os-branding() {
+  pkgdesc="@NAME@: its name and how it starts"
+  depends=(plymouth)
+  install=branding.install
+  mkdir -p "$pkgdir/usr/share/byo-os/brand" "$pkgdir/usr/share/libalpm/hooks"
+  cp -a "$BRAND/usr/share/." "$pkgdir/usr/share/"
+  # These belong to another package, so a hook puts them in place.
+  cp "$BRAND/usr/lib/os-release" "$BRAND/etc/issue" "$pkgdir/usr/share/byo-os/brand/"
+  cp "$DISTRO/arch/branding.hook" "$pkgdir/usr/share/libalpm/hooks/95-byo-os-branding.hook"
+}
+
+package_byo-os-live() {
+  pkgdesc="@NAME@: for a disc that one can try it from"
+  depends=(byo-os-desktop dracut squashfs-tools cryptsetup)
+  cp -a "$DISTRO/common/live/." "$DISTRO/arch/live/." "$pkgdir/"
+  mkdir -p "$pkgdir/usr/lib/systemd/system/sysinit.target.wants"
+  ln -s ../byo-os-live.service "$pkgdir/usr/lib/systemd/system/sysinit.target.wants/"
+}

@@ -1,0 +1,50 @@
+#!/bin/sh
+# What is different in an installed system, and what makes it start. byo-install-system runs this in the new system, with the
+# variables that INSTALLER.md describes.
+set -eu
+export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+
+# -- Nothing of the live system stays, this file neither. The shell has read all of it by then, as it is in one block.
+{
+  sed -i "s/^# *\($LANGUAGE.UTF-8 UTF-8\)/\1/" /etc/locale.gen
+  grep -q "^$LANGUAGE.UTF-8 UTF-8" /etc/locale.gen || echo "$LANGUAGE.UTF-8 UTF-8" >>/etc/locale.gen
+  locale-gen
+  update-locale "LANG=$LANGUAGE.UTF-8"
+  # Each computer has keys of its own, also if nobody can connect to it yet.
+  rm -f /etc/ssh/ssh_host_*
+  [ ! -x /usr/bin/ssh-keygen ] || ssh-keygen -A
+
+  dpkg --purge byo-os-live
+
+  # The initramfs has to know what to ask the password for.
+  mkdir -p /etc/default/grub.d
+  if [ -n "$ENCRYPTED" ]; then
+    uuid=$(blkid --probe --match-tag UUID --output value "$ENCRYPTED")
+    echo "GRUB_CMDLINE_LINUX=\"\$GRUB_CMDLINE_LINUX rd.luks.name=$uuid=byo-root\"" >/etc/default/grub.d/90-encrypted.cfg
+    # dracut would only add these if it sees by itself that the disk is encrypted.
+    mkdir -p /etc/dracut.conf.d
+    echo 'add_dracutmodules+=" crypt systemd-cryptsetup "' >/etc/dracut.conf.d/90-encrypted.conf
+  fi
+  for version in /lib/modules/*; do
+    version=${version##*/}
+    [ ! -e "/boot/vmlinuz-$version" ] || dracut --force "/boot/initrd.img-$version" "$version"
+  done
+
+  # The signed GRUB looks for its menu in EFI/ubuntu, so the folder has that name. What people see is ours.
+  case $(dpkg --print-architecture) in
+    amd64) efi=x86_64-efi ;;
+    arm64) efi=arm64-efi ;;
+  esac
+  if [ "$UEFI" = 1 ]; then
+    grub-install --target="$efi" --efi-directory=/boot/efi --bootloader-id=ubuntu --uefi-secure-boot
+  fi
+  if [ "$WHOLE_DISK" = 1 ]; then
+    # Also in the place where any computer looks, as entries of the firmware can get lost, and a disk can be moved.
+    grub-install --target="$efi" --efi-directory=/boot/efi --uefi-secure-boot --removable --no-nvram
+  fi
+  if [ -d /usr/lib/grub/i386-pc ] && { [ "$UEFI" = 0 ] || [ "$WHOLE_DISK" = 1 ]; }; then
+    grub-install --target=i386-pc "$DISK"
+  fi
+  update-grub
+  exit 0
+}

@@ -4,7 +4,7 @@
 //! on as always. Windows itself keeps the owner from being used, and lets go of it right before the dialog closes, so that it
 //! gets the focus back. The host leaves such an owner alone until the thread is done (`ENDED`).
 
-mod alert;
+pub mod alert;
 mod field;
 mod files;
 mod pickers;
@@ -40,7 +40,7 @@ pub fn types() -> Vec<String> {
 
 /// What a dialog has to show. It goes to the thread of that.
 #[derive(Clone, Debug, PartialEq)]
-enum Asked {
+pub enum Asked {
     Alert(Alert),
     Files(Files),
     Color(pickers::Color),
@@ -48,7 +48,7 @@ enum Asked {
 }
 
 impl Asked {
-    fn of(dialog: &Dialog) -> Self {
+    pub fn of(dialog: &Dialog) -> Self {
         let props = Props(&dialog.props);
         match dialog.kind.as_str() {
             "files" => Self::Files(Files::of(props)),
@@ -58,12 +58,12 @@ impl Asked {
         }
     }
 
-    fn is_modal(&self) -> bool {
+    pub fn is_modal(&self) -> bool {
         !matches!(self, Self::Files(files) if files.is_modeless)
     }
 
     /// Whether a dialog that is open can show this instead
-    fn can_become(&self, other: &Self) -> bool {
+    pub fn can_become(&self, other: &Self) -> bool {
         match (self, other) {
             (Self::Alert(now), Self::Alert(new)) => now.can_become(new),
             _ => false,
@@ -73,7 +73,7 @@ impl Asked {
 
 /// What someone has done with it
 #[derive(Debug, Default, PartialEq)]
-enum Answer {
+pub enum Answer {
     Press {
         item: NodeId,
         text: Option<String>,
@@ -91,7 +91,7 @@ enum Answer {
 
 impl Answer {
     /// What the engine gets
-    fn event(self, dialog: NodeId) -> (NodeId, &'static str, Vec<(String, String)>) {
+    pub fn event(self, dialog: NodeId) -> (NodeId, &'static str, Vec<(String, String)>) {
         let mut props = Vec::new();
         let mut put = |name: &str, value: String| props.push((name.to_owned(), value));
         let (node, event) = match self {
@@ -127,7 +127,7 @@ impl Answer {
 
 /// What the host and the thread of a dialog both have
 #[derive(Default)]
-struct Link(Mutex<Between>);
+pub struct Link(Mutex<Between>);
 
 #[derive(Default)]
 struct Between {
@@ -154,16 +154,21 @@ impl Link {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    fn change(&self, to: Asked) {
+    pub fn change(&self, to: Asked) {
         let mut between = self.lock();
         between.news = Some(to);
         between.tell();
     }
 
-    fn close(&self) {
+    pub fn close(&self) {
         let mut between = self.lock();
         between.has_to_close = true;
         between.tell();
+    }
+
+    /// What someone has done, once the thread is done
+    pub fn answer(&self) -> Answer {
+        self.lock().answer.take().unwrap_or_default()
     }
 }
 
@@ -268,18 +273,13 @@ fn hear_news() {
 }
 
 /// Tells the host that the thread is done, however that ends.
-struct End {
-    link: Arc<Link>,
-    /// The window that only gets messages
-    hub: isize,
-    number: usize,
-}
+struct End(Option<Box<dyn FnOnce() + Send>>);
 
 impl Drop for End {
     fn drop(&mut self) {
-        let hub = Some(HWND(self.hub as _));
-        // SAFETY: only a call
-        let _ = unsafe { PostMessageW(hub, ENDED, WPARAM(self.number), LPARAM(0)) };
+        if let Some(done) = self.0.take() {
+            done();
+        }
     }
 }
 
@@ -303,15 +303,22 @@ fn show(asked: &Asked, owner: Option<HWND>, name: &str, link: &Arc<Link>) -> Ans
     }
 }
 
-/// Have a thread of its own show it. `name` is for the title bar.
-fn start(asked: Asked, owner: Option<HWND>, name: String, end: End) {
+/// Have a thread of its own show it. `name` is for the title bar. That thread calls `done` at its end.
+pub fn start(
+    asked: Asked,
+    owner: Option<HWND>,
+    name: String,
+    link: Arc<Link>,
+    done: impl FnOnce() + Send + 'static,
+) {
+    let end = End(Some(Box::new(done)));
     // A handle isn't `Send`, but windows can belong to those of other threads.
     let owner = owner.map(|owner| owner.0 as isize);
     let thread = std::thread::Builder::new().name("dialog".to_owned());
     let started = thread.spawn(move || {
         let owner = owner.map(|owner| HWND(owner as _));
-        let answer = show(&asked, owner, &name, &end.link);
-        end.link.lock().answer = Some(answer);
+        let answer = show(&asked, owner, &name, &link);
+        link.lock().answer = Some(answer);
         drop(end);
     });
     if let Err(e) = started {
@@ -448,22 +455,22 @@ impl Host {
             let number = self.dialogs.last.get() + 1;
             self.dialogs.last.set(number);
             let link = Arc::new(Link::default());
-            let end = End {
-                link: link.clone(),
-                hub: self.hub.0 as isize,
-                number,
-            };
             let open = Open {
                 number,
                 id: dialog.id,
                 asked: asked.clone(),
                 owner,
-                link,
+                link: link.clone(),
                 is_over: false,
                 takes_owner: false,
             };
             self.dialogs.open.borrow_mut().push(open);
-            start(asked, owner, name, end);
+            let hub = self.hub.0 as isize;
+            start(asked, owner, name, link, move || {
+                let hub = Some(HWND(hub as _));
+                // SAFETY: only a call
+                let _ = unsafe { PostMessageW(hub, ENDED, WPARAM(number), LPARAM(0)) };
+            });
         }
     }
 
@@ -516,8 +523,7 @@ impl Host {
         // It may also have to wait for a window of ours, which Windows knows nothing about.
         self.enable();
         if !ended.is_over {
-            let answer = ended.link.lock().answer.take().unwrap_or_default();
-            let (node, event, props) = answer.event(ended.id);
+            let (node, event, props) = ended.link.answer().event(ended.id);
             self.input(Input::Widget {
                 node,
                 event: event.to_owned(),

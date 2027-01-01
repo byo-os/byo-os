@@ -1,0 +1,15 @@
+#!/bin/sh
+# Put each kernel into /boot, with an initramfs of dracut, and take away those that are gone.
+set -eu
+for folder in /usr/lib/modules/*/; do
+  version=$(basename "$folder")
+  [ -f "$folder/vmlinuz" ] || continue
+  name=$(cat "$folder/pkgbase")
+  install -Dm644 "$folder/vmlinuz" "/boot/vmlinuz-$name"
+  dracut --force "/boot/initramfs-$name.img" "$version"
+done
+for kernel in /boot/vmlinuz-*; do
+  [ -f "$kernel" ] || continue
+  name=${kernel#/boot/vmlinuz-}
+  grep -qsxF "$name" /usr/lib/modules/*/pkgbase || rm -f "/boot/vmlinuz-$name" "/boot/initramfs-$name.img"
+done

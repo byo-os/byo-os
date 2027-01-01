@@ -3,25 +3,31 @@
 //!
 //! Memory of the GPU is used where it is ([`gpu`]). Otherwise, what is new in a frame is read as soon as the command is processed, so that the program
 //! gets its memory back at once. [`render`] then converts it to a texture that can be shown
-//! like any other image.
+//! like any other image. The engine has no GPU, and does that itself ([`soft`]).
 
 mod format;
-#[cfg(target_os = "linux")]
+#[cfg(all(target_os = "linux", feature = "gpu"))]
 mod gpu;
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(all(target_os = "linux", feature = "gpu")))]
 #[path = "no_gpu.rs"]
 mod gpu;
 pub mod memory;
+#[cfg(feature = "gpu")]
 pub mod render;
+pub mod soft;
+pub mod software;
 
 use bevy::asset::RenderAssetUsages;
 use bevy::platform::collections::HashMap;
 use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
-use bevy::render::renderer::{RenderAdapter, RenderDevice};
-use bevy::render::settings::WgpuFeatures;
+#[cfg(feature = "gpu")]
+use bevy::render::{
+    renderer::{RenderAdapter, RenderDevice},
+    settings::WgpuFeatures,
+};
 use bevy::window::RequestRedraw;
 use byo::{FromProps, ToProps};
+use wgpu_types::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
 
 use crate::hdr::Limit;
 use crate::hdr::color::{Space, Toning};
@@ -129,6 +135,7 @@ pub struct Conversion {
     colors: Mat4,
     toning: Toning,
     /// Whether to write light, or the numbers of sRGB
+    #[cfg_attr(not(feature = "gpu"), allow(dead_code))]
     is_light: bool,
 }
 
@@ -219,6 +226,7 @@ fn yuv_to_rgb(matrix: Option<&str>, range: Option<&str>, height: u32, is_10_bit:
 }
 
 /// What formats with more than 8 bits in several planes need.
+#[cfg(feature = "gpu")]
 const RARE_FORMATS: WgpuFeatures = WgpuFeatures::TEXTURE_FORMAT_16BIT_NORM;
 
 /// Cursors aren't larger than this.
@@ -333,12 +341,22 @@ impl Release {
     }
 }
 
-/// `?buffer-formats`: what programs can share that draw with the GPU.
-pub fn answer_formats(world: &World, seq: u64) {
+#[cfg(feature = "gpu")]
+fn support(world: &World) -> Support {
     let device = world.get_resource::<RenderDevice>();
     let support = device.zip(world.get_resource::<RenderAdapter>());
     let support = support.map(|(device, adapter)| Support::of(device, adapter));
-    let support = support.unwrap_or_default();
+    support.unwrap_or_default()
+}
+
+#[cfg(not(feature = "gpu"))]
+fn support(_: &World) -> Support {
+    Support::default()
+}
+
+/// `?buffer-formats`: what programs can share that draw with the GPU.
+pub fn answer_formats(world: &World, seq: u64) {
+    let support = support(world);
     let mut props = vec![
         byo::Prop::val("formats", support.list()),
         byo::Prop::val("pid", std::process::id().to_string()),
@@ -424,11 +442,18 @@ fn open(props: &BufferProps, modifier: &str) -> Result<Opened, String> {
     Ok((format, size, Vec::new(), Some(memory)))
 }
 
+#[cfg(feature = "gpu")]
 fn can_use(world: &World, props: &BufferProps) -> bool {
     let format = props.format.as_deref().and_then(Format::parse);
     let device = world.get_resource::<RenderDevice>();
     !format.is_some_and(|f| f.is_rare())
         || device.is_none_or(|d| d.features().contains(RARE_FORMATS))
+}
+
+/// All can be read into memory.
+#[cfg(not(feature = "gpu"))]
+fn can_use(_: &World, _: &BufferProps) -> bool {
+    true
 }
 
 /// Read a buffer that has just been changed, and tell the program that it may use its

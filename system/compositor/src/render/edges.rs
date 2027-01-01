@@ -7,21 +7,30 @@
 //! What is drawn doesn't depend on the size of the node, so all that look the same share a material.
 
 use bevy::prelude::*;
-use bevy::render::render_resource::*;
-use bevy::shader::ShaderRef;
-use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::render_resource::*,
+    shader::ShaderRef,
+    ui_render::prelude::{UiMaterial, UiMaterialKey},
+};
 
+use crate::gpu::MaterialNode;
 use crate::style::edges::{Edges, MOST};
 use crate::style::gradient::{MOST_LINES, Pattern};
 
-#[derive(Asset, TypePath, AsBindGroup, Clone, Debug)]
+#[cfg_attr(feature = "gpu", derive(AsBindGroup))]
+#[derive(Asset, TypePath, Clone, Debug)]
 pub struct EdgesMaterial {
-    #[uniform(0)]
+    #[cfg_attr(feature = "gpu", uniform(0))]
     params: Params,
 }
 
+/// Where the bits for inverted rings begin. The same as in `edges.wgsl`.
+const INVERTED: usize = 16;
+
 /// The same as in `edges.wgsl`. Lengths are in physical pixels.
-#[derive(ShaderType, Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "gpu", derive(ShaderType))]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Params {
     /// Two for each ring: of the top and left, and of the bottom and right
     rings: [Vec4; 2 * MOST],
@@ -37,12 +46,13 @@ pub struct Params {
     check: f32,
     ring_count: u32,
     line_count: u32,
-    /// A bit for each ring that is
+    /// A bit for each ring that is, and after [`INVERTED`] of these, one for each that is inverted
     dotted: u32,
     /// How far along the pattern the node begins
     shift: f32,
 }
 
+#[cfg(feature = "gpu")]
 impl UiMaterial for EdgesMaterial {
     fn fragment_shader() -> ShaderRef {
         "embedded://byo_compositor/render/edges.wgsl".into()
@@ -52,6 +62,32 @@ impl UiMaterial for EdgesMaterial {
         let targets = descriptor.fragment.iter_mut().flat_map(|f| &mut f.targets);
         for target in targets.flatten() {
             target.blend = Some(BlendState::PREMULTIPLIED_ALPHA_BLENDING);
+        }
+    }
+}
+
+impl EdgesMaterial {
+    /// The same for [`crate::software`]
+    pub fn drawn(&self, shape: byo_raster::RoundBox, border: Vec4, pace: f32) -> byo_raster::Edges {
+        let p = &self.params;
+        let rings = (0..p.ring_count as usize).map(|i| {
+            let is_dotted = p.dotted & (1 << i) != 0;
+            (p.rings[2 * i], p.rings[2 * i + 1], is_dotted)
+        });
+        let lines = p.colors.iter().zip(&p.places);
+        let lines = lines.take(p.line_count as usize);
+        byo_raster::Edges {
+            shape,
+            border,
+            rings: rings.collect(),
+            inverted: p.dotted >> INVERTED,
+            lines: lines.map(|(color, at)| (*color, at.x)).collect(),
+            checks: (p.check > 0.0).then_some((p.colors[0], p.colors[1], p.check)),
+            direction: p.direction,
+            width: p.width,
+            shift: p.shift,
+            is_plain: pace == 1.0,
+            pace,
         }
     }
 }
@@ -80,6 +116,7 @@ impl Params {
         };
         for (i, ring) in edges.rings.iter().take(MOST).enumerate() {
             new.dotted |= u32::from(ring.is_dotted) << i;
+            new.dotted |= u32::from(ring.is_inverted) << (INVERTED + i);
         }
         let colors = edges.rings.iter().flat_map(|r| [r.start, r.end]);
         for (to, color) in new.rings.iter_mut().zip(colors) {
@@ -229,6 +266,14 @@ mod tests {
     fn dots() {
         let params = Params::new(&edges("red, dotted red, red, dotted red", ""), 1.0);
         assert_eq!(params.dotted, 0b1010);
+    }
+
+    #[test]
+    fn inverted_rings() {
+        let params = Params::new(&edges("red, inverted, dotted inverted", ""), 1.0);
+        assert_eq!(params.dotted, 0b110 << 16 | 0b100);
+        let drawn = EdgesMaterial { params }.drawn(Default::default(), Vec4::ZERO, 1.0);
+        assert_eq!(drawn.inverted, 0b110);
     }
 
     #[test]

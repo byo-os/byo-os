@@ -186,7 +186,7 @@ impl Daemon {
             for i in 0..count {
                 let (class, takes, later) = match body {
                     Body::Outlines => (
-                        "absolute pointer-events-none border-2 border-fg-muted",
+                        "absolute pointer-events-none edge-inverted",
                         OUTLINE_TAKES,
                         i * OUTLINE_LATER,
                     ),

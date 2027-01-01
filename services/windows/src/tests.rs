@@ -3186,6 +3186,63 @@ fn outlines_come_out_of_icons() {
 }
 
 #[test]
+fn only_an_outline_follows_the_pointer() {
+    let mut t = Test::new();
+    t.send(&format!(
+        "+appearance settings:look {SQUARES} window-drag=frame"
+    ));
+    t.open("a", "width=400 height=300 x=100 y=136");
+    let start = t.at("a");
+    t.pointer("pointerdown", "app_-a-bar", 150, 120);
+    let out = t.pointer("pointermove", "app_-a-root", 160, 140);
+    has(&out, "+view outline1 ");
+    has(
+        &out,
+        "edges=\"dotted inverted, dotted inverted, dotted inverted, dotted inverted\"",
+    );
+    let out = t.pointer("pointermove", "app_-a-root", 180, 150);
+    has(&out, "@view outline1 ");
+    assert!(!out.contains("app_-a-root"), "{out}");
+    assert_eq!(t.at("a"), start);
+    let out = t.pointer("pointerup", "app_-a-root", 180, 150);
+    has(&out, "-view outline1");
+    assert_eq!(t.at("a"), (start.0 + 30.0, start.1 + 30.0));
+
+    // The app only hears of the size that it gets in the end.
+    let start = t.at("a");
+    t.pointer("pointerdown", "app_-a-top-left", 130, 150);
+    t.pointer("pointermove", "app_-a-root", 130, 150);
+    let out = t.pointer("pointermove", "app_-a-root", 90, 130);
+    has(&out, "view outline2 ");
+    assert!(!out.contains("!configure"), "{out}");
+    let out = t.pointer("pointerup", "app_-a-root", 90, 130);
+    has(&out, "-view outline2");
+    has(&out, "width=440 height=320");
+    assert_eq!(t.at("a"), start);
+    t.open("a", "width=440 height=320 x=100 y=136");
+    assert_eq!(t.at("a"), (start.0 - 40.0, start.1 - 20.0));
+}
+
+#[test]
+fn outlines_go_with_their_window() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look window-drag=outline");
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.pointer("pointerdown", "app_-a-bar", 150, 110);
+    let out = t.pointer("pointermove", "app_-a-root", 190, 190);
+    has(&out, "edges=\"dotted inverted\"");
+    has(&t.send("-app-window app:a"), "-view outline1");
+    // What filled the screen is there below the pointer at once.
+    t.open("b", "width=400 height=300 x=100 y=136");
+    t.send(".maximize app:b");
+    t.open("b", "width=1000 height=764");
+    t.pointer("pointerdown", "app_-b-bar", 150, 10);
+    t.pointer("pointermove", "app_-b-root", 190, 90);
+    let out = t.pointer("pointermove", "app_-b-root", 200, 120);
+    assert!(!out.contains("view outline"), "{out}");
+}
+
+#[test]
 fn windows_of_glass_come_closer() {
     let mut t = Test::new();
     t.send("+appearance settings:look window-animation=glass");

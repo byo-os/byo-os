@@ -162,3 +162,31 @@ fn what_code_makes_is_found() {
     assert!(check::makes(&code, "web-view"));
     assert!(!check::makes(&code, "share") && !check::makes(&code, "icon"));
 }
+
+#[cfg(unix)]
+#[test]
+fn links_are_only_written_down() {
+    use std::os::unix::fs::symlink;
+    let folder = std::env::temp_dir().join(format!("byo-native-links-{}", std::process::id()));
+    let from = folder.join("from");
+    std::fs::create_dir_all(from.join("actions")).unwrap();
+    std::fs::create_dir(from.join("pictures")).unwrap();
+    std::fs::write(from.join("pictures/a.png"), "a").unwrap();
+    std::fs::write(folder.join("other"), "o").unwrap();
+    symlink("../pictures/a.png", from.join("actions/b.png")).unwrap();
+    // Via another one, and out of the folder
+    symlink("b.png", from.join("actions/c.png")).unwrap();
+    symlink("../../other", from.join("actions/other")).unwrap();
+    let to = folder.join("to");
+    data::put(&from, &to, data::Way::Copy).unwrap();
+    let links = std::fs::read_to_string(to.join("actions").join(data::LINKS)).unwrap();
+    let other = std::fs::read_to_string(to.join("actions/other")).unwrap();
+    let is_there = to.join("actions/b.png").exists();
+    std::fs::remove_dir_all(&folder).unwrap();
+    assert_eq!(
+        links,
+        "b.png\t../pictures/a.png\nc.png\t../pictures/a.png\n"
+    );
+    assert_eq!(other, "o");
+    assert!(!is_there);
+}

@@ -6,6 +6,7 @@ use std::path::Path;
 use byo::Prop;
 use byo_kit::files::Identity;
 use byo_kit::icons;
+use byo_kit::links;
 use byo_kit::out::val;
 use byo_kit::types;
 
@@ -45,8 +46,11 @@ fn name_of(file: &str) -> Option<&str> {
 /// The names of the icons that are in a folder
 fn names_in(folder: &Path) -> Vec<String> {
     let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
-    let names = entries.filter_map(|e| Some(name_of(e.file_name().to_str()?)?.to_owned()));
-    names.collect()
+    let files = entries.filter_map(|e| e.file_name().into_string().ok());
+    let files = files.chain(links::names(folder).into_iter().map(|(name, _)| name));
+    files
+        .filter_map(|f| name_of(&f).map(str::to_owned))
+        .collect()
 }
 
 impl List {
@@ -161,7 +165,15 @@ fn same_as(file: &Path) -> Vec<String> {
     };
     let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
     let paths = entries.map(|e| e.path());
-    let is_it = |path: &Path| Identity::of(path).is_ok_and(|other| own.is(&other));
+    let paths = paths.chain(
+        links::names(folder)
+            .into_iter()
+            .map(|(n, _)| folder.join(n)),
+    );
+    let is_it = |path: &Path| {
+        let real = links::file(path).and_then(|p| Identity::of(&p).ok());
+        real.is_some_and(|other| own.is(&other))
+    };
     let others = paths.filter(|p| p != file && is_it(p));
     let names = others.filter_map(|p| Some(name_of(p.file_name()?.to_str()?)?.to_owned()));
     let mut names: Vec<_> = names.collect();
@@ -199,7 +211,7 @@ pub fn about(name: &str) -> Vec<Prop> {
         }
         for (folder, size) in folders {
             let paths = ["png", "svg"].map(|end| folder.join(format!("{found}.{end}")));
-            for path in paths.into_iter().filter(|p| p.is_file()) {
+            for path in paths.iter().filter_map(|p| links::file(p)) {
                 if seen.insert(path.clone()) {
                     files.push(format!("{size} {theme}\t{}", path.display()));
                 }

@@ -2,6 +2,8 @@
 //!
 //! Nearly all calls here send messages to the window before they return. So nothing of the host may be borrowed then.
 
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 use std::time::Instant;
 
 use byo_compositor::engine::{NodeId, WindowAsk, WindowState};
@@ -171,11 +173,47 @@ fn around(shape: Shape, dpi: u32) -> [i32; 4] {
     [-rect.left, top, rect.right, rect.bottom]
 }
 
+/// Where `byo-native` puts the icon of the app, next to the assets
+pub fn icon_file() -> Option<PathBuf> {
+    let assets = std::env::var_os("BYO_ASSETS")?;
+    Some(Path::new(&assets).parent()?.join("app.ico"))
+}
+
+/// The icon of the app, in a size that the system says
+fn icon(width: SYSTEM_METRICS_INDEX, dpi: u32) -> Option<isize> {
+    let file = wide(icon_file()?.to_str()?);
+    // SAFETY: the text lives as long as the call.
+    let icon = unsafe {
+        let side = GetSystemMetricsForDpi(width, dpi);
+        let file = PCWSTR(file.as_ptr());
+        LoadImageW(None, file, IMAGE_ICON, side, side, LR_LOADFROMFILE)
+    };
+    icon.ok().map(|icon| icon.0 as isize)
+}
+
+/// Show the icon of the app in the title bar and the taskbar, instead of that for programs without one.
+pub fn set_icon(window: HWND) {
+    static ICONS: OnceLock<[Option<isize>; 2]> = OnceLock::new();
+    let icons = ICONS.get_or_init(|| {
+        // SAFETY: only a call
+        let dpi = unsafe { GetDpiForWindow(window) }.max(96);
+        [SM_CXSMICON, SM_CXICON].map(|width| icon(width, dpi))
+    });
+    for (kind, icon) in [ICON_SMALL, ICON_BIG].into_iter().zip(icons) {
+        let Some(icon) = icon else {
+            continue;
+        };
+        let (kind, icon) = (WPARAM(kind as usize), LPARAM(*icon));
+        // SAFETY: the icon is never destroyed.
+        unsafe { SendMessageW(window, WM_SETICON, Some(kind), Some(icon)) };
+    }
+}
+
 /// Make a window, which isn't shown yet.
 pub fn make(state: &WindowState, owner: Option<HWND>) -> Result<HWND> {
     let title = wide(&state.title);
     // SAFETY: the texts live as long as the call.
-    unsafe {
+    let window = unsafe {
         CreateWindowExW(
             more_style(state),
             CLASS,
@@ -189,8 +227,12 @@ pub fn make(state: &WindowState, owner: Option<HWND>) -> Result<HWND> {
             None,
             None,
             None,
-        )
+        )?
+    };
+    if state.parent.is_none() {
+        set_icon(window);
     }
+    Ok(window)
 }
 
 /// Take in what is around the content, now that the host knows the window.
@@ -220,7 +262,7 @@ pub fn set_frame(shape: Shape) {
 }
 
 /// The screen that a window is on, without the taskbar
-fn free_area(window: HWND) -> Option<RECT> {
+pub fn free_area(window: HWND) -> Option<RECT> {
     let mut screen = MONITORINFO {
         cbSize: size_of::<MONITORINFO>() as u32,
         ..Default::default()
@@ -233,13 +275,31 @@ fn free_area(window: HWND) -> Option<RECT> {
     is_known.then_some(screen.rcWork)
 }
 
-/// Give the content a size, in logical pixels. New dialogs are in the middle of their owner.
+/// Where a window with this size would be if it doesn't stick out of its screen
+pub fn moved_in(window: HWND, [width, height]: [i32; 2]) -> Option<POINT> {
+    let mut rect = RECT::default();
+    // SAFETY: the structure is ours.
+    unsafe { GetWindowRect(window, &mut rect) }.ok()?;
+    let free = free_area(window)?;
+    Some(POINT {
+        x: rect.left.min(free.right - width).max(free.left),
+        y: rect.top.min(free.bottom - height).max(free.top),
+    })
+}
+
+/// Give the content a size, in logical pixels, or as much of it as the screen has space for. New dialogs are in the middle
+/// of their owner.
 pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
     // SAFETY: only calls with values that live long enough
     unsafe {
         let dpi = GetDpiForWindow(shape.handle).max(96);
         let [left, top, right, bottom] = around(shape, dpi);
-        let px = size.map(|v| (v * dpi as f32 / 96.0).round().max(1.0) as i32);
+        let mut px = size.map(|v| (v * dpi as f32 / 96.0).round().max(1.0) as i32);
+        let free = free_area(center_on.unwrap_or(shape.handle));
+        if let Some(free) = free {
+            px[0] = px[0].min(free.right - free.left - left - right).max(1);
+            px[1] = px[1].min(free.bottom - free.top - top - bottom).max(1);
+        }
         let (width, height) = (px[0] + left + right, px[1] + top + bottom);
         let mut flags = SWP_NOZORDER | SWP_NOACTIVATE;
         let mut at = POINT::default();
@@ -251,12 +311,16 @@ pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
             {
                 at.x = (rect.left + rect.right - width) / 2;
                 at.y = ((rect.top + rect.bottom - height) / 2).max(rect.top);
-                if let Some(free) = free_area(owner) {
+                if let Some(free) = free {
                     at.x = at.x.min(free.right - width).max(free.left);
                     at.y = at.y.min(free.bottom - height).max(free.top);
                 }
             }
-            _ => flags |= SWP_NOMOVE,
+            _ => match moved_in(shape.handle, [width, height]) {
+                // Nobody has seen it yet.
+                Some(to) if !IsWindowVisible(shape.handle).as_bool() => at = to,
+                _ => flags |= SWP_NOMOVE,
+            },
         }
         let _ = SetWindowPos(shape.handle, None, at.x, at.y, width, height, flags);
         let mut inner = RECT::default();

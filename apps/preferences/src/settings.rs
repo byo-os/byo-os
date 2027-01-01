@@ -15,13 +15,14 @@ use byo_kit::props::{get, has};
 use crate::undo::{Change, Undo, Value, is_same};
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 145] = [
+const KEYS: [(&str, &str, &str); 157] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
     ("appearance", "titlebars", ""),
     ("appearance", "toolbar-look", ""),
     ("appearance", "window-animation", ""),
+    ("appearance", "window-drag", ""),
     ("appearance", "window-zoom", ""),
     ("appearance", "window-buttons", ""),
     ("appearance", "menu-bar", ""),
@@ -39,6 +40,7 @@ const KEYS: [(&str, &str, &str); 145] = [
     ("appearance", "accent", ""),
     ("appearance", "color-scheme", ""),
     ("appearance", "text-scale", ""),
+    ("appearance", "text-smoothing", ""),
     ("appearance", "icon-theme", ""),
     ("appearance", "symbol-theme", ""),
     ("appearance", "app-icon-shape", ""),
@@ -79,6 +81,9 @@ const KEYS: [(&str, &str, &str); 145] = [
     ("devices", "one-pointer", "true"),
     ("display", "scale", "1"),
     ("display", "rendering", "mixed"),
+    ("display", "renderer", "auto"),
+    ("display", "colors", "auto"),
+    ("display", "pixel-size", "1"),
     ("display", "hdr", "off"),
     // A list
     ("display", "screens", ""),
@@ -147,6 +152,13 @@ const KEYS: [(&str, &str, &str); 145] = [
     ("search", "content", "true"),
     ("search", "devices", "false"),
     ("search", "pause", "false"),
+    ("screensaver", "saver", "aurora"),
+    ("screensaver", "after", "5"),
+    ("screensaver", "text", ""),
+    ("screensaver", "folder", ""),
+    ("screensaver", "display-off", "15"),
+    ("screensaver", "sleep-power", "0"),
+    ("screensaver", "sleep-battery", "20"),
     ("lock", "after", "10"),
     ("lock", "sleep", "true"),
     ("passwords", "lock-after", "10"),

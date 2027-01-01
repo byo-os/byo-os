@@ -35,6 +35,7 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 | `on-accent` | text on that. White or black, whichever can be read |
 | `highlight` | behind the item of a menu that the pointer is on. It has the accent color, or none if that is `multicolor`. One sees through it, so text on it stays `text-fg` |
 | `selected`, `selected-inactive` | behind what is selected, with and without the focus |
+| `row-selected` | behind the selected row of a sidebar: as `control`, but darker on screens with black and white only, where that is white. Themes give the skin `side-item-selected` something else instead |
 | `danger`, `danger-hover`, `danger-pressed`, `on-danger` | what can't be undone |
 | `success`, `warning` | |
 | `edge-light`, `edge-lighter`, `edge-dark`, `edge-darker` | of [hard edges](THEMES.md#edges) |
@@ -153,6 +154,11 @@ A class can have what it depends on in front of it, or several of these:
 | `contrast-more:` | with `contrast=high` |
 | `motion-reduce:`, `motion-safe:` | with and without `reduced-motion` |
 | `phone:`, `desktop:` | on [phones](../../services/PHONES.md), and everywhere else. It is about the object, see [`SCREENS.md`](SCREENS.md#a-phone-among-them) |
+| `gpu:`, `software:` | with and without a [GPU](SOFTWARE.md) |
+| `flat:` | if nothing is blurred or mirrored behind glass |
+| `few-colors:` | if there are so few that edges aren't smooth and most colors are made of dots: less than 256, or less than 8 grays |
+| `gray:`, `mono:` | if there are only grays, and only two colors |
+| `eink:` | on e-ink, where nothing should move that doesn't have to |
 
 ```
 +view logo class="bg-white dark:bg-zinc-800 motion-safe:transition-all"

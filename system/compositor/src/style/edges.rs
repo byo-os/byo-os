@@ -3,12 +3,12 @@
 //! them, and patterns of lines and checks along with them.
 
 use bevy::prelude::*;
-use bevy::ui_render::prelude::MaterialNode;
 
 use super::gradient::{self, Pattern};
 use super::shadow::{split_respecting_parens, tokenize_shadow};
 use super::tailwind::any_color;
-use crate::props::view::ViewProps;
+use crate::gpu::MaterialNode;
+use crate::props::view::ViewFields;
 use crate::render::edges::EdgesMaterial;
 
 /// More lines than that aren't drawn. The same as in `edges.wgsl`.
@@ -23,10 +23,14 @@ pub struct Ring {
     pub end: Color,
     /// Only every other pixel of it is there.
     pub is_dotted: bool,
+    /// It has the opposite color of what is behind it, if that is drawn without a GPU. With one, it is black and white dots,
+    /// which one can also see everywhere.
+    pub is_inverted: bool,
 }
 
 /// What `render/edges.rs` draws for a node that has it
 #[derive(Component, Debug, Clone, Default, PartialEq)]
+#[component(storage = "SparseSet")]
 pub struct Edges {
     /// From the outside in
     pub rings: Vec<Ring>,
@@ -44,23 +48,31 @@ pub fn named(name: &str) -> Option<&'static str> {
         "sunken" => "edge-dark edge-light",
         "field" => "edge-dark edge-light, edge-darker edge-lighter",
         "etched" => "edge-dark edge-light, edge-light edge-dark",
+        // For outlines that follow a pointer
+        "inverted" => "dotted inverted, dotted inverted",
         "none" => "",
         _ => return None,
     })
 }
 
-/// Parse the prop `edges`. With one color, that is the one of all sides. `dotted` can be in front.
+/// Parse the prop `edges`. With one color, that is the one of all sides. `dotted` can be in front. `inverted` is instead of a
+/// color.
 pub fn parse(value: &str) -> Vec<Ring> {
     let ring = |part: &str| {
         let mut words = tokenize_shadow(part).into_iter().peekable();
         let is_dotted = words.next_if_eq(&"dotted").is_some();
+        let is_inverted = words.next_if_eq(&"inverted").is_some();
         let mut colors = words.map(any_color);
-        let start = colors.next()??;
+        let start = match is_inverted {
+            true => Color::BLACK,
+            false => colors.next()??,
+        };
         let end = colors.next().unwrap_or(Some(start))?;
         Some(Ring {
             start,
             end,
             is_dotted,
+            is_inverted,
         })
     };
     let rings = split_respecting_parens(value).into_iter().filter_map(ring);
@@ -73,12 +85,13 @@ fn dots(color: Color) -> [Ring; 2] {
         start: color,
         end: color,
         is_dotted,
+        is_inverted: false,
     };
     [ring(Color::NONE, false), ring(color, true)]
 }
 
 /// Give a node what its props say.
-pub fn mark(commands: &mut Commands, entity: Entity, props: &ViewProps, old: Option<&Edges>) {
+pub fn mark(commands: &mut Commands, entity: Entity, props: &ViewFields, old: Option<&Edges>) {
     let mut rings = props.edges.as_deref().map(parse).unwrap_or_default();
     if props.has_dotted_edge {
         rings.truncate(MOST - 2);
@@ -116,7 +129,7 @@ mod tests {
 
     #[test]
     fn patterns_can_be_anchored() {
-        let mut props = ViewProps::default();
+        let mut props = ViewFields::default();
         apply_classes(
             &mut props,
             "bg-white bg-anchored bg-[repeating-linear-gradient(red_0px,blue_4px)]",
@@ -137,6 +150,10 @@ mod tests {
         for nothing in ["", "none", ",", "what black", "red what"] {
             assert!(parse(nothing).is_empty(), "{nothing}");
         }
+        let inverted = parse("inverted, dotted inverted, red");
+        let of = |r: &Ring| (r.is_dotted, r.is_inverted);
+        let all: Vec<_> = inverted.iter().map(of).collect();
+        assert_eq!(all, [(false, true), (true, true), (false, false)]);
         let dotted = parse("red, dotted blue");
         assert_eq!(
             dotted.iter().map(|r| r.is_dotted).collect::<Vec<_>>(),
@@ -156,7 +173,7 @@ mod tests {
     #[test]
     fn classes() {
         let edges = |class: &str| {
-            let mut props = ViewProps::default();
+            let mut props = ViewFields::default();
             apply_classes(&mut props, class);
             parse(&props.edges.unwrap_or_default())
         };
@@ -171,7 +188,7 @@ mod tests {
         }
         assert!(edges("edge-raised edge-none").is_empty());
         let dotted = |class: &str| {
-            let mut props = ViewProps::default();
+            let mut props = ViewFields::default();
             apply_classes(&mut props, class);
             props.has_dotted_edge
         };

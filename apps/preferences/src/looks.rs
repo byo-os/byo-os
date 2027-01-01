@@ -103,7 +103,7 @@ pub type Made = (
     &'static str,
     &'static [(&'static str, &'static str)],
 );
-pub static MADE: [Made; 6] = [
+pub static MADE: [Made; 7] = [
     (
         "scroll-bars",
         "Scroll bars",
@@ -143,6 +143,15 @@ pub static MADE: [Made; 6] = [
         ],
     ),
     (
+        "window-drag",
+        "Moving windows",
+        &[
+            ("live", "Show content"),
+            ("outline", "Show outline"),
+            ("frame", "Show frame"),
+        ],
+    ),
+    (
         "window-zoom",
         "Maximize button",
         &[
@@ -169,7 +178,7 @@ fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
         if devices::on_phone()
             && matches!(
                 *name,
-                "titlebars" | "toolbar-look" | "window-animation" | "window-zoom"
+                "titlebars" | "toolbar-look" | "window-animation" | "window-drag" | "window-zoom"
             )
         {
             continue;
@@ -365,6 +374,10 @@ const CUSTOM: &str = "custom";
 /// The one to begin with
 const FIRST_BACK: &str = "#3b82f6";
 
+/// From how many pixels on text is large enough to be smooth, as on old systems
+const LARGE_TEXT: &str = "18";
+const SMOOTHING: &str = "on=Always\nsubpixel=Sharper on LCDs\n18=Only large text\noff=Never";
+
 /// What makes everything easier to see, also on the page for that
 pub fn reading(look: &[Prop], page: &mut Page) {
     let get = |name| get(look, name).unwrap_or_default();
@@ -372,6 +385,17 @@ pub fn reading(look: &[Prop], page: &mut Page) {
         let scale = get("text-scale").parse().unwrap_or(1.0);
         row("scale", "Text size", &percent(scale), page, |page| {
             slider("text-scale", SCALES, scale, page);
+        });
+        row("text-smoothing-r", "Smooth text", "", page, |page| {
+            let value = match get("text-smoothing") {
+                "" => "on",
+                value => value,
+            };
+            // Someone may have another size in the file.
+            let size = value.parse::<f32>().ok().filter(|_| value != LARGE_TEXT);
+            let more = size.map(|_| format!("\n{value}=From {value} pixels"));
+            let options = format!("{SMOOTHING}{}", more.unwrap_or_default());
+            select("text-smoothing", &options, value, page);
         });
         let boxes = [
             ("contrast", "Increase contrast", get("contrast") == "high"),
@@ -415,6 +439,10 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             let value = (value * 10.0).round() / 10.0;
             Some(val("text-scale", value.to_string()))
         }
+        ("change", "text-smoothing") => Some(match value {
+            "on" | "" => Prop::remove("text-smoothing"),
+            _ => val("text-smoothing", value),
+        }),
         ("change", "icon-theme" | SYMBOLS | APP_ACCENTS | ICON_SHAPE) => Some(val(id, value)),
         ("change", "icon-back" | "icon-back-well") => Some(match value {
             "auto" | "" => Prop::remove("app-icon-background"),

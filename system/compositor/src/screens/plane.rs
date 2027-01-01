@@ -5,19 +5,18 @@
 
 use bevy::app::Propagate;
 use bevy::camera::{Hdr, RenderTarget, RenderTargetInfo};
-use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::ecs::entity::EntityHashMap;
 use bevy::math::Affine2;
-use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
 use bevy::reflect::structs::Struct;
-use bevy::render::render_resource::{TextureFormat, TextureUsages};
 use bevy::ui::{
     CalculatedClip, ComputedUiRenderTargetInfo, ComputedUiTargetCamera, UiGlobalTransform,
 };
 use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
+use wgpu_types::{TextureFormat, TextureUsages};
 
 use super::{BEYOND, Plane, Screen, Screens, Source, Turned, Turns};
+use crate::gpu::{HasBloom, only_ui};
 use crate::plugin::WorldScale;
 use crate::render::detail::{Drawing, Raster};
 use crate::render::group::aabb;
@@ -59,7 +58,7 @@ impl ShowsPart {
         Self {
             at,
             offset: screen.drawn(plane.density).min - plane.min.as_vec2(),
-            ratio: plane.density / screen.shown,
+            ratio: plane.density / screen.in_window(),
             most: if plane.is_hdr {
                 screen.light.limit()
             } else {
@@ -84,7 +83,7 @@ pub fn fit_plane(
             &mut Camera,
             Option<&mut RenderTarget>,
             Option<&Drawing>,
-            (Has<Hdr>, Has<Bloom>),
+            (Has<Hdr>, HasBloom),
         ),
         With<MainCamera>,
     >,
@@ -213,9 +212,7 @@ pub fn fit_plane(
     for (window, shows) in wanted {
         commands.spawn((
             Camera2d,
-            Tonemapping::None,
-            DebandDither::Disabled,
-            Msaa::Off,
+            only_ui(),
             Camera {
                 // After the main one
                 order: 10,
@@ -237,7 +234,7 @@ fn format(is_hdr: bool) -> TextureFormat {
 
 /// What the main camera draws into. It is also copied from, for those who get pictures.
 fn picture(size: UVec2, format: TextureFormat) -> Image {
-    use bevy::render::render_resource::{Extent3d, TextureDimension};
+    use wgpu_types::{Extent3d, TextureDimension};
     let size = Extent3d {
         width: size.x.max(1),
         height: size.y.max(1),

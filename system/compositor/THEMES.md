@@ -57,7 +57,15 @@ or only one for all sides. With `dotted`, every other pixel of it is there:
 ```
 +view a edges="#ffffff #000000, #dfdfdf #808080"
 +view b edges="black, dotted white"
++view c edges="dotted inverted"
 ```
+
+`inverted` instead of a color is the opposite of what is behind the line, so one can see it on everything, such as an outline that follows
+the pointer. A gray in the middle, whose opposite would be nearly the same, gets a much darker or brighter one. On [e-ink](SOFTWARE.md#e-ink) with
+few colors, it is black or white. That of lines is only so [without a GPU](SOFTWARE.md), as a GPU can't know what is behind it that
+easily: there, the line is made of black and white dots, which one can also see everywhere.
+
+Without `dotted`, the whole line is inverted. Areas have [`backdrop-invert`](LAYERS.md#opposite-colors), also on a GPU.
 
 As classes, they can have the colors of the palette. `_` is a space:
 
@@ -68,6 +76,7 @@ As classes, they can have the colors of the palette. `_` is a space:
 | `edge-etched` | a groove |
 | `edge-[edge-light_edge-dark,#fff_#808080]` | any others |
 | `edge-dotted` | one more line of dots in `fg`, a pixel inside of the others, for what has the focus |
+| `edge-inverted` | two lines, in which every other pixel has the opposite color of what is behind it |
 | `edge-none` | nothing, also no dots |
 
 - A line is as wide as a logical pixel, but always whole pixels of the screen, so it is sharp with any scale. Where two sides meet, each

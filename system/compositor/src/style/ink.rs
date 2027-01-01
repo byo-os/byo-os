@@ -11,7 +11,7 @@ use bevy::prelude::*;
 use super::tailwind::{any_color, applicable};
 use super::theme;
 use crate::props::text::TextProps;
-use crate::props::view::ViewProps;
+use crate::props::view::{ViewFields, ViewProps};
 
 /// With what these classes begin. After it comes a color, `normal` or `inherit`.
 pub const CLASS: &str = "inside-fg-";
@@ -28,7 +28,7 @@ pub fn shade(name: &str, ink: Color) -> Option<Color> {
 }
 
 /// Whether a view could have such a class
-fn may_say(props: &ViewProps) -> bool {
+fn may_say(props: &ViewFields) -> bool {
     let class = props.class.as_deref().unwrap_or_default();
     class.contains(CLASS) || class.contains("skin-")
 }
@@ -52,7 +52,7 @@ fn over(color: Color, behind: Option<Color>) -> Option<Color> {
 }
 
 /// What it is for those inside of a view. The last class counts.
-fn inside(props: &ViewProps, around: Option<Inside>) -> Option<Inside> {
+fn inside(props: &ViewFields, around: Option<Inside>) -> Option<Inside> {
     let (around, outer) = (around.map(|a| a.ink), around.and_then(|a| a.behind));
     let (mut ink, mut behind) = (around, outer);
     let classes = props.class.as_deref().unwrap_or_default();
@@ -93,7 +93,7 @@ pub fn inherit(
     mut insides: Local<HashMap<Entity, Inside>>,
 ) {
     let changed = queries.p0();
-    let says = |props: Option<&ViewProps>| props.is_some_and(may_say);
+    let says = |props: Option<&ViewProps>| props.is_some_and(|p| may_say(p));
     if insides.is_empty() && !changed.iter().any(|(_, props)| says(props)) {
         return;
     }
@@ -146,7 +146,7 @@ mod tests {
     #[test]
     fn the_last_class_counts() {
         let of = |class: &str| {
-            let props = ViewProps {
+            let props = ViewFields {
                 class: Some(class.into()),
                 ..default()
             };
@@ -168,7 +168,7 @@ mod tests {
     #[test]
     fn what_is_behind() {
         let of = |class: &str| {
-            let props = ViewProps {
+            let props = ViewFields {
                 class: Some(class.into()),
                 ..default()
             };

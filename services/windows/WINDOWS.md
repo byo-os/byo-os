@@ -222,6 +222,7 @@ them, everything is as described above:
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
 | `sheet-look=sheet`, `window` or `box` | What [sheets](#in-themes-without-sheets) are |
 | `window-animation=zoom`, `fade`, `glass`, `outlines`, `minimize-outlines`, `title` or `none` | How windows come and go, see [As themes want it](#as-themes-want-it). It is `zoom` if nothing says anything |
+| `window-drag=live`, `outline` or `frame` | What follows the pointer while someone [moves or resizes](#moving-and-resizing) a window |
 | `window-zoom=full`, `fill` or `fit` | What the [button for the size](#the-button-for-the-size) does, and two clicks on the title. It is `full` if nothing says anything |
 | `window-frame-corners=plain`, `notches` or `arms` | Marks at the corners of the frame, where it can be resized to both sides: lines across it, or two bars. They are only there to be seen |
 | `window-button-width`, `window-button-height`, `window-close-width` | Of squares and boxes, from 11 to 48 wide, 11 to 32 high, and lower than the title bar. The one that closes can be wider than the others, up to 64. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
@@ -371,6 +372,11 @@ that draw their own title bar: send them when it is pressed.
   proportions. Both count from the next movement of the pointer on.
 - A window that fills the screen or a part of it gets its old size below the pointer if it is dragged away.
 - A window that waits for a sheet or another dialog can still be moved and resized. Its sheets go along.
+- With `window-drag=outline` or `frame` in the `appearance` object, as many desktops of the nineties did it, only an outline follows the
+  pointer, as thin as can be or as wide as the frame of windows. The window gets there when the button is released, and the app only hears of
+  the last size. So nothing else has to be drawn on the way, which helps on slow computers, mostly with
+  [`--software=direct`](../../system/compositor/SOFTWARE.md). A window that filled the screen gets its old size below the pointer as
+  always, and follows it until the button is released. Windows follow the pointer if nothing says anything (`live`). See `outlines.rs`.
 
 ## Samples
 
@@ -602,7 +608,8 @@ If there are a phone and a desktop, these messages are about the one that someon
 [entries](../apps/APPS.md#entries-that-send-a-message) among the apps, which can be kept in the dock.
 
 Corners of the screen can do it, too. `corner-top-left`, `corner-top-right`, `corner-bottom-left` and
-`corner-bottom-right` in the domain `windows` are `none`, `windows`, `app-windows` or `desktop`.
+`corner-bottom-right` in the domain `windows` are `none`, `windows`, `app-windows` or `desktop`. With `screensaver` or `display-off`, they start
+a [screen saver](../screensaver/SCREENSAVER.md) or turn the display off.
 
 ## How windows move
 
@@ -695,7 +702,7 @@ self.ask("launch", "apps:byo-lexicon", &wish);
 | `title` | A title bar flies from the window to its button in the taskbar, and back, and to where a window is maximized. Windows open and close at once |
 | `none` | Nothing moves |
 
-With the last four, windows themselves never move by themselves. The outlines and title bars are views in front of all windows (`flights.rs`), which nothing
+With the last four, windows themselves never move by themselves. Outlines have the [opposite color](../../system/compositor/THEMES.md) of what is behind them. They and title bars are views in front of all windows (`flights.rs`), which nothing
 depends on: whatever happens meanwhile, a window is where it would be without them. A second flight of the same window ends the first one. With
 `reduced-motion`, `glass` is `fade`, and those with something that flies are `none`. Views can't be tilted, as only layers are in 3D, so `glass` only makes windows a bit
 less high than wide on the way.
@@ -812,6 +819,8 @@ window with a `screen` of its own for. The code is in `alone.rs`.
   `.raise`. `.unmaximize` and `.unfullscreen` are `.restore`. `.tile`, `.to-space` and `.to-screen` do nothing.
 - Menus are in a row at the top of the window, unless `native-widgets` has `menu-bar`. If it has `menu-button` and the theme wants a button (`menu-bar-style=button`), a window gets
   the flag `menu-button`, and `!menu x= y= width= height=` says that someone has pressed it, and where it is in the content. With a row, `decorations=overlay` gets a title bar.
+- A window has the flag `waiting` while a dialog that is a box in it has to be answered first. Its content is darker and covered then, so the platform does the same with what it has around that, such as
+  a title and a menu bar.
 - Sheets, panels and menus are drawn in the window that they belong to, as always. If `native-widgets` has `sheet`, sheets are windows with that flag, which the platform shows in its own way, as AppKit does. Themes with another `sheet-look` have windows for them anyway.
 - On a phone, there is one `native-window`, `native`, and all windows are in it as [above](#on-a-phone), without a home screen, cards and the bar at the bottom. `!close` of it goes to the
   window that one sees, and `.minimize` to it.

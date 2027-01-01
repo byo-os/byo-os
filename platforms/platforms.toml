@@ -44,10 +44,33 @@ disks = "Changing disks and partitions"
 other-devices = "Connected devices of the same person or others"
 
 # Files that programs look for, with the place in the folder `share` next to them. `*` is the same name in both. With `service`, it is only
-# there with that one, and with `for`, if it is in `data` of the app.
+# there with that one, and with `for`, if it is in `data` of the app. `without` are platforms that have no use for it: the page on the web
+# takes letters from the browser, and has one size of icons.
 [[data]]
-from = "assets/fonts"
-to = "byo-os/assets/fonts"
+from = "assets/fonts/*.ttf"
+to = "byo-os/assets/fonts/*.ttf"
+without = ["web"]
+
+[[data]]
+from = "assets/fonts/LICENSE-*.txt"
+to = "byo-os/assets/fonts/LICENSE-*.txt"
+without = ["web"]
+
+[[data]]
+from = "assets/fonts/pixel"
+to = "byo-os/assets/fonts/pixel"
+without = ["web"]
+
+[[data]]
+from = "assets/fonts/fontconfig.conf"
+to = "byo-os/assets/fonts/fontconfig.conf"
+without = ["web"]
+
+# For scripts that the fonts of the system don’t have. Other platforms have their own for all of them.
+[[data]]
+from = "assets/fonts/noto"
+to = "byo-os/assets/fonts/noto"
+without = ["web", "gtk", "qt", "win32", "winui", "macos", "ios"]
 
 [[data]]
 from = "assets/nudge/NudgeEmoji.ttf"
@@ -64,14 +87,17 @@ to = "symbols/Nudge"
 [[data]]
 from = "assets/nudge/flat/icons/NudgeFlat"
 to = "icons/NudgeFlat"
+without = ["web"]
 
 [[data]]
 from = "assets/nudge/flat/symbols/NudgeFlat"
 to = "symbols/NudgeFlat"
+without = ["web"]
 
 [[data]]
 from = "assets/nudge/flat/symbols/NudgeMonochrome"
 to = "symbols/NudgeMonochrome"
+without = ["web"]
 
 [[data]]
 from = "assets/themes"

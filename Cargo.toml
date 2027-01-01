@@ -43,6 +43,7 @@ members = [
     "apps/reminders",
     "apps/forecast",
     "apps/gallery",
+    "apps/installer",
     "apps/stocks",
     "apps/podcasts",
     "apps/feedback",
@@ -79,6 +80,7 @@ members = [
     "libs/byo-macros",
     "libs/cameras",
     "libs/codes",
+    "libs/faces",
     "libs/kit",
     "libs/conversion",
     "libs/feeds",
@@ -89,8 +91,10 @@ members = [
     "services/devices/pages",
     "services/devices/server",
     "libs/pointers",
+    "libs/raster",
     "libs/rfb",
     "libs/remote-frames",
+    "libs/scenes",
     "libs/remote-objects",
     "system/compositor",
     "platforms/apple",
@@ -98,6 +102,9 @@ members = [
     "platforms/gtk",
     "platforms/tool",
     "platforms/win32",
+    "platforms/winui",
+    "platforms/winui/bindings",
+    "platforms/winui/generate",
     "system/orchestrator",
     "services/apps",
     "services/assistant",
@@ -129,6 +136,7 @@ members = [
     "services/files",
     "services/hardware",
     "services/search",
+    "services/screensaver",
     "services/icons",
     "services/menus",
     "services/popups",
@@ -156,18 +164,39 @@ byo = { path = "libs/byo" }
 byo-acp = { path = "libs/acp" }
 byo-cameras = { path = "libs/cameras" }
 byo-codes = { path = "libs/codes" }
+byo-faces = { path = "libs/faces" }
 byo-kit = { path = "libs/kit" }
 byo-widgets = { path = "services/widgets" }
+byo-scenes = { path = "libs/scenes" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }
 byo-link = { path = "libs/link" }
 byo-peers = { path = "libs/peers" }
 byo-pointers = { path = "libs/pointers" }
+byo-raster = { path = "libs/raster" }
 byo-rfb = { path = "libs/rfb" }
 byo-remote-frames = { path = "libs/remote-frames" }
 byo-remote-objects = { path = "libs/remote-objects" }
 byo-macros = { path = "libs/byo-macros" }
-bevy = { version = "0.20", features = ["ui", "bevy_pbr", "system_font_discovery", "custom_cursor"] }
+# Only what we need, and not its default features: no sound, models, animation, gamepads and so on. What draws with a GPU
+# is in the feature `gpu` of byo-compositor, and what needs another desktop in `windows`.
+bevy = { version = "0.20", default-features = false, features = [
+    "async_executor",
+    "bevy_asset",
+    "bevy_input_focus",
+    "bevy_log",
+    "bevy_picking",
+    "bevy_ui",
+    "gestures",
+    "keyboard",
+    "mouse",
+    "multi_threaded",
+    "png",
+    "std",
+    "system_font_discovery",
+    "touch",
+    "ui_picking",
+] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
@@ -191,6 +220,10 @@ debug = false
 [profile.dev.package.byo-remote-frames]
 opt-level = 3
 
+# Wallpapers and screen savers are drawn by code, pixel by pixel.
+[profile.dev.package.byo-scenes]
+opt-level = 3
+
 # It converts what remote apps draw.
 [profile.dev.package.byo-buffer-feeds]
 opt-level = 3
@@ -207,7 +240,24 @@ opt-level = 3
 debug-assertions = false
 overflow-checks = false
 
+# For computers with little memory: `cargo build --profile small`. What isn't needed is left out, and the rest is small
+# instead of fast, except for what goes through all pixels. Takes long to build.
+[profile.small]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.small.package.byo-raster]
+opt-level = 3
+
 # See third_party/README.md.
 [patch.crates-io]
 bevy_text = { path = "third_party/bevy_text" }
 bevy_ui = { path = "third_party/bevy_ui" }
+parley = { path = "third_party/parley" }
+
+# Each pixel goes through this if there is no GPU.
+[profile.dev.package.byo-raster]
+opt-level = 3

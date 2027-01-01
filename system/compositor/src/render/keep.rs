@@ -17,22 +17,24 @@ use std::time::{Duration, Instant};
 use bevy::ecs::change_detection::Tick;
 use bevy::ecs::entity::{EntityHashMap, EntityHashSet};
 use bevy::prelude::*;
-use bevy::render::camera::{SortedCameras, sort_cameras};
-use bevy::render::sync_world::MainEntity;
-use bevy::render::{Extract, ExtractSchedule, Render, RenderApp, RenderSystems};
 use bevy::text::{FontAtlasSet, TextLayoutInfo};
 use bevy::ui::{CalculatedClip, ComputedStackIndex, ComputedUiTargetCamera, UiGlobalTransform};
-use bevy::ui_render::prelude::{MaterialNode, UiMaterial};
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::camera::{SortedCameras, sort_cameras},
+    render::sync_world::MainEntity,
+    render::{Extract, ExtractSchedule, Render, RenderApp, RenderSystems},
+};
 
 use super::edges::EdgesMaterial;
-use super::group::{
-    Backdrop, Group, GroupMaterial, GroupOrigin, ShadowBlur, aabb, clipped, shadow_extent,
-};
-use super::layer::LayerRender;
+use super::group::{Backdrop, Group, GroupMaterial, ShadowBlur, aabb, clipped, shadow_extent};
 use super::mirror::Mirror;
 use super::relief::ReliefMaterial;
 use super::splash::SplashMaterial;
+#[cfg(feature = "gpu")]
+use super::{group::GroupOrigin, layer::LayerRender};
 use crate::buffer::Conversions;
+use crate::gpu::{MaterialNode, UiMaterial};
 use crate::screens::MainCamera;
 
 /// After how long everything is drawn again, even if only some of it has changed all the time
@@ -67,6 +69,7 @@ pub struct Damage {
     pub captures: HashSet<AssetId<Image>>,
 }
 
+#[cfg(feature = "gpu")]
 impl Redraw {
     fn has(&self, camera: Entity) -> bool {
         match self {
@@ -124,27 +127,29 @@ pub struct KeepPlugin;
 impl Plugin for KeepPlugin {
     fn build(&self, app: &mut App) {
         app.insert_resource(Redraw::All);
-        let Some(render_app) = app.get_sub_app_mut(RenderApp) else {
-            return;
-        };
-        render_app
-            .init_resource::<Kept>()
-            .init_resource::<Changed>()
-            .add_systems(ExtractSchedule, extract)
-            .add_systems(
-                Render,
-                leave_out
-                    .in_set(RenderSystems::CreateViews)
-                    .after(sort_cameras),
-            );
+        #[cfg(feature = "gpu")]
+        if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
+            render_app
+                .init_resource::<Kept>()
+                .init_resource::<Changed>()
+                .add_systems(ExtractSchedule, extract)
+                .add_systems(
+                    Render,
+                    leave_out
+                        .in_set(RenderSystems::CreateViews)
+                        .after(sort_cameras),
+                );
+        }
     }
 }
 
 /// In the render world: the cameras whose textures are still right
+#[cfg(feature = "gpu")]
 #[derive(Resource, Default)]
 struct Kept(EntityHashSet);
 
 /// In the render world: what of the main picture has to be drawn
+#[cfg(feature = "gpu")]
 #[derive(Resource, Default)]
 pub struct Changed {
     /// `None` if it is everything
@@ -155,6 +160,7 @@ pub struct Changed {
     pub main: Option<MainEntity>,
 }
 
+#[cfg(feature = "gpu")]
 fn extract(
     mut kept: ResMut<Kept>,
     mut changed: ResMut<Changed>,
@@ -174,6 +180,7 @@ fn extract(
     kept.0.extend(cameras.filter(|camera| !redraw.has(*camera)));
 }
 
+#[cfg(feature = "gpu")]
 fn leave_out(kept: Res<Kept>, mut sorted: ResMut<SortedCameras>, entities: Query<&MainEntity>) {
     if kept.0.is_empty() {
         return;
@@ -443,7 +450,7 @@ fn add_materials<M: UiMaterial>(world: &mut World, entities: &mut EntityHashSet)
         return;
     }
     let mut nodes = world.query::<(Entity, &MaterialNode<M>)>();
-    let nodes = nodes.iter(world).filter(|(_, m)| new.contains(&m.id()));
+    let nodes = nodes.iter(world).filter(|(_, m)| new.contains(&m.0.id()));
     entities.extend(nodes.map(|(entity, _)| entity));
 }
 

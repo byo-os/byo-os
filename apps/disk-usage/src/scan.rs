@@ -3,12 +3,11 @@
 
 use std::collections::HashSet;
 use std::io;
-use std::os::unix::ffi::OsStrExt as _;
-use std::os::unix::fs::MetadataExt as _;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 
+use crate::facts;
 use crate::kinds::{Kind, Kinds};
 use crate::system::{Rules, Verdict};
 use crate::tree::{
@@ -233,14 +232,15 @@ fn read(
             break;
         };
         let name = file.file_name();
-        let name = name.as_bytes();
+        let name = name.as_encoded_bytes();
         // It can be gone by now.
         let Ok(info) = file.metadata() else {
             continue;
         };
-        let inode = Some((info.dev(), info.ino()));
+        let facts = facts::facts(&info, name);
+        let inode = facts.number.map(|n| (facts.device, n));
         if info.is_dir() {
-            let flags = match rules.judge(path, name, &info) {
+            let flags = match rules.judge(path, name, &info, facts.device) {
                 Verdict::Read => FOLDER,
                 Verdict::Elsewhere => FOLDER | ELSEWHERE,
                 Verdict::Twice => FOLDER | TWICE,
@@ -255,22 +255,20 @@ fn read(
             continue;
         }
         let is_link = info.is_symlink();
-        let is_hard = info.is_file() && info.nlink() > 1 && info.ino() != 0;
         let kind = match info.is_file() {
-            true => kinds.of(name, info.mode() & 0o111 != 0),
+            true => kinds.of(name, facts.is_program),
             false => Kind::Other,
         };
         let file = Entry {
-            flags: if is_link { SYMLINK } else { 0 } | if is_hard { HARD } else { 0 },
+            flags: if is_link { SYMLINK } else { 0 } | if facts.is_hard { HARD } else { 0 },
             kind,
-            // Always in units of 512 bytes, whatever those of the volume are
-            allocated: info.blocks().saturating_mul(512),
+            allocated: facts.allocated,
             length: if info.is_file() || is_link {
                 info.len()
             } else {
                 0
             },
-            inode: inode.filter(|_| is_hard),
+            inode: inode.filter(|_| facts.is_hard),
             ..Entry::folder()
         };
         batch.push(name, file);

@@ -9,6 +9,7 @@ use byo::Prop;
 use image::ImageDecoder;
 use resvg::{tiny_skia, usvg};
 
+use crate::links;
 use crate::props::get;
 
 /// What symbols are drawn with. Nobody says which color is behind them, and this can be seen on
@@ -603,12 +604,13 @@ pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
     }
 }
 
-/// A symbol of the system
+/// A symbol of the system, of which only the shape counts
 fn of_system(names: &str, size: u32) -> Option<Picture> {
     #[cfg(target_vendor = "apple")]
-    return decode(&crate::sf_symbols::draw(names, size)?, size);
+    let picture = decode(&crate::sf_symbols::draw(names, size)?, size);
     #[cfg(not(target_vendor = "apple"))]
-    decode(crate::windows_symbols::draw(names)?.as_bytes(), size)
+    let picture = decode(crate::windows_symbols::draw(names)?.as_bytes(), size);
+    Some(picture?.painted([GRAY; 3]))
 }
 
 /// An icon by a name that says which set it is from: `sf:arrow.left` for symbols, `fd:go-previous`
@@ -801,14 +803,15 @@ fn kinds_in(name: &str) -> Vec<String> {
 
 /// The file that [`by_name`] reads. `None` if there is no such icon, or if it isn't from a file.
 pub fn file_of(name: &str, size: u32) -> Option<PathBuf> {
-    let symbol = |name: &str| symbol_files(name, size).into_iter().find(|f| f.is_file());
-    match name.split_once(':') {
+    let symbol = |name: &str| symbol_files(name, size).iter().find_map(|f| links::file(f));
+    let file = match name.split_once(':') {
         Some(("sf", own)) => system_symbol(name, size).or_else(|| symbol(own)),
         Some(("fd", name)) => find(name, None, size),
         Some(("mime", _)) => files_of_kind(&kinds_in(name), size).next(),
         Some(_) => None,
         None => find(name, None, size).or_else(|| symbol(name)),
-    }
+    };
+    links::file(&file?)
 }
 
 /// A picture for one of the names of SF Symbols, in the colors that people have chosen
@@ -869,6 +872,7 @@ pub fn symbols(theme: &str) -> Folders {
 }
 
 fn read(path: &Path, size: u32) -> Result<Picture, Box<dyn std::error::Error>> {
+    let path = &links::file(path).ok_or("no such file")?;
     let info = std::fs::metadata(path)?;
     if !info.is_file() || info.len() > MAX_FILE {
         return Err("not a small file".into());
@@ -1051,7 +1055,7 @@ fn find_in(name: &str, folders: &Folders, size: u32) -> Option<PathBuf> {
             (folder.join(format!("{name}.{end}")), size)
         })
     });
-    let files = files.filter(|(path, _)| path.is_file());
+    let files = files.filter(|(path, _)| links::file(path).is_some());
     // The smallest that is large enough, or else the largest.
     let rank = |(_, size): &(PathBuf, u32)| match *size {
         size if size >= wanted => (0, size),

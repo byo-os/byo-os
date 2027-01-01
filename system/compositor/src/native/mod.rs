@@ -3,7 +3,7 @@
 //! Daemons only make these if there is a `native-widgets` object, which says which there are.
 
 mod widgets;
-mod windows;
+pub(crate) mod windows;
 
 use std::collections::BTreeMap;
 
@@ -14,9 +14,9 @@ use byo::Prop;
 pub use widgets::{
     Aria, Known, Measured, Measures, NativeProps, Placed, Slot, Widget, Widgets, keep_aria,
 };
-pub use windows::{
-    Ask, Asked, Shape, Told, WindowOf, WindowProps, is_ask, read_shapes, read_theme,
-};
+pub use windows::{Ask, Asked, Shape, Told, WindowOf, WindowProps, is_ask};
+#[cfg(feature = "windows")]
+pub use windows::{read_shapes, read_theme};
 
 use crate::io::StdoutEmitter;
 use crate::plugin::ObjectsSet;

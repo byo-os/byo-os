@@ -137,6 +137,50 @@ impl Toning {
             gamma,
         }
     }
+
+    /// `light_of` of `convert.wgsl`
+    fn light_of(&self, color: Vec3) -> Vec3 {
+        let light = match self.curve {
+            1 => decode(color),
+            2 => {
+                let part = color.powf(1.0 / 78.84375);
+                let most = (part - 0.8359375).max(Vec3::ZERO);
+                (most / (18.851_563 - 18.6875 * part)).powf(1.0 / 0.159_301_76)
+            }
+            3 => {
+                let one = |v: f32| match v {
+                    v if v <= 0.5 => v * v / 3.0,
+                    v => (((v - 0.559_910_7) / 0.178_832_77).exp() + 0.284_668_92) / 12.0,
+                };
+                let light = Vec3::new(one(color.x), one(color.y), one(color.z));
+                let seen = light.dot(Vec3::new(0.2627, 0.678, 0.0593));
+                light * seen.max(0.000001).powf(self.gamma - 1.0)
+            }
+            _ => color,
+        };
+        self.primaries.transform_vector3(light * self.light)
+    }
+
+    /// The same as `shown` of `convert.wgsl`, for a screen without HDR: the numbers of sRGB for those of a picture
+    pub fn shown(&self, color: Vec3) -> Vec3 {
+        // Only light can be more than 1, or less than 0.
+        let color = match self.curve {
+            4 => color,
+            _ => color.clamp(Vec3::ZERO, Vec3::ONE),
+        };
+        let light = self.light_of(color);
+        let (high, knee) = (light.max_element(), self.limit * 0.5);
+        let toned = if self.peak <= self.limit || high <= knee {
+            light
+        } else {
+            let at = (high - knee) / (self.limit - knee);
+            let end = (self.peak - knee) / (self.limit - knee);
+            let part = (at * (1.0 + at / (end * end)) / (1.0 + at)).min(1.0);
+            light * (knee + (self.limit - knee) * part) / high
+        };
+        let encoded = |v: f32| bevy::color::Srgba::gamma_function_inverse(v.clamp(0.0, 1.0));
+        Vec3::new(encoded(toned.x), encoded(toned.y), encoded(toned.z))
+    }
 }
 
 /// `color(display-p3 …)` as light: what its numbers stand for, which are encoded as in sRGB

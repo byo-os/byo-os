@@ -8,6 +8,7 @@ use byo::protocol::Prop;
 
 use super::{CLICK, Daemon, Drag};
 use crate::edges::{Held, Pull};
+use crate::outlines::{Outline, To};
 use crate::window::{BAR, Edges, Mode, Point};
 
 impl Daemon {
@@ -60,6 +61,8 @@ impl Daemon {
             is_pending: pending.is_some(),
             courses: Default::default(),
             has_crossed: false,
+            was_floating: window.mode == Mode::Floating,
+            outline: None,
         };
         self.drags.insert(seat.to_owned(), drag);
         let root = format!("{}-root", window.prefix);
@@ -133,13 +136,23 @@ impl Daemon {
         let at = self.stop_at_edges(seat, to_there, held);
         // The bar has to stay within reach.
         let lowest = free.at.y + (free.size.h - BAR).max(0.0);
-        let window = self.windows.get_mut(&id).expect("it is there");
-        window.drag_to(Point {
+        let at = Point {
             x: at.x.round(),
             y: at.y.round().clamp(free.at.y, lowest),
-        });
+        };
+        let has_outline = self.has_outline(seat);
+        let window = self.windows.get_mut(&id).expect("it is there");
         let snaps = window.resizable && !window.is_dialog;
-        self.write_position(&id)?;
+        if has_outline {
+            let mut area = window.outer();
+            area.at.x += at.x - window.at.x;
+            area.at.y += at.y - window.at.y;
+            let to = To::Place(at);
+            self.show_outline(seat, Outline { to, area })?;
+        } else {
+            window.drag_to(at);
+            self.write_position(&id)?;
+        }
         match snaps {
             true => self.show_snap(&id, seat, to),
             false => Ok(()),
@@ -158,6 +171,7 @@ impl Daemon {
     }
 
     pub(super) fn drop(&mut self, seat: &str) -> io::Result<()> {
+        self.follow_outline(seat)?;
         let Some(drag) = self.drags.remove(seat) else {
             return Ok(());
         };

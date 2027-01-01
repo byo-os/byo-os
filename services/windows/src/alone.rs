@@ -593,6 +593,7 @@ impl Daemon {
             _ => {}
         }
         props.extend(window.has_menus_button().then(|| is_set("menu-button")));
+        props.extend(self.scrims.has(id).then(|| is_set("waiting")));
         // What is in a box inside it is about it as well.
         let inside = |w: &&String| self.native_of(w).as_deref() == Some(id);
         let mut all: Vec<_> = self.windows.keys().filter(inside).cloned().collect();

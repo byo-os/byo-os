@@ -1,0 +1,4 @@
+# See apps/installer/INSTALLER.md
+image = "/run/initramfs/live/LiveOS/squashfs.img"
+finish = "/usr/lib/byo-os/finish-install"
+groups = ["wheel", "network", "lp", "audio", "video"]

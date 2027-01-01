@@ -656,10 +656,10 @@ fn typed(handle: HWND) -> (String, bool) {
 }
 
 /// Don't change what the keyboard remembers, such as an accent.
-const ONLY_ASK: u32 = 4;
+pub const ONLY_ASK: u32 = 4;
 
 /// What a key writes without Control and Alt
-fn letter(vk: VIRTUAL_KEY, place: u32) -> String {
+pub fn letter(vk: VIRTUAL_KEY, place: u32) -> String {
     let mut held = [0u8; 256];
     let mut units = [0u16; 8];
     // SAFETY: both lists are as long as they have to be.

@@ -40,6 +40,13 @@ pub struct DisplaySettingsProps {
     pub rendering: Option<String>,
     /// Whether screens show what is brighter than white: `on`, `auto` while there is a picture with it, or `off`
     pub hdr: Option<String>,
+    /// What draws: `gpu`, `software`, `plain`, `direct` or `simple`, see `SOFTWARE.md`. Otherwise, it is what the compositor was
+    /// started with.
+    pub renderer: Option<String>,
+    /// How many pixels of the screen are one that is drawn, in each direction: 1 to 4
+    pub pixel_size: Option<f32>,
+    /// How many colors everything has, such as `256`, as in `--colors`
+    pub colors: Option<String>,
 }
 
 /// How many pixels there are for a logical one, in each direction
@@ -66,6 +73,14 @@ impl Default for Scale {
 /// The next whole scale. Programs that draw by themselves only hear of these.
 pub fn whole(scale: f32) -> f32 {
     (scale - CLOSE).ceil().max(1.0)
+}
+
+impl DisplaySettingsProps {
+    /// `pixel-size` as a number of pixels
+    pub fn zoom(&self) -> f32 {
+        let zoom = self.pixel_size.filter(|z| z.is_finite()).unwrap_or(1.0);
+        zoom.round().clamp(1.0, 4.0)
+    }
 }
 
 impl Scale {

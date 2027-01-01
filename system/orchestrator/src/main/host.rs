@@ -37,6 +37,11 @@ pub async fn main() {
         }
     };
 
+    if let Err(e) = config.add_folders(&extra_folders()) {
+        error!("failed to load config: {e}");
+        std::process::exit(1);
+    }
+
     // Append CLI app as an additional process.
     let app_command = config.pass_arguments(cli_args);
     if let Some((command, extra_args)) = app_command.split_first() {
@@ -120,6 +125,14 @@ async fn told_to_stop() {
     #[cfg(not(unix))]
     let _ = tokio::signal::ctrl_c().await;
     info!("told to stop");
+}
+
+/// Folders with files that change the configuration, which `byo-session` says. What is in them counts as much as the configuration
+/// itself, so they have to be as safe.
+fn extra_folders() -> Vec<PathBuf> {
+    let folders = std::env::var_os("BYO_CONFIG_FOLDERS").unwrap_or_default();
+    let folders = std::env::split_paths(&folders);
+    folders.filter(|f| f.is_absolute()).collect()
 }
 
 /// Find the config file path. Checks:

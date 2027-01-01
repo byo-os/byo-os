@@ -1,0 +1,3 @@
+# See apps/installer/INSTALLER.md
+install = "@out@/lib/byo-os/install-nixos"
+needs-network = true

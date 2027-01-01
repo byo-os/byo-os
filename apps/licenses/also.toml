@@ -128,6 +128,42 @@ summary = "A font made of pixels, for a theme."
 texts = ["assets/fonts/LICENSE-ByoPixelSans.txt"]
 
 [[entry]]
+name = "BYO Pixel JP, SC and TC 12 (Fusion Pixel)"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/TakWolf/fusion-pixel-font"
+summary = "Chinese and Japanese on screens with few colors."
+texts = ["assets/fonts/LICENSE-FusionPixel.txt"]
+
+[[entry]]
+name = "BYO Pixel KR (Galmuri)"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://quiple.dev/galmuri"
+summary = "Korean on screens with few colors."
+texts = ["assets/fonts/LICENSE-Galmuri.txt"]
+
+[[entry]]
+name = "BYO Pixel JP 14 and 16 (Shinonome)"
+group = "art"
+license = "public-domain"
+in = ["byo-compositor"]
+homepage = "http://openlab.ring.gr.jp/efont/shinonome/"
+summary = "Japanese on screens with few colors."
+texts = ["assets/fonts/LICENSE-Shinonome.txt"]
+
+[[entry]]
+name = "BYO Pixel Han 16 (GNU Unifont)"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://unifoundry.com/unifont/"
+summary = "Chinese on screens with few colors."
+texts = ["assets/fonts/LICENSE-Unifont.txt"]
+
+[[entry]]
 name = "Signika"
 group = "art"
 license = "OFL-1.1"
@@ -291,7 +327,7 @@ name = "Pictures from Wikimedia Commons and museums"
 group = "data"
 in = ["byo-wallpapers"]
 homepage = "https://commons.wikimedia.org"
-summary = "Wallpapers from Wikimedia Commons, the Art Institute of Chicago and The Met, once someone has chosen one of them."
+summary = "Wallpapers from Wikimedia Commons, the Art Institute of Chicago and The Met, once someone has chosen one of them. Our own selection is from Wikimedia Commons, too."
 note = "They are not a part of BYO/OS. Each has a license of its own, which “About This Picture” in the menu of the desktop shows."
 
 [[entry]]

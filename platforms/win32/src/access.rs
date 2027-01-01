@@ -49,7 +49,8 @@ impl Told {
 )]
 #[derive(Clone)]
 struct Provider {
-    window: HWND,
+    /// Its `HWND`, as a number, which can be in any thread
+    handle: isize,
     root: NodeId,
     item: Item,
 }
@@ -84,7 +85,7 @@ fn nothing() -> Error {
 pub fn provide(host: &Host, id: NodeId, window: HWND, w: WPARAM, l: LPARAM) -> Option<LRESULT> {
     host.handle(id)?;
     let provider: IRawElementProviderSimple = Provider {
-        window,
+        handle: window.0 as isize,
         root: id,
         item: Item::Window,
     }
@@ -101,8 +102,8 @@ pub fn is_heard() -> bool {
 /// How to call something in a window
 fn provider(state: &State, id: NodeId, item: Item) -> Option<Provider> {
     let root = state.scene.window_of(id)?;
-    let window = state.windows.get(&root)?.handle;
-    Some(Provider { window, root, item })
+    let handle = state.windows.get(&root)?.handle.0 as isize;
+    Some(Provider { handle, root, item })
 }
 
 /// Say where the focus is, and what is checked, chosen and so on now.
@@ -212,6 +213,10 @@ fn list(numbers: &[i32]) -> Result<*mut SAFEARRAY> {
 }
 
 impl Provider {
+    fn window(&self) -> HWND {
+        HWND(self.handle as _)
+    }
+
     fn with<T>(&self, then: impl FnOnce(&State) -> Option<T>) -> Result<T> {
         let host = host().ok_or_else(gone)?;
         let state = host.state.try_borrow().map_err(|_| gone())?;
@@ -608,7 +613,7 @@ impl IRawElementProviderSimple_Impl for Provider_Impl {
     fn HostRawElementProvider(&self) -> Result<IRawElementProviderSimple> {
         match self.item {
             // SAFETY: only a call
-            Item::Window => unsafe { UiaHostProviderFromHwnd(self.window) },
+            Item::Window => unsafe { UiaHostProviderFromHwnd(self.window()) },
             _ => Err(nothing()),
         }
     }
@@ -653,7 +658,7 @@ impl IRawElementProviderFragment_Impl for Provider_Impl {
         })?;
         let mut corner = POINT::default();
         // SAFETY: the structure is ours.
-        let _ = unsafe { ClientToScreen(self.window, &mut corner) };
+        let _ = unsafe { ClientToScreen(self.window(), &mut corner) };
         let [mut x, mut y, mut w, mut h] = rect.map(|v| f64::from(v * scale));
         if let Some(part) = part {
             let [left, top, width, height] = part.map(f64::from);
@@ -695,7 +700,7 @@ impl IRawElementProviderFragmentRoot_Impl for Provider_Impl {
             y: y as i32,
         };
         // SAFETY: the structure is ours.
-        let _ = unsafe { ScreenToClient(self.window, &mut at) };
+        let _ = unsafe { ScreenToClient(self.window(), &mut at) };
         let found = self.with(|state| {
             let scale = state.windows.get(&self.root)?.scale;
             let (x, y) = (at.x as f32 / scale, at.y as f32 / scale);

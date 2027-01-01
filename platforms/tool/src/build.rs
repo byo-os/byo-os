@@ -11,7 +11,7 @@ use crate::data::{self, Way};
 use crate::packages::Packages;
 use crate::platforms::{Kind, Platform, Programs, Step};
 use crate::session::{self, System};
-use crate::{Result, Workspace, doctor, linked, serve};
+use crate::{Result, Workspace, doctor, icon, linked, serve};
 
 pub const ORCHESTRATOR: &str = "byo-orchestrator";
 const CONFIG: &str = "system.toml";
@@ -253,7 +253,7 @@ pub fn build(all: &Workspace, platform: &Platform, app: &App, options: &Options)
         data::put_program(&from, &to, way)?;
     }
     let mut missing = Vec::new();
-    for one in all.common.data(app, &services) {
+    for one in all.common.data(app, &services, &platform.name) {
         let found = data::matching(root, &one.from, &one.to);
         if found.is_empty() {
             missing.push(&*one.from);
@@ -290,6 +290,9 @@ pub fn build(all: &Workspace, platform: &Platform, app: &App, options: &Options)
     let entry = place.share.join("applications").join(app.entry_name());
     crate::write(&entry, app.entry())?;
     crate::write(&place.config.join(CONFIG), session.to_string())?;
+    if let Some(to) = &platform.icon {
+        icon::write(root, app, &place.bundle.join(to))?;
+    }
     let start = bundle::finish(platform, &place, app, look, is_windows)?;
     Ok(Built {
         folder,

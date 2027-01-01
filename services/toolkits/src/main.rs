@@ -20,8 +20,14 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::{get, has};
 use byo_kit::{files, folders};
 
-/// Where the plugins for GTK are
+/// Where the plugins for GTK are if they aren't next to our programs, in `lib` for `bin`
 const GTK: &str = "/usr/lib/byo-os/gtk";
+
+fn gtk_folder() -> PathBuf {
+    let program = std::env::current_exe().and_then(|p| p.canonicalize()).ok();
+    let own = program.and_then(|p| Some(p.ancestors().nth(2)?.join("lib/byo-os/gtk")));
+    own.filter(|f| f.is_dir()).unwrap_or_else(|| GTK.into())
+}
 
 /// The name of our theme of mouse pointers, and how large they are without scaling
 const POINTERS: &str = "BYO-pointers";
@@ -233,7 +239,7 @@ impl Toolkits {
             environment.push(val("GDK_DEBUG", "portals"));
         }
         // What tells us where they have their buttons
-        let modules = std::env::var_os("BYO_GTK_PATH").unwrap_or_else(|| GTK.into());
+        let modules = std::env::var_os("BYO_GTK_PATH").unwrap_or_else(|| gtk_folder().into());
         let modules = PathBuf::from(modules);
         let (old, new) = (
             modules.join("libbyo-gtk3.so"),

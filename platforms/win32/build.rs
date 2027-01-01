@@ -1,5 +1,5 @@
 //! Puts the manifest into the program, which visual styles and sharp windows need. With mingw, `windres` does it, also on
-//! other systems.
+//! other systems. The host for WinUI uses this file, too, with a manifest of its own.
 
 use std::path::PathBuf;
 use std::process::Command;
@@ -10,7 +10,6 @@ fn var(name: &str) -> String {
 }
 
 fn main() {
-    println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=app.manifest");
     println!("cargo:rerun-if-env-changed=WINDRES");
     if var("CARGO_CFG_TARGET_OS") != "windows" {

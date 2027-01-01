@@ -3,6 +3,8 @@ builds-on = ["linux", "macos", "windows"]
 runs-on = ["windows"]
 target = "x86_64-pc-windows-gnu"
 bundle = "folder"
+# Next to the assets, where the host finds it
+icon = "share/byo-os/app.ico"
 programs = "processes"
 looks = ["native", "byo"]
 provides = ["own-files", "system-files", "web"]

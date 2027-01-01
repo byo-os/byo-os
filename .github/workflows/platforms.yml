@@ -6,6 +6,13 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      only:
+        description: One of the jobs, instead of all
+        default: ""
+      built:
+        description: For winui, the run that has built the apps, instead of building them again
+        default: ""
 
 concurrency:
   group: platforms-${{ github.ref }}
@@ -24,6 +31,7 @@ permissions:
 
 jobs:
   linux:
+    if: ${{ !inputs.only || inputs.only == 'linux' }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +68,7 @@ jobs:
           if-no-files-found: error
 
   macos:
+    if: ${{ !inputs.only || inputs.only == 'macos' }}
     strategy:
       fail-fast: false
       matrix:
@@ -101,8 +110,10 @@ jobs:
             fi
             # The panels of the system for colors and fonts. These are about where their wells are.
             if [ "$name" = gallery-fields ]; then
-              press 871 581; sleep 4; screencapture -x shots/$name-color.png || true
-              press 861 630; sleep 6; screencapture -x shots/$name-font.png || true
+              # Title bars are higher before macOS 26, and the window is further down.
+              down=$([ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ] || echo 22)
+              press 871 $((581 + ${down:-0})); sleep 4; screencapture -x shots/$name-color.png || true
+              press 861 $((630 + ${down:-0})); sleep 6; screencapture -x shots/$name-font.png || true
             fi
             kill $pid || true; wait $pid || true
             # It can be very long, and what it says at the end is what it never stops with.
@@ -117,6 +128,7 @@ jobs:
           path: shots
 
   ios:
+    if: ${{ !inputs.only || inputs.only == 'ios' }}
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -147,6 +159,7 @@ jobs:
           path: shots
 
   windows:
+    if: ${{ !inputs.only || inputs.only == 'windows' }}
     runs-on: windows-latest
     defaults:
       run:
@@ -157,7 +170,7 @@ jobs:
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
       - uses: Swatinem/rust-cache@v2
-      - run: cargo run -p byo-native -- build win32 $APPS
+      - run: cargo run -p byo-native -- build win32 $APPS disk-usage photos paint
       - name: Start them
         run: |
           mkdir shots
@@ -177,7 +190,7 @@ jobs:
           foreach ($flag in 2, 4) { Start-Sleep -Milliseconds 200; [Win.Api]::mouse_event($flag, 0, 0, 0, [IntPtr]::Zero) }
           END
           press() { powershell -ExecutionPolicy Bypass -File press.ps1 $1 $2 || true; }
-          for shown in $SHOWN; do
+          for shown in $SHOWN disk-usage photos paint; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/$name.png"
             # With two slashes, the shell doesn't make a path of it.
@@ -200,6 +213,16 @@ jobs:
             taskkill //F //IM byo-orchestrator.exe || true
             [ -s shots/$name.png ]
           done
+          # In the dark
+          reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' //v AppsUseLightTheme //t REG_DWORD //d 0 //f
+          unset BYO_HOST_SHOT
+          hands() { powershell -ExecutionPolicy Bypass -File .github/hands.ps1 "$@" || true; }
+          for page in "" /fields /dialogs; do
+            (cd target/native/win32/gallery && cmd //c gallery.cmd ${page:+/$page})
+            sleep 12
+            hands 'keys ^o' "picture dark-${page#/}" 'keys {ESC}' 'press 25 36' "picture dark-${page#/}-menu" 'keys {ESC}'
+            taskkill //F //IM byo-orchestrator.exe || true
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -207,7 +230,116 @@ jobs:
           path: shots
           if-no-files-found: error
 
+  # Linux is much faster at this, and the job before tests that Windows can build, too.
+  winui-build:
+    if: ${{ (!inputs.only || inputs.only == 'winui') && !inputs.built }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev
+      - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run -p byo-native -- build winui $APPS
+      - run: x86_64-w64-mingw32-strip target/native/winui/*/bin/*.exe
+      # Most files are the same in each app, and links to the same one take no space.
+      - run: hardlink -q target/native/winui && tar -C target/native -I zstd -cf winui.tar.zst winui && ls -lh winui.tar.zst
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winui-apps
+          path: winui.tar.zst
+          retention-days: 1
+          compression-level: 0
+
+  winui:
+    needs: winui-build
+    if: ${{ needs.winui-build.result == 'success' || (always() && inputs.built) }}
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - run: cp .github/hands.ps1 .
+      - uses: actions/download-artifact@v4
+        with:
+          name: winui-apps
+          run-id: ${{ inputs.built || github.run_id }}
+          github-token: ${{ github.token }}
+      - run: mkdir -p target/native && zstd -dc winui.tar.zst | tar -C target/native -x
+      - name: Get the Windows App Runtime
+        run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
+      - name: Start them
+        run: |
+          mkdir shots
+          screen() {
+            powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
+          }
+          # Use them, too. Nobody checks what comes out of that but those who look at the pictures.
+          hands() { powershell -ExecutionPolicy Bypass -File "$GITHUB_WORKSPACE\\hands.ps1" "$@" || true; }
+          # Windows keeps what was in memory when one of them crashes. That is off on these computers.
+          powershell -Command "
+            \$all = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting'
+            Get-ItemProperty \$all
+            Set-ItemProperty \$all Disabled 0; Set-ItemProperty \$all DontShowUI 1
+            Remove-Item 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting' -Recurse -ErrorAction SilentlyContinue
+            New-Item \$all\\LocalDumps -Force | Out-Null
+            Set-ItemProperty \$all\\LocalDumps DumpFolder '$(cygpath -w "$PWD")\\dumps'; Set-ItemProperty \$all\\LocalDumps DumpType 2 -Type DWord
+            Set-Service WerSvc -StartupType Manual; Start-Service WerSvc; Get-Service WerSvc" || true
+          mkdir -p dumps
+          # Programs that this shell starts would inherit that nobody is told if they crash.
+          start() { MSYS_NO_PATHCONV=1 python -c 'import ctypes, subprocess, sys; ctypes.windll.kernel32.SetErrorMode(0); subprocess.run(["cmd", "/c"] + sys.argv[1:])' "$@"; }
+          is_good=true
+          for shown in $SHOWN; do
+            name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
+            export RUST_LOG=info,byo_messages=trace; (cd target/native/winui/$app && start $app.cmd $page) > shots/$name.log 2>&1 < /dev/null
+            for i in $(seq 40); do grep -q "is shown" shots/$name.log && break; sleep 1; done
+            # What the picture has to have comes after that.
+            sleep 6
+            screen $name
+            grep -q "is shown" shots/$name.log || is_good=false
+            case $shown in
+              gallery) hands 'press 843 241' 'press 829 446' 'picture gallery-1' 'press 25 52' 'picture gallery-2' 'keys {ESC}' 'press 815 395' 'picture gallery-3' 'keys {DOWN}{ENTER}' 'picture gallery-4' 'move 500 500' 'wheel -600' 'picture gallery-5' 'keys %v' 'picture gallery-6' 'keys {RIGHT}' 'picture gallery-7' 'keys {ESC}{ESC}' ;;
+              gallery/fields) hands 'press 750 188' 'keys ^aHello, world{!}' 'press 750 290' 'keys secret{TAB}' 'picture fields-1' 'press 840 609' 'picture fields-2' 'keys {ESC}' 'wait 500' 'press 803 658' 'picture fields-3' 'keys {ESC}' 'wait 500' 'right 760 190' 'picture fields-4' 'keys {ESC}' 'wait 500' 'press 840 609' 'wait 500' 'keys {ESC}' ;;
+              gallery/dialogs) hands 'press 823 189' 'picture dialogs-1' 'keys {ESC}' 'wait 500' 'press 823 238' 'picture dialogs-2' 'keys {ESC}' 'wait 500' 'press 823 389' 'picture dialogs-3' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dialogs-4' 'keys {ESC}' 'wait 500' 'press 823 238' 'wait 500' 'press 877 15' 'picture dialogs-5' 'keys %{F4}' 'picture dialogs-6' 'keys {ESC}' 'wait 500' 'keys ^w' 'wait 1000' 'picture dialogs-7' ;;
+              notes) hands 'keys ^n' 'wait 800' 'keys Hello{ENTER}This is text.' 'picture notes-1' 'right 530 185' 'wait 1000' 'picture notes-7' 'keys {ESC}' 'wait 500' 'press 25 52' 'picture notes-2' 'keys {ESC}' 'press 78 52' 'picture notes-3' 'keys {UP}{RIGHT}' 'picture notes-4' 'keys {ESC}{ESC}{ESC}' 'right 600 200' 'picture notes-5' 'keys {ESC}' 'press 412 84' 'picture notes-6' 'keys {ESC}'
+                # Again and again, as some things only go wrong sometimes
+                again() { all=(); for i in $(seq $1); do all+=('press 130 52' 'wait 300' 'keys {ESC}{ESC}' 'right 600 200' "${@:2}" 'keys {ESC}'); done; hands "${all[@]}"; }
+                again 24 'wait 700' ;;
+              gallery/buttons) hands 'keys {TAB}{TAB}{TAB}' 'picture buttons-1' 'press 840 15' 'picture buttons-2' ;;
+              gallery/lists) hands 'press 400 300' 'keys {DOWN}{DOWN}' 'picture lists-1' 'down 400 15' 'move 380 30' 'move 360 60' 'up 340 80' 'picture lists-2' ;;
+              calculator) hands 'keys 12{+}3' 'keys {ENTER}' 'picture calculator-1' ;;
+            esac
+            taskkill //F //IM byo-orchestrator.exe || true
+            sleep 1
+            echo "== $name"; tail -n 40 shots/$name.log
+          done
+          # In the dark
+          reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' //v AppsUseLightTheme //t REG_DWORD //d 0 //f
+          (cd target/native/winui/gallery && cmd //c gallery.cmd) > shots/dark.log 2>&1 < /dev/null
+          sleep 15
+          screen dark
+          hands 'press 25 52' 'picture dark-1' 'keys {ESC}' 'press 60 212' 'wait 500' 'picture dark-2' 'press 840 609' 'picture dark-3' 'keys {ESC}' 'wait 500' 'press 60 278' 'wait 500' 'press 823 238' 'picture dark-4' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dark-5'
+          taskkill //F //IM byo-orchestrator.exe || true
+          # They are started again right away, so nobody would notice.
+          if grep "has crashed" shots/*.log; then is_good=false; fi
+          ls -l dumps
+          export _NT_SYMBOL_PATH='srv*C:\symbols*https://msdl.microsoft.com/download/symbols'
+          for dump in $(ls dumps/*.dmp | head -n 2); do
+            timeout 500 '/c/Program Files (x86)/Windows Kits/10/Debuggers/x64/cdb.exe' -z "$(cygpath -w "$dump")" -c '.exr -1; !analyze -v; ~*k 50; q' > "shots/$(basename "$dump").txt" 2>&1 < /dev/null || true
+          done
+          $is_good
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: winui
+          path: shots
+
   web:
+    if: ${{ !inputs.only || inputs.only == 'web' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

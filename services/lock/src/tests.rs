@@ -1,3 +1,5 @@
+mod ways;
+
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::mpsc::{Receiver, channel};
@@ -194,6 +196,29 @@ fn it_locks_by_itself() {
     // Nobody could open it.
     t.screen.is_broken = true;
     assert!(t.send(".lock screen").contains("+notification") && !t.screen.is_shown);
+}
+
+#[test]
+fn a_screen_saver_goes_on() {
+    let mut t = Test::new();
+    t.send("!change 0 after value=10");
+    t.send("+screensaver screensaver:now buffer=pixels-3 width=160 height=100");
+    let seq = t.screen.idle;
+    let out = t.send(&format!(".idle {seq}"));
+    // One would only see the password for a moment otherwise.
+    assert!(
+        out.contains("+lock screen-1") && out.contains("?active"),
+        "{out}"
+    );
+    assert!(out.contains("$buf(screensaver:pixels-3)"), "{out}");
+    // The display is turned off.
+    let out = t.send("-screensaver screensaver:now");
+    assert!(
+        out.contains("bg-black") || out.contains("-view dark-1-saver"),
+        "{out}"
+    );
+    let seq = t.screen.idle;
+    assert!(t.send(&format!(".active {seq}")).contains("-view dark-1"));
 }
 
 #[test]

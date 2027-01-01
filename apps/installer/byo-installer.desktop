@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Install System
+GenericName=System Installer
+Comment=Install this system on a disk
+Keywords=install;setup;disk;live;linux;
+Icon=system-software-install
+Exec=byo-installer
+Categories=System;
+StartupWMClass=org.byo.Installer
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+NoDisplay=true

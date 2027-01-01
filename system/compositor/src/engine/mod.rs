@@ -3,7 +3,7 @@
 //! It has the same systems as our own one. Only what is at the end differs: instead of a picture, there is a
 //! [`Frame`] with what has changed.
 
-mod collect;
+pub(crate) mod collect;
 mod input;
 mod menus;
 mod scene;
@@ -25,6 +25,8 @@ use byo::Prop;
 use byo::protocol::MessageKind;
 
 pub use input::{Input, Phase};
+#[cfg(all(target_os = "linux", feature = "kms"))]
+pub(crate) use input::{send, write};
 pub use scene::{
     BoxLook, Dialog, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId,
     ImageLook, KeyLeft, Look, Mark, Menu, MenuItem, NodeId, OutlineLook, Picture, Rgba, Shadow,
@@ -101,12 +103,8 @@ pub(crate) fn parts(app: &mut App, assets: PathBuf, primary: Option<Window>) {
         bevy::a11y::AccessibilityPlugin,
         bevy::picking::DefaultPickingPlugins,
     ));
+    render::init_materials(app);
     app.init_asset::<TextureAtlasLayout>()
-        .init_asset::<StandardMaterial>()
-        .init_asset::<render::group::GroupMaterial>()
-        .init_asset::<render::relief::ReliefMaterial>()
-        .init_asset::<render::edges::EdgesMaterial>()
-        .init_asset::<render::splash::SplashMaterial>()
         .insert_resource(plugin::WorldScale(crate::WORLD_SCALE))
         .init_resource::<crate::id_map::IdMap>()
         .init_resource::<kitty_gfx::store::KittyGfxImageStore>()
@@ -170,7 +168,8 @@ impl Engine {
         app.insert_resource(font::system_fonts())
             .insert_resource(Waker::new(options.wake))
             .insert_resource(StdoutEmitter::with(options.output))
-            .insert_resource(Source::new(options.input));
+            .insert_resource(Source::new(options.input))
+            .insert_resource(crate::native::windows::IsTold);
         parts(
             &mut app,
             options.assets.unwrap_or_else(font::assets_dir),
@@ -215,6 +214,10 @@ impl Engine {
                 fit_camera
                     .after(crate::screens::fit_plane)
                     .before(bevy::ui::UiSystems::Prepare),
+            )
+            .add_systems(
+                PostUpdate,
+                buffer::soft::convert.before(bevy::asset::AssetEventSystems),
             )
             .add_systems(First, io::Pings::start_update)
             .add_systems(
@@ -483,6 +486,7 @@ impl Engine {
                 is_modal: new.is_modal,
                 decorations: new.decorations.clone(),
                 has_menu_button: new.has_menu_button,
+                is_waiting: new.is_waiting,
                 is_new_size: known.is_none_or(|known| known.size != new.size),
             });
             self.told.insert(entity, new);

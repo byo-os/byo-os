@@ -1,0 +1,68 @@
+# What the desktop needs or is better with, besides what byo-components lists and the libraries that our programs are linked with.
+# One package in a line. Those with ? are only recommended, so people can remove them.
+
+# The screen, the login, and who may do what
+cage
+greetd
+systemd-sysv
+systemd-resolved
+systemd-timesyncd
+libpam-systemd
+dbus-user-session
+polkitd
+pkexec
+mesa-vulkan-drivers
+libgl1-mesa-dri
+libegl1
+xwayland
+xkb-data
+plymouth
+plymouth-label
+
+# What services talk to
+network-manager
+packagekit
+pipewire-pulse
+pipewire-alsa
+wireplumber
+bluez
+upower
+udisks2
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+xdg-user-dirs
+slurp
+shared-mime-info
+hicolor-icon-theme
+curl
+ca-certificates
+
+# What people expect from a computer
+sudo
+bash-completion
+locales
+tzdata
+less
+nano
+man-db
+git
+openssh-client
+cups
+? libspa-0.2-bluetooth
+? power-profiles-daemon
+? avahi-daemon
+? libnss-mdns
+? iputils-ping
+? iproute2
+? file
+? unzip
+? unattended-upgrades
+? ntfs-3g
+? exfatprogs
+? dosfstools
+? btrfs-progs
+? smartmontools
+? usbutils
+? pciutils
+? printer-driver-all
+? cups-browsed

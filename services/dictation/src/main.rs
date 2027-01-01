@@ -11,7 +11,7 @@ mod sherpa;
 mod whisper;
 
 use std::io;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
@@ -19,7 +19,7 @@ use std::time::{Duration, Instant};
 use byo::Command;
 use byo_capture::sound::{self, Choice, Stream};
 use byo_kit::address::Address;
-use byo_kit::component::list::{find, own_folder};
+use byo_kit::component::list::{find, place};
 use byo_kit::out::SharedOut;
 use byo_kit::web::Stop;
 use byo_kit::{files, folders};
@@ -96,25 +96,20 @@ impl Work for Worker {
 
     fn tools(&self, model: &str) -> Option<(PathBuf, PathBuf)> {
         let program = find("whisper")?.path()?;
-        let model = own_folder()
-            .join("speech-models")
-            .join(model)
-            .join("model.bin");
+        let model = place(Path::new("speech-models").join(model).join("model.bin"));
         model.is_file().then_some((program, model))
     }
 
     fn live_tools(&self, model: &str) -> Option<(PathBuf, PathBuf)> {
         let entry = find("sherpa-onnx")?;
         // Only this one, as another version could be different inside.
-        let folder = own_folder().join(entry.there);
+        let folder = place(entry.there);
         let name = match cfg!(target_os = "macos") {
             true => "libsherpa-onnx-c-api.dylib",
             false => "libsherpa-onnx-c-api.so",
         };
         let library = folder.join(name);
-        let model = own_folder()
-            .join("speech-models")
-            .join(format!("live-{model}"));
+        let model = place(Path::new("speech-models").join(format!("live-{model}")));
         (library.is_file() && model.is_dir()).then_some((library, model))
     }
 

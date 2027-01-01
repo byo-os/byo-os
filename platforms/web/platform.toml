@@ -5,6 +5,7 @@ runs-on = ["linux", "macos", "windows"]
 target = "wasm32-wasmer-wasi"
 toolchain = "wasix"
 bundle = "web"
+icon = "app.ico"
 programs = "threads"
 looks = ["byo", "native"]
 provides = ["own-files"]

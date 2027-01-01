@@ -1,0 +1,725 @@
+//! The window of the installer. It asks for everything first, and only then starts `byo-install-system`, so nothing is changed before
+//! the last question.
+
+mod draw;
+mod work;
+
+use std::collections::HashMap;
+use std::ops::Range;
+use std::sync::mpsc::{self, Sender};
+
+use byo::pipes::Io;
+use byo::{Command, Prop};
+use byo_kit::alert::{Alert, Answer};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::{Page, Parts, Sent};
+use byo_kit::props::get;
+use byo_kit::{device, lists, live};
+
+use crate::disks::{self, Disk};
+use crate::flavor;
+use crate::places::{self, Language};
+use crate::plan::{self, Place, Plan};
+use crate::{layouts, live_marker};
+
+const APP: &str = "org.byo.Installer";
+
+/// The pages, in their order
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Step {
+    Welcome,
+    Keyboard,
+    Zone,
+    Disk,
+    Account,
+    Summary,
+    /// It is being installed, and there is no way back.
+    Work,
+    Done,
+    Failed,
+}
+
+impl Step {
+    const ASKED: [Self; 6] = [
+        Self::Welcome,
+        Self::Keyboard,
+        Self::Zone,
+        Self::Disk,
+        Self::Account,
+        Self::Summary,
+    ];
+
+    fn by(self, more: isize) -> Self {
+        let at = Self::ASKED.iter().position(|s| *s == self);
+        let next = at.and_then(|at| at.checked_add_signed(more));
+        next.and_then(|at| Self::ASKED.get(at).copied())
+            .unwrap_or(self)
+    }
+}
+
+/// A disk, and what to do with it
+#[derive(Debug, Clone, PartialEq)]
+struct Target {
+    disk: Disk,
+    place: Place,
+}
+
+/// What someone has chosen and typed
+#[derive(Debug, Clone, Default, PartialEq)]
+struct Choices {
+    language: String,
+    keyboard: String,
+    zone: String,
+    target: usize,
+    is_encrypted: bool,
+    encryption: String,
+    encryption_again: String,
+    full_name: String,
+    user: String,
+    computer: String,
+    password: String,
+    password_again: String,
+    logs_in: bool,
+}
+
+/// A list that is too long to look through
+#[derive(Default)]
+struct Search {
+    words: String,
+    /// The items that it has asked for
+    range: Range<usize>,
+    /// The places of those that are found
+    found: Vec<usize>,
+    items: Parts,
+}
+
+pub(crate) enum Input {
+    Commands(Vec<Command>),
+    Step(String),
+    Percent(u8),
+    /// The installation has ended.
+    Ended(Result<(), String>),
+    /// The keyboard couldn't be changed. If it could, this program ends with the session.
+    Keyboard(String),
+}
+
+struct App {
+    out: SharedOut,
+    inputs: Sender<Input>,
+    step: Step,
+    choices: Choices,
+    /// What someone has changed by themselves, so it no longer follows from something else
+    own: HashMap<&'static str, bool>,
+    targets: Vec<Target>,
+    /// Why there is no list of disks
+    problem: String,
+    search: Search,
+    sent: Sent,
+    actions: byo_kit::dialog::Actions,
+    /// Who did something here last
+    seat: String,
+    doing: String,
+    percent: u8,
+    error: String,
+}
+
+/// What can be chosen: whole disks and free space on them
+fn targets_of(disks: &[Disk]) -> Vec<Target> {
+    let usable = disks.iter().filter(|d| d.problem().is_none());
+    let of_disk = |disk: &Disk| {
+        // Space that nobody uses comes first, as nothing is lost there.
+        let free = disk.gap().filter(|_| !disk.parts.is_empty());
+        let places = free.map(Place::Free).into_iter().chain([Place::Whole]);
+        let disk = disk.clone();
+        let targets = places.map(|place| Target {
+            disk: disk.clone(),
+            place,
+        });
+        targets.collect::<Vec<_>>()
+    };
+    usable.flat_map(of_disk).collect()
+}
+
+impl Choices {
+    /// Why one can't go on from this page, if it is something that one should be told
+    fn problem(&self, step: Step, has_target: bool) -> Option<&'static str> {
+        let passwords = |one: &str, other: &str| match (one, other) {
+            ("", _) => Some("Enter a password"),
+            (one, other) if one != other => Some("The passwords don’t match"),
+            _ => None,
+        };
+        match step {
+            Step::Disk if !has_target => Some(""),
+            Step::Disk if self.is_encrypted => passwords(&self.encryption, &self.encryption_again),
+            Step::Account => {
+                let wrong_name = self.full_name.contains([':', ',', '=']);
+                wrong_name
+                    .then_some("The name can’t contain “:”, “,” or “=”")
+                    .or_else(|| plan::wrong_user(&self.user))
+                    .or_else(|| plan::wrong_computer(&self.computer))
+                    .or_else(|| passwords(&self.password, &self.password_again))
+            }
+            _ => None,
+        }
+    }
+
+    fn plan(&self, target: &Target) -> Plan {
+        let text = |text: &str| text.trim().to_owned();
+        Plan {
+            disk: target.disk.clone(),
+            place: target.place.clone(),
+            encryption: match self.is_encrypted {
+                true => self.encryption.clone(),
+                false => String::new(),
+            },
+            language: self.language.clone(),
+            keyboard: self.keyboard.clone(),
+            time_zone: self.zone.clone(),
+            computer: text(&self.computer),
+            full_name: text(&self.full_name),
+            user: text(&self.user),
+            password: self.password.clone(),
+            logs_in: self.logs_in,
+        }
+    }
+
+    fn follow(&mut self, language: &Language) {
+        language.id.clone_into(&mut self.language);
+        language.keyboard.clone_into(&mut self.keyboard);
+        language.zone.clone_into(&mut self.zone);
+    }
+}
+
+impl App {
+    fn new(out: SharedOut, inputs: Sender<Input>) -> Self {
+        let mut choices = Choices::default();
+        let mut step = Step::Welcome;
+        match work::remembered() {
+            // The session has started again with another keyboard.
+            Some(language) => {
+                choices.follow(places::language_of(&language));
+                step = Step::Zone;
+            }
+            None => choices.follow(&places::LANGUAGES[0]),
+        }
+        if layouts::current() != "us" || step == Step::Zone {
+            choices.keyboard = layouts::current();
+        }
+        let mut app = Self {
+            out,
+            inputs,
+            step,
+            choices,
+            own: HashMap::new(),
+            targets: Vec::new(),
+            problem: String::new(),
+            search: Search::default(),
+            sent: Sent::default(),
+            actions: byo_kit::dialog::Actions::new(),
+            seat: String::new(),
+            doing: String::new(),
+            percent: 0,
+            error: String::new(),
+        };
+        app.page(draw::window);
+        app.show();
+        app
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn target(&self) -> Option<&Target> {
+        self.targets.get(self.choices.target)
+    }
+
+    fn problem(&self) -> Option<&'static str> {
+        self.choices.problem(self.step, self.target().is_some())
+    }
+
+    /// The page as a whole, whenever there is another one
+    fn show(&mut self) {
+        self.search = Search::default();
+        self.sent = Sent::default();
+        self.find();
+        let mut page = Page::new(());
+        draw::page(self, &mut page);
+        page.send(&self.out);
+        self.update();
+    }
+
+    /// Only what changes while someone is on it, so nothing that they type into goes away
+    fn update(&mut self) {
+        let mut page = Page::new(());
+        draw::update(self, &mut page);
+        page.send(&self.out);
+    }
+
+    fn go(&mut self, step: Step) {
+        if step == Step::Disk && self.step != Step::Disk {
+            self.look_for_disks();
+        }
+        self.step = step;
+        self.show();
+        self.focus();
+    }
+
+    /// Have keys go to the window. What had the focus is gone with its page.
+    fn focus(&self) {
+        self.page(|page| page.focus("body", &self.seat));
+    }
+
+    fn look_for_disks(&mut self) {
+        let before = self.target().cloned();
+        match disks::list() {
+            Ok(all) => {
+                self.targets = targets_of(&all);
+                self.problem.clear();
+            }
+            Err(why) => {
+                self.targets.clear();
+                self.problem = why;
+            }
+        }
+        let same = self.targets.iter().position(|t| Some(t) == before.as_ref());
+        self.choices.target = same.unwrap_or(0);
+    }
+
+    /// The names of what is in the list of this page
+    fn found_names(&self) -> Option<(Vec<usize>, usize)> {
+        let words = &self.search.words;
+        match self.step {
+            Step::Keyboard => {
+                let all = layouts::all();
+                let at = all.iter().position(|l| l.id == self.choices.keyboard);
+                Some((places::find(all, |l| &l.name, words), at?))
+            }
+            Step::Zone => {
+                let all = places::zones();
+                let at = all.iter().position(|z| z.id == self.choices.zone);
+                Some((places::find(all, |z| &z.name, words), at?))
+            }
+            _ => None,
+        }
+    }
+
+    fn find(&mut self) {
+        self.search.found = self.found_names().unwrap_or_default().0;
+    }
+
+    /// The place of what is chosen in the list
+    fn selected(&self) -> Option<usize> {
+        let (_, at) = self.found_names()?;
+        self.search.found.iter().position(|i| *i == at)
+    }
+
+    fn handle(&mut self, input: Input) -> bool {
+        match input {
+            Input::Commands(commands) => {
+                return commands.into_iter().all(|command| self.command(command));
+            }
+            Input::Step(name) => self.doing = name,
+            Input::Percent(percent) => self.percent = percent,
+            Input::Ended(Ok(())) => {
+                self.step = Step::Done;
+                self.show();
+                return true;
+            }
+            Input::Ended(Err(why)) => {
+                self.error = why;
+                self.step = Step::Failed;
+                self.show();
+                return true;
+            }
+            Input::Keyboard(why) => {
+                work::forget();
+                self.alert(
+                    Alert::new("The keyboard layout couldn’t be changed.").text(&why),
+                    "said",
+                );
+            }
+        }
+        self.update();
+        true
+    }
+
+    /// Returns whether it goes on.
+    fn command(&mut self, command: Command) -> bool {
+        let Command::Event {
+            kind,
+            seq,
+            id,
+            props,
+        } = command
+        else {
+            return true;
+        };
+        let (kind, id) = (kind.as_str(), id.as_ref());
+        let is_handled = self.event(kind, id, &props);
+        let handled = [val("handled", is_handled.to_string())];
+        self.out.batch(|em| em.ack(kind, seq, &handled));
+        // The disk would be half done.
+        let is_busy = self.step == Step::Work;
+        is_busy
+            || !matches!(
+                (kind, id),
+                ("quit", "main") | ("close", "w") | ("press", "leave")
+            )
+    }
+
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let value = get(props, "value").unwrap_or_default();
+        if let Some(seat) = get(props, "seat") {
+            seat.clone_into(&mut self.seat);
+        }
+        match (id, kind) {
+            ("main", "quit") | ("w", "close") => return true,
+            ("w", "activate") => {
+                self.focus();
+                return true;
+            }
+            ("w", "configure") => {
+                device::configured("w", props);
+                self.page(|page| page.resize("w", props));
+                return true;
+            }
+            ("body", "keydown") => match (get(props, "key"), self.step) {
+                (Some("Enter"), Step::Done) => self.press("restart"),
+                (Some("Enter"), step) if Step::ASKED.contains(&step) => self.press("next"),
+                _ => return false,
+            },
+            // A double click, or Enter
+            ("list", "open") => self.press("next"),
+            ("list", "range") => {
+                let at = |name| get(props, name).and_then(|n| n.parse().ok()).unwrap_or(0);
+                let before = std::mem::replace(&mut self.search.range, at("first")..at("last") + 1);
+                // What is chosen can be far below. The list has no size before this, so it couldn't scroll.
+                if let Some(at) = self.selected().filter(|_| before.is_empty()) {
+                    // With a few of those after it, so that it isn't at the very end
+                    let last = self.search.found.len().saturating_sub(1);
+                    let to = [val("index", (at + 3).min(last).to_string())];
+                    self.page(|page| page.message("reveal", "list", &to));
+                }
+            }
+            ("list", "select") => {
+                let index = get(props, "current").and_then(|i| i.parse::<usize>().ok());
+                let index = index.and_then(|i| self.search.found.get(i));
+                match (self.step, index) {
+                    (Step::Keyboard, Some(i)) => {
+                        layouts::all()[*i].id.clone_into(&mut self.choices.keyboard);
+                    }
+                    (Step::Zone, Some(i)) => {
+                        places::zones()[*i].id.clone_into(&mut self.choices.zone);
+                    }
+                    _ => {}
+                }
+            }
+            ("find", "input") => {
+                value.clone_into(&mut self.search.words);
+                self.find();
+                self.update();
+                // What was found is seen from the start, and not where the list was before.
+                let to = [val("index", self.selected().unwrap_or(0).to_string())];
+                self.page(|page| page.message("reveal", "list", &to));
+                return true;
+            }
+            ("language", "change") => {
+                let keyboard = std::mem::take(&mut self.choices.keyboard);
+                self.choices.follow(places::language_of(value));
+                // A keyboard that someone has chosen is the one that they have.
+                if layouts::current() != "us" {
+                    self.choices.keyboard = keyboard;
+                }
+            }
+            ("target", "change") => self.choices.target = value.parse().unwrap_or(usize::MAX),
+            ("encrypt", "change") => {
+                self.choices.is_encrypted = get(props, "checked") == Some("true");
+                // There are two more rows.
+                self.show();
+                return true;
+            }
+            ("logs-in", "change") => self.choices.logs_in = get(props, "checked") == Some("true"),
+            ("ask-install", "press") => {
+                let is_sure = Answer::of(props).button == "install";
+                self.page(|page| page.remove("alert", "ask-install"));
+                if is_sure {
+                    self.install();
+                }
+            }
+            ("ask-keyboard", "press") => {
+                let is_sure = Answer::of(props).button == "use";
+                self.page(|page| page.remove("alert", "ask-keyboard"));
+                if is_sure {
+                    work::remember(&self.choices.language);
+                    work::set_keyboard(&self.choices.keyboard, self.inputs.clone());
+                }
+            }
+            ("said", "press") => self.page(|page| page.remove("alert", "said")),
+            (_, "input") => self.typed(id, value),
+            (_, "submit") if self.problem().is_none() => self.next(),
+            (_, "press") => self.press(id),
+            _ => return false,
+        }
+        self.update();
+        true
+    }
+
+    fn typed(&mut self, id: &str, value: &str) {
+        let choices = &mut self.choices;
+        let field = match id {
+            "full-name" => &mut choices.full_name,
+            "user" => &mut choices.user,
+            "computer" => &mut choices.computer,
+            "password" => &mut choices.password,
+            "password-again" => &mut choices.password_again,
+            "encryption" => &mut choices.encryption,
+            "encryption-again" => &mut choices.encryption_again,
+            _ => return,
+        };
+        value.clone_into(field);
+        for name in ["user", "computer"] {
+            if id == name {
+                self.own.insert(name, !value.is_empty());
+            }
+        }
+        let is_own = |name| self.own.get(name).copied().unwrap_or(false);
+        let user = plan::user_for(&choices.full_name);
+        let mut follow = Vec::new();
+        if id == "full-name" && !is_own("user") {
+            choices.user = user.clone();
+            follow.push(("user", user.clone()));
+        }
+        if matches!(id, "full-name" | "user") && !is_own("computer") {
+            choices.computer = match choices.user.as_str() {
+                "" => String::new(),
+                user => format!("{}-computer", user.replace('_', "-")),
+            };
+            follow.push(("computer", choices.computer.clone()));
+        }
+        self.page(|page| {
+            for (id, value) in follow {
+                page.patch("text-field", id, &[val("value", value)]);
+            }
+        });
+    }
+
+    fn alert(&self, alert: Alert, id: &str) {
+        self.page(|page| alert.parent("w").put(id, page));
+    }
+
+    fn press(&mut self, id: &str) {
+        match id {
+            "back" => self.go(self.step.by(-1)),
+            "next" if self.problem().is_none() => self.next(),
+            "again" => self.go(Step::Disk),
+            "look" => {
+                self.look_for_disks();
+                self.show();
+            }
+            "restart" => work::restart(),
+            _ => {}
+        }
+    }
+
+    fn next(&mut self) {
+        let is_new = self.choices.keyboard != layouts::current();
+        if self.step == Step::Keyboard && is_new && live::is_live() {
+            let text = "The desktop starts again with this layout. Save your work in other apps first. \
+                        The installer then continues from here.";
+            let alert = Alert::new("Use this keyboard layout?").text(text);
+            self.alert(alert.button("use", "Use Layout").cancel(), "ask-keyboard");
+            return;
+        }
+        if self.step != Step::Summary {
+            self.go(self.step.by(1));
+            return;
+        }
+        let Some(target) = self.target() else { return };
+        let name = target.disk.name();
+        let alert = match target.place {
+            Place::Whole => Alert::new(&format!("Erase “{name}” and install {}?", live::system_name()))
+                .text("All files and systems on this disk will be deleted. You can’t undo this action.")
+                .danger("install", "Erase and Install"),
+            Place::Free(_) => Alert::new(&format!("Install {} on “{name}”?", live::system_name()))
+                .text("New partitions are made in the free space. What else is on the disk stays there.")
+                .button("install", "Install"),
+        };
+        self.alert(alert.with("only-people", "true").cancel(), "ask-install");
+    }
+
+    fn install(&mut self) {
+        let Some(target) = self.target() else { return };
+        let plan = self.choices.plan(target);
+        self.doing.clear();
+        self.percent = 0;
+        self.step = Step::Work;
+        work::install(&plan, self.inputs.clone());
+        self.show();
+        self.focus();
+    }
+
+    /// Something in the summary: what it is, and what was chosen
+    fn summary(&self) -> Vec<(&'static str, String)> {
+        let choices = &self.choices;
+        let layout = layouts::all().iter().find(|l| l.id == choices.keyboard);
+        let zone = places::zones().iter().find(|z| z.id == choices.zone);
+        let target = self.target();
+        let disk = target.map_or(String::new(), |t| draw::name_of(t, false));
+        let encryption = if choices.is_encrypted { "On" } else { "Off" };
+        let account = match choices.full_name.trim() {
+            "" => choices.user.clone(),
+            name => format!("{name} ({})", choices.user),
+        };
+        vec![
+            (
+                "Language",
+                places::language_of(&choices.language).name.to_owned(),
+            ),
+            (
+                "Keyboard",
+                layout.map_or(&choices.keyboard, |l| &l.name).clone(),
+            ),
+            ("Time zone", zone.map_or(&choices.zone, |z| &z.name).clone()),
+            ("Disk", disk),
+            ("Encryption", encryption.to_owned()),
+            ("Account", account),
+            ("Computer name", choices.computer.clone()),
+        ]
+    }
+
+    fn items(&self) -> Vec<byo_kit::page::Part> {
+        let selected = self.selected();
+        let range = self.search.range.clone();
+        let found = self.search.found.iter().enumerate();
+        let shown = found.skip(range.start).take(range.len());
+        let name = |i: usize| match self.step {
+            Step::Keyboard => layouts::all()[i].name.clone(),
+            _ => places::zones()[i].name.clone(),
+        };
+        shown
+            .map(|(at, i)| draw::item(at, &name(*i), lists::label(selected == Some(at))))
+            .collect()
+    }
+}
+
+/// Whether it can do anything here, and why not
+fn obstacle() -> Option<String> {
+    if !live_marker().exists() {
+        return Some(
+            "Start the computer from a disc or USB drive to install the system.".to_owned(),
+        );
+    }
+    flavor::find().err()
+}
+
+pub fn run(io: Io, _: Vec<String>) -> i32 {
+    let out = SharedOut::new(io.output);
+    let (sender, inputs) = mpsc::channel();
+    let mut app = App::new(out, sender.clone());
+    if let Some(why) = obstacle() {
+        app.error = why;
+        app.step = Step::Failed;
+        app.show();
+    }
+    std::thread::spawn(move || {
+        byo_kit::input::read_from(io.input, |commands| {
+            drop(sender.send(Input::Commands(commands)));
+        });
+        // Nobody is there any more, but what goes on has to end.
+        byo::pipes::exit(0);
+    });
+    while let Ok(input) = inputs.recv() {
+        if !app.handle(input) {
+            break;
+        }
+    }
+    0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::disks::{GIB, MIB, Part};
+
+    #[test]
+    fn steps_have_an_order() {
+        assert_eq!(Step::Welcome.by(1), Step::Keyboard);
+        assert_eq!(Step::Welcome.by(-1), Step::Welcome);
+        assert_eq!(Step::Summary.by(1), Step::Summary);
+        assert_eq!(Step::Account.by(-1), Step::Disk);
+    }
+
+    #[test]
+    fn where_it_can_go() {
+        let empty = Disk {
+            path: "/dev/a".into(),
+            size: 100 * GIB,
+            ..Disk::default()
+        };
+        let part = Part {
+            start: MIB,
+            size: 50 * GIB,
+            ..Part::default()
+        };
+        let half = Disk {
+            table: "gpt".into(),
+            parts: vec![part],
+            ..empty.clone()
+        };
+        let small = Disk {
+            size: GIB,
+            ..empty.clone()
+        };
+        let all = targets_of(&[empty, half, small]);
+        let whole: Vec<bool> = all.iter().map(|t| t.place == Place::Whole).collect();
+        assert_eq!(whole, [true, false, true]);
+    }
+
+    #[test]
+    fn what_is_missing() {
+        let mut choices = Choices::default();
+        assert_eq!(choices.problem(Step::Disk, false), Some(""));
+        assert_eq!(choices.problem(Step::Disk, true), None);
+        choices.is_encrypted = true;
+        assert!(choices.problem(Step::Disk, true).is_some());
+        choices.encryption = "a".into();
+        choices.encryption_again = "a".into();
+        assert_eq!(choices.problem(Step::Disk, true), None);
+
+        assert!(choices.problem(Step::Account, true).is_some());
+        choices.user = "ana".into();
+        choices.computer = "ana-computer".into();
+        choices.password = "b".into();
+        let why = choices.problem(Step::Account, true);
+        assert_eq!(why, Some("The passwords don’t match"));
+        choices.password_again = "b".into();
+        assert_eq!(choices.problem(Step::Account, true), None);
+    }
+
+    #[test]
+    fn plans_are_right() {
+        let mut choices = Choices {
+            full_name: " Ana Silva ".into(),
+            user: "ana".into(),
+            computer: "ana-computer".into(),
+            password: "b".into(),
+            encryption: "typed, but switched off again".into(),
+            ..Choices::default()
+        };
+        choices.follow(places::language_of("pt_PT"));
+        let target = Target {
+            disk: Disk::default(),
+            place: Place::Whole,
+        };
+        let plan = choices.plan(&target);
+        assert_eq!(plan.check(), Ok(()));
+        assert_eq!(
+            (plan.encryption.as_str(), plan.full_name.as_str()),
+            ("", "Ana Silva")
+        );
+        assert_eq!(plan.time_zone, "Europe/Lisbon");
+    }
+}

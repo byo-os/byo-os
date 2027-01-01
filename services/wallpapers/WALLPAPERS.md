@@ -7,15 +7,17 @@ source, in Settings > Desktop and Dock > Desktop. It is the only one that asks t
 
 | Source | Computers that are asked | What is sent |
 |---|---|---|
-| Wikimedia Commons | `commons.wikimedia.org`, and `upload.wikimedia.org` for the files | the topic or the day, and the size that a picture needs, which is that of the largest screen |
+| Wikimedia Commons | `commons.wikimedia.org`, and `upload.wikimedia.org` and `thumb.wikimedia.org` for the files | the topic or the day, and the size that a picture needs, which is that of the largest screen |
+| BYO/OS Collection | the same as for Wikimedia Commons, as the files are there | the numbers of some of the files in our list, and the size |
 | Art Institute of Chicago | `api.artic.edu`, and `www.artic.edu` for the files | the topic |
 | The Met | `collectionapi.metmuseum.org`, and `images.metmuseum.org` and `images2.metmuseum.org` for the files | the topic, and numbers of paintings |
 
 All of them also see the address of the computer on the network, as every server does, and `byo-wallpapers/<version>
 (https://github.com/byo-os/byo-os)`, as they want programs to say what they are. There is nothing about the person or the computer in it.
 
-- **Nothing is asked before someone has chosen a source.** That is what they agree with, and the setting says what it means. “Your Own Image”
+- **Nothing is asked before someone has chosen a source.** That is what they agree with, and the setting says what it means. “Your Choice”
   ends it, and deletes all pictures and lists.
+- Looking at what a source has (`?browse`) asks it, too. Settings has a button for that, and downloads nothing before it is pressed.
 - A server can only send us on to computers of its own family, such as `*.metmuseum.org`, over HTTPS.
 - Nothing is downloaded by itself while the screen is locked, while the computer runs on its battery, or while a `network` that is
   connected has the flag `metered`. `byo-hardware` has to know that. If it doesn't, such as on macOS, it doesn't count. “Next Picture”
@@ -36,9 +38,10 @@ Unsplash don't want apps that are about wallpapers, and those of Pixabay aren't 
 - One request at a time, and at least 1.5 seconds between two. At most 200 in a minute are allowed. There are about three for a new picture,
   and one if a list is there
 - `maxlag=5`: if it has too much to do, it says so, and we wait
-- After 429 and 503, `Retry-After` counts, and otherwise 10 minutes, and longer each time. Nobody can skip that, also not with “Next Picture”
+- After 429 with a `Retry-After` of up to 15 seconds, we wait that long and try again, eight times at most. Otherwise, after 429 and 503, `Retry-After` counts, and otherwise 10 minutes, and longer each time. Nobody can skip that, also not with “Next Picture”
 - A list has 50 pictures, and is kept for up to 14 days. The next 50 are only asked for once all were shown
-- Files are only asked for with addresses that the server has given to us, with a width of 1920 or 3840, which it has already
+- Files are only asked for with addresses that the server has given to us, with a width of 1920 or 3840, or 500 for small pictures, which it has
+  already. Between small ones there are at least 0.4 seconds
 
 **Art Institute of Chicago** ([documentation](https://api.artic.edu/docs/)): up to 60 requests per minute, the header `AIC-User-Agent`, one image at a
 time with a second between two, and at most 1686 pixels wide for works in the public domain.
@@ -55,6 +58,9 @@ time with a second between two, and at most 1686 pixels wide for works in the pu
 - Paintings can be smaller. They have a calm border with a bit of their colors (`fit=frame`), unless they have almost the shape of the screen.
 - The topics of Commons are [featured pictures](https://commons.wikimedia.org/wiki/Commons:Featured_pictures), the best ones there, in a category and all
   that are below it. The picture of the day is that of the date here. If it doesn't fit, it is the one of the day before.
+- The BYO/OS Collection is a list of files on Commons that we have chosen, in [`collection.txt`](src/collection.txt): a topic in brackets, and the number of a page
+  in each line, with its title so that people can read it. Some look like the famous wallpapers of other systems, but none is one of those. Who made them and the
+  license come from Commons each time. If a file isn’t there any more, it is left out.
 - None comes again before all others were shown.
 
 A file can have 40 MB and 60 million pixels at most, and has to be a JPEG or PNG by its content. It is read once with the same code as wallpapers and
@@ -79,7 +85,16 @@ settings of the desktop. `fit` is as in `byo_kit::wallpaper::Fit`. Paintings can
 |---|---|
 | `?next` | another picture, on one `screen` or on all. The answer comes once it is there, or with an `error` that can be shown |
 | `?hide` | never show this `picture` again, and get another one |
+| `?browse` | show what a `source` has for a `topic`: twelve `wallpaper-choice` objects, and twelve more with the flag `more`. Without anything, it ends, and they go away |
+| `?choose` | use this `picture` of those, until someone wants another one. `change` is `manual` then |
 | `?keep` | copy this `picture` to `Wallpapers` in the folder for pictures. Who made it goes into `Credits.txt` next to it |
+
+```
++wallpaper-choice commons-123 n=0 path=/home/ana/.cache/byo-os/wallpapers/small/… title="A lake" by=Ana license="CC BY-SA 4.0" url=…
+```
+
+Meanwhile, `wallpapers` has `browse-source`, `browse-topic` and `browse-topics`, `browse-state` (`loading`, `ok` or `trouble`, with a sentence in `browse-trouble`) and
+the flag `browse-more`. The credits of these have to be shown as well.
 
 Only programs with the [profile](../../system/orchestrator/FIREWALL.md) `wallpapers` can ask. All others can see the objects, but not make some.
 
@@ -91,7 +106,7 @@ In the domain `wallpapers`:
 
 | Key | Default | Meaning |
 |---|---|---|
-| `source` | `off` | `commons`, `artic` or `met` |
+| `source` | `off` | `collection`, `commons`, `artic` or `met` |
 | `topic` | | one of the source's `topics`, or else its first |
 | `change` | `day` | `hour`, `day` (at midnight), `week` or `manual` |
 | `dark` | `false` | in dark mode, there is another picture, which is dark. Up to three are downloaded for that, and if none is, the darkest one is used |

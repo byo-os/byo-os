@@ -1,0 +1,35 @@
+title = "Windows 11"
+builds-on = ["linux", "macos", "windows"]
+runs-on = ["windows"]
+target = "x86_64-pc-windows-gnu"
+bundle = "folder"
+# Next to the assets, where the host finds it
+icon = "share/byo-os/app.ico"
+programs = "processes"
+looks = ["native", "byo"]
+provides = ["own-files", "system-files", "web"]
+
+[lacks]
+network = "What needs it uses sockets that are only on Linux and macOS so far."
+other-programs = "What needs it only knows the programs of Linux and macOS so far."
+camera = "Cameras are only supported on Linux and macOS so far."
+microphone = "Recording is only supported on Linux and macOS so far."
+screen = "Only our own desktop gives pictures of the whole screen so far."
+clipboard = "Only our own desktop keeps what is copied in other programs."
+hardware = "What changes it only knows Linux and macOS so far."
+disks = "What changes them only knows Linux and macOS so far."
+other-devices = "The service for them is only for Linux and macOS so far."
+
+[host]
+package = "byo-host-winui"
+program = "byo-host-winui"
+
+[[requires]]
+name = "Rust for Windows"
+target = "x86_64-pc-windows-gnu"
+get = { any = "rustup target add x86_64-pc-windows-gnu" }
+
+[[requires]]
+name = "MinGW"
+program = "x86_64-w64-mingw32-gcc"
+get = { apt = "gcc-mingw-w64-x86-64", dnf = "mingw64-gcc", pacman = "mingw-w64-gcc", brew = "mingw-w64", any = "get MSYS2 from https://www.msys2.org, and install mingw-w64-x86_64-gcc with it" }

@@ -5,11 +5,10 @@
 //! changing a few numbers.
 
 use std::collections::HashMap;
-use std::ffi::OsStr;
 use std::ops::{AddAssign, SubAssign};
-use std::os::unix::ffi::OsStrExt as _;
 use std::path::{Path, PathBuf};
 
+use crate::facts;
 use crate::kinds::{COUNT, Kind};
 
 /// Which file or folder: its place in the list of all
@@ -200,7 +199,7 @@ impl Tree {
     pub fn name(&self, id: Id) -> &[u8] {
         if id == ROOT {
             let name = self.root.file_name();
-            return name.unwrap_or(self.root.as_os_str()).as_bytes();
+            return name.unwrap_or(self.root.as_os_str()).as_encoded_bytes();
         }
         let start = self.node(id).name as usize;
         let length = u16::from_le_bytes([self.names[start], self.names[start + 1]]);
@@ -221,7 +220,7 @@ impl Tree {
         }
         let mut path = self.root.clone();
         for name in names.iter().rev() {
-            path.push(OsStr::from_bytes(name));
+            path.push(facts::name(name));
         }
         path
     }
@@ -339,7 +338,9 @@ impl Tree {
     pub fn find(&self, path: &Path) -> Option<Id> {
         let rest = path.strip_prefix(&self.root).ok()?;
         let mut names = rest.components();
-        names.try_fold(ROOT, |at, name| self.child(at, name.as_os_str().as_bytes()))
+        names.try_fold(ROOT, |at, name| {
+            self.child(at, name.as_os_str().as_encoded_bytes())
+        })
     }
 
     // -- What changes -------------------------------------------------------------
@@ -615,7 +616,7 @@ impl Tree {
         let rest = path.strip_prefix(&self.root).ok()?.to_owned();
         let mut at = ROOT;
         for name in rest.components() {
-            let name = name.as_os_str().as_bytes();
+            let name = name.as_os_str().as_encoded_bytes();
             at = match self.child(at, name) {
                 Some(id) if self.is_folder(id) => id,
                 Some(_) => return None,

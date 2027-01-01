@@ -24,13 +24,13 @@ const USUAL_MONOSPACE: &str = "Consolas";
 static OWN_COLORS: Mutex<[COLORREF; 16]> = Mutex::new([COLORREF(0xff_ff_ff); 16]);
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Color {
+pub struct Color {
     title: String,
     value: COLORREF,
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Font {
+pub struct Font {
     title: String,
     /// As the app has said it
     family: String,

@@ -721,6 +721,26 @@ A `buffer` says what its numbers stand for with `color`, such as `bt2020-pq`. Wh
 floating-point numbers, where 1 is the white of everything else. Otherwise, all is converted to sRGB. New passes of the compositor must not cut off
 what is above 1. See [`system/compositor/COLOR.md`](system/compositor/COLOR.md).
 
+### Without a GPU, and e-ink
+
+`byo-compositor --software` draws everything without a GPU, with `libs/raster`, also by itself if there is none. `--software=plain` has no
+blur and reflections, `--software=direct` draws right into the picture of the screen without compositing, as desktops once did, and `--eink` is for
+paper with few colors, which can be a list of inks (`--eink=inks:black,white,orange`). `--colors=565`, `256`, `16` and so on are for old screens: with 256, a part of
+the palette follows what is shown. Photos, videos and plain areas each get another kind of dots. Reverse video is `backdrop-invert`
+for areas and `edges="inverted"` for lines. Letters of whole pixels are made from any font, also with a GPU if
+`text-smoothing` of `appearance` says so, and single ones can be drawn by hand, see
+[`TUNED.md`](https://github.com/byo-os/tuned-fonts/blob/main/tuned/TUNED.md). A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
+[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md). What draws and how many colors there are can change
+while it runs (`renderer` and `colors` in the domain `display`). Each `screen` says so, and classes such as `few-colors:`, `mono:` and `software:` follow. It can be built without the feature
+`gpu`, so types of Bevy's renderer come from `crate::gpu` there, and only what draws with a GPU may use it directly. How to keep components small is in
+[`MEMORY.md`](system/compositor/MEMORY.md).
+
+### Without another desktop
+
+`byo-compositor --kms` has the whole screen of a Linux console by itself, without winit, a GPU, cage or Wayland: screens on KMS or `/dev/fb0`, input from libinput or the
+kernel, and changing consoles. A screen has `mode` and `depth`, which can change while it runs. What draws only knows an `Output` (`software/output.rs`), which windows
+are, too. `kms-test/run.py` tries all of it in QEMU. See [`system/compositor/KMS.md`](system/compositor/KMS.md).
+
 ### Several screens
 
 Each is a `screen` object, and shows a part of one plane, whose 0 is the corner of the main one. What is at the top level is on the main one, unless it says `screen=<id>`.
@@ -892,6 +912,17 @@ someone has allowed it, and only while a `weather-viewer` shows it. The app is `
 of them, and another one every hour, day or week. They are `wallpaper` objects, with who made them, which has to be shown. See
 [`services/wallpapers/WALLPAPERS.md`](services/wallpapers/WALLPAPERS.md).
 
+They can also be looked at and chosen one by one (`?browse`, `?choose`). `collection` is our own selection of photos.
+
+### Wallpapers and screen savers that are drawn
+
+`libs/scenes` (`byo-scenes`) draws them in software, for any size. A wallpaper is `drawn:<id>` in the setting, which `byo_kit::wallpaper::of` (feature `scenes`)
+takes like a path. Never add pictures to the repository for that. Scenes for Blender are in `assets/wallpapers`. See [`SCENES.md`](libs/scenes/SCENES.md) and
+[`assets/wallpapers/WALLPAPERS.md`](assets/wallpapers/WALLPAPERS.md).
+
+`byo-screensaver` shows a saver, turns displays off and lets the computer sleep while nobody uses it. `byo-lock` shows the same picture while the screen is
+locked. `.start screensaver:all` starts it, and a `screensaver-view` is a small one. See [`SCREENSAVER.md`](services/screensaver/SCREENSAVER.md).
+
 ### Stocks
 
 `byo-stocks` shows prices of shares, funds, currencies and crypto. Each kind has a source in `sources/`, which is one file and can be
@@ -1061,6 +1092,17 @@ offer them with `byo_kit::component`. `byo-components` lists, installs and remov
 `installed-items` that they have. See
 [`services/COMPONENTS.md`](services/COMPONENTS.md).
 
+A distribution can come with them: `byo-components --packages apt` and `--download` say and get what there is, and our programs also look in `/usr/lib/byo`, with
+`list::all_folders()`. So never only look in the folder of the user.
+
+### The distribution, and its installer
+
+`distro/build.sh` makes packages and a disc for Ubuntu, and others, in a container, so it also works on a Mac. All names and logos are in `distro/brand.conf`. See
+[`distro/README.md`](distro/README.md). The disc starts a live system, where `byo_kit::live::is_live()` is true, see [`distro/LIVE.md`](distro/LIVE.md).
+`byo-installer` puts it on a disk, with `byo-install-system` as root, see [`apps/installer/INSTALLER.md`](apps/installer/INSTALLER.md). If a program needs
+another package of the system, add it to `services/components/list` if the program works without it, or else to `distro/ubuntu/desktop.list`. New programs also
+have to be in `system/boot/install.sh`.
+
 ### Passwords
 
 `byo-passwords` keeps them in encrypted files, which KeePass and its relatives can open, too, and asks for the password of
@@ -1070,7 +1112,8 @@ those itself. Only programs with the profile `passwords` get what is in them, wi
 ### Locking the screen, and logging in
 
 `byo-lock` makes a `lock`, which hides everything else and gets all input, and asks PAM. With `--greeter`, it is the login screen
-for greetd. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
+for greetd. A screen that is locked also opens with a PIN, a pattern, a fingerprint (fprintd), a security key (libfido2) or a face (`libs/faces`, which runs
+models with `rten`), if someone has set that up. Signals from the system bus have to be checked with `bus::is_from`, as anyone can forge them. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
 
 ### The browser
 

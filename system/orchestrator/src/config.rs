@@ -5,7 +5,7 @@
 use std::collections::BTreeMap;
 
 use serde::Deserialize;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::firewall::{Firewall, Profiles};
 use crate::permissions::App;
@@ -18,6 +18,19 @@ pub struct Config {
     #[serde(flatten)]
     pub firewall: Firewall,
     pub process: Vec<ProcessConfig>,
+}
+
+/// A file in a folder such as `/etc/byo-os/system.d`, which changes the configuration without being a copy of all of it
+#[derive(Debug, Deserialize)]
+struct Extra {
+    /// Names of processes that don't run
+    #[serde(default)]
+    remove: Vec<String>,
+    /// One with the name of another one takes its place, and others come after them.
+    #[serde(default)]
+    process: Vec<ProcessConfig>,
+    #[serde(flatten)]
+    firewall: Firewall,
 }
 
 /// Whether programs can attach themselves, see `attach.rs`, or the profiles that they have then
@@ -101,6 +114,37 @@ impl Config {
         Self::parse(&content)
     }
 
+    /// Load what is in these folders, too: `*.toml`, in the order of their names. If there are two of one name, only that in the last
+    /// folder counts, so an empty one turns another one off.
+    pub fn add_folders(&mut self, folders: &[PathBuf]) -> Result<(), ConfigError> {
+        let mut files = BTreeMap::new();
+        for entry in folders.iter().filter_map(|f| f.read_dir().ok()).flatten() {
+            let path = entry.map_err(ConfigError::Io)?.path();
+            if path.extension().is_some_and(|e| e == "toml") {
+                files.insert(path.file_name().map(ToOwned::to_owned), path);
+            }
+        }
+        for path in files.into_values() {
+            let content = std::fs::read_to_string(&path).map_err(ConfigError::Io)?;
+            let added = self.add(&content);
+            added.map_err(|e| ConfigError::In(path, Box::new(e)))?;
+        }
+        Ok(())
+    }
+
+    fn add(&mut self, content: &str) -> Result<(), ConfigError> {
+        let extra: Extra = toml::from_str(content).map_err(ConfigError::Toml)?;
+        self.process.retain(|p| !extra.remove.contains(&p.name));
+        for process in extra.process {
+            match self.process.iter_mut().find(|p| p.name == process.name) {
+                Some(there) => *there = process,
+                None => self.process.push(process),
+            }
+        }
+        self.firewall = std::mem::take(&mut self.firewall).with(extra.firewall);
+        self.check()
+    }
+
     /// Give these to the process that takes them. Without one, they come back.
     pub fn pass_arguments(&mut self, arguments: Vec<String>) -> Vec<String> {
         match self.process.iter_mut().find(|p| p.takes_arguments) {
@@ -113,9 +157,14 @@ impl Config {
     /// Parse config from a TOML string.
     pub fn parse(content: &str) -> Result<Self, ConfigError> {
         let config: Self = toml::from_str(content).map_err(ConfigError::Toml)?;
-        let firewall = Firewall::built_in().with(config.firewall.clone());
+        config.check()?;
+        Ok(config)
+    }
+
+    fn check(&self) -> Result<(), ConfigError> {
+        let firewall = Firewall::built_in().with(self.firewall.clone());
         firewall.check().map_err(ConfigError::Rule)?;
-        for process in &config.process {
+        for process in &self.process {
             let access = firewall.access(&process.name, &process.rules, &process.profile);
             access.map_err(|e| ConfigError::Rule(format!("{}: {e}", process.name)))?;
             if let Some(name) = &process.sandbox
@@ -125,19 +174,19 @@ impl Config {
                 return Err(ConfigError::Rule(why));
             }
         }
-        if let Some(profiles) = config.attach.profiles() {
+        if let Some(profiles) = self.attach.profiles() {
             let access = firewall.access("attached", &[], &profiles);
             access.map_err(ConfigError::Rule)?;
         }
         // These are objects of the orchestrator, as processes are by their names.
         let reserved = ["orchestrator", crate::session::SESSION];
-        match config
+        match self
             .process
             .iter()
             .find(|p| reserved.contains(&p.name.as_str()) || p.name.starts_with("attached-"))
         {
             Some(process) => Err(ConfigError::Reserved(process.name.clone())),
-            None => Ok(config),
+            None => Ok(()),
         }
     }
 }
@@ -147,6 +196,8 @@ pub enum ConfigError {
     Io(std::io::Error),
     Toml(toml::de::Error),
     Reserved(String),
+    /// What is wrong in another file
+    In(PathBuf, Box<ConfigError>),
     /// A mistake in what programs may do
     Rule(String),
 }
@@ -157,6 +208,7 @@ impl std::fmt::Display for ConfigError {
             ConfigError::Io(e) => write!(f, "config IO error: {e}"),
             ConfigError::Toml(e) => write!(f, "config parse error: {e}"),
             ConfigError::Rule(e) => write!(f, "{e}"),
+            ConfigError::In(path, e) => write!(f, "{}: {e}", path.display()),
             ConfigError::Reserved(name) => write!(f, "no process can be called '{name}'"),
         }
     }
@@ -252,6 +304,51 @@ mod tests {
         assert!(attach("'screen'").unwrap().attach.profiles().is_some());
         assert!(attach("'x'").is_err());
         Config::parse(include_str!("../../boot/system.toml")).unwrap();
+    }
+
+    #[test]
+    fn folders_with_more() {
+        let root = std::env::temp_dir().join(format!("byo-config-{}", std::process::id()));
+        let folders = ["a", "b"].map(|f| root.join(f));
+        folders
+            .iter()
+            .for_each(|f| std::fs::create_dir_all(f).unwrap());
+        let write = |folder: usize, name: &str, text: &str| {
+            std::fs::write(folders[folder].join(name), text).unwrap();
+        };
+        let base =
+            "[[process]]\nname = 'a'\ncommand = 'a'\n[[process]]\nname = 'b'\ncommand = 'b'\n";
+        let load = || {
+            let mut config = Config::parse(base).unwrap();
+            config.add_folders(&folders).map(|()| {
+                let all = config.process.iter();
+                let all: Vec<String> = all.map(|p| format!("{}={}", p.name, p.command)).collect();
+                all.join(" ")
+            })
+        };
+        assert_eq!(load().unwrap(), "a=a b=b");
+        write(
+            0,
+            "10-x.toml",
+            "remove = ['a']\n[[process]]\nname = 'c'\ncommand = 'c'",
+        );
+        write(
+            1,
+            "20-y.toml",
+            "[[process]]\nname = 'b'\ncommand = 'other'\nprofile = 'x'\n[profile.x]\nrules = ['deny all']",
+        );
+        write(1, "notes.txt", "[[");
+        assert_eq!(load().unwrap(), "b=other c=c");
+        // That of the last folder counts.
+        write(1, "10-x.toml", "");
+        assert_eq!(load().unwrap(), "a=a b=other");
+        write(
+            1,
+            "30-z.toml",
+            "[[process]]\nname = 'd'\ncommand = 'd'\nprofile = 'nobody-knows'",
+        );
+        assert!(load().unwrap_err().to_string().contains("30-z.toml"));
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     #[test]

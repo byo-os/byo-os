@@ -5,6 +5,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
 use crate::people::Person;
+use crate::ways::Way;
 use crate::{Mode, Screen};
 
 /// What everything else is in. The compositor shows nothing outside of it.
@@ -58,25 +59,20 @@ pub fn side(screen: &Screen, other: &byo::screens::Screen, page: &mut Page) {
         val("events", events),
     ];
     page.put_with(kind, &id, &props, |page| {
-        let image = screen.image.as_ref().filter(|_| !screen.is_dark);
-        let Some(image) = image else {
+        let area = (other.place.width, other.place.height);
+        if screen.is_dark {
+            return dark(screen, &format!("{id}-wall"), area, page);
+        }
+        let Some(image) = screen.image.as_ref() else {
             let class = "absolute left-0 top-0 w-full h-full bg-black";
             return page.view(&format!("{id}-wall"), class, |_| ());
         };
         // The picture has the proportions of the screen that it was made for.
-        let (width, height) = (other.place.width, other.place.height);
-        let (w, h) = covers(screen.proportions(), (width, height));
-        let numbers = [
-            ("left", (width - w) / 2.0),
-            ("top", (height - h) / 2.0),
-            ("width", w),
-            ("height", h),
-        ];
         let mut props = vec![
             val("class", "absolute pointer-events-none"),
             image.prop("background-image"),
         ];
-        props.extend(numbers.map(|(name, v)| val(name, format!("{v:.1}"))));
+        props.extend(place(screen.proportions(), area));
         page.put("view", &format!("{id}-wall"), &props);
         if is_phone {
             crate::phone::side(screen, &id, page);
@@ -86,6 +82,33 @@ pub fn side(screen: &Screen, other: &byo::screens::Screen, page: &mut Page) {
 
 pub fn side_id(key: &str) -> String {
     format!("side-{key}")
+}
+
+/// Nothing but black, or the screen saver if there is one
+fn dark(screen: &Screen, id: &str, area: (f64, f64), page: &mut Page) {
+    let class = "absolute left-0 top-0 w-full h-full bg-black cursor-none overflow-clip";
+    page.view(id, class, |page| {
+        if let Some((buffer, width, height)) = &screen.saver {
+            let mut props = vec![
+                val("class", "absolute pointer-events-none cursor-none"),
+                val("background-image", buffer.clone()),
+            ];
+            props.extend(place(width / height, area));
+            page.put("view", &format!("{id}-saver"), &props);
+        }
+    });
+}
+
+/// Where a picture is so that it fills an area, and how large
+fn place(proportions: f64, (width, height): (f64, f64)) -> [Prop; 4] {
+    let (w, h) = covers(proportions, (width, height));
+    [
+        ("left", (width - w) / 2.0),
+        ("top", (height - h) / 2.0),
+        ("width", w),
+        ("height", h),
+    ]
+    .map(|(name, v)| val(name, format!("{v:.1}")))
 }
 
 /// How large something with these proportions is if it fills all of an area
@@ -122,11 +145,7 @@ pub fn all(screen: &Screen) -> Vec<Part> {
     let n = screen.number;
     if screen.is_dark {
         return vec![Part::new("view", format!("dark-{n}"), |id, page| {
-            page.view(
-                id,
-                "absolute left-0 top-0 w-full h-full bg-black cursor-none",
-                |_| (),
-            );
+            dark(screen, id, screen.area, page);
         })];
     }
     if screen.is_phone() {
@@ -204,6 +223,11 @@ fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), p
             &person.name,
             &format!("text-lg font-semibold {ink}"),
         );
+        if screen.way == Way::Pattern && !screen.is_ready {
+            pattern(screen, page);
+            message(screen, MESSAGE, (ink, faint), page);
+            return other_ways(screen, page);
+        }
         page.view(
             "answer-row",
             "h-9 flex-row items-center justify-center",
@@ -218,10 +242,7 @@ fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), p
                     );
                     return;
                 }
-                let (hint, is_secret) = match &screen.ask {
-                    Some((text, is_secret)) => (text.trim().trim_end_matches(':'), *is_secret),
-                    None => ("Password", true),
-                };
+                let (hint, is_secret) = asked(screen);
                 let mut props = vec![
                     val("placeholder", hint),
                     val("events", "change"),
@@ -234,15 +255,66 @@ fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), p
                 page.put("text-field", &format!("answer-{}", screen.field), &props);
             },
         );
-        page.view(
-            "message-row",
-            "h-6 flex-row items-center justify-center",
-            |page| {
-                let (text, is_wrong) = &screen.message;
-                let class = if *is_wrong { ink } else { faint };
-                page.text("message", text, &format!("text-sm text-center {class}"));
-            },
-        );
+        message(screen, MESSAGE, (ink, faint), page);
+        other_ways(screen, page);
+    });
+}
+
+const MESSAGE: &str = "h-6 flex-row items-center justify-center";
+
+/// What the field is for, and whether nobody should see what is in it
+pub fn asked(screen: &Screen) -> (&str, bool) {
+    match &screen.ask {
+        _ if screen.way == Way::Pin => ("PIN", true),
+        Some((text, is_secret)) => (text.trim().trim_end_matches(':'), *is_secret),
+        None => ("Password", true),
+    }
+}
+
+/// What was wrong, or else what one can do besides typing
+pub fn message(screen: &Screen, class: &str, (ink, faint): (&str, &str), page: &mut Page) {
+    page.view("message-row", class, |page| {
+        let (text, color) = match &screen.message {
+            (text, _) if text.is_empty() => (screen.hint(), faint),
+            (text, true) => (&**text, ink),
+            (text, false) => (&**text, faint),
+        };
+        page.text("message", text, &format!("text-sm text-center {color}"));
+    });
+}
+
+pub fn pattern(screen: &Screen, page: &mut Page) {
+    let colors = match screen.is_bright {
+        true => ("bg-zinc-900/60", "bg-zinc-900"),
+        false => ("bg-white/60", "bg-white"),
+    };
+    let id = format!("pattern-{}", screen.number);
+    screen.pattern.draw(&id, colors, screen.is_busy, page);
+}
+
+/// Buttons for what else one can enter
+pub fn other_ways(screen: &Screen, page: &mut Page) {
+    if !matches!(screen.mode, Mode::Lock) || !screen.ways.has_others() || screen.is_ready {
+        return;
+    }
+    let all = [
+        (Way::Pin, "Use PIN"),
+        (Way::Pattern, "Use Pattern"),
+        (Way::Password, "Use Password"),
+        (Way::Face, "Use Face"),
+    ];
+    // There is always space for it, so that nothing jumps.
+    let class = "min-h-8 flex-row flex-wrap items-center justify-center gap-2";
+    page.view("ways", class, |page| {
+        for (way, label) in all {
+            let is_used = way == screen.way || way == Way::Face && screen.is_looking();
+            if is_used || way != Way::Password && !screen.allows(way) {
+                continue;
+            }
+            let mut props = vec![val("label", label), val("size", "sm")];
+            flag_if(&mut props, "disabled", screen.is_busy);
+            page.put("button", &format!("use-{}", way.name()), &props);
+        }
     });
 }
 
@@ -329,7 +401,8 @@ pub fn end(screen: &Screen, id: &str, class: &str, page: &mut Page) {
             page.put("select", "session", &props);
         }
         page.view("end-space", "flex-1", |_| ());
-        let has_field = screen.asks_who() || screen.person.is_some() && !screen.is_ready;
+        let has_field = screen.asks_who()
+            || screen.person.is_some() && !screen.is_ready && screen.way != Way::Pattern;
         if has_field && !screen.is_on_phone() {
             let label = match screen.wants_keys {
                 true => "Hide Keyboard",

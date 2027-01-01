@@ -7,9 +7,11 @@ mod check;
 mod common;
 mod data;
 mod doctor;
+mod icon;
 mod linked;
 mod packages;
 mod platforms;
+mod relocations;
 mod serve;
 mod session;
 #[cfg(test)]

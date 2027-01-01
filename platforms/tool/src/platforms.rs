@@ -33,6 +33,8 @@ pub struct Platform {
     #[serde(default)]
     pub env: BTreeMap<String, String>,
     pub bundle: Kind,
+    /// Where the icon of the app goes in what people get, as an `.ico` or `.icns`
+    pub icon: Option<String>,
     /// More for the `Info.plist` of an app bundle
     #[serde(default)]
     pub info: toml::Table,

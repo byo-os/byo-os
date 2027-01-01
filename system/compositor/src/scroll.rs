@@ -860,6 +860,7 @@ use byo::protocol::EventKind;
 /// ECS component that tracks the current overscroll visual offset for an entity.
 /// What is done with it depends on [`Ends`].
 #[derive(Component, Debug, Default)]
+#[component(storage = "SparseSet")]
 pub struct OverscrollState {
     pub offset_x: f32,
     pub offset_y: f32,

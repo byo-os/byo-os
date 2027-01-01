@@ -74,6 +74,8 @@ rules = [
   "allow ask     *?*",
   # A text on the lock screen, where people trust what they read
   "deny  ask     locker?note",
+  # What opens the lock screen. Only where people look for it, a question for their password is what they expect.
+  "deny  ask     locker?set-up,forget",
   # Only once someone has chosen the app
   "deny  ask     application?share",
   # Only `byo-background` has apps do something while nobody uses them.
@@ -110,8 +112,12 @@ rules = [
   "deny  make    hold,drag-watcher",
   "deny  ask     hold?*",
   # What is behind everything, also behind the field for the password while the screen is locked
-  "deny  make    wallpaper,wallpapers",
+  "deny  make    wallpaper,wallpapers,wallpaper-choice",
+  # What someone looks at
+  "deny  observe wallpaper-choice",
   "deny  ask     wallpapers?*",
+  # The lock screen shows what one is.
+  "deny  make    screensaver,screensavers",
   "deny  observe weather,weather-place",
   # Which projects someone has, and what is in their files, also in older versions
   "deny  make    versions,repository,version-viewer",
@@ -329,7 +335,7 @@ rules = [
 
 # Has another picture from the web shown, see services/wallpapers/WALLPAPERS.md
 [profile.wallpapers]
-rules = ["allow ask wallpapers?*"]
+rules = ["allow ask wallpapers?*", "allow observe wallpaper-choice"]
 
 # Shows the weather, and changes for which places
 [profile.weather]
@@ -423,6 +429,10 @@ rules = ["allow ask font-library?*"]
 # Locks the screen
 [profile.lock]
 rules = ["allow make lock", "allow ask seat?idle,active"]
+
+# Opens the sheets of `byo-lock` for a PIN, a fingerprint and so on, which ask for the password
+[profile.lock-settings]
+rules = ["allow ask locker?set-up,forget"]
 
 # Shows consoles of apps
 [profile.console]
@@ -915,7 +925,7 @@ profile = "remote"
 
 [[match]]
 process = "app-byo-preferences*"
-profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings", "shared-settings", "devices", "people", "shared-folders"]
+profile = ["permissions", "lock-settings", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings", "shared-settings", "devices", "people", "shared-folders"]
 
 # Widgets, by the names of their files. Each only gets what it shows.
 [[match]]

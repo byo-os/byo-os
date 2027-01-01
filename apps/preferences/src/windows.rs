@@ -11,8 +11,8 @@ use crate::parts::{
 };
 use crate::settings::Settings;
 
-const ACTIONS: &str =
-    "none=None\n-\nwindows=All windows\napp-windows=App windows\ndesktop=Show desktop";
+const ACTIONS: &str = "none=None\n-\nwindows=All windows\napp-windows=App windows\ndesktop=Show desktop\n-\n\
+     screensaver=Start screen saver\ndisplay-off=Turn display off";
 
 /// The corners at the top and bottom: their names, and what a mark there looks like
 const CORNERS: [[(&str, &str); 2]; 2] = [
