@@ -25,6 +25,8 @@ Some providers require an app password, which you create on their website.
 
 With a touchscreen, swipe a message to the left to archive or delete it, or to the right to mark it as read or unread. Pull the list down to get new mail.
 
+The number at the icon of Mail is how many messages in your inboxes are unread, also while the app is closed. To turn that off, open [Notifications](byo-settings:notifications) in Settings.
+
 ## Images in messages
 
 Mail doesn’t load images from the internet, as they can tell the sender that you have read the message. To load them for one message, press ⇧⌘I.

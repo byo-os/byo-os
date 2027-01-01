@@ -87,7 +87,7 @@ Websites without a manifest work, too. Everything on the same website belongs to
 How the pages of an app get what the engine doesn't have, and why that is safe, is in
 [`WEBVIEW.md`](../../services/webview/WEBVIEW.md#apps-from-websites). In short:
 
-- **Badges** (`navigator.setAppBadge`) are at the icon in the dock and taskbar while the app runs.
+- **Badges** (`navigator.setAppBadge`) are at the icon in the dock and taskbar, and stay there when the app is closed.
 - **Scripts know that they are in an app**, by `matchMedia("(display-mode: standalone)")` and `navigator.standalone`. Style sheets only do if the page fills the window.
 - **Files** that someone opens are read by `byo-web-app`, up to 32 MB, and the website gets a copy. So someone has to agree first,
   each time or once for the app. It doesn't hear where they are, and can't change them.
@@ -108,7 +108,7 @@ What doesn't work, as the engine has nothing for it, or doesn't tell us:
   one before the app is opened, nor know whether there is one. Nothing is fetched in advance.
 - `display-mode: standalone` in **style sheets**, so websites that hide something with that still show it. Only `window-controls-overlay` works there.
 - **Saving** a file that was opened with the app. It can only be read, so saving is a download.
-- **Badges** from a service worker, and while the app isn't open.
+- **Badges** from a service worker. So they don't change while the app isn't open.
 - `launch_handler`: what is opened always goes to the window that is there. Files with the `launch_type` `multiple-clients` do, too.
 - A form with `share_target` can be refused by the website itself, if its `form-action` policy doesn't have its own address.
 - `related_applications` and `getInstalledRelatedApps()`.

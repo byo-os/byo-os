@@ -61,6 +61,6 @@ cat >"$folder/configuration.nix" <<END
 }
 END
 
-nixos-install --root "$TARGET" --flake "$folder#$COMPUTER" --no-root-password \
-  --extra-experimental-features 'nix-command flakes'
+export NIX_CONFIG='extra-experimental-features = nix-command flakes'
+nixos-install --root "$TARGET" --flake "$folder#$COMPUTER" --no-root-password
 printf '%s\n' "$login" | nixos-enter --root "$TARGET" -- chpasswd

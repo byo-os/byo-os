@@ -14,6 +14,7 @@ use std::time::Duration;
 
 use byo::pipes::Io;
 use byo::{Command, Prop};
+use byo_kit::apps::Badge;
 use byo_kit::findable::{Findable, Item};
 use byo_kit::objects::local;
 use byo_kit::opening;
@@ -69,6 +70,8 @@ struct Calendars {
     /// Where that is kept
     kept: Option<PathBuf>,
     reminders: BTreeMap<u64, Reminder>,
+    /// How many are due, at the icon of the app
+    badge: Badge,
     next: u64,
     /// Undoing something in one app shouldn't change what is in another one.
     events: History,
@@ -266,6 +269,7 @@ impl Calendars {
             reminded_todos: now,
             kept: None,
             reminders: BTreeMap::new(),
+            badge: Badge::new("byo-reminders"),
             next: 0,
             events: History::default(),
             todos: History::default(),
@@ -878,7 +882,15 @@ impl Calendars {
             next = coming.chain(next).min();
         }
         self.reminded = now.clone();
+        let mut count = 0;
         for todo in self.store.todos().into_iter().filter(|t| !t.is_done) {
+            // Those for a whole day are due when it begins.
+            if let Some(due) = &todo.due {
+                match due <= now {
+                    true => count += 1,
+                    false => next = next.into_iter().chain([due.clone()]).min(),
+                }
+            }
             let is_due = |t: &Zoned| *t > self.reminded_todos && t <= now;
             let coming = todo.alarms.iter().filter(|t| *t > now).cloned();
             next = coming.chain(next).min();
@@ -887,6 +899,7 @@ impl Calendars {
                 is_new = true;
             }
         }
+        self.badge.tell(count, &self.out);
         self.reminded_todos = now.clone();
         if is_new {
             self.keep(now);
@@ -1015,7 +1028,7 @@ mod tests {
 
         let later = |minutes: i64| noon.checked_add(minutes.minutes()).unwrap();
         assert_eq!(calendars.tick(&later(59)), Some(later(60)));
-        assert_eq!(take(), "");
+        assert!(!take().contains("notification"));
         assert_eq!(calendars.tick(&later(60)), Some(later(60 + 24 * 60)));
         let out = take();
         assert!(out.contains("body=\"Today at 14:00\""), "{out}");
@@ -1101,7 +1114,7 @@ mod tests {
 
         let five = noon.checked_add(5.hours()).unwrap();
         assert_eq!(calendars.tick(&noon), Some(five.clone()));
-        assert_eq!(take(), "");
+        assert!(take().ends_with("+app-badge app-badge for=byo-reminders count=0\n\x1b\\"));
         calendars.tick(&five);
         let out = take();
         assert!(
@@ -1109,6 +1122,8 @@ mod tests {
             "{out}"
         );
         assert!(out.contains("Today at 17:00\\nReminders"), "{out}");
+        // It is at the icon from then on.
+        assert!(out.contains("for=byo-reminders count=1"), "{out}");
 
         // It comes back if this ends before someone has done anything about it.
         let (other, take_other) = test_out();
@@ -1122,6 +1137,8 @@ mod tests {
         let out = send(&mut calendars, &take, "!activate 0 complete-1");
         assert!(out.contains("-notification reminder-1"), "{out}");
         assert!(send(&mut calendars, &take, "?reminders 5 all").contains("count=0"));
+        calendars.tick(&five);
+        assert!(take().contains("for=byo-reminders count=0"));
         let out = send(
             &mut calendars,
             &take,

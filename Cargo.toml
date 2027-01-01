@@ -121,6 +121,7 @@ members = [
     "services/together",
     "services/remote/helper",
     "services/calendar",
+    "services/background",
     "services/weather",
     "services/speech",
     "services/dictation",

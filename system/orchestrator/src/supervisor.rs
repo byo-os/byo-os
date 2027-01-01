@@ -766,6 +766,7 @@ impl Supervisor {
             folder: program.folder,
             env: program.environment.into_iter().collect(),
             foreign: program.is_foreign,
+            is_background: program.is_background,
             has_console: true,
             sandbox: program.sandbox,
             app: Some(app),
@@ -1762,6 +1763,7 @@ mod tests {
             name: "app-x".into(),
             command: ["sh", "-c", script].map(str::to_owned).to_vec(),
             is_foreign: true,
+            is_background: false,
             ..Program::default()
         };
         supervisor.start_program(program, &mut router).unwrap();

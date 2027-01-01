@@ -21,6 +21,9 @@ pub const PATH: &str = "/JobViewServer";
 const VIEW: &str = "org.kde.JobViewV3";
 const LAUNCHER: &str = "com.canonical.Unity.LauncherEntry";
 
+/// For `byo-apps`
+const BADGE: &str = "app-badge";
+
 /// What jobs of KDE can do, as flags
 const KILL: i32 = 1;
 const SUSPEND: i32 = 2;
@@ -39,6 +42,16 @@ struct All {
     jobs: HashMap<u32, Job>,
     /// Those of whole programs, by sender and app
     entries: HashMap<(String, String), u32>,
+    counts: HashMap<(String, String), Count>,
+}
+
+/// How much is new in a program
+#[derive(Default)]
+struct Count {
+    /// Of its object
+    number: u32,
+    count: u64,
+    is_visible: bool,
 }
 
 #[derive(Clone)]
@@ -237,7 +250,14 @@ impl Jobs {
     /// A program is gone, and its jobs with it.
     fn forget(&self, sender: &str) {
         let gone: Vec<u32> = {
-            let all = self.all.lock().expect("nobody panics with it");
+            let mut all = self.all.lock().expect("nobody panics with it");
+            all.counts.retain(|(of, _), count| {
+                if of == sender {
+                    let id = format!("b{}", count.number);
+                    self.out.batch(|em| em.destroy(BADGE, &id));
+                }
+                of != sender
+            });
             let jobs = all.jobs.iter().filter(|(_, j)| j.sender == sender);
             jobs.map(|(n, _)| *n).collect()
         };
@@ -246,11 +266,38 @@ impl Jobs {
         }
     }
 
+    /// The number at the icon of a program, such as how much mail nobody has read. It is there while the program runs.
+    fn count(&self, key: &(String, String), map: &Map) {
+        if !map.contains_key("count") && !map.contains_key("count-visible") {
+            return;
+        }
+        let mut all = self.all.lock().expect("nobody panics with it");
+        let All { counts, last, .. } = &mut *all;
+        let count = counts.entry(key.clone()).or_insert_with(|| {
+            *last += 1;
+            Count {
+                number: *last,
+                ..Count::default()
+            }
+        });
+        if let Some(number) = map.get("count").and_then(number) {
+            count.count = number.max(0.0) as u64;
+        }
+        if let Some(is_visible) = is_true(map, "count-visible") {
+            count.is_visible = is_visible;
+        }
+        let shown = if count.is_visible { count.count } else { 0 };
+        let props = [val("for", &*key.1), val("count", shown.to_string())];
+        let id = format!("b{}", count.number);
+        self.out.batch(|em| em.upsert(BADGE, &id, &props));
+    }
+
     /// What a program says about all it does. It only mentions what has changed.
     fn entry(&self, sender: &str, app: &str, map: &Map) {
         let app = app.rsplit('/').next().unwrap_or(app);
         let app = clean(app.strip_suffix(".desktop").unwrap_or(app), 200);
         let key = (sender.to_owned(), app.clone());
+        self.count(&key, map);
         let old = {
             let all = self.all.lock().expect("nobody panics with it");
             all.entries.get(&key).copied()
@@ -399,6 +446,21 @@ mod tests {
         assert!(sent().contains("state=failed"));
         jobs.forget(":1.5");
         assert!(sent().contains("-task j1"));
+    }
+
+    #[test]
+    fn counts_at_icons() {
+        let (out, sent) = test_out();
+        let jobs = Jobs::new(out);
+        let app = "application://org.mozilla.Thunderbird.desktop";
+        jobs.entry(":1.7", app, &map(&[("count", 3i64.into())]));
+        assert!(sent().contains("+app-badge b1 for=org.mozilla.Thunderbird count=0"));
+        jobs.entry(":1.7", app, &map(&[("count-visible", true.into())]));
+        assert!(sent().contains("+app-badge b1 for=org.mozilla.Thunderbird count=3"));
+        jobs.entry(":1.7", app, &map(&[("progress", 0.5.into())]));
+        assert_eq!(sent(), "");
+        jobs.forget(":1.7");
+        assert!(sent().contains("-app-badge b1"));
     }
 
     #[test]
