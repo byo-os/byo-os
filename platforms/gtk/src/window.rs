@@ -294,7 +294,8 @@ fn menu_button(content: &Content) -> gtk::Button {
 
 fn tell_covered(window: NodeId, left: &gtk::Box, right: &gtk::Box) {
     let size = |buttons: &gtk::Box| {
-        let mut all = buttons.observe_children().into_iter().flatten();
+        let children = buttons.observe_children();
+        let mut all = children.into_iter().flatten();
         let is_empty = |child: glib::Object| {
             let controls = child.downcast::<gtk::WindowControls>();
             controls.is_ok_and(|controls| controls.is_empty())
