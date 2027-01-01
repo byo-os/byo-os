@@ -64,5 +64,7 @@ cat >"$folder/configuration.nix" <<END
 END
 
 export NIX_CONFIG='extra-experimental-features = nix-command flakes'
-nixos-install --root "$TARGET" --flake "$folder#$COMPUTER" --no-root-password
+# nixos-install would write it while the folder is already read, and then complain that it has changed.
+nix flake lock "path:$folder"
+nixos-install --root "$TARGET" --flake "path:$folder#$COMPUTER" --no-root-password --no-channel-copy
 printf '%s\n' "$login" | nixos-enter --root "$TARGET" -- chpasswd
