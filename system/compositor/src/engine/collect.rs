@@ -14,7 +14,7 @@ use bevy::text::{
     UnderlineColor,
 };
 use bevy::ui::widget::TextShadow;
-use bevy::ui::{ComputedStackIndex, InterpolationColorSpace, UiGlobalTransform};
+use bevy::ui::{ComputedStackIndex, InlineDirection, InterpolationColorSpace, UiGlobalTransform};
 use ttf_parser::Face;
 
 use super::menus::told;
@@ -461,7 +461,7 @@ impl Walk<'_, '_, '_> {
             radius.bottom_left,
         ];
         let id = entity.to_bits();
-        let look = self.look(entity, object, computed, scale);
+        let look = self.look(entity, object, computed, node.direction, scale);
         self.found.push(Element {
             id,
             name: object.and_then(|o| o.id.clone()),
@@ -508,6 +508,7 @@ impl Walk<'_, '_, '_> {
         entity: Entity,
         object: Option<&ByoNode>,
         computed: &ComputedNode,
+        direction: InlineDirection,
         scale: f32,
     ) -> Look {
         if let Ok(props) = self.parts.widgets.get(entity)
@@ -517,6 +518,9 @@ impl Walk<'_, '_, '_> {
             let focus = self.parts.focus.as_ref();
             let mut props = told(&props.0);
             let name = props.remove("widget").unwrap_or_default();
+            if direction == InlineDirection::Rtl {
+                props.insert("rtl".to_owned(), "true".to_owned());
+            }
             return Look::Widget(Arc::new(Widget {
                 name,
                 props,

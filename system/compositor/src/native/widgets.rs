@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use bevy::prelude::*;
-use bevy::ui::{ContentSize, Measure, MeasureArgs, NodeMeasure};
+use bevy::ui::{ContentSize, InlineDirection, Measure, MeasureArgs, NodeMeasure};
 use byo::Prop;
 use byo::props::FromProps;
 
@@ -182,8 +182,19 @@ pub struct Room(pub f32);
 /// PostUpdate system: leave that space.
 pub fn make_room(mut nodes: Query<(&Room, &mut Node), Or<(Changed<Room>, Changed<Node>)>>) {
     for (room, mut node) in &mut nodes {
-        if node.margin.left != Val::Px(room.0) {
-            node.margin.left = Val::Px(room.0);
+        let room = Val::Px(room.0);
+        // In languages from right to left, it begins at the right.
+        let is_rtl = node.direction == InlineDirection::Rtl;
+        let now = if is_rtl {
+            node.margin.right
+        } else {
+            node.margin.left
+        };
+        if now != room {
+            match is_rtl {
+                true => node.margin.right = room,
+                false => node.margin.left = room,
+            }
         }
     }
 }

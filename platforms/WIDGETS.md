@@ -27,6 +27,7 @@ The object also says what people have chosen in the system around the app, if th
 | `tooltip` | A hint while the pointer is on it |
 | `size` | `sm`, `lg` or `xl`. Without it, the usual one. A platform with fewer sizes takes the closest |
 | `disabled` | A flag. It takes no input |
+| `rtl` | A flag, from the engine. What is in it goes from right to left. Where it is has been turned around already |
 | `focusable`, `focus-group`, `events` | For the engine, as with a `view`. The events in the tables below come without being in `events` |
 
 - **Flags** are there without a value, or not there. Numbers are plain, such as `0.5`. A prop that isn't there has the meaning that the table says, or none. Ignore props that you don't know.

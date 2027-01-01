@@ -426,6 +426,31 @@ fn the_platform_has_something_before_others() {
     assert_eq!(host.find("a:row").rect, [x, 20.0, width, height]);
 }
 
+/// A platform turns around what is in its widgets by itself, but has to know when.
+#[test]
+fn widgets_from_right_to_left() {
+    let mut host = Host::new();
+    host.window(
+        "+view a:bar class=\"w-full h-10 flex-row px-4\" { \
+            +native a:one widget=button label=Ok +view a:row class=\"flex-1 h-6 flex-row\" }",
+    );
+    let is_rtl = |host: &Host| match &host.find("a:one").look {
+        Look::Widget(widget) => widget.props.contains_key("rtl"),
+        look => panic!("{look:?}"),
+    };
+    assert!(!is_rtl(&host));
+    host.send("@view a:bar class=\"dir-rtl w-full h-10 flex-row px-4\"");
+    assert!(is_rtl(&host));
+    // What the platform has before others is at the right, then.
+    let node = host.find("a:row").id;
+    let [x, y, width, height] = host.find("a:row").rect;
+    host.engine.input(Input::Room { node, start: 90.0 });
+    host.settle();
+    assert_eq!(host.find("a:row").rect, [x, y, width - 90.0, height]);
+    host.send("@view a:bar class=\"w-full h-10 flex-row px-4\"");
+    assert!(!is_rtl(&host));
+}
+
 #[test]
 fn windows_change() {
     let mut host = Host::new();
