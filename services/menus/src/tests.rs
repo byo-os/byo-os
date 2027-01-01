@@ -442,7 +442,10 @@ fn windows_of_the_platform_go_where_it_wants() {
     let out = t.send("+window-info w:1 window=p:main title=One app-id=org.x.Paint active");
     has(&out, "label=\"Quit Paint\" shortcut=Ctrl+Q");
     has(&out, "+menu-item window-min label=Minimize");
-    has(&out, "+menu-item window-full");
+    has(
+        &out,
+        "+menu-item window-full label=\"Full Screen\" type=checkbox shortcut=F11",
+    );
     for id in ["app-hide", "window-fill", "window-tile", "window-space"] {
         assert!(!out.contains(id), "{id} in {out}");
     }
