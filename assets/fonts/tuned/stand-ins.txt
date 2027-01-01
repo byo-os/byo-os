@@ -1,0 +1,16 @@
+# Fonts that are made of pixels, for Chinese, Japanese and Korean on screens with few colors, see TUNED.md:
+#
+#     language  sizes  the one it is drawn at  font
+#
+# The first ones that fit are those for the language of the font that someone has chosen, and then all others that have a character.
+# Later lines count more.
+
+zh-Hant  15-18  16  pixels/ByoPixelHan-16.otf
+zh-Hans  15-18  16  pixels/ByoPixelHan-16.otf
+ja       15-18  16  pixels/ByoPixelJP-16.otf
+ko       14-17  15  pixels/ByoPixelKR-15.otf
+ja       14     14  pixels/ByoPixelJP-14.otf
+zh-Hant  11-14  12  pixels/ByoPixelTC-12.otf
+ko       11-13  12  pixels/ByoPixelKR-12.otf
+ja       11-13  12  pixels/ByoPixelJP-12.otf
+zh-Hans  11-14  12  pixels/ByoPixelSC-12.otf

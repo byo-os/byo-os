@@ -103,11 +103,11 @@ without any, and what is different from what it is on stays so. With four grays 
   most of ours. Each stroke has as many pixels as it is wide, wherever it is, so none is lost or twice as wide as the others, also
   if it is slanted. Where strokes meet, there are neither holes nor lumps. Letters are a whole number of pixels wide, so that the space between
   them is even. Letters whose halves are alike, such as A and T, stay so,
-  if need be with a pixel less. Those that still aren't good can be drawn by hand, see [`TUNED.md`](../../assets/fonts/tuned/TUNED.md). All else is
+  if need be with a pixel less. Those that still aren't good can be drawn by hand, see [`TUNED.md`](../../assets/fonts/tuned/TUNED.md). Small Chinese,
+  Japanese and Korean text has letters from [fonts that are made of pixels](../../assets/fonts/tuned/TUNED.md#chinese-japanese-and-korean). All else is
   in `third_party/bevy_text/src/hard.rs`. Text can be a bit wider or
   narrower than on other screens because of that.
 - Symbols that are pale, as they are disabled, are every other pixel, as on the first screens with windows. With four grays, they are gray.
-
 - Shadows aren't soft, as they would only be dirt. Things that are above others have one of every other pixel at the right and below, 4 pixels wide for
   the window in front, and 2 for other windows, menus and so on. Bubbles, such as buttons in toolbars, have a line of one pixel, which is gray if there is a gray and the appearance is light, or else black, and a whole outline. That of one that can't be used is dotted. Ordinary buttons have none.
 

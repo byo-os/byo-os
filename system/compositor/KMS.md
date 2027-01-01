@@ -144,7 +144,7 @@ system/compositor/kms-test/run.py cirrus seatd # only these
 ```
 
 Each starts QEMU with a kernel of the distribution, our programs and busybox, and nothing else. It looks at pictures of the screen, types, moves the mouse, switches
-consoles, plugs in screens, and kills the compositor. Pictures and logs are in `target/kms-test`. It needs no KVM, but `qemu-system-x86`, `busybox-static`, `zstd` and `linux-image-generic` of
+consoles, plugs in screens, and kills the compositor. Pictures and logs are in `target/kms-test`. It needs no KVM, but `qemu-system-x86`, `busybox-static`, `cpio`, `zstd` and `linux-image-generic` of
 Debian or Ubuntu.
 
 ## Open

@@ -54,7 +54,7 @@ struct Hinter {
 }
 
 /// A letter whose pixels are all or nothing
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct HardGlyph {
     /// From where the letter begins
     pub left: i32,
@@ -265,6 +265,13 @@ impl Hinters {
         if let Some(letter) = hinter.letters.glyphs.get(&glyph) {
             return Some(letter.clone());
         }
+        if let Some(found) = &hinter.letters.stand_in {
+            let metrics = font.glyph_metrics(Size::new(size), LocationRef::new(&location));
+            let usual = metrics.advance_width(glyph.into()).unwrap_or(0.0).round();
+            if let Some(other) = found.glyph(glyph, usual) {
+                return Some(other);
+            }
+        }
         let drawn = hinter.draw(&font, size, &location, glyph)?;
         let base = hinter.letters.base(glyph);
         let with_base = base.and_then(|(base, tuned, mark)| {
@@ -365,7 +372,7 @@ impl Hinter {
     }
 }
 
-fn outline(
+pub(crate) fn outline(
     font: &FontRef,
     size: f32,
     location: &[NormalizedCoord],
@@ -382,7 +389,7 @@ fn outline(
     Some(path.0)
 }
 
-fn is_of_pixels(path: &[Command]) -> bool {
+pub(crate) fn is_of_pixels(path: &[Command]) -> bool {
     let is_whole = |v: &Vector| (v.x - v.x.round()).abs() < 0.02 && (v.y - v.y.round()).abs() < 0.02;
     path.iter().all(|c| match c {
         Command::MoveTo(p) | Command::LineTo(p) => is_whole(p),
@@ -392,7 +399,7 @@ fn is_of_pixels(path: &[Command]) -> bool {
 }
 
 /// A letter in pixels that are much smaller, `scale` of them for each
-struct Fine {
+pub(crate) struct Fine {
     mask: Vec<u8>,
     left: i32,
     top: i32,
@@ -401,7 +408,23 @@ struct Fine {
 }
 
 impl Fine {
-    fn new(path: &[Command], scale: i32) -> Self {
+    /// Halfway between its top and bottom
+    pub(crate) fn middle(&self) -> f32 {
+        self.top as f32 + self.height as f32 / 2.0
+    }
+
+    /// As it is, if the pixels aren't smaller
+    pub(crate) fn glyph(&self) -> HardGlyph {
+        HardGlyph {
+            left: self.left,
+            top: self.top,
+            width: self.width as u32,
+            height: self.height as u32,
+            pixels: self.mask.iter().map(|m| *m >= 128).collect(),
+        }
+    }
+
+    pub(crate) fn new(path: &[Command], scale: i32) -> Self {
         let large = |v: &Vector| Vector::new(v.x * scale as f32, v.y * scale as f32);
         let path: Vec<Command> = path
             .iter()

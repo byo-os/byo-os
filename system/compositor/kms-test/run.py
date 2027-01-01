@@ -5,7 +5,7 @@
     run.py cirrus fbdev-vga16   only these
     run.py --list
 
-It needs qemu-system-x86_64, busybox-static, and a kernel with its modules (Debian and Ubuntu: linux-image-generic).
+It needs qemu-system-x86_64, busybox-static, cpio, zstd, and a kernel with its modules (Debian and Ubuntu: linux-image-generic).
 Pictures and logs are in target/kms-test.
 """
 

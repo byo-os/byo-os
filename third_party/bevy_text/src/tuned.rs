@@ -14,9 +14,12 @@ use skrifa::string::StringId;
 use skrifa::{FontRef, MetadataProvider, Tag};
 
 use crate::hard::{HardGlyph, Hinters};
+use crate::stand_ins::{Found, StandIns};
 
 /// Larger files aren't read.
 const MAX_FILE: u64 = 4 << 20;
+/// Which fonts stand in for others
+const STAND_INS: &str = "stand-ins.txt";
 /// How many pixels a letter can have in each direction
 const MAX_SIDE: usize = 128;
 /// How many sizes of fonts are kept
@@ -53,6 +56,7 @@ const SIGNS: &str = "!\"#$%&'()*,.:;?@[]{}“”‘’„‚«»¿¡";
 pub struct Tuned {
     folders: Vec<PathBuf>,
     rules: Vec<Rule>,
+    stand_ins: StandIns,
     known: Mutex<Vec<(Key, Arc<Letters>)>>,
     hinters: Mutex<Hinters>,
 }
@@ -78,6 +82,8 @@ pub struct Letters {
     marks: HashMap<char, HardGlyph>,
     pairs: HashMap<(u16, u16), i32>,
     strokes: Option<Strokes>,
+    /// What is there instead of Chinese, Japanese and Korean
+    pub(crate) stand_in: Option<Found>,
     /// Those that may not touch others, and what they look like once that is known
     apart: Mutex<HashMap<u16, Option<Option<Arc<HardGlyph>>>>>,
 }
@@ -117,6 +123,7 @@ impl Tuned {
     /// What is in later folders counts more.
     pub fn new(folders: Vec<PathBuf>) -> Self {
         let mut rules = Vec::new();
+        let mut stand_ins = StandIns::default();
         for folder in &folders {
             // Those for one family count more than those for all.
             let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
@@ -132,10 +139,17 @@ impl Tuned {
                     None => {}
                 }
             }
+            let path = folder.join(STAND_INS);
+            if let Some(text) = read(&path)
+                && let Err(error) = stand_ins.add(&text, folder)
+            {
+                bevy_log::warn!("{}: {error}", path.display());
+            }
         }
         Self {
             folders,
             rules,
+            stand_ins,
             known: Mutex::default(),
             hinters: Mutex::default(),
         }
@@ -156,7 +170,7 @@ impl Tuned {
         }
         let location: Vec<_> = coords.iter().map(|c| NormalizedCoord::from_bits(*c)).collect();
         let stem = crate::hard::stem(font, size, &location, None).unwrap_or(size / 14.0);
-        let new = Arc::new(self.read(font, size, coords, stem).unwrap_or_default());
+        let new = Arc::new(self.read(font, id, size, coords, stem).unwrap_or_default());
         if known.len() >= KEPT {
             known.remove(0);
         }
@@ -169,7 +183,14 @@ impl Tuned {
         new
     }
 
-    fn read(&self, font: &FontRef, size: f32, coords: &[i16], stem: f32) -> Option<Letters> {
+    fn read(
+        &self,
+        font: &FontRef,
+        id: (u64, u32),
+        size: f32,
+        coords: &[i16],
+        stem: f32,
+    ) -> Option<Letters> {
         let location: Vec<_> = coords
             .iter()
             .map(|c| NormalizedCoord::from_bits(*c))
@@ -182,6 +203,7 @@ impl Tuned {
         };
         let mut letters = Letters {
             strokes: self.rules.iter().rfind(fits).map(|rule| rule.strokes),
+            stand_in: self.stand_ins.find(font, id, &family, weight, size, &location),
             ..Letters::default()
         };
         // Only whole sizes have files.
@@ -328,6 +350,14 @@ impl WholeAdvances for Tuned {
             let Some(id) = glyph(i) else {
                 continue;
             };
+            if let Some(found) = &letters.stand_in {
+                let usual = metrics.advance_width(id.into()).unwrap_or(0.0).round();
+                if let Some(wide) = found.advance(id, usual) {
+                    *advance += wide - usual;
+                    before = *advance;
+                    continue;
+                }
+            }
             let wider = letters.wider.get(&id).copied();
             let wider = wider.or_else(|| letters.wider.get(letters.bases.get(&id)?).copied());
             let pair = glyph(i + 1).and_then(|next| letters.pair(id, next));
@@ -367,7 +397,15 @@ pub fn mistakes(folder: &Path) -> Vec<String> {
         let mut add = |what: String| found.push(format!("{name}: {what}"));
         let text = || read(&path).ok_or("it can't be read, or is too large".to_owned());
         match kind {
+            _ if path.is_dir() => {}
             "md" => {}
+            "txt" if name == STAND_INS => {
+                let mut all = StandIns::default();
+                match text().and_then(|text| all.add(&text, folder)) {
+                    Ok(()) => all.mistakes().into_iter().for_each(&mut add),
+                    Err(error) => add(error),
+                }
+            }
             "strokes" | "txt" => {
                 if let Err(error) = text().and_then(|text| parse_rules(&text)) {
                     add(error);

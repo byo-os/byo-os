@@ -349,6 +349,43 @@ fn letters_of_whole_pixels_do_not_touch() {
     }
 }
 
+/// Chinese, Japanese and Korean get letters from a font that is made for the size, whatever theirs is.
+#[test]
+fn fonts_of_pixels_stand_in_for_others() {
+    use bevy::text::hard::{HardCx, HardGlyph};
+    use bevy::text::tuned::Tuned;
+    let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/tuned");
+    let tuned = std::sync::Arc::new(Tuned::new(vec![folder.into()]));
+    let mut ids = 0;
+    let mut glyph = |is_tuned: bool, font: &str, size: f32| -> HardGlyph {
+        let data = std::fs::read(format!("{folder}/pixels/ByoPixel{font}.otf")).unwrap();
+        let face = ttf_parser::Face::parse(&data, 0).unwrap();
+        let id = face.glyph_index('電').unwrap().0;
+        let mut cx = HardCx::default();
+        if is_tuned {
+            cx.tuned = tuned.clone();
+        }
+        ids += 1;
+        cx.glyph((&data, ids, 0), size, &[], id).unwrap()
+    };
+    // At 16 pixels, this one is right itself.
+    assert_eq!(glyph(true, "JP-16", 16.0), glyph(false, "JP-16", 16.0));
+    // It isn't at 12, and looks like one that is made for that.
+    let small = glyph(true, "JP-16", 12.0);
+    // Without what is empty around it
+    let pixels = |g: &HardGlyph| {
+        let all = (0..).zip(&g.pixels).filter(|(_, is_on)| **is_on);
+        let all: Vec<(u32, u32)> = all.map(|(i, _)| (i % g.width, i / g.width)).collect();
+        let left = all.iter().map(|at| at.0).min().unwrap();
+        let top = all.iter().map(|at| at.1).min().unwrap();
+        let all = all.into_iter().map(|(x, y)| (x - left, y - top));
+        all.collect::<Vec<_>>()
+    };
+    let right = ["JP-12", "SC-12", "TC-12"].map(|font| pixels(&glyph(false, font, 12.0)));
+    assert!(right.contains(&pixels(&small)));
+    assert_ne!(pixels(&small), pixels(&glyph(false, "JP-16", 12.0)));
+}
+
 #[test]
 fn letters_drawn_by_hand_are_right() {
     let ours = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/tuned");

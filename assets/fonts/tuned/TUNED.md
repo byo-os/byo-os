@@ -13,6 +13,7 @@ What people have in `~/.local/share/byo/tuned` counts more than what is here. Fi
 | `marks-1.yaff`, `marks-2.yaff` | Accents for all fonts with strokes of one or two pixels, up to a size of 17 |
 | `Inter-400-13.yaff` | Letters of a font with one weight and size in pixels |
 | `Inter-400-italic-13.yaff` | The same for the italic ones |
+| `stand-ins.txt` | Fonts that are made of pixels, for Chinese, Japanese and Korean |
 
 Names begin with the family without spaces, such as `SourceSerif4`, and narrow or wide ones have `Condensed` or `Expanded`
 behind that. Letters that are copied from a font and changed have the license of that font.
@@ -69,6 +70,25 @@ themselves, except in fonts where all are equally wide. Words have at least thre
 they are and what comes closer to them. So only draw `é` if it isn't good after `e` is. What is below letters, as in ç, always comes from the font.
 
 Ligatures and small capitals can't be changed, as they aren't characters.
+
+## Chinese, Japanese and Korean
+
+Many of these characters have more strokes than there are pixels at small sizes, so nothing readable can be made from outlines. People have drawn all of
+them long ago, for the systems of that time, and `stand-ins.txt` says for which sizes each of these fonts stands in for whatever font a text has:
+
+```
+# language  sizes  the one it is drawn at  font
+ja          11-13  12  pixels/ByoPixelJP-12.otf
+```
+
+The language is that of the font, from its name, such as Noto Sans CJK **JP**, or from what it says about itself, as many ideographs look different in each. Characters that this
+one doesn't have come from the others. Each is in the middle of the room that it has in the font, which only gets wider if it doesn't fit. Bold letters are a pixel
+wider, except where that would close the last one between two strokes. Above 18 pixels, letters are made from outlines as usual.
+
+`pixels/make.py` makes these fonts from Fusion Pixel, Galmuri, Shinonome and GNU Unifont, and says where to get those.
+
+Everything else, such as Cyrillic, Greek, Hebrew, Arabic, Thai and Devanagari, is made from outlines like Latin letters. That is as good as the fonts
+of pixels that there are for these, and keeps the way in which the letters of a font are joined.
 
 ## How to do that for a font
 
