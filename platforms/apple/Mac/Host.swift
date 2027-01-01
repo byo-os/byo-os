@@ -33,6 +33,7 @@ import AppKit
   private let keys = KeyWatch()
   private let menus = Menus()
   private lazy var contextMenus = ContextMenus(host: self)
+  private lazy var dialogs = Dialogs(host: self)
   private let shot = Shot()
   private var isPassword = false
   /// One of our windows has the keyboard.
@@ -139,6 +140,22 @@ import AppKit
     return pane.stage
   }
 
+  /// What a dialog is a sheet of, if it is about a window. That comes now if it isn't there yet.
+  func window(for dialog: DialogState) -> NSWindow? {
+    if dialog.has("modeless") { return nil }
+    var pane: Pane? = dialog.window.flatMap { panes[$0] }
+    if pane == nil && dialog.has("parent") {
+      pane = keyPane ?? order.compactMap { panes[$0] }.last { $0.isShown }
+    }
+    guard let found = pane else { return nil }
+    show(found.id)
+    if found.window.isMiniaturized { found.window.deminiaturize(nil) }
+    // A sheet that is there already is what people see.
+    var window: NSWindow = found.window
+    while let sheet = window.attachedSheet as? HostWindow { window = sheet }
+    return window
+  }
+
   /// The menus of the window with the keyboard. Those of a dialog are in the window that it is about.
   private func showBar() {
     var next: NodeID? = keyPane?.id
@@ -209,6 +226,7 @@ import AppKit
   }
 
   func close(_ id: NodeID) {
+    if let window = panes[id]?.window { dialogs.windowCloses(id, window) }
     if panes[id]?.window.isKeyWindow == true {
       // It doesn't say this itself any more.
       hasKeyboard = false
@@ -241,6 +259,7 @@ import AppKit
     }
     if !frame.keys.isEmpty { use(frame.keys) }
     take(frame.menus, gone: frame.menusGone)
+    dialogs.take(frame.dialogs, gone: frame.dialogsGone)
     guard let shot = shot, !frame.isEmpty, let first = order.first, let pane = panes[first],
       pane.isShown
     else { return }

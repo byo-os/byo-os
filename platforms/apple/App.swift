@@ -10,9 +10,10 @@ let widgetTypes: [String] = {
     "navigation-view", "source-list", "source-item", "text-frame",
   ]
   #if os(iOS)
-    types.append("tab-bar")
+    // Alerts of UIKit have no checkboxes.
+    types += ["tab-bar", "alert", "no-check"]
   #else
-    types += ["menu", "menu-bar", "app-menu"]
+    types += ["menu", "menu-bar", "app-menu", "alert", "file-dialog"]
   #endif
   return types
 }()

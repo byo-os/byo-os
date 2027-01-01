@@ -24,12 +24,16 @@ struct Frame: Decodable {
   /// Those that are new or different, each with all that is in it
   let menus: [MenuState]
   let menusGone: [NodeID]
+  /// The same for questions and dialogs for files
+  let dialogs: [DialogState]
+  let dialogsGone: [NodeID]
   let isMoving: Bool
 
   enum CodingKeys: String, CodingKey {
     case windows, closed, asked, changed, removed, images, fonts, unused, cursor, keys, typing
-    case menus
+    case menus, dialogs
     case menusGone = "menus_gone"
+    case dialogsGone = "dialogs_gone"
     case isDark = "is_dark"
     case isMoving = "is_moving"
   }
@@ -107,6 +111,51 @@ struct MenuEntry: Decodable, Equatable {
   func text(_ key: String) -> String { props[key] ?? "" }
   func has(_ key: String) -> Bool { props[key] != nil && props[key] != "false" }
   var isSeparator: Bool { text("type") == "separator" }
+}
+
+/// What has happened to an object, with props
+typealias DialogTeller = @MainActor (NodeID, String, [[String]]) -> Void
+
+/// A question, or a dialog for choosing files. See “Dialogs” in platforms/WIDGETS.md.
+struct DialogState: Decodable, Equatable {
+  let id: NodeID
+  /// What it is about
+  let window: NodeID?
+  /// `alert` or `files`
+  let kind: String
+  let props: [String: String]
+  /// The buttons of an alert
+  let items: [MenuEntry]
+
+  func text(_ key: String) -> String { props[key] ?? "" }
+  func has(_ key: String) -> Bool { props[key] != nil && props[key] != "false" }
+
+  /// There can be nothing in it yet.
+  var hasField: Bool { props["field"] != nil }
+  /// The button for Enter
+  var main: MenuEntry? { items.first { $0.has("default") } }
+  /// The button for Escape, which can be the same one
+  var wayOut: MenuEntry? { items.first { $0.has("cancel") } }
+
+  /// An alert with the same buttons and so on, which only say something else
+  func hasSameParts(as other: DialogState) -> Bool {
+    let flags: [String] = ["default", "cancel", "danger"]
+    func parts(_ one: DialogState) -> [[String]] {
+      one.items.map { (item: MenuEntry) -> [String] in
+        [String(item.id)] + flags.filter { item.has($0) }
+      }
+    }
+    return kind == other.kind && parts(self) == parts(other) && hasField == other.hasField
+      && text("purpose") == other.text("purpose") && has("check") == other.has("check")
+  }
+
+  /// What is said with a button that was pressed
+  static func answer(text: String?, isChecked: Bool) -> [[String]] {
+    var props: [[String]] = []
+    if let text = text { props.append(["text", text]) }
+    if isChecked { props.append(["checked", "true"]) }
+    return props
+  }
 }
 
 struct WindowState: Decodable {

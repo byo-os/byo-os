@@ -93,7 +93,10 @@ import AppKit
   }
 
   private func newTitle() -> Title {
-    Title { [weak self] (id: NodeID, event: String) in self?.tell(id, event) }
+    Title { [weak self] (id: NodeID, event: String) in
+      if event == "press", let keys = self?.keys(of: id), Menus.edit(keys) { return }
+      self?.tell(id, event)
+    }
   }
 
   private func tell(_ id: NodeID, _ event: String) {
@@ -309,6 +312,8 @@ import AppKit
   }
 
   @objc private func press(_ item: NSMenuItem) {
+    let isLarge: Bool = item.keyEquivalentModifierMask.contains(.shift)
+    if Menus.edit((isLarge ? "Shift+Meta+" : "Meta+") + item.keyEquivalent.uppercased()) { return }
     guard let stage = host?.keyPane?.stage, let code = item.representedObject as? String else {
       return
     }
@@ -319,6 +324,34 @@ import AppKit
     held.append(Key(key: hasShift ? letter.uppercased() : letter, code: code, text: nil))
     for key in held { stage.sendKey(key, isDown: true, isRepeated: false) }
     for key in held.reversed() { stage.sendKey(key, isDown: false, isRepeated: false) }
+  }
+
+  // Fields of AppKit
+
+  private static let edits: [String: String] = [
+    "Meta+Z": "undo:", "Shift+Meta+Z": "redo:", "Meta+X": "cut:", "Meta+C": "copy:",
+    "Meta+V": "paste:", "Meta+A": "selectAll:",
+  ]
+
+  /// Only AppKit knows what is in a field of one of its dialogs, so these must not go to the engine. Says whether such a dialog has
+  /// the keyboard, and the keys are some that it understands.
+  private static func edit(_ keys: String) -> Bool {
+    guard let window = NSApp.keyWindow, !(window is HostWindow), let name = edits[keys] else {
+      return false
+    }
+    NSApp.sendAction(NSSelectorFromString(name), to: nil, from: nil)
+    return true
+  }
+
+  /// Those that are shown at an item of ours
+  private func keys(of id: NodeID) -> String? { entry(id, in: drawn?.items ?? [])?.text("keys") }
+
+  private func entry(_ id: NodeID, in entries: [MenuEntry]) -> MenuEntry? {
+    for entry in entries {
+      if entry.id == id { return entry }
+      if let found = self.entry(id, in: entry.items) { return found }
+    }
+    return nil
   }
 
   // Keys
@@ -333,6 +366,8 @@ import AppKit
     let held: NSEvent.ModifierFlags = MenuKeys.held(event)
     let key: String = MenuKeys.key(event)
     let window: NSWindow? = NSApp.keyWindow
+    if held == .command && Menus.edit("Meta+" + key.uppercased()) { return true }
+    if held == [.command, .shift] && Menus.edit("Shift+Meta+" + key.uppercased()) { return true }
     if held == .command {
       switch key {
       case "q":

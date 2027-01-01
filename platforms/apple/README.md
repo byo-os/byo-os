@@ -85,7 +85,22 @@ On a Mac, `Mac/LiveMenu.swift` makes an `NSMenu` of what the engine says, and ch
   the system are hidden if the app has an item with the `role` `characters` or `dictate`.
 - **Keys** are only shown at items. They go to the engine first, and `Menus.use` does what those about the system mean, so nothing is done twice. Only ⌘Q chooses an item of ours, as the engine never gets that key. While a
   menu is open, it has all keys, and the engine hears of none.
+- **Edit** is about a field of AppKit, such as the name in a dialog for files, while one of those has the keyboard. `Menus.edit` has AppKit do it then, as the engine knows nothing of those fields.
 - **Other menus** (`Mac/ContextMenus.swift`) open in the next turn of the run loop, as `popUp` only comes back once they are closed, and the engine has to go on until then.
+
+## Dialogs
+
+None of them has a loop of its own, so the engine goes on. They open in the next turn of the run loop on a Mac.
+
+- **Alerts on a Mac** (`Mac/AlertSheet.swift`) are an `NSAlert`, as a sheet if they are about a window. `NSAlert` only has `runModal` for others, which waits, so we show its window ourselves. That is why the buttons
+  are ours: they close it, and say what was pressed. The default one is added first, then Cancel, then all others, and AppKit decides where they are. Escape is looked at before AppKit does, as a button only has one key, and Cancel
+  can be the default one, too.
+- **Files on a Mac** (`Mac/FilePanel.swift`) are an `NSOpenPanel` or `NSSavePanel`. Types of AppKit allow more than our filters, as Markdown is plain text as well, so each file is also compared with the names. With several
+  filters, there is a pop-up button for them. The ending is added to a name before AppKit asks whether to replace a file.
+- **Alerts on iOS** (`Phone/Dialogs.swift`) are a `UIAlertController`, one after the other, which `PhoneHost.arrange` has on top of all windows. It can't have a checkbox, so there is `no-check`. If a button is different, there is
+  another alert instead.
+
+The icon of an alert is that of the app on a Mac, as always there, and there is none on iOS.
 
 ## Toolbars, sidebars and tabs
 
@@ -118,6 +133,7 @@ If its text size, colors or contrast are others, all widgets are measured again 
 ## What is missing
 
 - **Menus of UIKit.** On iOS, menus are still drawn by us.
+- **Dialogs for files on iOS** are still drawn by us.
 - **Pictures in menus** that aren't names of symbols, such as `$img(3)`. They are left out. Before macOS 26, menus have no icons at all.
 - **Whether the system is dark**, and its accent color. `is_dark` only goes the other way.
 - **Opening a `select` with keys on iOS**, as SwiftUI can't open a menu. That only matters with a real keyboard.

@@ -71,6 +71,7 @@ import UIKit
   private var focused: NodeID?
   private var typing: Typing?
   private let shot = Shot()
+  private lazy var dialogs = Dialogs(host: self)
 
   func connect(_ window: UIWindow) {
     self.window = window
@@ -111,6 +112,7 @@ import UIKit
   }
 
   func close(_ id: NodeID) {
+    dialogs.windowCloses(id)
     panes[id] = nil
     order.removeAll { $0 == id }
   }
@@ -120,7 +122,9 @@ import UIKit
 
   func finish(_ frame: Frame) {
     if let isDark = frame.isDark { window?.overrideUserInterfaceStyle = isDark ? .dark : .light }
-    if !frame.windows.isEmpty || !frame.closed.isEmpty { arrange() }
+    dialogs.take(frame.dialogs, gone: frame.dialogsGone)
+    let hasDialogs: Bool = !frame.dialogs.isEmpty || !frame.dialogsGone.isEmpty
+    if !frame.windows.isEmpty || !frame.closed.isEmpty || hasDialogs { arrange() }
     for pane in panes.values where pane.isViewLoaded { pane.settle() }
     if let new = frame.typing {
       let isMove: Bool = new.isOn && new.isSameField(typing)
@@ -135,9 +139,12 @@ import UIKit
   }
 
   /// Bring one step closer to how it should be, and then the next one.
-  private func arrange() {
+  func arrange() {
     guard !isBusy, let window = window else { return }
-    let wanted: [Pane] = order.compactMap { panes[$0] }
+    var wanted: [UIViewController] = order.compactMap { panes[$0] }
+    // A question can come before any window.
+    if wanted.isEmpty, let root = window.rootViewController { wanted = [root] }
+    if let question = dialogs.front { wanted.append(question) }
     guard let first = wanted.first else { return }
     guard let root = window.rootViewController, root === first else {
       if let old = window.rootViewController, old.presentedViewController != nil {
@@ -155,13 +162,30 @@ import UIKit
       next += 1
     }
     let last: UIViewController = top
+    // Someone has just answered it. This comes again once it is gone.
+    if let old = last.presentedViewController as? UIAlertController, old.isBeingDismissed {
+      arrangeSoon()
+      return
+    }
     if last.presentedViewController != nil {
       step { (done: @escaping () -> Void) in last.dismiss(animated: true, completion: done) }
     } else if next < wanted.count {
-      let new: Pane = wanted[next]
+      let new: UIViewController = wanted[next]
+      if new is UIAlertController, last.viewIfLoaded?.window == nil {
+        // Nothing can be on top of what isn't on the screen yet.
+        arrangeSoon()
+        return
+      }
       step { (done: @escaping () -> Void) in last.present(new, animated: true, completion: done) }
     }
     tellFocus()
+  }
+
+  /// For what UIKit tells nobody about
+  private func arrangeSoon() {
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+      MainActor.assumeIsolated { self.arrange() }
+    }
   }
 
   private func step(_ run: (@escaping () -> Void) -> Void) {
@@ -173,7 +197,8 @@ import UIKit
   }
 
   private func tellFocus() {
-    let new: NodeID? = isActive ? order.last : nil
+    // While there is a question, the keyboard is for that.
+    let new: NodeID? = isActive && dialogs.front == nil ? order.last : nil
     if new != focused {
       if let old = focused, panes[old] != nil { session?.send(Input.focus(old, false)) }
       focused = new
