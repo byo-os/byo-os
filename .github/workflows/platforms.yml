@@ -149,6 +149,9 @@ jobs:
       - name: Start them
         run: |
           mkdir shots
+          screen() {
+            powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
+          }
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/$name.png"
@@ -157,7 +160,12 @@ jobs:
             for i in $(seq 60); do [ -s shots/$name.png ] && break; sleep 1; done
             # The whole screen also has the frame of the window.
             sleep 2
-            powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$name-screen.png')" || true
+            screen $name-screen
+            # A question, with the shortcut of its menu item
+            if [ "$page" = /dialogs ]; then
+              powershell -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.SendKeys]::SendWait('^o')" || true
+              sleep 3; screen $name-question
+            fi
             taskkill //F //IM byo-orchestrator.exe || true
             [ -s shots/$name.png ]
           done
