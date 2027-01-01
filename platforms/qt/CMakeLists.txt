@@ -40,7 +40,9 @@ add_executable(byo-qt
     src/widgets/progress.cpp
     src/widgets/select.cpp
     src/widgets/slider.cpp
+    src/widgets/source.cpp
     src/widgets/stepper.cpp
+    src/widgets/toolbar.cpp
     src/widgets/widget.cpp
 )
 target_compile_options(byo-qt PRIVATE -Wall -Wextra)

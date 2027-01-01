@@ -13,6 +13,7 @@
 #include <QNativeGestureEvent>
 #include <QPaintEvent>
 #include <QPainter>
+#include <QScreen>
 #include <QTouchEvent>
 #include <QToolTip>
 #include <QWheelEvent>
@@ -26,7 +27,9 @@ namespace {
 
 Qt::WindowFlags flagsOf(const WindowState &state, bool hasParent)
 {
-    Qt::WindowFlags flags = hasParent ? Qt::Dialog : Qt::Window;
+    // Desktops put dialogs in the middle of their parent, and leave them out of their lists of windows. Those that aren't modal
+    // are panels, which KDE also has as dialogs: windows for tools would go away with the focus there.
+    Qt::WindowFlags flags = hasParent || state.isModal ? Qt::Dialog : Qt::Window;
     // Content below the title bar isn't possible with Qt 6.4, so there is an ordinary one with `overlay`.
     if (state.decorations == QLatin1String("none"))
         flags |= Qt::FramelessWindowHint;
@@ -81,14 +84,20 @@ Window::Window(Host &host, const WindowState &state)
 void Window::apply(const WindowState &state, Window *parent)
 {
     const Qt::WindowFlags flags = flagsOf(state, parent);
-    // Both hide a window, so only do it if they have changed.
+    const Qt::WindowModality modality = state.isModal ? (parent ? Qt::WindowModal : Qt::ApplicationModal) : Qt::NonModal;
+    // All of these hide a window, so only do it if they have changed.
     if (parentWidget() != parent || !m_isShown)
         setParent(parent, flags);
-    else if ((windowFlags() ^ flags).testFlag(Qt::FramelessWindowHint))
+    else if ((windowFlags() ^ flags) & (Qt::WindowType_Mask | Qt::FramelessWindowHint))
         setWindowFlags(flags);
-    setWindowModality(state.isModal ? (parent ? Qt::WindowModal : Qt::ApplicationModal) : Qt::NonModal);
+    // It counts from the next time on that the window is shown.
+    if (modality != windowModality()) {
+        hide();
+        setWindowModality(modality);
+    }
     setWindowTitle(state.title);
 
+    const QRect before = geometry();
     const QSize size = whole(state.size);
     const bool isLarge = windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen);
     const QSize now = state.isNewSize && !isLarge ? size : this->size();
@@ -103,7 +112,9 @@ void Window::apply(const WindowState &state, Window *parent)
     }
     if (now != this->size())
         resize(now);
-    if (!m_isShown) {
+    if (m_isShown) {
+        stayInMiddle(before);
+    } else {
         m_isShown = true;
         // Without a window, it isn't known how many pixels it has.
         winId();
@@ -112,6 +123,23 @@ void Window::apply(const WindowState &state, Window *parent)
     }
     if (isHidden())
         show();
+}
+
+void Window::stayInMiddle(const QRect &before)
+{
+    // Desktops put a dialog in the middle of its parent when it appears. But how high it is can depend on what is in it, which is
+    // only known later.
+    if (!parentWidget() || m_isUsed || size() == before.size())
+        return;
+    QRect now = frameGeometry();
+    now.translate(before.center() - geometry().center());
+    // Its title has to stay on the screen.
+    if (const QScreen *screen = this->screen()) {
+        const QRect all = screen->availableGeometry();
+        now.moveLeft(std::max(std::min(now.left(), all.right() + 1 - now.width()), all.left()));
+        now.moveTop(std::max(std::min(now.top(), all.bottom() + 1 - now.height()), all.top()));
+    }
+    move(now.topLeft());
 }
 
 void Window::leaveParent()
@@ -210,7 +238,8 @@ void Window::closeEvent(QCloseEvent *event)
 Widget *Window::widgetAt(QPointF at) const
 {
     const auto found = m_host.tree().hit(m_id, at);
-    return found ? m_host.tree().widget(*found) : nullptr;
+    Widget *widget = found ? m_host.tree().widget(*found) : nullptr;
+    return widget && !widget->isBehind() ? widget : nullptr;
 }
 
 QPointF Window::inside(NodeId id, QPointF at) const
@@ -219,21 +248,27 @@ QPointF Window::inside(NodeId id, QPointF at) const
     return place ? place->toWindow.inverted().map(at) : at;
 }
 
-void Window::setHovered(NodeId id)
+void Window::setHovered(NodeId id, NodeId behind)
 {
-    if (m_hovered == id)
-        return;
-    if (Widget *old = m_host.tree().widget(m_hovered))
-        old->leave();
-    m_hovered = id;
+    const auto change = [this](NodeId &old, NodeId now) {
+        if (old == now)
+            return;
+        if (Widget *widget = m_host.tree().widget(old))
+            widget->leave();
+        old = now;
+    };
+    change(m_hovered, id);
+    change(m_behind, behind);
 }
 
 void Window::setHovered(QPointF at)
 {
     Widget *widget = widgetAt(at);
-    setHovered(widget ? widget->id() : NodeId(0));
-    if (widget)
-        widget->hover(inside(widget->id(), at));
+    Widget *behind = m_host.tree().behind(m_id, at);
+    setHovered(widget ? widget->id() : 0, behind ? behind->id() : 0);
+    for (Widget *each : {widget, behind})
+        if (each)
+            each->hover(inside(each->id(), at));
 }
 
 void Window::pointer(QPointF at)
@@ -272,7 +307,7 @@ void Window::mouseMoveEvent(QMouseEvent *event)
     }
     // While something of the engine is dragged, no widget is.
     if (m_buttons)
-        setHovered(NodeId(0));
+        setHovered(0, 0);
     else
         setHovered(at);
     pointer(at);
@@ -281,11 +316,12 @@ void Window::mouseMoveEvent(QMouseEvent *event)
 void Window::mousePressEvent(QMouseEvent *event)
 {
     const QPointF at = event->position();
+    m_isUsed = true;
     QToolTip::hideText();
     pointer(at);
     Widget *widget = m_buttons ? nullptr : widgetAt(at);
     if (widget && event->button() == Qt::LeftButton) {
-        setHovered(widget->id());
+        setHovered(at);
         m_pressed = widget->id();
         widget->press(inside(m_pressed, at));
         return;
@@ -306,6 +342,8 @@ void Window::mouseReleaseEvent(QMouseEvent *event)
     }
     pointer(at);
     button(event->button(), false);
+    if (!m_buttons)
+        setHovered(at);
 }
 
 void Window::leaveEvent(QEvent *)
@@ -313,7 +351,7 @@ void Window::leaveEvent(QEvent *)
     if (m_pressed != 0 || m_buttons)
         return;
     m_mouse.reset();
-    setHovered(NodeId(0));
+    setHovered(0, 0);
     m_host.input(m_id, "leave");
 }
 
@@ -355,6 +393,7 @@ void Window::key(QKeyEvent *event, bool isDown)
 
 void Window::keyPressEvent(QKeyEvent *event)
 {
+    m_isUsed = true;
     key(event, true);
 }
 
@@ -427,6 +466,7 @@ void Window::touch(QTouchEvent *event)
 {
     /// How far a finger can move and still press something
     constexpr double SLACK = 10;
+    m_isUsed = true;
     const bool isCancelled = event->type() == QEvent::TouchCancel;
     for (const QEventPoint &point : event->points()) {
         const int id = point.id();
@@ -504,6 +544,8 @@ bool Window::event(QEvent *event)
     case QEvent::ToolTip: {
         const auto *help = static_cast<QHelpEvent *>(event);
         const Widget *widget = widgetAt(help->pos());
+        if (!widget)
+            widget = m_host.tree().behind(m_id, help->pos());
         const QString hint = widget ? widget->tooltip() : QString();
         if (hint.isEmpty())
             QToolTip::hideText();
@@ -526,6 +568,10 @@ bool Window::event(QEvent *event)
         m_host.surroundingsChanged();
         break;
     case QEvent::StyleChange:
+        // Toolbars have another height then.
+        m_host.surroundingsChanged();
+        QWidget::update();
+        break;
     case QEvent::PaletteChange:
         QWidget::update();
         break;

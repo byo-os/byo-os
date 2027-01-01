@@ -42,12 +42,19 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 - **Colors**: our compositor mixes translucent colors as light, and `QPainter` mixes their numbers. Black that is translucent, such as in shadows, gets another alpha, with which it is the same. The edges of letters are corrected, too.
   Other translucent colors are a bit lighter or darker.
 - **Groups**: only what is translucent as a whole gets a picture of its own, and what is cut off at round corners while one of these corners is drawn.
+- **Toolbars and rows of sidebars** are only drawn behind what is in them (`isBehind`), where our layout has them. What someone does there goes to the engine, and the widget only knows whether the pointer is on it. How high toolbars are
+  is told to the themes with the colors, so what we draw in them fits, too. Each toolbar is below the title bar, also the one of a window with `decorations=overlay`.
+- **Names in toolbars** are next to the icons if people have chosen that in KDE, except for buttons in groups. If there is less space, only the icon is drawn.
+- **Dialogs**: a window with `parent` is a `Qt::Dialog`, which desktops put in the middle of that, and blocks it with `modal`. If it gets another size before someone has used it, its middle stays where it is. On Wayland, the desktop decides
+  about that.
 - **Dark or light** is what the engine says. If the colors of the platform fit, they are used as they are. Otherwise, there are those of Breeze, with the accent of the platform. Before Qt 6.8, title bars can't be told.
 
 ## What is missing
 
 - `switch`: Qt has none, so we draw it.
 - `variant=danger` looks like an ordinary button, and `from` of a slider and `size` do nothing, as no style has anything for these.
+- `tone` of a button in a toolbar does nothing, as no style has anything for it. With `solid`, it has a frame, and the toolbar has no background.
+- Lines between things in a toolbar are ours, as they aren't widgets.
 - `decorations=overlay` has an ordinary title bar above the content, as Qt 6.4 can't put anything below it. So nothing ever covers the content, and `Covered` isn't sent.
 - What an input method hasn't finished is `compose`, and shown by the text daemon. Its panel is at the `caret` of `typing`.
 - Keys go to the engine first. What nobody there wants comes back in `keys`, for the widget with the focus.

@@ -6,12 +6,21 @@
 
 #include <QAccessible>
 #include <QIcon>
+#include <QMargins>
 #include <QObject>
 #include <QPainter>
 #include <QStyle>
 #include <QStyleOption>
 
 #include <memory>
+
+/// Where something goes in a widget, as our layout has it
+struct Room {
+    /// In the coordinates of the widget
+    QRectF rect;
+    /// The app has nothing there, so the widget draws what belongs there.
+    bool isEmpty = true;
+};
 
 /// Whoever shows widgets
 class WidgetHost {
@@ -22,12 +31,16 @@ public:
     virtual void say(NodeId id, const QString &event, const Props &props, bool isPressed) = 0;
     /// The window with it, and where it is there
     virtual std::pair<QWidget *, QRectF> place(NodeId id) const = 0;
+    /// What is directly in it with this `slot`
+    virtual std::optional<Room> room(NodeId id, const QString &slot) const = 0;
 };
 
 /// How large something wants to be
 struct Wanted {
     QSize size;
     std::optional<int> minWidth;
+    /// What is around those that are in it
+    QMargins insets = {};
 };
 
 class Widget : public QObject {
@@ -38,14 +51,17 @@ public:
     static const char *const TYPES;
     Widget(NodeId id, WidgetHost *host);
     /// Null if there is none of that name. Without a `host`, it can only be measured.
-    static std::unique_ptr<Widget> make(const QString &name, NodeId id = 0, WidgetHost *host = nullptr);
+    static std::unique_ptr<Widget> make(const WidgetLook &look, NodeId id = 0, WidgetHost *host = nullptr);
+    /// Whether it can also be this, or another one is needed
+    bool canBe(const WidgetLook &look) const;
 
     /// What the daemon says counts, whatever was shown before.
     void set(const WidgetLook &look, const QSizeF &size);
-    const QString &name() const { return m_look.name; }
     NodeId id() const { return m_id; }
     void draw(QPainter &painter);
     virtual Wanted wanted() const = 0;
+    /// It is only drawn behind what is in it. It knows whether a pointer is on it, but all that is done there is for the engine.
+    virtual bool isBehind() const { return false; }
 
     // What a pointer or finger does, in the coordinates of the widget. All positions are taken, also those outside.
     void hover(QPointF at);
@@ -61,7 +77,7 @@ public:
     /// It needs the way that a finger goes, so that doesn't scroll.
     virtual bool isDragged() const { return false; }
 
-    QString tooltip() const { return text("tooltip"); }
+    virtual QString tooltip() const { return text("tooltip"); }
 
     // For screen readers
     virtual QAccessible::Role role() const = 0;
@@ -100,6 +116,10 @@ protected:
     virtual void cancelled() {}
     /// Something new was said.
     virtual void changed() {}
+    /// How large its icon is, if one has to see that because there are no words instead. Otherwise 0
+    virtual int iconNeeded() const { return 0; }
+    /// That of its `icon`. If the system has none, ours is in the widget, and this is an empty one.
+    QIcon icon() const;
     bool event(QEvent *event) override;
 
     QSize size() const { return m_size; }
@@ -114,6 +134,7 @@ protected:
     int down() const { return m_down; }
     void say(const QString &event, const Props &props, bool isPressed);
     std::pair<QWidget *, QRectF> place() const;
+    std::optional<Room> room(const char *slot) const;
 
     /// Fill in what all have. `like` is the class of Qt that it looks like. It is hovered and pressed if `part` is.
     void init(QStyleOption &option, const QRect &rect, const char *like, int part = 0) const;
@@ -128,6 +149,8 @@ private:
     WidgetHost *m_host;
     WidgetLook m_look;
     QSize m_size;
+    /// The icon that we have told the daemon about, as there is none
+    QString m_missing;
     int m_hovered = -1;
     int m_down = -1;
     /// The pointer is still on the part that was pressed.
@@ -147,7 +170,16 @@ struct Option {
 };
 std::vector<Option> optionsOf(const QString &lines);
 
+/// How large a button in a toolbar is that has only an icon
+QSize toolSize();
+/// How much space a toolbar has around what is in it
+int toolbarMargin();
+
 std::unique_ptr<Widget> makeButton(NodeId id, WidgetHost *host);
+std::unique_ptr<Widget> makeToolButton(NodeId id, WidgetHost *host);
+std::unique_ptr<Widget> makeToolBar(NodeId id, WidgetHost *host);
+std::unique_ptr<Widget> makeButtonGroup(NodeId id, WidgetHost *host);
+std::unique_ptr<Widget> makeSourceItem(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeCheckbox(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeRadioGroup(NodeId id, WidgetHost *host);
 std::unique_ptr<Widget> makeSegmented(NodeId id, WidgetHost *host);

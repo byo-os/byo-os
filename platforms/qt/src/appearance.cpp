@@ -1,5 +1,7 @@
 #include "appearance.h"
 
+#include "widgets/widget.h"
+
 #include <QApplication>
 #include <QFontDatabase>
 #include <QFontInfo>
@@ -7,6 +9,7 @@
 #include <QPalette>
 #include <QStyleHints>
 
+#include <algorithm>
 #include <optional>
 
 namespace {
@@ -49,6 +52,23 @@ QColor mixed(const QColor &back, const QColor &text, qreal part)
     return QColor(mix(back.red(), text.red()), mix(back.green(), text.green()), mix(back.blue(), text.blue()));
 }
 
+/// How much space the style wants for toolbars, within what themes can say
+void addSizes(QJsonObject &all)
+{
+    const auto put = [&all](const char *name, int size, int least, int most) {
+        all.insert(QLatin1String(name), QString::number(std::clamp(size, least, most)));
+    };
+    const QSize tool = toolSize();
+    const int around = toolbarMargin();
+    // All of them are like that, whatever an app has in them.
+    for (const char *name : {"toolbar-size", "toolbar-md-size", "toolbar-sm-size"})
+        put(name, tool.height() + 2 * around, 28, 72);
+    put("toolbar-padding", around, 0, 24);
+    put("tool-size", tool.height(), 18, 44);
+    put("tool-wide-size", tool.width(), 20, 56);
+    put("tool-padding", QApplication::style()->pixelMetric(QStyle::PM_ToolBarItemSpacing), 0, 16);
+}
+
 /// What we draw ourselves looks like the widgets with these.
 QJsonObject colorsOf(const QPalette &palette)
 {
@@ -75,11 +95,14 @@ QJsonObject colorsOf(const QPalette &palette)
     put("tooltip", of(QPalette::ToolTipBase));
     put("on-tooltip", of(QPalette::ToolTipText));
 
+    if (const QString icons = QIcon::themeName(); !icons.isEmpty() && icons != QLatin1String("hicolor"))
+        all.insert(QLatin1String("icon-theme"), icons);
     const QFontInfo font(QApplication::font());
     all.insert(QLatin1String("font"), font.family());
     all.insert(QLatin1String("font-size"), QString::number(font.pixelSize()));
     const QFontInfo fixed(QFontDatabase::systemFont(QFontDatabase::FixedFont));
     all.insert(QLatin1String("monospace-font"), fixed.family());
+    addSizes(all);
     return all;
 }
 

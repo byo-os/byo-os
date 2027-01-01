@@ -17,6 +17,7 @@ select-look = "menu"
 scroll-bars = "always"
 search-sign = "left"
 
+# The host says how large toolbars and what is in them are, as that depends on the style (`addSizes` in src/appearance.cpp).
 [palette]
 control-radius = 5
 check-radius = 3
@@ -176,6 +177,7 @@ list-selected = "bg-accent/30 ring-1 ring-accent"
 list-selected-inactive = "bg-fg/10"
 side-item = "rounded-item"
 side-item-selected = "bg-accent/30 ring-1 ring-accent"
+side-item-selected-inside = "inside-fg-on-accent"
 status-bar = "bg-surface border-t border-line"
 separator = "bg-line"
 tooltip = "rounded-control border border-line bg-raised"

@@ -11,7 +11,7 @@ struct Surroundings {
     bool isDark = false;
     /// Such as `#3daee9`
     QString accent;
-    /// Colors and fonts, by their names in themes
+    /// Colors, fonts and sizes, by their names in themes
     QJsonObject palette;
 
     bool operator==(const Surroundings &other) const

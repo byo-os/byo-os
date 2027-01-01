@@ -44,6 +44,10 @@ Engine::Engine(Callbacks callbacks, const QByteArray &types)
         measured->height = float(wanted.size.height());
         if (wanted.minWidth)
             measured->min_width = float(*wanted.minWidth);
+        measured->insets[0] = float(wanted.insets.top());
+        measured->insets[1] = float(wanted.insets.right());
+        measured->insets[2] = float(wanted.insets.bottom());
+        measured->insets[3] = float(wanted.insets.left());
     };
     options.types = types.constData();
     const QByteArray font = QFontDatabase::systemFont(QFontDatabase::GeneralFont).family().toUtf8();

@@ -127,7 +127,11 @@ public:
         switch (kind) {
         case QAccessible::Name: return m_option < 0 ? widget->spoken() : widget->optionName(m_option);
         case QAccessible::Value: return m_option < 0 ? widget->spokenValue() : QString();
-        case QAccessible::Description: return m_option < 0 ? widget->tooltip() : QString();
+        case QAccessible::Description: {
+            // Nobody wants to hear its name twice.
+            const QString hint = m_option < 0 ? widget->tooltip() : QString();
+            return hint == widget->spoken() ? QString() : hint;
+        }
         default: return {};
         }
     }
@@ -336,7 +340,12 @@ void tellAccess(Host &host, const std::vector<NodeId> &widgets, const std::vecto
         changed.checked = now.state.checked != before.state.checked;
         changed.checkStateMixed = now.state.checkStateMixed != before.state.checkStateMixed;
         changed.disabled = now.state.disabled != before.state.disabled;
-        if (!isNew && (changed.checked || changed.checkStateMixed || changed.disabled)) {
+        changed.selected = now.state.selected != before.state.selected;
+        changed.expanded = now.state.expanded != before.state.expanded;
+        changed.collapsed = now.state.collapsed != before.state.collapsed;
+        if (!isNew
+            && (changed.checked || changed.checkStateMixed || changed.disabled || changed.selected || changed.expanded
+                || changed.collapsed)) {
             QAccessibleStateChangeEvent event(accessOf(host, id), changed);
             QAccessible::updateAccessibility(&event);
         }

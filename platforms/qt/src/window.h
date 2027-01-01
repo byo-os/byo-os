@@ -54,6 +54,8 @@ private:
         QPointF start;
     };
 
+    /// Move a dialog that has another size than before, so that its middle stays where it was. Once someone uses it, it stays.
+    void stayInMiddle(const QRect &before);
     void sendSize();
     /// Whether it is minimized and so on
     void sendState();
@@ -65,8 +67,9 @@ private:
     void touch(QTouchEvent *event);
     void finger(int id, const char *phase, QPointF at);
     void setHovered(QPointF at);
-    void setHovered(NodeId id);
-    /// The widget at a point, if nothing is on top of it
+    /// `behind` is a widget that is only drawn behind what the pointer is on.
+    void setHovered(NodeId id, NodeId behind);
+    /// The widget at a point that gets what is done there, if nothing is on top of it
     Widget *widgetAt(QPointF at) const;
     /// A place in the window, in the coordinates of an element
     QPointF inside(NodeId id, QPointF at) const;
@@ -74,12 +77,16 @@ private:
     Host &m_host;
     NodeId m_id;
     bool m_isShown = false;
+    /// Someone has done something in it.
+    bool m_isUsed = false;
     /// What the engine knows
     QSize m_sentSize;
     double m_sentRatio = 0;
     Qt::WindowStates m_sentState;
     /// Widgets that the mouse is on, and that it was pressed on. 0 if there is none.
     NodeId m_hovered = 0, m_pressed = 0;
+    /// The one behind what the mouse is on, such as a row with a button in it
+    NodeId m_behind = 0;
     std::optional<QPointF> m_mouse;
     /// Those that the engine knows to be down
     Qt::MouseButtons m_buttons;

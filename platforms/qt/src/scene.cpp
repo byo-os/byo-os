@@ -217,6 +217,7 @@ Element Element::parse(const QJsonObject &json)
     e.id = ::id(json["id"]);
     e.hasName = json["name"].isString();
     e.parent = maybeId(json["parent"]);
+    e.slot = json["slot"].toString();
     e.children = list(json["children"], ::id);
     e.rect = ::rect(json["rect"]);
     e.rect.setSize(e.rect.size().expandedTo({0, 0}));

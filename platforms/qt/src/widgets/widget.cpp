@@ -11,13 +11,30 @@
 
 #include <cmath>
 
-const char *const Widget::TYPES = "window button checkbox radio-group segmented select slider stepper progress-bar";
+const char *const Widget::TYPES = "window button checkbox radio-group segmented select slider stepper progress-bar "
+                                  "toolbar button-group source-item";
 
-std::unique_ptr<Widget> Widget::make(const QString &name, NodeId id, WidgetHost *host)
+namespace {
+
+/// Buttons in toolbars have little in common with others, although they have the same name.
+QString kindOf(const WidgetLook &look)
+{
+    const QString inBar = look.props.value(QStringLiteral("toolbar"));
+    const bool isTool = look.name == QLatin1String("button") && !inBar.isNull() && inBar != QLatin1String("false");
+    return isTool ? QStringLiteral("tool-button") : look.name;
+}
+
+} // namespace
+
+std::unique_ptr<Widget> Widget::make(const WidgetLook &look, NodeId id, WidgetHost *host)
 {
     using Make = std::unique_ptr<Widget> (*)(NodeId, WidgetHost *);
     static const QHash<QString, Make> all{
         {QStringLiteral("button"), makeButton},
+        {QStringLiteral("tool-button"), makeToolButton},
+        {QStringLiteral("toolbar"), makeToolBar},
+        {QStringLiteral("button-group"), makeButtonGroup},
+        {QStringLiteral("source-item"), makeSourceItem},
         {QStringLiteral("checkbox"), makeCheckbox},
         {QStringLiteral("radio-group"), makeRadioGroup},
         {QStringLiteral("segmented"), makeSegmented},
@@ -26,14 +43,19 @@ std::unique_ptr<Widget> Widget::make(const QString &name, NodeId id, WidgetHost 
         {QStringLiteral("stepper"), makeStepper},
         {QStringLiteral("progress-bar"), makeProgressBar},
     };
-    const Make make = all.value(name, nullptr);
+    const Make make = all.value(kindOf(look), nullptr);
     if (!make) {
-        qWarning() << "There is no widget" << name;
+        qWarning() << "There is no widget" << look.name;
         return nullptr;
     }
     auto widget = make(id, host);
-    widget->m_look.name = name;
+    widget->m_look.name = look.name;
     return widget;
+}
+
+bool Widget::canBe(const WidgetLook &look) const
+{
+    return kindOf(m_look) == kindOf(look);
 }
 
 Widget::Widget(NodeId id, WidgetHost *host)
@@ -49,6 +71,23 @@ void Widget::set(const WidgetLook &look, const QSizeF &size)
     if (isDisabled() && isDown())
         cancel();
     changed();
+    const QString names = text("icon");
+    const int needed = m_host && !names.isEmpty() && !is("drawn-icon") ? iconNeeded() : 0;
+    if (needed <= 0 || !iconOf(names).isNull()) {
+        m_missing.clear();
+    } else if (m_missing != names) {
+        m_missing = names;
+        say(QStringLiteral("no-icon"), {{QStringLiteral("icon"), names}, {QStringLiteral("size"), QString::number(needed)}}, false);
+    }
+}
+
+QIcon Widget::icon() const
+{
+    if (!is("drawn-icon"))
+        return iconOf(text("icon"));
+    QPixmap empty(1, 1);
+    empty.fill(Qt::transparent);
+    return empty;
 }
 
 void Widget::draw(QPainter &painter)
@@ -173,6 +212,11 @@ std::pair<QWidget *, QRectF> Widget::place() const
     return m_host ? m_host->place(m_id) : std::pair<QWidget *, QRectF>();
 }
 
+std::optional<Room> Widget::room(const char *slot) const
+{
+    return m_host ? m_host->room(m_id, QLatin1String(slot)) : std::nullopt;
+}
+
 int Widget::heightAbove(const QString &start, const QString &end)
 {
     return start.isEmpty() && end.isEmpty() ? 0 : QFontMetrics(font("QLabel")).height() + 2;
@@ -266,6 +310,8 @@ QIcon iconOf(const QString &names)
             return icon;
         if (name == QLatin1String("fd:window-close"))
             return QApplication::style()->standardIcon(QStyle::SP_TitleBarCloseButton);
+        if (name == QLatin1String("fd:pan-end"))
+            return QApplication::style()->standardIcon(QStyle::SP_ToolBarHorizontalExtensionButton);
     }
     return {};
 }

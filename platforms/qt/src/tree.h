@@ -41,6 +41,10 @@ public:
     QRectF visible(NodeId id) const;
     /// What is at a point of a window
     std::optional<NodeId> hit(NodeId window, QPointF at) const;
+    /// The closest widget below a point that is only behind what is in it, or null
+    Widget *behind(NodeId window, QPointF at) const;
+    /// What is directly in a widget with this `slot`
+    std::optional<Room> room(NodeId id, const QString &slot) const;
     /// Those in a window that say something to screen readers, in their order
     std::vector<NodeId> readable(NodeId window) const;
     void forEachWidget(const std::function<void(Widget &)> &run) const;

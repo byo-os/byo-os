@@ -115,6 +115,8 @@ struct Element {
     NodeId id = 0;
     std::optional<NodeId> parent;
     std::vector<NodeId> children;
+    /// What it is in the widget that it is in, or nothing
+    QString slot;
     QRectF rect;
     /// Around its center
     std::optional<QTransform> transform;

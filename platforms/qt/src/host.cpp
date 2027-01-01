@@ -47,12 +47,13 @@ Host::Host()
             QMetaObject::invokeMethod(this, [this] { updateSoon(); }, Qt::QueuedConnection);
     };
     callbacks.measure = [](const WidgetLook &look) -> Measured {
-        const auto widget = Widget::make(look.name);
+        const auto widget = Widget::make(look);
         if (!widget)
             return {};
         widget->set(look, {});
         const Wanted wanted = widget->wanted();
-        return {QSizeF(wanted.size), wanted.minWidth ? std::optional<double>(*wanted.minWidth) : std::nullopt};
+        return {QSizeF(wanted.size), wanted.minWidth ? std::optional<double>(*wanted.minWidth) : std::nullopt,
+                QMarginsF(wanted.insets)};
     };
     m_engine = std::make_unique<Engine>(std::move(callbacks), Widget::TYPES);
     if (m_engine->isValid()) {

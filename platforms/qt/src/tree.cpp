@@ -49,8 +49,8 @@ QHash<NodeId, QRectF> Tree::apply(std::vector<Element> &&changed, const std::vec
         ids.push_back(now.id);
         Node &node = m_nodes[now.id];
         if (const auto *look = std::get_if<WidgetLook>(&now.look)) {
-            if (!node.widget || node.widget->name() != look->name)
-                node.widget = Widget::make(look->name, now.id, &host);
+            if (!node.widget || !node.widget->canBe(*look))
+                node.widget = Widget::make(*look, now.id, &host);
             if (node.widget)
                 node.widget->set(*look, now.rect.size());
         } else {
@@ -59,8 +59,13 @@ QHash<NodeId, QRectF> Tree::apply(std::vector<Element> &&changed, const std::vec
         node.extent = now.extent();
         node.element = std::move(now);
     }
-    for (const NodeId id : ids)
+    for (const NodeId id : ids) {
         addDirty(dirty, id, moved.contains(id));
+        // A widget draws something where this is.
+        const Element &e = m_nodes.at(id).element;
+        if (!e.slot.isEmpty() && e.parent && widget(*e.parent))
+            addDirty(dirty, *e.parent, false);
+    }
     return dirty;
 }
 
@@ -169,6 +174,30 @@ std::optional<NodeId> Tree::hit(const Node &node, QPointF at) const
     const bool isThere = e.hasName || !std::holds_alternative<std::monostate>(e.look);
     if (isThere && !e.isInert && e.box().contains(at))
         return e.id;
+    return {};
+}
+
+Widget *Tree::behind(NodeId window, QPointF at) const
+{
+    for (std::optional<NodeId> id = hit(window, at); id;) {
+        const Node *node = find(*id);
+        if (!node)
+            return nullptr;
+        if (node->widget && node->widget->isBehind())
+            return node->widget.get();
+        id = node->element.parent;
+    }
+    return nullptr;
+}
+
+std::optional<Room> Tree::room(NodeId id, const QString &slot) const
+{
+    const Node *node = find(id);
+    if (!node)
+        return {};
+    for (const NodeId each : node->element.children)
+        if (const Node *child = find(each); child && child->element.slot == slot)
+            return Room{child->element.rect, child->element.children.empty()};
     return {};
 }
 

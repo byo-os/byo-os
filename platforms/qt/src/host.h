@@ -44,6 +44,7 @@ public:
     void repaint(NodeId id) override;
     void say(NodeId id, const QString &event, const Props &props, bool isPressed) override;
     std::pair<QWidget *, QRectF> place(NodeId id) const override;
+    std::optional<Room> room(NodeId id, const QString &slot) const override { return m_tree.room(id, slot); }
 
 private:
     /// Update the engine soon, but not more often than the screen shows something new.

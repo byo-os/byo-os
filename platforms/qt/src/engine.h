@@ -3,6 +3,8 @@
 
 #include "scene.h"
 
+#include <QMarginsF>
+
 #include <functional>
 
 struct ByoEngine;
@@ -12,6 +14,8 @@ struct Measured {
     QSizeF size;
     /// It can be narrower, but not less than this.
     std::optional<double> minWidth;
+    /// What is around those that are in it
+    QMarginsF insets = {};
 };
 
 class Engine {
