@@ -593,14 +593,48 @@ impl Run<'_> {
         }));
     }
 
-    /// Tell the object itself, if it wants to know.
+    /// Tell the object itself, if it wants to know, and then what is around it, if that wants to know with `capture`.
+    /// Others around it never hear of it, as these events don't bubble.
     fn notify_target(&self, seat: &str, kind: EventKind, target: &str) {
-        let subscriptions = self
-            .entity(target)
-            .and_then(|e| self.world.get::<EventSubscriptions>(e));
-        if subscriptions.is_some_and(|s| s.get(&kind).is_some()) {
-            self.notify(seat, kind, target, &[target.to_owned()]);
+        let Some(entity) = self.entity(target) else {
+            return;
+        };
+        let wants = |e: &Entity| {
+            let subscriptions = self.world.get::<EventSubscriptions>(*e);
+            let subscription = subscriptions.and_then(|s| s.get(&kind));
+            subscription.is_some_and(|s| *e == entity || s.phase.includes_capture())
+        };
+        let ids = self.path(entity).filter(wants);
+        let mut ids: Vec<String> = ids.filter_map(|e| self.id(e).map(str::to_owned)).collect();
+        ids.reverse();
+        self.notify(seat, kind, target, &ids);
+    }
+
+    /// What `.focus` and `.blur` with `inside` are about: the first object in another one that the focus can go to, or the
+    /// one that has it. Buttons and so on don't count.
+    fn inside(&self, seat: &str, kind: &MessageKind, around: &str) -> Option<String> {
+        let around = self.entity(around)?;
+        if *kind != MessageKind::Focus {
+            let mut stack = self.seats.seats.get(seat)?.focus.iter().rev();
+            let is_inside = |f: &&Focus| {
+                let entity = self.entity(&f.target);
+                entity.is_some_and(|e| self.path(e).any(|p| p == around))
+            };
+            return stack.find(is_inside).map(|f| f.target.clone());
         }
+        let mut stack = vec![around];
+        while let Some(entity) = stack.pop() {
+            let can = matches!(self.focusable(entity), Focusable::Yes | Focusable::Tab);
+            if can && entity != around {
+                return self.id(entity).map(str::to_owned);
+            }
+            if let Some(node) = self.node(entity) {
+                let mut children = node.children.clone();
+                children.sort_by_key(|c| self.node(*c).map_or(0, |n| n.order));
+                stack.extend(children.into_iter().rev());
+            }
+        }
+        None
     }
 
     /// Take away the focus of a level and all that are above it.
@@ -1443,6 +1477,13 @@ impl Run<'_> {
 
         let Some(seat) = self.seat(prop(&props, "seat")) else {
             return;
+        };
+        let target = match has_flag(&props, "inside") {
+            true => match self.inside(&seat, &kind, &target) {
+                Some(found) => found,
+                None => return debug!("nothing in {target:?} for .{}", kind.as_str()),
+            },
+            false => target,
         };
         let stack = &self.state(&seat).focus;
         let level = stack.iter().position(|f| f.target == target);

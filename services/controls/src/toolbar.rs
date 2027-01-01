@@ -44,6 +44,9 @@ pub const GOES_BACK: &str = "goes-back";
 /// It is at one end of a toolbar, and isn't one of the things in it either.
 pub const AT_END: &str = "at-end";
 
+/// It stands for a field in a toolbar that there is no space for, and isn't one of the things in it either.
+pub const UNFOLDS: &str = "unfolds";
+
 /// A menu opens next to it, so it does what it does as soon as it is pressed. One can go on to an item then
 /// without lifting the finger.
 pub const OPENS_MENU: &str = "opens-menu";
@@ -525,7 +528,9 @@ pub fn spot(state: &ControlState) -> Spot<'_> {
         all.into_iter().find(|a| *a == at)
     });
     Spot {
-        is_in_bar: has(IN_BAR) || has(GROUP_IN_BAR) || has(GOES_BACK) || has(AT_END),
+        is_in_bar: [IN_BAR, GROUP_IN_BAR, GOES_BACK, AT_END, UNFOLDS]
+            .into_iter()
+            .any(has),
         is_in_group: has(GROUP_SIZE),
         at: at.filter(|_| has(GROUP_SIZE)),
         is_navigation: has(IS_NAVIGATION) || has(GOES_BACK),

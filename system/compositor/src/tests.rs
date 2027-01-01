@@ -2399,6 +2399,30 @@ fn pings_wait_for_the_update_to_end() {
     assert!(output().contains("!ack ping 1"));
 }
 
+/// What draws something around a field of others doesn't know its ID.
+#[test]
+fn focus_for_something_inside() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "@view a:root events=\"focus capture,blur capture\" .focus a:root inside",
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["focus a:one", "focus a:root"]);
+    // The field itself is what has it.
+    press(&mut app, "compositor:keyboard", "x", "x");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["textinput a:one x"]);
+    send(&mut app, ".blur a:root inside");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["blur a:one", "blur a:root"]);
+    // Without `capture`, it is only about the view itself.
+    send(&mut app, "@view a:root events=focus .focus a:two");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["focus a:two"]);
+}
+
 #[test]
 fn autofocus_can_be_for_certain_seats() {
     let (mut app, output) = app_with_output();

@@ -805,6 +805,10 @@ impl StdinHandler {
         let Some((list, target)) = self.sidebars.tab_of(name, owner, props) else {
             return Ok(false);
         };
+        // It is another page, also if someone was just searching.
+        let app = owner.0.split_once(':').map_or("", |(app, _)| app);
+        self.bars
+            .fold_all(&mut self.stdout, &mut self.daemon, app, props)?;
         match target {
             Target::Entry(index) => {
                 let list = list.to_owned();
@@ -890,6 +894,7 @@ impl StdinHandler {
                 "tab-look" => {
                     self.forms
                         .set_look(&mut self.stdout, "tabs", is("folder"))?;
+                    self.forms.set_wide_tabs(&mut self.stdout, is("wide"))?;
                     self.tabs.set_folders(&mut self.stdout, is("folder"))?;
                 }
                 "stepper-look" => {
