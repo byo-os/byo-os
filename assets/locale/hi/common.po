@@ -9,717 +9,717 @@ msgstr ""
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "File"
-msgstr ""
+msgstr "फ़ाइल"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Edit"
-msgstr ""
+msgstr "संपादन"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "View"
-msgstr ""
+msgstr "दृश्य"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "इंसर्ट"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "फ़ॉर्मैट"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "जाएँ"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr ""
+msgstr "विंडो"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "सहायता"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "टूल"
 
 msgid "OK"
-msgstr ""
+msgstr "ठीक"
 
 msgid "Cancel"
-msgstr ""
+msgstr "रद्द करें"
 
 msgid "Done"
-msgstr ""
+msgstr "हो गया"
 
 msgid "Save"
-msgstr ""
+msgstr "सेव करें"
 
 msgid "Save As…"
-msgstr ""
+msgstr "इस रूप में सेव करें…"
 
 msgid "Save…"
-msgstr ""
+msgstr "सेव करें…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "सेव न करें"
 
 msgid "Don't Save"
-msgstr ""
+msgstr "सेव न करें"
 
 msgid "Delete"
-msgstr ""
+msgstr "डिलीट करें"
 
 msgid "Delete…"
-msgstr ""
+msgstr "डिलीट करें…"
 
 msgid "Remove"
-msgstr ""
+msgstr "हटाएँ"
 
 msgid "Remove…"
-msgstr ""
+msgstr "हटाएँ…"
 
 msgid "Add"
-msgstr ""
+msgstr "जोड़ें"
 
 msgid "Add…"
-msgstr ""
+msgstr "जोड़ें…"
 
 msgid "Create"
-msgstr ""
+msgstr "बनाएँ"
 
 msgid "Continue"
-msgstr ""
+msgstr "जारी रखें"
 
 msgid "Skip"
-msgstr ""
+msgstr "छोड़ें"
 
 msgid "Try Again"
-msgstr ""
+msgstr "फिर से कोशिश करें"
 
 msgid "Allow"
-msgstr ""
+msgstr "अनुमति दें"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "अनुमति न दें"
 
 msgid "Don't Allow"
-msgstr ""
+msgstr "अनुमति न दें"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "एक बार अनुमति दें"
 
 msgid "More Info"
-msgstr ""
+msgstr "अधिक जानकारी"
 
 msgid "Restore Defaults"
-msgstr ""
+msgstr "डिफ़ॉल्ट रीस्टोर करें"
 
 msgid "Settings"
-msgstr ""
+msgstr "सेटिंग्ज़"
 
 msgid "Settings…"
-msgstr ""
+msgstr "सेटिंग्ज़…"
 
 msgid "Search"
-msgstr ""
+msgstr "खोजें"
 
 msgid "Print"
-msgstr ""
+msgstr "प्रिंट करें"
 
 msgid "Print…"
-msgstr ""
+msgstr "प्रिंट करें…"
 
 msgid "Share"
-msgstr ""
+msgstr "शेयर करें"
 
 msgid "Share…"
-msgstr ""
+msgstr "शेयर करें…"
 
 msgid "Undo"
-msgstr ""
+msgstr "पूर्ववत करें"
 
 msgid "Redo"
-msgstr ""
+msgstr "फिर से करें"
 
 msgid "Cut"
-msgstr ""
+msgstr "कट करें"
 
 msgid "Copy"
-msgstr ""
+msgstr "कॉपी करें"
 
 msgid "Paste"
-msgstr ""
+msgstr "पेस्ट करें"
 
 msgid "Select All"
-msgstr ""
+msgstr "सभी चुनें"
 
 msgid "Quit"
-msgstr ""
+msgstr "बंद करें"
 
 msgid "Find"
-msgstr ""
+msgstr "ढूँढें"
 
 msgid "Find…"
-msgstr ""
+msgstr "ढूँढें…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "अगला ढूँढें"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "पिछला ढूँढें"
 
 msgid "Replace"
-msgstr ""
+msgstr "बदलें"
 
 msgid "Replace…"
-msgstr ""
+msgstr "बदलें…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "सभी बदलें"
 
 #. The verb: a window or so
 msgid "Close"
-msgstr ""
+msgstr "बंद करें"
 
 msgid "Close Window"
-msgstr ""
+msgstr "विंडो बंद करें"
 
 #. The verb, such as on a button
 msgid "Open"
-msgstr ""
+msgstr "खोलें"
 
 msgid "Open…"
-msgstr ""
+msgstr "खोलें…"
 
 msgid "Open With"
-msgstr ""
+msgstr "इसके साथ खोलें"
 
 msgid "Open With…"
-msgstr ""
+msgstr "इसके साथ खोलें…"
 
 #. To the page before
 msgid "Back"
-msgstr ""
+msgstr "वापस"
 
 msgid "Forward"
-msgstr ""
+msgstr "आगे"
 
 msgid "Next"
-msgstr ""
+msgstr "आगे"
 
 msgid "Previous"
-msgstr ""
+msgstr "पिछला"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "संपादित करें"
 
 msgid "Edit…"
-msgstr ""
+msgstr "संपादित करें…"
 
 msgid "Rename"
-msgstr ""
+msgstr "नाम बदलें"
 
 msgid "Rename…"
-msgstr ""
+msgstr "नाम बदलें…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "डुप्लिकेट करें"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "नया"
 
 msgid "New Window"
-msgstr ""
+msgstr "नई विंडो"
 
 msgid "New Tab"
-msgstr ""
+msgstr "नया टैब"
 
 msgid "New Folder"
-msgstr ""
+msgstr "नया फ़ोल्डर"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "टैब बंद करें"
 
 msgid "Choose…"
-msgstr ""
+msgstr "चुनें…"
 
 msgid "Change…"
-msgstr ""
+msgstr "बदलें…"
 
 msgid "Apply"
-msgstr ""
+msgstr "लागू करें"
 
 msgid "Reset"
-msgstr ""
+msgstr "रीसेट करें"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "साफ़ करें"
 
 msgid "Refresh"
-msgstr ""
+msgstr "रीफ़्रेश करें"
 
 msgid "Reload"
-msgstr ""
+msgstr "रीलोड करें"
 
 msgid "Update"
-msgstr ""
+msgstr "अपडेट करें"
 
 msgid "Install"
-msgstr ""
+msgstr "इंस्टॉल करें"
 
 msgid "Install…"
-msgstr ""
+msgstr "इंस्टॉल करें…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "अनइंस्टॉल करें"
 
 msgid "Download"
-msgstr ""
+msgstr "डाउनलोड करें"
 
 msgid "Export…"
-msgstr ""
+msgstr "एक्सपोर्ट करें…"
 
 msgid "Import…"
-msgstr ""
+msgstr "इंपोर्ट करें…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "दिखाएँ"
 
 msgid "Hide"
-msgstr ""
+msgstr "छिपाएँ"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "“फ़ाइलें” ऐप में दिखाएँ"
 
 msgid "Show Info"
-msgstr ""
+msgstr "जानकारी दिखाएँ"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "रद्दी में डालें"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "ज़ूम इन करें"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "ज़ूम आउट करें"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "वास्तविक आकार"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "फ़िट होने तक ज़ूम करें"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "फ़ुल स्क्रीन में जाएँ"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "फ़ुल स्क्रीन से बाहर आएँ"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "टूलबार कस्टमाइज़ करें…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "साइडबार छिपाएँ"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "साइडबार दिखाएँ"
 
 msgid "Play"
-msgstr ""
+msgstr "चलाएँ"
 
 msgid "Pause"
-msgstr ""
+msgstr "पॉज़ करें"
 
 msgid "Resume"
-msgstr ""
+msgstr "फिर से शुरू करें"
 
 msgid "Stop"
-msgstr ""
+msgstr "रोकें"
 
 msgid "Mute"
-msgstr ""
+msgstr "म्यूट करें"
 
 msgid "Connect"
-msgstr ""
+msgstr "कनेक्ट करें"
 
 msgid "Connect…"
-msgstr ""
+msgstr "कनेक्ट करें…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "डिस्कनेक्ट करें"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "कनेक्ट हो रहा है…"
 
 msgid "Connected"
-msgstr ""
+msgstr "कनेक्टेड"
 
 msgid "Not connected"
-msgstr ""
+msgstr "कनेक्टेड नहीं"
 
 msgid "Loading…"
-msgstr ""
+msgstr "लोड हो रहा है…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "प्रतीक्षा हो रही है…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "खोज जारी है…"
 
 msgid "Paused"
-msgstr ""
+msgstr "पॉज़ किया गया"
 
 msgid "No Results"
-msgstr ""
+msgstr "कोई नतीजा नहीं"
 
 msgid "No results"
-msgstr ""
+msgstr "कोई नतीजा नहीं"
 
 msgid "Untitled"
-msgstr ""
+msgstr "बिना शीर्षक"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "कोई नहीं"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "सभी"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "अन्य"
 
 msgid "Unknown"
-msgstr ""
+msgstr "अज्ञात"
 
 msgid "Automatic"
-msgstr ""
+msgstr "स्वचालित"
 
 msgid "Default"
-msgstr ""
+msgstr "डिफ़ॉल्ट"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "कस्टम"
 
 msgid "Custom…"
-msgstr ""
+msgstr "कस्टम…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "चालू"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "बंद"
 
 msgid "Yes"
-msgstr ""
+msgstr "हाँ"
 
 msgid "No"
-msgstr ""
+msgstr "नहीं"
 
 msgid "Never"
-msgstr ""
+msgstr "कभी नहीं"
 
 msgid "Always"
-msgstr ""
+msgstr "हमेशा"
 
 msgid "Today"
-msgstr ""
+msgstr "आज"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "बीता कल"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "आने वाला कल"
 
 msgid "Name"
-msgstr ""
+msgstr "नाम"
 
 msgid "Title"
-msgstr ""
+msgstr "शीर्षक"
 
 msgid "Size"
-msgstr ""
+msgstr "आकार"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "प्रकार"
 
 msgid "Type"
-msgstr ""
+msgstr "प्रकार"
 
 msgid "Status"
-msgstr ""
+msgstr "स्थिति"
 
 msgid "Date"
-msgstr ""
+msgstr "तारीख़"
 
 msgid "Time"
-msgstr ""
+msgstr "समय"
 
 msgid "Description"
-msgstr ""
+msgstr "वर्णन"
 
 msgid "Details"
-msgstr ""
+msgstr "विवरण"
 
 msgid "Version"
-msgstr ""
+msgstr "संस्करण"
 
 msgid "Password"
-msgstr ""
+msgstr "पासवर्ड"
 
 msgid "Username"
-msgstr ""
+msgstr "यूज़र नाम"
 
 msgid "Email"
-msgstr ""
+msgstr "ईमेल"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "पता"
 
 msgid "Folder"
-msgstr ""
+msgstr "फ़ोल्डर"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "फ़ाइल"
 
 msgid "Files"
-msgstr ""
+msgstr "फ़ाइलें"
 
 msgid "Device"
-msgstr ""
+msgstr "डिवाइस"
 
 msgid "Devices"
-msgstr ""
+msgstr "डिवाइस"
 
 msgid "Computer"
-msgstr ""
+msgstr "कंप्यूटर"
 
 msgid "Phone"
-msgstr ""
+msgstr "फ़ोन"
 
 msgid "Color"
-msgstr ""
+msgstr "रंग"
 
 msgid "Font"
-msgstr ""
+msgstr "फ़ॉन्ट"
 
 msgid "Language"
-msgstr ""
+msgstr "भाषा"
 
 msgid "Region"
-msgstr ""
+msgstr "क्षेत्र"
 
 msgid "General"
-msgstr ""
+msgstr "सामान्य"
 
 msgid "Appearance"
-msgstr ""
+msgstr "अपीयरेंस"
 
 msgid "Advanced"
-msgstr ""
+msgstr "ऐडवांस"
 
 msgid "Privacy"
-msgstr ""
+msgstr "गोपनीयता"
 
 msgid "Notifications"
-msgstr ""
+msgstr "सूचनाएँ"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "कीबोर्ड"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "डिस्प्ले"
 
 msgid "Sound"
-msgstr ""
+msgstr "ध्वनि"
 
 msgid "Network"
-msgstr ""
+msgstr "नेटवर्क"
 
 msgid "Battery"
-msgstr ""
+msgstr "बैटरी"
 
 msgid "Storage"
-msgstr ""
+msgstr "स्टोरेज"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "मेमोरी"
 
 msgid "Help"
-msgstr ""
+msgstr "सहायता"
 
 msgid "Learn More"
-msgstr ""
+msgstr "और जानें"
 
 msgid "Get Started"
-msgstr ""
+msgstr "शुरू करें"
 
 msgid "Sign In"
-msgstr ""
+msgstr "साइन इन करें"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "साइन इन करें…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "साइन आउट करें"
 
 msgid "Turn On"
-msgstr ""
+msgstr "चालू करें"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "बंद करें"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "बाएँ"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "दाएँ"
 
 msgid "Center"
-msgstr ""
+msgstr "बीच में"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "ऊपर"
 
 msgid "Bottom"
-msgstr ""
+msgstr "नीचे"
 
 msgid "Small"
-msgstr ""
+msgstr "छोटा"
 
 msgid "Medium"
-msgstr ""
+msgstr "मध्यम"
 
 msgid "Large"
-msgstr ""
+msgstr "बड़ा"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "हल्का"
 
 msgid "Dark"
-msgstr ""
+msgstr "गहरा"
 
 msgid "Desktop"
-msgstr ""
+msgstr "डेस्कटॉप"
 
 msgid "Downloads"
-msgstr ""
+msgstr "डाउनलोड"
 
 msgid "Documents"
-msgstr ""
+msgstr "दस्तावेज़"
 
 msgid "Pictures"
-msgstr ""
+msgstr "तस्वीरें"
 
 msgid "Music"
-msgstr ""
+msgstr "संगीत"
 
 msgid "Videos"
-msgstr ""
+msgstr "वीडियो"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "रद्दी"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "क्विक लुक"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "भेजें"
 
 msgid "Send…"
-msgstr ""
+msgstr "भेजें…"
 
 msgid "Receive"
-msgstr ""
+msgstr "प्राप्त करें"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "हालिया"
 
 msgid "Favorites"
-msgstr ""
+msgstr "पसंदीदा"
 
 msgid "Sort By"
-msgstr ""
+msgstr "इससे क्रमबद्ध करें"
 
 msgid "View As"
-msgstr ""
+msgstr "इस रूप में देखें"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "सूची"
 
 msgid "Grid"
-msgstr ""
+msgstr "ग्रिड"
 
 msgid "Error"
-msgstr ""
+msgstr "त्रुटि"
 
 msgid "Warning"
-msgstr ""
+msgstr "चेतावनी"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "कॉपी हो गया"
 
 msgid "Move Up"
-msgstr ""
+msgstr "ऊपर ले जाएँ"
 
 msgid "Move Down"
-msgstr ""
+msgstr "नीचे ले जाएँ"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "बाएँ घुमाएँ"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "दाएँ घुमाएँ"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "पिछला टैब"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "अगला टैब"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "पिन करें"
 
 msgid "Unpin"
-msgstr ""
+msgstr "अनपिन करें"
 
 msgid "Preview"
-msgstr ""
+msgstr "प्रीव्यू"
 
 msgid "Options"
-msgstr ""
+msgstr "विकल्प"
 
 msgid "Not Now"
-msgstr ""
+msgstr "अभी नहीं"
