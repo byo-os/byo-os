@@ -355,7 +355,10 @@ def crash(machine):
     machine.until("after-crash", lambda p: close(p.mean(0.5, 0.9), (0, 0, 0)))
     machine.keys("alt", "f3")
     lit = lambda p: sum(v > 100 for v in p.pixels)  # noqa: E731
-    before = lit(machine.until("shell", lambda p: lit(p) > 500))
+    machine.until("shell", lambda p: lit(p) > 500)
+    # The console is drawn bit by bit.
+    time.sleep(1)
+    before = lit(machine.picture("all-of-it"))
     for key in "echo":
         machine.keys(key)
     machine.until("typed", lambda p: lit(p) > before + 200)
@@ -406,6 +409,17 @@ def two_cards(machine):
         machine.move(200, 0)
     # White, as the pointer has an edge of that color
     machine.until("pointer", lambda p: max(p.pixels) > 200, device="b")
+
+
+def two_depths(machine):
+    """16 bits on one screen, and 32 on the other"""
+    machine.wait_for("byo-test:")
+    machine.until("first", lambda p: shows_app(p, 40))
+    machine.until("second", lambda p: close(p.mean(0.5, 0.5), BACKGROUND), device="b")
+    at = machine.length()
+    machine.keys("f11")
+    machine.wait_for(r"screen compositor:vga-1 .* depth=32 ", 20, at)
+    machine.until("both-32", shows_app)
 
 
 def plugged(machine):
@@ -531,7 +545,7 @@ TESTS = {
     "fbdev-cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrusfb psmouse", colors([("f6", 16)])),
     "fbdev-aty128": (["-device", "ati-vga,model=rage128p"], ["--kms"], "aty128fb psmouse", colors([("f6", 16)])),
     # 16 colors, with each bit in a plane of its own
-    "fbdev-vga16": (["-device", "VGA"], ["--kms"], "vga16fb psmouse", colors([], 75), "vga=0x112"),
+    "fbdev-vga16": (["-device", "VGA"], ["--kms"], "vga16fb psmouse", colors([], 90), "vga=0x112"),
     "virtio": (["-device", "virtio-vga", *USB], ["--kms"], "virtio-gpu hid-generic usbhid xhci-pci", everything),
     "fbdev-vesa": (["-device", "VGA"], ["--kms=/dev/fb0"], "bochs psmouse", everything),
     "modes": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes),
@@ -539,6 +553,9 @@ TESTS = {
     "modes-flips": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes, "byo.env=BYO_KMS_COPIES=0"),
     "two-cards": (
         ["-device", "VGA,id=a", "-device", "secondary-vga,id=b"], ["--kms"], "bochs psmouse", two_cards,
+    ),
+    "two-depths": (
+        ["-device", "cirrus-vga,id=a", "-device", "secondary-vga,id=b"], ["--kms"], "cirrus bochs psmouse", two_depths,
     ),
     "plugged": (["-device", "virtio-vga,id=a,max_outputs=2"], ["--kms"], "virtio-gpu psmouse", plugged),
     "unplugged": (["-device", "virtio-vga"], ["--kms"], "virtio-gpu psmouse", unplugged),
@@ -553,7 +570,7 @@ TESTS = {
 }
 
 
-def run(name, modules):
+def run(name, modules, is_again=False):
     device, args, wanted, how = TESTS[name][:4]
     more = TESTS[name][4] if len(TESTS[name]) > 4 else ""
     wanted = [w.replace("-", "_") for w in wanted.split()]
@@ -569,7 +586,12 @@ def run(name, modules):
     try:
         how(machine)
         return f"ok      {name} ({time.time() - started:.0f} s)"
-    except AssertionError as e:
+    except (AssertionError, OSError) as e:
+        if (machine.qemu.poll() or 0) < 0 and not is_again:
+            print(f"        {name}: QEMU itself has crashed, so once more", flush=True)
+            return run(name, modules, True)
+        if machine.qemu.poll() is not None:
+            return f"FAILED  {name}: the machine has ended, see {machine.log}"
         machine.picture("failed")
         return f"FAILED  {name}: {e}"
     finally:

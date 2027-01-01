@@ -10,7 +10,7 @@ use bevy::window::{PrimaryWindow, RawHandleWrapper, WindowRef};
 use byo_raster::{IRect, Paper, Pixmap, Region, reduce};
 
 use super::output::{Format, Memory, Output, Outputs};
-use super::store::{palette, put, store};
+use super::store::{fits, layout, number, palette, screen_of};
 use super::surface::Surface;
 use crate::pointer::Pointer;
 use crate::screens::{Shows, ShowsPart, to_content, turned_size};
@@ -39,12 +39,12 @@ struct Presented {
     news: VecDeque<Region>,
     /// The pointer that was drawn into the last frame
     pointer: Option<(Arc<Pointer>, IVec2)>,
-    /// What the last frame was in, and the palette for that
-    format: Option<Format>,
-    told: Option<Vec<u32>>,
-    /// The colors of the paper, if these are only a few, and their numbers
-    palette: Vec<u32>,
-    numbers: Option<HashMap<u32, u8>>,
+    /// What the last frame was in
+    format: Format,
+    /// The palette that the screen has
+    colors: Option<Vec<u32>>,
+    /// What makes pictures with its colors, if not all screens have the same ones
+    own: Option<Paper>,
 }
 
 impl Windows {
@@ -113,13 +113,14 @@ impl Windows {
             let Some(shown) = self.all.get_mut(&entity) else {
                 continue;
             };
+            let format = own.as_ref().map_or_else(Format::default, |o| o.format());
+            shown.choose_paper(format, paper.map(|(_, paper)| paper));
             let new = shown.update(size, parts, picture, paper, damage);
-            shown.choose_palette(paper.map(|(_, paper)| paper.colors()));
             let is_all = is_all || own.as_ref().is_some_and(|o| o.is_lost());
             if new.is_empty() && !is_all {
                 continue;
             }
-            if let Err(e) = shown.show(own.map(|o| &mut **o), new, is_all) {
+            if let Err(e) = shown.show(own.map(|o| &mut **o), new, is_all, paper.map(|p| p.1)) {
                 warn!("can't show a frame: {e}");
                 // It is made again with the next one.
                 self.all.remove(&entity);
@@ -129,12 +130,12 @@ impl Windows {
     }
 
     /// Show the pointer where it is now, on screens that have it in their picture, and everything on those that have lost it.
-    pub fn refresh(&mut self, outputs: &mut Outputs) {
+    pub fn refresh(&mut self, outputs: &mut Outputs, paper: Option<&Paper>) {
         for (entity, output) in &mut outputs.0 {
             if let Some(shown) = self.all.get_mut(entity)
                 && (output.is_lost() || !same_pointer(&shown.pointer, &output.pointer()))
                 && output.is_ready() != Some(false)
-                && let Err(e) = shown.show(Some(&mut **output), Region::default(), false)
+                && let Err(e) = shown.show(Some(&mut **output), Region::default(), false, paper)
             {
                 warn!("can't show the pointer: {e}");
                 self.all.remove(entity);
@@ -189,10 +190,24 @@ impl Presented {
             parts: Vec::new(),
             news: VecDeque::new(),
             pointer: None,
-            format: None,
-            told: None,
-            palette: Vec::new(),
-            numbers: None,
+            format: Format::default(),
+            colors: None,
+            own: None,
+        }
+    }
+
+    /// Decide who makes pictures with the colors of the screen: `all` does that for all of them, if they have the same.
+    fn choose_paper(&mut self, format: Format, all: Option<&Paper>) {
+        if self.format != format {
+            self.format = format;
+            self.colors = None;
+            // Everything has other colors now.
+            self.parts.clear();
+        }
+        let wanted = screen_of(format).filter(|_| !all.is_some_and(|all| fits(format, all)));
+        if self.own.as_ref().map(Paper::screen) != wanted {
+            self.own = wanted.map(Paper::new);
+            self.parts.clear();
         }
     }
 
@@ -214,6 +229,7 @@ impl Presented {
             new.add(self.pixels.rect());
         }
         let all = picture.rect();
+        let own = self.own.take();
         for part in &self.parts.clone() {
             let whole = [all];
             let damage = if is_other { &whole[..] } else { damage.rects() };
@@ -228,6 +244,7 @@ impl Presented {
                 let squares = 1.0 / part.ratio;
                 let is_exact = squares > 0.99 && (squares - squares.round()).abs() < 1e-3;
                 let (from, rest) = match paper {
+                    _ if own.is_some() => (picture, own.as_ref()),
                     Some((paper, _)) if is_exact => (paper, None),
                     Some((_, paper)) => (picture, Some(paper)),
                     None => (picture, None),
@@ -241,6 +258,7 @@ impl Presented {
                 new.add(to);
             }
         }
+        self.own = own;
         new
     }
 
@@ -277,24 +295,14 @@ impl Presented {
         }
     }
 
-    /// Have a screen with a palette show exactly the colors that the picture is made of.
-    fn choose_palette(&mut self, colors: Option<Vec<u32>>) {
-        let colors = colors.unwrap_or_default();
-        if self.palette == colors {
-            return;
-        }
-        let numbers = colors.iter().zip(0..=u8::MAX);
-        let numbers = numbers.map(|(color, number)| (color & 0xff_ffff, number));
-        self.numbers = (!colors.is_empty()).then(|| numbers.collect());
-        self.palette = colors;
-    }
-
-    /// Show what is `new` in the window, or in `output`, if it isn't one of another system.
+    /// Show what is `new` in the window, or in `output`, if it isn't one of another system. `paper` is what has made the picture
+    /// for all screens.
     fn show(
         &mut self,
         output: Option<&mut (dyn Output + 'static)>,
         mut new: Region,
         is_all: bool,
+        paper: Option<&Paper>,
     ) -> Result<(), String> {
         let output = match (output, &mut self.surface) {
             (Some(output), _) => output,
@@ -311,26 +319,34 @@ impl Presented {
         self.pointer = pointer;
         self.news.push_front(new);
         self.news.truncate(MOST_AGE);
-        let format = output.format();
-        // Those of the paper are only used if the screen has as many, and not if it has colors that nobody can change.
-        let colors = format.colors();
-        let has_own = colors.is_some_and(|most| (1..=most).contains(&self.palette.len()));
-        let wanted = match has_own {
-            true => Some(self.palette.clone()),
-            false => palette(format),
-        };
-        if self.format != Some(format) || output.is_lost() || self.told != wanted {
-            self.format = Some(format);
-            if let Some(colors) = &wanted {
-                output.set_palette(0, colors)?;
-            }
-            self.told = wanted;
+
+        let format = self.format;
+        let paper = self.own.as_ref().or(paper);
+        let colors = palette(format, paper);
+        if let Some(new) = &colors
+            && (output.is_lost() || self.colors != colors)
+        {
+            // Nothing that is shown has any of those that are different, see `Palette` of `byo-raster`.
+            output.set_palette(0, new)?;
         }
-        let numbers = self.numbers.as_ref().filter(|_| has_own);
-        let colors = &self.palette;
-        let (pixels, news, pointer) = (&self.pixels, &self.news, &self.pointer);
-        let mut row = Vec::new();
-        output.show(pixels.size(), &mut |memory: Memory| {
+        self.colors = colors;
+        let colors = self.colors.as_deref().unwrap_or_default();
+
+        // It is in the picture only until that is in the memory.
+        let under = self.pointer.as_ref().map(|(pointer, at)| {
+            let rect = pointer.rect(*at).intersect(&all);
+            let columns = rect.x0 as usize..rect.x1 as usize;
+            let rows = rect.y0..rect.y1;
+            let rows = rows.map(|y| {
+                let row = &mut self.pixels.row_mut(y as u32)[columns.clone()];
+                let old = row.to_vec();
+                pointer.draw_row(row, IVec2::new(rect.x0, y), *at);
+                old
+            });
+            (rect, rows.collect::<Vec<_>>())
+        });
+        let (pixels, news) = (&self.pixels, &self.news);
+        let result = output.show(pixels.size(), &mut |memory: Memory| {
             let Memory { bytes, stride, age } = memory;
             let mut old = Region::default();
             match age {
@@ -338,27 +354,9 @@ impl Presented {
                 age if age > news.len() => old.add(all),
                 age => (news.iter().take(age)).for_each(|news| old.add_all(news)),
             }
+            let layout = layout(format, stride);
             for part in old.rects() {
-                for y in part.y0..part.y1 {
-                    let columns = part.x0 as usize..part.x1 as usize;
-                    row.clear();
-                    row.extend_from_slice(&pixels.row(y as u32)[columns]);
-                    if let Some((pointer, at)) = pointer {
-                        pointer.draw_row(&mut row, IVec2::new(part.x0, y), *at);
-                    }
-                    let start = y as usize * stride;
-                    let to = &mut bytes[start..start + stride];
-                    match numbers {
-                        Some(numbers) => {
-                            let own = |p: &u32| numbers.get(&(p & 0xff_ffff)).copied();
-                            let own = row
-                                .iter()
-                                .map(|p| own(p).unwrap_or_else(|| closest(colors, *p)));
-                            put(own, part.x0 as usize, format, to);
-                        }
-                        None => store(&row, part.x0 as usize, y as usize, format, to),
-                    }
-                }
+                layout.write(pixels, *part, bytes, |c| number(c, format, paper, colors));
             }
             let mut damage = match is_all || age == 0 {
                 true => Region::from(all),
@@ -366,20 +364,15 @@ impl Presented {
             };
             damage.simplify(MOST_RECTS);
             damage.rects().to_vec()
-        })
+        });
+        if let Some((rect, rows)) = under {
+            for (y, old) in (rect.y0..rect.y1).zip(rows) {
+                let columns = rect.x0 as usize..rect.x1 as usize;
+                self.pixels.row_mut(y as u32)[columns].copy_from_slice(&old);
+            }
+        }
+        result
     }
-}
-
-/// The number of a color that the picture doesn't have, but the pointer
-fn closest(colors: &[u32], pixel: u32) -> u8 {
-    let parts = |color: u32| [color >> 16 & 0xff, color >> 8 & 0xff, color & 0xff];
-    let wanted = parts(pixel);
-    let far = |color: u32| -> u32 {
-        let each = parts(color).into_iter().zip(wanted);
-        each.map(|(a, b)| a.abs_diff(b).pow(2)).sum()
-    };
-    let all = colors.iter().zip(0..=u8::MAX);
-    all.min_by_key(|(c, _)| far(**c)).map_or(0, |(_, i)| i)
 }
 
 #[cfg(test)]
@@ -443,7 +436,7 @@ mod tests {
             output.pointer = (step % 11 > 3).then(|| (pointer.clone(), IVec2::splat(step / 2 % 9)));
             let old = output.pointer.clone();
             shown
-                .show(Some(&mut output), Region::from(rect), false)
+                .show(Some(&mut output), Region::from(rect), false, None)
                 .unwrap();
             let mut wanted = shown.pixels.clone();
             if let Some((_, at)) = old {

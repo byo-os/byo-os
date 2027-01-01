@@ -136,7 +136,7 @@ picture with what has changed in it, see [`SCREENS.md`](SCREENS.md).
 
 Those without enough colors for smooth edges (`cga`, `16`, `8`, `64`, `gray4`, `mono` and inks) have the lines, letters and shadows of [e-ink](#e-ink), and nothing is seen through glass.
 
-The window still gets all 24 bits for each pixel, so this shows what it would look like. `Layout` of `byo-raster` writes them as such screens want them, packed
+A window still gets all 24 bits for each pixel, so this shows what it would look like. On [`--kms`](KMS.md#few-colors), it happens by itself, as the screen has it. `Layout` of `byo-raster` writes them as such screens want them, packed
 or in planes.
 
 ### 256 colors
@@ -162,8 +162,8 @@ How colors are mixed depends on what something is:
 
 `software/collect.rs` finds what each camera would draw after Bevy has done the layout, as a list for [`byo-raster`](../../libs/raster/RASTER.md).
 `painter.rs` compares it with the last one and draws the difference, and `present.rs` puts it into the windows, with only the changed parts
-where the system can do that. Each window is an `Output` (`output.rs`), and so are the screens of [`--kms`](KMS.md). If one of these has fewer colors, `store.rs` writes
-the pixels as it has them. Bevy has no renderer then. If you add something that is drawn, it needs to be there as well.
+where the system can do that. Each window is an `Output` (`output.rs`), and so are the screens of [`--kms`](KMS.md). If one of these has fewer colors, `store.rs` knows
+which, and how they are in memory. Bevy has no renderer then. If you add something that is drawn, it needs to be there as well.
 
 `RUST_LOG=byo_compositor::software=trace` says how many pixels were drawn and how long it took. The tests compare what was drawn bit by bit with
 the same from the start, for each of the flags.

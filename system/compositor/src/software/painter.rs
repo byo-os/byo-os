@@ -193,7 +193,8 @@ impl Painter {
         }
         if !(needs_frame || self.is_owed) || is_ready == Some(false) {
             if let Some(mut outputs) = world.get_non_send_mut::<Outputs>() {
-                self.windows.refresh(&mut outputs);
+                let paper = self.paper.as_ref().map(|(paper, _)| paper);
+                self.windows.refresh(&mut outputs, paper);
             }
             // Something that moves without being seen would update as often as it can.
             if let Some(early) = early

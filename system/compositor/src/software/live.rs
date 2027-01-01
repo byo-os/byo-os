@@ -3,12 +3,12 @@
 use bevy::prelude::*;
 use byo_raster::{Inks, Screen};
 
+use super::output::Outputs;
 use super::painter::Painter;
 use super::{Software, screen};
 use crate::render::cover::Cover;
 use crate::render::skip::NeedsFrame;
 use crate::scale::DisplaySettingsProps;
-use crate::screens::{Abilities, Screens, Source};
 use crate::style::theme::Made;
 use crate::wake::Waker;
 
@@ -44,29 +44,20 @@ impl Software {
         self.paper.is_some_and(|paper| !paper.is_smooth())
     }
 
-    /// What is used if someone has chosen `renderer` and `colors`. A screen that only has `depth` bits for a pixel doesn't get
-    /// more colors than that.
+    /// What is used if someone has chosen `renderer` and `colors`. `of_screens` is what the screens have, if these are only a few colors.
     pub fn chosen(
         started: &Started,
         renderer: Option<&str>,
         colors: Option<&str>,
-        depth: Option<u32>,
+        of_screens: Option<Screen>,
     ) -> Option<Self> {
         let base = started.software.as_ref();
         let colors = colors.and_then(screen);
-        let of_depth = match depth {
-            Some(1) => Some(Screen::Mono),
-            Some(4) => Some(Screen::Inks(Inks::vga())),
-            Some(8) => Some(Screen::Indexed),
-            Some(15) => Some(Screen::Bits(5, 5, 5)),
-            Some(16) => Some(Screen::Bits(5, 6, 5)),
-            _ => None,
-        };
         let paper = match colors {
             Some(colors) => colors,
             None => base.and_then(|b| b.paper),
         };
-        let paper = paper.or(of_depth);
+        let paper = paper.or(of_screens);
         let mut new = base.cloned();
         let way = match renderer {
             Some("gpu") if started.has_gpu() => {
@@ -143,11 +134,7 @@ pub fn colors_name(colors: Option<Screen>) -> String {
 
 /// PostUpdate system: draw in another way, if someone has chosen that or the screen has other colors. It has to come before
 /// whatever depends on it.
-pub fn choose(
-    world: &mut World,
-    settings: &mut QueryState<(&DisplaySettingsProps, &Made)>,
-    abilities: &mut QueryState<&Abilities>,
-) {
+pub fn choose(world: &mut World, settings: &mut QueryState<(&DisplaySettingsProps, &Made)>) {
     let Some(started) = world.get_resource::<Started>() else {
         return;
     };
@@ -155,14 +142,13 @@ pub fn choose(
     let wish = |of: fn(&DisplaySettingsProps) -> &Option<String>| {
         last.and_then(|(props, _)| of(props).as_deref())
     };
-    let main = world.get_resource::<Screens>().and_then(Screens::main);
-    let window = main.and_then(|main| match main.source {
-        Source::Window(window, _) => Some(window),
-        Source::Virtual(_) => None,
-    });
-    let depth = window.and_then(|w| abilities.get(world, w).ok());
-    let depth = depth.map(|a| a.depth);
-    let new = Software::chosen(started, wish(|p| &p.renderer), wish(|p| &p.colors), depth);
+    let of_screens = world.get_non_send::<Outputs>().and_then(|o| o.screen());
+    let new = Software::chosen(
+        started,
+        wish(|p| &p.renderer),
+        wish(|p| &p.colors),
+        of_screens,
+    );
     if new.as_ref() != world.get_resource::<Software>() {
         change(world, new);
     }
@@ -206,40 +192,40 @@ fn change(world: &mut World, new: Option<Software>) {
 mod tests {
     use super::*;
 
-    fn chosen(started: Option<Software>, renderer: &str, colors: &str, depth: u32) -> String {
+    fn chosen(started: Option<Software>, renderer: &str, colors: &str, of_screens: &str) -> String {
         let started = Started { software: started };
         let some = |text: &'static str| Some(text).filter(|t| !t.is_empty());
         let [renderer, colors] =
             [renderer, colors].map(|t| some(Box::leak(t.to_owned().into_boxed_str())));
-        let new = Software::chosen(&started, renderer, colors, Some(depth));
+        let new = Software::chosen(&started, renderer, colors, screen(of_screens).flatten());
         let colors = colors_name(new.as_ref().and_then(|s| s.paper));
         format!("{} {colors}", Software::name(new.as_ref()))
     }
 
     #[test]
     fn what_is_chosen() {
-        for (renderer, colors, depth, wanted) in [
-            ("", "", 32, "gpu all"),
-            ("auto", "auto", 32, "gpu all"),
-            ("software", "", 32, "software all"),
-            ("simple", "565", 32, "simple 565"),
+        for (renderer, colors, of_screens, wanted) in [
+            ("", "", "all", "gpu all"),
+            ("auto", "auto", "all", "gpu all"),
+            ("software", "", "all", "software all"),
+            ("simple", "565", "all", "simple 565"),
             // A GPU always has all colors.
-            ("gpu", "256", 32, "software 256"),
-            ("", "mono", 32, "plain mono"),
-            ("", "nonsense", 32, "gpu all"),
+            ("gpu", "256", "all", "software 256"),
+            ("", "mono", "all", "plain mono"),
+            ("", "nonsense", "all", "gpu all"),
         ] {
-            let is = chosen(None, renderer, colors, depth);
+            let is = chosen(None, renderer, colors, of_screens);
             assert_eq!(is, wanted, "{renderer} {colors}");
         }
-        for (renderer, colors, depth, wanted) in [
-            ("", "", 32, "software all"),
-            ("gpu", "", 32, "software all"),
-            ("", "", 16, "software 565"),
-            ("", "all", 8, "software 256"),
-            ("direct", "", 4, "direct 16"),
-            ("", "gray4", 16, "plain gray4"),
+        for (renderer, colors, of_screens, wanted) in [
+            ("", "", "all", "software all"),
+            ("gpu", "", "all", "software all"),
+            ("", "", "565", "software 565"),
+            ("", "all", "256", "software 256"),
+            ("direct", "", "16", "direct 16"),
+            ("", "gray4", "565", "plain gray4"),
         ] {
-            let is = chosen(Some(Software::default()), renderer, colors, depth);
+            let is = chosen(Some(Software::default()), renderer, colors, of_screens);
             assert_eq!(is, wanted, "{renderer} {colors}");
         }
         let paper = Software {
@@ -249,7 +235,7 @@ mod tests {
             paper: Some(Screen::Gray(16)),
             ..default()
         };
-        assert_eq!(chosen(Some(paper), "", "", 32), "simple gray16");
+        assert_eq!(chosen(Some(paper), "", "", "all"), "simple gray16");
     }
 
     #[test]

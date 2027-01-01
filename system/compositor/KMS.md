@@ -74,11 +74,19 @@ outside, such as those of QEMU, don't have the other one.
 | 32, 24, 16 and 15 bits | yes | yes |
 | 256 colors with a palette | `C8`, with the colors in the gamma table | `FBIOPUTCMAP` |
 | 256 grays | `R8` | yes |
-| 1, 2 and 4 bits | no driver here has them | yes, also with each bit in a plane of its own, as on a VGA card (`vga16fb`, only on PCs and as root) |
+| 1, 2 and 4 bits | no, as we don't ask for these formats, which hardly any driver has | yes, also with each bit in a plane of its own, as on a VGA card (`vga16fb`, only on PCs and as root) |
 
-`depths` has those that the screen can really do. Most drivers of today only have 32 and 16. How pictures are made of few colors is in [`SOFTWARE.md`](SOFTWARE.md).
+`depths` has those that the screen can really do. Most drivers of today only have 32 and 16.
+
+Everything is drawn as with the same [`--colors`](SOFTWARE.md#few-colors), such as `565` or `256`, so nobody has to say that. If the depth changes, letters, shadows and so on
+change with it. `software/store.rs` says which colors and which [`Layout`](../../libs/raster/RASTER.md) of bits each format has. If screens have different ones, each gets its own
+colors from the same picture, but without what depends on all of it: the part of the 256 colors that changes, letters of whole pixels, and photos.
+
 `colors` of the domain `display` says how many everything is drawn with, if that should be less than the screen has. On a screen with a palette, that is
 set to these colors. What draws can be [changed while it runs](SOFTWARE.md#while-it-runs), but there is no GPU here.
+
+`C8`, `R8`, `XRGB1555` and grays or 1, 2 and 4 packed bits are only tested without a device, as no card in QEMU has them that works with our kernel. The others, also
+palettes and planes through `/dev/fb0`, are tested with one.
 
 ## The console
 
@@ -98,15 +106,15 @@ Everything that isn't needed for this can be left out:
 cargo build -p byo-compositor --bin byo-compositor --profile small --no-default-features --features kms     # only that, in target/small
 ```
 
-That leaves out winit, Wayland, X11, wgpu and the renderer of Bevy. Measured in a virtual machine with one app, without the files that the kernel can drop again:
+That leaves out winit, Wayland, X11, wgpu and the renderer of Bevy. Measured in a virtual machine with one app:
 
 | | |
 |---|---|
-| The program | 29 MB |
-| Its own memory at 1280 × 800 | 20 MB |
-| at 640 × 480 | 14 MB |
-| With the parts of the program and fonts that are in use | 47 and 41 MB |
-| All of Linux, the orchestrator, the app and this | 73 MB |
+| The program | 26 MB |
+| Its own memory at 1280 × 800 | 21 MB |
+| at 640 × 480 | 15 MB |
+| With the parts of the program and fonts that are in use | 46 and 40 MB |
+| All of Linux, the orchestrator, the app and this, without files | 70 to 80 MB |
 | Work while nothing changes | none |
 
 [`MEMORY.md`](MEMORY.md) has what the rest is for.
@@ -145,3 +153,5 @@ Debian or Ubuntu.
 - Mice and touchpads have no settings yet. Touchpads scroll like fingers, and a tap is a click.
 - There is one layout for all keyboards, and it can't be changed while it runs. All keyboards and mice belong to the same [seat](INPUT.md#seats).
 - Touchscreens and tablets are always about the main screen.
+- The last picture can't stay for the next compositor, such as after a boot screen. Each of them sets the mode, and the console is put back in between.
+- All of this was tried in virtual machines, and not with a real graphics card, touchpad or laptop yet.
