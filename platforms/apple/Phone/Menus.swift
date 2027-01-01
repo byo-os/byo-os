@@ -21,7 +21,7 @@ import UIKit
   /// One is new, or something in it is different.
   private func take(_ state: MenuState) {
     if closed.contains(state.id) { return }
-    if let shown = shown, shown.state.id == state.id {
+    if let shown = shown, shown.content.id == state.id {
       shown.change(state)
       return
     }
@@ -32,7 +32,7 @@ import UIKit
   private func drop(_ id: NodeID) {
     closed.remove(id)
     if next?.id == id { next = nil }
-    if let shown = shown, shown.state.id == id {
+    if let shown = shown, shown.content.id == id {
       shown.isGone = true
       shown.cancel()
     }
@@ -68,8 +68,8 @@ import UIKit
     shown = nil
     anchor.removeFromSuperview()
     if !anchor.isGone {
-      closed.insert(anchor.state.id)
-      send(anchor.state.id, "close")
+      closed.insert(anchor.content.id)
+      send(anchor.content.id, "close")
     }
     if next != nil { showSoon() }
   }
@@ -81,7 +81,7 @@ import UIKit
 
 @available(iOS 17.4, *)
 @MainActor private final class MenuAnchor: UIButton {
-  private(set) var state: MenuState
+  private(set) var content: MenuState
   private let tell: (NodeID, String) -> Void
   var onEnd: () -> Void = {}
   /// The engine doesn't have it any more.
@@ -92,7 +92,7 @@ import UIKit
   private var waiting: [NodeID: ([UIMenuElement]) -> Void] = [:]
 
   init(_ state: MenuState, tell: @escaping (NodeID, String) -> Void) {
-    self.state = state
+    content = state
     self.tell = tell
     super.init(frame: .zero)
     showsMenuAsPrimaryAction = true
@@ -131,8 +131,8 @@ import UIKit
   }
 
   func change(_ new: MenuState) {
-    let old: MenuState = state
-    state = new
+    let old: MenuState = content
+    content = new
     guard new.items != old.items else { return }
     fill(new.items)
     let all = UIMenu(children: elements(new.items))
