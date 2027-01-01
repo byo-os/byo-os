@@ -89,8 +89,12 @@ jobs:
             sleep 2; screencapture -x shots/$name-screen.png || true
             # A question, with the shortcut of its menu item
             if [ "$page" = /dialogs ]; then
-              osascript -e 'tell application "System Events" to keystroke "o" using command down' || true
-              sleep 3; screencapture -x shots/$name-question.png || true
+              for i in $(seq 5); do
+                osascript -e 'tell application "System Events" to keystroke "o" using command down' || true
+                sleep 3; grep -q '"KeyO"' shots/$name.log && break
+                echo "The key hasn't arrived after $i times"
+              done
+              screencapture -x shots/$name-question.png || true
             fi
             kill $pid || true; wait $pid || true
             # It can be very long, and what it says at the end is what it never stops with.
