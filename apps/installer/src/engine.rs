@@ -207,6 +207,19 @@ impl<'a> Engine<'a> {
         let disk = self.plan.disk.path.as_str();
         let has_uefi = self.system.has_uefi();
         let (wanted, script) = layout(self.plan, has_uefi);
+        for part in self.plan.disk.parts.iter().filter(|p| p.is_open) {
+            let closed = self.run("umount", &["--all-targets", &part.path]);
+            closed.map_err(|why| {
+                let name = if part.label.is_empty() {
+                    &part.path
+                } else {
+                    &part.label
+                };
+                format!(
+                    "“{name}” is still in use. Close the apps that have files of it open. {why}"
+                )
+            })?;
+        }
         if self.plan.place == Place::Whole {
             // What is left of an old file system could be found again at the same place.
             for part in &self.plan.disk.parts {
@@ -781,6 +794,7 @@ mod tests {
         };
         let mut plan = plan();
         plan.logs_in = true;
+        plan.disk.parts[1].is_open = true;
         system.files.insert(
             format!("{TARGET}/etc/byo-os/greetd.toml").into(),
             "[default_session]\nuser = \"greeter\"\n".into(),
@@ -788,7 +802,7 @@ mod tests {
         install(&plan, &mut system).unwrap();
         let log = system.log.join("\n");
         for part in [
-            "wipefs --all --force /dev/nvme0n1p2\n",
+            "umount --all-targets /dev/nvme0n1p2\nwipefs --all --force /dev/nvme0n1p1\n",
             "label: gpt\nstart=1MiB, size=1MiB, type=21686148",
             "start=2MiB, size=1024MiB, type=c12a7328",
             "start=1026MiB, type=4f68bce3",

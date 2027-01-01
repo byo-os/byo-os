@@ -38,7 +38,7 @@ You enter the password each time the computer starts. Without it, nobody can rea
 ## The disk isn’t in the list
 
 - It is smaller than 26 GB.
-- Something on it is in use, such as an open folder. Eject it in Files, and choose *Refresh*.
+- The system uses something on it, such as an encrypted volume that is unlocked. Eject it in Files, and choose *Refresh*.
 - It is the disc or drive that the computer was started from.
 
 ## It doesn’t start from the USB drive
