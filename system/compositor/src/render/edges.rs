@@ -56,6 +56,31 @@ impl UiMaterial for EdgesMaterial {
     }
 }
 
+impl EdgesMaterial {
+    /// The same for [`crate::software`]
+    pub fn drawn(&self, shape: byo_raster::RoundBox, border: Vec4, pace: f32) -> byo_raster::Edges {
+        let p = &self.params;
+        let rings = (0..p.ring_count as usize).map(|i| {
+            let is_dotted = p.dotted & (1 << i) != 0;
+            (p.rings[2 * i], p.rings[2 * i + 1], is_dotted)
+        });
+        let lines = p.colors.iter().zip(&p.places);
+        let lines = lines.take(p.line_count as usize);
+        byo_raster::Edges {
+            shape,
+            border,
+            rings: rings.collect(),
+            lines: lines.map(|(color, at)| (*color, at.x)).collect(),
+            checks: (p.check > 0.0).then_some((p.colors[0], p.colors[1], p.check)),
+            direction: p.direction,
+            width: p.width,
+            shift: p.shift,
+            is_plain: pace == 1.0,
+            pace,
+        }
+    }
+}
+
 /// A length in whole physical pixels
 fn whole(length: f32, scale: f32) -> f32 {
     match length > 0.0 {

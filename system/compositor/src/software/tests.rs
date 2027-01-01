@@ -1,0 +1,146 @@
+use byo_raster::Pixmap;
+
+use super::painter::{Painter, draw};
+use super::*;
+use crate::frame::FrameRequests;
+use crate::render::skip::{Drawn, NeedsFrame};
+use crate::screens::MainCamera;
+use crate::screenshot::ScreenshotRequests;
+use crate::tests::{app, send};
+
+/// An app that draws into memory, in the size of its window
+fn drawing(software: Software) -> App {
+    let mut app = app();
+    app.init_resource::<NeedsFrame>()
+        .init_resource::<Drawn>()
+        .init_resource::<FrameRequests>()
+        .init_resource::<ScreenshotRequests>();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera>>();
+    let camera = cameras.iter(world).next().expect("there is one");
+    world.entity_mut(camera).insert(MainCamera);
+    software.build(&mut app);
+    app.update();
+    app
+}
+
+fn main(app: &mut App) -> Entity {
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<MainCamera>>();
+    cameras.single(world).expect("there is one")
+}
+
+/// What was drawn bit by bit
+fn picture(app: &mut App) -> Pixmap {
+    let main = main(app);
+    let painter = app.world().non_send::<Painter>();
+    painter.picture(main).expect("it was drawn").clone()
+}
+
+/// The same from the start, by someone who knows nothing about what was before
+fn whole(app: &mut App) -> Pixmap {
+    let software = app.world().resource::<Software>().clone();
+    let world = app.world_mut();
+    let old = world.remove_non_send::<Painter>();
+    world.insert_non_send(Painter::new(&software));
+    draw(world);
+    let new = picture(app);
+    app.world_mut().insert_non_send(old.expect("it was there"));
+    new
+}
+
+fn check(app: &mut App, what: &str) {
+    let (own, new) = (picture(app), whole(app));
+    assert_eq!(own.size(), new.size());
+    let width = own.size().x as usize;
+    let pairs = own.pixels.iter().zip(&new.pixels).enumerate();
+    let other: Vec<_> = pairs.filter(|(_, (a, b))| a != b).collect();
+    if let Some((i, (a, b))) = other.first() {
+        let (x, y, count) = (i % width, i / width, other.len());
+        panic!("{what}: {count} are others, such as {x}, {y}: {a:08x} instead of {b:08x}");
+    }
+}
+
+const STEPS: [&str; 12] = [
+    "+view a class=\"absolute left-0 top-0 w-[600px] h-[500px] bg-white rounded-2xl shadow-lg p-4 flex flex-col\" {
+       +view b class=\"w-40 h-20 bg-gradient-to-r from-red-500 to-blue-500 rounded-lg shrink-0\"
+       +view list class=\"w-80 h-60 overflow-y-scroll flex flex-col bg-zinc-100 shrink-0\" {
+         +view l1 class=\"w-full h-24 bg-green-500 border-2 border-black shrink-0\"
+         +view l2 class=\"w-full h-24 bg-amber-500 shrink-0\"
+         +view l3 class=\"w-full h-48 bg-sky-500 rounded-xl shrink-0\" } }",
+    "+view g class=\"absolute left-[300px] top-[100px] w-60 h-60 rounded-3xl bg-white/20 backdrop-blur-lg\" {
+       +view g1 class=\"w-10 h-10 m-4 bg-red-500 rotate-12\" }",
+    "+view o class=\"absolute left-[500px] top-[300px] w-60 h-60 opacity-50 drop-shadow-lg flex flex-row\" {
+       +view o1 class=\"w-32 h-32 bg-blue-500 rounded-full\" +view o2 class=\"w-32 h-32 bg-lime-500 -ml-10\" }",
+    "@view b class=\"w-40 h-20 bg-black rounded-lg shrink-0\"",
+    ".scroll-to list y=70",
+    "@view g1 class=\"w-12 h-10 m-4 bg-red-500 rotate-45\"",
+    "@view o1 class=\"w-32 h-32 bg-pink-500 rounded-full\"",
+    "@view o class=\"absolute left-[420px] top-[280px] w-60 h-60 opacity-80 drop-shadow-lg flex flex-row\"",
+    "@view o2 class=\"w-20 h-32 bg-lime-500 -ml-10\"",
+    "@view a class=\"absolute left-[30px] top-[20px] w-[600px] h-[500px] bg-white rounded-2xl shadow-lg p-4 flex flex-col\"",
+    "@view g hidden",
+    "-view o",
+];
+
+#[test]
+fn what_is_drawn_bit_by_bit_is_the_same() {
+    let simple = Software {
+        is_direct: true,
+        is_simple: true,
+        ..default()
+    };
+    let direct = Software {
+        is_direct: true,
+        ..default()
+    };
+    let plain = Software {
+        is_plain: true,
+        ..default()
+    };
+    for software in [Software::default(), plain, direct, simple] {
+        let mut app = drawing(software.clone());
+        for step in STEPS {
+            send(&mut app, step);
+            app.update();
+            check(&mut app, &format!("{software:?}: {step}"));
+        }
+    }
+}
+
+#[test]
+fn without_effects_both_ways_are_the_same() {
+    let scene = STEPS[0];
+    let pictures = [false, true].map(|is_direct| {
+        let mut app = drawing(Software {
+            is_direct,
+            ..default()
+        });
+        send(&mut app, scene);
+        app.update();
+        picture(&mut app)
+    });
+    assert!(pictures[0] == pictures[1]);
+    let colors = pictures[0]
+        .pixels
+        .iter()
+        .collect::<std::collections::HashSet<_>>();
+    assert!(colors.len() > 50, "only {}", colors.len());
+}
+
+#[test]
+fn flags() {
+    let parse = |flags: &str, has_gpu: bool| {
+        let args: Vec<String> = flags.split_whitespace().map(str::to_owned).collect();
+        Software::from_args(&args, || has_gpu)
+    };
+    assert_eq!(parse("--headless", true), Ok(None));
+    assert_eq!(parse("", false), Ok(Some(Software::default())));
+    assert_eq!(parse("--gpu", false), Ok(None));
+    assert_eq!(parse("--software", true), Ok(Some(Software::default())));
+    let found = parse("--eink=mono --fullscreen", true).unwrap().unwrap();
+    assert!(found.is_direct && found.is_simple && found.paper == Some(Screen::Mono));
+    assert!(parse("--software=plain", true).unwrap().unwrap().is_plain);
+    assert!(parse("--software=fast", true).is_err());
+    assert!(parse("--eink=pink", true).is_err());
+}

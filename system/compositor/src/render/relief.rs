@@ -43,6 +43,26 @@ struct Params {
     depth: f32,
 }
 
+impl ReliefMaterial {
+    /// The same for [`crate::software`]
+    pub fn drawn(&self, shape: byo_raster::RoundBox) -> byo_raster::Relief {
+        let p = self.params;
+        byo_raster::Relief {
+            shape,
+            color: p.color,
+            lean: p.lean,
+            height: p.height,
+            edge: p.edge,
+            bubble: p.bubble,
+            is_light: p.is_light,
+            is_matte: p.is_matte,
+            film: p.film,
+            depth: p.depth,
+            kept: std::sync::OnceLock::new(),
+        }
+    }
+}
+
 impl UiMaterial for ReliefMaterial {
     fn fragment_shader() -> ShaderRef {
         "embedded://byo_compositor/render/relief.wgsl".into()

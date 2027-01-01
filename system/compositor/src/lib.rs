@@ -34,6 +34,7 @@ mod screens;
 mod screenshot;
 mod scroll;
 mod scroll_message;
+mod software;
 mod style;
 mod terminal;
 #[cfg(test)]
@@ -88,6 +89,13 @@ pub fn main() {
         // SAFETY: There are no other threads yet.
         unsafe { std::env::set_var("DBUS_SESSION_BUS_ADDRESS", "disabled:") };
     }
+    let software = match software::Software::from_args(&args, software::has_gpu) {
+        Ok(software) => software,
+        Err(software::WrongFlag(flag)) => {
+            eprintln!("byo-compositor: I don't know {flag}, see SOFTWARE.md");
+            std::process::exit(2);
+        }
+    };
     let fonts = font::system_fonts();
     let mut app = App::new();
     #[cfg(target_os = "macos")]
@@ -121,6 +129,10 @@ pub fn main() {
             file_path: font::assets_dir().to_string_lossy().into_owned(),
             ..default()
         });
+    let plugins = match software {
+        Some(_) => plugins.set(software::Software::no_gpu()),
+        None => plugins,
+    };
     app.insert_resource(fonts);
     if headless {
         app.add_plugins(plugins.disable::<WinitPlugin>());
@@ -155,7 +167,13 @@ pub fn main() {
         .insert_resource(plugin::WorldScale(WORLD_SCALE))
         .add_plugins(plugin::ByoPlugin)
         .add_systems(Startup, setup)
-        .add_systems(Update, (screens::frame_layers, update_effects));
+        .add_systems(Update, screens::frame_layers);
+    match software {
+        Some(software) => software.build(&mut app),
+        None => {
+            app.add_systems(Update, update_effects);
+        }
+    }
     in_order::run_in_order(&mut app);
     app.run();
 }

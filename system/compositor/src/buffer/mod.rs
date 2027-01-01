@@ -13,6 +13,7 @@ mod gpu;
 mod gpu;
 pub mod memory;
 pub mod render;
+pub mod software;
 
 use bevy::asset::RenderAssetUsages;
 use bevy::platform::collections::HashMap;

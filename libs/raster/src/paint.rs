@@ -2,15 +2,17 @@
 
 use std::collections::HashMap;
 use std::ops::Range;
+use std::sync::Arc;
 
 use glam::{Affine2, Mat2, Vec2, Vec4, vec2};
 
+use crate::behind::{Behind, behind, blur_parts};
 use crate::color::Light;
-use crate::item::{Capture, Clip, Item, Look};
+use crate::item::{Clip, Item, Look};
 use crate::pixmap::Pixmap;
 use crate::region::{IRect, Region};
 use crate::shape::{Glyphs, Mask, Picture, Shade, nearest};
-use crate::soften::blur;
+use crate::stamp::{self, Row, Stamp};
 
 /// Pictures that groups and glass use, by their number
 pub type Surfaces = HashMap<u64, Pixmap>;
@@ -53,11 +55,12 @@ pub fn paint(
 ) -> Region {
     let all = target.rect();
     let mut damage = damage.cut(&all);
-    grow(items, &mut damage, &all);
+    let behind = behind(items);
+    grow(&behind, &mut damage, &all);
     if damage.is_empty() {
         return damage;
     }
-    let (seen, clear) = exposed(items, &damage);
+    let (seen, clear) = exposed(items, &behind, &damage);
     for part in clear.rects() {
         for y in part.y0..part.y1 {
             target.row_mut(y as u32)[part.x0 as usize..part.x1 as usize].fill(options.clear);
@@ -79,23 +82,31 @@ pub fn paint(
             && let Look::Capture(capture) = &item.look
             && !seen[end].is_empty()
         {
-            take(capture, item.bounds(), target, surfaces);
+            let behind = behind.iter().find(|(at, _)| *at == end);
+            if let Some((_, behind)) = behind {
+                let shown = &behind.shown;
+                for (id, sigma) in &capture.to {
+                    let new = blur_parts(target, item.bounds(), *sigma, shown, options.threads);
+                    surfaces.insert(*id, new);
+                }
+            }
         }
         start = end + 1;
     }
     damage
 }
 
-/// What is behind glass is taken as a whole, so all of that has to be drawn if any is.
-fn grow(items: &[Item], damage: &mut Region, all: &IRect) {
-    let captures = items.iter().filter(|i| matches!(i.look, Look::Capture(_)));
-    let parts: Vec<IRect> = captures.map(|i| i.bounds().intersect(all)).collect();
+/// What is behind glass is always made from all that it uses, so all of that has to be drawn if any is.
+fn grow(behind: &[(usize, Behind)], damage: &mut Region, all: &IRect) {
     let mut is_done = false;
     while !is_done {
         is_done = true;
-        for part in &parts {
-            if damage.touches(part) && !damage.contains(part) {
-                damage.add(*part);
+        for (_, behind) in behind {
+            let parts = behind.used.rects().iter().map(|r| r.intersect(all));
+            let parts: Vec<IRect> = parts.collect();
+            let is_new = parts.iter().any(|p| damage.touches(p));
+            if is_new && parts.iter().any(|p| !damage.contains(p)) {
+                parts.iter().for_each(|p| damage.add(*p));
                 is_done = false;
             }
         }
@@ -103,13 +114,17 @@ fn grow(items: &[Item], damage: &mut Region, all: &IRect) {
 }
 
 /// Which pixels of each item one can see, and those in which there is nothing
-fn exposed(items: &[Item], damage: &Region) -> (Vec<Region>, Region) {
+fn exposed(items: &[Item], behind: &[(usize, Behind)], damage: &Region) -> (Vec<Region>, Region) {
     let mut open = damage.clone();
     let mut seen = vec![Region::default(); items.len()];
-    for (item, seen) in items.iter().zip(&mut seen).rev() {
+    for (at, (item, seen)) in items.iter().zip(&mut seen).enumerate().rev() {
         let bounds = item.bounds();
         if matches!(item.look, Look::Capture(_)) {
-            let all = damage.cut(&bounds);
+            let mut all = Region::default();
+            for (_, behind) in behind.iter().filter(|b| b.0 == at) {
+                let used = behind.used.rects().iter();
+                used.for_each(|part| all.add_all(&damage.cut(part)));
+            }
             if !all.is_empty() {
                 // What is in front of it here is drawn later, over what this needs.
                 open.add_all(&all);
@@ -129,12 +144,6 @@ fn exposed(items: &[Item], damage: &Region) -> (Vec<Region>, Region) {
         }
     }
     (seen, open)
-}
-
-fn take(capture: &Capture, part: IRect, target: &Pixmap, surfaces: &mut Surfaces) {
-    for (id, sigma) in &capture.to {
-        surfaces.insert(*id, blur(target, part, *sigma, true));
-    }
 }
 
 /// Some rows of a picture
@@ -160,11 +169,17 @@ fn draw(
     options: &Options,
 ) {
     let drawn = items.iter().zip(seen).filter(|(_, seen)| !seen.is_empty());
-    let pixels: i64 = drawn.clone().map(|(_, seen)| seen.area()).sum();
+    let pixels: i64 = drawn
+        .clone()
+        .map(|(item, seen)| item.work() * seen.area())
+        .sum();
     let bounds = drawn.fold(IRect::EMPTY, |all, (_, seen)| all.union(&seen.bounds()));
     if bounds.is_empty() {
         return;
     }
+    let stamps = items.iter().zip(seen);
+    let stamps = stamps.map(|(item, seen)| (!seen.is_empty()).then(|| stamp::stamp(item))?);
+    let stamps: Vec<Option<Arc<Stamp>>> = stamps.collect();
     let width = target.size().x as usize;
     let threads = (pixels / LEAST_FOR_THREAD).clamp(1, options.threads.max(1) as i64) as i32;
     let threads = threads.min(bounds.height());
@@ -172,7 +187,8 @@ fn draw(
     let mut left = &mut target.pixels[start..bounds.y1 as usize * width];
     let band = |mut canvas: Canvas| {
         let rows = IRect::new(0, canvas.rows.start, width as i32, canvas.rows.end);
-        for (item, seen) in items.iter().zip(seen) {
+        for ((item, seen), stamp) in items.iter().zip(seen).zip(&stamps) {
+            let item = (item, stamp.as_deref());
             for part in seen.rects() {
                 let part = part.intersect(&rows);
                 if !part.is_empty() {
@@ -225,13 +241,20 @@ fn draw(
     });
 }
 
-fn draw_item(item: &Item, part: IRect, canvas: &mut Canvas, surfaces: &Surfaces, is_smooth: bool) {
+fn draw_item(
+    (item, stamp): (&Item, Option<&Stamp>),
+    part: IRect,
+    canvas: &mut Canvas,
+    surfaces: &Surfaces,
+    is_smooth: bool,
+) {
     let mut to = To {
         item,
         part,
         canvas,
         is_smooth,
         light: Light::get(),
+        stamp,
     };
     match &item.look {
         Look::Fill(l) => to.shade(l),
@@ -327,6 +350,8 @@ struct To<'a, 'b> {
     canvas: &'a mut Canvas<'b>,
     is_smooth: bool,
     light: Light,
+    /// What it looks like, if that is known from before
+    stamp: Option<&'a Stamp>,
 }
 
 /// Nothing or all of it. What is translucent as a whole stays so.
@@ -360,45 +385,40 @@ impl To<'_, '_> {
             None => shade.at(p),
         };
         let at = self.item.place.translation;
+        let first = at.floor().as_ivec2();
+        let part = at - at.floor();
         let IRect { x0, x1, y0, y1 } = self.part;
+        let x = x0 - first.x..x1 - first.x;
         let down = shade.same_down();
-        // The colors at both ends of a row that are kept for the next one, and what is between them
-        let mut ends: Vec<Vec4> = Vec::new();
-        let mut kept: Option<(Range<i32>, Vec4)> = None;
+        // It is kept for the next one, which may be the same.
+        let (mut row, mut is_kept) = (Row::default(), false);
         for y in y0..y1 {
-            let middle = y as f32 + 0.5 - at.y;
-            let is_same = down.start < middle && middle < down.end;
-            if is_same && let Some((same, between)) = &kept {
-                self.put(y, &ends, same.clone(), *between);
+            if let Some(stamp) = self.stamp
+                && let Some((left, same, between, right)) = stamp.row(y - first.y, x.clone())
+            {
+                self.put(
+                    y,
+                    left,
+                    same.start + first.x..same.end + first.x,
+                    between,
+                    right,
+                );
                 continue;
             }
-            // What is nearly the same is always taken from the same place, or there would be faint traces where only a part
-            // is drawn again.
-            let middle = match is_same {
-                true => (down.start + down.end) / 2.0,
-                false => middle,
-            };
-            let same = shade.same_along(middle);
-            let first = ((same.start + at.x - 0.5).max(-1e8).ceil() as i32).clamp(x0, x1);
-            let last = ((same.end + at.x - 0.5).min(1e8).floor() as i32 + 1).clamp(first, x1);
-            let place = |x: i32| vec2(x as f32 + 0.5 - at.x, middle);
-            ends.clear();
-            ends.extend((x0..first).map(|x| color(place(x))));
-            ends.extend((last..x1).map(|x| color(place(x))));
-            let between = match first < last {
-                true => color(vec2((same.start + same.end) / 2.0, middle)),
-                false => Vec4::ZERO,
-            };
-            kept = is_same.then(|| (first..last, between));
-            self.put(y, &ends, first..last, between);
+            let (middle, is_same) = stamp::middle(&down, y - first.y, part);
+            if !is_same || !is_kept {
+                stamp::row(shade, part, middle, x.clone(), color, &mut row);
+            }
+            is_kept = is_same;
+            let same = row.same.start + first.x..row.same.end + first.x;
+            self.put(y, &row.left, same, row.between, &row.right);
         }
     }
 
     /// Draw a row with these colors, of which there is only one in the middle.
-    fn put(&mut self, y: i32, ends: &[Vec4], same: Range<i32>, between: Vec4) {
+    fn put(&mut self, y: i32, left: &[Vec4], same: Range<i32>, between: Vec4, right: &[Vec4]) {
         let (x0, x1) = (self.part.x0, self.part.x1);
         let light = self.light;
-        let (left, right) = ends.split_at((same.start - x0) as usize);
         if self.item.clip.shapes.is_empty() {
             let row = self.canvas.row(y, x0..x1);
             let (start, rest) = row.split_at_mut(left.len());
@@ -544,10 +564,23 @@ impl To<'_, '_> {
             return;
         }
         let light = self.light;
+        let mut between: Vec<u8> = Vec::new();
         for glyph in &glyphs.0 {
             let size = glyph.mask.size().as_ivec2();
-            let at = (place.translation + glyph.at + 0.001).round().as_ivec2();
-            let all = IRect::new(at.x, at.y, at.x + size.x, at.y + size.y);
+            let exact = place.translation + glyph.at + 0.001;
+            let mut at = exact.round().as_ivec2();
+            // Letters are between pixels, so that the space between them is even. In eighths, as nobody sees less.
+            let eighths = ((exact.x - exact.x.floor()) * 8.0).round() as u32;
+            let is_alpha = matches!(*glyph.mask, Mask::Alpha { .. });
+            let by = if self.is_smooth && is_alpha {
+                eighths % 8
+            } else {
+                0
+            };
+            if by > 0 {
+                at.x = exact.x.floor() as i32;
+            }
+            let all = IRect::new(at.x, at.y, at.x + size.x + i32::from(by > 0), at.y + size.y);
             let part = all.intersect(&self.part);
             if part.is_empty() {
                 continue;
@@ -562,7 +595,25 @@ impl To<'_, '_> {
                 let start = ((y - at.y) * size.x + part.x0 - at.x) as usize;
                 match &*glyph.mask {
                     Mask::Alpha { alpha, .. } => {
-                        let Some(alpha) = alpha.get(start..start + row.len()) else {
+                        let alpha = if by == 0 {
+                            alpha.get(start..start + row.len())
+                        } else {
+                            let first = ((y - at.y) * size.x) as usize;
+                            let line = alpha.get(first..first + size.x as usize);
+                            line.map(|line| {
+                                let of = |x: i32| match x >= 0 && x < size.x {
+                                    true => u32::from(line[x as usize]),
+                                    false => 0,
+                                };
+                                let all = (part.x0 - at.x)..(part.x1 - at.x);
+                                let all = all
+                                    .map(|x| ((of(x - 1) * by + of(x) * (8 - by) + 4) / 8) as u8);
+                                between.clear();
+                                between.extend(all);
+                                &between[..]
+                            })
+                        };
+                        let Some(alpha) = alpha else {
                             continue;
                         };
                         for (i, (pixel, alpha)) in row.iter_mut().zip(alpha).enumerate() {

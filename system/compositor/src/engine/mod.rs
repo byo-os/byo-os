@@ -3,7 +3,7 @@
 //! It has the same systems as our own one. Only what is at the end differs: instead of a picture, there is a
 //! [`Frame`] with what has changed.
 
-mod collect;
+pub(crate) mod collect;
 mod input;
 mod scene;
 #[cfg(test)]

@@ -32,12 +32,12 @@ pub use edge::EdgeProps;
 pub use monitors::{
     FollowsMonitors, StartScreens, first_window, has_focus, wanted_windows, window_of_mouse,
 };
-pub use output::{CopyProps, answer_ack, is_due};
+pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
 pub use remote::{RemoteHand, RemoteInput, RemoteStep};
 #[cfg(test)]
 pub use turn::Old;
-pub use turn::{Going, OrientationProps, Turned, Turns, turned_size};
+pub use turn::{Going, OrientationProps, Turned, Turns, to_content, turned_size};
 
 use crate::hdr::{Light, Lights};
 use crate::io::StdoutEmitter;
@@ -834,6 +834,7 @@ fn tell_screens(
     screens: Res<Screens>,
     windows: Query<Option<&crate::native::WindowOf>, With<Window>>,
     follows: Option<Res<FollowsMonitors>>,
+    software: Option<Res<crate::software::Software>>,
     nodes: Query<&ByoNode>,
     emitter: Option<Res<StdoutEmitter>>,
     mut told: Local<Vec<(String, Vec<Prop>)>>,
@@ -841,6 +842,7 @@ fn tell_screens(
     let Some(emitter) = emitter else {
         return;
     };
+    let is_paper = software.is_some_and(|s| s.paper.is_some());
     let now: Vec<(String, Vec<Prop>)> = screens
         .iter()
         .enumerate()
@@ -861,6 +863,7 @@ fn tell_screens(
             props.extend(screen.cutout.as_deref().map(|c| Prop::val("cutout", c)));
             props.extend(screen.orientation.map(|o| Prop::val("orientation", o)));
             props.extend(screen.light.to_props());
+            props.extend(is_paper.then(|| Prop::flag("paper")));
             match screen.source {
                 Source::Virtual(entity) => {
                     let node = nodes.get(entity).ok();

@@ -57,6 +57,7 @@ use crate::props::layer::LayerProps;
 use crate::props::types::ByoTextureFormat;
 use crate::props::view::ViewProps;
 use crate::screens::Screens;
+use crate::software::Software;
 use crate::style::edges::Edges;
 use crate::style::tailwind::TransformStyle;
 use crate::tree::ByoNode;
@@ -224,11 +225,12 @@ impl Effects {
     }
 
     fn needs_group(&self) -> bool {
-        self.opacity < 1.0
-            || self.emerge < 1.0
-            || self.clip_corners
-            || self.has_backdrop()
-            || self.drop_shadow.is_some()
+        self.has_backdrop() || self.is_one()
+    }
+
+    /// Whether it has to be drawn on its own even if what is behind doesn't matter.
+    fn is_one(&self) -> bool {
+        self.opacity < 1.0 || self.emerge < 1.0 || self.clip_corners || self.drop_shadow.is_some()
     }
 
     /// What has to be known of what is behind, at this scale
@@ -393,6 +395,75 @@ pub struct GroupMaterial {
     reflection: Option<Handle<Image>>,
 }
 
+impl GroupMaterial {
+    /// The same for [`crate::software`], with its place in the window. `id` has a number for each picture.
+    pub fn drawn(&self, mut id: impl FnMut(&Handle<Image>) -> u64) -> (Vec2, byo_raster::Group) {
+        use byo_raster::{Corners, RoundBox};
+        let p = &self.params;
+        let corner = p.quad.xy();
+        let place = |r: Vec4| (r.xy() - corner, r.zw());
+        let matrix = Mat2::from_cols_array(&p.to_node.to_array());
+        let to_node = Affine2 {
+            matrix2: matrix,
+            translation: p.to_node_offset,
+        };
+        let radii = p.radius.to_array().map(Vec2::splat);
+        let backdrop = self.backdrop.as_ref().filter(|_| p.has_backdrop != 0);
+        let backdrop = backdrop.map(|image| byo_raster::Backdrop {
+            image: id(image),
+            at: place(p.backdrop),
+            saturate: p.saturate,
+            refraction: p.refraction,
+            bevel: p.bevel,
+            ripple: p.ripple,
+            mirroring: (p.mirror > 0.0).then(|| byo_raster::Mirroring {
+                image: id(self.reflection.as_ref().unwrap_or(image)),
+                amount: p.mirror,
+                edge: p.edge,
+                reach: p.reach,
+                bubble: p.bubble,
+            }),
+            glass: (p.glass != Vec4::ZERO || p.glass_tint != Vec4::ZERO).then_some(
+                byo_raster::Glass {
+                    light: p.glass.x,
+                    lines: p.glass.y,
+                    shadow: p.glass.z,
+                    tint: p.glass_tint,
+                    origin: corner,
+                },
+            ),
+        });
+        let (min, size) = place(p.content);
+        let group = byo_raster::Group {
+            size: p.quad.zw(),
+            content: (p.has_content > 0.0).then(|| (id(&self.content), min, size)),
+            opaque: byo_raster::Opaque::default(),
+            to_node: to_node * Affine2::from_translation(corner),
+            node: RoundBox {
+                min: -p.half_size,
+                max: p.half_size,
+                corners: Corners(radii),
+            },
+            opacity: p.opacity,
+            clips_corners: p.clip_corners > 0.0,
+            emerge: p.emerge,
+            is_emerge_flat: p.emerge_flat > 0.0,
+            backdrop,
+            shadow: self.shadow.as_ref().map(|image| byo_raster::DropShadow {
+                image: id(image),
+                at: place(p.shadow),
+                color: p.shadow_color,
+                is_atop: self.shadow_atop,
+            }),
+            outer: (p.outer, p.line_widths.x),
+            inner: (p.inner, p.line_widths.y),
+            is_light: p.is_light > 0.0,
+            unit: p.unit,
+        };
+        (corner, group)
+    }
+}
+
 /// What needs another pipeline
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct GroupKey {
@@ -551,10 +622,18 @@ pub fn update_groups(
     >,
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<GroupMaterial>>,
+    software: Option<Res<Software>>,
 ) {
+    let (is_direct, is_plain) = software.map_or((false, false), |s| (s.is_direct, s.is_plain));
     for (entity, effects, transform, nested, (alone, mirrored), has_group) in &nodes {
         let is_apart = nested || alone || mirrored;
-        let needs_group = is_apart || effects.needs_group() || detail::is_small(transform.scale);
+        let needs_group = match is_direct {
+            // Everything is drawn right into the picture of the screen, and only others get pictures of their own.
+            true => alone || mirrored,
+            false if is_apart || detail::is_small(transform.scale) => true,
+            false if is_plain => effects.is_one(),
+            false => effects.needs_group(),
+        };
         if needs_group == has_group {
             continue;
         }
@@ -742,7 +821,7 @@ pub fn arrange_groups(
     >,
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<GroupMaterial>>,
-    device: Option<Res<RenderDevice>>,
+    (device, software): (Option<Res<RenderDevice>>, Option<Res<Software>>),
     mut commands: Commands,
     (mut had_groups, screens, picked): (Local<bool>, Option<Res<Screens>>, Res<Picked>),
 ) {
@@ -1199,9 +1278,9 @@ pub fn arrange_groups(
         }
         let is_shaped = shadow.is_some();
         // Without this, it falls on everything.
-        let can_be_atop = device
-            .as_ref()
-            .is_some_and(|d| d.features().contains(WgpuFeatures::DUAL_SOURCE_BLENDING));
+        let can_be_atop = device.as_ref().map_or(software.is_some(), |d| {
+            d.features().contains(WgpuFeatures::DUAL_SOURCE_BLENDING)
+        });
         let shadow_atop = can_be_atop && effects.drop_shadow.is_some_and(|s| s.atop);
         let line = |line: Option<Line>| match line.filter(|_| is_shaped) {
             Some(line) => (as_linear(line.color), line.width.physical(scale)),

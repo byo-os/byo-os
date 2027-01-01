@@ -81,6 +81,17 @@ struct Due {
     emitter: Option<StdoutEmitter>,
 }
 
+/// The same for a renderer that isn't in another world: answer after the frame is drawn.
+pub fn answer_now(world: &mut World) {
+    let mut requests = world.resource_mut::<FrameRequests>();
+    let requests = requests.bypass_change_detection();
+    let seqs = std::mem::take(&mut requests.visible);
+    let refresh_rate = requests.refresh_rate;
+    if let Some(emitter) = world.get_resource::<StdoutEmitter>() {
+        tell(seqs, refresh_rate, emitter);
+    }
+}
+
 fn extract(mut world: ResMut<MainWorld>, mut due: ResMut<Due>) {
     if due.emitter.is_none() {
         due.emitter = world.get_resource::<StdoutEmitter>().cloned();
@@ -91,16 +102,19 @@ fn extract(mut world: ResMut<MainWorld>, mut due: ResMut<Due>) {
 }
 
 fn answer(mut due: ResMut<Due>) {
-    if due.seqs.is_empty() {
+    let seqs = std::mem::take(&mut due.seqs);
+    if let Some(emitter) = &due.emitter {
+        tell(seqs, due.refresh_rate, emitter);
+    }
+}
+
+fn tell(seqs: Vec<u64>, refresh_rate: Option<u32>, emitter: &StdoutEmitter) {
+    if seqs.is_empty() {
         return;
     }
-    let seqs = std::mem::take(&mut due.seqs);
-    let Some(emitter) = &due.emitter else {
-        return;
-    };
     let time = now();
     // Microseconds between frames.
-    let refresh = due.refresh_rate.filter(|r| *r > 0);
+    let refresh = refresh_rate.filter(|r| *r > 0);
     let refresh = refresh.map(|r| 1_000_000_000 / r as u64);
     let mut props = vec![byo::Prop::val("time", time.to_string())];
     props.extend(refresh.map(|r| byo::Prop::val("refresh", r.to_string())));

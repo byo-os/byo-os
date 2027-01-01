@@ -52,6 +52,13 @@ impl Mirror {
         self.cut.as_ref().map(|cut| cut.camera)
     }
 
+    /// The same for [`crate::software`]: which pixels of the drawing become one of the image, how large that is, and the
+    /// parts of it that something is in
+    pub fn reduction(&self) -> Option<(Vec2, f32, UVec2, &[URect])> {
+        let cut = self.cut.as_ref()?;
+        Some((cut.fit.offset, cut.fit.ratio, cut.size, &cut.parts))
+    }
+
     pub fn target(&self) -> Entity {
         self.target
     }

@@ -186,6 +186,11 @@ struct Mixed {
 /// The up to three inks that together come closest to a color, looking for one after the other
 fn inks(color: [u8; 3]) -> Mixed {
     const PARTS: i32 = 16;
+    /// Less than this between the channels is a gray, which would have red or green dots otherwise.
+    const LEAST_COLOR: u8 = 24;
+    let (least, most) = (color.iter().min(), color.iter().max());
+    let is_gray = most.zip(least).is_some_and(|(a, b)| a - b < LEAST_COLOR);
+    let inks = if is_gray { 2 } else { INKS.len() };
     let color = color.map(|v| from_srgb(f32::from(v) / 255.0));
     let goal = Vec3::from(color);
     // Steps of dark colors are easier to see.
@@ -196,7 +201,7 @@ fn inks(color: [u8; 3]) -> Mixed {
         let kinds = counts.iter().filter(|c| **c > 0).count();
         let after = |ink: usize| (sum + Vec3::from(INKS[ink].1)) / (used + 1) as f32;
         let error = |ink: &usize| (seen(after(*ink)) - seen(goal)).length_squared();
-        let can = (0..INKS.len()).filter(|i| kinds < 3 || counts[*i] > 0);
+        let can = (0..inks).filter(|i| kinds < 3 || counts[*i] > 0);
         let best = can
             .min_by(|a, b| error(a).total_cmp(&error(b)))
             .unwrap_or(0);
@@ -286,6 +291,8 @@ mod tests {
             assert!(used.len() <= 3 && used.iter().all(|p| inks.contains(p)));
         }
         assert_eq!(all(shown(Screen::Inks, 0xffff_ffff)), [0xffff_ffff]);
+        let gray = all(shown(Screen::Inks, 0xff71_717a));
+        assert_eq!(gray, [0xff00_0000, 0xffff_ffff]);
         let orange = all(shown(Screen::Inks, 0xffff_8000));
         assert!(orange.contains(&0xffff_0000) && orange.contains(&0xffff_ff00));
     }

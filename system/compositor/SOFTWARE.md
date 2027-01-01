@@ -1,0 +1,65 @@
+# Without a GPU, and e-ink
+
+The compositor can draw everything itself, for computers without a GPU, virtual machines and tests. That is faster than a driver that only
+pretends to be a GPU, as only what has changed is drawn.
+
+| Flag                  | What it does                                                                                  |
+|-----------------------|-----------------------------------------------------------------------------------------------|
+| `--software`          | looks as on a GPU, with glass, blur and reflections                                            |
+| `--software=plain`    | nothing is blurred, bent or mirrored. Glass and bubbles have a color of their own instead. Opacity, round corners and shadows are as before |
+| `--software=direct`   | all is drawn right into the picture of the screen                                              |
+| `--software=simple`   | the same, without soft shadows, relief and motion, for very slow computers                     |
+| `--eink[=<colors>]`   | like `simple`, with the colors of [e-ink](#e-ink)                                              |
+| `--gpu`               | uses a GPU, or a driver that pretends to be one, in any case                                   |
+
+`./run.sh` takes them, too. Without any, a GPU is used if there is one. On Linux, that is if there is a `/dev/dri/renderD*`, `/dev/nvidia0`
+or `/dev/dxg`. On other systems, there always is one.
+
+They work with `--headless`, screenshots, `virtual-screen` and `screen-copy`, too.
+
+## Composited or direct
+
+Usually, a view with opacity, a layer and so on has a picture of its own, which is then put into that of the screen. So it can have
+any effect as a whole, and if it moves, nothing in it is drawn again.
+
+With `direct`, there is only one picture, as in Windows 95 or X11 before there were compositors. Where something has changed, or was
+covered and isn't any more, everything that one sees there is drawn again, from the front to the back. Whatever moves is copied within
+the picture. Programs don't notice any of it, as the compositor knows the whole tree. It needs the least memory, but effects are only
+about the same:
+
+- each view in something with opacity has that opacity itself, so they shine through each other
+- a `drop-shadow` is the shadow of the box
+- only views that others show with `$view(id)` still have a picture of their own
+
+## What is different from a GPU
+
+- Layers at the top level are flat: they can be moved, turned and scaled, but there is no perspective, and no light, bloom or glass that bends
+  light in space. They are sorted by how far away their middle is.
+- Borders with a gradient have its middle color.
+- Bubbles mirror only what is closer than 40 px.
+- HDR is shown as SDR.
+- Buffers that are only on a GPU (dma-buf) stay empty.
+- If a screen is turned or the theme changes, that isn't animated.
+
+## E-ink
+
+`<colors>` is `mono`, `gray4`, `gray16` (the usual one), `color` (16 steps of red, green and blue, as with a filter in front of gray e-ink)
+or `color6` (black, white, red, yellow, green and blue ink). Everything in between is a pattern of dots, which stay the same as long as
+what is there does.
+
+Nothing moves or fades, contrast is high, and there is a new picture at most every 120 ms, with all that has happened until then. The
+`screen` objects have `paper`, so `byo-settings` makes everything light, unless someone has chosen dark. With only black and white or a few
+inks, lines and text are black, as gray ones would be dots.
+
+The compositor shows this in a window, or full screen. It doesn't talk to panels itself: there are many kinds, and how and when they
+refresh is up to their driver. A program for one starts the compositor with `--headless --eink`, makes a `virtual-screen`, and gets each
+picture with what has changed in it, see [`SCREENS.md`](SCREENS.md).
+
+## How it works
+
+`software/collect.rs` finds what each camera would draw after Bevy has done the layout, as a list for [`byo-raster`](../../libs/raster/RASTER.md).
+`painter.rs` compares it with the last one and draws the difference, and `present.rs` puts it into the windows, with only the changed parts
+where the system can do that. Bevy has no renderer then. If you add something that is drawn, it needs to be there as well.
+
+`RUST_LOG=byo_compositor::software=trace` says how many pixels were drawn and how long it took. The tests compare what was drawn bit by bit with
+the same from the start, for each of the flags.

@@ -20,6 +20,7 @@ The compositor has a `screen` object for each one, also if there is only one:
 | `device`                      | What it is used as, such as `phone`. There is nothing for a desktop, see [`DEVICES.md`](../../services/DEVICES.md) |
 | `hdr-capable`, `hdr`, `headroom`, `gamut` | Whether it can show more than white, and does, see [`COLOR.md`](COLOR.md#what-programs-hear) |
 | `cutout`                      | Where a camera is: `x y width height`, in logical pixels on this screen        |
+| `paper`                       | The screen is e-ink, see [`SOFTWARE.md`](SOFTWARE.md#e-ink). Everything is light then, unless someone chooses dark |
 
 Others see the ID with the name of the compositor, as in `compositor:dp-1`, and use it like that. In Rust, `byo::screens::Screens` knows
 them all, with one line for each command.

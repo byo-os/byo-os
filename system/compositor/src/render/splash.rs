@@ -114,6 +114,19 @@ struct Params {
     radius: f32,
 }
 
+impl SplashMaterial {
+    /// The same for [`crate::software`]
+    pub fn drawn(&self, shape: byo_raster::RoundBox) -> byo_raster::Splash {
+        let Params { color, at, radius } = self.params;
+        byo_raster::Splash {
+            shape,
+            color,
+            at,
+            radius,
+        }
+    }
+}
+
 impl UiMaterial for SplashMaterial {
     fn fragment_shader() -> ShaderRef {
         "embedded://byo_compositor/render/splash.wgsl".into()

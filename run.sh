@@ -6,6 +6,8 @@
 #   ./run.sh --phone     in a window with the size of a phone, see services/PHONES.md
 #   ./run.sh --phone-and-desktop   both at once, in two windows
 #   ./run.sh --phone --turn-window   has the window turn instead of what is in it if the phone is turned
+#   ./run.sh --software  without a GPU, and --software=plain, =direct or =simple for slow computers, or --eink, see
+#                        system/compositor/SOFTWARE.md. This happens by itself if there is no GPU. --gpu prevents that.
 #
 # What it is told otherwise goes to the orchestrator.
 set -eu
@@ -14,12 +16,14 @@ cd "$(dirname "$0")"
 profile=$(cat target/byo-profile 2>/dev/null || echo debug)
 phone=
 turns=
+draws=
 while :; do
   case ${1:-} in
     --release | --debug) profile=${1#--} && shift ;;
     --phone) phone="--size 390x844" && shift ;;
     --phone-and-desktop) phone="--screens phone,desktop" && shift ;;
     --turn-window) turns=" --turn-window" && shift ;;
+    --software | --software=* | --eink | --eink=* | --gpu) draws=" $1" && shift ;;
     *) break ;;
   esac
 done
@@ -46,7 +50,7 @@ if [ -z "${BYO_CONFIG:-}" ]; then
   mv "$BYO_CONFIG.$$" "$BYO_CONFIG"
   export BYO_CONFIG
 fi
-phone=$phone$turns
+phone=$phone$turns$draws
 if [ -n "$phone" ]; then
   sed 's/"byo-compositor"/"byo-compositor '"$phone"'"/' "$BYO_CONFIG" >"$bin/phone.toml.$$"
   mv "$bin/phone.toml.$$" "$bin/phone.toml"

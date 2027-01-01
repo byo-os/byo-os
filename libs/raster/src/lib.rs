@@ -4,6 +4,7 @@
 //! the last one, and what has only moved, which [`Pixmap::shift`] copies. [`paint`] draws the rest, and of each item only
 //! what nothing opaque in front of it covers, so most pixels are written once. [`Paper`] makes pictures for e-ink of it.
 
+mod behind;
 mod change;
 mod color;
 mod effect;
@@ -15,11 +16,12 @@ mod pixmap;
 mod region;
 mod shape;
 mod soften;
+mod stamp;
 
 pub use change::{Change, changes};
 pub use color::{decode, encode, from_srgb, over, to_srgb};
 pub use effect::{Edges, MOST_LINES, Relief, Splash};
-pub use group::{Backdrop, DropShadow, Glass, Group, Mirroring};
+pub use group::{Backdrop, DropShadow, Glass, Group, Mirroring, Opaque};
 pub use item::{Capture, Clip, ClipShape, Item, Look};
 pub use paint::{Options, Surfaces, paint};
 pub use paper::{Paper, Screen};

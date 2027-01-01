@@ -101,7 +101,7 @@ fn forget_redraws(mut redraws: ResMut<Messages<RequestRedraw>>) {
 
 /// The last frame that was drawn.
 #[derive(Default)]
-struct Last {
+pub struct Last {
     tick: Option<Tick>,
     /// What the windows were like. The rest of their component changes with the mouse.
     windows: Vec<(Entity, UVec2, f32)>,
@@ -115,7 +115,7 @@ struct Last {
 }
 
 impl Last {
-    fn needs_frame(&mut self, world: &mut World) -> bool {
+    pub fn needs_frame(&mut self, world: &mut World) -> bool {
         let now = Instant::now();
         let is_late = (self.skipped).is_some_and(|since| now - since >= CORRECTED_AFTER);
         // Both have to be asked, as they remember what they have said.
@@ -156,6 +156,11 @@ impl Last {
             wake_later(world);
         }
         false
+    }
+
+    /// The last frame is only there in case that something was missed.
+    pub fn is_corrected(&self) -> bool {
+        self.is_corrected
     }
 
     fn has_other_window(&mut self, world: &mut World) -> bool {

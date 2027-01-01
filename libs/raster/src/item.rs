@@ -136,6 +136,15 @@ impl Item {
         self.bounds
     }
 
+    /// About how many pixels with only a color one of these is
+    pub(crate) fn work(&self) -> i64 {
+        match &self.look {
+            Look::Relief(_) | Look::Splash(_) | Look::Shadow(_) => 16,
+            Look::Group(group) if !group.is_simple() => 16,
+            _ => 1,
+        }
+    }
+
     pub(crate) fn is_plain(&self) -> bool {
         is_plain(self.place.matrix2)
     }
@@ -186,7 +195,7 @@ impl Item {
                 let cut = |(min, max): (Vec2, Vec2)| (min.max(l.to.0), max.min(l.to.1));
                 l.shape.inside().map(cut).collect()
             }
-            Look::Group(l) if l.opacity >= 1.0 && l.emerge >= 1.0 => l.opaque.clone(),
+            Look::Group(l) if l.opacity >= 1.0 && l.emerge >= 1.0 => l.opaque.0.clone(),
             _ => return Vec::new(),
         };
         let inside = self.clip.inside();

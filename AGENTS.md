@@ -719,6 +719,13 @@ A `buffer` says what its numbers stand for with `color`, such as `bt2020-pq`. Wh
 floating-point numbers, where 1 is the white of everything else. Otherwise, all is converted to sRGB. New passes of the compositor must not cut off
 what is above 1. See [`system/compositor/COLOR.md`](system/compositor/COLOR.md).
 
+### Without a GPU, and e-ink
+
+`byo-compositor --software` draws everything without a GPU, with `libs/raster`, also by itself if there is none. `--software=plain` has no
+blur and reflections, `--software=direct` draws right into the picture of the screen without compositing, as desktops once did, and `--eink` is for
+paper with few colors. A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
+[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md).
+
 ### Several screens
 
 Each is a `screen` object, and shows a part of one plane, whose 0 is the corner of the main one. What is at the top level is on the main one, unless it says `screen=<id>`.

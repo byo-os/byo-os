@@ -117,6 +117,57 @@ fn item(thing: &Thing) -> Item {
     )
 }
 
+/// Some panes of glass in front of some of the things, which move, too
+fn with_glass(items: Vec<Item>, step: u32, seed: u64) -> Vec<Item> {
+    let part = IRect::new(0, 0, 190, 150);
+    let capture = Capture {
+        to: vec![(5, 3.0), (6, 1.0)],
+    };
+    let pane = |i: u64| {
+        let size = vec2(24.0, 18.0);
+        let steps = if i == 1 { step as f32 } else { 0.0 };
+        let at = vec2(20.0 + 50.0 * i as f32, 90.0 - 30.0 * i as f32 + 4.0 * steps);
+        let glass = Group {
+            size,
+            content: None,
+            opaque: Opaque::default(),
+            to_node: Affine2::from_translation(-size / 2.0),
+            node: RoundBox {
+                min: -size / 2.0,
+                max: size / 2.0,
+                corners: Corners::all(6.0),
+            },
+            opacity: 1.0,
+            clips_corners: false,
+            emerge: 1.0,
+            is_emerge_flat: false,
+            backdrop: Some(Backdrop {
+                image: 5,
+                at: (-at, vec2(190.0, 150.0)),
+                saturate: 1.2,
+                refraction: 4.0,
+                bevel: 5.0,
+                ripple: 0.0,
+                mirroring: None,
+                glass: None,
+            }),
+            shadow: None,
+            outer: (Vec4::ZERO, 0.0),
+            inner: (Vec4::ZERO, 0.0),
+            is_light: true,
+            unit: 1.0,
+        };
+        let place = Affine2::from_translation(at);
+        let look = Look::Group(Box::new(glass));
+        Item::new((2000 + i, 0), place, Clip::all(), look)
+    };
+    let mut new = items;
+    let at = new.len() * (seed as usize % 3) / 2;
+    new.insert(at, Item::capture((2000, 0), part, capture));
+    (0..3).for_each(|i| new.insert(at + 1 + i, pane(i as u64)));
+    new
+}
+
 fn all(items: &[Item], options: &Options) -> Pixmap {
     let mut target = Pixmap::new(SIZE);
     let damage = Region::from(target.rect());
@@ -131,7 +182,7 @@ fn what_changes_is_enough() {
         ..Options::default()
     };
     let mut copied = 0;
-    for seed in 1..60 {
+    for seed in 1..120 {
         let random = &mut Random(0x9e37_79b9_7f4a_7c15_u64.wrapping_mul(seed));
         let mut next = 0;
         let mut add = |random: &mut Random| {
@@ -140,9 +191,16 @@ fn what_changes_is_enough() {
         };
         let count = 4 + random.below(14);
         let mut things: Vec<Thing> = (0..count).map(|_| add(random)).collect();
-        let mut old: Vec<Item> = things.iter().map(item).collect();
+        let drawn = |things: &[Thing], step: u32| {
+            let items: Vec<Item> = things.iter().map(item).collect();
+            match seed % 2 {
+                0 => with_glass(items, step, seed),
+                _ => items,
+            }
+        };
+        let mut old = drawn(&things, 0);
         let mut picture = all(&old, &options);
-        for step in 0..12 {
+        for step in 0..12_u32 {
             if random.chance(70) {
                 let by = vec2(0.0, random.below(21) as f32 - 10.0);
                 let scrolled = things.iter_mut().filter(|t| t.scrolls);
@@ -163,7 +221,7 @@ fn what_changes_is_enough() {
                 let last = things.len() - 1;
                 things.swap(0, last);
             }
-            let new: Vec<Item> = things.iter().map(item).collect();
+            let new = drawn(&things, step + 1);
             let change = changes(&old, &new, picture.rect());
             if let Some((to, by)) = &change.shift {
                 copied += 1;
@@ -234,7 +292,7 @@ fn glass_sees_what_is_behind_it() {
     let glass = Group {
         size: vec2(100.0, 50.0),
         content: None,
-        opaque: Vec::new(),
+        opaque: Opaque::default(),
         to_node: Affine2::from_translation(vec2(-50.0, -25.0)),
         node: RoundBox {
             min: vec2(-50.0, -25.0),
@@ -289,6 +347,6 @@ fn glass_sees_what_is_behind_it() {
         &mut Surfaces::new(),
         &options,
     );
-    assert!(drawn.contains(&part));
+    assert!(drawn.contains(&IRect::new(47, 52, 153, 108)));
     assert_eq!(picture, right);
 }

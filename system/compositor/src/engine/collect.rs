@@ -922,7 +922,7 @@ fn pattern(pattern: &Pattern, size: Vec2) -> Option<Gradient> {
 }
 
 /// The nine parts of a picture whose corners keep their size
-fn sliced(slicer: &TextureSlicer, source: Rect, size: Vec2) -> Vec<(Rect, Rect)> {
+pub fn sliced(slicer: &TextureSlicer, source: Rect, size: Vec2) -> Vec<(Rect, Rect)> {
     let BorderRect {
         min_inset: min,
         max_inset: max,
@@ -978,7 +978,7 @@ fn sliced(slicer: &TextureSlicer, source: Rect, size: Vec2) -> Vec<(Rect, Rect)>
 const MOST_TILES: f32 = 4096.0;
 
 /// Fill `to` with copies of `from` that are this large. The last ones are cut off.
-fn tiled(from: Rect, to: Rect, step: Vec2) -> Vec<(Rect, Rect)> {
+pub fn tiled(from: Rect, to: Rect, step: Vec2) -> Vec<(Rect, Rect)> {
     let step = step.max(Vec2::splat(0.5));
     let count = (to.size() / step).ceil();
     if count.element_product() > MOST_TILES {

@@ -458,6 +458,12 @@ impl Ramp {
         }
     }
 
+    /// The color halfway, not multiplied
+    pub fn middle(&self) -> Option<Vec4> {
+        let (first, last) = self.ends();
+        (!self.stops.is_empty()).then(|| self.mixed((first + last) / 2.0))
+    }
+
     pub fn is_opaque(&self) -> bool {
         self.stops.iter().all(|s| s.1.w >= 1.0)
     }

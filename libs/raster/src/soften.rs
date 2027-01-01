@@ -19,99 +19,170 @@ pub fn blur_step(blur: f32) -> u32 {
 /// Blur a part of a picture. The result has one pixel for [`blur_step`] of them in each direction. Beyond the edge of the
 /// picture, there is the same as at the edge with `goes_on`, and nothing otherwise.
 pub fn blur(from: &Pixmap, part: IRect, blur: f32, goes_on: bool) -> Pixmap {
+    blur_with(from, part, blur, goes_on, 1)
+}
+
+/// Do something with each row, where the first one is `0`, with several threads if there are many pixels.
+fn rows<T: Send>(
+    all: &mut [T],
+    width: usize,
+    threads: usize,
+    each: impl Fn(usize, &mut [T]) + Sync,
+) {
+    const LEAST: usize = 1 << 14;
+    let width = width.max(1);
+    let threads = (all.len() / LEAST).clamp(1, threads.max(1));
+    let count = (all.len() / width).div_ceil(threads).max(1);
+    let work = |first: usize, rows: &mut [T]| {
+        let rows = rows.chunks_exact_mut(width).enumerate();
+        rows.for_each(|(i, row)| each(first + i, row));
+    };
+    if threads == 1 {
+        return work(0, all);
+    }
+    std::thread::scope(|scope| {
+        for (i, rows) in all.chunks_mut(count * width).enumerate() {
+            let work = &work;
+            scope.spawn(move || work(i * count, rows));
+        }
+    });
+}
+
+/// The same with several threads
+pub(crate) fn blur_with(
+    from: &Pixmap,
+    part: IRect,
+    blur: f32,
+    goes_on: bool,
+    threads: usize,
+) -> Pixmap {
     let step = blur_step(blur) as i32;
     let size = UVec2::new(
         (part.width() as u32).div_ceil(step as u32),
         (part.height() as u32).div_ceil(step as u32),
     );
-    let mut small = small(from, part, step, size, goes_on);
+    let (width, height) = (size.x as usize, size.y as usize);
     let sigma = blur / step as f32;
-    if sigma > 0.05 {
-        let (width, height) = (size.x as usize, size.y as usize);
-        let mut row = Vec::new();
-        for line in small.chunks_exact_mut(width.max(1)) {
-            soften(line, sigma, goes_on, &mut row);
-        }
-        // Columns are rows of the picture on its side.
-        let mut turned = vec![Vec4::ZERO; small.len()];
-        for y in 0..height {
-            for x in 0..width {
-                turned[x * height + y] = small[y * width + x];
-            }
-        }
-        for line in turned.chunks_exact_mut(height.max(1)) {
-            soften(line, sigma, goes_on, &mut row);
-        }
-        for y in 0..height {
-            for x in 0..width {
-                small[y * width + x] = turned[x * height + y];
-            }
-        }
-    }
+    let soft = Softness::new(sigma);
+    let mut small = vec![Vec4::ZERO; width * height];
+    rows(&mut small, width, threads, |y, line| {
+        shrink(from, part, step, goes_on, y as i32, line);
+        soft.soften(line, goes_on);
+    });
     let light = Light::get();
-    let pixels = small.into_iter().map(|c| light.encode(c)).collect();
-    Pixmap::from_pixels(size, pixels)
+    let mut result = Pixmap::new(size);
+    if sigma <= 0.05 {
+        rows(&mut result.pixels, width, threads, |y, line| {
+            let small = small[y * width..].iter();
+            line.iter_mut()
+                .zip(small)
+                .for_each(|(to, c)| *to = light.encode(*c));
+        });
+        return result;
+    }
+    // Columns are rows of the picture on its side.
+    let mut turned = vec![Vec4::ZERO; small.len()];
+    rows(&mut turned, height, threads, |x, line| {
+        for (y, to) in line.iter_mut().enumerate() {
+            *to = small[y * width + x];
+        }
+        soft.soften(line, goes_on);
+    });
+    rows(&mut result.pixels, width, threads, |y, line| {
+        for (x, to) in line.iter_mut().enumerate() {
+            *to = light.encode(turned[x * height + y]);
+        }
+    });
+    result
 }
 
-fn small(from: &Pixmap, part: IRect, step: i32, size: UVec2, goes_on: bool) -> Vec<Vec4> {
+/// A row of a picture that is smaller, where each pixel is the mean of some
+fn shrink(from: &Pixmap, part: IRect, step: i32, goes_on: bool, y: i32, line: &mut [Vec4]) {
     let light = Light::get();
     let all = from.rect();
-    let share = 1.0 / (step * step) as f32;
-    let mut small = vec![Vec4::ZERO; size.x as usize * size.y as usize];
-    if all.is_empty() || size.x == 0 {
-        return small;
+    if all.is_empty() {
+        return;
     }
-    for (y, line) in small.chunks_exact_mut(size.x as usize).enumerate() {
-        for in_step in 0..step {
-            let y = part.y0 + y as i32 * step + in_step;
-            if !goes_on && (y < 0 || y >= all.y1) {
-                continue;
-            }
-            let row = from.row(y.clamp(0, all.y1 - 1) as u32);
-            for (x, to) in line.iter_mut().enumerate() {
-                let start = part.x0 + x as i32 * step;
-                for x in start..start + step {
-                    if goes_on || (x >= 0 && x < all.x1) {
-                        *to += light.decode(row[x.clamp(0, all.x1 - 1) as usize]);
-                    }
+    let share = 1.0 / (step * step) as f32;
+    for in_step in 0..step {
+        let y = part.y0 + y * step + in_step;
+        if !goes_on && (y < 0 || y >= all.y1) {
+            continue;
+        }
+        let row = from.row(y.clamp(0, all.y1 - 1) as u32);
+        for (x, to) in line.iter_mut().enumerate() {
+            let start = part.x0 + x as i32 * step;
+            for x in start..start + step {
+                if goes_on || (x >= 0 && x < all.x1) {
+                    *to += light.decode(row[x.clamp(0, all.x1 - 1) as usize]);
                 }
             }
         }
-        line.iter_mut().for_each(|c| *c *= share);
     }
-    small
+    line.iter_mut().for_each(|c| *c *= share);
 }
 
-/// Blur a row of pixels with this standard deviation.
-fn soften(line: &mut [Vec4], sigma: f32, goes_on: bool, old: &mut Vec<Vec4>) {
-    if sigma < 2.0 {
+/// How to blur a row of pixels
+enum Softness {
+    Not,
+    /// How much of those around it a pixel gets
+    Weights(Vec<f32>),
+    /// Three means in a row are nearly the same, and take as long for any blur. This is how many it has on each side.
+    Means(f32),
+}
+
+impl Softness {
+    /// With this standard deviation
+    fn new(sigma: f32) -> Self {
+        if sigma <= 0.05 {
+            return Self::Not;
+        }
+        if sigma >= 2.0 {
+            return Self::Means(((4.0 * sigma * sigma + 1.0).sqrt() - 1.0) / 2.0);
+        }
         let reach = (2.5 * sigma).ceil() as i32;
         let weight = |i: i32| (-(i * i) as f32 / (2.0 * sigma * sigma)).exp();
         let sum: f32 = (-reach..=reach).map(weight).sum();
-        let weights: Vec<f32> = (-reach..=reach).map(|i| weight(i) / sum).collect();
-        old.clear();
-        old.extend_from_slice(line);
-        for (x, to) in line.iter_mut().enumerate() {
-            let pixels = weights.iter().zip(-reach..);
-            *to = pixels
-                .map(|(w, i)| at(old, x as i32 + i, goes_on) * *w)
-                .sum();
-        }
-        return;
+        Self::Weights((-reach..=reach).map(|i| weight(i) / sum).collect())
     }
-    // Three means in a row are nearly the same, and take as long for any blur.
-    let radius = ((4.0 * sigma * sigma + 1.0).sqrt() - 1.0) / 2.0;
-    let (whole, rest) = (radius.floor() as i32, radius.fract());
-    let share = 1.0 / (2.0 * radius + 1.0);
-    for _ in 0..3 {
-        old.clear();
-        old.extend_from_slice(line);
-        let mut sum: Vec4 = (-whole..=whole).map(|i| at(old, i, goes_on)).sum();
-        for (x, to) in line.iter_mut().enumerate() {
-            let x = x as i32;
-            let ends = at(old, x - whole - 1, goes_on) + at(old, x + whole + 1, goes_on);
-            *to = (sum + ends * rest) * share;
-            sum += at(old, x + whole + 1, goes_on) - at(old, x - whole, goes_on);
+
+    fn soften(&self, line: &mut [Vec4], goes_on: bool) {
+        match self {
+            Self::Not => {}
+            Self::Weights(weights) => {
+                // With what is beyond both ends, so that nobody has to ask for each pixel
+                let reach = weights.len() / 2;
+                let ends = match (line.first(), line.last()) {
+                    (Some(first), Some(last)) if goes_on => (*first, *last),
+                    _ => (Vec4::ZERO, Vec4::ZERO),
+                };
+                let mut old = Vec::with_capacity(line.len() + 2 * reach);
+                old.resize(reach, ends.0);
+                old.extend_from_slice(line);
+                old.resize(line.len() + 2 * reach, ends.1);
+                for (to, old) in line.iter_mut().zip(old.windows(weights.len())) {
+                    *to = old.iter().zip(weights).map(|(c, w)| *c * *w).sum();
+                }
+            }
+            Self::Means(radius) => {
+                let (whole, rest) = (radius.floor() as i32, radius.fract());
+                let share = 1.0 / (2.0 * radius + 1.0);
+                let mut old = Vec::with_capacity(line.len());
+                for _ in 0..3 {
+                    old.clear();
+                    old.extend_from_slice(line);
+                    let mut sum: Vec4 = (-whole..=whole).map(|i| at(&old, i, goes_on)).sum();
+                    for (x, to) in line.iter_mut().enumerate() {
+                        let x = x as i32;
+                        let (before, next) = (
+                            at(&old, x - whole - 1, goes_on),
+                            at(&old, x + whole + 1, goes_on),
+                        );
+                        *to = (sum + (before + next) * rest) * share;
+                        sum += next - at(&old, x - whole, goes_on);
+                    }
+                }
+            }
         }
     }
 }

@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use bevy::prelude::*;
 use byo::{FromProps, Prop};
+use byo_raster::Screen;
 
 use super::breakpoint::Around;
 use super::images::{Files, SkinImage};
@@ -21,6 +22,7 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::scale::Scale;
 use crate::screens::Screens;
+use crate::software::Software;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Theme {
@@ -32,6 +34,10 @@ pub struct Theme {
     /// How much larger all text is
     pub text_scale: f32,
     pub has_reduced_motion: bool,
+    /// Nothing fades, either, as on e-ink, where each step would be seen.
+    pub is_still: bool,
+    /// There are only black and white, or a few inks. Everything else would be dots.
+    pub is_bare: bool,
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
     pub is_phone: bool,
@@ -69,6 +75,8 @@ const DEFAULT: Theme = Theme {
     has_contrast: false,
     text_scale: 1.0,
     has_reduced_motion: false,
+    is_still: false,
+    is_bare: false,
     is_phone: false,
     has_tool_names: false,
     density: 1.0,
@@ -294,6 +302,26 @@ impl Theme {
 
     /// A color by its name. `None` if it isn't one of these.
     pub fn color(&self, name: &str) -> Option<Color> {
+        if self.is_bare {
+            let (paper, ink) = match self.is_light {
+                true => (Color::WHITE, Color::BLACK),
+                false => (Color::BLACK, Color::WHITE),
+            };
+            match name {
+                "surface"
+                | "raised"
+                | "field"
+                | "tooltip"
+                | "titlebar"
+                | "titlebar-end"
+                | "titlebar-inactive"
+                | "titlebar-inactive-end"
+                | "control" => return Some(paper),
+                "fg" | "fg-muted" | "on-field" | "on-tooltip" | "on-titlebar" | "line"
+                | "line-strong" | "control-line" => return Some(ink),
+                _ => {}
+            }
+        }
         if let Some(color) = self.palette().and_then(|p| p.color(name)) {
             return Some(color);
         }
@@ -665,6 +693,8 @@ impl Theme {
             has_contrast: props.contrast.as_deref() == Some("high"),
             text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
+            is_still: false,
+            is_bare: false,
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             has_tool_names: props.toolbar_look.as_deref() == Some("labels"),
             density,
@@ -696,7 +726,7 @@ pub fn update_theme(
     palettes: Query<(&PaletteProps, &Made)>,
     skins: Query<(&SkinProps, &Made)>,
     changed: Query<(), Or<(Changed<PaletteProps>, Changed<SkinProps>)>>,
-    (scale, screens): (Res<Scale>, Option<Res<Screens>>),
+    (scale, screens, software): (Res<Scale>, Option<Res<Screens>>, Option<Res<Software>>),
     mut gone: (
         RemovedComponents<PaletteProps>,
         RemovedComponents<SkinProps>,
@@ -728,6 +758,15 @@ pub fn update_theme(
     // The appearance only says what is there for everyone. Without a screen, nobody else knows.
     if let Some(main) = screens.as_ref().and_then(|s| s.main()) {
         theme.is_phone = main.is_phone();
+    }
+    if let Some(software) = software {
+        theme.has_reduced_motion |= software.is_simple;
+        theme.is_still = software.is_simple;
+        // Faint lines and gray text would only be a few dots.
+        theme.has_contrast |= software.paper.is_some();
+        // Paper is white. `byo-settings` knows that, too, so this is only for as long as there is nobody who says it.
+        theme.is_light |= software.paper.is_some() && last.is_none();
+        theme.is_bare = matches!(software.paper, Some(Screen::Mono | Screen::Inks));
     }
     if theme == *shown.get_or_insert(DEFAULT) {
         return;

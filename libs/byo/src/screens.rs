@@ -273,6 +273,8 @@ pub struct Screen {
     pub of: Option<String>,
     /// It is a window, which people can close
     pub is_window: bool,
+    /// It is e-ink or so: white without any light, and slow
+    pub is_paper: bool,
     /// What it is on, such as `phone`. There is nothing for a desktop.
     pub device: Option<String>,
     /// Where a camera is, in logical pixels on this screen
@@ -334,6 +336,7 @@ impl Screen {
                 }
                 "main" => self.is_main = is_set,
                 "window" => self.is_window = is_set,
+                "paper" => self.is_paper = is_set,
                 "of" => self.of = value.map(str::to_owned),
                 "device" => self.device = value.and_then(device).map(str::to_owned),
                 "cutout" => self.cutout = value.and_then(|v| Place::parse(v, ' ')),

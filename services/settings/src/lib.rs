@@ -403,10 +403,12 @@ impl Settings {
         props.extend(device.map(|d| val(DEVICE, d)));
     }
 
-    /// In another system, everything is as dark as there, unless someone has chosen something else for our apps.
+    /// In another system, everything is as dark as there, and on e-ink it is light, unless someone has chosen something else.
     fn take_scheme(&self, props: &mut Vec<Prop>) {
         let key = "color-scheme";
-        let around = get(&self.around, key).filter(|_| !self.store.is_written("appearance", key));
+        let is_paper = self.screens.main().is_some_and(|s| s.is_paper);
+        let around = get(&self.around, key).or(is_paper.then_some("light"));
+        let around = around.filter(|_| !self.store.is_written("appearance", key));
         if let Some(scheme) = around {
             props.retain(|p| p.key() != key);
             props.push(val(key, scheme));
@@ -1064,6 +1066,24 @@ mod tests {
         // One for all, as with `--phone`, and one that someone sees far away
         assert_eq!(device("main window"), Some("phone"));
         assert_eq!(device("of=remote:s"), Some("phone"));
+    }
+
+    #[test]
+    fn paper_is_light() {
+        let folder = std::env::temp_dir().join(format!("byo-paper-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        let out = send("+screen c:s width=800 height=600 main paper");
+        assert!(out.contains("color-scheme=light"), "{out}");
+        // Someone may still want it dark.
+        let out = send(".set settings:look color-scheme=dark");
+        assert!(out.contains("color-scheme=dark"), "{out}");
+        std::fs::remove_dir_all(folder).unwrap();
     }
 
     #[test]

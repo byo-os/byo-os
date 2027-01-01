@@ -24,7 +24,7 @@ use crate::tree::ByoNode;
 use crate::*;
 
 /// The compositor, minus what needs a display: Bevy's layout only.
-fn app() -> App {
+pub fn app() -> App {
     app_with_emitter(io::StdoutEmitter::new())
 }
 
@@ -119,13 +119,13 @@ fn queue(app: &mut App, payload: &str) {
     app.world_mut().write_message(ByoBatch(commands));
 }
 
-fn send(app: &mut App, payload: &str) {
+pub fn send(app: &mut App, payload: &str) {
     queue(app, payload);
     app.update();
     app.update();
 }
 
-fn find(app: &App, id: &str) -> Option<Entity> {
+pub fn find(app: &App, id: &str) -> Option<Entity> {
     app.world().resource::<IdMap>().get_entity(id)
 }
 

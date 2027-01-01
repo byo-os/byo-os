@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 use glam::IVec2;
 
+use crate::behind::seen_in;
 use crate::item::{Item, Look};
 use crate::region::{IRect, Region};
 
@@ -98,17 +99,15 @@ fn still_right(
     all: IRect,
     by: IVec2,
 ) -> Region {
-    /// This is only to save time, so it may not take much itself.
-    const MOST_OPEN: usize = 64;
     let mut right = Region::default();
     // Nothing in front of these is different.
-    let mut open = Region::from(all.intersect(&all.shifted(by)));
+    let mut open = Open::new(all.intersect(&all.shifted(by)));
     // What is gone can have been in front of everything.
     for (item, _) in old.iter().zip(is_gone).filter(|(_, gone)| **gone) {
         open.remove(&item.bounds().shifted(by));
     }
     for (item, pair) in new.iter().zip(pairs).rev() {
-        if open.is_empty() || open.rects().len() > MOST_OPEN {
+        if open.parts.is_empty() {
             break;
         }
         if matches!(item.look, Look::Capture(_)) {
@@ -134,9 +133,9 @@ fn still_right(
             for a in covers.rects() {
                 for b in covered.rects() {
                     let part = a.intersect(b);
-                    if open.touches(&part) {
-                        right.add_all(&open.cut(&part));
-                        open.remove(&part);
+                    if open.parts.touches(&part) {
+                        right.add_all(&open.parts.cut(&part));
+                        open.parts.remove(&part);
                     }
                 }
             }
@@ -147,17 +146,51 @@ fn still_right(
             let mut apart = Region::from(here);
             apart.add(there);
             apart.remove(&both);
-            open.remove_all(&apart);
+            apart.rects().iter().for_each(|part| open.remove(part));
         } else {
             open.remove(&here);
             open.remove(&there);
+            // What is around glass is only right if that is drawn again, too.
+            if let Some(around) = seen_in(item, new) {
+                open.remove(&around);
+            }
         }
     }
-    if open.rects().len() <= MOST_OPEN {
-        // There is nothing but the color behind everything.
-        right.add_all(&open);
-    }
+    // There is nothing but the color behind everything.
+    right.add_all(&open.parts);
     right
+}
+
+/// Pixels that may still be right
+struct Open {
+    parts: Region,
+    /// Those that aren't
+    wrong: Region,
+}
+
+impl Open {
+    /// This is only to save time, so it may not take much itself.
+    const MOST_WRONG: usize = 24;
+
+    fn new(all: IRect) -> Self {
+        Self {
+            parts: Region::from(all),
+            wrong: Region::default(),
+        }
+    }
+
+    fn remove(&mut self, rect: &IRect) {
+        if !self.parts.touches(rect) {
+            return;
+        }
+        self.parts.remove(rect);
+        self.wrong.add(*rect);
+        if self.wrong.rects().len() > Self::MOST_WRONG {
+            // Small things that are next to each other, such as labels, become one, with what is between them.
+            self.wrong.simplify(Self::MOST_WRONG / 2);
+            self.parts.remove_all(&self.wrong);
+        }
+    }
 }
 
 impl Region {

@@ -15,8 +15,8 @@ pub struct Group {
     pub size: Vec2,
     /// Which picture it is, and where, as `min` and size
     pub content: Option<(u64, Vec2, Vec2)>,
-    /// Where nothing of the content lets one see what is behind it, as `min` and `max`
-    pub opaque: Vec<(Vec2, Vec2)>,
+    /// Where nothing of the content lets one see what is behind it
+    pub opaque: Opaque,
     /// From there to the node, whose middle is at 0
     pub to_node: Affine2,
     /// The node, with its middle at 0
@@ -34,6 +34,16 @@ pub struct Group {
     pub is_light: bool,
     /// How many pixels of the node a logical one is
     pub unit: f32,
+}
+
+/// Rectangles, as `min` and `max`. These don't make something look different, so they are always equal.
+#[derive(Clone, Debug, Default)]
+pub struct Opaque(pub Vec<(Vec2, Vec2)>);
+
+impl PartialEq for Opaque {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]

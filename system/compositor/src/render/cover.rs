@@ -100,6 +100,8 @@ pub struct Cover {
     number: u64,
     /// Where someone has probably chosen this
     center: Vec2,
+    /// Nobody draws it, so nothing has to wait for it.
+    pub is_off: bool,
     /// How the picture before was drawn when this one was made, as it is in it
     before: Option<Params>,
 }
@@ -109,7 +111,7 @@ impl Cover {
     pub fn hold(&mut self, commands: Vec<Command>, is_locked: bool) -> Option<Vec<Command>> {
         let now = Instant::now();
         let is_theme = self.read(&commands);
-        let Some(is_theme) = is_theme.filter(|_| !is_locked) else {
+        let Some(is_theme) = is_theme.filter(|_| !is_locked && !self.is_off) else {
             return Some(commands);
         };
         if let Some(Phase::Waits { is_theme: was, .. }) = &mut self.phase {
