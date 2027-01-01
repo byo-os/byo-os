@@ -1,0 +1,35 @@
+//! Writes pictures of wallpapers and screen savers as PPM files, to look at them:
+//!
+//! ```sh
+//! cargo run -p byo-scenes --example scenes -- <folder> wall 640x400 [light|dark] [id…]
+//! ```
+
+use std::fs::File;
+use std::io::{BufWriter, Write};
+
+use byo_scenes::walls;
+
+fn write(path: String, (width, height): (u32, u32), rgba: &[u8]) {
+    let mut file = BufWriter::new(File::create(path).expect("the folder is there"));
+    write!(file, "P6 {width} {height} 255\n").unwrap();
+    let rgb: Vec<u8> = rgba.chunks(4).flat_map(|p| [p[0], p[1], p[2]]).collect();
+    file.write_all(&rgb).unwrap();
+}
+
+fn main() {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    let [folder, what, size, more @ ..] = &args[..] else {
+        panic!("<folder> wall <size> [light|dark] [id…]");
+    };
+    let size = size.split_once('x').expect("a size such as 640x400");
+    let size = (size.0.parse().unwrap(), size.1.parse().unwrap());
+    if what == "wall" {
+        let is_light = more.first().is_none_or(|m| m != "dark");
+        for wall in walls::all().filter(|w| more.len() < 2 || more[1..].iter().any(|m| m == w.id)) {
+            let from = std::time::Instant::now();
+            let all = wall.draw(size, is_light);
+            eprintln!("{}: {:?}", wall.id, from.elapsed());
+            write(format!("{folder}/{}.ppm", wall.id), size, &all);
+        }
+    }
+}

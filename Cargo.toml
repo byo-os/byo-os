@@ -91,6 +91,7 @@ members = [
     "libs/pointers",
     "libs/rfb",
     "libs/remote-frames",
+    "libs/scenes",
     "libs/remote-objects",
     "system/compositor",
     "platforms/apple",
@@ -153,6 +154,7 @@ byo-acp = { path = "libs/acp" }
 byo-cameras = { path = "libs/cameras" }
 byo-codes = { path = "libs/codes" }
 byo-kit = { path = "libs/kit" }
+byo-scenes = { path = "libs/scenes" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }
 byo-link = { path = "libs/link" }
@@ -184,6 +186,10 @@ debug = false
 
 # Screens are compressed while someone waits for them.
 [profile.dev.package.byo-remote-frames]
+opt-level = 3
+
+# Wallpapers and screen savers are drawn by code, pixel by pixel.
+[profile.dev.package.byo-scenes]
 opt-level = 3
 
 # It converts what remote apps draw.
