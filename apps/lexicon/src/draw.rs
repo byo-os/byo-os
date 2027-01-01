@@ -213,8 +213,8 @@ fn toolbar(lexicon: &Lexicon) -> Vec<Part> {
         ];
         page.put_with("toolbar-item", id, &props, |page| {
             let class = match lexicon.is_narrow() {
-                true => "w-[130px]",
-                false => "w-[200px]",
+                true => "w-[130px] grow",
+                false => "w-[200px] grow",
             };
             // The arrow down leads to the list, and Enter looks up what is in the field.
             let props = [val("class", class), val("events", "keydown capture")];

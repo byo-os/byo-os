@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "トラックパッド"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "ゲームコントローラー"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "テキスト入力欄"
 
@@ -26,11 +35,6 @@ msgstr "標準のポインタ"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "速いポインタ"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "トラックパッド"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

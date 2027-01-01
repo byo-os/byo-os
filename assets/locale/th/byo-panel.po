@@ -76,6 +76,10 @@ msgid "Always Show Keyboard"
 msgstr "แสดงแป้นพิมพ์เสมอ"
 
 #: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "อุปกรณ์ควบคุมบนหน้าจอ"
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "ประหยัดพลังงาน"
 
@@ -127,6 +131,11 @@ msgstr "โหมดมืด"
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "ห้ามรบกวน"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "อุปกรณ์ควบคุม"
 
 #. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs

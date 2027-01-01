@@ -21,6 +21,7 @@ msgid "Color scheme"
 msgstr "Colour scheme"
 
 #: apps/preferences/src/colors.rs
+#: apps/preferences/src/controllers.rs
 #: apps/preferences/src/matching.rs
 msgid "Customize…"
 msgstr "Customise…"

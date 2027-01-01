@@ -1227,8 +1227,8 @@ msgstr "Bedien de aanwijzer en het toetsenbord van je andere apparaten"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "touchpad;trackpad;muis;aanwijzer;toetsenbord;op afstand;bedienen;afstandsbediening;presentatie;volume"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "touchpad;trackpad;muis;aanwijzer;toetsenbord;afstandsbediening;bedienen;presentatie;volume;gamecontroller;controller;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "Webapp"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Opent websites die als app zijn geïnstalleerd"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "touchpad;trackpad;muis;aanwijzer;toetsenbord;op afstand;bedienen;afstandsbediening;presentatie;volume"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "voorkeuren;account;gezin;familie;mensen;groepen;synchroniseren;thema;donker;licht;accent;contrast;beweging;toetsenbord;toetscombinaties;sneltoetsen;achtergrond;dock;aanwijzer;netwerk;wifi;bluetooth;geluid;batterij;schermafbeeldingen"

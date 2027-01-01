@@ -2399,6 +2399,30 @@ fn pings_wait_for_the_update_to_end() {
     assert!(output().contains("!ack ping 1"));
 }
 
+/// What draws something around a field of others doesn't know its ID.
+#[test]
+fn focus_for_something_inside() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "@view a:root events=\"focus capture,blur capture\" .focus a:root inside",
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["focus a:one", "focus a:root"]);
+    // The field itself is what has it.
+    press(&mut app, "compositor:keyboard", "x", "x");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["textinput a:one x"]);
+    send(&mut app, ".blur a:root inside");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["blur a:one", "blur a:root"]);
+    // Without `capture`, it is only about the view itself.
+    send(&mut app, "@view a:root events=focus .focus a:two");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["focus a:two"]);
+}
+
 #[test]
 fn autofocus_can_be_for_certain_seats() {
     let (mut app, output) = app_with_output();
@@ -6188,4 +6212,75 @@ fn text_from_the_right_is_cut_off_at_the_left() {
     send(&mut app, "@text a class=\"truncate text-red-500\"");
     app.update();
     assert_eq!(places(&app, "a"), before);
+}
+
+/// Press a key of a controller. Returns what has the focus then, and how far its view is scrolled.
+fn go_with_controller(app: &mut App, key: &str) -> (String, f32) {
+    press(app, "pads:cross", key, "");
+    for _ in 0..4 {
+        app.update();
+    }
+    let seats = app.world().resource::<events::seat::Seats>();
+    let focus = seats
+        .focus_of("compositor:seat")
+        .unwrap_or_default()
+        .to_owned();
+    let scrolled = app
+        .world()
+        .get::<bevy::ui::ScrollPosition>(find(app, "a:root").unwrap());
+    (focus, scrolled.unwrap().y)
+}
+
+#[test]
+fn a_controller_goes_to_what_is_next_to_something() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+seat compositor:seat +keyboard compositor:keyboard seat=seat
+         +keyboard pads:cross seat=compositor:seat directional
+         +view a:root class=\"flex-col w-[200px] h-[100px] overflow-y-scroll\" {
+             +view a:row class=\"flex-row shrink-0\" {
+                 +view a:one width=50 height=40 class=\"shrink-0\" focusable=controls events=\"click\"
+                 +view a:two width=50 height=40 class=\"shrink-0\" events=\"click\"
+             }
+             +view a:text width=50 height=300 class=\"shrink-0\"
+             +view a:three width=50 height=40 class=\"shrink-0\" focusable=controls events=\"click\"
+         }",
+    );
+    app.update();
+    app.update();
+    assert_eq!(
+        go_with_controller(&mut app, "ArrowDown"),
+        ("a:one".to_owned(), 0.0)
+    );
+    send(&mut app, "@view a:root focusable .focus a:root");
+    app.update();
+    // All of it has the focus, so this begins in it.
+    assert_eq!(
+        go_with_controller(&mut app, "ArrowDown"),
+        ("a:one".to_owned(), 0.0)
+    );
+    // It can only be clicked, but there is no other way to it.
+    assert_eq!(
+        go_with_controller(&mut app, "ArrowRight"),
+        ("a:two".to_owned(), 0.0)
+    );
+    // Something to read comes before what is below it.
+    assert_eq!(
+        go_with_controller(&mut app, "ArrowDown"),
+        ("a:two".to_owned(), 40.0)
+    );
+    for _ in 0..7 {
+        go_with_controller(&mut app, "ArrowDown");
+    }
+    assert_eq!(go_with_controller(&mut app, "ArrowDown").0, "a:three");
+    output.take_now();
+    go_with_controller(&mut app, "Enter");
+    assert!(output.take_now().contains("!click 0 a:three"));
+    assert_eq!(count::<crate::directed::Ring>(&mut app), 1);
+    // With Tab, controls show it themselves.
+    press(&mut app, "compositor:keyboard", "Tab", "");
+    app.update();
+    app.update();
+    assert_eq!(count::<crate::directed::Ring>(&mut app), 0);
 }

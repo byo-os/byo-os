@@ -321,6 +321,26 @@ fn tabs_can_stick_out_of_the_page() {
 }
 
 #[test]
+fn tabs_can_be_as_wide_as_their_page() {
+    let mut t = Test::new();
+    let out = t.send("?expand 0 app:t kind=tabs options=\"a=One\nb=Two\"");
+    has(&out, "justify-center shrink-0 pb-3");
+    has(&out, "flex-auto");
+    let out = t.send("@appearance settings:look tab-look=wide");
+    has(
+        &out,
+        "@view app_-t-top class=\"w-full flex-row shrink-0 pb-3\"",
+    );
+    has(&out, "flex-1 items-center justify-center px-tab skin-tab");
+    has_not(&out, "max-w-full");
+    let out = t.send("@appearance settings:look tab-look=folder");
+    has(&out, "skin-tab-left");
+    let out = t.send("@appearance settings:look ~tab-look");
+    has(&out, "max-w-full");
+    has(&out, "flex-auto");
+}
+
+#[test]
 fn steppers_can_have_arrows_above_each_other() {
     let mut t = Test::new();
     t.send("?expand 0 app:n kind=stepper min=0 max=3 default-value=0");
@@ -1457,6 +1477,32 @@ fn focus_in_groups_of_buttons() {
     has(&out, "skin-button-focus");
     has_not(&out, "app_-b-root");
     has(&t.send("?expand 2 app:t kind=toolbar"), "focus-group");
+}
+
+#[test]
+fn a_controller_has_a_ring_of_its_own() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:c kind=checkbox label=C");
+    has_not(
+        &t.send("!focus 0 app_-c-root directional"),
+        "skin-focus-ring",
+    );
+    t.send("!blur 0 app_-c-root");
+    has(&t.send("!focus 1 app_-c-root"), "skin-focus-ring");
+
+    // In a sidebar, it is around the row where one is.
+    t.send("?expand 1 app:l kind=source-list count=2 selected=1");
+    let row = |i| {
+        format!(
+            "?expand {} app:i{i} kind=source-item in=app:l index={i} label=R",
+            i + 2
+        )
+    };
+    has_not(&t.send(&row(0)), "focus-mark");
+    has(&t.send(&row(1)), "focus-mark");
+    let out = t.send("!keydown 0 app_-l-root key=ArrowUp");
+    has(&out, "focus-mark");
+    has(&out, "~focus-mark");
 }
 
 #[test]

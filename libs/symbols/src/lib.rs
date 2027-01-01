@@ -11,6 +11,8 @@ pub use same::of;
 
 const MATERIAL: &str = include_str!("../../../assets/symbols/material.txt");
 const FLUENT: &str = include_str!("../../../assets/symbols/fluent.txt");
+/// More for both, with their prefixes
+const MORE: &str = include_str!("../../../assets/symbols/more.txt");
 const LETTERS: &str = include_str!("../../../assets/symbols/names/fluent.txt");
 
 /// The libraries whose names need others after them, and the folders with the symbols that only they have
@@ -42,6 +44,10 @@ static OTHERS: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
         let mut names: Vec<String> = names.map(str::to_owned).collect();
         names.sort_by_key(|n| !n.starts_with("sf:"));
         all.insert(name, names);
+    }
+    for (name, ours) in lines(MORE).filter_map(|l| l.split_once(' ')) {
+        all.entry(name.to_owned())
+            .or_insert_with(|| vec![format!("sf:{ours}")]);
     }
     all
 });
@@ -234,6 +240,23 @@ mod tests {
                 // Each of ours can only be drawn in one way.
                 assert!(names.all(|n| ours.insert(n)), "{line}");
             }
+        }
+    }
+
+    #[test]
+    fn more_names() {
+        assert_eq!(
+            spelled_out("md:fingerprint fluent:Fingerprint"),
+            "md:fingerprint sf:touchid fluent:Fingerprint"
+        );
+        for line in lines(MORE) {
+            let (name, ours) = line.split_once(' ').unwrap();
+            let (library, plain) = name.split_once(':').unwrap();
+            let all = if library == "md" { NAMES } else { LETTERS };
+            let plain = plain.strip_suffix(FILL).unwrap_or(plain);
+            let is_known = |l: &str| l.rsplit(' ').next() == Some(plain);
+            assert!(lines(all).any(is_known), "{name}");
+            assert!(file(&format!("sf:{ours}")).is_some(), "{ours}");
         }
     }
 

@@ -499,6 +499,7 @@ pub fn build(app: &mut App) {
                 remote::send,
                 pointer::to_plane,
                 guests::draw_own,
+                crate::directed::draw,
             )
                 .chain()
                 .after(PickingSystems::Input),

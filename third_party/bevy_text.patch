@@ -72,7 +72,7 @@
  /// Information about a glyph in an atlas.
 --- a/src/hard.rs
 +++ b/src/hard.rs
-@@ -0,0 +1,910 @@
+@@ -0,0 +1,1049 @@
 +//! BYO/OS: letters for screens that only have a few colors, such as e-ink in black and white. Each pixel is part of a letter
 +//! or not, so strokes have to be right at pixels, and can't be lost or twice as wide because of where they happen to be.
 +
@@ -90,6 +90,9 @@
 +
 +/// How many sizes of fonts are kept
 +const KEPT: usize = 16;
++
++/// From this size on, letters with strokes of two pixels or more have room for their real shape, see [`Fine::with_strokes`].
++const LARGE: f32 = 17.5;
 +
 +/// What was found out about fonts
 +#[derive(Default)]
@@ -620,6 +623,126 @@
 +        different * 16 < all
 +    }
 +
++    /// The same letter with strokes that are as wide as they should be instead of `real`, in pixels.
++    ///
++    /// Hinting has put the outer edges of a letter between pixels, and made all strokes equal. So these stay where they are, and only
++    /// the inner ones move, all of them by as much. If each stroke was made of a number of pixels around its middle instead, a stem and
++    /// the bar that it meets could be rounded to different sides, and the corner of a B would stick out.
++    fn with_strokes(&self, scale: i32, real: f32, (upright, flat): (f32, f32)) -> Fine {
++        // With room for what gets wider
++        let mut new = Fine {
++            mask: vec![0; ((self.width + 2 * scale) * (self.height + 2 * scale)) as usize],
++            left: self.left - scale,
++            top: self.top - scale,
++            width: self.width + 2 * scale,
++            height: self.height + 2 * scale,
++        };
++        for y in self.top..self.top + self.height {
++            for x in self.left..self.left + self.width {
++                if self.has(x, y) {
++                    new.set(x, y, true);
++                }
++            }
++        }
++        let one = scale as f32;
++        for is_column in [false, true] {
++            let wanted = if is_column { flat } else { upright }.round() * one;
++            let by = wanted - real * one;
++            let (lines, from, size) = match is_column {
++                true => (self.left..self.left + self.width, self.top, self.height),
++                false => (self.top..self.top + self.height, self.left, self.width),
++            };
++            for line in lines {
++                let point = |at: i32| if is_column { (line, at) } else { (at, line) };
++                let mut runs = Vec::new();
++                let mut at = from;
++                while at < from + size {
++                    let (x, y) = point(at);
++                    match self.run(x, y, is_column) {
++                        Some(run) => {
++                            runs.push(run);
++                            at = run.1;
++                        }
++                        None => at += 1,
++                    }
++                }
++                for (i, &(start, end)) in runs.iter().enumerate() {
++                    let length = (end - start) as f32;
++                    let (x, y) = point((start + end) / 2);
++                    let other = self.run(x, y, !is_column).map_or(0, |(a, b)| b - a) as f32;
++                    // Slanted ones are in both rows and columns, and get a part of it in each. A dot is like a stroke.
++                    let is_dot = length.max(other) < 1.3 * real * one;
++                    let part = if is_dot { 1.0 } else { (other / length - 0.5).clamp(0.0, 1.0) };
++                    // All that are about as wide as usual get the same width, as one that is only a bit wider could have the middle of
++                    // another pixel in it.
++                    let is_usual = other > 2.0 * length && (length - real * one).abs() < 0.4 * one;
++                    let by = match by < 0.0 {
++                        _ if is_usual => wanted - length,
++                        // What is thin already, such as the bars of some fonts, or where the arm of an r begins, stays.
++                        true => -(length.min(other) - wanted).clamp(0.0, -by),
++                        false => (wanted - length).clamp(0.0, by),
++                    };
++                    let mut by = by * part;
++                    // One that is thinner than a pixel could be between the middles of two.
++                    if length + by < one && other > 2.0 * length {
++                        by = one - length;
++                    }
++                    if by > 0.0 {
++                        // The space to the next ones stays.
++                        let before = i.checked_sub(1).map(|i| start - runs[i].1);
++                        let after = runs.get(i + 1).map(|next| next.0 - end);
++                        let free = before.into_iter().chain(after).min();
++                        by = by.min(free.map_or(by, |free| (free as f32 - one).max(0.0)));
++                    }
++                    // How much of that is at the start: nothing for the first stroke, all for the last one, and if there is only one,
++                    // that depends on where it is, so that the upper half of a d is like the lower one.
++                    let middle = ((start + end) as f32 / 2.0 - from as f32) / size as f32;
++                    let at_start = match (i, runs.len()) {
++                        (0, 1) => ((middle - 0.3) / 0.4).clamp(0.0, 1.0),
++                        (i, count) if i + 1 == count => 1.0,
++                        _ => 0.0,
++                    };
++                    let first = (by * at_start).round() as i32;
++                    let last = by.round() as i32 - first;
++                    let (edges, is_on) = match by < 0.0 {
++                        true => ((start..start - first).chain(end + last..end), false),
++                        false => ((start - first..start).chain(end..end + last), true),
++                    };
++                    for at in edges {
++                        let (x, y) = point(at);
++                        new.set(x, y, is_on);
++                    }
++                }
++            }
++        }
++        new
++    }
++
++    fn set(&mut self, x: i32, y: i32, is_on: bool) {
++        let (x, y) = (x - self.left, y - self.top);
++        if x >= 0 && y >= 0 && x < self.width && y < self.height {
++            self.mask[(y * self.width + x) as usize] = if is_on { 255 } else { 0 };
++        }
++    }
++
++    /// Each pixel whose middle is in the letter
++    fn middles(&self, scale: i32) -> HardGlyph {
++        let (left, top) = (self.left.div_euclid(scale), self.top.div_euclid(scale));
++        let right = (self.left + self.width).div_euclid(scale) + 1;
++        let bottom = (self.top + self.height).div_euclid(scale) + 1;
++        let middle = |at: i32| at * scale + scale / 2;
++        let rows = top..bottom;
++        HardGlyph {
++            left,
++            top,
++            width: (right - left) as u32,
++            height: (bottom - top) as u32,
++            pixels: rows
++                .flat_map(|y| (left..right).map(move |x| self.has(middle(x), middle(y))))
++                .collect(),
++        }
++    }
++
 +    /// How far the edge of a stroke goes to the right for each row downwards. `x` is the last point that is still in it.
 +    fn slope(&self, x: i32, y: i32, is_left: bool) -> Option<f32> {
 +        const ROWS: i32 = 6;
@@ -646,7 +769,23 @@
 +/// An upright one is `real` pixels wide, but should be `upright`, and others `flat`.
 +fn draw(path: &[Command], size: f32, real: f32, (upright, flat): (f32, f32)) -> HardGlyph {
 +    let scale = if size > 48.0 { 4 } else { 16 };
-+    draw_fine(&Fine::new(path, scale), scale, real, (upright, flat))
++    let fine = Fine::new(path, scale);
++    if size >= LARGE && upright.min(flat).round() >= 2.0 {
++        let mut glyph = fine.with_strokes(scale, real, (upright, flat)).middles(scale);
++        // Where it is thin, it can be between the middles of pixels.
++        let has = |x: i32, y: i32| {
++            let at = |i: i32| scale / 8 + i * scale / 4;
++            let points = (0..16).filter(|i| fine.has(x * scale + at(i % 4), y * scale + at(i / 4)));
++            points.count() >= 4
++        };
++        let mut joined = glyph.clone();
++        connect(&mut joined, has);
++        if joined.parts(true) < glyph.parts(true) && fine.glyph().parts(true) < glyph.parts(true) {
++            glyph = joined;
++        }
++        return glyph;
++    }
++    draw_fine(&fine, scale, real, (upright, flat))
 +}
 +
 +/// A symbol in one color, such as a magnifying glass, from a picture of it with `width` columns of pixels that say how much of each

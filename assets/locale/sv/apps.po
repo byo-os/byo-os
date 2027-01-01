@@ -1227,8 +1227,8 @@ msgstr "Styr pekaren och tangentbordet på dina andra enheter"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "styrplatta;pekplatta;mus;pekare;tangentbord;fjärr;fjärrkontroll;styra;presentation;volym"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "styrplatta;pekplatta;touchpad;mus;pekare;tangentbord;fjärr;fjärrkontroll;styra;presentation;volym;spelkontroll;handkontroll;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "Webbapp"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Kör webbplatser som har installerats som appar"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "styrplatta;pekplatta;mus;pekare;tangentbord;fjärr;fjärrkontroll;styra;presentation;volym"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "inställningar;konto;familj;personer;grupper;synkronisera;tema;mörkt;ljust;accentfärg;kontrast;rörelse;tangentbord;kortkommandon;bakgrundsbild;dock;pekare;nätverk;bluetooth;ljud;batteri;skärmavbilder"

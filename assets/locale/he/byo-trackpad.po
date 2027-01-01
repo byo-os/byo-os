@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "משטח מגע"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "בקר משחק"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "שדה טקסט"
 
@@ -26,11 +35,6 @@ msgstr "מצביע רגיל"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "מצביע מהיר"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "משטח מגע"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

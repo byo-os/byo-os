@@ -8,6 +8,7 @@ license.workspace = true
 byo.workspace = true
 byo-about = { path = "../about" }
 byo-devices-pages = { path = "../../services/devices/pages" }
+byo-pads.workspace = true
 byo-kit = { workspace = true, features = ["scenes"] }
 byo-scenes.workspace = true
 base64 = "0.22"

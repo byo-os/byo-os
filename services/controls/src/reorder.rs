@@ -298,7 +298,7 @@ impl Rows {
                 self.let_go(out, id, kind == "pointerup")?;
             }
             ("focus" | "blur", GRIP) => {
-                let ring = if kind == "focus" {
+                let ring = if kind == "focus" && !byo_kit::props::has(props, "directional") {
                     "skin-focus-ring"
                 } else {
                     ""

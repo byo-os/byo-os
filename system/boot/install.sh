@@ -34,7 +34,7 @@ if [ "${FETCH:-yes}" != no ]; then
   assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 fi
 
-for name in orchestrator attach compositor controls text clipboard windows files archives devices devices-pipe remote remote-run remote-helper remote-shell transfer folders backup store buffer-feeds remote-host reach together remote-apps remote-desktop icons widgets widgets-standard background hardware search capture contacts permissions pickers share shelf mail mailbox messages chat preview media characters localization dictionary input keyboard speech dictation conversion-build inference wayland dbus install-package calendar weather network-firewall wallpapers versions components assistant passwords lock screensaver fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast stocks reader feedback address-book clipboard-history torrents containers disk-utility backup-browser device-center machines maps color-meter trackpad video-editor agents screenshot audio-recorder camera browser webview web-app keyring calculator photos solitaire minefield mixer editor notes paint font-book help icon-browser character-map lexicon task-manager disk-usage config-editor rules device-info licenses open about control-gallery podcasts translate translations installer install-system; do
+for name in orchestrator attach compositor controls text clipboard windows files archives devices devices-pipe remote remote-run remote-helper remote-shell transfer folders backup store buffer-feeds remote-host reach together remote-apps remote-desktop icons widgets widgets-standard background hardware search capture contacts permissions pickers share shelf mail mailbox messages chat preview media characters localization dictionary input keyboard controllers speech dictation conversion-build inference wayland dbus install-package calendar weather network-firewall wallpapers versions components assistant passwords lock screensaver fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda reminders forecast stocks reader feedback address-book clipboard-history torrents containers disk-utility backup-browser device-center machines maps color-meter trackpad video-editor agents screenshot audio-recorder camera browser webview web-app keyring calculator photos solitaire minefield mixer editor notes paint font-book help icon-browser character-map lexicon task-manager disk-usage config-editor rules device-info licenses open about control-gallery podcasts translate translations installer install-system; do
   install -Dm755 "$built/byo-$name" "$root$prefix/bin/byo-$name"
 done
 for name in moon photo timer word; do
@@ -55,6 +55,8 @@ install -Dm755 system/boot/byo-greeter "$root$prefix/bin/byo-greeter"
 install -Dm644 system/boot/greeter.toml "$root$prefix/share/byo-os/greeter.toml"
 [ -e "$etc/pam.d/byo-lock" ] ||
   install -Dm644 system/boot/byo-lock.pam "$etc/pam.d/byo-lock"
+# Only for those who want it, as all programs could type for others then
+install -Dm644 system/boot/70-byo-controllers.rules "$root$prefix/share/byo-os/70-byo-controllers.rules"
 mkdir -p "$units"
 sed "s|/usr/bin/|$prefix/bin/|" system/boot/byo-os.service >"$units/byo-os.service"
 chmod 644 "$units/byo-os.service"

@@ -779,7 +779,10 @@ impl StdinHandler {
             }
             EventKind::KeyDown => self.on_key_down(seq, &source_qid, props)?,
             EventKind::KeyUp => self.on_key_up(seq, &source_qid, props)?,
-            EventKind::Focus | EventKind::Blur => self.on_focus(ack_kind, seq, &source_qid)?,
+            EventKind::Focus | EventKind::Blur => {
+                let is_directed = props.iter().any(|p| p.key() == "directional");
+                self.on_focus(ack_kind, seq, &source_qid, is_directed)?;
+            }
             EventKind::Scroll => {
                 self.on_scroll(ack_kind, seq, &source_qid, props)?;
                 self.on_list_moved(&source_qid, props, true)?;
@@ -802,6 +805,10 @@ impl StdinHandler {
         let Some((list, target)) = self.sidebars.tab_of(name, owner, props) else {
             return Ok(false);
         };
+        // It is another page, also if someone was just searching.
+        let app = owner.0.split_once(':').map_or("", |(app, _)| app);
+        self.bars
+            .fold_all(&mut self.stdout, &mut self.daemon, app, props)?;
         match target {
             Target::Entry(index) => {
                 let list = list.to_owned();
@@ -887,6 +894,7 @@ impl StdinHandler {
                 "tab-look" => {
                     self.forms
                         .set_look(&mut self.stdout, "tabs", is("folder"))?;
+                    self.forms.set_wide_tabs(&mut self.stdout, is("wide"))?;
                     self.tabs.set_folders(&mut self.stdout, is("folder"))?;
                 }
                 "stepper-look" => {

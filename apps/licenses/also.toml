@@ -459,4 +459,13 @@ in = ["byo-keyboard"]
 homepage = "https://www.freedesktop.org/wiki/Software/XKeyboardConfig/"
 summary = "What is on the keys of computer keyboards in many countries."
 
+[[entry]]
+name = "SDL_GameControllerDB"
+group = "data"
+license = "Zlib"
+in = ["byo-controllers"]
+homepage = "https://github.com/mdqinc/SDL_GameControllerDB"
+summary = "Which button is which on hundreds of game controllers."
+note = "Only the lines for Linux are in it."
+
 # What our programs work with, but which isn't in the installation, is in services/components/list.

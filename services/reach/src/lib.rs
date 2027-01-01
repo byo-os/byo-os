@@ -7,6 +7,7 @@ mod guest;
 mod hands;
 pub mod messages;
 pub mod outside;
+mod pad;
 pub mod peers;
 mod receiver;
 mod sender;

@@ -21,6 +21,8 @@ pub struct Group {
     pub to_node: Affine2,
     /// The node, with its middle at 0
     pub node: RoundBox,
+    /// How wide the arms are if its bubble is a cross, as a part of all of it, or else 0
+    pub cross: f32,
     /// From a place to pixels of the content, if it is tilted in space, so that what is farther away is smaller. Nothing but
     /// the opacity counts then.
     pub tilt: Option<Mat3>,
@@ -204,7 +206,17 @@ impl Group {
     }
 
     fn distance(&self, at: Vec2) -> f32 {
-        self.node.distance(at)
+        if self.cross <= 0.0 {
+            return self.node.distance(at);
+        }
+        RoundBox::distance_to_cross(self.node.max, at, self.cross, |at, half| {
+            RoundBox {
+                min: -half,
+                max: half,
+                ..self.node
+            }
+            .distance(at)
+        })
     }
 
     fn slope(&self, at: Vec2) -> Vec2 {

@@ -414,11 +414,7 @@ fn heart(app: &App) -> Part {
 }
 
 fn tools_of_all(app: &App) -> Vec<Part> {
-    // In a narrow window, there is only the sidebar or the rest.
-    let mut all: Vec<_> = (!app.is_narrow())
-        .then(|| split::toggle("nav"))
-        .into_iter()
-        .collect();
+    let mut all = vec![split::toggle("nav")];
     if app.period.is_some() {
         all.push(tool("back", BACK, tr!("Back"), &[flag("always")]));
     }

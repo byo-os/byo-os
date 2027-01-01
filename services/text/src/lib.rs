@@ -1010,6 +1010,16 @@ impl Daemon {
         };
         let is_rich = field.editor.is_rich;
         let verb = verb.filter(|v| is_rich || !matches!(v, Verb::Style(_) | Verb::Kind(_)));
+        // With a controller, that is how to get out of the field if there is nowhere else to go in it.
+        let is_arrow = flag(props, "directional") && key.starts_with("Arrow");
+        if let Some(verb) = verb.filter(|_| is_arrow) {
+            let place = |s: &edit::Selection| (s.anchor, s.head);
+            let old = place(field.editor.seat(seat));
+            let done = self.perform(verb, id, seat, None)?;
+            let field = self.fields.get_mut(id).expect("it was looked up");
+            let is_same = place(field.editor.seat(seat)) == old;
+            return Ok(if is_same { Handled::No } else { done });
+        }
         match verb {
             Some(verb) => self.perform(verb, id, seat, seq),
             None => Ok(Handled::No),

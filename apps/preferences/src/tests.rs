@@ -2060,3 +2060,49 @@ fn a_page_before_anyone_has_said_something() {
     app.open(None);
     has(&take(), "+text nobody-screen-keys");
 }
+
+#[test]
+fn what_is_on_a_controller() {
+    let mut t = Test::with_settings();
+    t.send(
+        "+game-controller controllers:controller-1 name=Pad lettering=tokyo kind=054c-0ce6 player=2
+             buttons=\"south east start\" sticks=2",
+    );
+    let out = t.send("!activate 0 to-controllers");
+    has(&out, "Player 2");
+    let out = t.send("!press 0 pads-try-controller-1");
+    has(&out, "+app-window pad-sheet title=Pad");
+    has(&out, "+game-controls pad-tries window=pad-sheet");
+    has(&out, "Bottom button (✕)");
+    let light = "pad-lit-south class=\"w-2.5 h-2.5 rounded-full shrink-0 bg-accent\"";
+    // That is another controller.
+    let pressed = "!game-input 0 pad-tries values=\"south=1\"";
+    has_not(&t.send(&format!("{pressed} player=1")), light);
+    has(&t.send(&format!("{pressed} player=2")), light);
+    let out = t.send("!change 0 pad-does-south value=east");
+    has(
+        &out,
+        ".set set-controllers-changes value=\"054c-0ce6 south=east\"",
+    );
+    let out = t.send("!change 1 pad-flip-left-y checked=true");
+    has(&out, "value=\"054c-0ce6 south=east flip=left-y\"");
+    has(
+        &t.send("!press 1 pad-usual"),
+        ".set set-controllers-changes value=\"\"",
+    );
+    let out = t.send("!press 2 pad-done");
+    has(&out, "-game-controls pad-tries");
+    has(&out, "-app-window pad-sheet");
+    // Without a mouse, one holds Start. Pressing it shortly is only trying it.
+    t.send("!press 3 pads-try-controller-1");
+    let mut press = |value: u8| {
+        t.send(&format!(
+            "!game-input 0 pad-tries player=2 values=\"start={value}\""
+        ))
+    };
+    press(1);
+    has_not(&press(0), "-app-window pad-sheet");
+    press(1);
+    std::thread::sleep(std::time::Duration::from_millis(820));
+    has(&press(0), "-app-window pad-sheet");
+}

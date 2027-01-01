@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::controllers;
 use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
@@ -96,6 +97,16 @@ pub fn size_props((width, height): (f64, f64)) -> [Prop; 2] {
     [number("width", width), number("height", height)]
 }
 
+/// What is on a controller
+const CONTROLS: [(&str, &str, &str); 4] = [
+    ("go", "dpad left-stick", ""),
+    ("uncover", "south", tr_later!("Uncover")),
+    // Translators: What a button does: put a flag on a cell
+    ("flag", "west east", trc_later!("game", "Flag")),
+    // Translators: What a button does: start a new game. It has to be short.
+    ("new", "start", trc_later!("game", "New")),
+];
+
 pub fn window(app: &App, page: &mut Page) {
     let mut window = vec![
         val("title", tr!("Minefield")),
@@ -143,6 +154,14 @@ pub fn window(app: &App, page: &mut Page) {
         });
     });
     page.put("menu", "menus", &[val("window", "w")]);
+    let pad = [
+        val("window", "w"),
+        val("for", "stage"),
+        val("kind", "custom"),
+        flag("optional"),
+    ];
+    let all = CONTROLS.map(|(name, on, label)| (name, on, tr_now!(label)));
+    controllers::put("pad", &pad, &all, page);
 }
 
 /// The place for the cells, which is larger than the space for it if they are too large on a phone

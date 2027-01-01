@@ -423,11 +423,10 @@ fn toolbar(app: &App) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    // In a narrow window, there is only the sidebar or the rest.
-    let toggle = (!app.is_compact()).then(|| split::toggle("nav"));
     let is_about_books = matches!(app.view(), View::Books | View::Book(_) | View::FreeBooks);
     let add = "sf:plus fd:list-add";
-    let rest = [
+    vec![
+        split::toggle("nav"),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
@@ -441,8 +440,7 @@ fn toolbar(app: &App) -> Vec<Part> {
             tr!("Refresh"),
         ),
         share::button("do-share", menus::can(app, "share")),
-    ];
-    toggle.into_iter().chain(rest).collect()
+    ]
 }
 
 // -- What plays ---------------------------------------------------------------------

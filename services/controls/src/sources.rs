@@ -208,7 +208,10 @@ impl Item {
     /// What is different if it is selected, closed and so on
     fn look(&self, list: Option<&List>) -> Vec<Prop> {
         if !self.is_native {
-            return vec![self.own_look(list)];
+            let mut look = vec![self.own_look(list)];
+            let is_current = list.is_some_and(|l| l.current == Some(self.index));
+            look.extend(is_current.then(|| Prop::flag("focus-mark")));
+            return look;
         }
         let is_selected = list.is_some_and(|l| !l.is_alone && l.selected.contains(self.index));
         let height = match (self.is("heading"), self.get("label"), self.get("detail")) {

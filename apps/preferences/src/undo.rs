@@ -189,7 +189,7 @@ pub const SEVERAL: &str = tr_later!("Settings");
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 202] = [
+const LABELS: [(&str, &str); 214] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", tr_later!("Accent Color")),
     ("appearance-accent", tr_later!("Accent Color")),
@@ -292,6 +292,18 @@ const LABELS: [(&str, &str); 202] = [
     ("sidebars-navigation-tabs", tr_later!("Tabs")),
     ("home-pages", tr_later!("Home Screen")),
     ("home-dock-size", tr_later!("Apps in Dock")),
+    ("controllers-show", tr_later!("On-Screen Controller")),
+    ("controllers-place", tr_later!("Controller Position")),
+    ("controllers-size", tr_later!("Controller Size")),
+    ("controllers-opacity", tr_later!("Controller Opacity")),
+    ("controllers-labels", tr_later!("Button Labels")),
+    ("controllers-rest", tr_later!("Stick Dead Zone")),
+    ("controllers-swap-confirm", tr_later!("Confirm Button")),
+    ("controllers-navigate", tr_later!("Controller Navigation")),
+    ("controllers-rumble", tr_later!("Controller Vibration")),
+    ("controllers-speed", tr_later!("Scrolling Speed")),
+    ("controllers-others", tr_later!("Controllers in Other Apps")),
+    ("controllers-changes", tr_later!("Controller Buttons")),
     ("keyboard-show", tr_later!("On-Screen Keyboard")),
     ("keyboard-layouts", tr_later!("Keyboard Layouts")),
     ("keyboard-size", tr_later!("Key Size")),

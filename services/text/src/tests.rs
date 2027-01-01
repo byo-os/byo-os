@@ -1183,3 +1183,17 @@ fn left_and_right_are_for_the_eye() {
     let out = t.event("keydown", "key=ArrowRight mod-ctrl");
     has_not(&out, "?text-move");
 }
+
+#[test]
+fn a_controller_gets_out_of_a_field() {
+    let mut t = Test::new("default-value=ab");
+    let mut go = |key: &str| {
+        let out = t.event("keydown", &format!("key={key} directional"));
+        !out.contains("handled=false")
+    };
+    assert!(go("ArrowLeft") && go("ArrowLeft"));
+    assert!(!go("ArrowLeft"));
+    assert!(go("ArrowRight") && go("ArrowRight"));
+    assert!(!go("ArrowRight"));
+    assert!(!go("ArrowDown") && !go("ArrowUp"));
+}

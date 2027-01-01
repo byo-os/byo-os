@@ -67,7 +67,8 @@ still on all of the screen, as is a view with the flag `whole-screen`, such as t
 those who need to know how screens are next to each other.
 
 Without `screen`, it is the main one. At least a quarter of the screen stays for the others. If there are several on a screen, the highest one counts. It ends with
-its object, and while the screen is locked, there is none. Only the [keyboard](../../services/keyboard/KEYBOARD.md) may have one.
+its object, and while the screen is locked, there is none. Only the [keyboard](../../services/keyboard/KEYBOARD.md) and the
+[controller](../../services/controllers/CONTROLLERS.md) on the screen may have one.
 
 ## A phone among them
 

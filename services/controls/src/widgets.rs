@@ -34,7 +34,11 @@ impl Form {
         if self.kind == "tabs" {
             // Its own is for all of it, with the pages.
             props.retain(|p| p.key() != "class");
-            props.push(Prop::val("class", "max-w-full min-w-0 shrink-0"));
+            let class = match self.fills() {
+                true => "w-full min-w-0 shrink-0",
+                false => "max-w-full min-w-0 shrink-0",
+            };
+            props.push(Prop::val("class", class));
         }
         let amount = |name: &'static str, value: f64| Prop::val(name, show(value));
         match self.kind.as_str() {

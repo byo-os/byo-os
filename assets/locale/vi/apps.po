@@ -1227,8 +1227,8 @@ msgstr "Điều khiển con trỏ và bàn phím của các thiết bị khác c
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "bàn di chuột;touchpad;chuột;con trỏ;bàn phím;từ xa;điều khiển;thuyết trình;âm lượng"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "bàn di chuột;touchpad;chuột;con trỏ;bàn phím;từ xa;điều khiển;thuyết trình;âm lượng;tay cầm chơi game;gamepad"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,6 +1319,9 @@ msgstr "Ứng dụng web"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Chạy các trang web đã được cài đặt làm ứng dụng"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "bàn di chuột;touchpad;chuột;con trỏ;bàn phím;từ xa;điều khiển;thuyết trình;âm lượng"
 
 #~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
 #~ msgstr "tùy chọn;tài khoản;gia đình;người;nhóm;đồng bộ hóa;chủ đề;tối;sáng;màu nhấn;độ tương phản;chuyển động;bàn phím;phím tắt;hình nền;dock;con trỏ;mạng;bluetooth;âm thanh;pin;ảnh chụp màn hình"
