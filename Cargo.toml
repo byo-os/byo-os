@@ -43,6 +43,7 @@ members = [
     "apps/reminders",
     "apps/forecast",
     "apps/gallery",
+    "apps/installer",
     "apps/stocks",
     "apps/podcasts",
     "apps/feedback",

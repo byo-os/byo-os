@@ -737,10 +737,13 @@ pub fn folders_of_installed() -> Vec<PathBuf> {
     let of_system = of_system.unwrap_or_else(|| "/usr/local/share:/usr/share".into());
     let of_system = std::env::split_paths(&of_system).filter(|p| p.is_absolute());
     let of_system = of_system.map(|d| d.join("byo/fonts"));
-    folder_of_components()
-        .into_iter()
-        .chain(of_system)
-        .collect()
+    let mut all = folders_of_components();
+    for folder in of_system {
+        if !all.contains(&folder) {
+            all.push(folder);
+        }
+    }
+    all
 }
 
 /// All that is known about letters that aren't smooth
@@ -763,13 +766,25 @@ fn folder_of_data() -> Option<PathBuf> {
 }
 
 /// Where fonts are that people have installed for something of ours, such as a theme. See `services/COMPONENTS.md`.
-fn folder_of_components() -> Option<PathBuf> {
-    folder_of_data().map(|d| d.join("byo/fonts"))
+fn folders_of_components() -> Vec<PathBuf> {
+    let data = folder_of_data().map(|d| d.join("byo"));
+    // Those that came with the system, see `shared_folders` in `byo_kit::component::list`
+    let assets = std::env::var_os("BYO_ASSETS").map(PathBuf::from);
+    let own = assets.and_then(|a| Some(a.ancestors().nth(3)?.join("lib/byo")));
+    let shared = ["/usr/local/lib/byo", "/usr/lib/byo"].map(PathBuf::from);
+    let mut all: Vec<PathBuf> = data.into_iter().chain(shared).chain(own).collect();
+    all.dedup();
+    all.into_iter()
+        .map(|d| d.join("fonts"))
+        .filter(|f| f.is_dir())
+        .collect()
 }
 
 /// The fonts to fall back to. Those of the registry are assets instead.
 fn add_ours(collection: &mut Collection) {
-    collection.load_fonts_from_paths(["fonts/noto", "nudge"].map(|f| assets_dir().join(f)));
+    // All files in a folder are opened, and next to the font for emoji, there are thousands of icons.
+    let ours = ["fonts/noto", "nudge/NudgeEmoji.ttf"];
+    collection.load_fonts_from_paths(ours.map(|f| assets_dir().join(f)));
     let folders = folders_of_installed().into_iter().filter(|f| f.is_dir());
     collection.load_fonts_from_paths(folders);
     // What our own programs need doesn't depend on any file.

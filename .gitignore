@@ -40,3 +40,6 @@ __pycache__/
 /assets/nudge/themes.new/
 /assets/nudge/flat/
 /assets/nudge/flat.new/
+
+# Made by distro/build.sh
+/distro/out/

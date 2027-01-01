@@ -547,7 +547,9 @@ const ON: &str = "skin-tile skin-tile-on";
 /// The ways to end everything
 fn ends() -> Part {
     let mut inside = String::new();
-    for (name, label, icon) in ENDS {
+    let is_live = byo_kit::live::is_live();
+    let all = ENDS.into_iter();
+    for (name, label, icon) in all.filter(|e| crate::system::is_offered(e.0, is_live)) {
         inside += &wide_button(
             &format!("phone-end-{name}"),
             icon,

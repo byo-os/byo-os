@@ -2993,6 +2993,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-installer"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "serde",
+ "serde_json",
+ "toml 0.8.23",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-keyboard"
 version = "0.1.0"
 dependencies = [

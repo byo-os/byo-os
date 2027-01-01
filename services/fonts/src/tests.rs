@@ -685,3 +685,16 @@ fn a_view_with_fonts() {
     );
     has(&t.send("!ping 0 _"), "!ack ping 0 handled=true");
 }
+
+#[test]
+fn a_single_file_instead_of_a_folder() {
+    let folder = Folder::new("single");
+    let others = ["Felipa-Regular.ttf", "not there.ttf", "fonts.toml"];
+    let folders = Folders {
+        others: others.map(|f| (assets().join(f), Owner::Byo)).to_vec(),
+        ..folder.folders()
+    };
+    let found = Scanner::default().scan(&folders);
+    let names: Vec<_> = found.families.iter().map(|f| &f.name).collect();
+    assert_eq!(names, ["Felipa"]);
+}

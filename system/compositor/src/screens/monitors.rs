@@ -3,7 +3,9 @@
 use std::time::Duration;
 
 use bevy::prelude::*;
-use bevy::window::{Monitor, OnMonitor, PrimaryMonitor, WindowMode};
+use bevy::window::{
+    Monitor, OnMonitor, PrimaryMonitor, PrimaryWindow, RawHandleWrapper, WindowMode,
+};
 
 use super::{Screens, Source, Wish};
 use crate::render::skip::wake_after;
@@ -56,12 +58,51 @@ pub fn window(number: usize) -> Window {
     }
 }
 
+/// On Linux, a window only says that it fills a monitor once it is there. cage ends at once if the first thing that it hears
+/// about a window is that (0.2.1 with wlroots 0.19, as in Ubuntu 26.04). It makes all windows as large as the screen anyway.
+const FILLS_LATER: bool = cfg!(target_os = "linux");
+
+/// The window will fill this monitor as soon as it is there.
+#[derive(Component)]
+pub struct WillFill(MonitorSelection);
+
+/// Update system: have new windows fill their monitors.
+pub fn fill(
+    mut windows: Query<(Entity, &mut Window, &WillFill), With<RawHandleWrapper>>,
+    mut commands: Commands,
+) {
+    for (entity, mut window, fills) in &mut windows {
+        // It may have another monitor by now.
+        if window.mode == WindowMode::Windowed {
+            window.mode = WindowMode::BorderlessFullscreen(fills.0);
+        }
+        commands.entity(entity).remove::<WillFill>();
+    }
+}
+
+/// Update system: remember that for the first window, which bevy makes.
+pub fn first_will_fill(
+    windows: Query<Entity, (With<PrimaryWindow>, Without<WillFill>)>,
+    mut commands: Commands,
+) {
+    if FILLS_LATER {
+        for entity in &windows {
+            commands
+                .entity(entity)
+                .insert(WillFill(MonitorSelection::Current));
+        }
+    }
+}
+
 /// One that fills a monitor
 pub fn full_window(monitor: MonitorSelection) -> Window {
     Window {
         title: title(),
         resolution: (1280, 720).into(),
-        mode: WindowMode::BorderlessFullscreen(monitor),
+        mode: match FILLS_LATER {
+            true => WindowMode::Windowed,
+            false => WindowMode::BorderlessFullscreen(monitor),
+        },
         // Some Wayland servers for a single program, such as cage, leave space for a title bar even
         // so.
         decorations: false,
@@ -195,8 +236,11 @@ pub fn open_and_close(
             monitor: *entity,
             name: name(monitor),
         };
-        let window = full_window(MonitorSelection::Entity(*entity));
-        commands.spawn((window, on));
+        let monitor = MonitorSelection::Entity(*entity);
+        let mut new = commands.spawn((full_window(monitor), on));
+        if FILLS_LATER {
+            new.insert(WillFill(monitor));
+        }
     }
 }
 

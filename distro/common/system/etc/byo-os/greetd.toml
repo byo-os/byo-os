@@ -1,0 +1,7 @@
+# Who shows the login screen. greetd reads this instead of /etc/greetd/config.toml, see greetd.service.d/byo-os.conf.
+[terminal]
+vt = 1
+
+[default_session]
+command = "byo-greeter"
+user = "greeter"

@@ -1086,6 +1086,17 @@ offer them with `byo_kit::component`. `byo-components` lists, installs and remov
 `installed-items` that they have. See
 [`services/COMPONENTS.md`](services/COMPONENTS.md).
 
+A distribution can come with them: `byo-components --packages apt` and `--download` say and get what there is, and our programs also look in `/usr/lib/byo`, with
+`list::all_folders()`. So never only look in the folder of the user.
+
+### The distribution, and its installer
+
+`distro/build.sh` makes packages and a disc for Ubuntu, and others, in a container, so it also works on a Mac. All names and logos are in `distro/brand.conf`. See
+[`distro/README.md`](distro/README.md). The disc starts a live system, where `byo_kit::live::is_live()` is true, see [`distro/LIVE.md`](distro/LIVE.md).
+`byo-installer` puts it on a disk, with `byo-install-system` as root, see [`apps/installer/INSTALLER.md`](apps/installer/INSTALLER.md). If a program needs
+another package of the system, add it to `services/components/list` if the program works without it, or else to `distro/ubuntu/desktop.list`. New programs also
+have to be in `system/boot/install.sh`.
+
 ### Passwords
 
 `byo-passwords` keeps them in encrypted files, which KeePass and its relatives can open, too, and asks for the password of

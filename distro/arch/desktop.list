@@ -1,0 +1,50 @@
+# What the desktop needs or is better with, besides what byo-components lists, as in ../ubuntu/desktop.list
+
+cage
+greetd
+polkit
+mesa
+vulkan-swrast
+xkeyboard-config
+plymouth
+networkmanager
+packagekit
+pipewire-pulse
+pipewire-alsa
+wireplumber
+bluez
+upower
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+xdg-user-dirs
+slurp
+shared-mime-info
+hicolor-icon-theme
+curl
+sudo
+bash-completion
+less
+nano
+cups
+# What our programs open by themselves
+libxkbcommon
+wayland
+fontconfig
+alsa-lib
+vulkan-icd-loader
+seatd
+libinput
+# What the engine of the browser needs
+libatomic
+? vulkan-radeon
+? vulkan-intel
+? vulkan-nouveau
+? power-profiles-daemon
+? avahi
+? nss-mdns
+? unzip
+? ntfs-3g
+? exfatprogs
+? btrfs-progs
+? smartmontools
+? usbutils

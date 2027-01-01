@@ -6,4 +6,5 @@ prefix=$(dirname "$(dirname "$(readlink -f "$0")")")
 BYO_CONFIG=/etc/byo-os/greeter.toml
 [ -f "$BYO_CONFIG" ] || BYO_CONFIG=$prefix/share/byo-os/greeter.toml
 export BYO_CONFIG
+export BYO_CONFIG_FOLDERS="$prefix/share/byo-os/greeter.d:/etc/byo-os/greeter.d"
 exec "$prefix/bin/byo-session" "$@"

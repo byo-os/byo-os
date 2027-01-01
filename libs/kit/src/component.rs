@@ -24,7 +24,7 @@ use crate::out::{SharedOut, flag, val};
 use crate::page::{Page, cut, flag_if};
 
 /// Where programs are that aren't in the `PATH` of a desktop
-const FOLDERS: [&str; 8] = [
+const FOLDERS: [&str; 9] = [
     "/usr/bin",
     "/usr/sbin",
     "/usr/local/bin",
@@ -33,10 +33,19 @@ const FOLDERS: [&str; 8] = [
     "/opt/homebrew/sbin",
     "/opt/local/bin",
     "/home/linuxbrew/.linuxbrew/bin",
+    "/run/current-system/sw/bin",
 ];
 
 /// Where the system has its own programs. What gets the rights of an administrator is only looked for here.
-const SYSTEM_FOLDERS: [&str; 4] = ["/usr/bin", "/usr/sbin", "/bin", "/sbin"];
+/// The last two are those of NixOS, whose programs that become root are in the first of them.
+const SYSTEM_FOLDERS: [&str; 6] = [
+    "/usr/bin",
+    "/usr/sbin",
+    "/bin",
+    "/sbin",
+    "/run/wrappers/bin",
+    "/run/current-system/sw/bin",
+];
 
 /// Our program for PackageKit, see `services/dbus/src/install.rs`, and what tells D-Bus how to start that
 const INSTALL_PACKAGE: &str = "byo-install-package";
@@ -197,6 +206,21 @@ pub struct Download {
     /// Those that there are downloads for, as `std::env::consts` calls them: the system, and the processor. It is empty if it
     /// is the same everywhere.
     pub systems: &'static [(&'static str, &'static str)],
+}
+
+impl Download {
+    /// What gets it. It goes into `byo` in `XDG_DATA_HOME`, or else in the folder of the user.
+    pub fn command(&self) -> Command {
+        let mut command = Command::new("sh");
+        command.args(["-c", self.script, "component"]);
+        command.args(self.arguments);
+        // One of our own programs makes the dictionaries. It doesn't have to be in the `PATH`.
+        let own = std::env::current_exe().map(|p| p.with_file_name("byo-conversion-build"));
+        if let Some(own) = own.ok().filter(|p| is_program(p)) {
+            command.env("BYO_CONVERSION_BUILD", own);
+        }
+        command
+    }
 }
 
 #[derive(Debug, PartialEq)]
@@ -700,17 +724,7 @@ impl Installer {
             return;
         }
         let mut command = match &self.way {
-            Way::Download(download) => {
-                let mut command = Command::new("sh");
-                command.args(["-c", download.script, "component"]);
-                command.args(download.arguments);
-                // One of our own programs makes the dictionaries. It doesn't have to be in the `PATH`.
-                let own = std::env::current_exe().map(|p| p.with_file_name("byo-conversion-build"));
-                if let Some(own) = own.ok().filter(|p| is_program(p)) {
-                    command.env("BYO_CONVERSION_BUILD", own);
-                }
-                command
-            }
+            Way::Download(download) => download.command(),
             Way::Brew(brew, package) => {
                 let mut command = Command::new(brew);
                 command.args(["install", package.name]);

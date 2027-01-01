@@ -32,8 +32,8 @@ pub use edge::EdgeProps;
 #[cfg(feature = "windows")]
 pub use monitors::has_focus;
 pub use monitors::{
-    FollowsMonitors, ForMonitor, StartScreens, first_window, full_window, wanted_windows,
-    window_of_mouse,
+    FollowsMonitors, ForMonitor, StartScreens, first_will_fill, first_window, full_window,
+    wanted_windows, window_of_mouse,
 };
 pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
@@ -459,7 +459,7 @@ pub fn build(app: &mut App) {
             pointer::pick_beyond.in_set(PickingSystems::Backend),
         )
         .add_systems(PreUpdate, edge::watch.after(bevy::input::InputSystems))
-        .add_systems(Update, monitors::open_and_close)
+        .add_systems(Update, (monitors::open_and_close, monitors::fill))
         .add_systems(
             PostUpdate,
             (tell_screens, turn::step, plane::fit_plane)

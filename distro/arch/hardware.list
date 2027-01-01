@@ -1,0 +1,17 @@
+# What a computer needs to start, and what the installer runs
+base
+linux
+linux-firmware
+sof-firmware
+wireless-regdb
+dracut
+cryptsetup
+squashfs-tools
+util-linux
+e2fsprogs
+dosfstools
+grub
+efibootmgr
+os-prober
+amd-ucode
+intel-ucode

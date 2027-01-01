@@ -11,7 +11,12 @@
 #include <QStyle>
 #include <QWidget>
 #include <QWindow>
+// It has another name in newer ones.
+#if __has_include(<private/qgenericunixtheme_p.h>)
+#include <private/qgenericunixtheme_p.h>
+#else
 #include <private/qgenericunixthemes_p.h>
+#endif
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 #include <QStyleHints>
 #endif

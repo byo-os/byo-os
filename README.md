@@ -35,6 +35,7 @@ services/windows      window daemon (app-window)
 services/keyboard     on-screen keyboard, for phones
 services/wayland      Wayland and X11 apps
 system/boot           starts it as the whole screen, for a custom distribution
+distro                discs and packages for Ubuntu and others, with our desktop
 platforms             our apps on their own, on Linux, macOS, Windows, iOS and the web
 examples/ime          simple input methods and an on-screen keyboard, in Python
 ```
@@ -57,6 +58,10 @@ versions don't fit together, and windows look broken then. `./build.sh --helpers
 
 On Linux, it says which `WAYLAND_DISPLAY` and `DISPLAY` existing apps have to be started with.
 See [`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).
+
+### As a system of its own
+
+`distro/build.sh` makes a disc to try and install, also on a Mac. It needs Docker or Podman. See [`distro/README.md`](distro/README.md).
 
 ### On a Mac
 

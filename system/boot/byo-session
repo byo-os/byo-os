@@ -23,6 +23,43 @@ if [ -z "${BYO_CONFIG:-}" ]; then
   [ -f "$BYO_CONFIG" ] || BYO_CONFIG=$prefix/share/byo-os/system.toml
   export BYO_CONFIG
 fi
+# Files that change only a part of it: of the distribution, of the machine's owner, and until the next start
+export BYO_CONFIG_FOLDERS="${BYO_CONFIG_FOLDERS-$prefix/share/byo-os/system.d:/etc/byo-os/system.d:/run/byo-os/system.d}"
+# Someone only tries the system, see distro/LIVE.md
+[ ! -e /run/byo-os/live ] || export BYO_LIVE=1
+
+# cage doesn't know which keyboard layout the computer has. Debian has it in the first file, others in the second.
+if [ -z "${XKB_DEFAULT_LAYOUT:-}" ]; then
+  for file in /etc/default/keyboard /etc/vconsole.conf; do
+    [ -r "$file" ] || continue
+    value() { sed -n "s/^$1=//p" "$file" | tail -n 1 | tr -d "\"'"; }
+    layout=$(value XKBLAYOUT)
+    [ -n "$layout" ] || continue
+    XKB_DEFAULT_LAYOUT=$layout
+    XKB_DEFAULT_VARIANT=$(value XKBVARIANT)
+    XKB_DEFAULT_OPTIONS=${XKB_DEFAULT_OPTIONS-$(value XKBOPTIONS)}
+    export XKB_DEFAULT_LAYOUT XKB_DEFAULT_VARIANT XKB_DEFAULT_OPTIONS
+    break
+  done
+fi
+
+# Whether there is a graphics card that draws, which many virtual machines don't have. That of QEMU always looks like one, but its
+# first feature says whether it is.
+draws() {
+  for card in /sys/class/drm/renderD*; do
+    [ -e "$card" ] || continue
+    for features in "$card"/device/virtio*/features; do
+      [ -r "$features" ] || return 0
+      case $(cat "$features") in 1*) return 0 ;; esac
+    done
+  done
+  return 1
+}
+# With BYO_KMS=0, cage is also there without one. It then only has to copy pictures, which needs no OpenGL.
+export WLR_RENDERER_ALLOW_SOFTWARE=1
+if [ -z "${WLR_RENDERER:-}" ] && ! draws; then
+  export WLR_RENDERER=pixman
+fi
 
 # For programs that behave differently in each desktop, and so that byo-wayland tells D-Bus
 # about itself, which starts programs, too.
@@ -31,13 +68,21 @@ if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ ! -S "${XDG_RUNTIME_DIR:-}/bus" ]
   command -v dbus-run-session >/dev/null && bus="dbus-run-session --"
 fi
 
-[ -n "${BYO_KMS:-}" ] || command -v cage >/dev/null || BYO_KMS=1
+# What they write is for the journal (`journalctl -t byo-session`), not for the console, which would be seen for a moment.
+if [ -t 2 ] && [ -S /run/systemd/journal/stdout ] && command -v systemd-cat >/dev/null; then
+  log="systemd-cat -t byo-session"
+fi
+
+# Our own compositor needs no other one if the processor draws. cage is for graphics cards.
+if [ -z "${BYO_KMS:-}" ] && { ! command -v cage >/dev/null || ! draws; }; then
+  BYO_KMS=1
+fi
 if [ "${BYO_KMS:-0}" != 0 ]; then
   export BYO_KMS
   # shellcheck disable=SC2086
-  exec ${bus:-} byo-orchestrator "$@"
+  exec ${log:-} ${bus:-} byo-orchestrator "$@"
 fi
 
 # -s allows switching to another console with Ctrl+Alt+F2 and so on.
 # shellcheck disable=SC2086
-exec ${bus:-} cage -s -- byo-orchestrator "$@"
+exec ${log:-} ${bus:-} cage -s -- byo-orchestrator "$@"

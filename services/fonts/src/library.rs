@@ -82,16 +82,13 @@ impl Folders {
             // When it runs from the folder with the sources
             concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets").into()
         });
-        let ours = [assets.join("fonts"), assets.join("nudge")];
+        // What is next to that font are thousands of icons.
+        let ours = [assets.join("fonts"), assets.join("nudge/NudgeEmoji.ttf")];
         let mut others = ours.map(|f| (f, Owner::Byo)).to_vec();
         // Those of components, such as the one that a theme was made for
         others.push((data.join("byo/fonts"), Owner::Byo));
-        let of_system = paths("XDG_DATA_DIRS", "/usr/local/share:/usr/share");
-        others.extend(
-            of_system
-                .into_iter()
-                .map(|d| (d.join("byo/fonts"), Owner::Byo)),
-        );
+        let shared = byo_kit::component::list::shared_folders().into_iter();
+        others.extend(shared.map(|f| (f.join("fonts"), Owner::Byo)));
         others.push((home().join(".fonts"), Owner::User));
         let system = match is_apple {
             true => vec!["/Library/Fonts".into(), "/System/Library/Fonts".into()],
@@ -197,7 +194,7 @@ struct Found {
     is_disabled: bool,
 }
 
-/// Look for files with fonts in a folder.
+/// Look for files with fonts in a folder. It can also be a single file.
 fn walk(
     folder: &Path,
     from: Owner,
@@ -207,13 +204,14 @@ fn walk(
 ) {
     let mut folders = vec![(folder.to_owned(), 0)];
     while let Some((folder, depth)) = folders.pop() {
-        let Ok(entries) = fs::read_dir(&folder) else {
-            continue;
+        let paths: Vec<PathBuf> = match fs::read_dir(&folder) {
+            Ok(entries) => entries.flatten().map(|e| e.path()).collect(),
+            Err(_) if folder.is_file() => vec![folder],
+            Err(_) => continue,
         };
-        for entry in entries.flatten() {
-            let path = entry.path();
+        for path in paths {
             // These aren't meant to be seen, and names of the others have to fit in one line.
-            let name = entry.file_name();
+            let name = path.file_name().unwrap_or_default();
             let is_usable = !name.as_encoded_bytes().starts_with(b".")
                 && path.to_str().is_some_and(|p| !p.contains(char::is_control));
             if !is_usable || found.len() >= MAX_FILES {

@@ -133,6 +133,40 @@ pub fn own_folder() -> PathBuf {
     folders::data().join("byo")
 }
 
+/// Where a distribution or whoever runs the computer has put the same for everyone, with the same names in it. Nobody removes
+/// anything there but them.
+pub fn shared_folders() -> Vec<PathBuf> {
+    let mut all: Vec<PathBuf> = vec!["/usr/local/lib/byo".into(), "/usr/lib/byo".into()];
+    let data = crate::types::data_folders().into_iter().rev();
+    let own = own_folder();
+    for folder in data.map(|f| f.join("byo")).filter(|f| *f != own) {
+        if !all.contains(&folder) {
+            all.push(folder);
+        }
+    }
+    all.retain(|f| f.is_dir());
+    all
+}
+
+/// Our folder, and then those for everyone
+pub fn all_folders() -> Vec<PathBuf> {
+    let mut all = vec![own_folder()];
+    all.extend(shared_folders());
+    all
+}
+
+/// Where a file or folder of a download is: that of the user, or else the one for everyone. If there is none, it is where that of
+/// the user would be.
+pub fn place(path: impl AsRef<Path>) -> PathBuf {
+    place_in(&all_folders(), path.as_ref())
+}
+
+fn place_in(folders: &[PathBuf], path: &Path) -> PathBuf {
+    let mut all = folders.iter().map(|f| f.join(path));
+    let found = all.find(|p| p.exists());
+    found.unwrap_or_else(|| folders.first().map_or_else(PathBuf::new, |f| f.join(path)))
+}
+
 pub fn all() -> &'static [Entry] {
     static ALL: LazyLock<Vec<Entry>> = LazyLock::new(|| {
         let read = FILES.iter().filter_map(|(name, text)| {
@@ -169,10 +203,10 @@ impl Entry {
     }
 
     pub fn is_there(&self) -> bool {
-        self.is_downloaded(&own_folder()) || self.path().is_some()
+        all_folders().iter().any(|f| self.is_downloaded(f)) || self.path().is_some()
     }
 
-    /// `folder` is [`own_folder`].
+    /// `folder` is one of [`all_folders`].
     pub fn is_downloaded(&self, folder: &Path) -> bool {
         !self.there.is_empty() && folder.join(self.there).exists()
     }

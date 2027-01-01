@@ -171,7 +171,8 @@ pub fn main() {
             #[cfg(feature = "windows")]
             wake::use_event_loop(&mut app);
             if fullscreen {
-                app.insert_resource(screens::FollowsMonitors);
+                app.insert_resource(screens::FollowsMonitors)
+                    .add_systems(Startup, screens::first_will_fill);
             } else if !alone {
                 app.insert_resource(screens::StartScreens(screens::wanted_windows(&args)));
                 // To see a phone upright that is on its side
