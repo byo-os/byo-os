@@ -103,15 +103,15 @@ Everything that isn't needed for this can be left out:
 cargo build -p byo-compositor --bin byo-compositor --profile small --no-default-features --features kms     # only that, in target/small
 ```
 
-That leaves out winit, Wayland, X11, wgpu and the renderer of Bevy. Measured in a virtual machine with one app, without the files that the kernel can drop again:
+That leaves out winit, Wayland, X11, wgpu and the renderer of Bevy. Measured in a virtual machine with one app:
 
 | | |
 |---|---|
-| The program | 29 MB |
-| Its own memory at 1280 × 800 | 20 MB |
-| at 640 × 480 | 14 MB |
-| With the parts of the program and fonts that are in use | 47 and 41 MB |
-| All of Linux, the orchestrator, the app and this | 73 MB |
+| The program | 26 MB |
+| Its own memory at 1280 × 800 | 21 MB |
+| at 640 × 480 | 15 MB |
+| With the parts of the program and fonts that are in use | 46 and 40 MB |
+| All of Linux, the orchestrator, the app and this, without files | 70 to 80 MB |
 | Work while nothing changes | none |
 
 [`MEMORY.md`](MEMORY.md) has what the rest is for.
