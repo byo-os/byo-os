@@ -3253,10 +3253,15 @@ dependencies = [
 name = "byo-host-winui"
 version = "0.1.0"
 dependencies = [
+ "byo-compositor",
+ "byo-host-win32",
  "byo-winui-bindings",
  "windows 0.101.0",
+ "windows-collections 0.101.0",
  "windows-core 0.101.0",
  "windows-numerics 0.101.0",
+ "windows-reference",
+ "windows-time",
 ]
 
 [[package]]

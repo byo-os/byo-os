@@ -2,15 +2,11 @@
 
 #[cfg(windows)]
 pub mod access;
-#[cfg(any(windows, test))]
-#[cfg_attr(not(windows), allow(dead_code))]
 pub mod blur;
 #[cfg(windows)]
 pub mod dialogs;
 #[cfg(windows)]
 pub mod draw;
-#[cfg(any(windows, test))]
-#[cfg_attr(not(windows), allow(dead_code))]
 pub mod geometry;
 #[cfg(windows)]
 pub mod gpu;
@@ -22,8 +18,6 @@ pub mod host;
 pub mod ime;
 #[cfg(windows)]
 pub mod input;
-#[cfg(any(windows, test))]
-#[cfg_attr(not(windows), allow(dead_code))]
 pub mod keys;
 #[cfg(windows)]
 pub mod menus;

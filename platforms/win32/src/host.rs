@@ -23,7 +23,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{PCWSTR, Result};
 
 use crate::dialogs::{self, Dialogs};
-use crate::draw::{Painter, WHITE};
+use crate::draw::{Native, Painter, WHITE};
 use crate::gpu::{Gpu, Shown};
 use crate::hint::Hint;
 use crate::input::Pointers;
@@ -864,7 +864,7 @@ pub struct Parts<'a> {
 }
 
 /// `[height, width]` of the buttons at the top right
-fn cover(window: NodeId, [height, width]: [f32; 2]) -> Input {
+pub fn cover(window: NodeId, [height, width]: [f32; 2]) -> Input {
     Input::Covered {
         window,
         area: [height, 0.0, 0.0, 0.0],
@@ -1005,8 +1005,11 @@ impl State {
             gpu: &self.gpu,
             scene: &self.scene,
             fonts: &self.fonts,
-            theme: &self.theme,
-            widgets: &mut self.widgets,
+            native: Some(Native {
+                theme: &self.theme,
+                widgets: &mut self.widgets,
+            }),
+            clear: None,
             cache: &mut cache,
             target: surface.target()?,
             size,
@@ -1033,8 +1036,11 @@ impl State {
                 gpu: &self.gpu,
                 scene: &self.scene,
                 fonts: &self.fonts,
-                theme: &self.theme,
-                widgets: &mut self.widgets,
+                native: Some(Native {
+                    theme: &self.theme,
+                    widgets: &mut self.widgets,
+                }),
+                clear: None,
                 cache,
                 target,
                 size,

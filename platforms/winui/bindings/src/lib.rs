@@ -5,3 +5,9 @@
 mod bindings;
 
 pub use bindings::*;
+
+// So that it can be put into an `IReference`, as `UIElement.AddHandler` wants it.
+// SAFETY: it can only be made from a closure that is both, and counts who has it with atomic numbers.
+unsafe impl Send for PointerEventHandler {}
+// SAFETY: as above
+unsafe impl Sync for PointerEventHandler {}

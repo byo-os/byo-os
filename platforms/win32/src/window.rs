@@ -220,7 +220,7 @@ pub fn set_frame(shape: Shape) {
 }
 
 /// The screen that a window is on, without the taskbar
-fn free_area(window: HWND) -> Option<RECT> {
+pub fn free_area(window: HWND) -> Option<RECT> {
     let mut screen = MONITORINFO {
         cbSize: size_of::<MONITORINFO>() as u32,
         ..Default::default()
