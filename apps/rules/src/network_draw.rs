@@ -5,7 +5,7 @@ use byo_kit::empty::{Empty, MIDDLE};
 use byo_kit::form::{self, plain_row, row, select_as_wide};
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, cut, flag_if, shorten};
-use byo_kit::{formats, tr};
+use byo_kit::{formats, help, tr};
 use byo_network_firewall::{Connection, Incoming, Kind, Rule, Status, Zone, file_name};
 
 use super::{App, Place};
@@ -65,14 +65,24 @@ pub fn middle(app: &mut App, page: &mut Page) {
     match app.place {
         Place::Incoming => {
             let parts = app.network.incoming().map(|i| incoming(app, i));
-            scrolling(app, parts.unwrap_or_default(), page);
+            let parts = with_help(app, parts.unwrap_or_default(), ALLOWING);
+            scrolling(app, parts, page);
         }
         Place::Connections => connections(app, page),
         _ => {
             let parts = app_rules(app);
+            let parts = with_help(app, parts, "help:rules#control-what-apps-connect-to");
             scrolling(app, parts, page);
         }
     }
+}
+
+/// The page about services and ports
+pub const ALLOWING: &str = "help:rules#allow-a-connection-to-this-computer";
+
+fn with_help(app: &App, mut parts: Vec<Part>, address: &str) -> Vec<Part> {
+    parts.extend(app.opener.as_ref().map(|_| help::part("net-help", address)));
+    parts
 }
 
 // What others may connect to

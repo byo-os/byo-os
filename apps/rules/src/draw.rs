@@ -132,6 +132,8 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.parts.bottom.update("bottom", parts, page);
     let parts = menus(app);
     app.parts.titles.update_in("menu", "bar", parts, page);
+    let can_help = app.opener.is_some();
+    let about = move |address| can_help.then_some(address);
     if let Some(form) = &app.form {
         let rows = rule_form(app, form);
         let ok = if form.at.is_some() {
@@ -139,11 +141,21 @@ pub fn all(app: &mut App, page: &mut Page) {
         } else {
             tr!("Add")
         };
-        let parts = crate::fields::body(form.title(), rows, ok);
+        let parts = crate::fields::body(
+            form.title(),
+            rows,
+            ok,
+            about("help:rules#add-a-rule-for-an-app"),
+        );
         app.parts.sheet.update("sheet-body", parts, page);
     } else if let Some(add) = &app.network.add {
         let rows = network_draw::form(app, add);
-        let parts = crate::fields::body(tr_now!(crate::network::ALLOW), rows, tr!("Allow"));
+        let parts = crate::fields::body(
+            tr_now!(crate::network::ALLOW),
+            rows,
+            tr!("Allow"),
+            about(crate::network_draw::ALLOWING),
+        );
         app.parts.sheet.update("sheet-body", parts, page);
     }
 }

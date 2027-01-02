@@ -510,3 +510,24 @@ fn without_a_firewall() {
     let out = t.send("-network-firewall network-firewall:main");
     has_all(&out, &["Firewall Unavailable"]);
 }
+
+#[test]
+fn a_page_of_help() {
+    let mut t = with_network();
+    t.choose(&Place::Incoming);
+    let out = t.send("+opener a:opener");
+    has_all(&out, &["+help-button net-help"]);
+    let out = t.send("!press 0 net-add-1");
+    has_all(&out, &["+help-button sheet-help"]);
+    let out = t.send(&format!(
+        "!press 1 sheet-help url=\"{}\"",
+        network_draw::ALLOWING
+    ));
+    has_all(
+        &out,
+        &[
+            "?open ",
+            "a:opener url=\"help:rules#allow-a-connection-to-this-computer\"",
+        ],
+    );
+}
