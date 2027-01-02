@@ -16,7 +16,7 @@ use crate::words::Words;
 #[cfg(test)]
 pub use apk::{list, manifest, number_of, project};
 #[cfg(test)]
-pub use app_bundle::info;
+pub use app_bundle::{info, names};
 
 /// Where files of the system are if nobody says so
 pub const DATA_FOLDERS: &str = "/usr/local/share:/usr/share";
@@ -69,7 +69,7 @@ impl Place {
 pub fn finish(made: &Made) -> Result<String> {
     match made.platform.bundle {
         Kind::Folder => folder::finish(made.place, made.app, made.is_windows),
-        Kind::AppBundle => app_bundle::finish(made.platform, made.place, made.app),
+        Kind::AppBundle => app_bundle::finish(made),
         Kind::Web => web::finish(made.place, made.app, made.look),
         Kind::Apk => apk::finish(made),
     }

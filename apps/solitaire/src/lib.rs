@@ -1052,6 +1052,7 @@ impl App {
             ("w" | "sheet", "configure") => {
                 self.page(|page| page.resize(id, props));
                 if id == "w" {
+                    byo_kit::device::configured("w", props);
                     self.is_minimized = has(props, "minimized");
                 }
                 true

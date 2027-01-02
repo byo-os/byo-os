@@ -223,9 +223,10 @@ struct EdgeBar: UIViewRepresentable {
     if widget.has("back") { used += top.bounds.height }
     let margins: UIEdgeInsets = top.layoutMargins
     let place: CGRect = item.place
+    let start: CGFloat = widget.has("rtl") ? 0 : used
     row.put(
       CGRect(
-        x: place.minX + margins.left + used, y: place.minY + top.frame.minY,
+        x: place.minX + margins.left + start, y: place.minY + top.frame.minY,
         width: max(0, top.bounds.width - margins.left - margins.right - used),
         height: top.bounds.height))
   }

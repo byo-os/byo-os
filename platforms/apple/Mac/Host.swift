@@ -4,10 +4,27 @@ import AppKit
 
 @MainActor private var running: MacHost?
 
+/// Toolbars, panes and the buttons of windows are where the language wants them. AppKit doesn't do that by itself for an app that only
+/// has its name in other languages, but there are settings for it, which it reads when it starts. They only count for it if they are
+/// stored, or come like arguments, and not as defaults that are registered.
+private func turnAround() {
+  let variables = ProcessInfo.processInfo.environment
+  let wanted: [String] = ["LC_ALL", "LC_MESSAGES"].compactMap { variables[$0] }.filter { !$0.isEmpty }
+  guard let language = wanted.first ?? Locale.preferredLanguages.first else { return }
+  let code = String(language.prefix { $0 != "." && $0 != "@" })
+  guard Locale.Language(identifier: code).characterDirection == .rightToLeft else { return }
+  let settings = UserDefaults.standard
+  let arguments: String = UserDefaults.argumentDomain
+  var all: [String: Any] = settings.volatileDomain(forName: arguments)
+  for name in ["AppleTextDirection", "NSForceRightToLeftWritingDirection"] { all[name] = "YES" }
+  settings.setVolatileDomain(all, forName: arguments)
+}
+
 @MainActor func runHost(input: Int, output: Int) -> Int32 {
   signal(SIGPIPE, SIG_IGN)
   // Keys repeat while they are held. The list of accents would have to change what is in the text already.
   UserDefaults.standard.register(defaults: ["ApplePressAndHoldEnabled": false])
+  turnAround()
   let app = NSApplication.shared
   let host = MacHost()
   guard let engine = Engine(input: input, output: output, types: widgetTypes + ["sheet"], assets: nil) else {

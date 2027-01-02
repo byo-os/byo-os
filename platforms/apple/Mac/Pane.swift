@@ -29,7 +29,7 @@ final class PanelWindow: NSPanel, HostWindow {
   /// Whether the keyboard is for this window now
   var onKey: (Bool) -> Void = { _ in }
   private var lastState: [Bool] = [false, false, false]
-  private var lastCover: [Double] = [0, 0]
+  private var lastCover: [Double] = [0, 0, 0, 0, 0]
   private let bar: WindowBar
   /// The title bar is higher with a toolbar in it.
   private var barWatch: NSKeyValueObservation?
@@ -259,6 +259,7 @@ final class PanelWindow: NSPanel, HostWindow {
   /// The buttons of the window, if they are on top of the content
   private func tellCover() {
     var (height, width): (Double, Double) = (0, 0)
+    var isAtRight = false
     let isFull: Bool = window.styleMask.contains(.fullScreen)
     // The buttons go away there, and a toolbar doesn't.
     if state.decorations == "overlay", isFull, bar.isShown {
@@ -270,11 +271,16 @@ final class PanelWindow: NSPanel, HostWindow {
     {
       height = Double(window.frame.height - window.contentLayoutRect.height)
       // As much space after them as before them
-      width = Double(last.frame.maxX + first.frame.minX)
+      isAtRight = first.frame.minX > last.frame.minX
+      width =
+        isAtRight
+        ? Double(2 * window.frame.width - last.frame.minX - first.frame.maxX)
+        : Double(last.frame.maxX + first.frame.minX)
     }
-    guard [height, width] != lastCover else { return }
-    lastCover = [height, width]
-    session?.send(Input.covered(id, area: [height, 0, 0, 0], corners: [width, 0, 0, 0]))
+    let corners: [Double] = isAtRight ? [0, width, 0, 0] : [width, 0, 0, 0]
+    guard [height] + corners != lastCover else { return }
+    lastCover = [height] + corners
+    session?.send(Input.covered(id, area: [height, 0, 0, 0], corners: corners))
   }
 
   func picture() -> Data? {

@@ -44,7 +44,8 @@ pub struct Menus {
     open: Cell<Option<NodeId>>,
     /// Where someone has pressed outside of that
     pressed_at: Cell<Option<[f32; 2]>>,
-    is_dark: Cell<bool>,
+    /// Whether everything in them was made for the dark, and for lines that begin at the right
+    look: Cell<(bool, bool)>,
 }
 
 impl Popup {
@@ -80,7 +81,7 @@ impl Popup {
         filled.or_say("put something into a menu");
     }
 
-    fn show(&self, window: &crate::window::Window) -> Result<()> {
+    fn show(&self, window: &crate::window::Window, is_rtl: bool) -> Result<()> {
         let [x, y, width, height] = self.menu.at;
         let is_at_pointer = Props(&self.menu.props).has("at-pointer");
         let pointer = is_at_pointer.then(|| window.pointer()).flatten();
@@ -91,7 +92,10 @@ impl Popup {
                 .ShowAt(&window.view.root.element()?, Point { x, y });
         }
         let base = self.flyout.cast::<IFlyoutBase>()?;
-        base.SetPlacement(FlyoutPlacementMode::BottomEdgeAlignedLeft)?;
+        base.SetPlacement(match is_rtl {
+            true => FlyoutPlacementMode::BottomEdgeAlignedRight,
+            false => FlyoutPlacementMode::BottomEdgeAlignedLeft,
+        })?;
         base.ShowAt(&window.holder.anchor(self.menu.at)?)
     }
 
@@ -117,7 +121,8 @@ impl Host {
             self.drop_menu(id);
         }
         let env = self.env.borrow().clone();
-        if self.menus.is_dark.replace(env.is_dark) != env.is_dark {
+        let look = (env.is_dark, env.is_rtl);
+        if self.menus.look.replace(look) != look {
             // What we have colored needs the other red.
             for bar in self.menus.bars.borrow_mut().values_mut() {
                 let items = bar.items.clone();
@@ -233,7 +238,8 @@ impl Host {
         // From now on, it has all pointers and keys. What has opened it may still be pressed.
         self.menu.set(Some(id));
         self.leave_pointers(owner);
-        let shown = window.and_then(|window| popup.show(window).or_say("open a menu"));
+        let is_rtl = self.env.borrow().is_rtl;
+        let shown = window.and_then(|window| popup.show(window, is_rtl).or_say("open a menu"));
         if shown.is_none() {
             self.happened(Happened::MenuClosed(id));
         }
