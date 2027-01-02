@@ -434,7 +434,7 @@ impl Provider for Forecast {
         match command {
             Command::Event { kind, props, .. } if kind.as_str() == "disappear" => {
                 let id = byo_kit::props::get(props, "id").unwrap_or_default();
-                self.watch(&id.to_owned(), None);
+                self.watch(id, None);
                 false
             }
             Command::Upsert { .. } | Command::Patch { .. } | Command::Destroy { .. } => true,
