@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "Salin ID"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "Salin Laporan"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "Semuanya"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "Masalah"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "Kontrol"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "Judul"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "Pilih di Layar"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "Masalah Berikutnya"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "Masalah Sebelumnya"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "Inspektur Aksesibilitas"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "Jendela"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "Tampilkan"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "Info"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "Jendela tanpa judul"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "Layanan aksesibilitas tidak berjalan."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "Jendela Tidak Dapat Diperiksa"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "Buka jendela app lain untuk memeriksanya."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "Tidak Ada Jendela"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "Pembaca layar tidak menemukan apa pun di jendela ini."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "Tidak Ada yang Dibaca"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "Tidak Ada Masalah Ditemukan"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "Tidak Ada yang Ditemukan"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "Tidak semuanya dapat ditemukan secara otomatis. Coba juga app dengan pembaca layar."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "Isi jendela"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "Pembaca layar mengatakan"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "Teks di dalamnya"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "Teks di sebelahnya"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "Situs web atau app"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "Nama berasal dari"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "Peran"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "Nilai"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "Status"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "Diatur oleh app"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "Tidak ada masalah ditemukan"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count} masalah"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "Tanpa nama"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "Orang hanya mendengar jenis kontrolnya. Tulis teks di dalamnya, atau tambahkan “aria-label”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "Gambar tanpa deskripsi"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "Jelaskan isi gambar di “aria-label”. Jika hanya hiasan, tambahkan “aria-hidden”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "Namanya hanya simbol"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "Pembaca layar tidak memiliki kata untuk simbol ini. Jelaskan fungsinya di “aria-label”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "Tidak ada peran"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "Ini bereaksi terhadap klik atau tombol, jadi pembaca layar harus menebak jenisnya. Tambahkan “role”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "Peran tidak dikenal"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "Pembaca layar tidak mengenal peran ini. Gunakan salah satu dari ARIA."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "Tidak ada status"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "Orang tidak mendengar apakah ini aktif. Tambahkan “aria-checked”, juga jika nonaktif."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "Tidak ada nilai"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "Orang tidak mendengar pengaturannya. Tambahkan “aria-valuenow” atau “aria-valuetext”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "Tingkat judul terlewati"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "Judul sebelumnya lebih dari satu tingkat di atasnya, jadi tampaknya ada yang kurang."

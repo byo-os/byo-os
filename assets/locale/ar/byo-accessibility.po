@@ -118,6 +118,26 @@ msgstr "{color} داكن"
 msgid "light {color}"
 msgstr "{color} فاتح"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "نص"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "عنصر قائمة"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "عنصر قائمة أوامر"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "مجموعة"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "نافذة"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "قارئ الشاشة قيد التشغيل."
@@ -158,18 +178,6 @@ msgstr "محدد"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "غير محدد"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "صورة بلا وصف. للحصول على وصف، اضغط V مع Caps Lock."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "صورة بلا وصف"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "بدون اسم"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -236,6 +244,18 @@ msgstr "بحث على الشاشة"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "غير موجود"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "صورة بلا وصف. للحصول على وصف، اضغط V مع Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "صورة بلا وصف"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "بدون اسم"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

@@ -118,6 +118,26 @@ msgstr "暗い{color}"
 msgid "light {color}"
 msgstr "明るい{color}"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "テキスト"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "リスト項目"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "メニュー項目"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "グループ"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "ウインドウ"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "スクリーンリーダーはオンです。"
@@ -158,18 +178,6 @@ msgstr "選択済み"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "未選択"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "説明のない画像。説明を聞くには、Caps Lockを押しながらVを押してください。"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "説明のない画像"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "名称なし"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -231,6 +239,18 @@ msgstr "画面上を検索"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "見つかりません"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "説明のない画像。説明を聞くには、Caps Lockを押しながらVを押してください。"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "説明のない画像"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "名称なし"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

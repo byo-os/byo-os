@@ -118,6 +118,26 @@ msgstr "{color} scuro"
 msgid "light {color}"
 msgstr "{color} chiaro"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "testo"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "elemento dell’elenco"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "voce di menu"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "gruppo"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "finestra"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "Lo screen reader è attivo."
@@ -158,18 +178,6 @@ msgstr "selezionato"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "non selezionato"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "immagine senza descrizione. Per farla descrivere, premi V con Blocco maiuscole."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "immagine senza descrizione"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "senza nome"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -232,6 +240,18 @@ msgstr "Trova sullo schermo"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "Nessun risultato"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "immagine senza descrizione. Per farla descrivere, premi V con Blocco maiuscole."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "immagine senza descrizione"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "senza nome"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

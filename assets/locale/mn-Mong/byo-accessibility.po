@@ -118,6 +118,26 @@ msgstr "ᠭᠦᠨ {color}"
 msgid "light {color}"
 msgstr "ᠭᠦᠶᠦᠭᠡᠨ {color}"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr ""
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr ""
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr ""
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr ""
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠤᠩᠰᠢᠭᠤᠷ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
@@ -158,18 +178,6 @@ msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr ""
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr ""
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -232,6 +240,18 @@ msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠳᠡᠭᠡᠷ᠎ᠡᠴᠡ ᠬᠠᠢᠬᠤ"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "ID 복사"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "보고서 복사"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "모두"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "문제"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "컨트롤"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "머리말"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "이미지"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "화면에서 선택"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "다음 문제"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "이전 문제"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "접근성 검사기"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "창"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "보기"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "정보"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "제목 없는 윈도우"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "접근성 서비스가 실행되고 있지 않습니다."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "윈도우를 검사할 수 없음"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "검사하려면 다른 앱의 윈도우를 여십시오."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "윈도우 없음"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "스크린 리더가 이 윈도우에서 아무것도 찾을 수 없습니다."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "읽을 내용 없음"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "문제가 발견되지 않음"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "발견된 항목 없음"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "모든 문제를 자동으로 찾을 수는 없습니다. 스크린 리더로도 앱을 사용해 보십시오."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "윈도우의 내용"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "스크린 리더가 말하는 내용"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "안에 있는 텍스트"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "옆에 있는 텍스트"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "웹 사이트 또는 앱"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "이름의 출처"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "역할"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "값"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "상태"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "앱에서 설정함"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "문제가 발견되지 않음"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "문제 {count}개"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "이름 없음"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "어떤 종류의 제어기인지만 들립니다. 안에 텍스트를 넣거나 ‘aria-label’을 추가하십시오."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "설명이 없는 이미지"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "이미지가 보여 주는 내용을 ‘aria-label’에 적으십시오. 장식일 뿐이라면 ‘aria-hidden’을 추가하십시오."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "이름이 기호뿐임"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "스크린 리더에 이 기호를 나타내는 말이 없습니다. 어떤 동작을 하는지 ‘aria-label’에 적으십시오."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "역할 없음"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "클릭이나 키에 반응하므로 스크린 리더가 무엇인지 추측해야 합니다. ‘role’을 추가하십시오."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "알 수 없는 역할"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "스크린 리더가 이 역할을 모릅니다. ARIA의 역할을 사용하십시오."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "상태 없음"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "켜져 있는지 들리지 않습니다. 꺼져 있을 때도 ‘aria-checked’를 추가하십시오."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "값 없음"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "어떻게 설정되어 있는지 들리지 않습니다. ‘aria-valuenow’ 또는 ‘aria-valuetext’를 추가하십시오."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "건너뛴 머리말 단계"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "앞의 머리말이 두 단계 이상 높아서 무언가 빠진 것처럼 보입니다."

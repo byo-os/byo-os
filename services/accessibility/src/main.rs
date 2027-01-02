@@ -11,6 +11,7 @@ mod focus;
 mod head;
 mod hover;
 mod hub;
+mod inspect;
 mod look;
 mod outline;
 mod reader;

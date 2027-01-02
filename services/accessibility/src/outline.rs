@@ -123,6 +123,13 @@ fn words(tree: &ObjectTree, object: &Object, most: usize, out: &mut String) {
     }
 }
 
+/// Whether there is something written in it that can be its name
+pub fn has_words(tree: &ObjectTree, object: &Object) -> bool {
+    let mut all = String::new();
+    words(tree, object, LONGEST_NAME, &mut all);
+    !all.is_empty()
+}
+
 fn has_things(tree: &ObjectTree, object: &Object) -> bool {
     let mut all = object.children.iter().filter_map(|id| tree.get(id));
     all.any(|c| !is_hidden(c) && (role_of(c).is_some() || has_things(tree, c)))

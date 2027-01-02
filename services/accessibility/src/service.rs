@@ -18,6 +18,7 @@ use crate::focus::Focus;
 use crate::head::Faces;
 use crate::hover::Hover;
 use crate::hub::{Ask, DOMAIN, Hub, Place, place_of, places_of};
+use crate::inspect::{self, Inspector};
 use crate::reader::Reader;
 use crate::say::Say;
 use crate::scanning::Scanning;
@@ -37,6 +38,8 @@ pub struct Service {
     reader: Reader,
     voice: Voice,
     captions: Captions,
+    inspector: Inspector,
+    is_inspected: bool,
     scanning: Scanning,
     dwell: Dwelling,
     hover: Hover,
@@ -65,6 +68,8 @@ impl Service {
             reader: Reader::new(),
             voice: Voice::default(),
             captions: Captions::default(),
+            inspector: Inspector::default(),
+            is_inspected: false,
             scanning: Scanning::default(),
             dwell: Dwelling::default(),
             hover: Hover::default(),
@@ -83,7 +88,7 @@ impl Service {
     pub fn start(&mut self) {
         let out = self.hub.out.clone();
         byo_kit::formats::observe(&out);
-        out.batch(|em| em.observe_many(&["screen"]));
+        out.batch(|em| em.observe_many(&["screen", inspect::KIND]));
         out.batch(|em| {
             for (key, default) in settings::ALL {
                 let props = [
@@ -106,14 +111,16 @@ impl Service {
         let hub = &mut self.hub;
         let typing =
             hub.is("hover-typing") || hub.is("zoom") && hub.is("zoom-follow") || hub.is("reader");
+        let is_inspected = Inspector::is_wanted(hub);
         let shown = hub.is("reader")
             || hub.is("voice-control")
             || hub.is("switch-control")
             || hub.is("hover-text")
             || hub.is("dwell")
+            || is_inspected
             || typing;
         let windows = shown || hub.is("single-app") || !hub.get("focus-mode").is_empty();
-        let mut extra = vec!["screen"];
+        let mut extra = vec!["screen", inspect::KIND];
         if hub.is("reader") && hub.is("reader-notifications") {
             extra.push("notification");
         }
@@ -127,7 +134,8 @@ impl Service {
         hub.observe(windows, shown, &extra);
         #[cfg(target_os = "linux")]
         {
-            let wants = hub.is("bridge") && (hub.is("reader") || hub.is("voice-control"));
+            let wants =
+                hub.is("bridge") && (hub.is("reader") || hub.is("voice-control") || is_inspected);
             if wants && hub.bridge.is_none() {
                 hub.bridge = Some(crate::bus::Bridge::start(self.sender.clone()));
             } else if !wants {
@@ -165,6 +173,7 @@ impl Service {
         self.reader.objects(hub, &mut self.say, made);
         self.voice.objects(hub, made);
         self.captions.objects(hub, made);
+        self.inspector.objects(hub, made);
         self.scanning.objects(hub, made);
         self.dwell.objects(hub, made);
         self.motion.objects(hub, &self.sender);
@@ -177,6 +186,13 @@ impl Service {
             self.settle();
         }
         if std::mem::take(&mut self.hub.is_new) {
+            let is_inspected = Inspector::is_wanted(&self.hub);
+            if std::mem::replace(&mut self.is_inspected, is_inspected) != is_inspected {
+                self.settle();
+            }
+            self.inspector.update(&mut self.hub);
+            self.inspector.objects(&self.hub, &mut self.made);
+            self.inspector.changed();
             self.reader.changed();
             self.voice.changed();
             self.focus.update(&mut self.hub, &mut self.made);
@@ -189,6 +205,7 @@ impl Service {
         self.reader.draw(hub, &self.say, overlay);
         self.voice.draw(hub, overlay);
         self.captions.draw(hub, overlay);
+        self.inspector.draw(overlay);
         self.scanning.draw(hub, overlay);
         self.dwell.draw(hub, overlay);
         self.hover.draw(hub, overlay);
@@ -217,6 +234,7 @@ impl Service {
             self.reader.next(),
             self.voice.next(),
             self.captions.next(),
+            self.inspector.next(),
             self.scanning.next(),
             self.dwell.next(&self.hub),
             self.hover.next(),
@@ -232,6 +250,7 @@ impl Service {
         self.reader.wait(hub, &mut self.say, now);
         self.voice.wait(hub, now);
         self.captions.wait(now);
+        self.inspector.wait(hub, &mut self.say, now);
         self.scanning.wait(hub, now);
         self.dwell.wait(hub, now);
         self.hover.wait(hub, now);
@@ -328,6 +347,7 @@ impl Service {
                 hub.set("single-app", "false");
                 (self.is_changed, hub.is_new) = (true, true);
             }
+            ("activate", inspect::ESCAPE) => self.inspector.end_picking(hub),
             ("activate", id) => {
                 if look::shortcut(hub, id) {
                     (self.is_changed, hub.is_new) = (true, true);
@@ -364,6 +384,9 @@ impl Service {
                 self.faces.moved(x, y);
                 // The magnifier follows the pointer again.
                 self.caret = None;
+            }
+            (_, id) if id.starts_with(inspect::COVER) => {
+                self.inspector.pointed(hub, kind, id, props)
             }
             ("heard", "captions") => {
                 let text = get(props, "text").unwrap_or_default();
@@ -441,6 +464,7 @@ impl Service {
             Ask::Page(view) => {
                 if hub.page_came(&view, props) {
                     self.reader.changed();
+                    self.inspector.changed();
                 }
             }
             Ask::Press(press) => hub.place_came(press, None, props),
@@ -448,6 +472,9 @@ impl Service {
             Ask::Mark => self.reader.place_came(hub, kind, props),
             Ask::MarkedPage => self.reader.page_place_came(props),
             Ask::Nothing => {}
+            Ask::Inspected(view) => self.inspector.page_place_came(hub, &view, props),
+            Ask::InspectedPlace(at, size) => self.inspector.place_came(at, size, props),
+            Ask::Inspecting => self.inspector.places_came(hub, props),
             Ask::Picture(view) => self.reader.picture_came(hub, &mut self.say, &view, props),
             Ask::Description => self.reader.description_came(hub, &mut self.say, props),
             Ask::Touched => self.reader.touched_came(hub, &mut self.say, props),
@@ -800,5 +827,63 @@ mod tests {
         assert!(out.contains("-view live-captions"), "{out}");
         let out = t.send("@lock locker:l open");
         assert!(out.contains("+voice-listener captions"), "{out}");
+    }
+
+    #[test]
+    fn windows_are_inspected() {
+        let mut t = start();
+        let out = t.send("+screen c:s width=1000 height=800 main");
+        assert!(!out.contains("view"), "{out}");
+        let look = "+accessibility-inspector app-i:look window=a:w";
+        let out = t.send(look);
+        assert!(out.contains("#observe") && out.contains("view"), "{out}");
+        let window = "+window-info windows:i window=a:w view=f title=Notes order=1
+            +window-info windows:j window=app-i:w view=g title=Inspector order=2 active
+            +view windows:f { +view a:save role=button events=click { +text a:t content=Save } }
+            +view windows:g { +view app-i:b role=button aria-label=Other }";
+        let out = t.send(window);
+        assert!(
+            out.contains("!outline") && out.contains("app-i:look window=a:w"),
+            "{out}"
+        );
+        assert!(out.contains("a:save") && !out.contains("app-i:b"), "{out}");
+        // It is shown on the screen.
+        let out = t.send("@accessibility-inspector app-i:look shown=a:save");
+        assert!(
+            out.contains(".reveal a:save") && out.contains("?measure 0 a:save"),
+            "{out}"
+        );
+        let out = t.send(".measure 0 x=10 y=20 width=80 height=30");
+        assert!(out.contains("+view inspect-0"), "{out}");
+        // And chosen there.
+        let out = t.send("@accessibility-inspector app-i:look picking");
+        assert!(
+            out.contains("+view inspect-cover-0") && out.contains("inspect-escape"),
+            "{out}"
+        );
+        let out = t.send(
+            "!pointerdown 0 inspect-cover-0 x=20 y=30 !pointerup 0 inspect-cover-0 x=20 y=30",
+        );
+        assert!(
+            out.contains("?places 0 compositor:pointer x=20 y=30"),
+            "{out}"
+        );
+        let places = ".places 0 all='accessibility:inspect-cover-0 0 0 1000 800\na:t 12 22 40 20\na:save 10 20 80 30'";
+        let out = t.send(places);
+        assert!(out.contains("?places 1") && !out.contains("!pick"), "{out}");
+        // It was released since.
+        let out = t.send(&places.replace(".places 0", ".places 1"));
+        assert!(
+            out.contains("!pick 0 app-i:look window=a:w id=a:save final"),
+            "{out}"
+        );
+        // Nothing is said about what is behind the lock.
+        let out = t.send("+lock locker:l");
+        assert!(
+            out.contains("-view inspect-0") && !out.contains("#unobserve"),
+            "{out}"
+        );
+        let out = t.send("-lock locker:l -accessibility-inspector app-i:look");
+        assert!(!out.contains("!outline"), "{out}");
     }
 }

@@ -55,6 +55,10 @@ rules = [
   # They change what all screens look like and what every key and movement does, or get all of these. Only for `accessibility`.
   "deny  make    zoom,color-filter,key-filter,pointer-filter,key-grab,touch-grab,pointer-watcher",
   "deny  make    screen-reader,voice-listener",
+  # It hears what is in all windows.
+  "deny  make    accessibility-inspector",
+  "deny  observe accessibility-inspector",
+  "deny  event   accessibility-inspector!*",
   # That someone can't see is nobody's business.
   # What someone has said, which can be a command
   "deny  event   voice-listener!*",
@@ -306,7 +310,8 @@ rules = [
 rules = [
   "allow make    zoom,color-filter,key-filter,pointer-filter,key-grab,touch-grab,pointer-watcher",
   "allow make    screen-reader,voice-listener,keyboard,screen-inset,on-top",
-  "allow observe @shown,notification",
+  "allow observe @shown,notification,accessibility-inspector",
+  "allow event   accessibility-inspector!*",
   "allow tap     *!focus,blur",
   "allow ask     @shown?measure,reveal,text-context",
   "allow ask     view?page-contents",
@@ -338,6 +343,10 @@ rules = [
   "allow observe reach-device,screen-neighbor,sound-link",
   "allow ask     reach,sound-link?*",
 ]
+
+# Shows what a screen reader has of each window, and what is missing there. `byo-accessibility` tells it.
+[profile.accessibility-inspector]
+rules = ["allow make accessibility-inspector"]
 
 # Shows the pixels around the pointer
 [profile.color-meter]
@@ -425,7 +434,7 @@ rules = [
   "allow ask     view?page-contents",
   "allow ask     @shown?measure,reveal",
   "allow make    seat,keyboard,pointer",
-  "deny  observe * to app-byo-keyring*,app-byo-agents*,app-byo-rules*,app-byo-config-editor*,passwords,permissions,lock,rules,elevation,network-firewall",
+  "deny  observe * to app-byo-keyring*,app-byo-agents*,app-byo-rules*,app-byo-config-editor*,app-byo-accessibility-inspector*,passwords,permissions,lock,rules,elevation,network-firewall",
   # Whether the app for sessions is there
   "allow observe app",
 ]
@@ -984,6 +993,11 @@ profile = "agent-sessions"
 [[match]]
 process = "app-byo-address-book*"
 profile = "contacts"
+
+[[match]]
+process = "app-byo-accessibility-inspector*"
+sandbox = "small"
+profile = "accessibility-inspector"
 
 [[match]]
 process = "app-byo-color-meter*"

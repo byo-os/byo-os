@@ -118,6 +118,26 @@ msgstr "{color} gelap"
 msgid "light {color}"
 msgstr "{color} terang"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "teks"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "item daftar"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "item menu"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "grup"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "jendela"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "Pembaca Layar menyala."
@@ -158,18 +178,6 @@ msgstr "dipilih"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "tidak dipilih"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "gambar tanpa deskripsi. Agar dideskripsikan, tekan V dengan Caps Lock."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "gambar tanpa deskripsi"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "tanpa nama"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -231,6 +239,18 @@ msgstr "Cari di Layar"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "Tidak ditemukan"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "gambar tanpa deskripsi. Agar dideskripsikan, tekan V dengan Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "gambar tanpa deskripsi"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "tanpa nama"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

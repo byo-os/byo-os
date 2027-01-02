@@ -1,0 +1,230 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "ID-г хуулах"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "Тайланг хуулах"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "Бүгд"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "Асуудлууд"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "Удирдлагын элементүүд"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "Гарчиг"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "Дэлгэц дээрээс сонгох"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "Дараагийн асуудал"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "Өмнөх асуудал"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "Хүртээмжийн шалгагч"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "Цонх"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "Харуулах"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "Мэдээлэл"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "Гарчиггүй цонх"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "Хүртээмжийн үйлчилгээ ажиллахгүй байна."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "Цонхыг шалгах боломжгүй"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "Шалгахын тулд өөр апп-ын цонхыг нээнэ үү."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "Цонх алга"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "Дэлгэц уншигч энэ цонхноос юу ч олохгүй байна."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "Унших зүйл алга"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "Асуудал олдсонгүй"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "Юу ч олдсонгүй"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "Бүгдийг автоматаар олох боломжгүй. Апп-ыг дэлгэц уншигчтай бас туршиж үзнэ үү."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "Цонхны агуулга"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "Дэлгэц уншигч ингэж хэлнэ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "Доторх текст"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "Хажуугийн текст"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "Вебсайт эсвэл апп"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "Нэрийн эх сурвалж"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "Үүрэг"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "Утга"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "Төлөв"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "Апп тохируулсан"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "Асуудал олдсонгүй"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count} асуудал"
+msgstr[1] "{count} асуудал"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "Нэргүй"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "Зөвхөн ямар төрлийн удирдлага болох нь сонсогдоно. Дотор нь текст бичих эсвэл “aria-label” нэмнэ үү."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "Тайлбаргүй зураг"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "Зурагт юу байгааг “aria-label”-д бичнэ үү. Зөвхөн чимэглэл бол “aria-hidden” нэмнэ үү."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "Нэр нь зөвхөн тэмдэг байна"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "Дэлгэц уншигчид энэ тэмдгийг хэлэх үг алга. Юу хийдгийг “aria-label”-д бичнэ үү."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "Үүрэг алга"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "Товшилт эсвэл товчлуурт хариу үйлдэл үзүүлдэг тул дэлгэц уншигч юу болохыг нь таах болно. “role” нэмнэ үү."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "Үл мэдэгдэх үүрэг"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "Дэлгэц уншигч энэ үүргийг мэдэхгүй. ARIA-гийн аль нэгийг ашиглана уу."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "Төлөв алга"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "Асаалттай эсэх нь сонсогдохгүй. Унтраалттай байсан ч “aria-checked” нэмнэ үү."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "Утга алга"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "Хэрхэн тохируулсан нь сонсогдохгүй. “aria-valuenow” эсвэл “aria-valuetext” нэмнэ үү."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "Гарчгийн түвшин алгассан"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "Өмнөх гарчиг нэгээс олон түвшнээр дээгүүр тул ямар нэг зүйл дутуу мэт байна."

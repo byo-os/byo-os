@@ -2174,6 +2174,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-accessibility-inspector"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-acp"
 version = "0.1.0"
 dependencies = [

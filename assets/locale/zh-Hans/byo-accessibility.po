@@ -118,6 +118,26 @@ msgstr "深{color}"
 msgid "light {color}"
 msgstr "浅{color}"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "文本"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "列表项"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "菜单项"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "群组"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "窗口"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "屏幕阅读器已打开。"
@@ -158,18 +178,6 @@ msgstr "已选择"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "未选择"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "没有描述的图像。若要获取描述，请按住大写锁定键并按 V。"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "没有描述的图像"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "未命名"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -231,6 +239,18 @@ msgstr "在屏幕上查找"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "未找到"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "没有描述的图像。若要获取描述，请按住大写锁定键并按 V。"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "没有描述的图像"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "未命名"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"
