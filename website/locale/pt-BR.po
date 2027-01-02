@@ -768,8 +768,8 @@ msgid "From top to bottom <1>Beta</1>"
 msgstr "De cima para baixo <1>Beta</1>"
 
 #: index
-msgid "The <1>traditional Mongolian script</1> is written in lines that go down. So the whole interface does, too: sidebars, switches and text fields. It is an experiment in a branch of its own, only partly translated, and not in any version yet. If you read this script, we would like to hear from you."
-msgstr "A <1>escrita mongol tradicional</1> é feita em linhas que descem. Então toda a interface também desce: barras laterais, chaves e campos de texto. É um experimento em uma ramificação própria, traduzido só em parte e ainda fora de qualquer versão. Se você lê essa escrita, queremos saber sua opinião."
+msgid "The <1>traditional Mongolian script</1> is written in lines that go down. So the whole interface does, too: sidebars, switches and text fields. It is a beta: the translation was made by a machine, and nobody who reads the script has checked it yet. You can also turn the layout on with any other language. If you read this script, we would like to hear from you."
+msgstr "A <1>escrita mongol tradicional</1> é feita em linhas que descem. Então toda a interface também desce: barras laterais, chaves e campos de texto. É uma versão beta: a tradução foi feita por máquina, e ninguém que lê essa escrita a revisou ainda. Você também pode ativar esse layout com qualquer outro idioma. Se você lê essa escrita, queremos saber sua opinião."
 
 #: index
 msgid "Settings in the traditional Mongolian script, with all text from top to bottom"
@@ -7610,6 +7610,10 @@ msgid "On a touchscreen, press a cell to uncover it, and hold a cell to flag it.
 msgstr ""
 
 #: docs/apps/minefield
+msgid "With a game controller, use the D-pad or the left stick to move, the bottom button to uncover a cell, and the left or right button to flag it. Press Start for a new game."
+msgstr ""
+
+#: docs/apps/minefield
 msgid "Choose a level"
 msgstr ""
 
@@ -9845,7 +9849,7 @@ msgid "Trackpad · User Guide"
 msgstr ""
 
 #: docs/apps/trackpad
-msgid "Use this device as the trackpad and keyboard of another one, such as your phone for a computer that is connected to a TV."
+msgid "Use this device as the trackpad, keyboard or game controller of another one, such as your phone for a computer that is connected to a TV."
 msgstr ""
 
 #: docs/apps/trackpad
@@ -9970,6 +9974,18 @@ msgstr ""
 
 #: docs/apps/trackpad
 msgid "⌃, ⌥, ⇧ and ⌘ stay on for the next key or press. For example, press ⌘, then type C in the text field to copy. Press one twice to keep it on, and once more to turn it off."
+msgstr ""
+
+#: docs/apps/trackpad
+msgid "Play games"
+msgstr ""
+
+#: docs/apps/trackpad
+msgid "Press the game controller button at the top, or choose <1>View › Game Controller</1>. Hold your phone on its side for more space. The buttons are those that the game needs. Without a game, use them to move around on the other device."
+msgstr ""
+
+#: docs/apps/trackpad
+msgid "Several phones can be controllers at the same time, one for each player. To go back, press the trackpad button at the top."
 msgstr ""
 
 #: docs/apps/trackpad
