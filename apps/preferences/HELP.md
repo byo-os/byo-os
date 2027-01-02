@@ -133,10 +133,10 @@ To make only text larger, use Text size in [Appearance](byo-settings:looks).
 
 ## Use a vertical layout
 
-Mongolian in its own script is written from top to bottom. Apps can be laid out for that, with any language. This is a beta, so some things may look wrong.
+Mongolian in its own script is written from top to bottom, and so are many books in Japanese and Chinese. Apps can be laid out like that, with any language. This is a beta, so some things may look wrong.
 
 1. Open [Language and Region](byo-settings:region).
-2. Choose On for Vertical layout (Beta).
+2. Next to Vertical layout (Beta), choose Vertical, Right to Left, as in Japanese books, or Vertical, Left to Right, as in Mongolian.
 
 Sidebars then have their items next to each other, and the rest of a window scrolls to the side. With Based on language, only languages such as Mongolian have this. If something doesn’t look or work as you expect, tell us with Feedback Assistant.
 

@@ -63,6 +63,19 @@ pub(crate) struct Cell {
     pub spacing: f32,
 }
 
+/// What stands upright in vertical lines although it would lie on its side otherwise, in the space of one character
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Hash, Reflect)]
+#[reflect(Default, Clone, PartialEq, Hash)]
+pub enum Combine {
+    /// As Unicode says
+    #[default]
+    Nothing,
+    /// Numbers with one or two digits, unless they belong to a longer word
+    Digits,
+    /// Words of one or two digits or capital letters as well, such as OK and A4, and the keys of a shortcut, as in menus
+    Short,
+}
+
 /// What Unicode says about a character (`Vertical_Orientation`, UAX #50). Ranges include what isn't assigned.
 #[rustfmt::skip]
 pub fn turn_of(char: char) -> Turn {
@@ -90,12 +103,13 @@ pub fn turn_of(char: char) -> Turn {
     }
 }
 
-/// The parts of a text that are turned in the same way, in bytes. With `combine_digits`, numbers with one or two digits
-/// stand upright, unless they belong to a longer word.
-pub(crate) fn parts(text: &str, combine_digits: bool) -> Vec<(Range<usize>, Turn)> {
+/// The parts of a text that are turned in the same way, in bytes
+pub(crate) fn parts(text: &str, combine: Combine) -> Vec<(Range<usize>, Turn)> {
     let mut parts: Vec<(Range<usize>, Turn)> = Vec::new();
     let mut chars = text.char_indices().peekable();
     let mut is_in_word = false;
+    // After ⌘ and so on, which are only in shortcuts
+    let mut is_after_key = false;
     let mut number = 0;
     while let Some((start, char)) = chars.next() {
         let mut end = start + char.len_utf8();
@@ -107,7 +121,30 @@ pub(crate) fn parts(text: &str, combine_digits: bool) -> Vec<(Range<usize>, Turn
             last.end = end;
             continue;
         }
-        if combine_digits && char.is_ascii_digit() && !is_in_word {
+        if combine == Combine::Short {
+            let is_key = matches!(char, '⌃' | '⌥' | '⇧' | '⌘');
+            // Return, Tab and Caps Lock
+            let is_sign = matches!(char, '↩' | '↪' | '↵' | '⇤' | '⇥' | '⇪');
+            // An arrow that is a key, and not one between two words, which goes along with them
+            if is_key || is_sign || (is_after_key && matches!(char, '←'..='↙' | '⇞' | '⇟')) {
+                turn = Turn::Upright;
+            }
+            let can_be = |c: char| c.is_ascii_digit() || c.is_ascii_uppercase();
+            if (can_be(char) && !is_in_word) || (is_after_key && char.is_ascii_graphic()) {
+                let mut ahead = chars.clone();
+                let next = ahead.next_if(|(_, c)| can_be(*c));
+                if ahead.peek().is_none_or(|(_, c)| !c.is_ascii_graphic()) {
+                    if let Some((at, next)) = next {
+                        end = at + next.len_utf8();
+                        chars.next();
+                    }
+                    number += 1;
+                    turn = Turn::Together(number);
+                }
+            }
+            is_in_word = char.is_ascii_graphic();
+            is_after_key = is_key;
+        } else if combine == Combine::Digits && char.is_ascii_digit() && !is_in_word {
             let mut count = 1;
             while let Some((at, next)) = chars.next_if(|(_, c)| c.is_ascii_digit()) {
                 end = at + next.len_utf8();
@@ -211,7 +248,7 @@ impl Place {
 mod tests {
     use super::*;
 
-    fn texts(text: &str, combine: bool) -> Vec<(&str, Turn)> {
+    fn texts(text: &str, combine: Combine) -> Vec<(&str, Turn)> {
         let parts = parts(text, combine).into_iter();
         parts.map(|(r, t)| (&text[r], t)).collect()
     }
@@ -220,7 +257,7 @@ mod tests {
     fn what_stands_upright() {
         use Turn::{IfReplaced, Together, Turned, Upright};
         assert_eq!(
-            texts("第3章、「Rust」ー", false),
+            texts("第3章、「Rust」ー", Combine::Nothing),
             [
                 ("第", Upright),
                 ("3", Turned),
@@ -230,9 +267,9 @@ mod tests {
                 ("」ー", IfReplaced),
             ]
         );
-        assert_eq!(texts("ᠮᠣᠩᠭᠣᠯ 12", false), [("ᠮᠣᠩᠭᠣᠯ 12", Turned)]);
+        assert_eq!(texts("ᠮᠣᠩᠭᠣᠯ 12", Combine::Nothing), [("ᠮᠣᠩᠭᠣᠯ 12", Turned)]);
         assert_eq!(
-            texts("12月3日", true),
+            texts("12月3日", Combine::Digits),
             [
                 ("12", Together(1)),
                 ("月", Upright),
@@ -241,10 +278,22 @@ mod tests {
             ]
         );
         for longer in ["2027", "1.5", "B5", "3D", "12%"] {
-            assert_eq!(texts(longer, true), [(longer, Turned)]);
+            assert_eq!(texts(longer, Combine::Digits), [(longer, Turned)]);
         }
+        let short = |text| texts(text, Combine::Short);
+        for upright in ["OK", "A4", "12", "B"] {
+            assert_eq!(short(upright), [(upright, Together(1))]);
+        }
+        for longer in ["USB", "Ok", "2027", "1.5", "A-4", "I'm"] {
+            assert_eq!(short(longer), [(longer, Turned)]);
+        }
+        assert_eq!(short("⇧⌘S"), [("⇧⌘", Upright), ("S", Together(1))]);
+        assert_eq!(short("⌘→"), [("⌘→", Upright)]);
+        assert_eq!(short("⌘,"), [("⌘", Upright), (",", Together(1))]);
+        assert_eq!(short("↵"), [("↵", Upright)]);
+        assert_eq!(short("a → b"), [("a → b", Turned)]);
         // The accent isn't on its own.
-        assert_eq!(texts("か\u{301}", false), [("か\u{301}", Upright)]);
+        assert_eq!(texts("か\u{301}", Combine::Nothing), [("か\u{301}", Upright)]);
     }
 
     #[test]

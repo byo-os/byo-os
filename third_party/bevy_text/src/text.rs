@@ -1,4 +1,4 @@
-use crate::vertical::{Cell, Place, Writing};
+use crate::vertical::{Cell, Combine, Place, Writing};
 use crate::{Font, InlineBox, TextBrush, TextError, TextLayoutInfo, TextSection};
 use alloc::borrow::Cow;
 use bevy_asset::{Assets, Handle};
@@ -72,8 +72,9 @@ pub struct ComputedTextBlock {
     /// BYO/OS: where lines are on the page
     #[reflect(ignore, clone)]
     pub place: Place,
-    // BYO/OS: see `TextLayout::combine_digits`
-    pub(crate) combine_digits: bool,
+    // BYO/OS: see `TextLayout::combine`
+    #[reflect(ignore, clone)]
+    pub(crate) combine: Combine,
     #[reflect(ignore, clone)]
     pub(crate) cells: SmallVec<[Cell; 1]>,
 }
@@ -195,7 +196,7 @@ impl Default for ComputedTextBlock {
             uses_rem_sizes: false,
             struts: SmallVec::default(),
             place: Place::default(),
-            combine_digits: false,
+            combine: Combine::Nothing,
             cells: SmallVec::default(),
             uses_viewport_sizes: false,
         }
@@ -220,8 +221,8 @@ pub struct TextLayout {
     pub linebreak: LineBreak,
     /// BYO/OS: whether lines go from top to bottom
     pub writing: Writing,
-    /// BYO/OS: numbers with one or two digits stand upright in vertical lines, in the space of one character.
-    pub combine_digits: bool,
+    /// BYO/OS: what stands upright in vertical lines, such as short numbers
+    pub combine: Combine,
 }
 
 impl TextLayout {
@@ -231,7 +232,7 @@ impl TextLayout {
             justify,
             linebreak,
             writing: Writing::Horizontal,
-            combine_digits: false,
+            combine: Combine::Nothing,
         }
     }
 

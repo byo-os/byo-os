@@ -302,6 +302,7 @@ impl StdinHandler {
                     "group-look",
                     "switch-look",
                     "direction",
+                    "writing",
                     "tab-look",
                     "stepper-look",
                     "dial-look",
@@ -923,12 +924,12 @@ impl StdinHandler {
         for prop in props {
             let is = |wanted: &str| matches!(prop, Prop::Value { value, .. } if &**value == wanted);
             match prop.key() {
-                "direction" => {
-                    let is_vertical = is("vertical");
-                    self.lists.set_vertical(&mut self.stdout, is_vertical)?;
-                    self.sources.set_vertical(is_vertical);
-                    self.alerts.set_vertical(is_vertical);
-                    if mirror::set_vertical(is_vertical) {
+                "direction" | "writing" => {
+                    let writing = mirror::interface().changed(props);
+                    self.lists.set_writing(&mut self.stdout, writing)?;
+                    self.sources.set_writing(writing);
+                    self.alerts.set_vertical(writing.is_vertical());
+                    if mirror::set_interface(writing) {
                         self.bars.turned(&mut self.stdout)?;
                     }
                 }

@@ -439,20 +439,28 @@ impl Settings {
         let chosen = chosen.filter(|c| !matches!(c.trim(), "" | "auto"));
         let is_chosen = chosen.is_some();
         let languages = language::wanted(&chosen.unwrap_or_default());
-        props.retain(|p| p.key() != "direction");
+        props.retain(|p| !matches!(p.key(), "direction" | "writing"));
         let is_rtl = languages.first().is_some_and(|l| language::is_rtl(l));
         // The last one is still a beta, so people can try it with any language, or go without it.
-        let is_vertical = match self.store.get("region", "vertical").map(|s| s.value) {
-            Some(chosen) if chosen == "always" => true,
-            Some(chosen) if chosen == "never" => false,
-            _ => languages.first().is_some_and(|l| language::is_vertical(l)),
+        let first = languages.first().map_or("", |l| l);
+        let of_language = match language::is_from_right_in_columns(first) {
+            true => "vertical-rl",
+            false => "vertical-lr",
         };
-        let direction = match (is_vertical, is_rtl) {
+        let writing = match self.store.get("region", "vertical").map(|s| s.value) {
+            Some(chosen) if chosen == "always" => Some(of_language),
+            Some(chosen) if chosen == "vertical-rl" => Some("vertical-rl"),
+            Some(chosen) if chosen == "vertical-lr" => Some("vertical-lr"),
+            Some(chosen) if chosen == "never" => None,
+            _ => language::is_vertical(first).then_some(of_language),
+        };
+        let direction = match (writing.is_some(), is_rtl) {
             (true, _) => Some("vertical"),
             (_, true) => Some("rtl"),
             _ => None,
         };
         props.extend(direction.map(|d| val("direction", d)));
+        props.extend(writing.map(|w| val("writing", w)));
         props.retain(|p| p.key() != "language");
         // Otherwise, it is that of the system, which everyone knows.
         let first = languages.into_iter().next().filter(|_| is_chosen);
@@ -982,6 +990,14 @@ mod tests {
         send(".set settings:region language=en vertical=auto");
         let out = send(".set settings:region vertical=always");
         assert!(out.contains("direction=vertical"), "{out}");
+        assert!(out.contains("writing=vertical-lr"), "{out}");
+        let out = send(".set settings:region vertical=vertical-rl");
+        assert!(out.contains("writing=vertical-rl"), "{out}");
+        // Nobody gets it because of Japanese alone, but it is in its order if someone wants it.
+        let out = send(".set settings:region language=ja vertical=auto");
+        assert!(!out.contains("direction=vertical"), "{out}");
+        let out = send(".set settings:region vertical=always");
+        assert!(out.contains("writing=vertical-rl"), "{out}");
         let _ = std::fs::remove_dir_all(folder);
     }
 

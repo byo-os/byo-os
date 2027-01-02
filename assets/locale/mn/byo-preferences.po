@@ -5419,8 +5419,8 @@ msgid "The translation isn’t complete, and wasn’t checked by people who read
 msgstr "Орчуулга бүрэн биш бөгөөд энэ бичгийг уншдаг хүмүүс шалгаагүй. Бусад бүх зүйл энэ хэлээр харагдана"
 
 #: apps/preferences/src/system.rs
-msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
-msgstr "Монгол бичиг шиг дээрээс доош бичдэг хэлэнд зориулсан. Зарим апп үүнд бэлэн болоогүй"
+msgid "Text goes from top to bottom, as in Mongolian or in Japanese books. Some apps aren’t ready for it"
+msgstr "Монгол бичиг эсвэл япон номд байдаг шиг бичвэр дээрээс доош явна. Зарим апп үүнд бэлэн болоогүй"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
@@ -6533,6 +6533,9 @@ msgstr "Бичих хэрэгсэл сонгосон үед л текстийг 
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Текст хүлээн авахыг зөвшөөрсөн"
+
+#~ msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+#~ msgstr "Монгол бичиг шиг дээрээс доош бичдэг хэлэнд зориулсан. Зарим апп үүнд бэлэн болоогүй"
 
 #~ msgid "Screen recording"
 #~ msgstr "Дэлгэцийн бичлэг"

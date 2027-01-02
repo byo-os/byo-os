@@ -21,7 +21,7 @@ mod vertical;
 use bevy::camera::RenderTarget;
 use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
-use bevy::text::{LineHeight, Writing};
+use bevy::text::{Combine, LineHeight, Writing};
 use bevy::ui::{InlineDirection, ScrollPosition};
 use byo::protocol::EventKind;
 
@@ -66,7 +66,7 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
     };
     let is_turned = props.around.is_turned();
     if is_turned {
-        r.safe = r.safe.turned();
+        r.safe = r.safe.turned(props.around.is_from_right());
     }
     if let Some(ref class) = props.class {
         tailwind::apply_classes(&mut r, class);
@@ -193,7 +193,7 @@ pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
         r.safe = props.safe;
     }
     if let Some(part) = props.around.turned() {
-        vertical::turn(&mut r, part);
+        vertical::turn(&mut r, part, props.around.is_rl());
     }
     if is_written {
         vertical::turn_rows(&mut r);
@@ -563,7 +563,7 @@ fn with_classes(resolved: &ViewFields, classes: &str) -> ViewFields {
     };
     tailwind::apply_classes(&mut other, classes);
     if let Some(part) = resolved.around.turned() {
-        vertical::turn(&mut other, part);
+        vertical::turn(&mut other, part, resolved.around.is_rl());
     }
     let mut r = resolved.clone();
     macro_rules! merge {
@@ -650,7 +650,7 @@ fn style_node(
         r.around.is_rtl(),
     );
     if let Some(part) = r.around.turned() {
-        vertical::turn_transitions(&mut config, part);
+        vertical::turn_transitions(&mut config, part, r.around.is_rl());
     }
     active.set_targets(&config, node_values(r), |prop, value, values| {
         visible_value(prop, value, values, computed)
@@ -1160,7 +1160,7 @@ fn place_text(
     // What is in a text isn't laid out here.
     use vertical::Part;
     if let Some(Part::All | Part::Outside) = props.around.turned() {
-        vertical::turn(&mut r, Part::All);
+        vertical::turn(&mut r, Part::All, props.around.is_rl());
     }
     let d = Node::default();
     let val = |v: &Option<ByoVal>, default: Val| v.as_ref().map_or(default, |v| v.0);
@@ -1307,10 +1307,15 @@ pub fn reconcile_text(
         let writing = writing.map_or(Writing::default(), |w| w.to_bevy());
         let new = TextLayout {
             writing,
-            combine_digits: resolved.combine_digits,
+            combine: resolved.combine.unwrap_or_else(|| {
+                match props.around.is_turned() && props.around.is_rl() {
+                    true => Combine::Short,
+                    false => Combine::Nothing,
+                }
+            }),
             ..TextLayout::new(justify, linebreak)
         };
-        let of = |l: &TextLayout| (l.justify, l.linebreak, l.writing, l.combine_digits);
+        let of = |l: &TextLayout| (l.justify, l.linebreak, l.writing, l.combine);
         if of(&layout) != of(&new) {
             *layout = new;
         }

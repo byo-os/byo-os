@@ -795,7 +795,7 @@ A `text` can have parts in other styles with `spans="0-5 font-bold"`, and carets
 Lines go from top to bottom with `writing-vertical-rl` (Japanese) and `writing-vertical-lr` (Mongolian) on a text or view, as `writing-mode` in CSS. Interfaces for Mongolian are a
 beta: the frames of windows stay, and what has `flow-auto` in them is turned. What an app computes from events goes through `byo_kit::mirror::event`, as for right to left. Text that is shown for its
 letters, such as a sample of a font, gets the class from `mirror::flow_of(text)`, as Latin stays horizontal. What people read or write themselves offers `mirror::CHOICES`. Try an app with
-`byo-settings write region vertical always`. See [`VERTICAL.md`](system/compositor/VERTICAL.md).
+`byo-settings write region vertical always`, which is from right to left in Japanese and Chinese. See [`VERTICAL.md`](system/compositor/VERTICAL.md).
 
 ### Buffers
 

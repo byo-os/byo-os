@@ -8,6 +8,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
 
 use byo::protocol::Prop;
+use byo_kit::mirror::Writing;
 use byo_kit::native::Native;
 
 use crate::bars::{Answer, Em, Out};
@@ -75,7 +76,7 @@ pub struct Sources {
     chosen: Option<String>,
     native: Native,
     /// Items are in bands, so → goes to the next one, and ↓ to the one below.
-    is_vertical: bool,
+    writing: Writing,
 }
 
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -723,8 +724,8 @@ impl Sources {
         all
     }
 
-    pub fn set_vertical(&mut self, is_vertical: bool) {
-        self.is_vertical = is_vertical;
+    pub fn set_writing(&mut self, writing: Writing) {
+        self.writing = writing;
     }
 
     /// A scroll-view has this width, and it may be the one of a list.
@@ -984,8 +985,13 @@ impl Sources {
         }
         let stops = self.stops(id);
         let is_tree = self.lists.get(id).is_some_and(List::is_tree);
-        let index = match self.is_vertical && !is_tree {
+        let index = match self.writing.is_vertical() && !is_tree {
             true => {
+                let key = match (self.writing, key) {
+                    (Writing::VerticalRl, "ArrowLeft") => "ArrowRight",
+                    (Writing::VerticalRl, "ArrowRight") => "ArrowLeft",
+                    (_, key) => key,
+                };
                 let groups: Vec<usize> = self.headings(id).into_keys().collect();
                 let width = self.lists.get(id).map_or(0.0, |l| l.width);
                 // That is how much an item has without a theme, with the space around all of them.

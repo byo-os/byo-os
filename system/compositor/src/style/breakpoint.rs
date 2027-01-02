@@ -65,6 +65,8 @@ pub struct Around {
     /// What is in it is turned, but not what it is in, or the other way around. Where it is and how large is about what is
     /// around it.
     is_edge: bool,
+    #[cfg(test)]
+    is_test_rl: bool,
 }
 
 /// Where lines and rows begin. Only what has `dir-auto` is turned around with the language, as whoever draws it has to
@@ -172,17 +174,15 @@ impl Around {
         direction: Direction::Ltr,
         flow: Flow::Usual,
         is_edge: false,
+        #[cfg(test)]
+        is_test_rl: false,
     };
 
     fn of(width: f32) -> Self {
         Self {
             window: reached(&WINDOW, width),
             container: reached(&CONTAINER, width),
-            is_phone: None,
-            accent: None,
-            direction: Direction::Ltr,
-            flow: Flow::Usual,
-            is_edge: false,
+            ..Self::NOTHING
         }
     }
 
@@ -205,10 +205,21 @@ impl Around {
         }
     }
 
+    /// Whether the next line of what is turned is at the left. It is about what something is in, too, so it also counts for the place of
+    /// what is horizontal there.
+    pub fn is_rl(self) -> bool {
+        #[cfg(test)]
+        if self.is_test_rl {
+            return true;
+        }
+        super::theme::current().is_rl
+    }
+
     /// Where lines go, and where the next one is
     pub fn writing(self) -> Writing {
         match self.flow {
             Flow::Written(writing) => writing,
+            _ if self.is_turned() && self.is_rl() => Writing::VerticalRl,
             _ if self.is_turned() => Writing::VerticalLr,
             _ => Writing::Horizontal,
         }
@@ -543,6 +554,12 @@ fn children_of<'a>(
 pub const VERTICAL: Around = Around {
     flow: Flow::Turned,
     ..Around::NOTHING
+};
+
+#[cfg(test)]
+pub const VERTICAL_RL: Around = Around {
+    is_test_rl: true,
+    ..VERTICAL
 };
 
 /// Horizontal in something that is turned

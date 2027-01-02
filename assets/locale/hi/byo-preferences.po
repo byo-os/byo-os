@@ -5419,8 +5419,8 @@ msgid "The translation isn’t complete, and wasn’t checked by people who read
 msgstr "अनुवाद पूरा नहीं है और इसे पढ़ने वाले लोगों ने इसकी जाँच नहीं की है। बाकी सब कुछ इस भाषा में दिखता है"
 
 #: apps/preferences/src/system.rs
-msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
-msgstr "ऊपर से नीचे लिखी जाने वाली भाषाओं के लिए, जैसे मंगोलियाई। कुछ ऐप अभी इसके लिए तैयार नहीं हैं"
+msgid "Text goes from top to bottom, as in Mongolian or in Japanese books. Some apps aren’t ready for it"
+msgstr "टेक्स्ट ऊपर से नीचे चलता है, जैसे मंगोलियाई में या जापानी किताबों में। कुछ ऐप अभी इसके लिए तैयार नहीं हैं"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
@@ -6533,6 +6533,9 @@ msgstr "टेक्स्ट सिर्फ़ तभी भेजा जा�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "टेक्स्ट पाने की अनुमति है"
+
+#~ msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+#~ msgstr "ऊपर से नीचे लिखी जाने वाली भाषाओं के लिए, जैसे मंगोलियाई। कुछ ऐप अभी इसके लिए तैयार नहीं हैं"
 
 #~ msgid "Screen recording"
 #~ msgstr "स्क्रीन रिकॉर्डिंग"

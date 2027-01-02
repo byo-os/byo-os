@@ -135,7 +135,8 @@ nobody else has to know what is usual where. In Rust, call `byo_kit::formats::ob
 
 `language` there is a list, with the best first: `byo-settings write region language "pt-BR en"`. Without it, it is that of the system. Apps that use
 [`t`](../localization/LOCALIZATION.md) change at once. If the first one is written from right to left, `appearance` has `direction=rtl`, and `direction=vertical` for Mongolian in its own script (`mn-Mong`).
-The latter is a beta, so `vertical` in `region` can be `always`, to try it with any language, or `never`.
+The latter is a beta, so `vertical` in `region` can be `never`, or `vertical-rl` (as in Japanese books), `vertical-lr` (as in Mongolian) or `always` (what suits the language), to have it with any language. The
+`appearance` says which one it is with `writing`.
 
 Each text that the first language doesn't have is taken from the next one, until one is English. A language that isn't complete yet (`byo_kit::language::BETA`) gets one by itself, unless the list says
 which: `mn-Mong` is followed by Cyrillic Mongolian (`mn`) in Mongolia, and by Simplified Chinese otherwise. `mn-Mong-MN` and `mn-Mong-CN` say that without the region. In Settings, that is

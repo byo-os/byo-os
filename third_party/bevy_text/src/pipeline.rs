@@ -202,7 +202,7 @@ impl TextPipeline {
             // BYO/OS: see `vertical.rs`
             let writing = computed.place.writing;
             let turns = match writing.is_vertical() {
-                true => vertical::parts(text, computed.combine_digits),
+                true => vertical::parts(text, computed.combine),
                 false => Vec::new(),
             };
             let has_cells = turns.iter().any(|t| matches!(t.1, Turn::Together(_)));
@@ -414,7 +414,7 @@ impl TextPipeline {
     ) -> Result<TextMeasureInfo, TextError> {
         // BYO/OS: the page is turned if lines are vertical. What is measured here is always about the lines.
         computed.place.writing = layout.writing;
-        computed.combine_digits = layout.combine_digits;
+        computed.combine = layout.combine;
         let min_content_bounds = TextBounds::new_horizontal(0.0).exchanged(layout.writing);
 
         computed.needs_rerender = false;

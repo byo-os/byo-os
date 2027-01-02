@@ -2,13 +2,18 @@
 //! become columns, widths become heights, and what was at the left is at the top. So it is as if all that is in a view
 //! with `flow-vertical` were mirrored at the line from its top left to its bottom right, except for pictures and letters.
 //! See `VERTICAL.md`.
+//!
+//! The next line can also be at the left, as in Japanese and Chinese. Then it is mirrored once more, so that left and right are
+//! exchanged, and all in all turned to the right by 90 degrees.
 
 use bevy::prelude::*;
 
 use crate::props::types::{ByoAngle, ByoBorderRadius, ByoFlexDirection, ByoRect, ByoVal};
 use crate::props::view::ViewFields;
 use crate::style::safe::SafeArea;
-use crate::transition::config::{AnimatableProp, TransitionConfig, TransitionProperty};
+use crate::transition::config::{
+    AnimatableProp, TransitionConfig, TransitionProperty, TransitionType,
+};
 
 /// `h-screen` is as high as the screen, and as wide as it after that.
 fn turned(value: Val) -> Val {
@@ -19,7 +24,7 @@ fn turned(value: Val) -> Val {
     }
 }
 
-fn turn_rect(rect: &mut Option<ByoRect>) {
+fn turn_rect(rect: &mut Option<ByoRect>, is_rl: bool) {
     if let Some(ByoRect(r)) = rect {
         *r = UiRect {
             left: turned(r.top),
@@ -27,14 +32,24 @@ fn turn_rect(rect: &mut Option<ByoRect>) {
             top: turned(r.left),
             bottom: turned(r.right),
         };
+        if is_rl {
+            std::mem::swap(&mut r.left, &mut r.right);
+        }
     }
 }
 
 impl SafeArea {
     /// What is covered stays where it is, so a class that is about another side after the turn has to find it there.
-    pub(super) fn turned(self) -> Self {
+    pub(super) fn turned(self, is_rl: bool) -> Self {
         let [top, right, bottom, left] = self.edges;
         let [top_left, top_right, bottom_right, bottom_left] = self.corners;
+        if is_rl {
+            return Self {
+                edges: [right, bottom, left, top],
+                corners: [top_right, bottom_right, bottom_left, top_left],
+                ..self
+            };
+        }
         Self {
             edges: [left, bottom, right, top],
             corners: [top_left, bottom_left, bottom_right, top_right],
@@ -83,16 +98,18 @@ pub enum Part {
     Outside,
 }
 
-/// Exchange what is about the two axes of a view, once its classes are known.
-pub(super) fn turn(r: &mut ViewFields, part: Part) {
+/// Exchange what is about the two axes of a view, once its classes are known. With `is_rl`, the next line is at the left.
+pub(super) fn turn(r: &mut ViewFields, part: Part, is_rl: bool) {
     match part {
-        Part::All => turn_all(r),
-        Part::Inside => turn_inside(r),
+        Part::All => {
+            turn_inside(r, is_rl);
+            turn_outside(r, is_rl);
+        }
+        Part::Inside => turn_inside(r, is_rl),
         Part::Outside => {
             // What can't be turned has a shape, as a picture does.
             let is_fixed = has_shape(r);
-            turn_all(r);
-            turn_inside(r);
+            turn_outside(r, is_rl);
             if is_fixed && !is_picture(r) {
                 std::mem::swap(&mut r.width, &mut r.height);
             }
@@ -100,9 +117,9 @@ pub(super) fn turn(r: &mut ViewFields, part: Part) {
     }
 }
 
-fn turn_all(r: &mut ViewFields) {
+/// Its own place, its size and its borders
+fn turn_outside(r: &mut ViewFields, is_rl: bool) {
     use std::mem::swap;
-    turn_inside(r);
     for value in [
         &mut r.width,
         &mut r.height,
@@ -133,21 +150,37 @@ fn turn_all(r: &mut ViewFields) {
     swap(&mut r.translate_x, &mut r.translate_y);
     swap(&mut r.scale_x, &mut r.scale_y);
     // An arrow to the left that is made of views is one to the top then.
-    if let Some(ByoAngle(angle)) = &mut r.rotate {
+    if let Some(ByoAngle(angle)) = r.rotate.as_mut().filter(|_| !is_rl) {
         *angle = -*angle;
     }
-    turn_rect(&mut r.margin);
-    turn_rect(&mut r.border_width);
+    turn_rect(&mut r.margin, is_rl);
+    turn_rect(&mut r.border_width, is_rl);
     let [top, right, bottom, left] = r.tw_border_sides;
-    r.tw_border_sides = [left, bottom, right, top];
+    r.tw_border_sides = match is_rl {
+        true => [left, top, right, bottom],
+        false => [left, bottom, right, top],
+    };
     if let Some(ByoBorderRadius { radius, concentric }) = &mut r.border_radius {
         swap(&mut radius.top_right, &mut radius.bottom_left);
         concentric.swap(1, 3);
+        if is_rl {
+            swap(&mut radius.top_left, &mut radius.top_right);
+            swap(&mut radius.bottom_left, &mut radius.bottom_right);
+            concentric.swap(0, 1);
+            concentric.swap(2, 3);
+        }
+    }
+    if is_rl {
+        swap(&mut r.left, &mut r.right);
+        if let Some(ByoVal(far)) = &mut r.translate_x {
+            *far = super::tailwind::negate_val(*far, -1.0);
+        }
     }
 }
 
-/// Only how what is in it is laid out
-fn turn_inside(r: &mut ViewFields) {
+/// Only how what is in it is laid out. Rows begin at the right by themselves if the next line is at the left, see
+/// [`super::breakpoint::Around::is_from_right`].
+fn turn_inside(r: &mut ViewFields, is_rl: bool) {
     use std::mem::swap;
     for value in [&mut r.column_gap, &mut r.row_gap, &mut r.gap]
         .into_iter()
@@ -159,12 +192,12 @@ fn turn_inside(r: &mut ViewFields) {
     swap(&mut r.overflow_x, &mut r.overflow_y);
     swap(&mut r.scroll_x, &mut r.scroll_y);
     swap(&mut r.default_scroll_x, &mut r.default_scroll_y);
-    turn_rect(&mut r.padding);
+    turn_rect(&mut r.padding, is_rl);
     turn_direction(r);
 }
 
 /// What moves smoothly is called something else, too.
-pub(super) fn turn_transitions(config: &mut TransitionConfig, part: Part) {
+pub(super) fn turn_transitions(config: &mut TransitionConfig, part: Part, is_rl: bool) {
     use AnimatableProp as P;
     for rule in &mut config.rules {
         let TransitionProperty::Properties(props) = &mut rule.property else {
@@ -222,6 +255,29 @@ pub(super) fn turn_transitions(config: &mut TransitionConfig, part: Part) {
                 P::ScaleY => P::ScaleX,
                 other => other,
             };
+            if !is_rl {
+                continue;
+            }
+            if let (P::TranslateX, TransitionType::PhysicsSpring { velocity, .. }) =
+                (*prop, &mut rule.transition_type)
+            {
+                *velocity = -*velocity;
+            }
+            *prop = match *prop {
+                P::PaddingLeft => P::PaddingRight,
+                P::PaddingRight => P::PaddingLeft,
+                P::MarginLeft => P::MarginRight,
+                P::MarginRight => P::MarginLeft,
+                P::BorderWidthLeft => P::BorderWidthRight,
+                P::BorderWidthRight => P::BorderWidthLeft,
+                P::BorderRadiusTopLeft => P::BorderRadiusTopRight,
+                P::BorderRadiusTopRight => P::BorderRadiusTopLeft,
+                P::BorderRadiusBottomLeft => P::BorderRadiusBottomRight,
+                P::BorderRadiusBottomRight => P::BorderRadiusBottomLeft,
+                P::Left => P::Right,
+                P::Right => P::Left,
+                other => other,
+            };
         }
     }
 }
@@ -268,6 +324,34 @@ mod tests {
         }
         assert!(with("vertical:hidden", VERTICAL).hidden);
         assert!(!with("vertical:hidden", RTL).hidden);
+    }
+
+    /// The next line is at the left.
+    #[test]
+    fn from_right_to_left() {
+        let around = crate::style::breakpoint::VERTICAL_RL;
+        assert!(around.is_from_right());
+        for (turned, plain) in [
+            ("w-4 h-full", "w-full h-4 flex-col"),
+            ("ps-4 pt-2 -mt-1", "pt-4 pr-2 -mr-1 flex-col"),
+            ("left-0 top-3 flex-col", "top-0 right-3 flex-row"),
+            (
+                "border-b rounded-tr-lg rounded-tl-sm",
+                "border-l rounded-br-lg rounded-tr-sm flex-col",
+            ),
+            (
+                "translate-x-2 translate-y-3 rotate-45",
+                "translate-y-2 -translate-x-3 rotate-45 flex-col",
+            ),
+        ] {
+            let of = |classes: &str, around| {
+                let r = with(classes, around);
+                let around = default();
+                format!("{:?}", ViewFields { around, ..r })
+            };
+            let plain = of(plain, Default::default());
+            assert_eq!(of(turned, around), plain, "{turned}");
+        }
     }
 
     /// The view that it begins with is as large and where it would be otherwise.
@@ -332,9 +416,9 @@ mod tests {
         let classes = "w-4 min-h-2 pl-1 mt-3 border-l rounded-bl-lg left-2 gap-x-3 translate-y-1 h-screen flex-col";
         let once = with(classes, Default::default());
         let mut twice = once.clone();
-        turn(&mut twice, Part::All);
+        turn(&mut twice, Part::All, false);
         assert_ne!(format!("{once:?}"), format!("{twice:?}"));
-        turn(&mut twice, Part::All);
+        turn(&mut twice, Part::All, false);
         assert_eq!(format!("{once:?}"), format!("{twice:?}"));
     }
 }

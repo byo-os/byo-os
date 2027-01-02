@@ -42,9 +42,9 @@ pub struct TextProps {
     pub text_align: Option<ByoTextAlign>,
     /// Whether lines go from top to bottom
     pub writing_mode: Option<ByoWritingMode>,
-    /// Numbers with one or two digits stand upright in such lines: `combine-digits`
+    /// What stands upright in such lines, such as `combine-digits`. In interfaces for Japanese and Chinese, that is all that is short.
     #[prop(skip)]
-    pub combine_digits: bool,
+    pub combine: Option<bevy::text::Combine>,
     pub white_space: Option<ByoWhiteSpace>,
     pub line_height: Option<f32>,
     /// CSS font-family list (e.g. `"Fira Code", monospace`).

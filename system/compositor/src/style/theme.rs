@@ -53,8 +53,10 @@ pub struct Theme {
     pub is_phone: bool,
     /// The language is written from right to left. It counts for what has `dir-auto`.
     pub is_rtl: bool,
-    /// The language is written from top to bottom, and then to the right. It counts for what has `flow-auto`.
+    /// The language is written from top to bottom. It counts for what has `flow-auto`.
     pub is_vertical: bool,
+    /// The next line is at the left then, as in Japanese.
+    pub is_rl: bool,
     /// The language that someone has chosen, which decides how characters look that Chinese, Japanese and Korean share
     pub language: Option<Arc<str>>,
     /// Toolbars have space for names below what is in them.
@@ -144,6 +146,7 @@ const DEFAULT: Theme = Theme {
     is_phone: false,
     is_rtl: false,
     is_vertical: false,
+    is_rl: false,
     language: None,
     has_tool_names: false,
     density: 1.0,
@@ -772,6 +775,8 @@ pub struct AppearanceProps {
     pub reduced_motion: bool,
     /// `rtl` if the language is written from right to left
     pub direction: Option<String>,
+    /// Where the next line is if that is `vertical`: `vertical-rl` or `vertical-lr`
+    pub writing: Option<String>,
     pub language: Option<String>,
     pub pixel_fonts: Option<String>,
     /// How much larger the mouse pointer is
@@ -826,6 +831,7 @@ impl Theme {
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             is_rtl: props.direction.as_deref() == Some("rtl"),
             is_vertical: props.direction.as_deref() == Some("vertical"),
+            is_rl: props.writing.as_deref() == Some("vertical-rl"),
             language: props.language.as_deref().map(Into::into),
             has_tool_names: props.toolbar_look.as_deref() == Some("labels"),
             density,

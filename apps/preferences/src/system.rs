@@ -4,6 +4,7 @@ use byo::Prop;
 use byo_kit::formats::{self, Units, country_of};
 use byo_kit::language;
 use byo_kit::localized::numbers::Digits;
+use byo_kit::mirror;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
@@ -212,16 +213,21 @@ impl Hardware {
                 );
             }
             let note = tr!(
-                "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+                "Text goes from top to bottom, as in Mongolian or in Japanese books. Some apps aren’t ready for it"
             );
             let label = tr!("Vertical layout (Beta)");
             row("region-vertical-r", label, note, page, |page| {
                 let choices = options(&[
                     ("auto", tr!("Based on language")),
-                    ("always", tr!("On")),
+                    ("vertical-rl", tr!("Vertical, Right to Left")),
+                    ("vertical-lr", tr!("Vertical, Left to Right")),
                     ("never", tr!("Off")),
                 ]);
-                let now = settings.get("region-vertical");
+                let now = match settings.get("region-vertical") {
+                    // It doesn't say which one.
+                    "always" => mirror::interface().name(),
+                    now => now,
+                };
                 select("opt-region-vertical", &choices, now, page);
             });
         });

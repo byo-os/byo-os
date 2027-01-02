@@ -70,7 +70,7 @@ pub use scroll::*;
 pub use text::*;
 pub use text_access::*;
 pub use text_edit::*;
-pub use vertical::{Place, Turn, Writing};
+pub use vertical::{Combine, Place, Turn, Writing};
 
 /// The text prelude.
 ///

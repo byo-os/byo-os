@@ -272,7 +272,7 @@ impl Handler for Daemon {
 #[derive(Debug, Clone, Copy, Default)]
 struct Look {
     sign: Option<SearchSign>,
-    is_vertical: bool,
+    writing: mirror::Writing,
     /// Shapes next to colors, for those who can't see all of them
     has_shapes: bool,
 }
@@ -283,9 +283,7 @@ impl Look {
         if is_about("search-sign") {
             self.sign = prop(props, "search-sign").and_then(SearchSign::parse);
         }
-        if is_about("direction") {
-            self.is_vertical = prop(props, "direction") == Some("vertical");
-        }
+        self.writing = self.writing.changed(props);
         if is_about("differentiate-without-color") {
             self.has_shapes = flag(props, "differentiate-without-color");
         }
@@ -325,7 +323,7 @@ impl Daemon {
                 Emitter::new(&mut self.out).frame(|em| field.update(em))?;
             }
         }
-        if mirror::set_vertical(self.looks.values().next().is_some_and(|l| l.is_vertical)) {
+        if mirror::set_interface(self.looks.values().next().map_or_default(|l| l.writing)) {
             for field in self.fields.values_mut() {
                 Emitter::new(&mut self.out).frame(|em| field.turn(em))?;
             }

@@ -5406,8 +5406,8 @@ msgid "The translation isn’t complete, and wasn’t checked by people who read
 msgstr "翻譯尚未完成，也沒有經過使用者檢查。其餘內容以此語言顯示"
 
 #: apps/preferences/src/system.rs
-msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
-msgstr "適用於由上至下書寫的語言，例如蒙古文。部分 App 尚未支援"
+msgid "Text goes from top to bottom, as in Mongolian or in Japanese books. Some apps aren’t ready for it"
+msgstr "文字由上至下排列，如同蒙古文或日文書籍。部分 App 尚未支援"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
@@ -6520,6 +6520,9 @@ msgstr "只有在你選擇書寫工具時才會傳送文字"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "已允許接收文字"
+
+#~ msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+#~ msgstr "適用於由上至下書寫的語言，例如蒙古文。部分 App 尚未支援"
 
 #~ msgid "Screen recording"
 #~ msgstr "螢幕錄影"

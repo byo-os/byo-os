@@ -8,6 +8,7 @@ use std::borrow::Cow;
 
 use crate::props::types::parse_f32;
 use bevy::prelude::*;
+use bevy::text::Combine;
 
 use crate::props::text::{Shade, TextProps};
 use crate::props::types::*;
@@ -224,6 +225,14 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
         if !applies {
             return None;
         }
+        // Columns next to each other, in something that isn't turned itself: a list and what it is called
+        let is_row = matches!(rest, "flex-row" | "flex-row-reverse");
+        if variant == "vertical-ui" && is_row && theme.is_rl && !around.is_turned() {
+            return Some(match rest {
+                "flex-row" => "flex-row-reverse",
+                _ => "flex-row",
+            });
+        }
         class = rest;
     }
     Some(class)
@@ -280,9 +289,17 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.writing_mode = Some(ByoWritingMode::VerticalLr);
             return;
         }
-        // Numbers with one or two digits stand upright in vertical text.
+        // Short numbers, or also short words, stand upright in vertical text.
+        "combine-none" => {
+            props.combine = Some(Combine::Nothing);
+            return;
+        }
         "combine-digits" => {
-            props.combine_digits = true;
+            props.combine = Some(Combine::Digits);
+            return;
+        }
+        "combine-short" => {
+            props.combine = Some(Combine::Short);
             return;
         }
         "underline" => props.underline = Some(true),

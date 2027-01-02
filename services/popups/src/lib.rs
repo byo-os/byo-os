@@ -248,6 +248,26 @@ impl Popups {
         all.iter().any(|a| text(a, "direction") == "vertical") && !self.is_stacked(popup)
     }
 
+    /// Whether the next one is at the left then
+    fn is_from_right(&self) -> bool {
+        let all = self.tree.objects_of_type("appearance");
+        all.iter().any(|a| text(a, "writing") == "vertical-rl")
+    }
+
+    /// Where a menu goes whose items are next to each other
+    fn placed_turned(
+        &self,
+        place: fn(Rect, (f64, f64), Rect) -> Point,
+        anchor: Rect,
+        size: (f64, f64),
+        screen: Rect,
+    ) -> Point {
+        match self.is_from_right() {
+            true => place::turned(place, anchor, size, screen),
+            false => place(anchor, size, screen),
+        }
+    }
+
     /// Whether what opens below a `select` is a list, instead of a menu
     fn has_lists(&self) -> bool {
         let all = self.tree.objects_of_type("appearance");
@@ -555,7 +575,7 @@ impl Popups {
         let size = level.size?;
         if index > 0 {
             if self.is_turned(popup) {
-                let (x, y) = place::beside_turned(anchor, size, screen);
+                let (x, y) = self.placed_turned(place::beside_turned, anchor, size, screen);
                 let before = popup
                     .stays
                     .then(|| self.place_of(number, index - 1))
@@ -580,9 +600,12 @@ impl Popups {
         };
         // A button whose label goes down has the items next to it, as the next line would be.
         if self.is_turned(popup) && anchor.h > anchor.w {
-            return Some(place::below_turned(anchor, size, screen));
+            return Some(self.placed_turned(place::below_turned, anchor, size, screen));
         }
-        let (x, y) = placed(place::below, anchor, size, screen);
+        let (x, y) = match self.is_turned(popup) {
+            true => self.placed_turned(place::below, anchor, size, screen),
+            false => placed(place::below, anchor, size, screen),
+        };
         let is_choice = self.tree.get(&popup.id).is_some_and(|p| is(p, "choice"));
         if !is_choice || !self.has_lists() {
             return Some((x, y));
@@ -702,7 +725,7 @@ impl Popups {
             return false;
         };
         if self.is_turned(popup) {
-            let (x, y) = place::beside_turned(anchor, size, screen);
+            let (x, y) = self.placed_turned(place::beside_turned, anchor, size, screen);
             return place::aims_at_turned(*from, *to, Rect { x, y, w, h });
         }
         let (x, y) = placed(place::beside, anchor, size, screen);
@@ -1001,7 +1024,10 @@ impl Popups {
         let popup = self.popups.iter().find(|p| p.number == number);
         let is_turned = popup.is_some_and(|p| self.is_turned(p));
         // Submenus are to the left then, or below if items are next to each other.
+        let is_from_right = is_turned && self.is_from_right();
         let key = match key {
+            "ArrowLeft" if is_from_right => "ArrowDown",
+            "ArrowRight" if is_from_right => "ArrowUp",
             "ArrowLeft" if is_turned => "ArrowUp",
             "ArrowRight" if is_turned => "ArrowDown",
             "ArrowUp" if is_turned => "ArrowLeft",

@@ -199,6 +199,11 @@ pub fn is_rtl(code: &str) -> bool {
     (of_language.contains(&&*main) && !script(&["Latn", "Deva"])) || script(&["Arab", "Hebr"])
 }
 
+/// Whether the first column is at the right if text in this language goes from top to bottom, as in books in Japanese and Chinese
+pub fn is_from_right_in_columns(code: &str) -> bool {
+    matches!(&*main_part(code), "ja" | "zh" | "ko")
+}
+
 /// Whether it is written from top to bottom, and then to the right, so that an interface for it is turned: Mongolian in
 /// its own script, which has to be said as most of it is written in Cyrillic, and its relatives
 pub fn is_vertical(code: &str) -> bool {

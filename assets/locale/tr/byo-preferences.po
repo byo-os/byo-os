@@ -5419,8 +5419,8 @@ msgid "The translation isn’t complete, and wasn’t checked by people who read
 msgstr "Çeviri tamamlanmadı ve bu dili okuyan kişilerce denetlenmedi. Diğer her şey bu dilde gösterilir"
 
 #: apps/preferences/src/system.rs
-msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
-msgstr "Moğolca gibi yukarıdan aşağıya yazılan diller için. Bazı uygulamalar henüz buna hazır değil"
+msgid "Text goes from top to bottom, as in Mongolian or in Japanese books. Some apps aren’t ready for it"
+msgstr "Metin, Moğolcada veya Japonca kitaplarda olduğu gibi yukarıdan aşağıya doğru ilerler. Bazı uygulamalar henüz buna hazır değil"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
@@ -6533,6 +6533,9 @@ msgstr "Metin yalnızca siz bir yazma aracı seçtiğinizde gönderilir"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Metin almasına izin verildi"
+
+#~ msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+#~ msgstr "Moğolca gibi yukarıdan aşağıya yazılan diller için. Bazı uygulamalar henüz buna hazır değil"
 
 #~ msgid "Screen recording"
 #~ msgstr "Ekran kaydı"

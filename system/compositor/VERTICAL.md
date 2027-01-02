@@ -6,7 +6,8 @@ that, which don't need each other:
 - **Text** in a view or a book goes down, and all around it stays as it is. That works as `writing-mode` in CSS.
 - **Interfaces** for Mongolian are laid out in another way as a whole. **This is a beta**: nobody who reads Mongolian has tried it yet, and much of it is
   a guess. The same goes for the translation (`mn-Mong`), which is made by machines. The few texts where no good word was known are in another language, see
-  [`STRINGS.md`](../../libs/strings/STRINGS.md#betas). People can have it with any language, with Settings > Language and Region > Vertical layout (`region vertical` is `auto`, `always` or `never`).
+  [`STRINGS.md`](../../libs/strings/STRINGS.md#betas). People can have it with any language, with Settings > Language and Region > Vertical layout (`region vertical` is `auto`, `vertical-rl`, `vertical-lr`, `never`, or `always` for the one that suits
+  the language). Only Mongolian and its relatives have it without being asked. [In Japanese and Chinese](#from-right-to-left), the first column is at the right.
 
 [The example](example/vertical.sh) has all of it in some lines of bash.
 
@@ -19,6 +20,8 @@ that, which don't need each other:
 | `writing-horizontal` | As usual, also inside of something that is turned |
 | `writing-none` | As it was around the closest view with one of these, for something that isn't part of the text, such as a scroll bar on it |
 | `combine-digits` | Numbers with one or two digits stand upright, in the space of one character (12月) |
+| `combine-short` | So do words of one or two capital letters or digits (OK, A4) and the keys of shortcuts (⌘S). Interfaces from right to left have this by themselves |
+| `combine-none` | Everything lies on its side that Unicode says so about |
 
 They are for `text`, and for views, where they count for all that is inside. As a prop, it is `writing-mode`, with the names of CSS. The height says how long lines are, as
 the width does otherwise, so a text needs `h-full` or so, or `inline-full`, which is right in both directions.
@@ -123,6 +126,20 @@ Latin font looks on its side. In Rust, `byo_kit::mirror::flow_of(text)` is the c
 
 What is above a list, such as its name or a field, is a column next to it then, which is as high as the list. In Rust, the view with both has the class `byo_kit::split::LIST_AREA`, and what is above the
 list `ABOVE_LIST` or `LIST_HEAD`. A sheet of the kit is 380 px high, as nothing in it says how long its lines are.
+
+### From right to left
+
+Japanese and Chinese are written from left to right in every interface today, and that is how it stays. Who wants it can have the order of their books and newspapers: with
+`region vertical=vertical-rl`, `appearance` and `!configure` say `writing=vertical-rl` next to `direction=vertical`, and all of the above applies, with these differences:
+
+- What is turned is also mirrored: the first row is at the right, and a list begins at its right edge and goes on to the left. `pt-4` is at the right, and `border-b` at the left.
+- The structure of a window stays: its buttons, the toolbar and the sidebar are where they always are. Bands in a sidebar begin at the right, and so does what was above a list
+  (`vertical-ui:flex-row` begins at the right by itself).
+- Menus open to the left of a click or of a turned button.
+- Short numbers, short words in capital letters and the keys of shortcuts stand upright. Longer words lie on their side.
+- A wheel that is turned down goes on to the left. `.scroll-to` and `scroll-y` still count from where something begins.
+
+In Rust, `byo_kit::mirror::interface()` says which of both it is. Most only need `mirror::event`, which takes care of it.
 
 ### For programs
 

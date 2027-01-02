@@ -200,7 +200,7 @@ struct Daemon {
     /// The language that their buttons have names in
     written: formats::Since,
     /// What apps have heard about the direction of the layout
-    told_direction: Option<Prop>,
+    told_direction: Vec<Prop>,
     /// The size of the main screen, once it is known
     size: Size,
     /// What the compositor says about all of them
@@ -391,7 +391,7 @@ impl Daemon {
             saved: HashMap::new(),
             stack: Vec::new(),
             written: formats::Since::now(),
-            told_direction: None,
+            told_direction: Vec::new(),
             size: Size::default(),
             known: Default::default(),
             displays: vec![screens::Display::default()],
@@ -668,12 +668,16 @@ impl Daemon {
         Emitter::new(&mut self.out).frame(|em| em.event(kind, seq, id, props))
     }
 
-    /// `rtl` or `vertical`, as the `appearance` says, for apps that compute where things are
-    fn direction(&self) -> Option<Prop> {
+    /// `rtl` or `vertical`, as the `appearance` says, for apps that compute where things are, and where the next column is
+    fn direction(&self) -> Vec<Prop> {
         let all = self.others.objects_of_type("appearance");
-        let mut all = all.iter().map(|a| text(a, "direction"));
-        let direction = all.find(|d| !d.is_empty())?;
-        Some(Prop::val("direction", direction.to_owned()))
+        let Some(look) = all.iter().find(|a| !text(a, "direction").is_empty()) else {
+            return Vec::new();
+        };
+        let all = ["direction", "writing"].map(|name| (name, text(look, name)));
+        let all = all.into_iter().filter(|(_, value)| !value.is_empty());
+        all.map(|(name, value)| Prop::val(name, value.to_owned()))
+            .collect()
     }
 
     /// The language is another one, or someone has changed the layout for it.

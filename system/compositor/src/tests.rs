@@ -3103,6 +3103,58 @@ fn lines_from_top_to_bottom() {
     }
 }
 
+/// An interface for Japanese: what comes first is at the right, and so is where a list begins.
+#[test]
+fn an_interface_from_right_to_left() {
+    let (mut app, out) = app_with_output();
+    send(
+        &mut app,
+        "+appearance look direction=vertical writing=vertical-rl
+         +view page class=\"absolute left-0 top-0 w-[300px] h-[200px] flow-auto flex-col overflow-y-scroll\" events=scroll {
+            +view one class=\"w-full h-[200px] shrink-0 flex-row\" {
+                +view first class=\"w-[20px] h-[10px]\"
+                +view second class=\"w-[20px] h-[10px] ms-2\"
+            }
+            +view two class=\"w-full h-[200px] shrink-0\"
+         }
+         +view side class=\"absolute left-[400px] top-0 w-[100px] h-[50px] flex-col vertical-ui:flex-row\" {
+            +view head class=\"w-[10px] h-full\"
+            +view rest class=\"w-[20px] h-full\"
+         }",
+    );
+    app.update();
+    let place = |app: &App, id: &str| {
+        let middle = get::<bevy::ui::UiGlobalTransform>(app, id).translation;
+        let size = size(app, id);
+        (middle - size / 2.0, size)
+    };
+    assert_eq!(size(&app, "page"), Vec2::new(300.0, 200.0));
+    // As high as the page, and at its right
+    let of = |x, y, w, h| (Vec2::new(x, y), Vec2::new(w, h));
+    assert_eq!(place(&app, "one"), of(100.0, 0.0, 200.0, 200.0));
+    assert_eq!(place(&app, "two"), of(-100.0, 0.0, 200.0, 200.0));
+    assert_eq!(place(&app, "first"), of(290.0, 0.0, 10.0, 20.0));
+    assert_eq!(place(&app, "second"), of(290.0, 28.0, 10.0, 20.0));
+    // Not turned itself, but what was above is at the right of what was below.
+    assert_eq!(place(&app, "head"), of(490.0, 0.0, 10.0, 50.0));
+    assert_eq!(place(&app, "rest"), of(470.0, 0.0, 20.0, 50.0));
+
+    out.take_now();
+    queue(&mut app, ".scroll-to page y=50");
+    app.update();
+    app.update();
+    assert_eq!(place(&app, "one").0.x, 150.0);
+    let said = out.take();
+    assert!(
+        said.contains("writing=vertical-rl") && said.contains("turned"),
+        "{said}"
+    );
+    // The other order is only another word.
+    send(&mut app, "@appearance look writing=vertical-lr");
+    app.update();
+    assert_eq!(place(&app, "head").0.x, 400.0);
+}
+
 #[test]
 fn moving_where_text_changes_its_direction() {
     let (mut app, output) = app_with_output();

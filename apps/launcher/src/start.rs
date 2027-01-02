@@ -571,8 +571,14 @@ impl Launcher {
 
     /// Whether lines go from top to bottom
     fn is_vertical(&self) -> bool {
+        self.writing().is_vertical()
+    }
+
+    /// And where the next one is
+    fn writing(&self) -> Writing {
         let look = self.tree.objects_of_type("appearance").pop();
-        look.is_some_and(|l| text(l, "direction") == "vertical")
+        let said = look.map(|l| ["direction", "writing"].map(|name| val(name, text(l, name))));
+        said.map_or_default(|s| Writing::said(&s))
     }
 
     // -- The keyboard -----------------------------------------------------------------------------
@@ -651,7 +657,7 @@ impl Launcher {
         let mut key = get(props, "key").unwrap_or_default();
         // It is about all of the menu, which isn't turned, but the apps and rows that it goes through are.
         if is_around && self.start.cursor.is_some() {
-            key = Writing::VerticalLr.key(key);
+            key = self.writing().key(key);
         }
         match key {
             "Escape" if self.start.menu.folder.is_some() => {

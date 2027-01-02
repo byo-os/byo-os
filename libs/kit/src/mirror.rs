@@ -5,7 +5,7 @@
 //! - From the right, as in Arabic and Hebrew: the event has the flag `rtl`.
 //! - From top to bottom, as in Mongolian (`writing=vertical-lr`), or in a book in Japanese (`vertical-rl`), which is about keys.
 //! - If the layout is turned as well, as with `flow-vertical`, there is the flag `turned`. Then `x` is how far something is along
-//!   the lines, and so from the top, and `y` how far from the first one.
+//!   the lines, and so from the top, and `y` how far from the first one, which is at the right with `vertical-rl`.
 
 use std::borrow::Cow;
 use std::cell::Cell;
@@ -79,6 +79,28 @@ impl Writing {
         self != Self::Horizontal
     }
 
+    /// How interfaces are written, as `direction` and `writing` of the `appearance` or a `!configure` say, if these are all of its props
+    pub fn said(props: &[Prop]) -> Self {
+        match (get(props, "direction"), get(props, "writing")) {
+            (Some("vertical"), Some("vertical-rl")) => Self::VerticalRl,
+            (Some("vertical"), _) => Self::VerticalLr,
+            _ => Self::Horizontal,
+        }
+    }
+
+    /// The same after some of them have changed. `writing` can do that alone.
+    pub fn changed(self, props: &[Prop]) -> Self {
+        let is_about = |name: &str| props.iter().any(|p| p.key() == name);
+        match (is_about("direction"), is_about("writing")) {
+            (true, _) => Self::said(props),
+            (false, true) if self.is_vertical() => match get(props, "writing") {
+                Some("vertical-rl") => Self::VerticalRl,
+                _ => Self::VerticalLr,
+            },
+            _ => self,
+        }
+    }
+
     /// The class for a view whose text is written like that, whatever the language of the interface is
     pub fn class(self) -> &'static str {
         match self {
@@ -112,7 +134,7 @@ impl Writing {
 
 // All windows are drawn by one thread. Each test has its own.
 thread_local! {
-    static IS_VERTICAL: Cell<bool> = const { Cell::new(false) };
+    static INTERFACE: Cell<Writing> = const { Cell::new(Writing::Horizontal) };
 }
 
 /// Whether text is in a script that is also written from top to bottom: Mongolian, and those of eastern Asia. Letters of all
@@ -156,17 +178,22 @@ pub fn writing_of(text: &str) -> &'static str {
 /// classes with `vertical-ui:` are for how things look. This is for what an app computes, or does in another way then. It is known
 /// from the `!configure` of windows, see [`crate::device::configured`].
 pub fn is_vertical() -> bool {
-    IS_VERTICAL.get()
+    INTERFACE.get().is_vertical()
+}
+
+/// The same, with where the next column is
+pub fn interface() -> Writing {
+    INTERFACE.get()
 }
 
 /// Returns whether it is something new.
 pub(crate) fn configured(props: &[Prop]) -> bool {
-    set_vertical(get(props, "direction") == Some("vertical"))
+    set_interface(Writing::said(props))
 }
 
-/// For those without windows, who know it from the `direction` of the `appearance`. Returns whether it is something new.
-pub fn set_vertical(is_vertical: bool) -> bool {
-    IS_VERTICAL.replace(is_vertical) != is_vertical
+/// For those without windows, who know it from the `appearance`. Returns whether it is something new.
+pub fn set_interface(writing: Writing) -> bool {
+    INTERFACE.replace(writing) != writing
 }
 
 /// Whether the layout of what an event is about is turned, so that rows go down. See `system/compositor/VERTICAL.md`.
@@ -231,6 +258,17 @@ fn from_vertical(event: &[Prop]) -> Vec<Prop> {
     ];
     let writing = Writing::of(event);
     let is_turned = is_turned(event);
+    // What is to the left is further on then.
+    let is_back = is_turned && writing == Writing::VerticalRl;
+    let width = number(event, "width").filter(|_| is_back);
+    let other_way = |name: &str, value: &str| {
+        let value: f64 = value.parse().ok().filter(|_| is_back)?;
+        match name {
+            "x" => Some(written(width? - value)),
+            "delta-x" | "velocity-x" | "movement-x" => Some(written(-value)),
+            _ => None,
+        }
+    };
     let other = |name: &str| {
         let found = BOTH.into_iter().find(|b| b.0 == name || b.1 == name);
         found.map(|(x, y)| if name == x { y } else { x })
@@ -241,7 +279,10 @@ fn from_vertical(event: &[Prop]) -> Vec<Prop> {
         };
         match key.as_ref() {
             "key" | "code" => val(key, writing.key(value).to_owned()),
-            name if is_turned => val(other(name).unwrap_or(name), value.to_string()),
+            name if is_turned => {
+                let value = other_way(name, value).unwrap_or_else(|| value.to_string());
+                val(other(name).unwrap_or(name), value)
+            }
             _ => prop.clone(),
         }
     };
@@ -266,12 +307,14 @@ pub fn across(event: &[Prop]) -> Option<f64> {
 
 /// How far a pointer is from line to line: down, unless it is turned. Only the distance counts here, too.
 pub fn down(event: &[Prop]) -> Option<f64> {
-    let name = if is_turned(event) {
-        "client-x"
-    } else {
-        "client-y"
-    };
-    number(event, name)
+    if !is_turned(event) {
+        return number(event, "client-y");
+    }
+    let x = number(event, "client-x")?;
+    Some(match Writing::of(event) {
+        Writing::VerticalRl => -x,
+        _ => x,
+    })
 }
 
 /// Whether what an event calls `x` is `y` on the screen
@@ -282,7 +325,11 @@ fn is_exchanged(event: &[Prop]) -> bool {
 /// `x` as it is on the screen, also if [`event`] has turned it around
 pub fn from_left(event: &[Prop]) -> Option<f64> {
     if is_exchanged(event) {
-        return number(event, "y");
+        let y = number(event, "y")?;
+        return match Writing::of(event) {
+            Writing::VerticalRl => Some(number(event, "height")? - y),
+            _ => Some(y),
+        };
     }
     let x = number(event, "x")?;
     match has(event, DONE) && is_rtl(event) {
@@ -310,6 +357,25 @@ pub fn size(event: &[Prop]) -> Option<(f64, f64)> {
 mod tests {
     use super::*;
     use crate::props::get;
+
+    #[test]
+    fn what_an_appearance_says() {
+        let of = |all: &[(&'static str, &str)]| -> Vec<Prop> {
+            all.iter().map(|(k, v)| val(*k, *v)).collect()
+        };
+        let japanese = of(&[("direction", "vertical"), ("writing", "vertical-rl")]);
+        assert_eq!(Writing::said(&japanese), Writing::VerticalRl);
+        let mongolian = of(&[("direction", "vertical")]);
+        assert_eq!(Writing::said(&mongolian), Writing::VerticalLr);
+        let other = Writing::VerticalRl.changed(&of(&[("writing", "vertical-lr")]));
+        assert_eq!(other, Writing::VerticalLr);
+        let gone = [Prop::remove("direction"), Prop::remove("writing")];
+        assert_eq!(other.changed(&gone), Writing::Horizontal);
+        assert_eq!(
+            Writing::VerticalRl.changed(&of(&[("color-scheme", "dark")])),
+            Writing::VerticalRl
+        );
+    }
 
     #[test]
     fn events_are_turned_around() {
@@ -346,6 +412,18 @@ mod tests {
         };
         let all =
             |event: &[Prop]| ["x", "y", "width", "height"].map(|name| number(event, name).unwrap());
+        let japanese = of("vertical-rl", true);
+        assert_eq!(all(&japanese), [7.0, 70.0, 50.0, 100.0]);
+        assert_eq!(number(&japanese, "delta-y"), Some(-4.0));
+        assert_eq!(get(&japanese, "key"), Some("ArrowUp"));
+        assert_eq!(
+            (from_left(&japanese), from_top(&japanese)),
+            (Some(30.0), Some(7.0))
+        );
+        assert_eq!(
+            (across(&japanese), down(&japanese)),
+            (Some(207.0), Some(-230.0))
+        );
         let (menu, page) = (of("vertical-lr", true), of("vertical-rl", false));
         assert_eq!(all(&menu), [7.0, 30.0, 50.0, 100.0]);
         assert_eq!(number(&menu, "delta-y"), Some(4.0));

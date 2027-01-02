@@ -5417,7 +5417,7 @@ msgid "The translation isn’t complete, and wasn’t checked by people who read
 msgstr ""
 
 #: apps/preferences/src/system.rs
-msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgid "Text goes from top to bottom, as in Mongolian or in Japanese books. Some apps aren’t ready for it"
 msgstr ""
 
 #: apps/preferences/src/system.rs

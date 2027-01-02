@@ -5406,8 +5406,8 @@ msgid "The translation isn’t complete, and wasn’t checked by people who read
 msgstr "Bản dịch chưa đầy đủ và chưa được người đọc ngôn ngữ này kiểm tra. Mọi nội dung khác sẽ hiển thị bằng ngôn ngữ này"
 
 #: apps/preferences/src/system.rs
-msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
-msgstr "Dành cho các ngôn ngữ viết từ trên xuống dưới, chẳng hạn như tiếng Mông Cổ. Một số ứng dụng chưa sẵn sàng"
+msgid "Text goes from top to bottom, as in Mongolian or in Japanese books. Some apps aren’t ready for it"
+msgstr "Văn bản chạy từ trên xuống dưới, như trong tiếng Mông Cổ hoặc sách tiếng Nhật. Một số ứng dụng chưa sẵn sàng"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
@@ -6520,6 +6520,9 @@ msgstr "Văn bản chỉ được gửi khi bạn chọn một công cụ viết
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Được phép nhận văn bản"
+
+#~ msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+#~ msgstr "Dành cho các ngôn ngữ viết từ trên xuống dưới, chẳng hạn như tiếng Mông Cổ. Một số ứng dụng chưa sẵn sàng"
 
 #~ msgid "Screen recording"
 #~ msgstr "Ghi màn hình"

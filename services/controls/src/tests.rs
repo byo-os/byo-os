@@ -1147,6 +1147,10 @@ fn sources_in_bands() {
     has(&out, "!select 0 app:l selected=2");
     let out = t.send("!keydown 1 app_-l-root key=ArrowLeft");
     has(&out, "!select 1 app:l selected=1");
+    // Or at the left, as in Japanese
+    t.send("@appearance settings:a writing=vertical-rl");
+    let out = t.send("!keydown 2 app_-l-root key=ArrowLeft");
+    has(&out, "!select 2 app:l selected=2");
 }
 
 #[test]
@@ -1180,6 +1184,10 @@ fn lists_in_bands() {
     t.send("!resize 4 controls_-app_-l-scroll-viewport width=200 height=600 writing=vertical-lr turned");
     let out = t.send("@appearance settings:a ~direction");
     has_not(&out, "flow-normal");
+    // A band begins at the right in Japanese.
+    t.send("@appearance settings:a direction=vertical writing=vertical-rl");
+    let out = t.send("!resize 6 controls_-app_-l-scroll-viewport width=200 height=600 writing=vertical-rl turned");
+    has(&out, "flow-normal dir-rtl");
 }
 
 #[test]
