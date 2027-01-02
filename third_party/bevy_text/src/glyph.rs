@@ -46,6 +46,8 @@ pub struct GlyphAtlasInfo {
     pub offset: Vec2,
     /// True if this glyph is stored as a tintable alpha mask
     pub is_alpha_mask: bool,
+    /// BYO/OS: whether red, green and blue say how much of each strip it covers, see `smooth`
+    pub has_strips: bool,
 }
 
 /// The location of a glyph in an atlas,

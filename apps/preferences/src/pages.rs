@@ -321,7 +321,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 194] = [
+pub static SETTINGS: [Setting; 195] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -339,6 +339,7 @@ pub static SETTINGS: [Setting; 194] = [
     ("looks", "window-zoom-r", tr_later!("Maximize button"), trc_later!("search", "zoom green full screen fullscreen fit content fill size option window double-click title bar")),
     ("looks", "scale", tr_later!("Text size"), trc_later!("search", "font larger smaller scale zoom")),
     ("looks", "text-smoothing-r", tr_later!("Smooth text"), trc_later!("search", "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype")),
+    ("looks", "text-contrast", tr_later!("Text contrast"), trc_later!("search", "font faint bold thin thick weight gamma blurry subpixel cleartype")),
     ("looks", "contrast-r", tr_later!("Increase contrast"), trc_later!("search", "more high accessibility")),
     ("looks", "reduced-motion-r", tr_later!("Reduce motion"), trc_later!("search", "less animations accessibility")),
     ("looks", "differentiate-without-color-r", tr_later!("Differentiate without color"), trc_later!("search", "color blind blindness shapes status lights accessibility")),
@@ -467,7 +468,7 @@ pub static SETTINGS: [Setting; 194] = [
     ("display", "display-mode-r", tr_later!("Resolution"), trc_later!("search", "display screen size pixels refresh rate hz mode")),
     ("display", "display-depth-r", tr_later!("Colors"), trc_later!("search", "display screen color depth bits 16 256 palette")),
     ("display", "display-renderer-r", tr_later!("Rendering"), trc_later!("search", "gpu graphics processor card software hardware acceleration composited direct simple slow fast")),
-    ("display", "display-colors-r", tr_later!("Limit colors"), trc_later!("search", "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro")),
+    ("display", "display-colors-r", tr_later!("Limit colors"), trc_later!("search", "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper")),
     ("display", "display-pixel-size-r", tr_later!("Pixel size"), trc_later!("search", "display screen large pixels double triple retro low resolution integer scaling")),
     ("display", "display-hdr-r", tr_later!("High dynamic range"), trc_later!("search", "hdr brighter than white xdr edr wide gamut colors videos")),
     ("power", "battery", tr_later!("Battery"), trc_later!("search", "charge")),

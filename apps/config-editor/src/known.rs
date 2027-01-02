@@ -117,7 +117,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 466] = [
+static KEYS: [Known; 468] = [
     key("agents", "agent", "''", &[],
         tr_later!("The agent for new sessions. If empty, the one from the last session.")),
     key("agents", "folder", "''", &[],
@@ -163,7 +163,11 @@ static KEYS: [Known; 466] = [
     key("appearance", "pointer-theme", "''", &["", "system"],
         tr_later!("With “system”, the pointers of the system’s theme are used.")),
     key("appearance", "text-smoothing", "''", &["", "on", "off", "subpixel", "subpixel-bgr"],
-        tr_later!("With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth.")),
+        tr_later!("With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth.")),
+    key("appearance", "text-contrast", "1", &[],
+        tr_later!("How strong the edges of smooth text are, from 0 to 2.")),
+    key("appearance", "text-sharpness", "0.5", &[],
+        tr_later!("How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see.")),
     key("appearance", "theme", "''", &["", "redmond-classic", "cupertino-classic", "redmond-glass", "redmond-blue", "redmond-vintage", "cupertino-vintage", "cupertino-pinstripe", "mountain-view-classic", "mountain-view-studio", "workstation-classic", "redwood-classic", "menlo-classic", "ceramic", "paper"],
         tr_later!("The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look.")),
     key("appearance", "theme-accent", "''", &[],
@@ -494,7 +498,7 @@ static KEYS: [Known; 466] = [
         tr_later!("How fractional scales are drawn. With “mixed”, only apps that draw themselves are scaled down from a whole scale. With “composited”, everything is.")),
     key("display", "renderer", "'auto'", &["auto", "gpu", "software", "plain", "direct", "simple"],
         tr_later!("What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup.")),
-    key("display", "colors", "'auto'", &["auto", "all", "565", "555", "256", "64", "16", "cga", "gray16", "gray4", "mono"],
+    key("display", "colors", "'auto'", &["auto", "all", "565", "555", "256", "64", "16", "cga", "gray16", "gray4", "mono", "inks"],
         tr_later!("How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has.")),
     key("display", "pixel-size", "1", &[],
         tr_later!("How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels.")),

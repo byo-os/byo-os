@@ -560,8 +560,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Met ‘system’ worden de aanwijzers van het thema van het systeem gebruikt."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Met ‘off’ bestaan letters uit hele pixels. Met ‘subpixel’ gebruiken ze de rode, groene en blauwe strepen van een lcd-scherm, als er niets met een GPU wordt getekend. Een getal, zoals ‘18’, is de grootte in pixels vanaf waar ze vloeiend zijn."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Met ‘off’ bestaan letters uit hele pixels. Met ‘subpixel’ gebruiken ze de rode, groene en blauwe strepen van een lcd-scherm, en met ‘subpixel-bgr’ die van een scherm waarvan de blauwe streep de eerste is. Een getal, zoals ‘18’, is de grootte in pixels vanaf waar ze vloeiend zijn."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Hoe sterk de randen van vloeiende tekst zijn, van 0 tot 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "Hoe scherp tekst is die de strepen van een lcd-scherm gebruikt, van 0 tot 1. Hoe hoger de waarde, hoe beter de gekleurde randen te zien zijn."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2548,6 +2556,9 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} sleutel"
 msgstr[1] "{count} sleutels"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Met ‘off’ bestaan letters uit hele pixels. Met ‘subpixel’ gebruiken ze de rode, groene en blauwe strepen van een lcd-scherm, als er niets met een GPU wordt getekend. Een getal, zoals ‘18’, is de grootte in pixels vanaf waar ze vloeiend zijn."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Wanneer het schermtoetsenbord verschijnt. ‘auto’ is op telefoons, en elders als je een tekstveld aanraakt."

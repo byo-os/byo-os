@@ -564,8 +564,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "עם ״system״, נעשה שימוש במצביעים של ערכת הנושא של המערכת."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "עם ״off״, האותיות מורכבות מפיקסלים שלמים. עם ״subpixel״, הן משתמשות בפסים האדומים, הירוקים והכחולים של מסך LCD, אם המעבד הגרפי לא מצייר דבר. מספר, כמו ״18״, הוא הגודל בפיקסלים שהחל ממנו האותיות מוחלקות."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "עם ״off״, האותיות מורכבות מפיקסלים שלמים. עם ״subpixel״, הן משתמשות בפסים האדומים, הירוקים והכחולים של מסך LCD, ועם ״subpixel-bgr״, באלה של מסך שהפס הכחול שלו הוא הראשון. מספר, כמו ״18״, הוא הגודל בפיקסלים שהחל ממנו האותיות מוחלקות."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "עוצמת הקצוות של טקסט מוחלק, מ-0 עד 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "חדות הטקסט שמשתמש בפסים של מסך LCD, מ-0 עד 1. ככל שהערך גבוה יותר, קל יותר לראות את הקצוות הצבעוניים."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2554,6 +2562,9 @@ msgid_plural "{count} keys"
 msgstr[0] "מפתח אחד"
 msgstr[1] "שני מפתחות"
 msgstr[2] "{count} מפתחות"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "עם ״off״, האותיות מורכבות מפיקסלים שלמים. עם ״subpixel״, הן משתמשות בפסים האדומים, הירוקים והכחולים של מסך LCD, אם המעבד הגרפי לא מצייר דבר. מספר, כמו ״18״, הוא הגודל בפיקסלים שהחל ממנו האותיות מוחלקות."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "מתי המקלדת על המסך מופיעה. ״auto״ הוא בטלפונים, ובמכשירים אחרים אם נוגעים בשדה טקסט."

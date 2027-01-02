@@ -948,6 +948,20 @@ msgstr "4 gris"
 msgid "Black and White"
 msgstr "Noir et blanc"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "Couleurs d’encre électronique"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Couleurs des encres"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Couleur {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1632,6 +1646,11 @@ msgstr "Ombrage des icônes d’app"
 msgid "Sharper on LCDs"
 msgstr "Plus net sur les écrans LCD"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Plus net sur les écrans LCD (bleu en premier)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Grands textes uniquement"
@@ -1673,6 +1692,19 @@ msgstr "Différencier sans couleur"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Les voyants d’état ont des formes différentes."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Contraste du texte"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Netteté du texte"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Exemple"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2798,6 +2830,11 @@ msgstr "police anticrénelage antialiasing lissage pixels net cleartype"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "police pâle gras fin épais graisse gamma flou sous-pixel cleartype"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "plus élevé fort accessibilité"
 
@@ -3827,8 +3864,8 @@ msgstr "gpu processeur graphique carte graphique logiciel matériel accélérati
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "moniteur écran profondeur de couleur 16 256 milliers millions niveaux de gris noir blanc monochrome palette rétro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "écran profondeur couleur 16 256 milliers millions niveaux de gris noir blanc monochrome palette rétro encre électronique papier"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5786,6 +5823,14 @@ msgid "Text Smoothing"
 msgstr "Lissage du texte"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Contraste du texte"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Netteté du texte"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Icônes des apps et des fichiers"
 
@@ -6652,6 +6697,10 @@ msgstr "Le texte n’est envoyé que lorsque vous choisissez un outil d’écrit
 msgid "Allowed to receive text"
 msgstr "Autorisé à recevoir du texte"
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "moniteur écran profondeur de couleur 16 256 milliers millions niveaux de gris noir blanc monochrome palette rétro"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Passer d’une commande à l’autre avec la croix directionnelle ou le joystick gauche, et faire défiler avec le joystick droit"
 
@@ -6676,9 +6725,6 @@ msgstr "Autorisé à recevoir du texte"
 
 #~ msgid "Model"
 #~ msgstr "Modèle"
-
-#~ msgid "Sample"
-#~ msgstr "Exemple"
 
 #~ msgid "Image"
 #~ msgstr "Image"

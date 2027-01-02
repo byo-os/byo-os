@@ -140,8 +140,16 @@ Mongolian in its own script is written from top to bottom. Apps can be laid out 
 
 Sidebars then have their items next to each other, and the rest of a window scrolls to the side. With Based on language, only languages such as Mongolian have this. If something doesn’t look or work as you expect, tell us with Feedback Assistant.
 
-If letters look blurry on a display with large pixels, turn off Smooth text in [Appearance](byo-settings:looks), or choose Only large text. Letters are then made of whole
-pixels. With Sharper on LCDs, they use the red, green and blue strips of the display instead, if nothing is drawn with a GPU.
+## Make text easier to read
+
+In [Appearance](byo-settings:looks), under Accessibility, Sample shows what your text looks like while you change it.
+
+- If letters look faint, increase Text contrast. If they look too heavy, decrease it. The line shows the usual value.
+- On an LCD with large pixels, choose Sharper on LCDs for Smooth text. Letters then use the red, green and blue strips of the display. If they get worse, try Sharper on LCDs (blue first).
+- If letters have colored edges then, decrease Text sharpness.
+- To have letters made of whole pixels, choose Never, or Only large text.
+
+Sharper on LCDs has no effect with larger pixels, few colors or a turned display.
 
 ## Change the resolution
 
@@ -154,6 +162,8 @@ Fewer colors are for old computers. What is in between is made of small dots the
 Everything is drawn by your graphics card if there is one. In [Display](byo-settings:display), Rendering lets the processor do it instead, for example if the graphics card has problems. “Software, without Transparency” and the ones below it are faster on slow computers.
 
 With Limit Colors, everything has only as many colors as old computers had, or is black and white. Both change at once, and nothing has to be restarted.
+
+With E-Ink Colors, everything is made of a few inks, as on colored electronic paper. Under Ink colors, click one to choose another color, and use Add and Remove for how many there are, from 2 to 16.
 
 With a larger Pixel Size, each pixel is a square of 2 × 2, 3 × 3 or 4 × 4 of the display. That looks like an old display, and is faster on a slow computer with a large one. Everything also gets larger, unless the display has very small pixels. If little would fit on the display then, the recommended scale is a bit smaller.
 

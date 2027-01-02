@@ -948,6 +948,20 @@ msgstr "4 grigi"
 msgid "Black and White"
 msgstr "Bianco e nero"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "Colori E-Ink"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Colori degli inchiostri"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "Colore {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1632,6 +1646,11 @@ msgstr "Ombreggiatura delle icone delle app"
 msgid "Sharper on LCDs"
 msgstr "Più nitido sugli LCD"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "Più nitido sugli LCD (prima il blu)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Solo testo grande"
@@ -1673,6 +1692,19 @@ msgstr "Differenzia senza colore"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Le spie di stato hanno forme diverse."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Contrasto del testo"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Nitidezza del testo"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Esempio"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2798,6 +2830,11 @@ msgstr "font carattere antialiasing anti-aliasing smussatura pixel nitido cleart
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "carattere font sbiadito grassetto sottile spesso peso gamma sfocato subpixel"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "più alto elevato accessibilità"
 
@@ -3827,8 +3864,8 @@ msgstr "gpu processore grafico scheda grafica software hardware accelerazione co
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "monitor schermo profondità colore 16 256 migliaia milioni scala di grigi bianco nero monocromatico tavolozza retrò"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "schermo monitor profondità colore 16 256 migliaia milioni scala di grigi bianco nero monocromatico tavolozza retrò e-ink inchiostro carta"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5786,6 +5823,14 @@ msgid "Text Smoothing"
 msgstr "Smussatura del testo"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Contrasto del testo"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Nitidezza del testo"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Icone di app e file"
 
@@ -6652,6 +6697,10 @@ msgstr "Il testo viene inviato solo quando scegli uno strumento di scrittura"
 msgid "Allowed to receive text"
 msgstr "Può ricevere testo"
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "monitor schermo profondità colore 16 256 migliaia milioni scala di grigi bianco nero monocromatico tavolozza retrò"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Spostati tra i controlli con la croce direzionale o la levetta sinistra e scorri con la levetta destra"
 
@@ -6676,9 +6725,6 @@ msgstr "Può ricevere testo"
 
 #~ msgid "Model"
 #~ msgstr "Modello"
-
-#~ msgid "Sample"
-#~ msgstr "Esempio"
 
 #~ msgid "Image"
 #~ msgstr "Immagine"

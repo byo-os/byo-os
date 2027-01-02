@@ -948,6 +948,20 @@ msgstr "4 саарал өнгө"
 msgid "Black and White"
 msgstr "Хар цагаан"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "Цахим бэхний өнгө"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "Бэхний өнгө"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "{number}-р өнгө"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1632,6 +1646,11 @@ msgstr "Аппын дүрсний сүүдэрлэлт"
 msgid "Sharper on LCDs"
 msgstr "LCD дэлгэц дээр илүү тод"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "LCD дэлгэц дээр илүү тод (эхлээд цэнхэр)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "Зөвхөн том текст"
@@ -1673,6 +1692,19 @@ msgstr "Өнгөгүйгээр ялгах"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "Төлөвийн гэрлүүд өөр өөр дүрстэй."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "Текстийн ялгарал"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "Текстийн тод байдал"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "Жишээ"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2798,6 +2830,11 @@ msgstr "фонт гөлгөр жигдрүүлэх пиксел хурц тод 
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "фонт үсэг бүдэг тод нарийн бүдүүн жин гамма субпиксел"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "илүү өндөр хүртээмж more high accessibility"
 
@@ -3827,8 +3864,8 @@ msgstr "график процессор карт программ техник �
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "дэлгэцийн өнгөний гүн мянга сая саарал хар цагаан нэг өнгийн палитр хуучны display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "дэлгэц өнгөний гүн 16 256 мянга сая саарал хар цагаан нэг өнгө палитр ретро цахим бэх цаас"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5786,6 +5823,14 @@ msgid "Text Smoothing"
 msgstr "Текст жигдрүүлэлт"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "Текстийн ялгарал"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "Текстийн тод байдал"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "Апп, файлын дүрс"
 
@@ -6651,6 +6696,10 @@ msgstr "Бичих хэрэгсэл сонгосон үед л текстийг 
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Текст хүлээн авахыг зөвшөөрсөн"
+
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "дэлгэцийн өнгөний гүн мянга сая саарал хар цагаан нэг өнгийн палитр хуучны display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Чиглэлийн товч эсвэл зүүн стикээр удирдлагуудын хооронд шилжиж, баруун стикээр гүйлгэнэ"

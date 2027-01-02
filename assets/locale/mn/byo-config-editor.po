@@ -560,8 +560,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "“system” бол системийн загварын заагчийг ашиглана."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "“off” бол үсгийг бүтэн пикселээр зурна. “subpixel” бол GPU-ээр юу ч зураагүй үед LCD дэлгэцийн улаан, ногоон, цэнхэр зурвасыг ашиглана. “18” гэх мэт тоо бол аль хэмжээнээс (пикселээр) эхлэн үсэг гөлгөр болохыг заана."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "“off” бол үсгийг бүтэн пикселээр зурна. “subpixel” бол LCD дэлгэцийн улаан, ногоон, цэнхэр зурвасыг, “subpixel-bgr” бол цэнхэр зурвас нь эхэндээ байдаг дэлгэцийн зурвасыг ашиглана. “18” гэх мэт тоо бол аль хэмжээнээс (пикселээр) эхлэн үсэг гөлгөр болохыг заана."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Гөлгөр текстийн ирмэг хэр тод болохыг 0-ээс 2 хүртэл заана."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "LCD дэлгэцийн зурвасыг ашигладаг текст хэр тод болохыг 0-ээс 1 хүртэл заана. Их байх тусам өнгөт ирмэг нь илүү харагдана."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2548,3 +2556,6 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} түлхүүр"
 msgstr[1] "{count} түлхүүр"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "“off” бол үсгийг бүтэн пикселээр зурна. “subpixel” бол GPU-ээр юу ч зураагүй үед LCD дэлгэцийн улаан, ногоон, цэнхэр зурвасыг ашиглана. “18” гэх мэт тоо бол аль хэмжээнээс (пикселээр) эхлэн үсэг гөлгөр болохыг заана."

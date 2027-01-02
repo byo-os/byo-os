@@ -946,6 +946,20 @@ msgstr "회색 4단계"
 msgid "Black and White"
 msgstr "흑백"
 
+#. The colors of the inks that colored electronic paper has
+#: apps/preferences/src/display.rs
+msgid "E-Ink Colors"
+msgstr "전자 잉크 색상"
+
+#: apps/preferences/src/display.rs
+msgid "Ink colors"
+msgstr "잉크 색상"
+
+#. One of several colors
+#: apps/preferences/src/display.rs
+msgid "Color {number}"
+msgstr "색상 {number}"
+
 #. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
@@ -1628,6 +1642,11 @@ msgstr "앱 아이콘 음영"
 msgid "Sharper on LCDs"
 msgstr "LCD에서 더 선명함"
 
+#. For displays whose pixels have a blue strip at the left and a red one at the right, instead of the other way around
+#: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs (blue first)"
+msgstr "LCD에서 더 선명함(파란색 먼저)"
+
 #: apps/preferences/src/looks.rs
 msgid "Only large text"
 msgstr "큰 텍스트만"
@@ -1669,6 +1688,19 @@ msgstr "색상 없이 구별"
 #: apps/preferences/src/looks.rs
 msgid "Status lights have different shapes."
 msgstr "상태 표시등의 모양이 서로 다릅니다."
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text contrast"
+msgstr "텍스트 대비"
+
+#: apps/preferences/src/looks.rs
+msgid "Text sharpness"
+msgstr "텍스트 선명도"
+
+#: apps/preferences/src/looks.rs
+msgid "Sample"
+msgstr "예시"
 
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
@@ -2791,6 +2823,11 @@ msgstr "글꼴 폰트 안티앨리어싱 안티에일리어싱 매끄럽게 픽�
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "font faint bold thin thick weight gamma blurry subpixel cleartype"
+msgstr "서체 흐림 굵은 얇은 두께 감마 흐릿함 서브픽셀"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "more high accessibility"
 msgstr "더 높게 고대비 접근성"
 
@@ -3820,8 +3857,8 @@ msgstr "gpu 그래픽 카드 프로세서 소프트웨어 하드웨어 가속 �
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
-msgstr "디스플레이 화면 색상 심도 16 256 수천 수백만 회색조 흑백 단색 팔레트 레트로"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro e-ink inks paper"
+msgstr "디스플레이 화면 색 심도 16 256 수천 수백만 회색조 흑백 단색 팔레트 복고 전자 잉크 종이"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -5773,6 +5810,14 @@ msgid "Text Smoothing"
 msgstr "텍스트 다듬기"
 
 #: apps/preferences/src/undo.rs
+msgid "Text Contrast"
+msgstr "텍스트 대비"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Sharpness"
+msgstr "텍스트 선명도"
+
+#: apps/preferences/src/undo.rs
 msgid "App and File Icons"
 msgstr "앱 및 파일 아이콘"
 
@@ -6639,6 +6684,10 @@ msgstr "글쓰기 도구를 선택할 때만 텍스트가 전송됩니다"
 msgid "Allowed to receive text"
 msgstr "텍스트 수신 허용됨"
 
+#~ msgctxt "search"
+#~ msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+#~ msgstr "디스플레이 화면 색상 심도 16 256 수천 수백만 회색조 흑백 단색 팔레트 레트로"
+
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "방향 패드나 왼쪽 스틱으로 제어 항목 사이를 이동하고 오른쪽 스틱으로 스크롤합니다"
 
@@ -6663,9 +6712,6 @@ msgstr "텍스트 수신 허용됨"
 
 #~ msgid "Model"
 #~ msgstr "모델"
-
-#~ msgid "Sample"
-#~ msgstr "예시"
 
 #~ msgid "Image"
 #~ msgstr "이미지"

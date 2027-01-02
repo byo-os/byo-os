@@ -326,11 +326,16 @@ impl FontStore {
     /// The nearest size at which the pixels of a font are whole ones on a display, or `None` if it
     /// isn't made of pixels, or all of those are too different.
     pub fn pixel_size(&self, family: &str, size: f32, density: f32) -> Option<f32> {
-        let unit = self.families.get(family)?.pixel_size?;
-        let new = (size * density / unit).round().max(1.0) * unit / density;
+        let new = self.whole_size(family, size, density)?;
         // Small headings are only bold, as they were with such fonts, instead of in another one.
         let is_heading = new < size && size <= new * 1.4;
         (is_heading || (new - size).abs() <= size * 0.15).then_some(new)
+    }
+
+    /// The same for a font that someone has asked for, which is better in another size than blurred.
+    pub fn whole_size(&self, family: &str, size: f32, density: f32) -> Option<f32> {
+        let unit = self.families.get(family)?.pixel_size?;
+        Some((size * density / unit).round().max(1.0) * unit / density)
     }
 
     /// The language that a text is in, as far as that says what its characters look like: what its `lang` says, or what its

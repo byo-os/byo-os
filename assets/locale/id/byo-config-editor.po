@@ -556,8 +556,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Dengan “system”, penunjuk dari tema sistem digunakan."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Dengan “off”, huruf dibentuk dari piksel utuh. Dengan “subpixel”, huruf menggunakan garis merah, hijau, dan biru pada LCD, jika tidak ada yang digambar dengan GPU. Angka, seperti “18”, adalah ukuran dalam piksel yang menjadi batas mulai huruf diperhalus."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Dengan “off”, huruf dibentuk dari piksel utuh. Dengan “subpixel”, huruf menggunakan garis merah, hijau, dan biru pada LCD, dan dengan “subpixel-bgr”, garis pada LCD yang garis birunya berada di urutan pertama. Angka, seperti “18”, adalah ukuran dalam piksel yang menjadi batas mulai huruf diperhalus."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Seberapa kuat tepi teks yang dihaluskan, dari 0 hingga 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "Seberapa tajam teks yang menggunakan garis LCD, dari 0 hingga 1. Makin besar nilainya, makin mudah tepi berwarnanya terlihat."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2542,6 +2550,9 @@ msgstr "“{text}” bukan angka"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} kunci"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Dengan “off”, huruf dibentuk dari piksel utuh. Dengan “subpixel”, huruf menggunakan garis merah, hijau, dan biru pada LCD, jika tidak ada yang digambar dengan GPU. Angka, seperti “18”, adalah ukuran dalam piksel yang menjadi batas mulai huruf diperhalus."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "Kapan papan ketik di layar muncul. “auto” berarti di telepon, dan di perangkat lain jika Anda menyentuh bidang teks."

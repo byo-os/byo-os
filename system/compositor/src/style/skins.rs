@@ -648,23 +648,26 @@ const WIDGETS: &[(&str, &str)] = &[
     ("menu-item", "rounded-concentric-item"),
     (
         "menu-item-active",
-        "bg-highlight bubble dark:bubble-250 film-80",
+        // Letters on dots are hard to read, so it is reversed in black and white.
+        "bg-highlight bubble dark:bubble-250 film-80 no-grays:bg-fg no-grays:bubble-0 \
+         no-grays:inside-fg-surface",
     ),
     ("menu-item-plain", "bubble-0"),
     ("menu-item-label", "text-fg"),
     ("menu-item-label-danger", "text-danger"),
     ("menu-item-label-disabled", "text-fg-faint"),
-    ("menu-item-label-active", ""),
+    ("menu-item-label-active", "no-grays:text-surface"),
     ("menu-item-keys", "text-fg-muted"),
     ("menu-item-keys-disabled", "text-fg-faint"),
-    ("menu-item-keys-active", ""),
+    ("menu-item-keys-active", "no-grays:text-surface"),
     (
         "menu-arrow",
         "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]",
     ),
     (
         "menu-arrow-active",
-        "bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,on-accent_1.5%,on-accent_25.5%,transparent_27%_100%)]",
+        "bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,on-accent_1.5%,on-accent_25.5%,transparent_27%_100%)] \
+         no-grays:bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,surface_1.5%,surface_25.5%,transparent_27%_100%)]",
     ),
     ("menu-arrow-disabled", "opacity-50"),
     ("menu-separator", "h-px mx-item my-menu bg-line"),
@@ -1028,12 +1031,13 @@ mod tests {
     use crate::props::view::ViewFields;
     use crate::style::tailwind::{apply_classes, apply_text_classes};
 
-    const VARIANTS: [&str; 6] = [
+    const VARIANTS: [&str; 7] = [
         "light",
         "dark",
         "multicolor",
         "contrast-more",
         "few-colors",
+        "no-grays",
         "rtl",
     ];
 

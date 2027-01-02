@@ -560,8 +560,16 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "Med ”system” används pekarna från systemets tema."
 
 #: apps/config-editor/src/known.rs
-msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
-msgstr "Med ”off” består bokstäver av hela pixlar. Med ”subpixel” används de röda, gröna och blå strecken på en LCD-skärm, om inget ritas med en GPU. Ett tal, till exempel ”18”, är storleken i pixlar från vilken de blir utjämnade."
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, and with “subpixel-bgr”, those of one whose blue strip is the first. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr "Med ”off” består bokstäver av hela pixlar. Med ”subpixel” används de röda, gröna och blå strecken på en LCD-skärm, och med ”subpixel-bgr” de på en skärm vars blå streck är det första. Ett tal, till exempel ”18”, är storleken i pixlar från vilken de blir utjämnade."
+
+#: apps/config-editor/src/known.rs
+msgid "How strong the edges of smooth text are, from 0 to 2."
+msgstr "Hur kraftiga kanterna på utjämnad text är, från 0 till 2."
+
+#: apps/config-editor/src/known.rs
+msgid "How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see."
+msgstr "Hur skarp text som använder strecken på en LCD-skärm är, från 0 till 1. Ju högre värde, desto lättare är det att se dess färgade kanter."
 
 #: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
@@ -2548,6 +2556,9 @@ msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} nyckel"
 msgstr[1] "{count} nycklar"
+
+#~ msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+#~ msgstr "Med ”off” består bokstäver av hela pixlar. Med ”subpixel” används de röda, gröna och blå strecken på en LCD-skärm, om inget ritas med en GPU. Ett tal, till exempel ”18”, är storleken i pixlar från vilken de blir utjämnade."
 
 #~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
 #~ msgstr "När skärmtangentbordet visas. ”auto” är på telefoner, och annars om du rör vid ett textfält."
