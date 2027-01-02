@@ -2111,7 +2111,6 @@ msgstr "保存先"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "クリップボード"
 
@@ -2208,7 +2207,6 @@ msgid "Lock before sleep"
 msgstr "スリープの前にロック"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "パスワード"
 
@@ -2613,7 +2611,6 @@ msgid "recordings videos screen capture"
 msgstr "収録 録画 ビデオ 画面 取り込み キャプチャ スクショ"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "作文ツール"
@@ -4230,129 +4227,6 @@ msgstr[0] "{count}時間前に使用"
 msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "{count}日前に使用"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "画面収録"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "ほかのアプリの操作"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "コードの読み取り"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "連絡先"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "メール"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "メッセージ"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "リマインダー"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "カレンダー"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "グローバルキーボードショートカット"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "近くのネットワークとデバイス"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "ウィジェットが表示されているとき"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "すべてのファイル"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "インターネットとローカルネットワーク"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "ほかのアプリを含め、画面上のすべてを見ることができます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "本人のように、ほかのアプリで入力やクリックができます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "カメラをオンにしてQRコードを読み取れます。取得できるのはコードのテキストだけで、画像は取得できません。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "アドレス帳のすべての連絡先を読み取り、変更できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "すべてのメールを読み取り、本人の名前でメールを送信できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "すべてのメッセージを読み取り、本人の名前でメッセージを送信できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "すべてのリマインダーを読み取り、変更できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "すべてのイベントを読み取り、変更できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "「設定」で選択したプロバイダーにテキストの書き直し、翻訳、要約を依頼できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "ロックが解除されている間、すべてのパスワードを読み取れます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "ほかのアプリの使用中に通知を表示できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "ほかのアプリの使用中に特定のキーに反応できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "コピーした内容を、ペーストしなくても読み取れます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "それらの名前がわかります。名前から位置が特定されることがあります。"
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "表示されるとすぐにウィジェットを更新できます。ウィジェットを見たタイミングがアプリに伝わります。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "ホームフォルダーとほかのディスクにあるすべてのものを読み取り、変更できます。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "アクセスできるデータをネットワーク経由で送信できます。"
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6638,6 +6512,96 @@ msgstr "テキストは作文ツールを選択したときだけ送信されま
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "テキストの送信を許可済み"
+
+#~ msgid "Screen recording"
+#~ msgstr "画面収録"
+
+#~ msgid "Control other apps"
+#~ msgstr "ほかのアプリの操作"
+
+#~ msgid "Scanning codes"
+#~ msgstr "コードの読み取り"
+
+#~ msgid "Contacts"
+#~ msgstr "連絡先"
+
+#~ msgid "Mail"
+#~ msgstr "メール"
+
+#~ msgid "Messages"
+#~ msgstr "メッセージ"
+
+#~ msgid "Reminders"
+#~ msgstr "リマインダー"
+
+#~ msgid "Calendars"
+#~ msgstr "カレンダー"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "グローバルキーボードショートカット"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "近くのネットワークとデバイス"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "ウィジェットが表示されているとき"
+
+#~ msgid "All files"
+#~ msgstr "すべてのファイル"
+
+#~ msgid "Internet and local network"
+#~ msgstr "インターネットとローカルネットワーク"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "ほかのアプリを含め、画面上のすべてを見ることができます。"
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "本人のように、ほかのアプリで入力やクリックができます。"
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "カメラをオンにしてQRコードを読み取れます。取得できるのはコードのテキストだけで、画像は取得できません。"
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "アドレス帳のすべての連絡先を読み取り、変更できます。"
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "すべてのメールを読み取り、本人の名前でメールを送信できます。"
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "すべてのメッセージを読み取り、本人の名前でメッセージを送信できます。"
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "すべてのリマインダーを読み取り、変更できます。"
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "すべてのイベントを読み取り、変更できます。"
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "「設定」で選択したプロバイダーにテキストの書き直し、翻訳、要約を依頼できます。"
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "ロックが解除されている間、すべてのパスワードを読み取れます。"
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "ほかのアプリの使用中に通知を表示できます。"
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "ほかのアプリの使用中に特定のキーに反応できます。"
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "コピーした内容を、ペーストしなくても読み取れます。"
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "それらの名前がわかります。名前から位置が特定されることがあります。"
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "表示されるとすぐにウィジェットを更新できます。ウィジェットを見たタイミングがアプリに伝わります。"
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "ホームフォルダーとほかのディスクにあるすべてのものを読み取り、変更できます。"
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "アクセスできるデータをネットワーク経由で送信できます。"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "方向パッドまたは左スティックでコントロール間を移動し、右スティックでスクロールします"

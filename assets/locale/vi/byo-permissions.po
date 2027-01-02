@@ -90,74 +90,6 @@ msgid "process {number}, which belongs to someone else or has ended"
 msgstr "tiến trình {number}, thuộc về người khác hoặc đã kết thúc"
 
 #: services/permissions/src/words.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "Ứng dụng này có thể thấy mọi thứ trên màn hình của bạn, kể cả các ứng dụng khác."
-
-#: services/permissions/src/words.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "Ứng dụng này có thể gõ và bấm trong các ứng dụng khác như thể đó là bạn."
-
-#: services/permissions/src/words.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "Ứng dụng này có thể bật camera để đọc mã QR. Ứng dụng nhận được nội dung của mã nhưng không nhận được hình ảnh."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change everyone in your address books."
-msgstr "Ứng dụng này có thể đọc và thay đổi mọi người trong sổ địa chỉ của bạn."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "Ứng dụng này có thể đọc toàn bộ thư của bạn và gửi thư dưới tên bạn."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "Ứng dụng này có thể đọc toàn bộ tin nhắn của bạn và gửi tin nhắn dưới tên bạn."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change all of your reminders."
-msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ lời nhắc của bạn."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change all of your events."
-msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ sự kiện của bạn."
-
-#: services/permissions/src/words.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "Ứng dụng này có thể yêu cầu nhà cung cấp bạn đã chọn trong Cài đặt viết lại, dịch và tóm tắt văn bản."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "Ứng dụng này có thể đọc toàn bộ mật khẩu của bạn khi chúng được mở khóa."
-
-#: services/permissions/src/words.rs
-msgid "It can show notifications while you use other apps."
-msgstr "Ứng dụng này có thể hiển thị thông báo trong khi bạn dùng các ứng dụng khác."
-
-#: services/permissions/src/words.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "Ứng dụng này có thể phản hồi một số phím trong khi bạn dùng các ứng dụng khác."
-
-#: services/permissions/src/words.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "Ứng dụng này có thể đọc nội dung bạn đã sao chép, ngay cả khi bạn không dán."
-
-#: services/permissions/src/words.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "Ứng dụng này có thể thấy tên của chúng, điều này có thể tiết lộ vị trí của bạn."
-
-#: services/permissions/src/words.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "Widget của ứng dụng có thể cập nhật ngay khi bạn nhìn thấy. Ứng dụng sẽ biết khi nào bạn xem chúng."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "Ứng dụng này có thể đọc và thay đổi mọi thứ trong thư mục chính của bạn và trên các đĩa khác."
-
-#: services/permissions/src/words.rs
-msgid "It can send any data it has access to over the network."
-msgstr "Ứng dụng này có thể gửi qua mạng mọi dữ liệu mà ứng dụng có quyền truy cập."
-
-#: services/permissions/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
 msgstr "Cho phép mọi thứ, kể cả gõ trong các ứng dụng khác và xem màn hình của bạn."
 
@@ -257,3 +189,54 @@ msgstr "Cho phép “{name}” tìm mạng và thiết bị ở gần?"
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to know when you look at its widgets?"
 msgstr "Cho phép “{name}” biết khi nào bạn xem widget của ứng dụng?"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "Ứng dụng này có thể thấy mọi thứ trên màn hình của bạn, kể cả các ứng dụng khác."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "Ứng dụng này có thể gõ và bấm trong các ứng dụng khác như thể đó là bạn."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "Ứng dụng này có thể bật camera để đọc mã QR. Ứng dụng nhận được nội dung của mã nhưng không nhận được hình ảnh."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "Ứng dụng này có thể đọc và thay đổi mọi người trong sổ địa chỉ của bạn."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "Ứng dụng này có thể đọc toàn bộ thư của bạn và gửi thư dưới tên bạn."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "Ứng dụng này có thể đọc toàn bộ tin nhắn của bạn và gửi tin nhắn dưới tên bạn."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ lời nhắc của bạn."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "Ứng dụng này có thể đọc và thay đổi toàn bộ sự kiện của bạn."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "Ứng dụng này có thể yêu cầu nhà cung cấp bạn đã chọn trong Cài đặt viết lại, dịch và tóm tắt văn bản."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "Ứng dụng này có thể đọc toàn bộ mật khẩu của bạn khi chúng được mở khóa."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "Ứng dụng này có thể hiển thị thông báo trong khi bạn dùng các ứng dụng khác."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "Ứng dụng này có thể phản hồi một số phím trong khi bạn dùng các ứng dụng khác."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "Ứng dụng này có thể đọc nội dung bạn đã sao chép, ngay cả khi bạn không dán."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "Ứng dụng này có thể thấy tên của chúng, điều này có thể tiết lộ vị trí của bạn."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "Widget của ứng dụng có thể cập nhật ngay khi bạn nhìn thấy. Ứng dụng sẽ biết khi nào bạn xem chúng."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "Ứng dụng này có thể đọc và thay đổi mọi thứ trong thư mục chính của bạn và trên các đĩa khác."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "Ứng dụng này có thể gửi qua mạng mọi dữ liệu mà ứng dụng có quyền truy cập."
