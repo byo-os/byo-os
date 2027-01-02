@@ -14,6 +14,10 @@ msgstr "추천 단어 없음"
 msgid "Learn Spelling"
 msgstr "맞춤법 학습"
 
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "더 보기"
+
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"

@@ -11,6 +11,7 @@
 //! What is on a screen can be turned inside of it, see [`turn`].
 
 mod edge;
+mod follow;
 pub mod guests;
 pub mod magnet;
 mod monitors;
@@ -317,6 +318,19 @@ impl Screens {
             && self.all.iter().find(is_in).is_some_and(Screen::is_phone)
     }
 
+    /// The same for a point of the plane. A `virtual-screen` only stands for a phone, too, as whoever looks at it has a computer.
+    pub fn is_simulated_at(&self, point: Vec2, windows: &Query<&Window>) -> bool {
+        let Some(screen) = self.at(point).filter(|s| s.is_phone()) else {
+            return false;
+        };
+        match screen.source {
+            Source::Window(window, _) => windows
+                .get(window)
+                .is_ok_and(|w| self.is_simulated_phone(window, w)),
+            Source::Virtual(_) => true,
+        }
+    }
+
     /// Whether a mouse has to stay away from phones: there is something else for it.
     fn is_mouse_apart(&self) -> bool {
         self.is_apart() && !self.all.iter().all(Screen::is_phone)
@@ -529,9 +543,20 @@ pub fn build(app: &mut App) {
         )
         .add_systems(
             PostUpdate,
-            plane::unshift
+            (follow::unfollow, plane::unshift)
+                .chain()
                 .after(UiSystems::Content)
                 .before(UiSystems::Layout),
+        )
+        .init_resource::<follow::Followed>()
+        .add_systems(
+            PostUpdate,
+            follow::follow
+                // It knows then where the letters are, and what one sees of them.
+                .after(bevy::ui::widget::text_system)
+                .after(bevy::ui::update::update_clipping_system)
+                .before(plane::clip_apart)
+                .in_set(UiSystems::PostLayout),
         )
         .add_systems(
             PostUpdate,

@@ -14,6 +14,10 @@ msgstr "候補が見つかりません"
 msgid "Learn Spelling"
 msgstr "スペルを学習"
 
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "その他"
+
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"

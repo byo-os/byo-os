@@ -14,6 +14,10 @@ msgstr "未找到拼写建议"
 msgid "Learn Spelling"
 msgstr "学习拼写"
 
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "更多"
+
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"

@@ -258,7 +258,7 @@ fn picture(size: UVec2, format: TextureFormat) -> Image {
 type On<'a> = (Option<&'a ViewProps>, bool);
 
 /// Which pixels something at the top level is laid out in
-fn space(screens: &Screens, plane: &Plane, node: Option<&ByoNode>, on: On) -> Rect {
+pub(super) fn space(screens: &Screens, plane: &Plane, node: Option<&ByoNode>, on: On) -> Rect {
     if on.1 {
         return plane.rect();
     }

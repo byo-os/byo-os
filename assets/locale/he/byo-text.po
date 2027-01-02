@@ -14,6 +14,10 @@ msgstr "לא נמצאו הצעות"
 msgid "Learn Spelling"
 msgstr "לימוד האיות"
 
+#: services/text/src/touch.rs
+msgid "More"
+msgstr "עוד"
+
 #. These are the modes of the editor Vim.
 #: services/text/src/vim.rs
 msgctxt "vim"

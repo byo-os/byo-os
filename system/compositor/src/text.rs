@@ -24,6 +24,7 @@ use crate::io::StdoutEmitter;
 use crate::props::text::TextProps;
 use crate::props::types::{ByoColor, ByoRect};
 use crate::props::view::ViewFields;
+use crate::render::group::aabb;
 use crate::style::tailwind;
 use crate::tree::ByoNode;
 
@@ -862,9 +863,10 @@ fn answer_requests(
             TextRequest::Hit { seq, point, .. } => {
                 let found = hit(&all, &texts, *point);
                 emitter.frame(|em| match found {
-                    Some((id, (index, is_upstream))) => byo::byo_write!(em,
+                    Some((id, (index, is_upstream), places)) => byo::byo_write!(em,
                         .text-hit {*seq} target={id} index={index.to_string()}
                             if is_upstream { upstream }
+                            caret={places[0].as_str()} text={places[1].as_str()}
                     ),
                     None => byo::byo_write!(em, .text-hit {*seq} error="not-found"),
                 });
@@ -915,10 +917,16 @@ fn answer_requests(
 
 /// The text that is closest to a point, and the number of characters before it. Clicks next to a
 /// line or behind its end count, too.
-fn hit<'a>(all: &[Entity], texts: &'a Query<Laid>, point: Vec2) -> Option<(&'a str, Caret)> {
-    let mut closest: Option<(f32, &str, Caret)> = None;
+///
+/// It also says where that caret and the text are in the window, each as `x y width height`.
+fn hit<'a>(
+    all: &[Entity],
+    texts: &'a Query<Laid>,
+    point: Vec2,
+) -> Option<(&'a str, Caret, [String; 2])> {
+    let mut closest: Option<(f32, LaidItem, Caret)> = None;
     for text in all.iter().filter_map(|e| texts.get(*e).ok()) {
-        let (object, _, block, node, transform) = text;
+        let (_, _, block, node, transform) = text;
         let point = point / node.inverse_scale_factor;
         let point = transform.inverse().transform_point2(point);
         let half = node.size() / 2.0;
@@ -942,10 +950,21 @@ fn hit<'a>(all: &[Entity], texts: &'a Query<Laid>, point: Vec2) -> Option<(&'a s
             true => line_at(block, point),
             false => (line.min(layout.len().saturating_sub(1)), point.x),
         };
-        let id = object.id.as_deref()?;
-        closest = Some((distance, id, index_in_line(&text, line, along)));
+        let caret = index_in_line(&text, line, along);
+        closest = Some((distance, text, caret));
     }
-    closest.map(|(_, id, index)| (id, index))
+    let (_, text, caret) = closest?;
+    let (object, _, block, node, transform) = text;
+    let places = [
+        caret_in_window(content(&text), block, node, transform, caret),
+        aabb(transform, node.size() / 2.0),
+    ];
+    let places = places.map(|rect| {
+        let (at, size) = (rect.min, rect.size());
+        let all = [at.x, at.y, size.x, size.y].map(|v| v * node.inverse_scale_factor);
+        all.map(|v| format!("{v:.1}")).join(" ")
+    });
+    Some((object.id.as_deref()?, caret, places))
 }
 
 /// Returns the text, the character in it, where that should be in the next line, and whether one
