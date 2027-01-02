@@ -11,6 +11,7 @@ use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
+use bevy::camera::RenderTarget;
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
 use bevy::ui::{CalculatedClip, ComputedStackIndex, UiGlobalTransform};
@@ -102,7 +103,7 @@ pub fn take_alone(
     mut requests: ResMut<AloneRequests>,
     ids: Res<IdMap>,
     nodes: Query<AloneNode>,
-    origins: Query<&GroupOrigin>,
+    cameras: Query<(&GroupOrigin, &RenderTarget)>,
     display: Res<Scale>,
     secrets: Secrets,
     drawn: Res<Drawn>,
@@ -151,7 +152,10 @@ pub fn take_alone(
         (Step::HasTexture(since), Some(_)) if drawn.last <= since => return,
         (Step::HasTexture(_), Some(group)) => group,
     };
-    let origin = origins.get(group.camera).map_or(Vec2::ZERO, |o| o.0);
+    let Ok((origin, target)) = cameras.get(group.camera) else {
+        request.step = Step::New;
+        return;
+    };
     let radius = node.border_radius;
     let frame = Frame {
         node: aabb(transform, node.size() / 2.0),
@@ -175,9 +179,10 @@ pub fn take_alone(
         alone: Some(frame),
         spot: None,
     };
-    let parts = Parts::new(vec![part], None, origin, display.drawn);
+    let parts = Parts::new(vec![part], None, origin.0, display.drawn);
     commands
-        .spawn((Screenshot::image(group.image.clone()), parts))
+        // That of the camera, as Bevy only takes a picture of what has the same handle and scale. Otherwise, it is empty.
+        .spawn((Screenshot(target.clone()), parts))
         .observe(crate::screenshot::answer);
     // It has its texture until the next frame.
     commands.entity(entity).remove::<Alone>();

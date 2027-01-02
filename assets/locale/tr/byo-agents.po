@@ -294,10 +294,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "Aracının başka uygulamaları kullanmasına izin verilmiyor."
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "Aracı işini bitirene kadar"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "Aracının yaptığı değişiklikler"
 
@@ -514,10 +510,6 @@ msgid "Stopping {name}…"
 msgstr "{name} durduruluyor…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} yanıtınızı bekliyor"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} çalışıyor…"
 
@@ -651,20 +643,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "{name} aracısının ekrana çizim yapmasına izin verilsin mi?"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "Aracı bu uygulamanın tüm pencerelerini görür, bunlarda tıklayabilir ve yazabilir. Orada bir şeyi göndermek, silmek veya çalıştırmak gibi sizin yapabildiğiniz her şeyi yapabilir."
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "Oturum bitene kadar orada bir şeyi göndermek veya silmek gibi sizin yapabildiğiniz her şeyi yapabilir."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "Aracı bu uygulamanın tüm pencerelerini ve içlerindeki her şeyi görür."
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "Oturum bitene kadar bu uygulamanın pencerelerindeki her şeyi görür."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "Aracı ekranınızdaki her şeyi görür, her yerde tıklayabilir ve yazabilir. Yalnızca parola içeren uygulamalara ve bunun gibi sorulara erişemez."
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "Oturum bitene kadar her yerde tıklayabilir ve yazabilir, pencereleri düzenleyebilir ve uygulamaları açabilir. Yalnızca parola içeren uygulamalara ve bunun gibi sorulara erişemez."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "Aracı, parola içeren uygulamalar ve bunun gibi sorular dışında ekranınızdaki her şeyi görür."
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "Oturum bitene kadar, parola içeren uygulamalar ve bunun gibi sorular dışında ekranınızdaki her şeyi görür."
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -681,10 +673,6 @@ msgstr "Aracı tüm pencerelerin üzerinde oklar, metin ve şekiller gösterebil
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "Aracının belirttiği neden"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "Komut"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -711,10 +699,6 @@ msgstr "Değişken"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "Uygulama kimliği"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "Değiştir"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -753,14 +737,9 @@ msgstr "Tarayıcıda Aç"
 msgid "Don’t Open"
 msgstr "Açma"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "Bu Kez İzin Ver"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "Bu Oturumda İzin Ver"
+msgid "Allow Whole Desktop"
+msgstr "Tüm Masaüstüne İzin Ver"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -780,6 +759,36 @@ msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count} tane daha"
 msgstr[1] "{count} tane daha"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "Aracı işini bitirene kadar"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} yanıtınızı bekliyor"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "Aracı bu uygulamanın tüm pencerelerini görür, bunlarda tıklayabilir ve yazabilir. Orada bir şeyi göndermek, silmek veya çalıştırmak gibi sizin yapabildiğiniz her şeyi yapabilir."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "Aracı bu uygulamanın tüm pencerelerini ve içlerindeki her şeyi görür."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "Aracı ekranınızdaki her şeyi görür, her yerde tıklayabilir ve yazabilir. Yalnızca parola içeren uygulamalara ve bunun gibi sorulara erişemez."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "Aracı, parola içeren uygulamalar ve bunun gibi sorular dışında ekranınızdaki her şeyi görür."
+
+#~ msgid "Command"
+#~ msgstr "Komut"
+
+#~ msgid "Change"
+#~ msgstr "Değiştir"
+
+#~ msgid "Allow This Time"
+#~ msgstr "Bu Kez İzin Ver"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "Bu Oturumda İzin Ver"
 
 #~ msgid "Queue"
 #~ msgstr "Sıra"

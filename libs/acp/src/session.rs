@@ -90,6 +90,10 @@ impl Tool {
         if let Some(name) = text("name") {
             self.name = name;
         }
+        // Claude Code says it there.
+        if let Some(name) = value["_meta"]["claudeCode"]["toolName"].as_str() {
+            self.name = name.to_owned();
+        }
         if let Some(kind) = text("kind") {
             self.kind = kind;
         }
@@ -142,8 +146,19 @@ impl Tool {
             .any(|p| matches!(p, Piece::Terminal(t) if t == id))
     }
 
+    /// The server and the name of a tool of one, as many agents write it: `mcp__server__some_tool`
+    pub fn of_server(&self) -> Option<(&str, &str)> {
+        let name = [&self.name, &self.title].into_iter();
+        let mut rest = name.filter_map(|n| n.trim().strip_prefix("mcp__"));
+        rest.next()?.split_once("__")
+    }
+
     /// There is something in it that one wants to see at once.
     pub fn is_interesting(&self) -> bool {
+        // An agent that uses the computer looks at it all the time, and people see it anyway.
+        if self.of_server().is_some_and(|(s, _)| s == "byo-computer") {
+            return false;
+        }
         let is_it = |p: &Piece| {
             matches!(
                 p,

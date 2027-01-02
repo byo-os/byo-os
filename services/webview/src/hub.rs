@@ -15,6 +15,7 @@ use byo_kit::component::{Component, list};
 use byo_kit::programs;
 use byo_kit::tr;
 
+use crate::contents;
 use crate::extension::Extension;
 use crate::platform;
 use crate::record;
@@ -31,7 +32,11 @@ const PATIENCE: Duration = Duration::from_secs(8);
 /// All messages, as the engine writes them on this system
 pub fn schema() -> Schema {
     // What comes later replaces what was there.
-    Schema::parse(&format!("{SCHEMA}\n{}\n", platform::SCHEMA))
+    Schema::parse(&format!(
+        "{SCHEMA}\n{}\n{}\n",
+        contents::SCHEMA,
+        platform::SCHEMA
+    ))
 }
 
 /// Where the hub is, if it has the right version

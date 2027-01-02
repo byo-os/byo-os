@@ -294,10 +294,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "عامل اجازهٔ استفاده از برنامه‌های دیگر را ندارد."
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "تا پایان کار عامل"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "تغییرات عامل"
 
@@ -514,10 +510,6 @@ msgid "Stopping {name}…"
 msgstr "در حال توقف {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} در انتظار پاسخ شماست"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} در حال کار است…"
 
@@ -651,20 +643,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "به {name} اجازهٔ ترسیم روی صفحه‌نمایش داده شود؟"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "عامل همهٔ پنجره‌های این برنامه را می‌بیند و می‌تواند در آن‌ها کلیک و تایپ کند. هر کاری که شما آنجا می‌توانید انجام دهید، مانند فرستادن، حذف یا اجرای چیزی، از او هم برمی‌آید."
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "تا پایان نشست، هر کاری که شما آنجا می‌توانید انجام دهید، مانند فرستادن یا حذف چیزی، از او هم برمی‌آید."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "عامل همهٔ پنجره‌های این برنامه و هرچه در آن‌هاست را می‌بیند."
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "تا پایان نشست، هرچه در پنجره‌های این برنامه است را می‌بیند."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "عامل همه‌چیز را روی صفحه‌نمایش شما می‌بیند و می‌تواند همه‌جا کلیک و تایپ کند. فقط برنامه‌های دارای گذرواژه و پرسش‌هایی مانند این از دسترس او خارج‌اند."
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "تا پایان نشست، می‌تواند همه‌جا کلیک و تایپ کند، پنجره‌ها را بچیند و برنامه‌ها را باز کند. فقط برنامه‌های دارای گذرواژه و پرسش‌هایی مانند این از دسترس او خارج‌اند."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "عامل همه‌چیز را روی صفحه‌نمایش شما می‌بیند، به‌جز برنامه‌های دارای گذرواژه و پرسش‌هایی مانند این."
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "تا پایان نشست، همه‌چیز را روی صفحه‌نمایش شما می‌بیند، به‌جز برنامه‌های دارای گذرواژه و پرسش‌هایی مانند این."
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -681,10 +673,6 @@ msgstr "عامل می‌تواند پیکان، متن و شکل روی همهٔ
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "دلیلی که عامل آورده است"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "فرمان"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -711,10 +699,6 @@ msgstr "متغیر"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "شناسهٔ برنامه"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "تغییر"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -753,14 +737,9 @@ msgstr "باز کردن در مرورگر"
 msgid "Don’t Open"
 msgstr "باز نشود"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "اجازه برای این بار"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "اجازه برای این نشست"
+msgid "Allow Whole Desktop"
+msgstr "اجازهٔ کل میزکار"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -780,6 +759,36 @@ msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count} مورد دیگر"
 msgstr[1] "{count} مورد دیگر"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "تا پایان کار عامل"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} در انتظار پاسخ شماست"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "عامل همهٔ پنجره‌های این برنامه را می‌بیند و می‌تواند در آن‌ها کلیک و تایپ کند. هر کاری که شما آنجا می‌توانید انجام دهید، مانند فرستادن، حذف یا اجرای چیزی، از او هم برمی‌آید."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "عامل همهٔ پنجره‌های این برنامه و هرچه در آن‌هاست را می‌بیند."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "عامل همه‌چیز را روی صفحه‌نمایش شما می‌بیند و می‌تواند همه‌جا کلیک و تایپ کند. فقط برنامه‌های دارای گذرواژه و پرسش‌هایی مانند این از دسترس او خارج‌اند."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "عامل همه‌چیز را روی صفحه‌نمایش شما می‌بیند، به‌جز برنامه‌های دارای گذرواژه و پرسش‌هایی مانند این."
+
+#~ msgid "Command"
+#~ msgstr "فرمان"
+
+#~ msgid "Change"
+#~ msgstr "تغییر"
+
+#~ msgid "Allow This Time"
+#~ msgstr "اجازه برای این بار"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "اجازه برای این نشست"
 
 #~ msgid "Queue"
 #~ msgstr "افزودن به صف"

@@ -293,10 +293,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "เอเจนต์ไม่ได้รับอนุญาตให้ใช้แอปอื่น"
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "จนกว่าเอเจนต์จะทำเสร็จ"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "การเปลี่ยนแปลงโดยเอเจนต์"
 
@@ -510,10 +506,6 @@ msgid "Stopping {name}…"
 msgstr "กำลังหยุด {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} กำลังรอคำตอบของคุณ"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} กำลังทำงาน…"
 
@@ -647,20 +639,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "อนุญาตให้ {name} วาดบนหน้าจอหรือไม่"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "เอเจนต์เห็นหน้าต่างทั้งหมดของแอปนี้ และสามารถคลิกและพิมพ์ในหน้าต่างเหล่านั้นได้ เอเจนต์ทำได้ทุกอย่างที่คุณทำได้ในแอปนั้น เช่น ส่ง ลบ หรือเรียกใช้บางสิ่ง"
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "จนกว่าเซสชันจะสิ้นสุด เอเจนต์ทำได้ทุกอย่างที่คุณทำได้ในแอปนั้น เช่น ส่งหรือลบบางสิ่ง"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "เอเจนต์เห็นหน้าต่างทั้งหมดของแอปนี้และทุกอย่างที่อยู่ข้างใน"
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "เอเจนต์เห็นทุกอย่างในหน้าต่างของแอปนี้จนกว่าเซสชันจะสิ้นสุด"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "เอเจนต์เห็นทุกอย่างบนหน้าจอของคุณ และสามารถคลิกและพิมพ์ได้ทุกที่ มีเพียงแอปที่มีรหัสผ่านและคำถามแบบนี้เท่านั้นที่เอเจนต์เข้าถึงไม่ได้"
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "จนกว่าเซสชันจะสิ้นสุด เอเจนต์สามารถคลิกและพิมพ์ได้ทุกที่ จัดเรียงหน้าต่าง และเปิดแอปได้ มีเพียงแอปที่มีรหัสผ่านและคำถามแบบนี้เท่านั้นที่เอเจนต์เข้าถึงไม่ได้"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "เอเจนต์เห็นทุกอย่างบนหน้าจอของคุณ ยกเว้นแอปที่มีรหัสผ่านและคำถามแบบนี้"
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "เอเจนต์เห็นทุกอย่างบนหน้าจอของคุณจนกว่าเซสชันจะสิ้นสุด ยกเว้นแอปที่มีรหัสผ่านและคำถามแบบนี้"
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -677,10 +669,6 @@ msgstr "เอเจนต์แสดงลูกศร ข้อความ �
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "เหตุผลที่เอเจนต์ให้ไว้"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "คำสั่ง"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -707,10 +695,6 @@ msgstr "ตัวแปร"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "ID แอป"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "เปลี่ยน"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -749,14 +733,9 @@ msgstr "เปิดในเบราว์เซอร์"
 msgid "Don’t Open"
 msgstr "ไม่เปิด"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "อนุญาตครั้งนี้"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "อนุญาตสำหรับเซสชันนี้"
+msgid "Allow Whole Desktop"
+msgstr "อนุญาตทั้งเดสก์ท็อป"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -775,6 +754,36 @@ msgstr "อนุญาตการเปลี่ยนแปลงทั้ง
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "อีก {count} รายการ"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "จนกว่าเอเจนต์จะทำเสร็จ"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} กำลังรอคำตอบของคุณ"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "เอเจนต์เห็นหน้าต่างทั้งหมดของแอปนี้ และสามารถคลิกและพิมพ์ในหน้าต่างเหล่านั้นได้ เอเจนต์ทำได้ทุกอย่างที่คุณทำได้ในแอปนั้น เช่น ส่ง ลบ หรือเรียกใช้บางสิ่ง"
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "เอเจนต์เห็นหน้าต่างทั้งหมดของแอปนี้และทุกอย่างที่อยู่ข้างใน"
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "เอเจนต์เห็นทุกอย่างบนหน้าจอของคุณ และสามารถคลิกและพิมพ์ได้ทุกที่ มีเพียงแอปที่มีรหัสผ่านและคำถามแบบนี้เท่านั้นที่เอเจนต์เข้าถึงไม่ได้"
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "เอเจนต์เห็นทุกอย่างบนหน้าจอของคุณ ยกเว้นแอปที่มีรหัสผ่านและคำถามแบบนี้"
+
+#~ msgid "Command"
+#~ msgstr "คำสั่ง"
+
+#~ msgid "Change"
+#~ msgstr "เปลี่ยน"
+
+#~ msgid "Allow This Time"
+#~ msgstr "อนุญาตครั้งนี้"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "อนุญาตสำหรับเซสชันนี้"
 
 #~ msgid "Queue"
 #~ msgstr "เข้าคิว"

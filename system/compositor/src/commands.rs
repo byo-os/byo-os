@@ -14,7 +14,9 @@ use crate::buffer::{self, BufferProps};
 use crate::components::*;
 use crate::events::drag::{self, DragProps, DragWatcherProps, Drags, HoldProps};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
-use crate::events::seat::{KEYBOARD, KeyBindingsProps, POINTER, SeatInput, SeatMember, Seats};
+use crate::events::seat::{
+    KEYBOARD, KeyBindingsProps, POINTER, SeatInput, SeatMember, SeatProps, Seats,
+};
 use crate::events::shortcut::ShortcutProps;
 use crate::font::{FontLibraryProps, FontProps};
 use crate::frame::FrameRequests;
@@ -259,6 +261,15 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                         .resource::<StdoutEmitter>()
                         .frame(|em| byo::byo_write!(em, .text-move {*seq} error="invalid")),
                 }
+            }
+
+            byo::Command::Request {
+                kind, seq, targets, ..
+            } if kind.as_str() == "typed" => {
+                let keyboard = targets.first().map(ToString::to_string);
+                let mut seats = world.resource_mut::<Seats>();
+                seats.tell_when_typed(keyboard.unwrap_or_default(), *seq);
+                world.write_message(bevy::window::RequestRedraw);
             }
 
             byo::Command::Request {
@@ -659,6 +670,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
             set_component::<SeatMember>(world, entity, props, replace);
             set_component::<GuestProps>(world, entity, props, replace);
         }
+        "seat" => set_component::<SeatProps>(world, entity, props, replace),
         "drag" => set_component::<DragProps>(world, entity, props, replace),
         "drag-watcher" => set_component::<DragWatcherProps>(world, entity, props, replace),
         "hold" => {
@@ -783,7 +795,8 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             let parts = (SeatMember::default(), GuestProps::default());
             world.spawn((node, parts)).id()
         }
-        "seat" | "clipboard" | "app" => world.spawn(node).id(),
+        "seat" => world.spawn((node, SeatProps::default())).id(),
+        "clipboard" | "app" => world.spawn(node).id(),
         "screen-copy" => world.spawn((node, CopyProps::default())).id(),
         "screen-edge" => world.spawn((node, EdgeProps::default())).id(),
         "screen-inset" => world.spawn((node, InsetProps::default())).id(),

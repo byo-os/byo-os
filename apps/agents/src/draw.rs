@@ -1246,20 +1246,9 @@ fn access_sheet(app: &App) -> Inside {
                 );
             }
             for (i, grant) in chat.grants.iter().enumerate() {
-                let note = if grant.is_short {
-                    tr!("Until the agent is done")
-                } else {
-                    ""
-                };
                 let (button, label) = (format!("revoke-{i}"), tr!("Don’t Allow"));
                 let id = format!("access-grant-{i}");
-                row(
-                    &id,
-                    &grant.access.label(),
-                    note,
-                    Some((&button, label)),
-                    page,
-                );
+                row(&id, &grant.access.label(), "", Some((&button, label)), page);
             }
             if !chat.changes.is_empty() {
                 page.text("access-changes", tr!("Changes by the agent"), head);

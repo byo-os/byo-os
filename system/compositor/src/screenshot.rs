@@ -3,6 +3,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
+use bevy::camera::RenderTarget;
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
@@ -327,7 +328,8 @@ pub fn take(
         });
         let parts = Parts::new(parts, pointer, origin, scale);
         let picture = match &plane {
-            Some(plane) => Screenshot::image(plane.image.clone()),
+            // With its scale, as Bevy only takes a picture of what has exactly the same target
+            Some(plane) => Screenshot(RenderTarget::Image(plane.target())),
             None => Screenshot::primary_window(),
         };
         commands.spawn((picture, parts)).observe(answer);

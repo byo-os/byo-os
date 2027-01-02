@@ -17,10 +17,10 @@ An agent asks before it does something that requires your permission. Read what 
 
 ## Let an agent use your computer
 
-An agent can ask to see an app or to click and type in it, for example to test something that it made. You decide for each app, or for the whole desktop:
+An agent can ask to see an app or to click and type in it, for example to test something that it made. You are asked once for each app:
 
-- **Allow This Time** ends when the agent is done.
-- **Allow for This Session** stays until you take it back.
+- **Allow** is for this app, until the session ends or you take it back.
+- **Allow Whole Desktop** is for all apps, and for arranging windows, opening apps and drawing, so you aren't asked again for those.
 
 An agent can do anything in an app that you can do there. In a terminal, that is almost everything. Agents never see your passwords or questions like this one.
 

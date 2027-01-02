@@ -58,8 +58,6 @@ pub struct Access {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Grant {
     pub access: Access,
-    /// Only until the agent is done with what it does now
-    pub is_short: bool,
 }
 
 /// What is done with a window
@@ -113,13 +111,20 @@ impl Access {
     pub fn covers(&self, other: &Self) -> bool {
         let is_in = match (&self.scope, &other.scope) {
             (Scope::App { id, .. }, Scope::App { id: other, .. }) => id == other,
-            // Who sees everything sees which windows there are. Changing that is another thing.
             (Scope::Desktop, Scope::App { .. }) => true,
-            (Scope::Desktop, Scope::Windows) => other.level == Level::See,
+            // Who sees everything sees which windows there are, and who can click anywhere can also do these with the
+            // mouse. Settings are another thing.
+            (Scope::Desktop, Scope::Windows | Scope::Opening | Scope::Drawing) => true,
             (Scope::Domain(_), Scope::Settings) => false,
             (own, other) => own == other,
         };
         is_in && self.level >= other.level
+    }
+
+    /// What someone can allow instead, so that they aren't asked for each app
+    pub fn wider(&self) -> Option<Self> {
+        let is_app = matches!(self.scope, Scope::App { .. });
+        is_app.then(|| Self::new(Scope::Desktop, self.level))
     }
 
     /// Such as “Use Notes”
@@ -274,6 +279,18 @@ impl Engine {
             chat.token = token;
         }
         all
+    }
+
+    /// Whether a tool of an agent is one of ours, which ask people by themselves for all that matters. `name` has to be
+    /// from the program of the agent, never from its model.
+    pub(crate) fn is_own_tool(&self, key: u64, name: &str) -> bool {
+        let has_ours = self.chats.get(&key).is_some_and(|c| !c.token.is_empty());
+        let server = name.strip_prefix("mcp__").and_then(|n| n.split_once("__"));
+        let names = self.servers.as_ref().map(|s| &s.names);
+        has_ours
+            && server
+                .zip(names)
+                .is_some_and(|((server, _), names)| names.contains(&server))
     }
 
     /// The session that has a secret
@@ -453,16 +470,14 @@ mod tests {
         assert!(!app("a", Control).covers(&app("b", See)));
         assert!(!app("a", Control).covers(&desktop(See)));
         assert!(desktop(See).covers(&app("a", See)) && !desktop(See).covers(&app("a", Control)));
-        // Arranging windows and changing settings is never a part of something else.
-        assert!(
-            desktop(Control).covers(&windows(See)) && !desktop(Control).covers(&windows(Control))
-        );
-        for scope in [
-            Scope::Settings,
-            Scope::Domain("dock".into()),
-            Scope::Drawing,
-            Scope::Opening,
-        ] {
+        // Who can click anywhere can arrange windows with that, too.
+        assert!(desktop(See).covers(&windows(See)) && !desktop(See).covers(&windows(Control)));
+        for scope in [Scope::Windows, Scope::Drawing, Scope::Opening] {
+            assert!(desktop(Control).covers(&Access::new(scope.clone(), Control)));
+            assert!(!app("a", Control).covers(&Access::new(scope, See)));
+        }
+        // Settings are never a part of something else.
+        for scope in [Scope::Settings, Scope::Domain("dock".into())] {
             assert!(!desktop(Control).covers(&Access::new(scope, See)));
         }
         let domain = |name: &str| Access::new(Scope::Domain(name.into()), Control);

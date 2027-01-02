@@ -298,10 +298,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "لا يُسمح للوكيل باستخدام تطبيقات أخرى."
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "حتى ينتهي الوكيل"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "التغييرات التي أجراها الوكيل"
 
@@ -530,10 +526,6 @@ msgid "Stopping {name}…"
 msgstr "جارٍ إيقاف {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "ينتظر {name} إجابتك"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} يعمل…"
 
@@ -667,20 +659,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "هل تريد السماح لـ {name} بالرسم على الشاشة؟"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "يرى الوكيل كل نوافذ هذا التطبيق، ويمكنه النقر والكتابة فيها. يمكنه أن يفعل هناك كل ما يمكنك فعله، مثل إرسال شيء أو حذفه أو تشغيله."
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "حتى انتهاء الجلسة، يمكنه أن يفعل هناك كل ما يمكنك فعله، مثل إرسال شيء أو حذفه."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "يرى الوكيل كل نوافذ هذا التطبيق وكل ما فيها."
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "يرى كل ما في نوافذ هذا التطبيق حتى انتهاء الجلسة."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "يرى الوكيل كل ما على شاشتك، ويمكنه النقر والكتابة في أي مكان. لا يمكنه الوصول إلى التطبيقات التي تحتوي على كلمات سر ولا إلى أسئلة كهذا السؤال."
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "حتى انتهاء الجلسة، يمكنه النقر والكتابة في أي مكان وترتيب النوافذ وفتح التطبيقات. لا يمكنه الوصول إلى التطبيقات التي تحتوي على كلمات سر ولا إلى أسئلة كهذا السؤال."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "يرى الوكيل كل ما على شاشتك، باستثناء التطبيقات التي تحتوي على كلمات سر والأسئلة كهذا السؤال."
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "يرى كل ما على شاشتك حتى انتهاء الجلسة، باستثناء التطبيقات التي تحتوي على كلمات سر والأسئلة كهذا السؤال."
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -697,10 +689,6 @@ msgstr "يمكن للوكيل إظهار أسهم ونصوص وأشكال فوق
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "السبب الذي ذكره الوكيل"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "الأمر"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -727,10 +715,6 @@ msgstr "المتغير"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "معرّف التطبيق"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "تغيير"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -769,14 +753,9 @@ msgstr "فتح في المتصفح"
 msgid "Don’t Open"
 msgstr "عدم الفتح"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "السماح هذه المرة"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "السماح لهذه الجلسة"
+msgid "Allow Whole Desktop"
+msgstr "السماح بسطح المكتب بأكمله"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -800,6 +779,36 @@ msgstr[2] "اثنان آخران"
 msgstr[3] "{count} أخرى"
 msgstr[4] "{count} آخر"
 msgstr[5] "{count} آخر"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "حتى ينتهي الوكيل"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "ينتظر {name} إجابتك"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "يرى الوكيل كل نوافذ هذا التطبيق، ويمكنه النقر والكتابة فيها. يمكنه أن يفعل هناك كل ما يمكنك فعله، مثل إرسال شيء أو حذفه أو تشغيله."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "يرى الوكيل كل نوافذ هذا التطبيق وكل ما فيها."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "يرى الوكيل كل ما على شاشتك، ويمكنه النقر والكتابة في أي مكان. لا يمكنه الوصول إلى التطبيقات التي تحتوي على كلمات سر ولا إلى أسئلة كهذا السؤال."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "يرى الوكيل كل ما على شاشتك، باستثناء التطبيقات التي تحتوي على كلمات سر والأسئلة كهذا السؤال."
+
+#~ msgid "Command"
+#~ msgstr "الأمر"
+
+#~ msgid "Change"
+#~ msgstr "تغيير"
+
+#~ msgid "Allow This Time"
+#~ msgstr "السماح هذه المرة"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "السماح لهذه الجلسة"
 
 #~ msgid "Queue"
 #~ msgstr "إضافة إلى الانتظار"

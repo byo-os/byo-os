@@ -329,7 +329,9 @@ impl Uis {
         ];
         let mut page = Page::new(());
         page.put_with("app-window", &id, &window, |page| {
-            let props = [val("class", "w-full h-full flex-col"), flag("focusable")];
+            // Windows have no background of their own.
+            let class = "w-full h-full flex-col skin-window-content dir-auto rounded-b-concentric overflow-clip";
+            let props = [val("class", class), flag("focusable")];
             page.put_with("view", &format!("{id}-frame"), &props, |page| {
                 let class = "flex-1 min-h-0 w-full flex-col gap-3 p-dialog";
                 page.put("scroll-view", &format!("{id}-body"), &[val("class", class)]);

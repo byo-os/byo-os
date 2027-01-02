@@ -38,7 +38,7 @@ People can allow apps more than that, or less, see [`PERMISSIONS.md`](PERMISSION
 [sandbox](SANDBOX.md).
 
 What is its own is never restricted: its objects, and those of others that it renders, as it has
-claimed their type. The only exception is `?screenshot`: what is on the screen where a view is
+claimed their type. The only exceptions are `?page-contents`, which says what is on a website, and `?screenshot`: what is on the screen where a view is
 belongs to others, even if the view is its own.
 
 What is in an object with the flag `only-people` is nobody else's business, whatever the rules say: only the

@@ -294,10 +294,6 @@ msgid "The agent isn’t allowed to use other apps."
 msgstr "O agente não tem permissão para usar outras apps."
 
 #: apps/agents/src/draw.rs
-msgid "Until the agent is done"
-msgstr "Até o agente terminar"
-
-#: apps/agents/src/draw.rs
 msgid "Changes by the agent"
 msgstr "Alterações do agente"
 
@@ -514,10 +510,6 @@ msgid "Stopping {name}…"
 msgstr "A parar {name}…"
 
 #: apps/agents/src/stage.rs
-msgid "{name} is waiting for your answer"
-msgstr "{name} aguarda a sua resposta"
-
-#: apps/agents/src/stage.rs
 msgid "{name} is working…"
 msgstr "{name} está a trabalhar…"
 
@@ -651,20 +643,20 @@ msgid "Allow {name} to draw on the screen?"
 msgstr "Permitir que {name} desenhe no ecrã?"
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
-msgstr "O agente vê todas as janelas desta app e pode clicar e escrever nelas. Pode fazer aí tudo o que o utilizador pode fazer, como enviar, apagar ou executar algo."
+msgid "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+msgstr "Até a sessão terminar, pode fazer aí tudo o que o utilizador pode fazer, como enviar ou apagar algo."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees all windows of this app and everything in them."
-msgstr "O agente vê todas as janelas desta app e tudo o que contêm."
+msgid "It sees everything in the windows of this app until the session ends."
+msgstr "Vê tudo nas janelas desta app até a sessão terminar."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
-msgstr "O agente vê tudo no ecrã e pode clicar e escrever em qualquer lugar. Só as apps com palavras‑passe e perguntas como esta estão fora do seu alcance."
+msgid "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+msgstr "Até a sessão terminar, pode clicar e escrever em qualquer lugar, organizar janelas e abrir apps. Só as apps com palavras‑passe e perguntas como esta estão fora do seu alcance."
 
 #: apps/agents/src/stage.rs
-msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
-msgstr "O agente vê tudo no ecrã, exceto apps com palavras‑passe e perguntas como esta."
+msgid "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+msgstr "Vê tudo no ecrã até a sessão terminar, exceto apps com palavras‑passe e perguntas como esta."
 
 #: apps/agents/src/stage.rs
 msgid "The agent sees the titles of all windows, which can contain names of files and websites."
@@ -681,10 +673,6 @@ msgstr "O agente pode mostrar setas, texto e formas por cima de todas as janelas
 #: apps/agents/src/stage.rs
 msgid "Reason given by the agent"
 msgstr "Motivo indicado pelo agente"
-
-#: apps/agents/src/stage.rs
-msgid "Command"
-msgstr "Comando"
 
 #: apps/agents/src/stage.rs
 msgid "Description by the agent"
@@ -711,10 +699,6 @@ msgstr "Variável"
 #: apps/agents/src/stage.rs
 msgid "App ID"
 msgstr "ID da app"
-
-#: apps/agents/src/stage.rs
-msgid "Change"
-msgstr "Alterar"
 
 #. The value of a setting that is there now
 #: apps/agents/src/stage.rs
@@ -753,14 +737,9 @@ msgstr "Abrir no navegador"
 msgid "Don’t Open"
 msgstr "Não abrir"
 
-#. Until the agent is done with what it does now
 #: apps/agents/src/stage.rs
-msgid "Allow This Time"
-msgstr "Permitir desta vez"
-
-#: apps/agents/src/stage.rs
-msgid "Allow for This Session"
-msgstr "Permitir nesta sessão"
+msgid "Allow Whole Desktop"
+msgstr "Permitir toda a secretária"
 
 #: apps/agents/src/stage.rs
 msgid "Allow All Window Changes for This Session"
@@ -780,6 +759,36 @@ msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "mais {count}"
 msgstr[1] "mais {count}"
+
+#~ msgid "Until the agent is done"
+#~ msgstr "Até o agente terminar"
+
+#~ msgid "{name} is waiting for your answer"
+#~ msgstr "{name} aguarda a sua resposta"
+
+#~ msgid "The agent sees all windows of this app, and can click and type in them. It can do anything there that you can, such as sending, deleting or running something."
+#~ msgstr "O agente vê todas as janelas desta app e pode clicar e escrever nelas. Pode fazer aí tudo o que o utilizador pode fazer, como enviar, apagar ou executar algo."
+
+#~ msgid "The agent sees all windows of this app and everything in them."
+#~ msgstr "O agente vê todas as janelas desta app e tudo o que contêm."
+
+#~ msgid "The agent sees everything on your screen, and can click and type anywhere. Only apps with passwords and questions like this one are out of its reach."
+#~ msgstr "O agente vê tudo no ecrã e pode clicar e escrever em qualquer lugar. Só as apps com palavras‑passe e perguntas como esta estão fora do seu alcance."
+
+#~ msgid "The agent sees everything on your screen, except apps with passwords and questions like this one."
+#~ msgstr "O agente vê tudo no ecrã, exceto apps com palavras‑passe e perguntas como esta."
+
+#~ msgid "Command"
+#~ msgstr "Comando"
+
+#~ msgid "Change"
+#~ msgstr "Alterar"
+
+#~ msgid "Allow This Time"
+#~ msgstr "Permitir desta vez"
+
+#~ msgid "Allow for This Session"
+#~ msgstr "Permitir nesta sessão"
 
 #~ msgid "Queue"
 #~ msgstr "Fila"

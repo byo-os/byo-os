@@ -221,18 +221,30 @@ fn what_tools_may_do() {
     let control = use_app(Level::Control);
     assert!(!t.engine.has_access(5, &control));
 
-    // It was only for this time.
+    // It stays when the agent is done, until someone takes it back.
     t.engine.finished(5, Ok(json!({"stopReason": "end_turn"})));
+    assert!(t.engine.has_access(5, &see));
+    t.engine.wish(Wish::Revoke(5, see.clone()));
     assert!(!t.engine.has_access(5, &see));
     t.make(5).state = State::Working;
     let Ok(Asked::Waits(ask)) = t.engine.ask_access(5, control.clone(), "") else {
         panic!("nobody was asked");
     };
+    // The whole desktop, so that nobody asks for each app
     t.engine.wish(Wish::Answer(ask, 1, vec![]));
-    t.engine.finished(5, Ok(json!({})));
     assert!(t.engine.has_access(5, &control) && t.engine.has_access(5, &see));
-    t.engine.wish(Wish::Revoke(5, control));
+    let desktop = Access::new(Scope::Desktop, Level::Control);
+    assert!(t.engine.grants(5).eq([&desktop]));
+    t.engine.wish(Wish::Revoke(5, desktop.clone()));
     assert!(!t.engine.has_access(5, &see));
+
+    // There is nothing wider than that.
+    let Ok(Asked::Waits(ask)) = t.engine.ask_access(5, desktop.clone(), "") else {
+        panic!("nobody was asked");
+    };
+    t.engine.wish(Wish::Answer(ask, 1, vec![]));
+    assert!(!t.engine.has_access(5, &desktop));
+    assert!(t.engine.take_orders().contains(&Order::Decided(ask, false)));
 }
 
 #[test]
