@@ -650,10 +650,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "ניתן להשתמש בכל פתחה של המחשב הזה רק פעם אחת."
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "״{text}״ אינו תקין. הזינו פתחות בצורה ״2222:22״ או ״5353:53/udp״."
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "לא ניתן היה להציג את התיקייה: {error}"
 
@@ -730,6 +726,9 @@ msgstr "אין לכם הרשאה להשתמש ב-KVM. הוסיפו את החשב
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM לא זמין. ייתכן שהווירטואליזציה בחומרה כבויה בהגדרות הקושחה של המחשב הזה."
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "״{text}״ אינו תקין. הזינו פתחות בצורה ״2222:22״ או ״5353:53/udp״."
 
 #~ msgid "Restart"
 #~ msgstr "הפעלה מחדש"

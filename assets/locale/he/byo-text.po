@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr "הצגת אפשרויות"
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "ביטול הבחירה"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "לא נמצאו הצעות"
 

@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "이전 단계"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "현재 위치"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "자동"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "지도"
 
@@ -279,11 +279,11 @@ msgstr "서버에서 잘못된 응답을 보냈습니다"
 msgid "Your places can’t be saved"
 msgstr "장소를 저장할 수 없습니다"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "그다음 {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "위치 찾는 중…"
 

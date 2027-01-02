@@ -522,7 +522,7 @@ fn trouble(app: &App) -> Part {
     let starters: Vec<_> = starters.collect();
     let Some(engine) = app.engine() else {
         if !app.are_known {
-            return middle("", tr!("Looking for container engines…"), &[]);
+            return Empty::busy(tr!("Looking for container engines…")).part("middle");
         }
         if starters.is_empty() {
             return Part::new("view", "middle", |id, page| {
@@ -538,7 +538,7 @@ fn trouble(app: &App) -> Part {
     let name = cut(&shown(&engine.name), 60);
     let (title, note) = match &app.health {
         Health::Connecting | Health::Runs => {
-            return middle("", &tr!("Connecting to {name}…", name), &[]);
+            return Empty::busy(tr!("Connecting to {name}…", name)).part("middle");
         }
         Health::Is(Error::Gone) => {
             // Only what starts this one, if there is something like that
@@ -783,15 +783,20 @@ fn table_row(key: &str, index: usize, cells: &[(&str, String, bool)], is_chosen:
     })
 }
 
-fn dot(id: &str, container: &Container, page: &mut Page) {
-    let color = match container.state {
-        _ if container.has_failed() => "bg-danger",
-        State::Running => "bg-success",
-        State::Paused | State::Restarting => "bg-warning",
-        _ => "bg-fg-faint",
+fn light(id: &str, container: &Container, page: &mut Page) {
+    let state = match container.state {
+        _ if container.has_failed() => "bad",
+        State::Running => "good",
+        State::Paused | State::Restarting => "warning",
+        _ => "off",
     };
-    let class = format!("w-2 h-2 shrink-0 rounded-full {color}");
-    page.view(id, &class, |_| ());
+    // What it is doing is written next to it.
+    let props = [
+        val("state", state),
+        val("aria-label", container.state_label()),
+        val("class", "shrink-0"),
+    ];
+    page.put("status-light", id, &props);
 }
 
 /// Those at the computer can be pressed, which opens them in the browser.
@@ -864,7 +869,7 @@ fn container_row(app: &App, index: usize, row: &Row, is_chosen: bool) -> Part {
                     CELL.to_owned()
                 };
                 page.view(&format!("{id}-in"), &class, |page| {
-                    dot(&format!("{id}-dot"), container, page);
+                    light(&format!("{id}-light"), container, page);
                     let class = format!("{main} flex-1 min-w-0");
                     let name = cut(&shown(&container.name), 200);
                     page.text(&format!("{id}-name"), &name, &class);
@@ -922,7 +927,7 @@ fn one(app: &App, container: &Container) -> Vec<Part> {
     let mut all = Vec::new();
     all.push(Part::new("view", "head", |id, page| {
         page.view(id, "w-full shrink-0 flex-row items-center gap-3", |page| {
-            dot("head-dot", container, page);
+            light("head-light", container, page);
             page.view("head-names", "flex-1 min-w-0 flex-col", |page| {
                 let class = "text-lg font-semibold text-fg truncate w-full";
                 page.text("head-name", &cut(&shown(&container.name), 200), class);

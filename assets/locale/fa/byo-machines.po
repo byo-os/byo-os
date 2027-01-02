@@ -649,10 +649,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "از هر درگاه این رایانه فقط یک بار می‌توان استفاده کرد."
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "«{text}» معتبر نیست. درگاه‌ها را مانند «2222:22» یا «5353:53/udp» وارد کنید."
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "پوشه نمایش داده نشد: {error}"
 
@@ -729,6 +725,9 @@ msgstr "اجازهٔ استفاده از KVM را ندارید. حسابتان �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM در دسترس نیست. شاید مجازی‌سازی سخت‌افزاری در تنظیمات میان‌افزار این رایانه خاموش باشد."
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "«{text}» معتبر نیست. درگاه‌ها را مانند «2222:22» یا «5353:53/udp» وارد کنید."
 
 #~ msgid "Restart"
 #~ msgstr "راه‌اندازی دوباره"

@@ -367,12 +367,17 @@ fn writing() {
         "complete",
         "names=\"Bo Lund\\nBob\" values=\"bo@example.org\\nbob@example.org\"",
     );
-    assert!(out.contains("focus-over") && out.contains("Bob"), "{out}");
-    t.send(&format!(
-        "!keydown 0 c{n}-body key=ArrowDown target=c{n}-to"
+    assert!(
+        out.contains("options=\"bo@example.org=Bo Lund\\nbob@example.org=Bob\"")
+            && out.contains("details=\"bo@example.org\\nbob@example.org\""),
+        "{out}"
+    );
+    // The field has made one of them a token. What is typed after it counts as well, even without a comma.
+    let out = t.send(&format!(
+        "!input 1 c{n}-to value=\"\" !change 0 c{n}-to values=\"bob@example.org=Bob\""
     ));
-    let out = t.send(&format!("!keydown 1 c{n}-body key=Enter target=c{n}-to"));
-    assert!(out.contains("value=\"Bob <bob@example.org>, \""), "{out}");
+    assert!(out.contains("values=\"bob@example.org=Bob\""), "{out}");
+    t.send(&format!("!input 2 c{n}-to value=ana@example.org"));
     let out = t.send(&format!(
         "!input 1 c{n}-text-0 value=\"Hello\" !input 2 c{n}-subject value=Tea"
     ));
@@ -381,6 +386,10 @@ fn writing() {
     let out = t.later(1);
     assert!(
         out.contains("?put-draft") && out.contains("text=Hello") && out.contains("subject=Tea"),
+        "{out}"
+    );
+    assert!(
+        out.contains("to=\"Bob <bob@example.org>, ana@example.org\""),
         "{out}"
     );
     let out = t.send(&format!("!press 0 c{n}-do-send"));

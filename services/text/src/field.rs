@@ -173,6 +173,8 @@ pub struct Field {
     seats: Vec<String>,
     /// What fingers do with it
     pub touch: Option<Touch>,
+    /// The seat whose caret and selection are drawn for them
+    pub touched_by: Option<String>,
     /// The focus has only come now, so what someone taps isn't about the caret that was there before.
     pub is_entered: bool,
     /// What is shown
@@ -243,6 +245,7 @@ impl Field {
             echoes: VecDeque::new(),
             seats: Vec::new(),
             touch: None,
+            touched_by: None,
             is_entered: false,
             paragraphs: Vec::new(),
             next: 0,
@@ -935,6 +938,19 @@ impl Field {
                     let to = if line.is_empty() { from + 1 } else { to };
                     marks.push(format!("{from}-{to} {back}"));
                 }
+                let has_fingers = self.touched_by.as_ref() == Some(*seat);
+                if has_fingers && !range.is_empty() {
+                    // Both ends look the same, with a grip at each.
+                    let ends = [(range.start, ""), (range.end, " upstream")];
+                    let ends = ends.iter().filter(|(at, _)| (start..=end).contains(at));
+                    marks.extend(
+                        ends.map(|(at, side)| {
+                            format!("{} bg-accent{side}", shift(count(*at), false))
+                        }),
+                    );
+                    continue;
+                }
+                let caret = if has_fingers { "bg-accent" } else { caret };
                 let person = self.people.get(*seat).filter(|_| self.has_vim());
                 let block = person.and_then(|p| p.vim.block(&self.editor, seat));
                 let at = block.unwrap_or(selection.head);

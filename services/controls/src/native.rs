@@ -502,14 +502,14 @@ impl StdinHandler {
         };
         *thumb_pressed = *kind == EventKind::Input;
         let position = wanted.clamp(0.0, (*content_size - *viewport_size).max(0.0));
-        let parent = self.scroll_to(id, position);
+        let scroller = self.scroll_to(id, position);
         let Some(state) = self.daemon.get(id) else {
             return Ok(());
         };
         Emitter::new(&mut self.stdout).frame(|em| {
             em.ack(name, seq, &[Prop::val("handled", "true")])?;
             draw(em, state)?;
-            emit_scroll_to(em, parent.as_deref(), is_vertical, position)
+            emit_scroll_to(em, &scroller, is_vertical, position)
         })
     }
 

@@ -10,6 +10,15 @@ Mount, check, erase and partition disks, and create images of them.
 3. Press ⇧⌘E, and enter a name and a format. exFAT works with Windows, macOS and Linux.
 4. Check the name and size of the disk before you confirm. **Erasing can’t be undone.**
 
+## Change partitions
+
+1. Back up the files on the disk.
+2. Select the disk, and choose *Partition*.
+3. Select a partition to resize or delete it, or free space to add one.
+4. Check the list of planned changes, and choose *Apply*. Nothing is changed before that.
+
+Deleting a partition deletes everything on it.
+
 ## Repair a disk
 
 Select the disk, and choose First Aid.

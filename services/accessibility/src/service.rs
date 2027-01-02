@@ -161,6 +161,7 @@ impl Service {
     }
 
     pub fn draw(&mut self) {
+        self.is_changed |= self.reader.is_on() != self.hub.is("reader");
         if std::mem::take(&mut self.is_changed) {
             self.settle();
         }
@@ -174,7 +175,7 @@ impl Service {
             .objects(&mut self.hub, &mut self.say, &mut self.made);
         look::update(&self.hub, &mut self.made, self.caret);
         let (hub, overlay) = (&self.hub, &mut self.overlay);
-        self.reader.draw(hub, overlay);
+        self.reader.draw(hub, &self.say, overlay);
         self.voice.draw(hub, overlay);
         self.scanning.draw(hub, overlay);
         self.dwell.draw(hub, overlay);
@@ -362,7 +363,7 @@ impl Service {
                 self.sticky = signs(of("once"), of("locked"));
             }
             ("press" | "close", id) => {
-                self.dwell.press(hub, kind, id);
+                let _ = self.reader.panel(hub, kind, id) || self.dwell.press(hub, kind, id);
             }
             _ => is_handled = kind != "keyup",
         }
@@ -648,5 +649,85 @@ mod tests {
     fn signs_of_what_sticks() {
         assert_eq!(signs("shift", "ctrl"), "⌃•⇧");
         assert_eq!(signs("", ""), "");
+    }
+
+    #[test]
+    fn nothing_behind_the_lock() {
+        let mut t = start();
+        t.send(
+            "+screen c:s width=1000 height=800 main
+            !change 0 set-reader value=true !change 1 set-voice-control value=true",
+        );
+        t.send(
+            "+window-info windows:i window=a:win view=root title=Mail active app-id=mail order=1
+            +menu a:bar window=a:win { +menu-item a:m label=Send }
+            +view windows:root { +view a:s role=button aria-label='Secret letter' }",
+        );
+        let out = t.send("!keydown 0 reader-keys key=Home code=Home taken");
+        assert!(out.contains("Secret letter"), "{out}");
+        let mut out = t.send(
+            "+lock locker:l { +view locker:f role=button aria-label='Unlock' }
+            +notification x:n summary='From Ana' body='Hello'",
+        );
+        for key in ["Home", "End", "ArrowRight", "KeyA", "KeyW", "Enter"] {
+            out += &t.send(&format!(
+                "!keydown 1 reader-keys key={key} code={key} taken"
+            ));
+        }
+        out += &t.send("!heard 0 voice text='send' final");
+        for secret in ["Secret", "Mail", "Ana", "Hello", "a:s", "a:m", "root"] {
+            assert!(!out.contains(secret), "{secret}: {out}");
+        }
+        assert!(out.contains("Unlock"), "{out}");
+        // Whoever made it has crashed, which opens nothing.
+        let out = t.send("-lock locker:l !keydown 2 reader-keys key=Home code=Home taken");
+        assert!(!out.contains("Secret") && !out.contains("Mail"), "{out}");
+        t.send("+lock locker:l");
+        let out = t.send("@lock locker:l open -lock locker:l");
+        assert!(out.contains("Mail"), "{out}");
+    }
+
+    #[test]
+    fn whoever_turned_the_reader_on_by_accident_gets_out() {
+        let mut t = start();
+        t.send("+screen c:s width=1000 height=800 main");
+        let out = t.send("!activate 0 shortcut-reader");
+        assert!(out.contains("To turn it off, press Meta F5."), "{out}");
+        assert!(out.contains("+floating-panel reader-hello"), "{out}");
+        let out = t.send("!press 0 reader-off");
+        assert!(out.contains(".set set-reader value=false"), "{out}");
+        assert!(out.contains("-key-grab reader-keys"), "{out}");
+        assert!(out.contains("-floating-panel reader-hello"), "{out}");
+        // One tap is enough, as one doesn't know of double-taps.
+        t.send(
+            "!activate 1 shortcut-reader
+            +view accessibility:reader-off-in { +view controls:off role=button aria-label='Turn Off' }",
+        );
+        let out = t.send("!finger 0 reader-touch finger=1 type=start x=900 y=100");
+        let seq = out
+            .split("?places ")
+            .nth(1)
+            .and_then(|s| s.split(' ').next());
+        t.send(&format!(
+            ".places {} all='controls:off 880 90 60 24' !finger 1 reader-touch finger=1 type=end x=900 y=100",
+            seq.unwrap()
+        ));
+        std::thread::sleep(Duration::from_millis(600));
+        let out = t.send("");
+        assert!(out.contains(".set set-reader value=false"), "{out}");
+        // Whoever uses it doesn't need that any more.
+        t.send("!activate 2 shortcut-reader");
+        let mut out = String::new();
+        for n in 0..10 {
+            out += &t.send(&format!(
+                "!keydown {n} reader-keys key=ArrowRight code=ArrowRight taken"
+            ));
+        }
+        assert!(out.contains("-floating-panel reader-hello"), "{out}");
+        let out = t.send("!change 9 set-reader-captions value=true");
+        assert!(
+            out.contains("captions") && out.contains("Caps Lock"),
+            "{out}"
+        );
     }
 }

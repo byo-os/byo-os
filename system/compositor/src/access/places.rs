@@ -41,6 +41,7 @@ pub fn respond(
     nodes: Query<Shown>,
     views: Query<(), With<ViewProps>>,
     parents: Query<&ByoNode>,
+    locked: Option<Res<crate::locked::Locked>>,
     emitter: Res<StdoutEmitter>,
 ) {
     for request in requests.read() {
@@ -59,6 +60,12 @@ pub fn respond(
                 at = parents.get(entity).ok().and_then(|n| n.parent);
             }
             false
+        };
+        // Nobody gets to know what is behind the lock.
+        let is_behind = |entity: Entity| {
+            let node = |e: &Entity| parents.get(*e).ok();
+            let mut path = std::iter::successors(Some(entity), |e| node(e)?.parent);
+            locked.is_some() && !path.any(|e| node(&e).is_some_and(|n| n.kind == "lock"))
         };
         let camera = screens.camera();
         let mut lines = Vec::new();
@@ -82,7 +89,7 @@ pub fn respond(
             let is_there = request
                 .at
                 .is_none_or(|at| Rect::from_corners(min, min + size).contains(at));
-            if !is_there || !is_inside(*entity) {
+            if !is_there || !is_inside(*entity) || is_behind(*entity) {
                 continue;
             }
             lines.push(format!(

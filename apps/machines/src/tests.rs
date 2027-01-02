@@ -393,11 +393,12 @@ fn changes_are_saved() {
     let machine = |t: &Test| t.app.entry().unwrap().machine.clone().unwrap();
     assert_eq!(machine(&t).memory, 2560);
     t.said(Said::Saved(Ok(())));
-    t.send("!change 1 set-ports value=\"2222:22, 5353:53/udp\"");
+    t.send("!change 1 set-ports values=\"2222:22\\n5353:53/udp\"");
     assert_eq!(t.saved().ports.len(), 2);
-    t.send("!change 2 set-ports value=\"22\"");
-    has(&t.app.problem, "“22” isn’t valid");
-    t.send("!change 3 set-ports value=\"80:80 80:81\"");
+    // The field shows what is wrong by itself.
+    t.send("!change 2 set-ports values=\"2222:22\\n22\" wrong=1");
+    assert_eq!(t.app.problem, "");
+    t.send("!change 3 set-ports values=\"80:80\\n80:81\"");
     has(&t.app.problem, "only be used once");
     assert!(t.wishes().is_empty());
 }
@@ -542,4 +543,25 @@ fn small_pictures() {
     t.app.tick(now + PEEK);
     assert!(t.app.entries[0].small.is_some());
     has(&(t.take)(), "background-image=$img(");
+}
+
+#[track_caller]
+fn has_not(out: &str, part: &str) {
+    assert!(!out.contains(part), "{part} in {out}");
+}
+
+#[test]
+fn a_page_of_help() {
+    let mut t = Test::new();
+    has_not(&t.send("!activate 0 menu-info"), "+help-button");
+    has(&t.send("+opener a:opener"), "+help-button details-help");
+    let press = "!press 0 details-help url=\"help:machines#change-the-settings\"";
+    has(
+        &t.send(press),
+        "a:opener url=\"help:machines#change-the-settings\"",
+    );
+    has_not(
+        &t.send("!press 1 details-help url=\"https://x.org\""),
+        "?open",
+    );
 }

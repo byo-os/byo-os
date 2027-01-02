@@ -726,16 +726,17 @@ impl App {
         ))
     }
 
+    /// Whether there could still be something
+    fn is_waiting(&self) -> bool {
+        match &self.place {
+            Place::Card(path) => !self.cards.iter().any(|c| c.path == *path && c.is_read),
+            _ => self.library.photos.is_empty() && self.is_scanning,
+        }
+    }
+
     fn nothing(&self) -> Nothing {
         let (title, text): (_, &'static str) = match &self.place {
-            Place::Card(path) => {
-                let card = self.cards.iter().find(|c| c.path == *path);
-                match card.is_some_and(|c| c.is_read) {
-                    true => (tr!("No Photos on This Device"), ""),
-                    false => (tr!("Loading Photos…"), ""),
-                }
-            }
-            _ if self.library.photos.is_empty() && self.is_scanning => (tr!("Loading Photos…"), ""),
+            Place::Card(_) => (tr!("No Photos on This Device"), ""),
             _ if self.library.photos.is_empty() => {
                 let text = tr!("Add a folder that contains photos, or import them from a camera.");
                 return Nothing {

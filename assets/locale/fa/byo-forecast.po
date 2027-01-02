@@ -70,7 +70,7 @@ msgid "Show in Menu Bar"
 msgstr "نمایش در نوار منو"
 
 #: apps/forecast/src/draw.rs
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather"
 msgstr "آب‌وهوا"
 
@@ -181,43 +181,43 @@ msgstr "مکان"
 msgid "Results"
 msgstr "نتایج"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
 msgstr "خدمت آب‌وهوا در حال اجرا نیست، یا برنامهٔ آب‌وهوا اجازهٔ استفاده از آن را ندارد."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "This is no longer allowed in Settings."
 msgstr "این دیگر در تنظیمات مجاز نیست."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "این کار کامل نشد"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Next update at {time}."
 msgstr "به‌روزرسانی بعدی ساعت {time}."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Allowed"
 msgstr "مجاز"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The forecast is up to date. {next}"
 msgstr "پیش‌بینی به‌روز است. {next}"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "نتیجه‌ای برای «{text}» نیست"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No server is configured for this."
 msgstr "سروری برای این کار پیکربندی نشده است."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Nothing was sent."
 msgstr "چیزی فرستاده نشد."
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather in {place}"
 msgstr "آب‌وهوای {place}"
 

@@ -9,7 +9,7 @@ use byo_kit::formats::{self, bytes};
 use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, Sheet, flag_if};
-use byo_kit::{form, split};
+use byo_kit::{form, help, split};
 use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 use jiff::{Timestamp, Zoned};
 
@@ -345,12 +345,21 @@ fn content(app: &App) -> Vec<Part> {
             page.view(id, class, |page| app.installer.shown().draw("", page));
         })];
     }
-    match shown {
-        Shown::Place(_) => app.place().map(|p| place(app, p)).unwrap_or_default(),
-        Shown::Add => adding(app),
-        Shown::Files => files(app),
-        Shown::Offers => offers(app),
+    let (mut all, about) = match shown {
+        Shown::Place(_) => (
+            app.place().map(|p| place(app, p)).unwrap_or_default(),
+            "help:backup",
+        ),
+        Shown::Add => (adding(app), "help:backup#set-up-backups"),
+        Shown::Files => (files(app), "help:backup#choose-what-is-backed-up"),
+        Shown::Offers => (offers(app), "help:backup#store-backups-of-other-people"),
+    };
+    // It would be in the way of what fills the page.
+    let fills = shown == Shown::Offers && app.model.offers.is_empty();
+    if app.opener.is_some() && !all.is_empty() && !fills {
+        all.push(help::part("page-help", about));
     }
+    all
 }
 
 fn fact(id: &str, label: &str, value: &str, page: &mut Page) {
@@ -981,11 +990,11 @@ fn time_line(look: &Look) -> Vec<Part> {
     };
     let mut all = vec![Part::new("view", "time-row", |id, page| {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
-            page.text(
-                "time-label",
-                &label,
-                "text-sm font-semibold text-fg flex-1 min-w-0 truncate",
-            );
+            let class = "text-sm font-semibold text-fg flex-1 min-w-0 truncate";
+            match now.is_none() && look.is_asking {
+                true => page.busy("time-label", &label, class),
+                false => page.text("time-label", &label, class),
+            }
             page.text("time-note", &note, SMALL);
         });
     })];

@@ -497,5 +497,13 @@ msgid "Same as in the Menu Bar"
 msgstr "Цэсний мөртэй ижил"
 
 #: services/widgets/standard/src/weather.rs
+msgid "Other Location"
+msgstr "Өөр байршил"
+
+#: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "Байршил"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Other location"
+msgstr "Өөр байршил"

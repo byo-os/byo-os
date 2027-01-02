@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "الخطوة السابقة"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "الموقع الحالي"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "تلقائي"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "الخرائط"
 
@@ -279,11 +279,11 @@ msgstr "أرسل الخادم استجابة غير صالحة"
 msgid "Your places can’t be saved"
 msgstr "تعذر حفظ أماكنك"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "ثم {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "جارٍ تحديد موقعك…"
 

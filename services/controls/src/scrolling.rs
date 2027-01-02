@@ -13,7 +13,7 @@ use byo_kit::mirror;
 use crate::expand::page_step;
 use crate::fit::Step;
 use crate::refresh::Pull;
-use crate::state::{ControlKind, ControlState, Daemon, KindState};
+use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
 use crate::{StdinHandler, ack_only, emit_visual_patch, expand, get_f64, refresh};
 
 /// Which sub-element of a scrollbar was targeted by an event.
@@ -71,20 +71,33 @@ pub fn mark_bars(
     is_new
 }
 
+/// Who scrolls if someone uses a scrollbar
+pub enum Scroller {
+    /// The prefix of the scroll-view that it belongs to
+    View(String),
+    /// Whoever made the scrollbar, as it is by itself, and the number of the event that says so
+    Owner(String, u64),
+}
+
 /// Have the compositor scroll a scroll-view. Its `!scroll` event tells us, and
-/// then the app, where it ended up.
+/// then the app, where it ended up. Who has a scrollbar without one is only told where it should be.
 pub fn emit_scroll_to<W: io::Write>(
     em: &mut Emitter<W>,
-    scroll_view: Option<&str>,
+    scroller: &Scroller,
     vertical: bool,
     position: f64,
 ) -> io::Result<()> {
-    let Some(id) = scroll_view else {
-        return Ok(());
-    };
-    let axis = if vertical { "y" } else { "x" };
-    let props = [Prop::val(axis, position.to_string())];
-    em.message("scroll-to", &format!("{id}-viewport"), &props)
+    match scroller {
+        Scroller::View(id) => {
+            let axis = if vertical { "y" } else { "x" };
+            let props = [Prop::val(axis, position.to_string())];
+            em.message("scroll-to", &format!("{id}-viewport"), &props)
+        }
+        Scroller::Owner(id, seq) => {
+            let props = [Prop::val("position", position.to_string())];
+            em.event("scroll", *seq, id, &props)
+        }
+    }
 }
 
 /// Update a child scrollbar's content/viewport dimensions and optionally scroll position.
@@ -277,7 +290,7 @@ impl StdinHandler {
             0.0
         };
 
-        let parent = self.scroll_to(source_qid, new_scroll);
+        let scroller = self.scroll_to(source_qid, new_scroll);
         let state = self.daemon.get(source_qid).unwrap();
         debug!(
             "thumb_drag: scrollbar={source_qid} content={content_size:.0} viewport={viewport_size:.0} \
@@ -288,7 +301,7 @@ impl StdinHandler {
         em.frame(|em| {
             byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
             emit_visual_patch(em, state)?;
-            emit_scroll_to(em, parent.as_deref(), is_vertical, new_scroll)
+            emit_scroll_to(em, &scroller, is_vertical, new_scroll)
         })
     }
 
@@ -328,23 +341,25 @@ impl StdinHandler {
         let position = (now + step).clamp(0.0, most);
         let is_vertical = state.is_vertical();
         let timer = format!("{}-again", state.id_prefix);
-        let parent = self.scroll_to(source_qid, position);
+        let scroller = self.scroll_to(source_qid, position);
         let Some(state) = self.daemon.get(source_qid) else {
             return Ok(());
         };
         Emitter::new(&mut self.stdout).frame(|em| {
             emit_visual_patch(em, state)?;
-            emit_scroll_to(em, parent.as_deref(), is_vertical, position)?;
+            emit_scroll_to(em, &scroller, is_vertical, position)?;
             em.upsert("timer", &timer, &[Prop::val("delay", delay.to_string())])
         })
     }
 
-    /// Note that the user wants a scrollbar somewhere. Returns the prefix of the
-    /// scroll-view it belongs to, which has to be told.
-    pub fn scroll_to(&mut self, scrollbar: &str, position: f64) -> Option<String> {
+    /// Note that the user wants a scrollbar somewhere. Returns who has to be told.
+    pub fn scroll_to(&mut self, scrollbar: &str, position: f64) -> Scroller {
         let parent = self.daemon.scrollbar_parent(scrollbar).map(str::to_owned);
         let id = parent.as_ref().and_then(|p| self.daemon.get(p));
-        let id = id.map(|s| s.id_prefix.clone());
+        let scroller = match id.map(|s| s.id_prefix.clone()) {
+            Some(view) => Scroller::View(view),
+            None => Scroller::Owner(scrollbar.to_owned(), self.daemon.next_seq("scroll")),
+        };
         let state = self.daemon.get(scrollbar);
         let vertical = state.is_some_and(|s| s.is_vertical());
         // If the app controls the position, the thumb moves when the app says so.
@@ -356,7 +371,51 @@ impl StdinHandler {
             let position = position.to_string();
             state.props.insert("scroll-position".to_string(), position);
         }
-        id
+        scroller
+    }
+
+    /// `.scrolled` for a scrollbar that is by itself: whoever made it has scrolled what it is for. With props, this would
+    /// be an expansion each time, which holds back what comes after it.
+    pub fn on_scrolled_message(&mut self, id: &str, props: &[Prop]) -> io::Result<()> {
+        if self.daemon.scrollbar_parent(id).is_some() {
+            return Ok(());
+        }
+        let Some(state) = self.daemon.get(id) else {
+            return Ok(());
+        };
+        let KindState::Scrollbar {
+            content_size,
+            viewport_size,
+            ..
+        } = state.kind_state
+        else {
+            return Ok(());
+        };
+        let before = get_f64(&state.props, "scroll-position", 0.0);
+        let value = |name| byo_kit::props::get(props, name).and_then(number);
+        let size = |name, before| value(name).unwrap_or(before).max(0.0);
+        let (content, view) = (
+            size("content", content_size),
+            size("viewport", viewport_size),
+        );
+        let position = value("position").unwrap_or(before);
+        update_scrollbar_dimensions(&mut self.daemon, id, content, view, Some(position), None);
+        // Like those of a scroll-view, it is only seen for a while, but not each time the content gets longer.
+        let has_come = content > view && content_size <= viewport_size;
+        let fades = match has_come || (position - before).abs() > 0.5 {
+            true => fade_in_scrollbar(&mut self.daemon, id),
+            false => None,
+        };
+        let Some(state) = self.daemon.get(id) else {
+            return Ok(());
+        };
+        Emitter::new(&mut self.stdout).frame(|em| {
+            emit_visual_patch(em, state)?;
+            match &fades {
+                Some(timer) => byo_write!(em, +timer {timer.as_str()} delay=2000),
+                None => Ok(()),
+            }
+        })
     }
 
     pub fn on_scroll(

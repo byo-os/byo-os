@@ -121,6 +121,15 @@ msgstr "모든 파일"
 msgid "The web engine quit unexpectedly."
 msgstr "웹 엔진이 예기치 않게 종료되었습니다."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "선택 해제"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "더 보기"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "이 페이지를 표시할 수 없습니다"

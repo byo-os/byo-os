@@ -121,6 +121,15 @@ msgstr "Alle bestanden"
 msgid "The web engine quit unexpectedly."
 msgstr "De webengine is onverwacht gestopt."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "Deselecteer"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "Meer"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "Deze pagina kan niet worden weergegeven"

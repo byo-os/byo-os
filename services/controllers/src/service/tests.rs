@@ -327,3 +327,61 @@ fn a_mouse_moves_the_controller() {
     has(&mouse(&mut t, "move", 480.0, 400.0), "+view pane-0 class");
     has(&mouse(&mut t, "up", 480.0, 160.0), ".set set-moved value=");
 }
+
+#[test]
+fn the_controller_on_the_screen_has_its_own_pointer() {
+    let mut t = Test::new();
+    t.send("+screen compositor:screen-1 x=0 y=0 width=1000 height=700 scale=2 main");
+    t.send("+window-info w:1 window=notes:w active");
+    t.send("!change 0 set-place value=floating");
+    let out = t.send("!change 0 set-show value=always");
+    has(&out, "+view pane-0");
+    let spot = |t: &Test, id: &str| {
+        let wants = t.service.screen.wants().unwrap();
+        let control = wants.controls.iter().position(|c| c.id == id).unwrap();
+        let spots = &t.service.screen.layout.spots;
+        let spot = spots.iter().find(|s| s.control == control);
+        spot.unwrap().at.middle()
+    };
+    let mouse = |t: &mut Test, kind: &str, id: u8, (x, y): (f64, f64)| {
+        t.send(&format!(
+            "!pointer{kind} 0 pane-0 pointer-id={id} pointer-type=mouse client-x={x} client-y={y} seat=compositor:seat"
+        ))
+    };
+    let stick = spot(&t, "left-stick");
+    let (south, far) = (spot(&t, "south"), (stick.0 + 40.0, stick.1));
+    mouse(&mut t, "down", 1, stick);
+    mouse(&mut t, "move", 1, far);
+    let out = t.later(20);
+    has(&out, "+pointer stick-pointer seat=compositor:seat");
+    has(
+        &out,
+        ".point stick-pointer x=500 y=350 screen=compositor:screen-1",
+    );
+    has(&out, ".point stick-pointer dx=");
+    has_no(&out, "compositor:pointer");
+    let out = mouse(&mut t, "up", 1, far);
+    has(&out, ".point stick-pointer snap");
+    // The buttons click with it, but it can't press them itself.
+    has(
+        &mouse(&mut t, "down", 1, south),
+        ".press stick-pointer button=left",
+    );
+    has(
+        &mouse(&mut t, "up", 1, south),
+        ".release stick-pointer button=left",
+    );
+    has_no(&mouse(&mut t, "down", 2, south), ".press");
+    // A real one moves the mouse.
+    t.connect("a", Lettering::Generic);
+    let out = t.hold("a", &[], [1.0, 0.0]) + &t.later(20);
+    has(&out, "@pointer stick-pointer disabled");
+    has(&out, ".point compositor:pointer dx=");
+    t.hold("a", &[], [0.0, 0.0]);
+    // It goes on from where it was.
+    mouse(&mut t, "down", 1, stick);
+    mouse(&mut t, "move", 1, far);
+    let out = t.later(20);
+    has(&out, ".point stick-pointer dx=0");
+    has_no(&out, "x=500");
+}

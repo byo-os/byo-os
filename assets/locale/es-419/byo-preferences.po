@@ -2949,7 +2949,6 @@ msgstr "Guardar en"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "Portapapeles"
 
@@ -3047,7 +3046,6 @@ msgid "Lock before sleep"
 msgstr "Bloquear antes del reposo"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "Contraseñas"
 
@@ -3453,7 +3451,6 @@ msgid "recordings videos screen capture"
 msgstr "grabaciones videos video pantallazo captura de pantalla"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "Herramientas de escritura"
@@ -5243,129 +5240,6 @@ msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "Último uso: hace {count} día"
 msgstr[1] "Último uso: hace {count} días"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "Grabación de pantalla"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "Controlar otras apps"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "Escaneo de códigos"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "Contactos"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "Correo"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "Mensajes"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "Recordatorios"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "Calendarios"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "Atajos de teclado globales"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "Redes y dispositivos cercanos"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "Cuándo se ven los widgets"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "Todos los archivos"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "Internet y red local"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "Puede ver todo lo que hay en la pantalla, incluidas otras apps."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "Puede escribir y hacer clic en otras apps como si fueras tú."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "Puede encender la cámara para leer códigos QR. Recibe el texto de los códigos, pero ninguna imagen."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "Puede leer y cambiar a todas las personas de tus libretas de direcciones."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "Puede leer todo tu correo y enviar correos en tu nombre."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "Puede leer todos tus mensajes y enviar mensajes en tu nombre."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "Puede leer y cambiar todos tus recordatorios."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "Puede leer y cambiar todos tus eventos."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "Puede hacer que el proveedor que elegiste en Configuración reescriba, traduzca y resuma textos."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "Puede leer todas tus contraseñas mientras están desbloqueadas."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "Puede mostrar notificaciones mientras usas otras apps."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "Puede responder a determinadas teclas mientras usas otras apps."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "Puede leer lo que copiaste, aunque no lo pegues."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "Puede ver sus nombres, que pueden revelar tu ubicación."
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "Sus widgets se pueden actualizar en cuanto los ves. La app sabrá cuándo los miras."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "Puede leer y cambiar todo lo que hay en tu carpeta de inicio y en otros discos."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "Puede enviar por la red cualquier dato al que tenga acceso."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -7633,8 +7507,8 @@ msgid "Looking for models…"
 msgstr "Buscando modelos…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "Este proveedor no ofrece ninguna lista de modelos"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "Este proveedor no ofrece ninguna lista de modelos. Ingresa el nombre de uno."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -7660,8 +7534,98 @@ msgstr "El texto solo se envía cuando eliges una herramienta de escritura"
 msgid "Allowed to receive text"
 msgstr "Puede recibir texto"
 
-#~ msgid "Insert"
-#~ msgstr "Insertar"
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "Este proveedor no ofrece ninguna lista de modelos"
+
+#~ msgid "Screen recording"
+#~ msgstr "Grabación de pantalla"
+
+#~ msgid "Control other apps"
+#~ msgstr "Controlar otras apps"
+
+#~ msgid "Scanning codes"
+#~ msgstr "Escaneo de códigos"
+
+#~ msgid "Contacts"
+#~ msgstr "Contactos"
+
+#~ msgid "Mail"
+#~ msgstr "Correo"
+
+#~ msgid "Messages"
+#~ msgstr "Mensajes"
+
+#~ msgid "Reminders"
+#~ msgstr "Recordatorios"
+
+#~ msgid "Calendars"
+#~ msgstr "Calendarios"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "Atajos de teclado globales"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "Redes y dispositivos cercanos"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "Cuándo se ven los widgets"
+
+#~ msgid "All files"
+#~ msgstr "Todos los archivos"
+
+#~ msgid "Internet and local network"
+#~ msgstr "Internet y red local"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "Puede ver todo lo que hay en la pantalla, incluidas otras apps."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "Puede escribir y hacer clic en otras apps como si fueras tú."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "Puede encender la cámara para leer códigos QR. Recibe el texto de los códigos, pero ninguna imagen."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "Puede leer y cambiar a todas las personas de tus libretas de direcciones."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "Puede leer todo tu correo y enviar correos en tu nombre."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "Puede leer todos tus mensajes y enviar mensajes en tu nombre."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "Puede leer y cambiar todos tus recordatorios."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "Puede leer y cambiar todos tus eventos."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "Puede hacer que el proveedor que elegiste en Configuración reescriba, traduzca y resuma textos."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "Puede leer todas tus contraseñas mientras están desbloqueadas."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "Puede mostrar notificaciones mientras usas otras apps."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "Puede responder a determinadas teclas mientras usas otras apps."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "Puede leer lo que copiaste, aunque no lo pegues."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "Puede ver sus nombres, que pueden revelar tu ubicación."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "Sus widgets se pueden actualizar en cuanto los ves. La app sabrá cuándo los miras."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "Puede leer y cambiar todo lo que hay en tu carpeta de inicio y en otros discos."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "Puede enviar por la red cualquier dato al que tenga acceso."
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Muévete entre los elementos con la cruceta o la palanca izquierda y desplázate con la palanca derecha"

@@ -152,6 +152,10 @@ msgid "Albums"
 msgstr "Álbuns"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "Carregando Fotos…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "Vídeo"
 
@@ -422,10 +426,6 @@ msgstr "A pasta “{folder}” não está disponível."
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "Nenhuma Foto neste Dispositivo"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "Carregando Fotos…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

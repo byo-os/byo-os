@@ -151,6 +151,10 @@ msgid "Albums"
 msgstr "앨범"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "사진 로드 중…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "동영상"
 
@@ -420,10 +424,6 @@ msgstr "‘{folder}’ 폴더를 사용할 수 없습니다."
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "이 기기에 사진 없음"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "사진 로드 중…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

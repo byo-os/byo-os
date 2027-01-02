@@ -1760,6 +1760,15 @@ read = "ok"
 note = "RFC 791 has no text form; RFC 1123, section 2.1, has “dotted decimal”. No leading zeros, as some programs read those as octal. 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 are for examples (RFC 5737)."
 
 [[format]]
+id = "ipv4-mask"
+what = "Which part of an address is that of the network"
+valid = ["255.255.255.0", "255.255.255.255", "24"]
+invalid = ["255.0.255.0", "0.0.0.0", "33"]
+source = "https://www.rfc-editor.org/rfc/rfc4632.html"
+read = "ok"
+note = "Our own format, for what people enter next to an address. Section 5.1 of RFC 4632 wants all ones at the start. Also takes the length of the prefix."
+
+[[format]]
 id = "ipv4-cidr"
 what = "Range of addresses"
 valid = ["192.0.2.0/24", "198.51.100.128/25"]
@@ -1833,6 +1842,15 @@ read = "ok"
 note = "1–1023 are system ports, 1024–49151 user ports, 49152–65535 dynamic ones. 0 is reserved."
 
 [[format]]
+id = "port-forward"
+what = "Port of this computer that leads to one somewhere else, such as in a container or a virtual machine"
+valid = ["2222:22", "5353:53/udp", "8080:80/tcp"]
+invalid = ["70000:22", "2222:0"]
+source = "https://docs.docker.com/engine/network/port-publishing/"
+read = "unread"
+note = "How programs for containers write it, without the address that can be before it. TCP if it doesn’t say."
+
+[[format]]
 id = "hostname"
 what = "Name of a computer or domain"
 valid = ["www.example.com", "bücher.example", "xn--bcher-kva.example", "localhost", "3com.example"]
@@ -1858,6 +1876,15 @@ invalid = ["https://example.com:99999/", "https:///path", "//example.com/", "htt
 source = "https://url.spec.whatwg.org/"
 read = "ok"
 note = "The WHATWG standard, which changes all the time and replaces RFC 3986 for browsers. The check is for what people should write (a “valid URL string”), and refuses user names, as the standard does; the parser takes much more. Offer https:// if there is no scheme. 2048 is our limit."
+
+[[format]]
+id = "website"
+what = "Address of a website, as people write it"
+valid = ["example.com", "https://example.com/a", "example.com:8080/ana"]
+invalid = ["example", "mailto:a@example.com", "https://"]
+source = "https://url.spec.whatwg.org/"
+read = "ok"
+note = "Our own format: url, where https:// can be missing. Without it, the host needs a point, as any word would be one otherwise."
 
 [[format]]
 id = "uuid"
@@ -2597,6 +2624,11 @@ text = "Four numbers with points in between, each 0 to 255 without leading zeros
 source = "https://www.rfc-editor.org/rfc/rfc1123.html"
 
 [[check]]
+name = "ipv4-mask"
+text = "An address that fits ipv4 whose bits are ones followed by zeros, with at least one of them. Or a number from 1 to 32."
+source = "https://www.rfc-editor.org/rfc/rfc4632.html"
+
+[[check]]
 name = "ipv4-cidr"
 text = "An address that fits ipv4, a slash, and a number from 0 to 32 without leading zeros."
 source = "https://www.rfc-editor.org/rfc/rfc4632.html"
@@ -2627,6 +2659,11 @@ text = "A number from 1 to 65535 without leading zeros."
 source = "https://www.rfc-editor.org/rfc/rfc6335.html"
 
 [[check]]
+name = "port-forward"
+text = "Two numbers that fit port, with a colon in between. What is after a slash doesn’t matter here."
+source = "https://docs.docker.com/engine/network/port-publishing/"
+
+[[check]]
 name = "hostname"
 text = "Leave out one point at the end. Each part between points has 1 to 63 characters, no dash at the beginning or end, and only letters, digits and dashes, where letters, marks and digits of other scripts count as well; change those to small letters and NFC, and count them as xn-- and their Punycode. No dashes at 3 and 4, except for xn--. At most 253 characters altogether. The last part is not only digits, as that would be an IPv4 address. All rules of IDNA 2008 (which characters, directions of text) need a library."
 source = "https://www.rfc-editor.org/rfc/rfc1123.html"
@@ -2635,6 +2672,11 @@ source = "https://www.rfc-editor.org/rfc/rfc1123.html"
 name = "email"
 text = "Divide at the last @. Before it: at most 64 bytes of UTF-8, either parts of letters, digits, !#$%&'*+/=?^_`{|}~- and characters beyond ASCII with single points in between, or anything in double quotes, where \" and \\ have a \\ in front. After it: a name that fits hostname, without a point at the end, or an address in brackets: ipv4, or IPv6: and ipv6. At most 254 bytes altogether."
 source = "https://www.rfc-editor.org/rfc/rfc5321.html"
+
+[[check]]
+name = "website"
+text = "With http:// or https:// at the start, it fits url. Without one, it does with https:// in front, and has a point in its host."
+source = "https://url.spec.whatwg.org/"
 
 [[check]]
 name = "url"

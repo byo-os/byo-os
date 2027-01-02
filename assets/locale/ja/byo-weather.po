@@ -6,51 +6,51 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "サーバーが変更されました。もう一度試してください。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "サーバーに接続できません。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "サーバーから正しくない応答がありました。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "サーバーがリクエストを拒否しました。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "サーバーが混み合っています。後でもう一度試してください。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "サーバーがエラーを報告しました。"
 
-#: services/weather/src/main.rs
-msgid "There are no places."
-msgstr "場所がありません。"
-
-#: services/weather/src/main.rs
-msgid "The place doesn’t exist."
-msgstr "場所が存在しません。"
-
-#: services/weather/src/main.rs
-msgid "There’s nothing to undo."
-msgstr "取り消せる操作はありません。"
-
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "座標が正しくありません。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
+msgid "There are no places."
+msgstr "場所がありません。"
+
+#: services/weather/src/lib.rs
+msgid "The place doesn’t exist."
+msgstr "場所が存在しません。"
+
+#: services/weather/src/lib.rs
+msgid "There’s nothing to undo."
+msgstr "取り消せる操作はありません。"
+
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "名前がありません。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "検索テキストがありません。"
 

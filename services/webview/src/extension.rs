@@ -2,7 +2,8 @@
 //!
 //! The engine has no message for user styles, but it takes them from extensions. This one isn't in private pages.
 //!
-//! It also gives pages what installed apps can do and the engine doesn't know, see [`Role`] and [`bridge`](crate::bridge).
+//! It also says where pages are scrolled to and what is selected in them, see [`sight`](crate::sight), and gives pages what
+//! installed apps can do and the engine doesn't know, see [`Role`] and [`bridge`](crate::bridge).
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -14,14 +15,19 @@ use crate::theme::Look;
 use crate::url::Url;
 
 const MANIFEST: &str = include_str!("../extension/manifest.json");
-const FILES: [(&str, &str); 6] = [
+const FILES: [(&str, &str); 7] = [
     ("background.js", include_str!("../extension/background.js")),
     ("relay.js", include_str!("../extension/relay.js")),
     ("bridge.js", include_str!("../extension/bridge.js")),
     ("app.js", include_str!("../extension/app.js")),
     ("titlebar.js", include_str!("../extension/titlebar.js")),
     ("offer.js", include_str!("../extension/offer.js")),
+    ("sight.js", include_str!("../extension/sight.js")),
 ];
+
+/// What a sheet begins with if we draw the scroll bar of a page, and what takes away that of the engine
+pub const OURS: &str = "/* Scroll bars by BYO/OS */\n";
+const NO_BARS: &str = ":root{scrollbar-width:none!important}";
 
 /// The key in the manifest. Nobody has to press it, and pages still get it: the engine only looks at keys of extensions
 /// if it is told about them, and this is how it hears that there is another style sheet.
@@ -30,7 +36,7 @@ pub const SIGNAL: &str = "Ctrl+Shift+F12";
 /// What pages can do apart from being drawn, see “Apps from websites” in `WEBVIEW.md`
 #[derive(Debug, Clone, PartialEq, Default)]
 pub enum Role {
-    /// Nothing
+    /// Nothing else
     #[default]
     Plain,
     /// Those of the browser can offer to be installed.
@@ -55,7 +61,7 @@ impl Role {
     fn manifest(&self) -> String {
         let mut all: Value = serde_json::from_str(MANIFEST).unwrap_or_default();
         let files: &[&str] = match self {
-            Self::Plain => return MANIFEST.to_owned(),
+            Self::Plain => &[],
             Self::Browser => &["offer.js"],
             // The second one adds to what the first one has made.
             Self::App { .. } => &["app.js", "titlebar.js"],
@@ -64,16 +70,27 @@ impl Role {
         all["browser_specific_settings"] = json!({ "gecko": { "id": bridge::EXTENSION } });
         all["permissions"] = json!(["scripting", "nativeMessaging"]);
         all["background"] = json!({ "scripts": ["background.js", "relay.js"] });
-        let scripts = [("ISOLATED", &["bridge.js"][..]), ("MAIN", files)];
-        let scripts = scripts.map(|(world, files)| {
-            json!({
-                "matches": self.pages(),
-                "js": files,
-                "run_at": "document_start",
-                "world": world,
-            })
-        });
-        all["content_scripts"] = Value::from(scripts.to_vec());
+        // This one is in all pages, as it says nothing to them. Those that an app has made have no address.
+        let mut scripts = vec![json!({
+            "matches": ["<all_urls>"],
+            "match_about_blank": true,
+            "match_origin_as_fallback": true,
+            "js": ["sight.js"],
+            "run_at": "document_start",
+            "world": "ISOLATED",
+        })];
+        if !files.is_empty() {
+            let more = [("ISOLATED", &["bridge.js"][..]), ("MAIN", files)];
+            scripts.extend(more.map(|(world, files)| {
+                json!({
+                    "matches": self.pages(),
+                    "js": files,
+                    "run_at": "document_start",
+                    "world": world,
+                })
+            }));
+        }
+        all["content_scripts"] = Value::from(scripts);
         format!("{all:#}\n")
     }
 
@@ -129,16 +146,17 @@ impl Extension {
         let mut extension = Self::write(profile, &look.sheet(), role)
             .map_err(|error| tracing::warn!("pages can't look like the desktop: {error}"))
             .ok()?;
-        if *role != Role::Plain {
-            extension.bridge = Bridge::open(tell)
-                .map_err(|error| tracing::warn!("pages can't talk to the desktop: {error}"))
-                .ok();
-        }
+        extension.bridge = Bridge::open(tell)
+            .map_err(|error| tracing::warn!("pages can't talk to the desktop: {error}"))
+            .ok();
         Some(extension)
     }
 
     /// The engine never sees half of it.
     pub fn set_sheet(&self, sheet: &str) -> io::Result<()> {
+        // The engine only notices that the page itself has no bar if it is so from the beginning.
+        let bars = if sheet.starts_with(OURS) { NO_BARS } else { "" };
+        byo_kit::files::store(&self.folder.join("bars.css"), bars)?;
         byo_kit::files::store(&self.folder.join("style.css"), sheet)
     }
 
@@ -160,7 +178,9 @@ mod tests {
         let read = |name: &str| std::fs::read_to_string(folder.join(name)).unwrap();
         assert_eq!(read("style.css"), "b{}");
         assert!(read("manifest.json").contains(SIGNAL));
-        assert!(!read("manifest.json").contains("nativeMessaging"));
+        // Nothing of ours is where the page could see it.
+        assert!(!read("manifest.json").contains("MAIN"));
+        assert!(read("sight.js").contains("name: \"sight\""));
         assert!(extension.argument().ends_with("/byo-extension"));
         std::fs::remove_dir_all(profile).unwrap();
     }
@@ -186,13 +206,14 @@ mod tests {
         };
         let manifest: Value = serde_json::from_str(&app("fullscreen").manifest()).unwrap();
         let scripts = manifest["content_scripts"].as_array().unwrap();
-        assert_eq!(scripts.len(), 2);
-        for script in scripts {
+        assert_eq!(scripts.len(), 3);
+        assert_eq!(scripts[0]["js"], json!(["sight.js"]));
+        for script in &scripts[1..] {
             assert_eq!(script["matches"], json!(["https://a.org:8443/notes/*"]));
             // Only at the top, which is what the engine does if nothing is said about it
             assert!(script.get("all_frames").is_none());
         }
-        assert_eq!(scripts[1]["js"], json!(["app.js", "titlebar.js"]));
+        assert_eq!(scripts[2]["js"], json!(["app.js", "titlebar.js"]));
         assert_eq!(app("fullscreen").script("\"@DISPLAY@\""), "\"fullscreen\"");
         assert_eq!(app("\";x").script("\"@DISPLAY@\""), "\"standalone\"");
         assert!(!Role::Browser.manifest().contains("app.js"));

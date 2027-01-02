@@ -118,7 +118,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 545] = [
+static KEYS: [Known; 546] = [
     key("accessibility", "reader", "false", &[],
         tr_later!("Read what is on the screen aloud.")),
     key("accessibility", "reader-rate", "1.25", &[],
@@ -151,6 +151,8 @@ static KEYS: [Known; 545] = [
         tr_later!("Use touch gestures to explore the screen while the screen reader is on.")),
     key("accessibility", "reader-ring", "true", &[],
         tr_later!("Show a frame around what is being read.")),
+    key("accessibility", "reader-captions", "false", &[],
+        tr_later!("Show what the screen reader says, and its most important keys, at the bottom of the screen.")),
     key("accessibility", "zoom", "false", &[],
         tr_later!("Zoom the screen.")),
     key("accessibility", "zoom-scale", "2", &[],

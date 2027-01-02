@@ -352,9 +352,8 @@ impl Seats {
     }
 
     /// Someone with a controller moves the pointer now, so nothing has to show where the focus is.
-    pub fn use_pointer(&mut self) {
-        let seat = self.pointer_seat.clone();
-        if let Some(seat) = seat.and_then(|s| self.seats.get_mut(&s)) {
+    pub fn use_pointer(&mut self, seat: &str) {
+        if let Some(seat) = self.seats.get_mut(seat) {
             seat.is_directed = false;
         }
     }

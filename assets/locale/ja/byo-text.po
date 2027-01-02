@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr "選択肢を表示"
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "選択を解除"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "候補が見つかりません"
 

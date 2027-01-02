@@ -404,3 +404,20 @@ fn a_screen_from_another_device() {
     t.app.tick();
     assert!(t.app.windows.is_empty() && t.app.is_over);
 }
+
+#[test]
+fn addresses_are_suggested() {
+    let mut t = test();
+    t.adds("ana@office");
+    t.hears(
+        "+remote-computer remote:c-nas name=\"Our NAS\" address=nas +remote-computer remote:c-o address=ana@office \
+         +remote-computer remote:c-d device=d1",
+    );
+    let out = t.hears("!press 0 do-add");
+    assert!(out.contains("+combo-box in-address"), "{out}");
+    assert!(out.contains("options=\"ana@office\\nnas\""), "{out}");
+    assert!(out.contains("Our NAS"), "{out}");
+    t.hears("!change 0 in-address value=nas");
+    let out = t.hears("!press 1 sheet-save");
+    assert!(out.contains("-app-window sheet"), "{out}");
+}

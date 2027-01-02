@@ -121,6 +121,15 @@ msgstr "כל הקבצים"
 msgid "The web engine quit unexpectedly."
 msgstr "מנוע האינטרנט נסגר באופן לא צפוי."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "ביטול הבחירה"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "עוד"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "לא ניתן להציג את הדף הזה"

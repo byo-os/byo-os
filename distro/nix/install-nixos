@@ -110,3 +110,14 @@ export NIX_CONFIG='extra-experimental-features = nix-command flakes'
 nix flake lock "path:$folder"
 nixos-install --root "$TARGET" --flake "path:$folder#$COMPUTER" --no-root-password --no-channel-copy
 printf '%s\n' "$login" | nixos-enter --root "$TARGET" -- chpasswd
+
+# Other systems are only found with what udev knows about the partitions, which isn't there while nixos-install makes the menu.
+if [ "$WHOLE_DISK" = 0 ]; then
+  udev=$TARGET/.udev
+  mkdir "$udev"
+  mount --bind /run/udev "$udev"
+  nixos-enter --root "$TARGET" -c 'mkdir -p /run/udev && mount --bind /.udev /run/udev &&
+    /run/current-system/bin/switch-to-configuration boot' || echo "Other systems aren't in the boot menu before the first update."
+  umount "$udev"
+  rmdir "$udev"
+fi

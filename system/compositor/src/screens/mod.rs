@@ -18,7 +18,7 @@ mod monitors;
 mod output;
 mod plane;
 mod pointer;
-mod remote;
+pub mod remote;
 mod turn;
 
 use std::collections::HashMap;
@@ -42,7 +42,7 @@ pub use monitors::{ForMonitor, full_window};
 pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};
 pub use pointer::to_plane;
-pub use remote::{Glide, RemoteHand, RemoteInput, RemoteStep, send as send_remote};
+pub use remote::{Glides, RemoteHand, RemoteInput, RemoteStep, send as send_remote};
 #[cfg(feature = "gpu")]
 pub use turn::Going;
 #[cfg(all(test, feature = "gpu"))]
@@ -517,7 +517,7 @@ pub fn build(app: &mut App) {
     app.init_resource::<Screens>()
         .init_resource::<RemoteInput>()
         .init_resource::<RemoteHand>()
-        .init_resource::<Glide>()
+        .init_resource::<Glides>()
         .init_resource::<remote::RemoteMotion>()
         .init_resource::<Turns>()
         .init_resource::<plane::Shifts>()

@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "선택한 암호 없음"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "웹 사이트"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "이 암호는 추측하기 쉽습니다. 웹 사이트나 앱에서 변경한 다음 여기에서 업데이트하세요."
 
@@ -114,10 +118,6 @@ msgstr "이 암호를 다른 곳에서도 사용합니다. 누군가가 알아�
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "사용자 이름"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "웹 사이트"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

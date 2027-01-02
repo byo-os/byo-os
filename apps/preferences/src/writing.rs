@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 
 use byo::{Command, Prop};
 use byo_kit::find::simplify;
-use byo_kit::out::{SharedOut, flag, options, val};
-use byo_kit::page::Page;
+use byo_kit::out::{SharedOut, options, val};
+use byo_kit::page::{Page, flag_if};
 use byo_kit::props::get;
 use byo_kit::{formats, language};
 use byo_kit::{tr, trc};
@@ -340,7 +340,7 @@ impl Writing {
             Models::Failed(why) => why.as_str(),
             Models::Asked => tr!("Looking for models…"),
             Models::There(all) if all.is_empty() => {
-                tr!("This provider lists no models to choose from")
+                tr!("This provider lists no models. Enter the name of one.")
             }
             Models::NotAllowed => {
                 tr!("To choose a model, allow this provider to receive text first")
@@ -356,19 +356,29 @@ impl Writing {
             if matches!(self.models, Models::NotAllowed) {
                 return button("writing-allow", tr!("Allow…"), "default", page);
             }
-            let mut options = options(&[(AUTO, tr!("Automatic")), ("-", "")]);
+            if matches!(self.models, Models::Asked) {
+                let small = [val("size", "sm"), val("class", "flex-none")];
+                page.put("spinner", "writing-model-wait", &small);
+            }
+            let mut options = options(&[(AUTO, tr!("Automatic"))]);
             for model in all {
                 // The first one is where the value ends.
                 if !model.id.contains('=') {
                     options += &format!("\n{}={}", model.id, model.label);
                 }
             }
-            let value = if chosen.is_empty() { AUTO } else { chosen };
-            let options = with_own(&options, value, || value.to_owned());
-            select("writing-model", &options, value, page);
-            if matches!(self.models, Models::Asked) {
-                page.patch("select", "writing-model", &[flag("disabled")]);
-            }
+            // Providers don't list all that they have, so one can also enter a name.
+            let mut props = vec![
+                val("options", options),
+                val("value", chosen),
+                val("placeholder", tr!("Automatic")),
+                val("aria-label", trc!("AI", "Model")),
+                val("spelling", "off"),
+                val("events", "change"),
+                val("class", "w-60"),
+            ];
+            flag_if(&mut props, "disabled", matches!(self.models, Models::Asked));
+            page.put("combo-box", "writing-model", &props);
         });
         // Those of the first one, if someone has left it to us
         let model = all.iter().find(|m| m.id == chosen);
@@ -502,7 +512,7 @@ impl Writing {
                 self.ask_for_models(out);
             }
             ("change", "writing-model") => {
-                self.set("model", chosen.to_owned(), out);
+                self.set("model", chosen.trim().to_owned(), out);
                 self.set("effort", String::new(), out);
             }
             ("change", "writing-effort") => self.set("effort", chosen.to_owned(), out),

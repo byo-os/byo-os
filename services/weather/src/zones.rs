@@ -52,12 +52,21 @@ fn distance(a: (f64, f64), b: (f64, f64)) -> f64 {
     2.0 * 6371.0 * part.sqrt().min(1.0).asin()
 }
 
-/// `country` has two letters. It is empty if nobody can be sure.
+/// `country` has two letters. The result is empty if nobody can be sure.
 pub fn find(list: &str, at: At, country: &str, now: Timestamp) -> String {
+    find_in(list, at, |other| other.eq_ignore_ascii_case(country), now)
+}
+
+/// The same if nobody has said in which country it is, so what is over the border counts, too
+pub fn find_anywhere(list: &str, at: At, now: Timestamp) -> String {
+    find_in(list, at, |_| true, now)
+}
+
+fn find_in(list: &str, at: At, fits: impl Fn(&str) -> bool, now: Timestamp) -> String {
     let lines = list.lines().filter(|l| !l.starts_with('#'));
     let zones = lines.filter_map(|line| {
         let mut parts = line.split('\t');
-        let is_there = parts.next()?.eq_ignore_ascii_case(country);
+        let is_there = fits(parts.next()?);
         let point = point(parts.next()?)?;
         is_there.then_some((point, parts.next()?))
     });
@@ -113,6 +122,16 @@ mod tests {
         is(32.78, -96.8, "us", "");
         is(42.36, -71.06, "xx", "");
         is(42.36, -71.06, "", "");
+    }
+
+    #[test]
+    fn without_a_country() {
+        let now = "2026-12-27T12:00:00Z".parse().unwrap();
+        let of = |lat, lon| find_anywhere(LIST, At::new(lat, lon).unwrap(), now);
+        assert_eq!(of(38.71, -9.14), "Europe/Lisbon");
+        assert_eq!(of(48.9, 2.3), "Europe/Paris");
+        // Bilbao is between two of them, and nowhere near any in this list.
+        assert_eq!(of(43.26, -2.93), "");
     }
 
     #[test]

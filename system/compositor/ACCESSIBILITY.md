@@ -35,7 +35,7 @@ laid out doesn't change, so nothing moves to another place. Larger text is anoth
 ```
 
 `grayscale`, `protanopia`, `deuteranopia` and `tritanopia` (they move what someone can't tell apart to colors that they can), `tint` with a
-`color`, `invert` and `smart-invert`, which leaves pictures, videos and icons as they are. `white` from 0.1 to 1 is how bright white can be. Several are
+`color`, `invert` and `smart-invert`, which leaves pictures, videos and icons as they are. `white` from 0.25 to 1 is how bright white can be. Several are
 separated by spaces.
 
 For `smart-invert`, the compositor looks for up to 32 pictures that one sees, from the front to the back, each time something is drawn. What is in front of one
@@ -55,7 +55,7 @@ Only for real keyboards, as what other programs type is meant as it is.
 
 - `sticky`: a modifier that is pressed alone counts for the next key, twice for all of them until it is pressed once more. `!sticky` says what sticks. Two keys at once do what they
   always do.
-- `slow`: so many milliseconds a key has to be held. `bounce`: the same key does nothing for so long after it was released.
+- `slow`: so many milliseconds a key has to be held, 2000 at most. `bounce`: the same key does nothing for so long after it was released.
 - `repeat`: when a key that is held begins to repeat, or `off`.
 - `mouse-keys`: the number pad moves the pointer, so many pixels per second at most.
 

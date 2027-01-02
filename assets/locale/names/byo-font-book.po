@@ -1,0 +1,566 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: names\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts…"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Install Opened Fonts"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Copy Character"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Disable or Enable"
+msgstr ""
+
+#. A page that shows all letters of a font
+#: apps/font-book/src/draw.rs
+msgid "Specimen"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Pangrams"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Characters"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Font Info"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Next Pangram"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "All Fonts"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "My Fonts"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Recently Added"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Sans Serif"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Serif"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Monospaced"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Handwriting"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgctxt "font"
+msgid "Display"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Symbols"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Aa"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Pangram"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Alphabet"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Custom text"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Info"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+#: apps/font-book/src/lib.rs
+msgid "Font Book"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Fonts"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Move “{font}” to the Trash?"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "All of its styles will be moved to the Trash, and apps can’t use this font anymore."
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Smaller"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Larger"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Enable"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Disable"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Languages"
+msgstr ""
+
+#. The text that shows what the fonts look like
+#: apps/font-book/src/draw.rs
+msgid "Sample"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Enter sample text"
+msgstr ""
+
+#. The state of a font
+#: apps/font-book/src/draw.rs
+msgid "Disabled"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "{count} style"
+msgid_plural "{count} styles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/font-book/src/draw.rs
+msgid "Emoji"
+msgstr ""
+
+#. A font whose weight and so on can be changed freely
+#: apps/font-book/src/draw.rs
+msgid "variable"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "disabled in all apps"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "This font is installed"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "This font isn’t installed"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Installing…"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Install {count} File"
+msgid_plural "Install {count} Files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/font-book/src/draw.rs
+msgid "No Fonts"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Select a font to preview it"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Digits and punctuation"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Sizes"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Styles"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Default sample"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Search by name, code or character"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Loading characters…"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: apps/font-book/src/draw.rs
+msgid "Unnamed character"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Glyphs"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Undo Move to Trash"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
+msgid "Redo Move to Trash"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "The fonts can’t be loaded"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer website"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Manufacturer"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Website"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Copyright"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "License"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "License website"
+msgstr ""
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Latin"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Greek"
+msgstr ""
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Cyrillic"
+msgstr ""
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Armenian"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Hebrew"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Arabic"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Syriac"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Thaana"
+msgstr ""
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Devanagari"
+msgstr ""
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Bengali"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Gurmukhi"
+msgstr ""
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Gujarati"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Odia"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Tamil"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Telugu"
+msgstr ""
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Kannada"
+msgstr ""
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Malayalam"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Sinhala"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Thai"
+msgstr ""
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Lao"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Tibetan"
+msgstr ""
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Burmese"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Georgian"
+msgstr ""
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Ethiopic"
+msgstr ""
+
+#. The script, not the language
+#: apps/font-book/src/fonts.rs
+msgid "Cherokee"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Khmer"
+msgstr ""
+
+#. A writing system (script), not the language
+#: apps/font-book/src/fonts.rs
+msgid "Mongolian"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Japanese"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgctxt "script"
+msgid "Korean"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, simplified"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, traditional"
+msgstr ""
+
+#: apps/font-book/src/fonts.rs
+msgid "Yi"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "English: fox"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "English: sphinx"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "English: jugs"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "German: boxers"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "German: dwarf"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "French: whisky"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "French: kiwis"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Spanish"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Portuguese"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Italian"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Dutch"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Danish"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Swedish"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Finnish"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Icelandic"
+msgstr ""
+
+#. The language of Poland
+#: apps/font-book/src/texts.rs
+msgid "Polish"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Czech"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Slovak"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Hungarian"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Croatian"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Turkish"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Lithuanian"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Esperanto"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Russian"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Ukrainian"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Bulgarian"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Greek"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Hebrew"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Arabic"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Hindi"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Japanese"
+msgstr ""
+
+#: apps/font-book/src/texts.rs
+msgid "Korean"
+msgstr ""

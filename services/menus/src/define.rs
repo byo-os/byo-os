@@ -2,7 +2,19 @@
 
 use std::path::{Path, PathBuf};
 
+use byo_kit::localized::Domain;
 use serde::Deserialize;
+
+/// The labels in our files, from the same folder that `byo-strings` reads
+const TEXTS: Domain = Domain("app-menus");
+
+/// A label of one of our files, in the language of whoever reads it. Words such as “File” are another word elsewhere.
+fn translated(label: &str) -> &str {
+    match TEXTS.plain(Some("menu"), label) {
+        same if same == label => TEXTS.plain(None, label),
+        found => found,
+    }
+}
 
 /// The menu bar of an app
 #[derive(Debug, Clone, Default, PartialEq, Deserialize)]
@@ -19,6 +31,18 @@ pub struct Bar {
     pub app: Vec<Item>,
     #[serde(default)]
     pub menu: Vec<Item>,
+    /// Someone has written it for themselves, so all of it stays as it is.
+    #[serde(skip)]
+    pub is_own: bool,
+}
+
+impl Bar {
+    pub fn label<'a>(&self, item: &'a Item) -> &'a str {
+        match self.is_own {
+            true => &item.label,
+            false => translated(&item.label),
+        }
+    }
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Deserialize)]
@@ -93,6 +117,7 @@ pub struct Bars(Vec<Bar>);
 impl Bars {
     pub fn read(folders: &[PathBuf]) -> Self {
         let mut bars = Vec::new();
+        let own = byo_kit::folders::config();
         for folder in folders {
             let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
             let mut files: Vec<_> = entries.map(|e| e.path()).collect();
@@ -100,7 +125,10 @@ impl Bars {
             files.sort();
             for file in files {
                 match read(&file) {
-                    Ok(bar) => bars.push(bar),
+                    Ok(mut bar) => {
+                        bar.is_own = folder.starts_with(&own);
+                        bars.push(bar);
+                    }
                     Err(e) => tracing::warn!("{}: {e}", file.display()),
                 }
             }
@@ -171,6 +199,29 @@ mod tests {
         for file in std::fs::read_dir(folder).unwrap().flatten() {
             read(&file.path()).unwrap_or_else(|e| panic!("{file:?}: {e}"));
         }
+    }
+
+    /// Labels are found in the catalogs as they are in the files, and those of people stay.
+    #[test]
+    fn labels_in_another_language() {
+        let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("menus");
+        let mut bar = read(&folder.join("chromium.toml")).unwrap();
+        byo_kit::localized::within("de", || {
+            let labels: Vec<_> = bar.menu.iter().map(|i| bar.label(i)).collect();
+            assert_eq!(labels[..2], ["Datei", "Bearbeiten"]);
+            let file = &bar.menu[0].items;
+            assert!(
+                file.iter()
+                    .any(|i| bar.label(i) == "Seite speichern unter …")
+            );
+            assert!(standard_edit(&bar));
+            bar.is_own = true;
+            assert_eq!(bar.label(&bar.menu[0]), "File");
+        });
+    }
+
+    fn standard_edit(bar: &Bar) -> bool {
+        bar.menu.iter().any(|i| crate::standard::is_edit(&i.label))
     }
 
     #[test]

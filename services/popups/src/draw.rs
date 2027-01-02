@@ -415,6 +415,11 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
             false if is_phone => String::new(),
             false => keys.show(text(item, "shortcut")),
         };
+        let detail = cut(text(item, "detail"), 80);
+        if !detail.is_empty() {
+            let class = format!("text-sm truncate min-w-0 ps-shortcut {faint}");
+            page.text(&format!("{id}-detail"), &detail, &class);
+        }
         if !more.is_empty() {
             let class = format!("text-sm whitespace-nowrap ps-shortcut {faint}");
             page.text(&format!("{id}-more"), &more, &class);

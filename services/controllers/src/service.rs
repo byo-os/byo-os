@@ -9,6 +9,7 @@ use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::own_pointer;
 use byo_kit::page::flag_if;
 use byo_kit::plain;
 use byo_kit::props::{get, number};
@@ -23,6 +24,7 @@ use crate::Input;
 use crate::foreign::{self, Made, Press};
 use crate::games::{self, Game, Heard, MOST_PLAYERS};
 use crate::navigate::{self, Do, Key, Navigation};
+use crate::pointer::{self, Pointer};
 use crate::real::{self, Handle, Info, News};
 use crate::screen::{Done, OnScreen, Wish};
 use crate::setup::{Options, Others, SETTINGS, Show, StickUse};
@@ -32,7 +34,6 @@ const KEYS: &str = "keys";
 /// Another one for apps that only know keys, whose arrows are only arrows
 const PLAIN_KEYS: &str = "plain-keys";
 const MANAGER: &str = "windows:manager";
-const POINTER: &str = "compositor:pointer";
 /// How often we look whether an app has our controller open, and how full batteries are
 const LOOKS: Duration = Duration::from_secs(2);
 const BATTERY: Duration = Duration::from_secs(60);
@@ -105,6 +106,7 @@ pub struct Service {
     pads: Vec<Pad>,
     pub screen: OnScreen,
     navigation: Navigation,
+    pointer: Pointer,
     /// Someone has closed the one on the screen for this game.
     is_closed: bool,
     target: Target,
@@ -147,6 +149,7 @@ impl Service {
             pads: Vec::new(),
             screen: OnScreen::default(),
             navigation: Navigation::default(),
+            pointer: Pointer::default(),
             is_closed: false,
             target: Target::Desktop,
             game: None,
@@ -487,6 +490,10 @@ impl Service {
             }
             return true;
         }
+        // What it moves itself is no finger on it.
+        if own_pointer::is_from_here(props) {
+            return false;
+        }
         if get(props, "pointer-type") == Some("touch") {
             self.is_touched = true;
         }
@@ -585,6 +592,7 @@ impl Service {
                     made.hold(&State::default());
                 }
                 self.press(Vec::new());
+                self.choose_pointer(false);
             }
             Target::Desktop => {
                 let all = self.navigation.leave();
@@ -674,6 +682,7 @@ impl Service {
             Target::Foreign(..) => self.hold_foreign(),
             Target::Desktop => {
                 if self.options.navigates {
+                    self.use_pointer();
                     let state = self.players[0].state;
                     let around = self.around();
                     let all = self.navigation.update(&state, around, self.now);
@@ -727,10 +736,51 @@ impl Service {
 
     // -- Everything that isn't a game ----------------------------------------------------
 
-    fn act(&self, all: Vec<Do>) {
+    /// Whoever moves a pointer says which one: the controller on the screen has its own.
+    fn use_pointer(&mut self) {
+        let is_moved = |state: &State| match self.target {
+            Target::Desktop => length(state.left) >= 0.05,
+            _ => length(state.right) >= 0.05,
+        };
+        let is_on_screen = match self.target {
+            Target::Desktop => is_moved(&self.screen.state()),
+            // Games that look around with the mouse want that, unless it is what holds the stick.
+            _ => self.screen.is_by_mouse() && is_moved(&self.screen.state()),
+        };
+        let app = self.app();
+        // Some real ones are never quite still.
+        let is_by_pad = |p: &Pad| is_moved(&self.options.apply(&p.state, &p.info.kind, &app));
+        let is_gone = self.screen.wants().is_none();
+        let has_own = match self.pointer.has_own() {
+            true => !is_gone && (is_on_screen || !self.pads.iter().any(is_by_pad)),
+            false => is_on_screen,
+        };
+        self.choose_pointer(has_own);
+    }
+
+    fn choose_pointer(&mut self, has_own: bool) {
+        if has_own == self.pointer.has_own() {
+            return;
+        }
+        let all = self.navigation.leave();
+        self.act(all);
+        let pointer = &mut self.pointer;
+        self.out.batch(|em| pointer.choose(has_own, em));
+    }
+
+    /// Where our own pointer begins: in the middle of what isn't covered, as the one of the trackpad
+    fn middle(&self) -> Option<pointer::Place> {
+        let screen = self.screens.main()?;
+        let middle = (screen.place.width / 2.0, screen.place.height / 2.0);
+        Some((middle, screen.id.clone()))
+    }
+
+    fn act(&mut self, all: Vec<Do>) {
         if all.is_empty() {
             return;
         }
+        let start = self.middle();
+        let (start, pointer) = (start.as_ref(), &mut self.pointer);
         let seat = [val("seat", "compositor:seat")];
         self.out.batch(|em| {
             for act in all {
@@ -754,21 +804,10 @@ impl Service {
                         let by = [val("dx", format!("{x:.1}")), val("dy", format!("{y:.1}"))];
                         em.message("scroll-by", KEYS, &by)?;
                     }
-                    Do::Move(x, y) => {
-                        let by = [
-                            val("dx", format!("{x:.2}")),
-                            val("dy", format!("{y:.2}")),
-                            flag("shown"),
-                            flag("snap"),
-                        ];
-                        em.message("point", POINTER, &by)?;
-                    }
-                    Do::Snap => em.message("point", POINTER, &[flag("snap")])?,
-                    Do::Hide => em.message("point", POINTER, &[val("dx", "0")])?,
-                    Do::Click(button, is_down) => {
-                        let kind = if is_down { "press" } else { "release" };
-                        em.message(kind, POINTER, &[val("button", button)])?;
-                    }
+                    Do::Move(x, y) => pointer.go((x, y), true, start, em)?,
+                    Do::Snap => pointer.snap(em)?,
+                    Do::Hide => pointer.hide(em)?,
+                    Do::Click(button, is_down) => pointer.press(button, is_down, start, em)?,
                     Do::Switch(is_next) => {
                         let kind = match is_next {
                             true => "switch-next",
@@ -806,6 +845,7 @@ impl Service {
     fn hold_foreign(&mut self) {
         let state = self.players[0].state;
         if self.gives_keys() {
+            self.use_pointer();
             self.press(foreign::as_keys(&state));
             let looks = foreign::looks(&state, 1.0) != (0.0, 0.0);
             self.moved_at = match (looks, self.moved_at) {
@@ -855,6 +895,8 @@ impl Service {
         };
         let all = { steps(&old, new).into_iter().map(|p| (p, false)) }
             .chain(steps(new, &old).into_iter().map(|p| (p, true)));
+        let start = self.middle();
+        let (start, pointer) = (start.as_ref(), &mut self.pointer);
         let has_shift = new.contains(&Press::Key("Shift", "ShiftLeft"));
         let has_ctrl = new.contains(&Press::Key("Control", "ControlLeft"));
         self.out.batch(|em| {
@@ -867,10 +909,7 @@ impl Service {
                         let kind = if is_down { "keydown" } else { "keyup" };
                         em.message(kind, PLAIN_KEYS, &props)?;
                     }
-                    Press::Mouse(button) => {
-                        let kind = if is_down { "press" } else { "release" };
-                        em.message(kind, POINTER, &[val("button", button)])?;
-                    }
+                    Press::Mouse(button) => pointer.press(button, is_down, start, em)?,
                 }
             }
             Ok(())
@@ -1122,8 +1161,11 @@ impl Service {
         {
             let (x, y) = foreign::looks(&player.state, (now - at).as_secs_f32().min(0.1));
             self.moved_at = Some(now);
-            let by = [val("dx", format!("{x:.1}")), val("dy", format!("{y:.1}"))];
-            self.out.batch(|em| em.message("point", POINTER, &by));
+            let by = (f64::from(x), f64::from(y));
+            let start = self.middle();
+            let pointer = &mut self.pointer;
+            self.out
+                .batch(|em| pointer.go(by, false, start.as_ref(), em));
         }
     }
 

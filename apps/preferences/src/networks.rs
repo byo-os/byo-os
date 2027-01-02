@@ -12,6 +12,11 @@ use crate::parts::{button, card, icon, label, plain_row, row, row_with_icon, swi
 /// With more than this many, there is a field to search in.
 const FEW: usize = 8;
 
+/// The page about networks
+const HELP: &str = "help:preferences#connect-to-a-network";
+/// The one about addresses and so on, for the sheet
+pub const HELP_ADDRESSES: &str = "help:preferences#set-a-network-address-yourself";
+
 impl Hardware {
     fn of_kind(&self, kind: &str) -> Vec<&Object> {
         let mut all = self.all("network");
@@ -100,6 +105,13 @@ impl Hardware {
                 });
             }
         });
+        self.draw_help(page);
+    }
+
+    fn draw_help(&self, page: &mut Page) {
+        if self.has_help {
+            byo_kit::help::line("network-help", HELP, page);
+        }
     }
 
     pub fn draw_networks(&self, page: &mut Page) {
@@ -130,6 +142,7 @@ impl Hardware {
                 }
             });
         }
+        self.draw_help(page);
     }
 
     fn draw_network(&self, network: &Object, page: &mut Page) {
@@ -179,6 +192,11 @@ impl Hardware {
                             val("class", "flex-none opacity-70"),
                         ];
                         page.put("icon", &format!("{id}-lock"), &props);
+                    }
+                    if state == "connecting" || self.waits_for(network) {
+                        // There is no space for it on a phone, and the note says it, too.
+                        let small = [val("size", "sm"), val("class", "flex-none phone:hidden")];
+                        page.put("spinner", &format!("{id}-wait"), &small);
                     }
                     if has_details {
                         button(&format!("details-{id}"), tr!("Details…"), "default", page);

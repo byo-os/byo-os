@@ -8,7 +8,7 @@ use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page, Part, flag_if, shorten};
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
-use byo_kit::{context as popup, form};
+use byo_kit::{context as popup, form, help};
 use byo_kit::{formats, tr, tr_later, trc, trc_later, trn};
 
 use super::{APP, App, Ask, Draft, Entry, Kind, Phase, Sheet};
@@ -348,7 +348,7 @@ fn item(index: usize, entry: &Entry) -> Part {
 fn nothing(app: &App) -> Part {
     let has_qemu = app.found.as_ref().is_some_and(|f| !f.archs().is_empty());
     if app.found.is_none() || !app.is_known {
-        return Empty::line(tr!("Looking for machines…")).part("empty");
+        return Empty::busy(tr!("Looking for machines…")).part("empty");
     }
     if !has_qemu || app.tool().is_none() {
         return Part::new("view", "empty", |id, page| {
@@ -567,6 +567,9 @@ fn details(app: &App, entry: &Entry, machine: &Machine) -> Part {
             snapshots(app, entry, page);
             network(machine, page);
             sharing(app, machine, page);
+            if app.opener.is_some() {
+                help::line("details-help", "help:machines#change-the-settings", page);
+            }
         });
     })
 }
@@ -706,14 +709,17 @@ fn network(machine: &Machine, page: &mut Page) {
         form::row("ports", tr!("Forwarded ports"), note, page, |page| {
             let ports: Vec<_> = machine.ports.iter().map(Port::to_string).collect();
             let mut props = vec![
-                val("value", ports.join(", ")),
+                val("values", ports.join("\n")),
                 val("placeholder", "2222:22"),
+                val("format", "port-forward"),
+                // So that they can be typed like in a sentence
+                val("separators", ",; "),
                 val("spelling", "off"),
                 val("events", "change"),
                 val("class", "w-56"),
             ];
             flag_if(&mut props, "disabled", !machine.has_network);
-            page.put("text-field", "set-ports", &props);
+            page.put("token-field", "set-ports", &props);
         });
     });
 }
@@ -864,6 +870,9 @@ fn new(app: &App, draft: &Draft) -> Vec<Part> {
         all.push(text("new-warning", &notes.join(" "), NOTE));
     }
     let actions = Actions::new()
+        .when(app.opener.is_some(), |all| {
+            all.help("sheet-help", "help:machines#create-a-machine")
+        })
         .cancel("sheet-cancel", tr!("Cancel"))
         .confirm("sheet-create", tr!("Create"))
         .disabled_if(!app.is_draft_complete());

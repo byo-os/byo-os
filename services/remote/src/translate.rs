@@ -4,10 +4,11 @@
 //! `remote://office/home/ana`, and the other way around. **No path of the app ever gets to anyone here as it is**, as daemons
 //! would open a file of this computer. The rules of the profile `remote` in `firewall.toml` rely on that.
 
-use byo::{ByteStr, Command, EventKind, Prop, RequestKind, ResponseKind};
+use byo::{ByteStr, Command, EventKind, PragmaKind, Prop, RequestKind, ResponseKind};
 use byo_kit::out::{flag, val};
 use byo_kit::props::get;
 
+use crate::catalogs::Catalogs;
 use crate::{entries, place};
 
 /// Props with a path, or several with one per line
@@ -74,6 +75,8 @@ pub struct Translator {
     client: String,
     /// The home folder there, once it is known
     pub home: String,
+    /// Its translations, which are there
+    pub catalogs: Catalogs,
 }
 
 fn is_ours(name: &str, client: &str) -> bool {
@@ -95,6 +98,7 @@ impl Translator {
             app_id: entries::app_id(computer, app),
             client: client.to_owned(),
             home: String::new(),
+            catalogs: Catalogs::default(),
         }
     }
 
@@ -182,6 +186,31 @@ impl Translator {
         props
     }
 
+    /// What becomes of a `catalog`: one without the path, and with what was read there already.
+    fn catalog_out(&mut self, id: &str, props: Vec<Prop>, is_new: bool) -> Vec<Prop> {
+        let is_gone = props
+            .iter()
+            .any(|p| p.key() == "path" && matches!(p, Prop::Remove { .. }));
+        let path = get(&props, "path").map(|path| {
+            let place = self.place(path)?;
+            place::split(&place).map(|(_, path)| path.to_owned())
+        });
+        let path = path.or(is_gone.then_some(None));
+        let source = get(&props, "source").map(str::to_owned);
+        let mut out = self.props_out(props, false);
+        // It is a language here, and not an address.
+        out.extend(source.as_deref().map(|source| val("source", source)));
+        let id = self.own(id).to_owned();
+        out.extend(self.catalogs.changed(&id, path, source.as_deref(), is_new));
+        out
+    }
+
+    /// An ID of the app without its name
+    fn own<'a>(&self, id: &'a str) -> &'a str {
+        let rest = id.strip_prefix(&*self.client);
+        rest.and_then(|r| r.strip_prefix(':')).unwrap_or(id)
+    }
+
     /// The answer to a request of someone here. It can only have the data itself.
     fn answer_out(&self, props: Vec<Prop>) -> Vec<Prop> {
         let is_path = |p: &Prop| PATHS.contains(&p.key());
@@ -219,7 +248,7 @@ impl Translator {
     }
 
     /// What the app has written
-    pub fn from_app(&self, commands: Vec<Command>) -> Said {
+    pub fn from_app(&mut self, commands: Vec<Command>) -> Said {
         let mut said = Said::default();
         // How deep one is in something that isn't passed on, and whether something like that may begin
         let (mut skipped, mut is_skipping) = (0usize, false);
@@ -243,6 +272,27 @@ impl Translator {
                     if !is_ours(&id, &self.client) =>
                 {
                     is_skipping = true;
+                }
+                Command::Upsert { kind, id, props } if &*kind == "catalog" => {
+                    let props = self.catalog_out(&id, props, true);
+                    said.on.push(Command::Upsert { kind, id, props });
+                }
+                Command::Patch { kind, id, props } if &*kind == "catalog" => {
+                    let props = self.catalog_out(&id, props, false);
+                    said.on.push(Command::Patch { kind, id, props });
+                }
+                Command::Destroy { kind, id } => {
+                    self.catalogs.removed(self.own(&id));
+                    said.on.push(Command::Destroy { kind, id });
+                }
+                // We hear it ourselves, and the app wouldn't be allowed to.
+                Command::Pragma(PragmaKind::Observe(types)) => {
+                    let types = types.into_iter().filter(|t| &**t != "region").collect();
+                    said.on.push(Command::Pragma(PragmaKind::Observe(types)));
+                }
+                Command::Pragma(PragmaKind::Unobserve(types)) => {
+                    let types = types.into_iter().filter(|t| &**t != "region").collect();
+                    said.on.push(Command::Pragma(PragmaKind::Unobserve(types)));
                 }
                 Command::Upsert { kind, id, props } => {
                     let props = self.object_out(&kind, props, true);
@@ -298,11 +348,24 @@ impl Translator {
                 other => said.on.push(other),
             }
         }
+        let is_empty = |c: &Command| match c {
+            Command::Pragma(PragmaKind::Observe(all) | PragmaKind::Unobserve(all)) => {
+                all.is_empty()
+            }
+            _ => false,
+        };
+        said.on.retain(|c| !is_empty(c));
+        if self.catalogs.has_to_listen() {
+            let region = PragmaKind::Observe(vec!["region".into()]);
+            said.on.push(Command::Pragma(region));
+        }
+        // What it waited for may be gone.
+        said.on.extend(self.catalogs.released());
         said
     }
 
     fn request(
-        &self,
+        &mut self,
         kind: RequestKind,
         seq: u64,
         targets: Vec<ByteStr>,
@@ -343,11 +406,16 @@ impl Translator {
             props.retain(|p| p.key() != "inline");
             props.push(flag("inline"));
         }
-        said.on.push(Command::Request {
+        let is_text = is_own && name == "text";
+        let request = Command::Request {
             kind,
             seq,
             targets,
             props,
+        };
+        said.on.extend(match is_text {
+            true => self.catalogs.ask(request),
+            false => Some(request),
         });
     }
 
@@ -375,7 +443,8 @@ impl Translator {
     }
 
     /// What someone here has written to the app
-    pub fn to_app(&self, commands: Vec<Command>) -> Vec<Command> {
+    pub fn to_app(&mut self, mut commands: Vec<Command>) -> Vec<Command> {
+        commands.retain(|c| !self.catalogs.hear(c));
         let one = |command| match command {
             Command::Upsert { kind, id, props } => {
                 let mut props = self.props_in(props);
@@ -667,6 +736,43 @@ mod tests {
         same(
             &into(".paste 1 type=a path=\"/proc/3/fd/4\""),
             ".paste 1 error=too-large",
+        );
+    }
+
+    #[test]
+    fn its_translations() {
+        let mut t = translator();
+        let mut say = |payload: &str| {
+            let said = t.from_app(byo::parser::parse(payload).unwrap());
+            (write(&said.on), t.catalogs.is_waiting())
+        };
+        // Without a folder, it has all itself.
+        let own = "+catalog own language=ja text=\"msgid\" source=en";
+        let (said, is_waiting) = say(own);
+        same(&said, own);
+        assert!(!is_waiting);
+        // The path never gets here, as the daemon would read a folder of this computer.
+        let (said, is_waiting) = say("+catalog main path=\"/home/ana/po\" source=pt-BR");
+        same(&said, "+catalog main source=pt-BR #observe region");
+        assert!(is_waiting);
+        for payload in [
+            "@catalog main path=\"/etc\"",
+            "@catalog app-remote_office_notes:main path=\"~/po\"",
+        ] {
+            assert!(!say(payload).0.contains("path"));
+        }
+        assert_eq!(say("?text 0 main message=a").0, "");
+        let (said, is_waiting) = say("-catalog main");
+        same(&said, "-catalog main ?text 0 main message=a");
+        assert!(!is_waiting);
+        // It isn't told what we hear.
+        same(
+            &say("#observe region #unobserve region,theme").0,
+            "#unobserve theme",
+        );
+        same(
+            &into("+region settings:region language=ja !click 0 a"),
+            "!click 0 a",
         );
     }
 

@@ -259,7 +259,7 @@ fn describe(change: &Change) -> String {
 
 fn stage(window: &Window) -> Vec<Part> {
     let loaded = match &window.stage {
-        Stage::Loading => return vec![empty("loading", "", tr!("Loading…"))],
+        Stage::Loading => return vec![Empty::busy(tr!("Loading…")).part("empty-loading")],
         Stage::Trouble(trouble) => return vec![problem(window, trouble)],
         Stage::Ready(loaded) => loaded,
     };
@@ -269,7 +269,7 @@ fn stage(window: &Window) -> Vec<Part> {
     let mut all = vec![head(window, item)];
     all.extend(window.note.as_ref().map(note));
     let Some(look) = &window.look else {
-        all.push(empty("loading", "", tr!("Loading…")));
+        all.push(Empty::busy(tr!("Loading…")).part("empty-loading"));
         return all;
     };
     all.push(match (window.is_diff(), &look.diff, &look.preview) {

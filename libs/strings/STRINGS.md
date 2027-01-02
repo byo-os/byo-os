@@ -8,6 +8,7 @@ What programs say is in their source in English, and the translations are in `as
 | `templates/common.pot` | words for all programs, such as “Cancel”, written by hand. They aren't in other templates |
 | `templates/apps.pot` | names of apps and so on, from the `app.toml` files |
 | `templates/components.pot`, `widgets.pot` | what components and widgets are called and for, from `services/components/list` and `services/widgets/widgets` |
+| `templates/app-menus.pot` | the menu bars that `byo-menus` has for apps of others, from `services/menus/menus` |
 | `<language>/<program>.po` | the translations |
 | `glossary/<language>.toml` | what things are called, and the style. Read it before translating. A language with a glossary is one that we have |
 

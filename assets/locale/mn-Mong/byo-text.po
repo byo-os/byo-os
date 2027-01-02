@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr ""
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "ᠰᠣᠩᠭᠣᠯᠲᠠ᠎ᠶᠢ ᠪᠣᠯᠢᠬᠤ"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "ᠲᠠᠭᠠᠮᠠᠭᠯᠠᠯ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 

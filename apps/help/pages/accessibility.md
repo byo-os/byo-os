@@ -5,7 +5,7 @@ Hear what is on the screen, make it larger, or use your computer without a mouse
 
 ## Use the screen reader
 
-Press ⌘F5 to turn it on or off. It needs a voice, which you can get in [Spoken Text](byo-settings:speech) settings.
+Press ⌘F5 to turn it on or off. If you turned it on by accident, you can also choose **Turn Off** in the panel at the top right, where a single tap is enough. It needs a voice, which you can get in [Spoken Text](byo-settings:speech) settings.
 
 Hold Caps Lock or Insert, and press:
 
@@ -23,9 +23,13 @@ Hold Caps Lock or Insert, and press:
 | W | Say the title of the window |
 | I | Say more about the item |
 | C | Copy what was read last |
-| / | Open this page |
+| / | Hear these keys |
 
 Press Control to stop speaking. On websites, the letters and numbers also work by themselves while you aren’t typing.
+
+### Try out an app
+
+Turn on *Show captions* in [Screen Reader](byo-settings:accessibility) settings to see what is read, and the most important keys, at the bottom of the screen. It also works without a voice.
 
 ## Use the screen reader with touch
 

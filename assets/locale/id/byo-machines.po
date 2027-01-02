@@ -648,10 +648,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "Setiap port komputer ini hanya dapat digunakan sekali."
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "“{text}” tidak valid. Masukkan port seperti “2222:22” atau “5353:53/udp”."
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "Tidak dapat menampilkan folder: {error}"
 
@@ -728,6 +724,9 @@ msgstr "Anda tidak memiliki izin untuk menggunakan KVM. Tambahkan akun Anda ke g
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM tidak tersedia. Virtualisasi perangkat keras mungkin dimatikan di pengaturan firmware komputer ini."
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "“{text}” tidak valid. Masukkan port seperti “2222:22” atau “5353:53/udp”."
 
 #~ msgid "Restart"
 #~ msgstr "Mulai Ulang"

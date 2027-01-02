@@ -121,6 +121,15 @@ msgstr "همهٔ پرونده‌ها"
 msgid "The web engine quit unexpectedly."
 msgstr "موتور وب به طور نامنتظر بسته شد."
 
+#: services/webview/src/over.rs
+#: services/webview/src/webviews.rs
+msgid "Deselect"
+msgstr "لغو انتخاب"
+
+#: services/webview/src/over.rs
+msgid "More"
+msgstr "بیشتر"
+
 #: services/webview/src/view.rs
 msgid "This page can’t be displayed"
 msgstr "نمی‌توان این صفحه را نمایش داد"

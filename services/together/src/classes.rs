@@ -45,7 +45,7 @@ static DOMAINS: [Domain; 68] = [
     domain("accessibility",
         "reader reader-rate reader-voice reader-detail reader-punctuation reader-emoji reader-clean \
          reader-longest reader-typing reader-notifications reader-modifier reader-quick-keys reader-navigation \
-         reader-rotor reader-ring zoom-kind zoom-filter zoom-smooth zoom-follow hover-text hover-typing \
+         reader-rotor reader-ring reader-captions zoom-kind zoom-filter zoom-smooth zoom-follow hover-text hover-typing \
          hover-color hover-size color-filter color-intensity color-tint invert white-point sticky-keys \
          slow-keys bounce-keys key-repeat mouse-keys mouse-keys-speed double-click dwell dwell-time \
          dwell-radius dwell-panel head-gestures switch-control switch-auto switch-time switch-rounds \

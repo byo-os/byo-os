@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Önceki Adım"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Şu Anki Konum"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Otomatik"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Haritalar"
 
@@ -279,11 +279,11 @@ msgstr "Sunucu geçersiz bir yanıt gönderdi"
 msgid "Your places can’t be saved"
 msgstr "Yerleriniz kaydedilemiyor"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Sonra {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Konumunuz bulunuyor…"
 

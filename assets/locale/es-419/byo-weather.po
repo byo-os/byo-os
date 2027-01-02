@@ -6,51 +6,51 @@ msgstr ""
 "Language: es_419\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "El servidor cambió. Vuelve a intentarlo."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "No se puede acceder al servidor."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "El servidor envió una respuesta no válida."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "El servidor rechazó la solicitud."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "El servidor está ocupado. Vuelve a intentarlo más tarde."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "El servidor indicó un error."
 
-#: services/weather/src/main.rs
-msgid "There are no places."
-msgstr "No hay lugares."
-
-#: services/weather/src/main.rs
-msgid "The place doesn’t exist."
-msgstr "El lugar no existe."
-
-#: services/weather/src/main.rs
-msgid "There’s nothing to undo."
-msgstr "No hay nada que deshacer."
-
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "Las coordenadas no son válidas."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
+msgid "There are no places."
+msgstr "No hay lugares."
+
+#: services/weather/src/lib.rs
+msgid "The place doesn’t exist."
+msgstr "El lugar no existe."
+
+#: services/weather/src/lib.rs
+msgid "There’s nothing to undo."
+msgstr "No hay nada que deshacer."
+
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "Falta el nombre."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "Falta el texto de búsqueda."
 

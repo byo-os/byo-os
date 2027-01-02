@@ -21,6 +21,14 @@ A machine is fast if it has the same architecture as this computer. Others are e
 | ⌘E | Eject the disc image |
 | F11 | Full screen |
 
+## Change the settings
+
+Select the machine, and press ⌘I. If it’s running, changes take effect the next time it starts.
+
+- **Processors** and **Memory** are taken from this computer while the machine runs. Leave enough for everything else.
+- **Forwarded ports** let you reach a service in the machine from this computer. Enter the port on this computer, a colon, and the port in the machine. With `2222:22`, for example, `ssh -p 2222 localhost` connects to its SSH server. For UDP, add `/udp`, as in `5353:53/udp`. Press Return or type a comma after each. Entries that aren’t valid are red and aren’t saved.
+- **Shared folder** makes a folder of this computer available in a Linux machine. It can only change files there if you turn on *Allow changes*.
+
 ## Go back to an earlier state
 
 Take a snapshot before you change something important. Restoring it brings back the disk as it was then. Everything since is lost.

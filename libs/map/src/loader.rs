@@ -11,12 +11,14 @@ use std::fs;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::{Arc, Condvar, Mutex, MutexGuard, Weak};
+use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, Weak, mpsc};
+use std::thread;
 use std::time::{Duration, Instant};
 
 use byo_kit::icons::Picture;
 use byo_kit::tr;
-use byo_kit::web::{Request, is_safe, quoted};
+use byo_kit::web::{Curl, Fetch, HAS_CURL, Hosts, Reply, Request, is_safe, quoted};
 
 use crate::cache::{self, Facts};
 use crate::shapes::Shapes;
@@ -30,7 +32,10 @@ pub const AGENT: &str = concat!(
 );
 /// How many are asked for with one connection
 const BATCH: usize = 8;
+const AT_ONCE: usize = 4;
 const LARGEST: u64 = 2_000_000;
+/// How often a server can send us on
+const MOVES: usize = 3;
 /// How long to wait after something went wrong
 const OFFLINE: Duration = Duration::from_secs(10);
 const BUSY: Duration = Duration::from_secs(60);
@@ -689,6 +694,19 @@ fn schemes(url: &str) -> Option<&'static str> {
     })
 }
 
+/// What to ask for. Nothing if it isn't encrypted
+fn request(url: &str, old: Option<&Facts>) -> Option<Request> {
+    let old = old.cloned().unwrap_or_default();
+    is_safe(url).then(|| Request {
+        since: old.modified,
+        etag: old.etag,
+        largest: LARGEST,
+        hosts: Hosts::Any,
+        moves: MOVES,
+        ..Request::new(url, AGENT)
+    })
+}
+
 /// What curl should do, in the format of its settings. It says how each one went at once, with its
 /// place in the list, on stderr, as it doesn't wait there until there is more. Nothing if one of them isn't
 /// encrypted
@@ -696,13 +714,7 @@ fn config(urls: &[String], is_packed: bool, work: &Path, old: &[Option<Facts>]) 
     let mut all = String::new();
     for (i, (url, old)) in urls.iter().zip(old).enumerate() {
         let scheme = schemes(url)?;
-        let old = old.clone().unwrap_or_default();
-        let request = Request {
-            since: old.modified,
-            etag: old.etag,
-            largest: LARGEST,
-            ..Request::new(url, AGENT)
-        };
+        let request = request(url, old.as_ref())?;
         if i > 0 {
             all += "next\n";
         }
@@ -710,7 +722,7 @@ fn config(urls: &[String], is_packed: bool, work: &Path, old: &[Option<Facts>]) 
         let lines = [
             request.settings().join("\n"),
             "location".to_owned(),
-            "max-redirs = 3".to_owned(),
+            format!("max-redirs = {MOVES}"),
             format!("proto-redir = {}", quoted(scheme)),
             format!("output = {}", file("body")),
             format!("dump-header = {}", file("head")),
@@ -726,6 +738,8 @@ fn config(urls: &[String], is_packed: bool, work: &Path, old: &[Option<Facts>]) 
     Some(all)
 }
 
+/// Ask for all of them, a few at once. One process for all of them has fewer connections, so that is better where there is
+/// a `curl`.
 fn ask(
     urls: &[String],
     is_packed: bool,
@@ -740,9 +754,72 @@ fn ask(
     if let Err(e) = fs::create_dir_all(&work) {
         return tracing::warn!("can't write to {}: {e}", work.display());
     }
+    if HAS_CURL {
+        ask_curl(&config, &work, &mut tell);
+    } else {
+        ask_each(&Curl, urls, old, &work, &mut tell);
+    }
+    drop(fs::remove_dir_all(&work));
+}
+
+/// Ask for them one by one, as [`Curl`] can do that without a program.
+fn ask_each(
+    web: &(impl Fetch + Sync),
+    urls: &[String],
+    old: &[Option<Facts>],
+    work: &Path,
+    tell: &mut impl FnMut(usize, u16, Place),
+) {
+    let next = AtomicUsize::new(0);
+    let (sender, answers) = mpsc::channel();
+    let run = |sender: mpsc::Sender<_>| {
+        loop {
+            let i = next.fetch_add(1, Relaxed);
+            let Some(url) = urls.get(i) else {
+                return;
+            };
+            let old = old.get(i).and_then(Option::as_ref);
+            let reply = request(url, old).map(|request| web.get(&request));
+            if sender.send((i, reply)).is_err() {
+                return;
+            }
+        }
+    };
+    thread::scope(|scope| {
+        for _ in 0..AT_ONCE.min(urls.len()) {
+            let sender = sender.clone();
+            scope.spawn(|| run(sender));
+        }
+        drop(sender);
+        for (i, reply) in answers {
+            let reply = match reply {
+                Some(Ok(reply)) => reply,
+                // As curl says it
+                _ => Reply::default(),
+            };
+            let (body, headers) = (work.join("body"), work.join("head"));
+            let is_there =
+                fs::write(&body, &reply.body).is_ok() && fs::write(&headers, reply.head()).is_ok();
+            let place = Place {
+                body: &body,
+                headers: &headers,
+            };
+            tell(i, if is_there { reply.status } else { 0 }, place);
+        }
+    });
+}
+
+fn ask_curl(config: &str, work: &Path, tell: &mut impl FnMut(usize, u16, Place)) {
     let child = Command::new("curl")
         // First, so that nobody's settings count
-        .args(["-q", "--parallel", "--parallel-max", "4", "--config", "-"])
+        .args([
+            "-q",
+            "--parallel",
+            "--parallel-max",
+            &AT_ONCE.to_string(),
+            "--config",
+            "-",
+        ])
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::piped())
@@ -776,7 +853,6 @@ fn ask(
         }
     }
     drop(child.wait());
-    drop(fs::remove_dir_all(&work));
 }
 
 fn read_status(line: &str) -> Option<(usize, u16)> {
@@ -786,6 +862,8 @@ fn read_status(line: &str) -> Option<(usize, u16)> {
 
 #[cfg(test)]
 mod tests {
+    use byo_kit::web::Trouble;
+
     use super::*;
 
     fn tile(x: i64) -> Tile {
@@ -902,6 +980,40 @@ mod tests {
         assert!(second.contains(r#"write-out = "%{stderr}1 %{http_code}\n""#));
         assert!(second.contains("user-agent = \"byo-maps/"));
         assert_eq!(quoted("a\nurl = b"), "\"aurl = b\"");
+    }
+
+    #[test]
+    fn without_curl() {
+        struct Nine;
+        impl Fetch for Nine {
+            fn get(&self, request: &Request) -> Result<Reply, Trouble> {
+                let name = request.url.rsplit('/').next().unwrap();
+                match name {
+                    "3" => Err(Trouble::Offline),
+                    _ if !request.etag.is_empty() => Ok(Reply::of(304, &[], b"")),
+                    _ => Ok(Reply::of(200, &[("etag", name)], name.as_bytes())),
+                }
+            }
+        }
+        let work = std::env::temp_dir().join(format!("byo-maps-each-{}", std::process::id()));
+        fs::create_dir_all(&work).unwrap();
+        let urls: Vec<_> = (0..9).map(|i| format!("https://a.org/{i}")).collect();
+        let mut old = vec![None; 9];
+        old[5] = Some(Facts {
+            etag: "x".into(),
+            ..Facts::default()
+        });
+        let mut all = vec![String::new(); 9];
+        ask_each(&Nine, &urls, &old, &work, &mut |i, status, place| {
+            let text = |path| fs::read_to_string(path).unwrap();
+            all[i] = format!("{status} {}{}", text(place.headers), text(place.body));
+        });
+        assert_eq!(all[0], "200 etag: 0\n0");
+        assert_eq!(
+            (all[3].as_str(), all[5].as_str(), all[8].as_str()),
+            ("0 ", "304 ", "200 etag: 8\n8")
+        );
+        fs::remove_dir_all(&work).unwrap();
     }
 
     #[test]

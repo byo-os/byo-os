@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "لم تُحدد أي كلمة سر"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "موقع الويب"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "كلمة السر هذه سهلة التخمين. غيّرها على موقع الويب أو في التطبيق، ثم حدّثها هنا."
 
@@ -114,10 +118,6 @@ msgstr "تستخدم كلمة السر هذه في مكان آخر أيضًا. �
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "اسم المستخدم"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "موقع الويب"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

@@ -170,7 +170,7 @@ impl Say {
 }
 
 /// What a sign is called in the language of the person
-fn sign_name(name: &'static str) -> &'static str {
+pub fn sign_name(name: &'static str) -> &'static str {
     match name {
         "at" => trc!("sign", "at"),
         "number" => trc!("sign", "number"),

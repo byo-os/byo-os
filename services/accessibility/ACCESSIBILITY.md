@@ -60,6 +60,13 @@ Nothing has to be done for texts and the controls of the daemons. Otherwise:
 - What is chosen in a list or menu that has the focus as a whole says `aria-selected` or `aria-current`.
 - What is only there for the eye is `aria-hidden=true`.
 
+## While the screen is locked
+
+Then there is only the lock: the reader reads what is in it, and nothing of windows, menus and notifications behind it, and Voice Control does nothing. `?places` of the
+compositor only has what is in the lock, too. Keys, zoom and filters work as always. What goes into password fields is unknown to us everywhere, as the compositor only says `secret`.
+
+The login screen doesn't have this program yet.
+
 ## Websites, and apps of other desktops
 
 What is on a website is asked for with `?page-contents`, as agents do, see [`BROWSER.md`](../../apps/browser/BROWSER.md).

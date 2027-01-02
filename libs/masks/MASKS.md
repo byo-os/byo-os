@@ -31,7 +31,7 @@ the first one where the least has to be added. A caret stays after the character
 They are in [`formats.toml`](formats.toml), and have names such as `br.cpf`, `de.plate` or `mac`. What each country has in a form of its own can also be named without the country:
 `phone`, `plate`, `postal-code`, `vat`, `tax-id`, `person-id` and `company-id` are those of the country that is given, and the first one if it has several.
 
-- Numbers and addresses: `ipv4`, `ipv4-cidr`, `ipv6`, `ipv6-cidr`, `mac`, `eui64`, `port`, `hostname`, `email`, `url`, `uuid`, `semver`, `asn`, `hex-color`, `imei`, `iccid`
+- Numbers and addresses: `ipv4`, `ipv4-mask`, `ipv4-cidr`, `ipv6`, `ipv6-cidr`, `mac`, `eui64`, `port`, `port-forward` (`2222:22` or `5353:53/udp`), `hostname`, `email`, `url`, `website` (also without `https://`), `uuid`, `semver`, `asn`, `hex-color`, `imei`, `iccid`
 - Money: `iban`, `bic`, `card` (whose brand is found by its first digits), `card.expiry`, `card.cvc`, `sepa-creditor`, `br.boleto`
 - Codes: `isbn-13`, `isbn-10`, `issn`, `ean-13`, `ean-8`, `upc-a`, `gtin-14`, `vin`, `lei`
 - Others: `date`, `time`, `date-time` (ISO 8601), `coordinates`
@@ -45,7 +45,7 @@ A problem is either `Incomplete` or `Wrong`, which is a digit that doesn't fit t
 is published:
 
 - Formats with `soft` are never `Wrong`, as their check digits aren't official, or known to have exceptions.
-- Phone numbers in another form than usual are fine, as no list of them is complete.
+- Phone numbers in another form than usual are fine, as no list of them is complete. They can have an extension: `ext. 12`, `x12` or `,12`, which is `;ext=12` in `plain`.
 - Where nobody publishes a check, such as for SSN, NINO, PAN and RFC, only the form counts.
 - That a number is right doesn't mean that it belongs to anyone, or that an address exists.
 

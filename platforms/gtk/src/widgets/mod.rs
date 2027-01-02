@@ -75,6 +75,7 @@ button.osd.byo-tool { min-width: 24px; min-height: 24px; }
 .linked button.byo-last:dir(ltr), .linked button.byo-first:dir(rtl) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
 .linked button.byo-first:dir(ltr), .linked button.byo-last:dir(rtl) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 button.byo-link { min-height: 0; padding: 0; }
+button.byo-link.term { color: inherit; }
 .byo-row, .byo-row > row { min-height: 0; margin: 0; padding: 0; }
 .byo-row > row.byo-over { box-shadow: inset 0 0 0 2px @accent_bg_color; }
 entry.byo-frame { min-width: 0; min-height: 0; padding: 0; }

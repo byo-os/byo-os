@@ -8,6 +8,7 @@ use byo::screens::Screens;
 use byo::tree::ObjectTree;
 use byo_access::rotor::Element;
 use byo_kit::bar;
+use byo_kit::keys::KeyStyle;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::{get, has, number};
@@ -24,7 +25,8 @@ pub const POINTER: &str = "compositor:pointer";
 pub const KEYS: &str = "keys";
 
 /// What is always known, as soon as anything is on
-const WINDOWS: [&str; 9] = [
+const WINDOWS: [&str; 10] = [
+    "lock",
     "window-info",
     "space",
     "screen",
@@ -99,6 +101,9 @@ pub struct Hub {
     asked_pages: BTreeSet<String>,
     /// What has the focus of whoever is here
     pub focus: Option<String>,
+    /// The screen is locked, and nobody may hear what is behind that, or do something there. As for the compositor, only the prop
+    /// `open` ends it, not that the object is gone.
+    pub is_locked: bool,
     /// Something has changed in what one sees.
     pub is_new: bool,
     has_keys: bool,
@@ -120,6 +125,7 @@ impl Hub {
             pages: HashMap::new(),
             asked_pages: BTreeSet::new(),
             focus: None,
+            is_locked: false,
             is_new: false,
             has_keys: false,
             #[cfg(target_os = "linux")]
@@ -151,6 +157,12 @@ impl Hub {
         self.settings.insert(key.to_owned(), value.to_owned());
     }
 
+    /// How people are used to seeing keys
+    pub fn key_style(&self) -> KeyStyle {
+        let all = self.tree.objects_of_type("key-bindings");
+        KeyStyle::from_name(all.first().map(|o| text(o, "style")))
+    }
+
     // -- What is there -----------------------------------------------------------
 
     /// Hear of as much as is needed now. What people see is nobody's business as long as nothing here is on.
@@ -180,6 +192,9 @@ impl Hub {
         if new.iter().any(|t| SHOWN.contains(t)) {
             self.out.batch(|em| em.tap_many(&["*!focus", "*!blur"]));
         }
+        if old.contains(&"lock") {
+            self.is_locked = false;
+        }
         for kind in &old {
             let gone: Vec<String> = (self.tree.objects_of_type(kind))
                 .iter()
@@ -193,6 +208,15 @@ impl Hub {
     pub fn apply(&mut self, commands: &[Command]) {
         for command in commands {
             self.screens.apply(command);
+            match command {
+                Command::Upsert { kind, props, .. } if &**kind == "lock" => {
+                    self.is_locked = !has(props, "open");
+                }
+                Command::Patch { kind, props, .. } if &**kind == "lock" && has(props, "open") => {
+                    self.is_locked = false;
+                }
+                _ => {}
+            }
         }
         if !self.observed.is_empty() && !commands.is_empty() {
             self.tree.apply(commands, str::to_owned, |_, _| ());
@@ -200,8 +224,17 @@ impl Hub {
         }
     }
 
-    /// Those in front are first.
+    /// Those in front are first. While the screen is locked, there is only the lock.
     pub fn windows(&self) -> Vec<Window> {
+        if self.is_locked {
+            let locks = self.tree.objects_of_type("lock");
+            let of = |lock: &&Object| Window {
+                view: lock.id.clone(),
+                is_active: true,
+                ..Window::default()
+            };
+            return locks.iter().map(of).collect();
+        }
         let apps = self.tree.objects_of_type("application");
         let of = |info: &&Object| {
             let app = text(info, "app-id").to_owned();
@@ -232,6 +265,9 @@ impl Hub {
 
     /// The menu in front, if one is open
     pub fn popup(&self) -> Option<String> {
+        if self.is_locked {
+            return None;
+        }
         let roots = self.tree.roots().into_iter();
         let all = roots.filter_map(|id| self.tree.get(id));
         let all = all.filter(|o| {

@@ -9,12 +9,14 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::formats;
 use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, options, val};
-use byo_kit::page::{Page, Part, Parts};
+use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has};
+use byo_kit::tokens::Tokens;
 use byo_kit::{tr, trc};
 use jiff::civil;
 
 use crate::hardware::{Hardware, explain};
+use crate::networks::HELP_ADDRESSES;
 use crate::parts::{button, card, row, select, switch, wide_row};
 use crate::zones;
 
@@ -27,6 +29,9 @@ const MOST: usize = 30;
 const SETTINGS: [&str; 8] = [
     "method", "address", "mask", "router", "method6", "dns", "search", "proxy",
 ];
+
+/// Those that can have several things in them
+const SEVERAL: [&str; 2] = ["dns", "search"];
 
 #[derive(Debug, Clone, PartialEq)]
 enum About {
@@ -44,9 +49,13 @@ pub struct Sheet {
     title: String,
     /// What is in the fields, by their names
     fields: BTreeMap<String, String>,
+    /// The same for those with several things in them
+    tokens: BTreeMap<String, Tokens>,
     /// What `?settings` said
     old: Option<BTreeMap<String, String>>,
     error: String,
+    /// The field that it is about
+    wrong: String,
     is_busy: bool,
     parts: Parts,
 }
@@ -139,7 +148,18 @@ impl Sheet {
         self.fields.get(name).map_or("", String::as_str)
     }
 
+    /// What someone has entered into a field that can have several things in it
+    fn take(&mut self, name: &str, props: &[Prop]) {
+        let tokens = self.tokens.entry(name.to_owned()).or_default();
+        tokens.take(props);
+        let all = tokens.join(", ");
+        self.put(name, &all);
+    }
+
     fn put(&mut self, name: &str, value: &str) {
+        if self.wrong == name {
+            self.wrong.clear();
+        }
         self.fields.insert(name.to_owned(), value.to_owned());
     }
 
@@ -150,19 +170,46 @@ impl Sheet {
 
     /// A row with a field in it
     fn field(&self, name: &str, label: &str, placeholder: &str, page: &mut Page) {
+        // Two of them should be next to each other.
+        let class = match SEVERAL.contains(&name) {
+            true => "w-[280px] max-w-full",
+            false => "w-[190px]",
+        };
         wide_row(&format!("sheet-{name}-r"), label, "", page, |page| {
             let mut props = vec![
                 val("placeholder", placeholder),
                 val("aria-label", label),
-                val("class", "w-[190px]"),
+                val("class", class),
                 val("events", "input,change"),
                 val("spelling", "off"),
             ];
             match name {
                 "password" => props.push(val("purpose", "password")),
+                name if SEVERAL.contains(&name) => {
+                    let tokens = self.tokens.get(name);
+                    props.push(val(
+                        "values",
+                        tokens.map_or_else(String::new, Tokens::values),
+                    ));
+                    props.push(val("separators", ",; "));
+                }
                 name => props.push(val("value", self.of(name))),
             }
-            page.put("text-field", &format!("field-{name}"), &props);
+            let format = match name {
+                "address" | "router" => "ipv4",
+                "mask" => "ipv4-mask",
+                "dns" => "ipv4 ipv6",
+                "search" | "domain" => "hostname",
+                "proxy" => "url",
+                _ => "",
+            };
+            props.extend((!format.is_empty()).then(|| val("format", format)));
+            flag_if(&mut props, "invalid", self.wrong == name);
+            let kind = match SEVERAL.contains(&name) {
+                true => "token-field",
+                false => "text-field",
+            };
+            page.put(kind, &format!("field-{name}"), &props);
         });
     }
 
@@ -443,6 +490,10 @@ impl Hardware {
         let actions = Actions::new().when(!forget.is_empty(), |all| {
             all.danger("sheet-forget", forget).variant("default")
         });
+        let has_addresses = matches!(sheet.about, Some(About::Network(_))) && sheet.old.is_some();
+        let actions = actions.when(self.has_help && has_addresses, |all| {
+            all.help("sheet-help", HELP_ADDRESSES)
+        });
         let apply = match sheet.about {
             Some(About::Join(_)) => trc!("network", "Join"),
             Some(About::Device(_)) => tr!("Save"),
@@ -607,6 +658,11 @@ impl Hardware {
                 if self.sheet.about != Some(about) || has_failed {
                     return;
                 }
+                for name in SEVERAL {
+                    let lines = get(props, name).unwrap_or_default().lines();
+                    let tokens = Tokens::plain(lines.filter(|l| !l.is_empty()));
+                    self.sheet.tokens.insert(name.to_owned(), tokens);
+                }
                 let all = SETTINGS.map(|name| {
                     let value = get(props, name).unwrap_or_default().replace('\n', ", ");
                     (name.to_owned(), value)
@@ -617,6 +673,9 @@ impl Hardware {
             Ask::Configure(_) | Ask::Join if has_failed => {
                 self.sheet.is_busy = false;
                 self.sheet.error = describe_error(props).to_owned();
+                get(props, "field")
+                    .unwrap_or_default()
+                    .clone_into(&mut self.sheet.wrong);
             }
             Ask::Join => self.close_sheet(&mut page),
             Ask::Configure(target) => {
@@ -812,6 +871,9 @@ impl Hardware {
                     page.message("set", &object.id, &[val(name, value)]);
                 }
             }
+            ("input" | "change", "field-dns" | "field-search") => {
+                self.sheet.take(&id["field-".len()..], props);
+            }
             ("input" | "change", id) if id.starts_with("field-") => {
                 let value = get(props, "checked").or(get(props, "value"));
                 self.sheet
@@ -831,6 +893,7 @@ impl Hardware {
             return;
         }
         self.sheet.error.clear();
+        self.sheet.wrong.clear();
         if let Err(error) = self.apply(out) {
             error.clone_into(&mut self.sheet.error);
         }

@@ -6,51 +6,51 @@ msgstr ""
 "Language: zh_Hant\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "伺服器已更動。請再試一次。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "無法連接伺服器。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "伺服器傳回無效的回應。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "伺服器拒絕了要求。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "伺服器忙碌中。請稍後再試一次。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "伺服器回報錯誤。"
 
-#: services/weather/src/main.rs
-msgid "There are no places."
-msgstr "沒有地點。"
-
-#: services/weather/src/main.rs
-msgid "The place doesn’t exist."
-msgstr "地點不存在。"
-
-#: services/weather/src/main.rs
-msgid "There’s nothing to undo."
-msgstr "沒有可以復原的動作。"
-
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "座標無效。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
+msgid "There are no places."
+msgstr "沒有地點。"
+
+#: services/weather/src/lib.rs
+msgid "The place doesn’t exist."
+msgstr "地點不存在。"
+
+#: services/weather/src/lib.rs
+msgid "There’s nothing to undo."
+msgstr "沒有可以復原的動作。"
+
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "缺少名稱。"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "缺少搜尋文字。"
 

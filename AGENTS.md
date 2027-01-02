@@ -990,23 +990,23 @@ It answers only programs with the profile `chat`. The app is `byo-chat`, which h
 ### Help
 
 `byo-help` shows our pages of help, which are Markdown files (`apps/<app>/HELP.md`, and `apps/help/pages` for everything else), and the manual
-pages of the system, in the same way. Addresses are `help:notes#write-a-note` and `man:ls(1)`. The Help menu of our apps opens their page by
+pages of the system, in the same way, in a `web-view` if there is an engine. Addresses are `help:notes#write-a-note` and `man:ls(1)`. The Help menu of our apps opens their page by
 itself. If you change what an app can do, change its page, too. See [`apps/help/HELP-APP.md`](apps/help/HELP-APP.md).
 
 ### Shared code
 
-Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` gets things over HTTPS (with `curl`, limits, and only from hosts
+Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` gets things over HTTPS (with `curl`, or by itself on phones, which have none, limits, and only from hosts
 that may be asked; `Fetch` is for tests), `files::store` and `files::write` replace a file as a whole (the first is for files of our own, the
 second for those of people), `files::free` and `names` find a name that nothing has yet, `folders::config`, `data`, `state` and `cache` say where files of
 programs are, `component::program` finds a program, `programs::run` runs one with a limit to how long it may take, `watch` (a feature of the crate)
 tells when a folder changes, `uri::encode_part` is for parts of addresses, `trash` moves files to the trash and back, `undo` takes back what was done to files, and
 `formats::count`, `clock`, `bytes` and `left` write “3 items”, “1:02:03”, “1.5 MB” and “7 minutes remaining”. `ranges` reads and writes what is
-selected in a list, `lists::label` and `detail` are the colors of text in lists, also if it is selected, `empty::Empty` is a page with nothing in it, and `find::simplify` is for searching, so that accents don't matter. Sort names with `find::compare_names`, which has
+selected in a list, `lists::label` and `detail` are the colors of text in lists, also if it is selected, `empty::Empty` is a page with nothing in it (`busy` while something loads, and `Page::busy` or `Part::note` for a line with a spinner), `tokens::Tokens` is what is in a `token-field`, and `find::simplify` is for searching, so that accents don't matter. Sort names with `find::compare_names`, which has
 the letters where the language has them, never with `to_lowercase`.
 `menus::draw` makes the menus of an app from a table, and `menus::pressed` says
 which item a shortcut belongs to. `copied` has text that was copied, `consent` asks before something is sent to a server for the first time, and
 `Page::resize` answers `!configure`. A sheet is a `page::Sheet`: a title, what scrolls and buttons, as high as what is in it, so never guess heights. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
-checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, and `floating` is for small panels next to something. `motion` and `slide` have the springs and distances for whatever fingers swipe.
+checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, `floating` is for small panels next to something, and `grips` has the grips, bar and magnifying glass for selecting text with fingers. `help` has the button that opens a page of help, at the end of a page or in a sheet (`Actions::help`). `motion` and `slide` have the springs and distances for whatever fingers swipe.
 
 Text from other programs, files and devices goes through `plain::line` (names and so on), `plain::lines` or `plain::marked` before people see it. `task::Task` is a
 `task` object, which comes once something has taken a while, and only sends what has changed. `pace::Pace` says how fast one of others is, and how long it still takes. `folders::runtime` is a private folder for sockets, and
@@ -1170,7 +1170,7 @@ models with `rten`), if someone has set that up. Signals from the system bus hav
 
 `byo-browser` shows websites with the engine of Ladybird, a separate download, which it talks to over a socket. All that is
 around the pages is ours. See [`apps/browser/BROWSER.md`](apps/browser/BROWSER.md). `byo-webview` shows websites in other apps, as
-`web-view`, also untrusted documents such as mail (`untrusted`), and `byo-web-app` runs those that were installed as apps, with an `app-scope` that says
+`web-view`, also untrusted documents such as mail (`untrusted`) and pages that an app writes itself (`html`), and `byo-web-app` runs those that were installed as apps, with an `app-scope` that says
 which pages belong to them. See
 [`services/webview/WEBVIEW.md`](services/webview/WEBVIEW.md).
 

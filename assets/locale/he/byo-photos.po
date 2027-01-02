@@ -153,6 +153,10 @@ msgid "Albums"
 msgstr "אלבומים"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "בטעינת תמונות…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "וידאו"
 
@@ -424,10 +428,6 @@ msgstr "התיקייה ״{folder}״ לא זמינה."
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "אין תמונות במכשיר הזה"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "בטעינת תמונות…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

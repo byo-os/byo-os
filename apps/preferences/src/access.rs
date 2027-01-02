@@ -99,6 +99,14 @@ static CARDS: [Card; 19] = [
                 "",
                 Switch,
             ),
+            (
+                "reader-captions",
+                tr_later!("Show captions"),
+                tr_later!(
+                    "What is read, and the most important keys. Useful for trying out how an app works with the screen reader."
+                ),
+                Switch,
+            ),
         ],
     },
     Card {

@@ -34,9 +34,10 @@ pub struct KeyFilterProps {
 
 impl KeyFilterProps {
     fn timing(&self) -> Timing {
+        // Never so long that someone can’t type any more, and so can’t turn it off.
         let time = |ms: Option<f32>| {
             let ms = ms.filter(|ms| ms.is_finite()).unwrap_or(0.0);
-            Duration::from_secs_f32(ms.clamp(0.0, 10_000.0) / 1000.0)
+            Duration::from_secs_f32(ms.clamp(0.0, 2_000.0) / 1000.0)
         };
         let repeat = self.repeat.as_deref().unwrap_or_default();
         Timing {

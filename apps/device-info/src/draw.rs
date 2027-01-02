@@ -303,7 +303,7 @@ fn stage(
     if lines.is_empty() {
         let empty = match (app.is_searching(), app.loading.is_some()) {
             (true, _) => Empty::new(tr!("No results")),
-            (_, true) => Empty::line(tr!("Gathering information…")),
+            (_, true) => Empty::busy(tr!("Gathering information…")),
             _ => Empty::new(tr!("No information available")),
         };
         parts.push(empty.part("empty"));

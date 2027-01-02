@@ -313,6 +313,10 @@ msgid "Search the Web for “{words}”"
 msgstr "在网上搜索“{words}”"
 
 #: apps/browser/src/draw.rs
+msgid "Deselect"
+msgstr "取消选择"
+
+#: apps/browser/src/draw.rs
 msgid "Look Up Selection"
 msgstr "查询所选内容"
 

@@ -8,10 +8,11 @@ target = "aarch64-apple-ios-sim"
 bundle = "app-bundle"
 programs = "threads"
 looks = ["native", "byo"]
-provides = ["own-files", "camera", "microphone", "network"]
+provides = ["own-files", "camera", "microphone", "network", "web"]
+# The engine of the browser only runs on Linux and macOS.
+without = ["webview"]
 
 [lacks]
-web = "Websites are asked with the program curl, and iOS doesn’t let apps start programs."
 other-programs = "iOS doesn’t let apps start or see others."
 system-files = "iOS only shows an app its own files, and those that someone chooses."
 screen = "iOS doesn’t let apps see what others show."

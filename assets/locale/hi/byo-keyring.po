@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "कोई पासवर्ड नहीं चुना गया"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "इस पासवर्ड का अनुमान लगाना आसान है। इसे वेबसाइट पर या ऐप में बदलें, फिर यहाँ अपडेट करें।"
 
@@ -114,10 +118,6 @@ msgstr "आप इस पासवर्ड का उपयोग कहीं 
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "यूज़र का नाम"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "वेबसाइट"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

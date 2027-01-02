@@ -93,74 +93,6 @@ msgid "process {number}, which belongs to someone else or has ended"
 msgstr "processo {number}, che appartiene a qualcun altro o è terminato"
 
 #: services/permissions/src/words.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "Può vedere tutto ciò che appare sullo schermo, comprese le altre app."
-
-#: services/permissions/src/words.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "Può scrivere e fare clic nelle altre app al posto tuo."
-
-#: services/permissions/src/words.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "Può accendere la fotocamera per leggere codici QR. Riceve il testo dei codici, ma nessuna immagine."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change everyone in your address books."
-msgstr "Può leggere e modificare tutti i contatti delle rubriche."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "Può leggere tutta la posta e inviare email a tuo nome."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "Può leggere tutti i messaggi e inviarne a tuo nome."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change all of your reminders."
-msgstr "Può leggere e modificare tutti i promemoria."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change all of your events."
-msgstr "Può leggere e modificare tutti gli eventi."
-
-#: services/permissions/src/words.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "Può far riscrivere, tradurre e riassumere testi dal provider scelto in Impostazioni."
-
-#: services/permissions/src/words.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "Può leggere tutte le password mentre sono sbloccate."
-
-#: services/permissions/src/words.rs
-msgid "It can show notifications while you use other apps."
-msgstr "Può mostrare notifiche mentre usi altre app."
-
-#: services/permissions/src/words.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "Può rispondere a determinati tasti mentre usi altre app."
-
-#: services/permissions/src/words.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "Può leggere ciò che hai copiato, anche se non lo incolli."
-
-#: services/permissions/src/words.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "Può vederne i nomi, che possono rivelare la tua posizione."
-
-#: services/permissions/src/words.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "I suoi widget possono aggiornarsi non appena li vedi. L’app saprà quando li guardi."
-
-#: services/permissions/src/words.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "Può leggere e modificare tutto ciò che si trova nella cartella Inizio e su altri dischi."
-
-#: services/permissions/src/words.rs
-msgid "It can send any data it has access to over the network."
-msgstr "Può inviare in rete tutti i dati a cui ha accesso."
-
-#: services/permissions/src/words.rs
 msgid "Allows everything, including typing in other apps and seeing your screen."
 msgstr "Consente tutto, compresi scrivere in altre app e vedere lo schermo."
 
@@ -260,3 +192,54 @@ msgstr "Consentire a “{name}” di trovare reti e dispositivi nelle vicinanze?
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to know when you look at its widgets?"
 msgstr "Consentire a “{name}” di sapere quando guardi i suoi widget?"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "Può vedere tutto ciò che appare sullo schermo, comprese le altre app."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "Può scrivere e fare clic nelle altre app al posto tuo."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "Può accendere la fotocamera per leggere codici QR. Riceve il testo dei codici, ma nessuna immagine."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "Può leggere e modificare tutti i contatti delle rubriche."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "Può leggere tutta la posta e inviare email a tuo nome."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "Può leggere tutti i messaggi e inviarne a tuo nome."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "Può leggere e modificare tutti i promemoria."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "Può leggere e modificare tutti gli eventi."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "Può far riscrivere, tradurre e riassumere testi dal provider scelto in Impostazioni."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "Può leggere tutte le password mentre sono sbloccate."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "Può mostrare notifiche mentre usi altre app."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "Può rispondere a determinati tasti mentre usi altre app."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "Può leggere ciò che hai copiato, anche se non lo incolli."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "Può vederne i nomi, che possono rivelare la tua posizione."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "I suoi widget possono aggiornarsi non appena li vedi. L’app saprà quando li guardi."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "Può leggere e modificare tutto ciò che si trova nella cartella Inizio e su altri dischi."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "Può inviare in rete tutti i dati a cui ha accesso."

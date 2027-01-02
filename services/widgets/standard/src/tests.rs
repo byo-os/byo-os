@@ -1,6 +1,7 @@
 //! Each widget is drawn in all of its sizes, with what it would get, and must be something that the daemon takes.
 
 use byo::tree::ObjectTree;
+use byo_kit::out::val;
 use byo_kit::widgets::{Answers, Ask, Config, Provider, Size};
 
 /// 31 December 2026, 10:00 in UTC
@@ -154,7 +155,7 @@ fn what_the_weather_is_like() {
                  days=\"2026-12-31\\n2027-01-01\" day-lows=\"-9\\n-7\" day-highs=\"-2\\n1\" \
                  day-icons=\"sf:cloud.fill\\nsf:sun.max.fill\" sunrises=\"2026-12-31T09:20\\n2027-01-01T09:20\" \
                  sunsets=\"2026-12-31T15:20\\n2027-01-01T15:20\"";
-    let mut forecast = crate::weather::Forecast;
+    let mut forecast = crate::weather::Forecast::default();
     let all = all_sizes(
         &mut forecast,
         &["weather", "sun"],
@@ -266,4 +267,48 @@ fn people() {
 fn files() {
     let mut files = crate::files::Files::default();
     all_sizes(&mut files, &["files"], &tree(""), &Vec::new());
+}
+
+/// A widget can show the weather of a place that isn't in the app.
+#[test]
+fn the_weather_somewhere_else() {
+    let (out, take) = byo_kit::out::test_out();
+    let mut forecast = crate::weather::Forecast::default();
+    forecast.start(&out);
+    take();
+    let mut config = Config::read("");
+    forecast.set(&mut config, "place", &[val("value", "other")]);
+    let props = [val("latitude", "59.91387"), val("longitude", "10.75225")];
+    forecast.set(&mut config, "where", &props);
+    let mut ask = Ask {
+        id: "w-1".into(),
+        is_visible: true,
+        config,
+        ..ask("weather", Size::Small, "")
+    };
+    let mut page = byo_kit::page::Page::new(());
+    forecast.settings(&ask, &tree(""), &mut page);
+    page.send(&out);
+    let text = take();
+    assert!(
+        text.contains("+location-well where") && text.contains("latitude=59.91387"),
+        "{text}"
+    );
+
+    forecast.questions(&ask, &tree(""));
+    let text = take();
+    assert!(
+        text.contains("+weather-viewer viewer-w1 lat=59.91387"),
+        "{text}"
+    );
+    assert!(text.contains("59.91, 10.75"), "without a name: {text}");
+    forecast.questions(&ask, &tree(""));
+    assert_eq!(take(), "");
+    let gone = byo::parser::parse("!disappear 0 provider id=w-1").unwrap();
+    forecast.hear(&gone[0], &out);
+    assert!(take().contains("-weather-viewer viewer-w1"));
+    // Nobody looks at it.
+    ask.is_visible = false;
+    forecast.questions(&ask, &tree(""));
+    assert_eq!(take(), "");
 }

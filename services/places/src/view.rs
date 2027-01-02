@@ -431,8 +431,8 @@ impl View {
             chrome::button(ids, name, what, &[])
         };
         if self.has_control("zoom") {
-            side.push(button("in", "sf:plus fd:zoom-in", tr!("Zoom In")));
-            side.push(button("out", "sf:minus fd:zoom-out", tr!("Zoom Out")));
+            side.push(button("in", "sf:plus fd:list-add", tr!("Zoom In")));
+            side.push(button("out", "sf:minus fd:list-remove", tr!("Zoom Out")));
         }
         if self.has_control("locate") {
             let icon = match self.here {

@@ -8,6 +8,7 @@ use byo_access::rotor::{self, Element, Gesture, Kind, Role, Touches, Way};
 use byo_access::speech::phonetic;
 use byo_kit::find;
 use byo_kit::floating::{CONTENT, Floating, KIND};
+use byo_kit::keys::KeyStyle;
 use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has, number};
 use byo_kit::{tr, trn};
@@ -25,6 +26,12 @@ const SETTLES: Duration = Duration::from_millis(60);
 const MOST_NEWS: usize = 3;
 const FIND: &str = "find";
 const FIELD: &str = "find-text";
+/// What says that it is on, and how to turn it off, as many turn it on by accident
+const HELLO: &str = "reader-hello";
+/// Around the button there that turns it off. A single tap is enough for that, unlike for everything else.
+const OFF: &str = "reader-off-in";
+/// Whoever has done so much with it wants it.
+const KNOWS: u8 = 10;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Do {
@@ -143,6 +150,8 @@ pub struct Reader {
     alerts: Vec<String>,
     touches: Touches,
     touched: Option<String>,
+    /// How much was done with it while [`HELLO`] is there
+    hello: Option<u8>,
     begin: Instant,
     updates_at: Option<Instant>,
     pages_at: Option<Instant>,
@@ -168,6 +177,7 @@ impl Reader {
             alerts: Vec::new(),
             touches: Touches::default(),
             touched: None,
+            hello: None,
             begin: Instant::now(),
             updates_at: None,
             pages_at: None,
@@ -188,13 +198,25 @@ impl Reader {
         if is_on != self.is_on {
             self.is_on = is_on;
             if is_on {
-                say.now(hub, tr!("Screen Reader is on."));
+                let keys = hub.get("shortcut-reader");
+                let text = match keys.is_empty() {
+                    true => tr!("Screen Reader is on.").to_owned(),
+                    false => {
+                        tr!(
+                            "Screen Reader is on. To turn it off, press {keys}.",
+                            keys = spoken(hub, keys)
+                        )
+                    }
+                };
+                say.now(hub, &text);
+                self.say_hello(hub);
                 self.updates_at = Some(Instant::now());
             } else {
                 say.end(hub);
                 if self.find.take().is_some() {
                     hub.out.batch(|em| em.destroy(KIND, FIND));
                 }
+                self.end_hello(hub);
                 let clip = self.clip.take();
                 *self = Self::new();
                 self.clip = clip;
@@ -211,6 +233,57 @@ impl Reader {
         made.have("key-grab", "reader-quick", quick, &hub.out);
     }
 
+    pub fn is_on(&self) -> bool {
+        self.is_on
+    }
+
+    /// A panel for those who see it. It takes no focus, and the reader doesn't go there by itself.
+    fn say_hello(&mut self, hub: &Hub) {
+        let floating = Floating {
+            title: tr!("Screen Reader Is On"),
+            width: 320.0,
+            place: "top-right",
+            ..Floating::default()
+        };
+        let keys = hub.key_style().show(hub.get("shortcut-reader"));
+        hub.out.page(|page| {
+            page.put_with(KIND, HELLO, &floating.props(), |page| {
+                page.view("reader-hello-in", &format!("{CONTENT} p-4 gap-3"), |page| {
+                    let text = tr!("It reads aloud what is on the screen. With a touchscreen, tap something to hear what it is, and double-tap to press it.");
+                    page.text("reader-hello-text", text, "text-sm text-fg");
+                    if !keys.is_empty() {
+                        let text = tr!("To turn it off, press {keys}.", keys);
+                        page.text("reader-hello-keys", &text, "text-sm text-fg-muted");
+                    }
+                    page.view("reader-hello-do", "flex-row justify-end gap-2", |page| {
+                        page.put("button", "reader-keep", &[val("label", tr!("Keep On"))]);
+                        page.view(OFF, "flex-row", |page| {
+                            let props = [val("label", tr!("Turn Off")), val("variant", "primary")];
+                            page.put("button", "reader-off", &props);
+                        });
+                    });
+                });
+            });
+        });
+        self.hello = Some(0);
+    }
+
+    fn end_hello(&mut self, hub: &Hub) {
+        if self.hello.take().is_some() {
+            hub.out.batch(|em| em.destroy(KIND, HELLO));
+        }
+    }
+
+    /// Something was pressed there. Returns whether it was there.
+    pub fn panel(&mut self, hub: &mut Hub, kind: &str, id: &str) -> bool {
+        match (kind, id) {
+            ("press", "reader-off") => hub.set("reader", "false"),
+            ("press", "reader-keep") | ("close", HELLO) => self.end_hello(hub),
+            _ => return false,
+        }
+        true
+    }
+
     /// Whether someone is writing something
     fn focused_field(&self, hub: &Hub) -> bool {
         let focus = hub.focus.as_ref().and_then(|f| hub.tree.get(f));
@@ -221,7 +294,54 @@ impl Reader {
                 .is_some_and(|e| e.role.is_field() && e.is("focused"))
     }
 
-    pub fn draw(&self, hub: &Hub, overlay: &mut Overlay) {
+    /// What was said last, and the most important keys, for those who try it out without listening
+    fn captions(&self, hub: &Hub, say: &Say) -> Vec<Mark> {
+        let is_there = self.is_on && hub.is("reader-captions");
+        let Some(screen) = hub.screens.main().filter(|_| is_there) else {
+            return Vec::new();
+        };
+        let (screen, wide) = (screen.whole(), 720.0);
+        let width = f64::min(wide, screen.width - 32.0);
+        let x = screen.x + (screen.width - width) / 2.0;
+        let y = screen.y + screen.height - 220.0;
+        let modifier = hub.get("reader-modifier").split_whitespace().next();
+        let modifier = match modifier.unwrap_or_default() {
+            "CapsLock" => tr!("Caps Lock"),
+            other => other,
+        };
+        let keys = hub.key_style().show(hub.get("shortcut-reader"));
+        let keys = tr!(
+            "Hold {modifier}: → next, ← previous, Space press, / help. Turn off: {keys}",
+            modifier,
+            keys
+        );
+        let box_of = |y, height, class: &str, text: String, text_class| Mark {
+            place: [x, y, width, height],
+            class: format!("items-center justify-center px-4 bg-black/85 overflow-clip {class}"),
+            text,
+            text_class,
+        };
+        let said = byo_kit::plain::line(&say.last, 200);
+        vec![
+            box_of(
+                y,
+                72.0,
+                "rounded-t-xl",
+                said,
+                "text-xl text-white text-center line-clamp-2",
+            ),
+            box_of(
+                y + 72.0,
+                32.0,
+                "rounded-b-xl",
+                keys,
+                "text-xs text-white/75 truncate",
+            ),
+        ]
+    }
+
+    pub fn draw(&self, hub: &Hub, say: &Say, overlay: &mut Overlay) {
+        overlay.set("captions", self.captions(hub, say));
         let ring = self.ring.filter(|_| self.is_on && hub.is("reader-ring"));
         overlay.set(
             "reader",
@@ -471,7 +591,7 @@ impl Reader {
     }
 
     pub fn notified(&mut self, hub: &Hub, say: &mut Say, props: &[Prop]) {
-        if self.is_on && hub.is("reader-notifications") {
+        if self.is_on && !hub.is_locked && hub.is("reader-notifications") {
             let of = |name| get(props, name).unwrap_or_default();
             let text = [of("app"), of("summary"), of("body")];
             let text: Vec<&str> = text.into_iter().filter(|t| !t.is_empty()).collect();
@@ -569,6 +689,10 @@ impl Reader {
     pub fn act(&mut self, hub: &mut Hub, say: &mut Say, what: Do) {
         if !self.is_on {
             return;
+        }
+        self.hello = self.hello.map(|n| n + 1);
+        if self.hello >= Some(KNOWS) {
+            self.end_hello(hub);
         }
         self.reads_on = false;
         match what {
@@ -880,11 +1004,11 @@ impl Reader {
                         self.look_at(hub, at);
                     }
                 }
-                Gesture::Tap(1, 1) => {
-                    if let Some(id) = self.touched.take() {
-                        self.go_to(hub, say, &id);
-                    }
-                }
+                Gesture::Tap(1, 1) => match self.touched.take() {
+                    Some(id) if id == OFF => hub.set("reader", "false"),
+                    Some(id) => self.go_to(hub, say, &id),
+                    None => {}
+                },
                 gesture => {
                     if let Some(what) = of_gesture(gesture) {
                         self.act(hub, say, what);
@@ -898,6 +1022,12 @@ impl Reader {
     pub fn touched_came(&mut self, hub: &mut Hub, say: &mut Say, props: &[Prop]) {
         let places = crate::hub::places_of(props);
         let ours = format!("{}:", crate::say::own());
+        let off = format!("{ours}{OFF}");
+        let is_off = |(id, _): &(String, Place)| outline::is_in(&hub.tree, id, &off);
+        if places.first().is_some_and(is_off) && self.touches.exploring().is_none() {
+            self.touched = Some(OFF.to_owned());
+            return;
+        }
         let mut ids = places.iter().filter(|(id, _)| !id.starts_with(&ours));
         let found = ids.find_map(|(id, _)| outline::around(&hub.tree, id));
         let id = match found {
@@ -959,6 +1089,19 @@ fn kind_name(kind: Kind) -> &'static str {
         Kind::Detail => tr!("Detail"),
         Kind::Punctuation => tr!("Punctuation"),
     }
+}
+
+/// What keys such as `Meta+F5` are called
+fn spoken(hub: &Hub, keys: &str) -> String {
+    let is_mac = hub.key_style() == KeyStyle::Mac;
+    let name = |key: &str| match key {
+        "Meta" if is_mac => crate::say::sign_name("Command").to_owned(),
+        "Alt" if is_mac => crate::say::sign_name("Option").to_owned(),
+        "Ctrl" | "Control" => crate::say::sign_name("Control").to_owned(),
+        "Shift" => crate::say::sign_name("Shift").to_owned(),
+        other => other.to_owned(),
+    };
+    keys.split('+').map(name).collect::<Vec<_>>().join(" ")
 }
 
 fn help() -> String {

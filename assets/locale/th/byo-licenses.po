@@ -200,6 +200,10 @@ msgid "About {name}"
 msgstr "เกี่ยวกับ {name}"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "ซอร์สโค้ด"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "เครดิตโอเพนซอร์ส"
 

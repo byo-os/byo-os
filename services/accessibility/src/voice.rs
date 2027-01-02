@@ -300,6 +300,10 @@ impl Voice {
         if !self.is_on || said.trim().is_empty() {
             return;
         }
+        // Anyone can say something to a screen that is locked.
+        if hub.is_locked {
+            return self.hide();
+        }
         let said = byo_kit::plain::line(said, 500);
         let found = find(&self.phrases, &said).map(|(what, rest)| (*what, rest));
         if self.is_asleep && !matches!(found, Some((Do::Sleep(false), _))) {
