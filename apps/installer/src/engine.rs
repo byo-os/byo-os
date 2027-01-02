@@ -49,6 +49,8 @@ pub trait System {
 pub enum Say {
     Step(&'static str),
     Percent(u8),
+    /// Something goes on, but nobody knows for how long.
+    Unknown,
 }
 
 /// The partitions of the new system
@@ -173,6 +175,7 @@ impl<'a> Engine<'a> {
         variables.push(("SWAP", swap.clone().unwrap_or_default()));
         if let Some(install) = self.flavor.install.clone() {
             self.step(tr!("Installing the system"), 5);
+            (self.say)(Say::Unknown);
             let login = format!("{}:{}\n", self.plan.user, self.plan.password);
             let install = install.to_string_lossy().into_owned();
             self.system.run_with(&variables, &install, &[], &login)?;
