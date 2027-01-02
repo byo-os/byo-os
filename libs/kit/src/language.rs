@@ -1,5 +1,7 @@
 //! Names of languages, and which one the system has. Codes are such as `en-US`, whoever they are from.
 
+pub(crate) mod chosen;
+
 use crate::formats::capital;
 use crate::localized::names;
 
@@ -124,10 +126,23 @@ pub fn plain(code: &str) -> String {
     code.replace('_', "-")
 }
 
-/// Which one the system has, from its environment
+/// Which one the system has
 pub fn system() -> String {
-    let vars = ["LC_ALL", "LC_MESSAGES", "LANG"];
-    of_environment(vars.iter().filter_map(|v| std::env::var(v).ok()))
+    of_system().swap_remove(0)
+}
+
+/// What the environment says counts more than what people have chosen in the settings of the system, except for `LANG`, which
+/// terminals there set by themselves, from the country. There is at least one.
+fn of_system() -> Vec<String> {
+    let var = |name: &str| of_environment(std::env::var(name).into_iter());
+    if let Some(wanted) = var("LC_ALL").or_else(|| var("LC_MESSAGES")) {
+        return vec![wanted];
+    }
+    let mut chosen = chosen::languages();
+    if chosen.is_empty() {
+        chosen.push(var("LANG").unwrap_or_else(|| "en-US".to_owned()));
+    }
+    chosen
 }
 
 /// The languages that someone wants, with the best first: what they have `chosen`, such as `pt-BR en`, or else those of
@@ -146,7 +161,7 @@ pub fn wanted(chosen: &str) -> Vec<String> {
     }
     let several = std::env::var("LANGUAGE").unwrap_or_default();
     let several = several.split(':').filter(|l| !l.is_empty()).map(plain);
-    let mut all = vec![system()];
+    let mut all = of_system();
     for code in several {
         if !all.contains(&code) {
             all.push(code);
@@ -166,10 +181,11 @@ pub fn is_rtl(code: &str) -> bool {
     (of_language.contains(&&*main) && !script(&["Latn", "Deva"])) || script(&["Arab", "Hebr"])
 }
 
-fn of_environment(values: impl Iterator<Item = String>) -> String {
-    let mut found = values.map(|v| plain(&v));
-    let found = found.find(|v| !matches!(v.as_str(), "" | "C" | "POSIX"));
-    found.unwrap_or_else(|| "en-US".to_owned())
+fn of_environment(mut values: impl Iterator<Item = String>) -> Option<String> {
+    values.find_map(|value| {
+        let code = plain(&value);
+        (!matches!(code.as_str(), "" | "C" | "POSIX")).then_some(code)
+    })
 }
 
 #[cfg(test)]
@@ -184,8 +200,11 @@ mod tests {
         assert_eq!(name("xx"), "xx");
         assert_eq!(main_part("en_US.UTF-8"), "en");
         let of = |all: &[&str]| of_environment(all.iter().map(|v| (*v).to_owned()));
-        assert_eq!(of(&["", "C.UTF-8", "fr_CA.UTF-8"]), "fr-CA");
-        assert_eq!(of(&[]), "en-US");
+        assert_eq!(
+            of(&["", "C.UTF-8", "fr_CA.UTF-8"]).as_deref(),
+            Some("fr-CA")
+        );
+        assert_eq!(of(&["C"]), None);
     }
 
     #[test]

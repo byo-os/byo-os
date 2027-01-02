@@ -90,20 +90,6 @@ fn installed(folders: &[PathBuf]) -> Vec<(String, PathBuf)> {
     all
 }
 
-/// The languages that the system is in
-fn system_languages() -> Vec<String> {
-    let vars = ["LANGUAGE", "LC_ALL", "LC_CTYPE", "LANG"];
-    let all = vars.iter().filter_map(|v| std::env::var(v).ok());
-    let all = all.collect::<Vec<_>>().join(":");
-    let name = |n: &str| n.split(['.', '@']).next().unwrap_or(n).to_owned();
-    let mut all: Vec<String> = all.split(':').map(name).collect();
-    all.retain(|n| !matches!(n.as_str(), "" | "C" | "POSIX"));
-    if all.is_empty() {
-        all.push("en_US".into());
-    }
-    all
-}
-
 /// The dictionaries for languages: those for exactly that country, or else for another one
 fn choose(wanted: &[String], installed: &[(String, PathBuf)]) -> Vec<PathBuf> {
     let mut paths: Vec<PathBuf> = Vec::new();
@@ -189,7 +175,7 @@ impl Spelling {
         self.forget();
         let wanted = match value {
             "off" | "false" => return,
-            "auto" | "true" | "" => system_languages(),
+            "auto" | "true" | "" => crate::language::wanted(""),
             _ => value.split_whitespace().map(str::to_owned).collect(),
         };
         std::thread::spawn(move || {

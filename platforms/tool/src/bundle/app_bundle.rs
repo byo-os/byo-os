@@ -91,8 +91,25 @@ fn add_opened(app: &App, all: &mut Table) {
     }
 }
 
-pub fn info(platform: &Platform, app: &App, executable: &str) -> String {
+/// What the app is translated to. Without it, menus, panels and so on of the system are in English.
+fn languages(translations: &Path) -> Vec<Value> {
+    let all = std::fs::read_dir(translations);
+    let all = all.into_iter().flatten().flatten();
+    let translated = all.filter(|f| f.path().join("common.po").is_file());
+    let mut names: Vec<_> = translated
+        .filter_map(|f| f.file_name().into_string().ok())
+        .chain(["en".to_owned()])
+        .collect();
+    names.sort();
+    names.into_iter().map(Value::from).collect()
+}
+
+pub fn info(platform: &Platform, app: &App, executable: &str, translations: &Path) -> String {
     let mut all = Table::new();
+    all.insert(
+        "CFBundleLocalizations".into(),
+        languages(translations).into(),
+    );
     let own = [
         ("CFBundleDevelopmentRegion", "en"),
         ("CFBundleDisplayName", app.name.as_str()),
@@ -130,7 +147,8 @@ pub fn finish(platform: &Platform, place: &Place, app: &App) -> Result<String> {
         let script = script("/..", "", "/../system.toml");
         write_program(&place.programs.join(&start), &script)?;
     }
-    let info = info(platform, app, &start);
+    let translations = place.share.join("byo-os/assets/locale");
+    let info = info(platform, app, &start, &translations);
     crate::write(&place.config.join("Info.plist"), info)?;
     Ok(format!("{}.app", app.name))
 }

@@ -1,6 +1,7 @@
 package org.byo.host.system
 
 import android.content.Context
+import android.os.LocaleList
 import android.system.Os
 import android.util.Log
 import org.byo.host.engine.TAG
@@ -74,6 +75,8 @@ internal class Folders(context: Context) {
         Os.setenv("BYO_ASSETS", File(share, "byo-os/assets").path, true)
         Os.setenv("BYO_LOOK", look, true)
         Os.setenv("BYO_DEVICE", "auto", true)
+        // People can have several, in the order of how much they like them.
+        Os.setenv("LANGUAGE", LocaleList.getDefault().toLanguageTags().replace(',', ':'), true)
         val locale = Locale.getDefault()
         Os.setenv("LANG", "${locale.language}_${locale.country}.UTF-8", true)
     }
