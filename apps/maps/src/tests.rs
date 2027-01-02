@@ -5,9 +5,12 @@ use byo_kit::icons::Picture;
 use byo_kit::out::test_out;
 
 use super::*;
-use crate::loader::Content;
-use crate::paint::Part;
-use crate::stage::Drawn;
+use byo_map::loader::Content;
+use byo_map::map::{INSTEAD, Options};
+use byo_map::paint::Part;
+use byo_map::shapes::Shapes;
+use byo_map::stage::Drawn;
+use byo_map::tiles;
 
 struct Test {
     maps: Maps,
@@ -61,7 +64,7 @@ impl Test {
     /// Answer the last question.
     fn answer(&mut self, data: &str) -> String {
         let question = self.asked.try_iter().last().expect("something was asked");
-        self.maps.answer(web::Answer {
+        self.maps.answer(search::Answer {
             id: question.id,
             result: Ok(data.as_bytes().to_vec()),
         });
@@ -95,15 +98,28 @@ impl Test {
             height: 1,
             rgba: vec![0; 4],
         };
-        self.maps.learn_painted(Painted {
+        let change = self.maps.map.learn_painted(Painted {
             tile,
             part: Part::Ground,
-            generation: self.maps.drawing,
+            generation: self.maps.map.drawing,
             picture: Some(picture),
             walls: None,
         });
+        self.maps.changed(change);
         (self.take)()
     }
+}
+
+/// The fixture of `byo-map`
+const VILLAGE: tiles::Tile = tiles::Tile {
+    z: 14,
+    x: 7327,
+    y: 4429,
+};
+
+fn village_shapes() -> Shapes {
+    let data = include_bytes!("../../../libs/map/tests/14-7327-4429.pbf.gz");
+    Shapes::read(VILLAGE, data, &["is".to_owned()]).unwrap()
 }
 
 const TOWNS: &str = r#"[
@@ -258,7 +274,7 @@ fn a_link_before_the_settings() {
     t.send("!change 0 opt-search value=https://maps.example.org");
     assert!(t.is_quiet());
     t.maps.use_defaults();
-    assert_eq!(t.maps.search_server, "https://maps.example.org");
+    assert_eq!(t.maps.sources.search, "https://maps.example.org");
     assert!((t.take)().contains("+app-window consent"));
     assert!(t.is_quiet());
 
@@ -273,17 +289,20 @@ fn a_link_before_the_settings() {
 fn nobody_is_asked_too_early() {
     let mut t = Test::new();
     let out = t.send("!resize 0 map width=700 height=600");
-    assert!(t.maps.loader.wanted().is_empty(), "not without settings");
+    assert!(
+        t.maps.map.loader.wanted().is_empty(),
+        "not without settings"
+    );
     assert!(out.contains("OpenStreetMap contributors"), "{out}");
     t.send("!change 0 opt-tiles value=\"https://t.example.org/{z}/{x}/{y}\"");
     t.send("!change 0 opt-vector-tiles value=https://t.example.org/planet");
     assert!(
-        t.maps.loader.wanted().is_empty(),
+        t.maps.map.loader.wanted().is_empty(),
         "it could be another style"
     );
     t.send("!change 0 preference-style value=standard");
-    assert_eq!(t.maps.shapes_server, "https://t.example.org/planet");
-    assert!(!t.maps.loader.wanted().is_empty());
+    assert_eq!(t.maps.sources.shapes, "https://t.example.org/planet");
+    assert!(!t.maps.map.loader.wanted().is_empty());
     let out = t.send("!change 0 opt-vector-tiles-credit value=\"Someone else\"");
     assert!(out.contains("Someone else"), "{out}");
     assert!(t.asked.try_recv().is_err());
@@ -292,12 +311,12 @@ fn nobody_is_asked_too_early() {
 #[test]
 fn moving() {
     let mut t = Test::open();
-    let first = t.maps.painters.wanted()[0];
+    let first = t.maps.map.painters.wanted()[0];
     assert_eq!(first.source().z, 1);
-    assert!(t.maps.loader.wanted().contains(&first.source()));
+    assert!(t.maps.map.loader.wanted().contains(&first.source()));
     let out = t.tile(first);
     assert!(out.contains("+view t2_"), "{out}");
-    let before = t.maps.mover.camera;
+    let before = t.maps.map.mover.camera;
     let out = t.send("!pointerdown 0 map x=100 y=100 button=0");
     // It comes after each press.
     t.send("!gotpointercapture 0 map pointer-id=1");
@@ -306,39 +325,39 @@ fn moving() {
     assert!(!out.contains("level"), "it could be a click: {out}");
     let out = t.send("!pointermove 1 map x=150 y=100");
     assert!(out.contains("@view level2"), "{out}");
-    assert!(t.maps.mover.camera.x < before.x);
+    assert!(t.maps.map.mover.camera.x < before.x);
     t.send("!pointerup 0 map x=150 y=100");
     let out = t.send("!pointermove 2 map x=250 y=100");
     assert!(out.contains("handled=false"), "{out}");
 
-    let zoom = t.maps.mover.camera.zoom;
+    let zoom = t.maps.map.mover.camera.zoom;
     t.send("!pinch 0 map phase=start x=300 y=300");
     t.send("!pinch 1 map phase=move scale=2 delta=2 x=300 y=300");
     t.send("!pinch 2 map phase=end x=300 y=300");
-    assert!((t.maps.mover.camera.zoom - zoom - 1.0).abs() < 1e-9);
+    assert!((t.maps.map.mover.camera.zoom - zoom - 1.0).abs() < 1e-9);
     t.send("!pinch 3 map phase=move source=wheel scale=0.5 delta=0.5 x=300 y=300");
-    assert!((t.maps.mover.camera.zoom - zoom).abs() < 1e-9);
+    assert!((t.maps.map.mover.camera.zoom - zoom).abs() < 1e-9);
     t.send("!dblclick 0 map x=1 y=1");
     assert!(
-        (t.maps.mover.camera.zoom - zoom).abs() < 1e-9,
+        (t.maps.map.mover.camera.zoom - zoom).abs() < 1e-9,
         "that was a button"
     );
     t.send("!pointerdown 1 map x=1 y=101 button=0 !pointerup 1 map x=1 y=101");
     t.send("!dblclick 1 map x=1 y=101");
-    assert_eq!(t.maps.mover.camera.zoom, zoom + 1.0);
+    assert_eq!(t.maps.map.mover.camera.zoom, zoom + 1.0);
     t.send("!keydown 0 map key=-");
-    assert_eq!(t.maps.mover.camera.zoom, zoom);
-    let x = t.maps.mover.camera.x;
+    assert_eq!(t.maps.map.mover.camera.zoom, zoom);
+    let x = t.maps.map.mover.camera.x;
     t.send("!keydown 1 map key=ArrowRight !scroll 0 map delta-x=80 delta-y=0");
-    assert!((t.maps.mover.camera.x - x).abs() < 1e-9);
+    assert!((t.maps.map.mover.camera.x - x).abs() < 1e-9);
     t.send("!change 0 preference-wheel value=zoom !scroll 1 map delta-x=0 delta-y=40 x=1 y=1");
-    assert_eq!(t.maps.mover.camera.zoom, zoom + 1.0);
+    assert_eq!(t.maps.map.mover.camera.zoom, zoom + 1.0);
 }
 
 #[test]
 fn between_the_buttons_of_the_toolbar() {
     let mut t = Test::open();
-    let before = t.maps.mover.camera;
+    let before = t.maps.map.mover.camera;
     for button in [0, 2] {
         let out = t.send(&format!("!pointerdown 0 map x=500 y=51 button={button}"));
         assert!(out.contains("handled=false"), "it is for the window: {out}");
@@ -346,7 +365,7 @@ fn between_the_buttons_of_the_toolbar() {
     }
     let out = t.send("!pointermove 0 map x=600 y=51 !dblclick 0 map x=500 y=51");
     assert!(!out.contains("handled=true"), "{out}");
-    assert_eq!(t.maps.mover.camera, before);
+    assert_eq!(t.maps.map.mover.camera, before);
     assert!(
         t.send("!pointerdown 1 map x=500 y=52 button=0")
             .contains("handled=true")
@@ -381,18 +400,19 @@ fn the_buttons_stay_while_following() {
 fn frames() {
     let mut t = Test::open();
     t.send("@appearance settings:look ~reduced-motion");
-    let zoom = t.maps.mover.camera.zoom;
+    let zoom = t.maps.map.mover.camera.zoom;
     let out = t.send("!press 0 do-in");
     let (_, seq) = out.split_once("?frame ").expect(&out);
     let seq = seq.split(' ').next().unwrap().to_owned();
     let out = t.send(&format!(".frame {seq} time=1000000 refresh=16666"));
     assert!(out.contains("?frame "), "{out}");
-    let now = t.maps.mover.camera.zoom;
+    let now = t.maps.map.mover.camera.zoom;
     assert!(now > zoom && now < zoom + 1.0);
     // Nobody can see it.
-    let out = t.send(".frame 100 error=unhandled");
+    let seq = t.maps.map.waits().unwrap();
+    let out = t.send(&format!(".frame {seq} error=unhandled"));
     assert!(!out.contains("?frame "), "{out}");
-    assert_eq!(t.maps.mover.camera.zoom, zoom + 1.0);
+    assert_eq!(t.maps.map.mover.camera.zoom, zoom + 1.0);
 }
 
 #[test]
@@ -437,7 +457,7 @@ fn an_old_answer_counts_no_more() {
     let id = t.asked.recv().unwrap().id;
     t.send("!change 1 find value=b entered");
     let result = Ok(TOWNS.as_bytes().to_vec());
-    t.maps.answer(web::Answer { id, result });
+    t.maps.answer(search::Answer { id, result });
     assert!(t.maps.results.is_none());
     t.answer(TOWNS);
     assert!(t.maps.results.is_some());
@@ -449,7 +469,7 @@ fn favorites() {
     let out = t.send("!press 0 do-favorite");
     assert!(out.contains("handled=false"), "there is nothing: {out}");
     t.maps.open("geo:38.7,-9.1?z=12");
-    assert_eq!(t.maps.mover.camera.zoom, 12.0);
+    assert_eq!(t.maps.map.mover.camera.zoom, 12.0);
     let out = t.send("!keydown 0 body key=d mod-ctrl");
     assert!(out.contains("Remove from Favorites"), "{out}");
     t.send("!change 0 fav-name value=\"At “home”\"");
@@ -636,26 +656,26 @@ fn where_i_am() {
 #[test]
 fn dark_and_narrow() {
     let mut t = Test::open();
-    let old = t.maps.drawing;
+    let old = t.maps.map.drawing;
     t.send("@appearance settings:look color-scheme=light");
-    assert_ne!(t.maps.drawing, old, "it needs other pictures");
-    let old = t.maps.drawing;
+    assert_ne!(t.maps.map.drawing, old, "it needs other pictures");
+    let old = t.maps.map.drawing;
     let out = t.send("!activate 0 menu-dark-always");
     assert!(
         out.contains(".set preference-dark-map value=always"),
         "{out}"
     );
-    assert_ne!(t.maps.drawing, old);
-    let old = t.maps.drawing;
+    assert_ne!(t.maps.map.drawing, old);
+    let old = t.maps.map.drawing;
     t.send("@appearance settings:look color-scheme=dark");
-    assert_eq!(t.maps.drawing, old);
+    assert_eq!(t.maps.map.drawing, old);
     let out = t.send("!resize 0 body width=400 height=600");
     assert!(
         out.contains("bottom-0 w-full"),
         "the panel is at the bottom: {out}"
     );
     t.send("!resize 1 map width=400 height=600 !resize 2 side-place width=400 height=200");
-    assert_eq!(t.maps.mover.middle(), (200.0, 226.0));
+    assert_eq!(t.maps.map.mover.middle(), (200.0, 226.0));
 }
 
 #[test]
@@ -666,9 +686,10 @@ fn hiding_the_panel() {
         let place = Place::new(38.7, -9.1).unwrap();
         let (x, y) = t
             .maps
+            .map
             .mover
             .camera
-            .to_screen(place.point(), t.maps.mover.size);
+            .to_screen(place.point(), t.maps.map.mover.size);
         (x.round(), y.round())
     };
     assert_eq!(at(&t), (360.0, 366.0));
@@ -753,9 +774,9 @@ fn village() -> Test {
     let mut t = Test::open();
     t.maps.open("geo:63.419,-19.005?z=17");
     t.maps.learn(News::Tile {
-        tile: shapes::tests::TILE,
-        generation: t.maps.generation,
-        content: Some(Content::Shapes(shapes::tests::shapes().into())),
+        tile: VILLAGE,
+        generation: t.maps.map.generation,
+        content: Some(Content::Shapes(village_shapes().into())),
     });
     t.send("!press 0 do-side !resize 1 map width=1000 height=680");
     t
@@ -765,7 +786,7 @@ fn village() -> Test {
 fn points_can_be_clicked() {
     let mut t = village();
     let place = Place::new(63.418_054, -19.004_229).unwrap();
-    let mover = &t.maps.mover;
+    let mover = &t.maps.map.mover;
     let (x, y) = mover.camera.to_screen(place.point(), mover.size);
     let out = t.send(&format!(
         "!pointerdown 0 map x={x} y={y} button=0 !pointerup 0 map x={x} y={y}"
@@ -778,28 +799,28 @@ fn points_can_be_clicked() {
 #[test]
 fn what_is_on_the_map() {
     let mut t = village();
-    assert!(!t.maps.labels.is_empty());
+    assert!(!t.maps.map.labels.is_empty());
     let out = t.send("!activate 0 menu-points-none");
     assert!(out.contains(".set preference-points value=none"), "{out}");
     let out = t.send("!activate 1 menu-labels");
     assert!(out.contains(".set preference-labels value=false"), "{out}");
-    assert!(t.maps.labels.is_empty());
-    let old = t.maps.drawing;
+    assert!(t.maps.map.labels.is_empty());
+    let old = t.maps.map.drawing;
     t.send("!activate 2 menu-buildings !activate 3 menu-style-quiet");
     assert!(!t.maps.settings.is("buildings"));
-    assert_ne!(t.maps.drawing, old, "it has other colors");
+    assert_ne!(t.maps.map.drawing, old, "it has other colors");
     // On a display with more pixels
-    let old = t.maps.drawing;
+    let old = t.maps.map.drawing;
     t.send("!resize 0 map width=1000 height=680 scale=2");
-    assert_ne!(t.maps.drawing, old);
+    assert_ne!(t.maps.map.drawing, old);
 }
 
 #[test]
 fn buildings_with_walls() {
     let mut t = village();
-    let wanted = |t: &Test| t.maps.skyline.wanted().map(|job| job.scene);
+    let wanted = |t: &Test| t.maps.map.skyline.wanted().map(|job| job.scene);
     let scene = wanted(&t).expect("it is close enough");
-    assert_eq!(scene.camera, t.maps.mover.camera);
+    assert_eq!(scene.camera, t.maps.map.mover.camera);
     assert!(
         scene.is_slanted,
         "with less motion, roofs stay where they are"
@@ -821,7 +842,7 @@ fn buildings_with_walls() {
 /// The village, with a GPU that draws when the test says so
 fn with_gpu() -> Test {
     let mut t = village();
-    t.maps.stage = Stage::idle();
+    t.maps.map.stage = Stage::idle();
     t.maps.learn_stage(stage::News::Ready);
     (t.take)();
     t
@@ -830,12 +851,13 @@ fn with_gpu() -> Test {
 impl Test {
     /// Give it the picture that it wants, and then the next frame.
     fn drawn(&mut self) -> String {
-        let shot = self.maps.stage.wanted().expect("it wants one").clone();
+        let shot = self.maps.map.stage.wanted().expect("it wants one").clone();
         let props = vec![val("frame", "1")];
         let drawn = Drawn { shot, props };
         self.maps.learn_stage(stage::News::Drawn(drawn));
         let out = (self.take)();
-        self.send(".frame 100 time=1000000 refresh=16666");
+        let seq = self.maps.map.waits().unwrap();
+        self.send(&format!(".frame {seq} time=1000000 refresh=16666"));
         out
     }
 }
@@ -848,7 +870,7 @@ fn turning() {
     assert!(out.contains("?frame "), "{out}");
     assert!(out.contains("+view do-compass"), "{out}");
     assert!(out.contains("+button do-tilt label=3D"), "{out}");
-    assert!(!t.maps.stage.is_drawing(), "nothing has changed");
+    assert!(!t.maps.map.stage.is_drawing(), "nothing has changed");
     let out = t.send("!pointerdown 0 map x=500 y=300 button=2");
     assert!(out.contains("handled=true capture=true"), "{out}");
     let out = t.send("!pointermove 0 map x=600 y=200");
@@ -856,7 +878,7 @@ fn turning() {
         !out.contains("+view do-compass"),
         "it isn't drawn yet: {out}"
     );
-    let camera = t.maps.mover.camera;
+    let camera = t.maps.map.mover.camera;
     assert!((camera.bearing - 40.0).abs() < 1e-6 && (camera.pitch - 30.0).abs() < 1e-6);
     let out = t.drawn();
     assert!(out.contains("+view do-compass"), "together with it: {out}");
@@ -865,24 +887,24 @@ fn turning() {
     let out = t.send("!pointerdown 1 do-compass x=16 y=2 button=0");
     assert!(out.contains("handled=true capture=true"), "{out}");
     t.send("!pointerup 2 do-compass x=16 y=3 button=0");
-    assert!(t.maps.mover.camera.is_flat());
+    assert!(t.maps.map.mover.camera.is_flat());
     t.drawn();
 
     // From the top to the right
     t.send("!pointerdown 3 do-compass x=16 y=2 button=0 !pointermove 1 do-compass x=30 y=16");
-    assert!((t.maps.mover.camera.bearing + 90.0).abs() < 1e-6);
+    assert!((t.maps.map.mover.camera.bearing + 90.0).abs() < 1e-6);
     t.send("!pointerup 3 do-compass x=30 y=16 button=0");
     t.drawn();
     let out = t.send("!press 0 do-tilt");
-    let camera = t.maps.mover.camera;
-    assert!((camera.pitch - LEAN).abs() < 1e-6 && (camera.bearing + 90.0).abs() < 1e-6);
+    let camera = t.maps.map.mover.camera;
+    assert!((camera.pitch - hands::LEAN).abs() < 1e-6 && (camera.bearing + 90.0).abs() < 1e-6);
     assert!(out.contains("+button do-tilt label=2D"), "{out}");
     t.drawn();
     t.send("!press 1 do-tilt");
-    assert_eq!(t.maps.mover.camera.pitch, 0.0);
+    assert_eq!(t.maps.map.mover.camera.pitch, 0.0);
     t.drawn();
     t.send("!activate 1 menu-north");
-    assert!(t.maps.mover.camera.is_flat());
+    assert!(t.maps.map.mover.camera.is_flat());
     t.drawn();
 
     let out = t.send("!pointerdown 2 map x=500 y=300 button=2 client-x=1 client-y=1");
@@ -890,8 +912,10 @@ fn turning() {
     let out = t.send("!pointerup 1 map x=501 y=300 button=2 client-x=1 client-y=1");
     assert!(out.contains("+popup popup"), "{out}");
     t.send("!keydown 0 map key=ArrowUp mod-shift !activate 0 menu-turn-right");
-    let camera = t.maps.mover.camera;
-    assert!((camera.pitch - TILT).abs() < 1e-6 && (camera.bearing - TURN).abs() < 1e-6);
+    let camera = t.maps.map.mover.camera;
+    assert!(
+        (camera.pitch - hands::TILT).abs() < 1e-6 && (camera.bearing - hands::TURN).abs() < 1e-6
+    );
 }
 
 #[test]
@@ -904,44 +928,44 @@ fn if_the_gpu_fails() {
     let out = (t.take)();
     assert!(out.contains("-buffer scene-pixels"), "{out}");
     assert!(out.contains("-view do-compass"), "{out}");
-    assert!(t.maps.mover.camera.is_flat() && !t.maps.mover.can_turn);
-    assert!(t.maps.skyline.wanted().is_some());
+    assert!(t.maps.map.mover.camera.is_flat() && !t.maps.map.mover.can_turn);
+    assert!(t.maps.map.skyline.wanted().is_some());
     // As it was
     let out = t.send("!pointerdown 0 map x=500 y=300 button=2");
     assert!(out.contains("+popup popup"), "{out}");
     t.send("!activate 1 menu-tilt-more");
-    assert!(t.maps.mover.camera.is_flat());
+    assert!(t.maps.map.mover.camera.is_flat());
 
     let mut t = with_gpu();
     t.drawn();
     let error = "error=not-found";
     for i in 0..4 {
-        assert!(t.maps.stage.is_on());
+        assert!(t.maps.map.stage.is_on());
         t.send(&format!(".release scene-pixels frame={i} {error}"));
     }
-    assert!(!t.maps.stage.is_on());
+    assert!(!t.maps.map.stage.is_on());
 }
 
 #[test]
 fn colors() {
-    assert_eq!(read_color("#3b82f6"), Some(ACCENT));
-    assert_eq!(read_color("#3b82f680"), Some(ACCENT));
+    assert_eq!(read_color("#3b82f6"), Some(Options::default().accent));
+    assert_eq!(read_color("#3b82f680"), Some(Options::default().accent));
     assert_eq!(read_color("red"), None);
     let mut t = Test::new();
     t.send("+theme c:light accent='#ff0000' +theme c:dark accent='#010203' current");
-    assert_eq!(t.maps.accent, [1, 2, 3]);
+    assert_eq!(t.maps.map.options().accent, [1, 2, 3]);
 }
 
 #[test]
 fn the_classic_map() {
     let mut t = village();
-    let old = t.maps.generation;
+    let old = t.maps.map.generation;
     let out = t.send("!activate 0 menu-style-classic");
-    assert_ne!(t.maps.generation, old);
-    assert!(t.maps.labels.is_empty(), "they are in its pictures");
+    assert_ne!(t.maps.map.generation, old);
+    assert!(t.maps.map.labels.is_empty(), "they are in its pictures");
     assert!(out.contains("\"© OpenStreetMap contributors\""), "{out}");
-    assert_eq!(t.maps.mover.most, 19.0);
-    assert!(t.maps.loader.wanted().iter().any(|t| t.z == 17));
+    assert_eq!(t.maps.map.mover.most, 19.0);
+    assert!(t.maps.map.loader.wanted().iter().any(|t| t.z == 17));
 }
 
 #[test]
@@ -949,16 +973,16 @@ fn without_the_usual_server() {
     let mut t = Test::open();
     let trouble = |t: &Test, is_lasting| News::Trouble {
         text: "The map server is busy",
-        generation: t.maps.generation,
+        generation: t.maps.map.generation,
         is_lasting,
     };
     let news = trouble(&t, false);
     t.maps.learn(news);
-    assert!(!t.maps.is_classic());
-    let (old, news) = (t.maps.generation, trouble(&t, true));
+    assert!(!t.maps.map.is_classic());
+    let (old, news) = (t.maps.map.generation, trouble(&t, true));
     t.maps.learn(news);
-    assert!(t.maps.is_classic());
-    assert_ne!(t.maps.generation, old);
+    assert!(t.maps.map.is_classic());
+    assert_ne!(t.maps.map.generation, old);
     assert!((t.take)().contains(INSTEAD));
     // What the other one still says is late.
     t.maps.learn(News::Trouble {
@@ -966,10 +990,10 @@ fn without_the_usual_server() {
         generation: old,
         is_lasting: false,
     });
-    assert_eq!(t.maps.trouble, INSTEAD);
+    assert_eq!(t.maps.map.trouble, INSTEAD);
     // Whoever chooses it again wants to see it.
     t.send("!activate 0 menu-style-standard");
-    assert!(!t.maps.is_classic() && t.maps.trouble.is_empty());
+    assert!(!t.maps.map.is_classic() && t.maps.map.trouble.is_empty());
 }
 
 #[test]

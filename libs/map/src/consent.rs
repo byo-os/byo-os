@@ -8,8 +8,6 @@ use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
 use byo_kit::{tr, trc, trn};
 
-use super::APP;
-
 /// What the settings have if nobody has allowed anything
 pub const ASK: &str = "ask";
 
@@ -142,9 +140,9 @@ impl Consent {
     }
 
     /// Show it, or show it again.
-    pub fn ask(&self, page: &mut Page, is_new: bool) {
+    pub fn ask(&self, app: &str, page: &mut Page, is_new: bool) {
         let question = Question {
-            app: APP,
+            app,
             title: self.title(),
             text: &self.text(),
             more: self.more(),

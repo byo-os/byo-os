@@ -615,8 +615,9 @@ mod tests {
     use byo_kit::icons::Picture;
 
     use super::*;
+    use crate::drawings::Drawing;
     use crate::geo::{Camera, Point};
-    use crate::gpu::Shot;
+    use crate::gpu::{Devices, Shot};
     use crate::mesh::Mesh;
     use crate::mvt::Shape;
     use crate::paint::{self, Part};
@@ -655,7 +656,8 @@ mod tests {
 
     /// Nothing if this computer can't do it. Tests also take what is only software.
     fn gpu() -> Option<(Gpu, Handover)> {
-        match Gpu::new(true, |_| false) {
+        let device = Devices::default().get(true, |_| false);
+        match device.and_then(Gpu::new) {
             Ok(gpu) => {
                 let handover = Handover::new(&gpu, &Formats::default());
                 Some((gpu, handover))
@@ -727,7 +729,55 @@ mod tests {
         assert!(gpu.check().is_ok());
     }
 
-    /// `BYO_MAPS_PICTURES=/tmp/maps cargo test -p byo-maps on_the_gpu -- --nocapture`
+    #[test]
+    fn drawings_of_an_app() {
+        let Some((mut gpu, mut handover)) = gpu() else {
+            return;
+        };
+        let white = Picture {
+            width: 1,
+            height: 1,
+            rgba: vec![255; 4],
+        };
+        gpu.put_picture(TILE, &white);
+        let shot = shot(camera(0.5, 0.5, 17.0), SIZE);
+        // So many pixels from the middle
+        let at = |x: f64, y: f64| Point {
+            x: shot.camera.x + x / shot.camera.scale(),
+            y: shot.camera.y + y / shot.camera.scale(),
+        };
+        let area = Drawing {
+            points: vec![
+                at(0.0, -50.0),
+                at(50.0, -50.0),
+                at(50.0, 50.0),
+                at(0.0, 50.0),
+            ],
+            fill: Some(0.5),
+            color: [200, 0, 0],
+            width: 4.0,
+            is_dashed: false,
+        };
+        let line = Drawing {
+            points: vec![at(-200.0, 0.0), at(-100.0, 0.0)],
+            fill: None,
+            color: [0, 0, 200],
+            width: 8.0,
+            is_dashed: true,
+        };
+        gpu.put_drawings(&[area, line]);
+        let picture = draw(&mut gpu, &mut handover, &shot);
+        assert!(is_like(&picture, (281, 128), [228, 128, 128]), "half");
+        assert!(is_like(&picture, (306, 128), [200, 0, 0]), "its edge");
+        assert!(is_like(&picture, (240, 128), [255; 3]));
+        // A dash of 12 pixels with its round ends, and then 12 without anything
+        assert!(is_like(&picture, (62, 128), [0, 0, 200]));
+        assert!(is_like(&picture, (78, 128), [255; 3]));
+        assert!(is_like(&picture, (94, 128), [0, 0, 200]));
+        assert!(gpu.check().is_ok());
+    }
+
+    /// `BYO_MAPS_PICTURES=/tmp/maps cargo test -p byo-map on_the_gpu -- --nocapture`
     #[test]
     fn how_fast_on_the_gpu() {
         let Some((mut gpu, mut handover)) = gpu() else {

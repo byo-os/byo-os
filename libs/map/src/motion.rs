@@ -105,6 +105,8 @@ enum Motion {
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Aim {
     Place(Camera),
+    /// Also how far it is turned and tilted
+    Exactly(Camera),
     /// All of it, and how close at most
     Area(Area, f64),
 }
@@ -230,6 +232,11 @@ impl Mover {
                     ..camera
                 }
             }
+            Aim::Exactly(camera) => Camera {
+                bearing: if self.can_turn { camera.bearing } else { 0.0 },
+                pitch: if self.can_turn { camera.pitch } else { 0.0 },
+                ..camera
+            },
             // All of something is best seen from above.
             Aim::Area(area, most) => Camera::showing(area, self.free(), most),
         };
@@ -267,6 +274,19 @@ impl Mover {
     /// Go there, so that it is in the middle of that part.
     pub fn look_at(&mut self, camera: Camera) {
         self.aim_at(Aim::Place(camera));
+    }
+
+    /// The same, turned and tilted like that, as soon as this is possible
+    pub fn look_from(&mut self, camera: Camera) {
+        self.aim_at(Aim::Exactly(camera));
+    }
+
+    /// Whoever draws it can turn it now.
+    pub fn allow_turning(&mut self) {
+        self.can_turn = true;
+        if let (Some(aim @ Aim::Exactly(_)), Motion::Still) = (self.aim, &self.motion) {
+            self.camera = self.aimed(aim);
+        }
     }
 
     /// Show all of it in that part.

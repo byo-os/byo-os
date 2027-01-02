@@ -11,12 +11,13 @@ use byo_kit::out::{Image, flag, val};
 use byo_kit::page::Page;
 
 use crate::geo::{Camera, Point, SIDE};
+use crate::ids::Ids;
 use crate::line::{self, Piece};
 use crate::paint::Part;
-use crate::skyline;
+use crate::skyline::Skyline;
 use crate::tiles::{self, Tile};
 
-/// How much pictures may take in memory, in bytes
+/// How much pictures may take in memory, in bytes, if there is only one map
 const KEPT: usize = 160 << 20;
 /// What each needs besides its pixels, so that empty ones are thrown away, too
 const SMALL: usize = 1 << 10;
@@ -48,10 +49,13 @@ struct Level {
 struct Drawn {
     camera: Camera,
     size: At,
+    /// Where that is now
+    placed: (f64, At),
 }
 
 /// Pictures for all of the map. There can be several in front of each other.
 struct Sheet {
+    ids: Ids,
     part: Part,
     images: HashMap<Tile, Held>,
     levels: BTreeMap<u8, Level>,
@@ -61,6 +65,8 @@ struct Sheet {
 }
 
 pub struct Canvas {
+    ids: Ids,
+    kept: usize,
     ground: Sheet,
     houses: Sheet,
     has_houses: bool,
@@ -68,7 +74,7 @@ pub struct Canvas {
     is_flat_hidden: bool,
     line: Vec<Point>,
     drawn: Option<Drawn>,
-    pieces: usize,
+    pieces: Vec<Piece>,
 }
 
 /// The props of a view that is moved and scaled
@@ -80,7 +86,7 @@ pub fn place(scale: f64, at: At) -> [Prop; 3] {
     ]
 }
 
-fn draw_piece(i: usize, piece: &Piece, page: &mut Page) {
+fn draw_piece(id: &str, piece: &Piece, page: &mut Page) {
     let length = piece.length + WIDE;
     let props = [
         val("class", "absolute rounded-full bg-accent"),
@@ -90,12 +96,13 @@ fn draw_piece(i: usize, piece: &Piece, page: &mut Page) {
         val("height", WIDE.to_string()),
         val("rotate", format!("{:.2}", piece.turn)),
     ];
-    page.put("view", &format!("piece{i}"), &props);
+    page.put("view", id, &props);
 }
 
 impl Sheet {
-    fn new(part: Part) -> Self {
+    fn new(ids: Ids, part: Part) -> Self {
         Self {
+            ids,
             part,
             images: HashMap::new(),
             levels: BTreeMap::new(),
@@ -106,8 +113,8 @@ impl Sheet {
 
     fn level_view(&self, level: u8) -> String {
         match self.part {
-            Part::Ground => format!("level{level}"),
-            Part::Houses | Part::Walls => format!("houses{level}"),
+            Part::Ground => self.ids.of(&format!("level{level}")),
+            Part::Houses | Part::Walls => self.ids.of(&format!("houses{level}")),
         }
     }
 
@@ -116,14 +123,45 @@ impl Sheet {
             Part::Ground => 't',
             Part::Houses | Part::Walls => 'h',
         };
-        format!("{start}{}_{}_{}", tile.z, tile.x, tile.y)
+        let name = format!("{start}{}_{}_{}", tile.z, tile.x, tile.y);
+        self.ids.of(&name)
     }
 
+    /// With all that it shows now
     fn window(&self, page: &mut Page) {
-        for level in 0..LEVELS {
-            let props = [val("class", "absolute left-0 top-0 w-0 h-0")];
-            page.put("view", &self.level_view(level), &props);
+        for z in 0..LEVELS {
+            let mut props = vec![val("class", "absolute left-0 top-0 w-0 h-0")];
+            let level = self.levels.get(&z);
+            props.extend(
+                level
+                    .into_iter()
+                    .flat_map(|l| place(l.placed.0, l.placed.1)),
+            );
+            page.put_with("view", &self.level_view(z), &props, |page| {
+                let Some(level) = level else { return };
+                for tile in &level.tiles {
+                    self.put_tile(*tile, level.origin, level.is_exact, page);
+                }
+            });
         }
+    }
+
+    fn put_tile(&self, tile: Tile, origin: (i64, i64), is_exact: bool, page: &mut Page) {
+        let held = self.images.get(&tile.wrapped());
+        let Some(image) = held.and_then(|h| h.image.as_ref()) else {
+            return;
+        };
+        let side = if is_exact { SIDE } else { SIDE + 0.5 };
+        let at = |tile: i64, origin: i64| ((tile - origin) as f64 * SIDE).to_string();
+        let props = [
+            val("class", "absolute"),
+            val("left", at(tile.x, origin.0)),
+            val("top", at(tile.y, origin.1)),
+            val("width", side.to_string()),
+            val("height", side.to_string()),
+            image.prop("background-image"),
+        ];
+        page.put("view", &self.view(tile), &props);
     }
 
     fn has(&self, tile: Tile) -> bool {
@@ -187,23 +225,9 @@ impl Sheet {
             page.patch("view", &id, &place(placed.0, placed.1));
         }
         if !new.is_empty() {
-            let side = if is_exact { SIDE } else { SIDE + 0.5 };
             page.patch_with("view", &id, |page| {
                 for tile in new {
-                    let held = self.images.get(&tile.wrapped());
-                    let Some(image) = held.and_then(|h| h.image.as_ref()) else {
-                        continue;
-                    };
-                    let at = |tile: i64, origin: i64| ((tile - origin) as f64 * SIDE).to_string();
-                    let props = [
-                        val("class", "absolute"),
-                        val("left", at(tile.x, origin.0)),
-                        val("top", at(tile.y, origin.1)),
-                        val("width", side.to_string()),
-                        val("height", side.to_string()),
-                        image.prop("background-image"),
-                    ];
-                    page.put("view", &self.view(tile), &props);
+                    self.put_tile(tile, origin, is_exact, page);
                 }
             });
         }
@@ -219,28 +243,56 @@ impl Sheet {
 
 impl Default for Canvas {
     fn default() -> Self {
-        Self {
-            ground: Sheet::new(Part::Ground),
-            houses: Sheet::new(Part::Houses),
-            has_houses: false,
-            is_flat_hidden: false,
-            line: Vec::new(),
-            drawn: None,
-            pieces: 0,
-        }
+        Self::new(Ids::default())
     }
 }
 
 impl Canvas {
-    /// The views that all of it is in
-    pub fn window(page: &mut Page) {
+    pub fn new(ids: Ids) -> Self {
+        Self {
+            ground: Sheet::new(ids.clone(), Part::Ground),
+            houses: Sheet::new(ids.clone(), Part::Houses),
+            ids,
+            kept: KEPT,
+            has_houses: false,
+            is_flat_hidden: false,
+            line: Vec::new(),
+            drawn: None,
+            pieces: Vec::new(),
+        }
+    }
+
+    /// The views that all of it is in, with all that it shows now. `skyline` draws houses with walls, which are between.
+    pub fn window(&self, skyline: &Skyline, page: &mut Page) {
         let props = [val("class", "absolute left-0 top-0 w-0 h-0")];
-        Sheet::new(Part::Ground).window(page);
-        page.put_with("view", "flat", &props, |page| {
-            Sheet::new(Part::Houses).window(page);
+        self.ground.window(page);
+        let mut flat = props.to_vec();
+        flat.extend(self.is_flat_hidden.then(|| flag("hidden")));
+        page.put_with("view", &self.ids.of("flat"), &flat, |page| {
+            self.houses.window(page);
         });
-        page.put("view", skyline::VIEW, &props);
-        page.put("view", "route", &props);
+        skyline.window(page);
+        let mut route = props.to_vec();
+        let drawn = self.drawn.as_ref().filter(|_| !self.pieces.is_empty());
+        route.extend(
+            drawn
+                .into_iter()
+                .flat_map(|d| place(d.placed.0, d.placed.1)),
+        );
+        page.put_with("view", &self.ids.of("route"), &route, |page| {
+            for (i, piece) in self.pieces.iter().enumerate() {
+                draw_piece(&self.piece(i), piece, page);
+            }
+        });
+    }
+
+    fn piece(&self, i: usize) -> String {
+        self.ids.of(&format!("piece{i}"))
+    }
+
+    /// What it may take in memory, from 0 to 1, as there can be other maps
+    pub fn use_share(&mut self, share: f64) {
+        self.kept = (KEPT as f64 * share) as usize;
     }
 
     /// A picture has come, with how large it is in memory. Returns the one that it replaces, for when nothing shows
@@ -269,7 +321,7 @@ impl Canvas {
                 true => flag("hidden"),
                 false => Prop::remove("hidden"),
             };
-            page.patch("view", "flat", &[hidden]);
+            page.patch("view", &self.ids.of("flat"), &[hidden]);
         }
     }
 
@@ -321,25 +373,27 @@ impl Canvas {
         });
         if !is_enough {
             let pieces = line::pieces(&self.line, camera, size);
-            for i in pieces.len()..self.pieces {
-                page.remove("view", &format!("piece{i}"));
+            for i in pieces.len()..self.pieces.len() {
+                page.remove("view", &self.piece(i));
             }
-            self.pieces = pieces.len();
+            self.pieces = pieces;
             self.drawn = Some(Drawn {
                 camera: *camera,
                 size,
+                placed: (1.0, (0.0, 0.0)),
             });
-            if !pieces.is_empty() {
-                page.patch_with("view", "route", |page| {
-                    for (i, piece) in pieces.iter().enumerate() {
-                        draw_piece(i, piece, page);
+            if !self.pieces.is_empty() {
+                page.patch_with("view", &self.ids.of("route"), |page| {
+                    for (i, piece) in self.pieces.iter().enumerate() {
+                        draw_piece(&self.piece(i), piece, page);
                     }
                 });
             }
         }
-        if let Some(drawn) = self.drawn.as_ref().filter(|_| self.pieces > 0) {
+        if let Some(drawn) = self.drawn.as_mut().filter(|_| !self.pieces.is_empty()) {
             let (scale, at) = moved(drawn);
-            page.patch("view", "route", &place(scale, at));
+            drawn.placed = (scale, at);
+            page.patch("view", &self.ids.of("route"), &place(scale, at));
         }
     }
 
@@ -348,7 +402,7 @@ impl Canvas {
         let sheets = [&self.ground, &self.houses];
         let sizes = sheets.iter().flat_map(|s| s.images.values());
         let mut size: usize = sizes.map(|held| held.size + SMALL).sum();
-        if size <= KEPT {
+        if size <= self.kept {
             return Vec::new();
         }
         let mut old = Vec::new();
@@ -361,7 +415,7 @@ impl Canvas {
         let mut gone = Vec::new();
         for (_, tile, part, bytes) in old {
             // Some more, so that this isn't needed for each new one
-            if size <= KEPT / 4 * 3 {
+            if size <= self.kept / 4 * 3 {
                 break;
             }
             size -= bytes + SMALL;
@@ -509,7 +563,7 @@ mod tests {
     fn buildings_are_in_front() {
         let mut t = Test::new();
         let mut page = Page::new(());
-        Canvas::window(&mut page);
+        t.canvas.window(&Skyline::default(), &mut page);
         page.send(&t.out);
         let out = (t.take)();
         assert!(

@@ -47,7 +47,7 @@ impl Maps {
     }
 
     fn highest(&self) -> f64 {
-        (self.mover.size.1 - self.bar_height).max(LOW)
+        (self.map.mover.size.1 - self.bar_height).max(LOW)
     }
 
     /// Its height in pixels, if it doesn't follow from the window or what is in it
@@ -94,7 +94,7 @@ impl Maps {
                     return (false, false);
                 };
                 self.level = match pull.has_moved {
-                    true => nearest(pull.now, self.mover.size.1 / 2.0, self.highest()),
+                    true => nearest(pull.now, self.map.mover.size.1 / 2.0, self.highest()),
                     false if self.level == Level::Half => Level::Low,
                     false => Level::Half,
                 };

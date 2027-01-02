@@ -16,12 +16,13 @@ use memmap2::{MmapMut, MmapOptions};
 
 use crate::canvas::place;
 use crate::geo::Camera;
+use crate::ids::Ids;
 use crate::shapes::Shapes;
 use crate::solid::{self, MARGIN, Quality, Scene};
 use crate::tiles::{self, Tile};
 
 /// The view that it is in. The canvas knows what is in front of it.
-pub const VIEW: &str = "skyline";
+const VIEW: &str = "skyline";
 const PICTURE: &str = "skyline-picture";
 const BUFFER: &str = "skyline-pixels";
 /// One is shown while the other one is drawn.
@@ -89,6 +90,8 @@ pub struct Picture {
 
 #[derive(Default)]
 struct Work {
+    /// Nobody needs the thread any more.
+    is_over: bool,
     job: Option<Job>,
     /// Nothing was drawn for it yet.
     is_new: bool,
@@ -102,6 +105,29 @@ fn lock(shared: &Shared) -> MutexGuard<'_, Work> {
     shared.0.lock().expect("nobody panics with it")
 }
 
+/// The thread ends with this one.
+#[derive(Default)]
+struct Mine {
+    shared: Shared,
+}
+
+impl std::ops::Deref for Mine {
+    type Target = Shared;
+
+    fn deref(&self) -> &Shared {
+        &self.shared
+    }
+}
+
+impl Drop for Mine {
+    fn drop(&mut self) {
+        // It may have failed.
+        let mut work = self.shared.0.lock().unwrap_or_else(|e| e.into_inner());
+        work.is_over = true;
+        self.shared.1.notify_one();
+    }
+}
+
 struct Shown {
     scene: Scene,
     extent: At,
@@ -111,7 +137,8 @@ struct Shown {
 /// Without a thread, nothing is ever drawn, as in tests.
 #[derive(Default)]
 pub struct Skyline {
-    shared: Shared,
+    ids: Ids,
+    shared: Mine,
     wanted: Option<Job>,
     new: Option<Picture>,
     shown: Option<Shown>,
@@ -122,11 +149,46 @@ pub struct Skyline {
 }
 
 impl Skyline {
-    pub fn new(tell: impl Fn(io::Result<Picture>) + Send + 'static) -> Self {
-        let new = Self::default();
-        let shared = new.shared.clone();
+    /// Without a thread, for tests
+    pub fn idle(ids: Ids) -> Self {
+        Self {
+            ids,
+            ..Self::default()
+        }
+    }
+
+    pub fn new(ids: Ids, tell: impl Fn(io::Result<Picture>) + Send + 'static) -> Self {
+        let new = Self::idle(ids);
+        let shared = new.shared.shared.clone();
         std::thread::spawn(move || work(&shared, tell));
         new
+    }
+
+    /// The `buffer` with its picture
+    pub fn buffer(&self) -> String {
+        self.ids.of(BUFFER)
+    }
+
+    /// The view that it is in, with what is shown now
+    pub fn window(&self, page: &mut Page) {
+        let mut props = vec![val("class", "absolute left-0 top-0 w-0 h-0")];
+        let placed = self.shown.as_ref().and_then(|s| s.placed);
+        props.extend(placed.into_iter().flat_map(|(scale, at)| place(scale, at)));
+        page.put_with("view", &self.ids.of(VIEW), &props, |page| {
+            if let Some(shown) = &self.shown {
+                self.put_view(shown.extent, page);
+            }
+        });
+    }
+
+    fn put_view(&self, extent: At, page: &mut Page) {
+        let props = [
+            val("class", "absolute left-0 top-0 pointer-events-none"),
+            val("width", extent.0.to_string()),
+            val("height", extent.1.to_string()),
+            val("background-image", format!("$buf({})", self.buffer())),
+        ];
+        page.put("view", &self.ids.of(PICTURE), &props);
     }
 
     /// Have this drawn, if it isn't what was wanted before.
@@ -168,7 +230,7 @@ impl Skyline {
         self.shared.1.notify_one();
     }
 
-    #[cfg(test)]
+    /// For tests
     pub fn wanted(&self) -> Option<&Job> {
         self.wanted.as_ref()
     }
@@ -184,8 +246,8 @@ impl Skyline {
         if self.wanted.is_none() {
             self.new = None;
             if self.shown.take().is_some() {
-                page.remove("view", PICTURE);
-                page.remove("buffer", BUFFER);
+                page.remove("view", &self.ids.of(PICTURE));
+                page.remove("buffer", &self.buffer());
             }
             return false;
         }
@@ -195,15 +257,11 @@ impl Skyline {
             props,
         }) = self.new.take()
         {
-            page.put("buffer", BUFFER, &props);
+            page.put("buffer", &self.buffer(), &props);
             if self.shown.as_ref().is_none_or(|s| s.extent != extent) {
-                let props = [
-                    val("class", "absolute left-0 top-0 pointer-events-none"),
-                    val("width", extent.0.to_string()),
-                    val("height", extent.1.to_string()),
-                    val("background-image", format!("$buf({BUFFER})")),
-                ];
-                page.patch_with("view", VIEW, |page| page.put("view", PICTURE, &props));
+                page.patch_with("view", &self.ids.of(VIEW), |page| {
+                    self.put_view(extent, page)
+                });
             }
             let placed = self.shown.take().and_then(|s| s.placed);
             self.shown = Some(Shown {
@@ -224,7 +282,7 @@ impl Skyline {
             false => camera.to_screen_near(corner, size),
         };
         if shown.placed != Some((scale, at)) {
-            page.patch("view", VIEW, &place(scale, at));
+            page.patch("view", &self.ids.of(VIEW), &place(scale, at));
             shown.placed = Some((scale, at));
         }
         let covers = |at: f64, extent: f64, size: f64| at <= 0.0 && at + extent * scale >= size;
@@ -303,6 +361,9 @@ fn work(shared: &Shared, tell: impl Fn(io::Result<Picture>)) {
     loop {
         let mut work = lock(shared);
         let (job, is_quick, released) = loop {
+            if work.is_over {
+                return;
+            }
             let released = work.released;
             let job = work.job.clone();
             if job.is_none() {
@@ -534,7 +595,7 @@ mod tests {
     #[cfg(target_os = "linux")]
     fn first_quick_then_sharp() {
         let (tell, heard) = std::sync::mpsc::channel();
-        let mut skyline = Skyline::new(move |picture| drop(tell.send(picture)));
+        let mut skyline = Skyline::new(Ids::default(), move |picture| drop(tell.send(picture)));
         let job = job(17.0).unwrap();
         skyline.want(Some(job.clone()));
         let next = || {

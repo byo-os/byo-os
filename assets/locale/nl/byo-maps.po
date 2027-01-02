@@ -22,63 +22,6 @@ msgstr "Route ophalen…"
 msgid "Nothing was sent"
 msgstr "Er is niets verstuurd"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host}, een server van de OpenStreetMap Foundation"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host}, een server van FOSSGIS, een Duitse OpenStreetMap-vereniging. Deze houdt verzoeken bij in een logbestand"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "Online zoeken?"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "Routebeschrijving online ophalen?"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "‘{text}’ wordt gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "‘{text}’ en ongeveer welk deel van de kaart je bekijkt, worden gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "Deze exacte locatie wordt gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "Het exacte vertrekpunt en de exacte bestemming worden gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "De exacte locatie van {count} plaats wordt gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
-msgstr[1] "De exacte locaties van alle {count} plaatsen worden gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "Als je akkoord gaat, worden ook latere zoekopdrachten naar deze server gestuurd, en de exacte locatie voor ‘Wat is hier?’. Elk verzoek bevat je talen, het deel van de kaart in hele graden, de naam van deze app en het IP-adres van je computer. Er wordt niets verstuurd terwijl je typt."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "Als je akkoord gaat, worden ook de plaatsen van latere routebeschrijvingen naar deze server gestuurd. Elk verzoek bevat hoe je reist, de naam van deze app en het IP-adres van je computer. De namen van de plaatsen worden niet verstuurd."
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "Zoek"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "Haal routebeschrijving op"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "Voeg toe aan favorieten"
@@ -133,6 +76,10 @@ msgstr "Gebouwen"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "Labels"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Haal routebeschrijving op"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -296,10 +243,6 @@ msgid "End Navigation"
 msgstr "Beëindig navigatie"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "Kompas"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "Wat is hier?"
 
@@ -335,66 +278,6 @@ msgstr "De server stuurde een ongeldig antwoord"
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "Je plaatsen kunnen niet worden bewaard"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length} ft"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} m"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length} mi"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} km"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes} min"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours} u"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours} u {minutes} min"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "De kaartserver is niet bereikbaar"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "De kaartserver is bezet"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "De kaartserver heeft deze app de toegang geweigerd"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "Je locatie is op dit systeem niet beschikbaar voor deze app"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "Je locatie kan niet worden bepaald"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "Deze app mag je locatie niet gebruiken"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "Om je locatie te bepalen is GeoClue nodig, maar dat is niet geïnstalleerd of werkt niet"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "De standaardkaart is niet beschikbaar, dus de klassieke kaart wordt getoond"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -497,171 +380,6 @@ msgstr "Routebeschrijving online"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "Stuurt exacte locaties naar een server"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "Luchthaven"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "Vliegveld"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "Station"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "Busstation"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "Veerboot"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "Ziekenhuis"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "Museum"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "Kasteel"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "Monument"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "Bezienswaardigheid"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "Uitzichtpunt"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "Stadion"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "Theater"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "Berg"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "Bushalte"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "Tramhalte"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "Bibliotheek"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "Overheidsgebouw"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "Gebedshuis"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "School"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "Politie"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "Brandweer"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "Apotheek"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "Dokter"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "Bioscoop"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "Kunstgalerie"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "Hotel"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "Restaurant"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "Café"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "Bar"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "Supermarkt"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "Winkel"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "Postkantoor"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "Bank"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "Tankstation"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "Parkeerplaats"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "Sport"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "Zwemmen"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "Speeltuin"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -936,29 +654,228 @@ msgstr "Geen route gevonden"
 msgid "The route is too long for the server"
 msgstr "De route is te lang voor de server"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "Het serveradres is niet versleuteld"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host}, een server van de OpenStreetMap Foundation"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "De server is niet bereikbaar"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host}, een server van FOSSGIS, een Duitse OpenStreetMap-vereniging. Deze houdt verzoeken bij in een logbestand"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "De server is niet meer op dit adres te vinden"
+#~ msgid "Search online?"
+#~ msgstr "Online zoeken?"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "De server heeft deze app de toegang geweigerd"
+#~ msgid "Get directions online?"
+#~ msgstr "Routebeschrijving online ophalen?"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "De server is bezet. Probeer het later opnieuw."
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "‘{text}’ wordt gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "De server meldde een fout ({status})"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "‘{text}’ en ongeveer welk deel van de kaart je bekijkt, worden gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Deze exacte locatie wordt gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Het exacte vertrekpunt en de exacte bestemming worden gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "De exacte locatie van {count} plaats wordt gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
+#~ msgstr[1] "De exacte locaties van alle {count} plaatsen worden gestuurd naar {server}. Er wordt niets verstuurd totdat je akkoord gaat."
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "Als je akkoord gaat, worden ook latere zoekopdrachten naar deze server gestuurd, en de exacte locatie voor ‘Wat is hier?’. Elk verzoek bevat je talen, het deel van de kaart in hele graden, de naam van deze app en het IP-adres van je computer. Er wordt niets verstuurd terwijl je typt."
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "Als je akkoord gaat, worden ook de plaatsen van latere routebeschrijvingen naar deze server gestuurd. Elk verzoek bevat hoe je reist, de naam van deze app en het IP-adres van je computer. De namen van de plaatsen worden niet verstuurd."
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "Zoek"
+
+#~ msgid "Compass"
+#~ msgstr "Kompas"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length} ft"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} m"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length} mi"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} km"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes} min"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours} u"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours} u {minutes} min"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "De kaartserver is niet bereikbaar"
+
+#~ msgid "The map server is busy"
+#~ msgstr "De kaartserver is bezet"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "De kaartserver heeft deze app de toegang geweigerd"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "Je locatie is op dit systeem niet beschikbaar voor deze app"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "Je locatie kan niet worden bepaald"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "Deze app mag je locatie niet gebruiken"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "Om je locatie te bepalen is GeoClue nodig, maar dat is niet geïnstalleerd of werkt niet"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "De standaardkaart is niet beschikbaar, dus de klassieke kaart wordt getoond"
+
+#~ msgid "Airport"
+#~ msgstr "Luchthaven"
+
+#~ msgid "Airfield"
+#~ msgstr "Vliegveld"
+
+#~ msgid "Station"
+#~ msgstr "Station"
+
+#~ msgid "Bus station"
+#~ msgstr "Busstation"
+
+#~ msgid "Ferry"
+#~ msgstr "Veerboot"
+
+#~ msgid "Hospital"
+#~ msgstr "Ziekenhuis"
+
+#~ msgid "Museum"
+#~ msgstr "Museum"
+
+#~ msgid "Castle"
+#~ msgstr "Kasteel"
+
+#~ msgid "Monument"
+#~ msgstr "Monument"
+
+#~ msgid "Attraction"
+#~ msgstr "Bezienswaardigheid"
+
+#~ msgid "Viewpoint"
+#~ msgstr "Uitzichtpunt"
+
+#~ msgid "Stadium"
+#~ msgstr "Stadion"
+
+#~ msgid "Theater"
+#~ msgstr "Theater"
+
+#~ msgid "Mountain"
+#~ msgstr "Berg"
+
+#~ msgid "Bus stop"
+#~ msgstr "Bushalte"
+
+#~ msgid "Tram stop"
+#~ msgstr "Tramhalte"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "Bibliotheek"
+
+#~ msgid "Government building"
+#~ msgstr "Overheidsgebouw"
+
+#~ msgid "Place of worship"
+#~ msgstr "Gebedshuis"
+
+#~ msgid "School"
+#~ msgstr "School"
+
+#~ msgid "Police"
+#~ msgstr "Politie"
+
+#~ msgid "Fire station"
+#~ msgstr "Brandweer"
+
+#~ msgid "Pharmacy"
+#~ msgstr "Apotheek"
+
+#~ msgid "Doctor"
+#~ msgstr "Dokter"
+
+#~ msgid "Movie theater"
+#~ msgstr "Bioscoop"
+
+#~ msgid "Art gallery"
+#~ msgstr "Kunstgalerie"
+
+#~ msgid "Hotel"
+#~ msgstr "Hotel"
+
+#~ msgid "Restaurant"
+#~ msgstr "Restaurant"
+
+#~ msgid "Café"
+#~ msgstr "Café"
+
+#~ msgid "Bar"
+#~ msgstr "Bar"
+
+#~ msgid "Groceries"
+#~ msgstr "Supermarkt"
+
+#~ msgid "Shop"
+#~ msgstr "Winkel"
+
+#~ msgid "Post office"
+#~ msgstr "Postkantoor"
+
+#~ msgid "Bank"
+#~ msgstr "Bank"
+
+#~ msgid "Gas station"
+#~ msgstr "Tankstation"
+
+#~ msgid "Parking"
+#~ msgstr "Parkeerplaats"
+
+#~ msgid "Sports"
+#~ msgstr "Sport"
+
+#~ msgid "Swimming"
+#~ msgstr "Zwemmen"
+
+#~ msgid "Playground"
+#~ msgstr "Speeltuin"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "Het serveradres is niet versleuteld"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "De server is niet bereikbaar"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "De server is niet meer op dit adres te vinden"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "De server heeft deze app de toegang geweigerd"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "De server is bezet. Probeer het later opnieuw."
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "De server meldde een fout ({status})"
 
 #~ msgid "Standard"
 #~ msgstr "Standaard"

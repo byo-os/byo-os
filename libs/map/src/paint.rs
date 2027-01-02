@@ -169,7 +169,8 @@ impl Canvas {
             let narrow = if way.is_ramp { style::RAMP } else { 1.0 };
             let width = style::at(row.width, f32::from(level)) * narrow;
             let around = (width / 2.0 + style::EDGE) * self.look.scale + 1.0;
-            let pieces = same.iter().map(|l| &l.1).filter(|_| level >= row.from);
+            let is_there = level >= row.from && !self.look.theme.hides(row.layer());
+            let pieces = same.iter().map(|l| &l.1).filter(|_| is_there);
             let path = self.view.path(pieces, around, false)?;
             Some((way, row, width, path))
         });
@@ -221,7 +222,8 @@ fn ground(shapes: &Shapes, tile: Tile, look: Look) -> Option<Picture> {
     canvas.pixels.fill(Color::from_rgba8(r, g, b, 255));
     for same in shapes.areas.chunk_by(|a, b| a.0 == b.0) {
         let row = &AREAS[same[0].0];
-        let pieces = same.iter().map(|a| &a.1).filter(|_| tile.z >= row.from);
+        let is_there = tile.z >= row.from && !look.theme.hides(row.layer());
+        let pieces = same.iter().map(|a| &a.1).filter(|_| is_there);
         if let Some(path) = canvas.view.path(pieces, 0.0, true) {
             canvas.fill(&path, look.theme.color(row.ink));
         }
@@ -264,10 +266,7 @@ pub mod tests {
     use crate::shapes::tests::{DATA, TILE, shapes};
 
     const LARGE: Look = Look {
-        theme: Theme {
-            is_dark: false,
-            is_quiet: false,
-        },
+        theme: Theme::new(false, false),
         scale: 2.0,
     };
 
@@ -318,7 +317,7 @@ pub mod tests {
     fn other_looks() {
         let shapes = Shapes::default();
         for (is_dark, is_quiet) in [(false, true), (true, false), (true, true)] {
-            let theme = Theme { is_dark, is_quiet };
+            let theme = Theme::new(is_dark, is_quiet);
             let look = Look { theme, scale: 1.25 };
             let empty = draw(Part::Ground, &shapes, tile(15, 0, 0), look).unwrap();
             assert_eq!(pixel(&empty, 0, 0), theme.color(Ink::Ground));
@@ -347,7 +346,7 @@ pub mod tests {
         all
     }
 
-    /// How long it takes: `cargo test -p byo-maps how_fast -- --nocapture`. With `BYO_MAPS_PICTURES=/tmp/maps`, the
+    /// How long it takes: `cargo test -p byo-map how_fast -- --nocapture`. With `BYO_MAPS_PICTURES=/tmp/maps`, the
     /// pictures are written there, to look at them.
     #[test]
     fn how_fast() {

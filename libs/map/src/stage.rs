@@ -17,19 +17,21 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
 
+use crate::drawings::Drawing;
 use crate::geo::{Camera, Point};
-use crate::gpu::{Gpu, Shot};
+use crate::gpu::{Devices, Gpu, Shot};
 use crate::handover::{Formats, Handover};
+use crate::ids::Ids;
 use crate::mesh::{self, Mesh};
 use crate::paint::Part;
 use crate::style::HOUSES_FROM;
 use crate::tiles::{self, Tile};
 
 /// The view that it is in
-pub const VIEW: &str = "scene";
+const VIEW: &str = "scene";
 const PICTURE: &str = "scene-picture";
-pub const BUFFER: &str = "scene-pixels";
-/// How much the GPU may keep, in bytes
+const BUFFER: &str = "scene-pixels";
+/// How much the GPU may keep, in bytes, if there is only one map
 const KEPT: usize = 192 << 20;
 /// What each needs besides, so that empty ones are thrown away, too
 const SMALL: usize = 1 << 10;
@@ -80,6 +82,7 @@ enum Order {
     Picture(Tile, Picture),
     Houses(Tile, Mesh),
     Route(Vec<Point>),
+    Drawings(Vec<Drawing>),
     Forget(Tile, Part),
     Clear,
     /// The compositor can't use memory of the GPU.
@@ -102,6 +105,29 @@ fn lock(shared: &Shared) -> MutexGuard<'_, Work> {
     shared.0.lock().expect("nobody panics with it")
 }
 
+/// The thread ends with this one.
+#[derive(Default)]
+struct Mine {
+    shared: Shared,
+}
+
+impl std::ops::Deref for Mine {
+    type Target = Shared;
+
+    fn deref(&self) -> &Shared {
+        &self.shared
+    }
+}
+
+impl Drop for Mine {
+    fn drop(&mut self) {
+        // It may have failed.
+        let mut work = self.shared.0.lock().unwrap_or_else(|e| e.into_inner());
+        work.is_over = true;
+        self.shared.1.notify_one();
+    }
+}
+
 /// Something that the thread has
 struct Held {
     /// There is nothing to see on it otherwise.
@@ -112,9 +138,12 @@ struct Held {
 
 #[derive(Default)]
 pub struct Stage {
+    ids: Ids,
+    /// How much it may keep, if there are other maps
+    kept: Option<usize>,
     /// Whether the map is drawn like this
     is_on: bool,
-    shared: Shared,
+    shared: Mine,
     begin: Option<Box<dyn FnOnce(Formats)>>,
     held: HashMap<(Tile, Part), Held>,
     time: u64,
@@ -130,17 +159,26 @@ pub struct Stage {
 
 impl Stage {
     /// It starts as soon as [`Stage::begin`] is called.
-    pub fn new(renderer: Renderer, tell: impl Fn(News) + Send + 'static) -> Self {
+    pub fn new(
+        ids: Ids,
+        renderer: Renderer,
+        devices: &Devices,
+        tell: impl Fn(News) + Send + 'static,
+    ) -> Self {
         if renderer == Renderer::Cpu {
-            return Self::default();
+            return Self {
+                ids,
+                ..Self::default()
+            };
         }
+        let devices = devices.clone();
         let shared = Shared::default();
         let own = shared.clone();
         let begin = move |formats: Formats| {
             std::thread::spawn(move || {
                 let allows_software = renderer == Renderer::Gpu;
                 // Drivers aren't ours, and what they say can be a surprise.
-                let work = || work(&own, &formats, allows_software, &tell);
+                let work = || work(&own, &formats, allows_software, &devices, &tell);
                 let result = catch_unwind(AssertUnwindSafe(work));
                 let result = result.unwrap_or_else(|_| Err("it has panicked".into()));
                 if let Err(error) = result {
@@ -149,20 +187,50 @@ impl Stage {
             });
         };
         Self {
+            ids,
             is_on: true,
-            shared,
+            shared: Mine { shared },
             begin: Some(Box::new(begin)),
             ..Self::default()
         }
     }
 
-    /// One that never draws
-    #[cfg(test)]
+    /// One that never draws, for tests
     pub fn idle() -> Self {
         Self {
             is_on: true,
             ..Self::default()
         }
+    }
+
+    /// What it may keep, from 0 to 1, as there can be other maps
+    pub fn use_share(&mut self, share: f64) {
+        self.kept = Some((KEPT as f64 * share) as usize);
+    }
+
+    /// The `buffer` with its picture
+    pub fn buffer(&self) -> String {
+        self.ids.of(BUFFER)
+    }
+
+    /// The view that it is in, with what is shown now
+    pub fn window(&self, page: &mut Page) {
+        let class = "absolute left-0 top-0 w-0 h-0";
+        page.view(&self.ids.of(VIEW), class, |page| {
+            if let Some((_, size)) = self.shown() {
+                self.put_view(size, page);
+            }
+        });
+    }
+
+    fn put_view(&self, size: At, page: &mut Page) {
+        let props = [
+            val("class", "absolute left-0 top-0 pointer-events-none"),
+            val("width", size.0.to_string()),
+            val("height", size.1.to_string()),
+            val("background-image", format!("$buf({})", self.buffer())),
+        ];
+        page.put("view", &self.ids.of(PICTURE), &props);
     }
 
     pub fn is_on(&self) -> bool {
@@ -227,6 +295,12 @@ impl Stage {
         self.order(Order::Route(line));
     }
 
+    /// Lines and areas of an app
+    pub fn set_drawings(&mut self, all: Vec<Drawing>) {
+        self.version += 1;
+        self.order(Order::Drawings(all));
+    }
+
     /// Everything is for something else now.
     pub fn clear(&mut self) {
         self.held.clear();
@@ -247,7 +321,8 @@ impl Stage {
     /// Those that haven't been seen for the longest time, if there are too many
     pub fn forget(&mut self) -> Vec<(Tile, Part)> {
         let mut size: usize = self.held.values().map(|h| h.size + SMALL).sum();
-        if size <= KEPT {
+        let kept = self.kept.unwrap_or(KEPT);
+        if size <= kept {
             return Vec::new();
         }
         let old = self.held.iter().filter(|(_, held)| held.used < self.time);
@@ -256,7 +331,7 @@ impl Stage {
         let mut gone = Vec::new();
         for (_, key) in old {
             // Some more, so that this isn't needed for each new one
-            if size <= KEPT / 4 * 3 {
+            if size <= kept / 4 * 3 {
                 break;
             }
             size -= self.held.remove(&key).map_or(0, |h| h.size + SMALL);
@@ -307,7 +382,7 @@ impl Stage {
         self.shared.1.notify_one();
     }
 
-    #[cfg(test)]
+    /// The same, for tests
     pub fn wanted(&self) -> Option<&Shot> {
         self.wanted.as_ref()
     }
@@ -315,16 +390,10 @@ impl Stage {
     /// Show a new picture. What is in front of it has to be sent together with that.
     pub fn show(&mut self, drawn: &Drawn, page: &mut Page) {
         self.is_drawing = false;
-        page.put("buffer", BUFFER, &drawn.props);
+        page.put("buffer", &self.buffer(), &drawn.props);
         let Shot { camera, size, .. } = drawn.shot;
         if self.shown.is_none_or(|(_, old)| old != size) {
-            let props = [
-                val("class", "absolute left-0 top-0 pointer-events-none"),
-                val("width", size.0.to_string()),
-                val("height", size.1.to_string()),
-                val("background-image", format!("$buf({BUFFER})")),
-            ];
-            page.patch_with("view", VIEW, |page| page.put("view", PICTURE, &props));
+            page.patch_with("view", &self.ids.of(VIEW), |page| self.put_view(size, page));
         }
         self.shown = Some((camera, size));
     }
@@ -359,12 +428,14 @@ impl Stage {
     /// Without a GPU from now on
     pub fn stop(&mut self, page: &mut Page) {
         if self.shown.is_some() {
-            page.remove("view", PICTURE);
-            page.remove("buffer", BUFFER);
+            page.remove("view", &self.ids.of(PICTURE));
+            page.remove("buffer", &self.buffer());
         }
-        lock(&self.shared).is_over = true;
-        self.shared.1.notify_one();
-        *self = Self::default();
+        *self = Self {
+            ids: std::mem::take(&mut self.ids),
+            kept: self.kept,
+            ..Self::default()
+        };
     }
 }
 
@@ -399,9 +470,11 @@ fn work(
     shared: &Shared,
     formats: &Formats,
     allows_software: bool,
+    devices: &Devices,
     tell: &impl Fn(News),
 ) -> Result<(), String> {
-    let mut gpu = Gpu::new(allows_software, |adapter| formats.is_same(adapter))?;
+    let device = devices.get(allows_software, |adapter| formats.is_same(adapter))?;
+    let mut gpu = Gpu::new(device)?;
     let mut handover = Handover::new(&gpu, formats);
     tell(News::Ready);
     while let Some((orders, shot, released)) = next(shared, &mut handover) {
@@ -410,6 +483,7 @@ fn work(
                 Order::Picture(tile, picture) => gpu.put_picture(tile, &picture),
                 Order::Houses(tile, mesh) => gpu.put_houses(tile, &mesh),
                 Order::Route(line) => gpu.put_route(&line),
+                Order::Drawings(all) => gpu.put_drawings(&all),
                 Order::Forget(tile, Part::Ground) => gpu.forget_picture(tile),
                 Order::Forget(tile, _) => gpu.forget_houses(tile),
                 Order::Clear => gpu.clear(),

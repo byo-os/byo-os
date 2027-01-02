@@ -218,8 +218,8 @@ struct Line {
     @location(1) @interpolate(flat) length: f32,
 }
 
-@vertex
-fn route(@builtin(vertex_index) corner: u32, @location(0) ends: vec4f) -> Line {
+// `half` is that of its width.
+fn along_line(corner: u32, ends: vec4f, half: f32) -> Line {
     var a = here.matrix * vec4f(ends.xy, 0.0, 1.0);
     var b = here.matrix * vec4f(ends.zw, 0.0, 1.0);
     var out: Line;
@@ -238,7 +238,7 @@ fn route(@builtin(vertex_index) corner: u32, @location(0) ends: vec4f) -> Line {
     let long = length(way);
     let along = select(vec2f(1.0, 0.0), way / max(long, 1e-4), long > 1e-4);
     let beside = vec2f(-along.y, along.x);
-    let wide = ROUTE + 1.0;
+    let wide = half + 1.0;
     let x = select(-wide, long + wide, is_right(corner));
     let y = select(-wide, wide, is_second(corner));
     out.at = vec4f((start + along * x + beside * y) / view.middle, 0.0, 1.0);
@@ -247,10 +247,78 @@ fn route(@builtin(vertex_index) corner: u32, @location(0) ends: vec4f) -> Line {
     return out;
 }
 
+@vertex
+fn route(@builtin(vertex_index) corner: u32, @location(0) ends: vec4f) -> Line {
+    return along_line(corner, ends, ROUTE);
+}
+
 @fragment
 fn paint_route(in: Line) -> @location(0) vec4f {
     let beyond = in.on.x - clamp(in.on.x, 0.0, in.length);
     let far = length(vec2f(beyond, in.on.y));
     let share = clamp((ROUTE - far) / view.pixel + 0.5, 0.0, 1.0);
     return vec4f(view.accent.rgb, 1.0) * share;
+}
+
+// -- Lines and areas of apps --
+
+struct Filled {
+    @builtin(position) at: vec4f,
+    @location(0) color: vec4f,
+}
+
+@vertex
+fn fill(@location(0) corner: vec2f, @location(1) color: vec4f) -> Filled {
+    var out: Filled;
+    out.at = here.matrix * vec4f(corner, 0.0, 1.0);
+    out.color = color;
+    return out;
+}
+
+@fragment
+fn paint_fill(in: Filled) -> @location(0) vec4f {
+    return in.color;
+}
+
+struct Drawn {
+    @builtin(position) at: vec4f,
+    @location(0) @interpolate(linear) on: vec2f,
+    @location(1) @interpolate(flat) length: f32,
+    @location(2) @interpolate(flat) color: vec3f,
+    // Half the width, whether it has dashes, and how far it is from the start of the line in pixels
+    @location(3) @interpolate(flat) style: vec3f,
+}
+
+@vertex
+fn line(
+    @builtin(vertex_index) corner: u32,
+    @location(0) ends: vec4f,
+    @location(1) color: vec4f,
+    @location(2) style: vec4f,
+) -> Drawn {
+    let part = along_line(corner, ends, style.x);
+    var out: Drawn;
+    out.at = part.at;
+    out.on = part.on;
+    out.length = part.length;
+    out.color = color.rgb;
+    out.style = vec3f(style.xy, style.z * here.unit);
+    return out;
+}
+
+@fragment
+fn paint_line(in: Drawn) -> @location(0) vec4f {
+    let half = in.style.x;
+    let on = clamp(in.on.x, 0.0, in.length);
+    var beyond = in.on.x - on;
+    if in.style.y > 0.0 {
+        // As in `drawings.rs`, in widths: a dash, and then a gap, in which the round ends of both dashes are
+        let dash = 3.0 * half;
+        let period = 8.0 * half;
+        let at = (in.style.z + on) % period;
+        beyond = max(abs(beyond), max(0.0, min(at - dash, period - at)));
+    }
+    let far = length(vec2f(beyond, in.on.y));
+    let share = clamp((half - far) / view.pixel + 0.5, 0.0, 1.0);
+    return vec4f(in.color, 1.0) * share;
 }

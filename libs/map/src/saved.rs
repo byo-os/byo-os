@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use serde_json::{Value, json};
 
 use crate::geo::{Area, Camera, Place};
-use crate::web::Spot;
+use crate::search::Spot;
 
 /// How many places that were looked for are kept
 const RECENT: usize = 30;

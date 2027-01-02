@@ -11,9 +11,10 @@ use std::task::{Context, Poll, Waker};
 use byo_kit::icons::Picture;
 use wgpu::util::{BufferInitDescriptor, DeviceExt as _};
 
+use crate::drawings::Drawing;
 use crate::geo::{Camera, Point, SIDE, eye};
 use crate::mesh::{self, Mesh};
-use crate::mvt::EXTENT;
+use crate::mvt::{EXTENT, Shape};
 use crate::solid::{self, LINE, SHADOW, SLANT, SMALL};
 use crate::style::{self, Ink, SHADOWS, Theme};
 use crate::tiles::Tile;
@@ -33,6 +34,8 @@ const VIEW: usize = 128;
 const PLACE: usize = 80;
 /// A route is counted from its start, in this part of the world, as small numbers are more exact.
 const FINE: f64 = (1_u64 << 24) as f64;
+/// Finding the triangles of areas with more corners takes too long, so these only have a line.
+const MOST_CORNERS: usize = 4000;
 /// How much larger tiles are if there could be gaps between them, in pixels
 const MORE: f64 = 0.3;
 
@@ -167,6 +170,14 @@ struct Houses {
     walls: u32,
 }
 
+/// A line or an area of an app
+struct Drawn {
+    start: Point,
+    /// What is filled, and the line around it or only a line, with how many points and parts there are
+    fill: Option<(wgpu::Buffer, u32)>,
+    line: Option<(wgpu::Buffer, u32)>,
+}
+
 struct Route {
     start: Point,
     parts: wgpu::Buffer,
@@ -186,6 +197,7 @@ struct Targets {
     mask_group: wgpu::BindGroup,
 }
 
+#[derive(Clone)]
 struct Pipelines {
     ground: wgpu::RenderPipeline,
     shadows: wgpu::RenderPipeline,
@@ -193,6 +205,8 @@ struct Pipelines {
     walls: wgpu::RenderPipeline,
     edges: wgpu::RenderPipeline,
     route: wgpu::RenderPipeline,
+    fills: wgpu::RenderPipeline,
+    lines: wgpu::RenderPipeline,
     roof_shadows: wgpu::RenderPipeline,
     wall_shadows: wgpu::RenderPipeline,
 }
@@ -204,7 +218,9 @@ struct Places {
     count: u64,
 }
 
-pub struct Gpu {
+/// The GPU, and how it draws maps. All maps of a program have the same one.
+#[derive(Clone)]
+pub struct Device {
     pub adapter: wgpu::Adapter,
     pub device: wgpu::Device,
     pub queue: wgpu::Queue,
@@ -213,12 +229,51 @@ pub struct Gpu {
     pictures: wgpu::BindGroupLayout,
     sampler: wgpu::Sampler,
     pipelines: Pipelines,
+}
+
+/// Where the maps of a program have it from. It is prepared as soon as the first one needs it.
+#[derive(Clone, Default)]
+pub struct Devices(Arc<Mutex<Option<Device>>>);
+
+impl Devices {
+    /// Whether it is the usual one or not, some systems only have software for this, which is slower than what we do
+    /// ourselves.
+    pub fn get(
+        &self,
+        allows_software: bool,
+        is_wanted: impl Fn(&wgpu::Adapter) -> bool,
+    ) -> Result<Device, String> {
+        // A driver may have panicked with it.
+        let mut known = self.0.lock().unwrap_or_else(|e| e.into_inner());
+        // One that has failed stays like that, but the next one may work.
+        if let Some(device) = known.as_ref().filter(|d| d.check().is_ok()) {
+            return Ok(device.clone());
+        }
+        *known = None;
+        let device = Device::new(allows_software, is_wanted)?;
+        *known = Some(device.clone());
+        Ok(device)
+    }
+}
+
+/// What one map has on it
+pub struct Gpu {
+    shared: Device,
     view: wgpu::Buffer,
     places: Places,
     targets: Option<Targets>,
     ground: HashMap<Tile, wgpu::BindGroup>,
     houses: HashMap<Tile, Houses>,
     route: Option<Route>,
+    drawings: Vec<Drawn>,
+}
+
+impl std::ops::Deref for Gpu {
+    type Target = Device;
+
+    fn deref(&self) -> &Device {
+        &self.shared
+    }
 }
 
 fn is_software(adapter: &wgpu::Adapter) -> bool {
@@ -425,6 +480,18 @@ impl Pipelines {
             step_mode: wgpu::VertexStepMode::Instance,
             attributes: &part,
         })];
+        let filled = wgpu::vertex_attr_array![0 => Float32x2, 1 => Float32x4];
+        let filled = [Some(wgpu::VertexBufferLayout {
+            array_stride: 24,
+            step_mode: wgpu::VertexStepMode::Vertex,
+            attributes: &filled,
+        })];
+        let drawn = wgpu::vertex_attr_array![0 => Float32x4, 1 => Float32x4, 2 => Float32x4];
+        let drawn = [Some(wgpu::VertexBufferLayout {
+            array_stride: 48,
+            step_mode: wgpu::VertexStepMode::Instance,
+            attributes: &drawn,
+        })];
         let strip = wgpu::PrimitiveTopology::TriangleStrip;
         let base = |vertex, fragment| Kind {
             vertex,
@@ -469,6 +536,17 @@ impl Pipelines {
                 buffers: &parts,
                 is_blended: true,
                 ..base("route", "paint_route")
+            }),
+            fills: new(Kind {
+                buffers: &filled,
+                topology: list,
+                is_blended: true,
+                ..base("fill", "paint_fill")
+            }),
+            lines: new(Kind {
+                buffers: &drawn,
+                is_blended: true,
+                ..base("line", "paint_line")
             }),
             roof_shadows: new(Kind {
                 buffers: &corners,
@@ -523,10 +601,8 @@ impl Places {
     }
 }
 
-impl Gpu {
-    /// Whether it is the usual one or not, some systems only have software for this, which is slower than what we do
-    /// ourselves.
-    pub fn new(
+impl Device {
+    fn new(
         allows_software: bool,
         is_wanted: impl Fn(&wgpu::Adapter) -> bool,
     ) -> Result<Self, String> {
@@ -595,15 +671,8 @@ impl Gpu {
             anisotropy_clamp: 8,
             ..wgpu::SamplerDescriptor::default()
         });
-        let view = device.create_buffer(&wgpu::BufferDescriptor {
-            label: None,
-            size: VIEW as u64,
-            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
-            mapped_at_creation: false,
-        });
-        let gpu = Self {
+        let device = Self {
             pipelines: Pipelines::new(&device, &numbers, &pictures),
-            places: Places::new(&device, &numbers, &view, 64),
             adapter,
             device,
             queue,
@@ -611,20 +680,15 @@ impl Gpu {
             numbers,
             pictures,
             sampler,
-            view,
-            targets: None,
-            ground: HashMap::new(),
-            houses: HashMap::new(),
-            route: None,
         };
-        gpu.check()?;
-        Ok(gpu)
+        device.check()?;
+        Ok(device)
     }
 
-    /// Whether something went wrong until now
+    /// Whether something went wrong until now, for any of the maps
     pub fn check(&self) -> Result<(), String> {
-        let mut wrong = self.wrong.lock().expect("nobody panics with it");
-        wrong.take().map_or(Ok(()), Err)
+        let wrong = self.wrong.lock().expect("nobody panics with it");
+        wrong.clone().map_or(Ok(()), Err)
     }
 
     fn data(&self, data: &[u8], usage: wgpu::BufferUsages) -> wgpu::Buffer {
@@ -633,6 +697,29 @@ impl Gpu {
             contents: data,
             usage,
         })
+    }
+}
+
+impl Gpu {
+    pub fn new(shared: Device) -> Result<Self, String> {
+        let view = shared.device.create_buffer(&wgpu::BufferDescriptor {
+            label: None,
+            size: VIEW as u64,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        let gpu = Self {
+            places: Places::new(&shared.device, &shared.numbers, &view, 64),
+            shared,
+            view,
+            targets: None,
+            ground: HashMap::new(),
+            houses: HashMap::new(),
+            route: None,
+            drawings: Vec::new(),
+        };
+        gpu.check()?;
+        Ok(gpu)
     }
 
     pub fn put_picture(&mut self, tile: Tile, picture: &Picture) {
@@ -719,6 +806,45 @@ impl Gpu {
         });
     }
 
+    /// Lines and areas of an app, the first ones below the others
+    pub fn put_drawings(&mut self, all: &[Drawing]) {
+        let drawn = all.iter().filter_map(|d| self.drawn(d));
+        self.drawings = drawn.collect();
+    }
+
+    fn drawn(&self, drawing: &Drawing) -> Option<Drawn> {
+        let start = *drawing.points.first()?;
+        let at = |p: &Point| [(p.x - start.x) * FINE, (p.y - start.y) * FINE];
+        let [r, g, b] = drawing.color.map(|c| f64::from(c) / 255.0);
+        let fill = drawing.fill.and_then(|share| {
+            let share = f64::from(share.clamp(0.0, 1.0));
+            let color = [r * share, g * share, b * share, share];
+            let corners = filled(&drawing.points);
+            let count = corners.len() as u32;
+            let numbers = corners.iter().flat_map(|p| at(p).into_iter().chain(color));
+            let data = bytes(numbers);
+            (count > 0).then(|| (self.data(&data, wgpu::BufferUsages::VERTEX), count))
+        });
+        let mut points = drawing.points.clone();
+        points.extend(drawing.fill.map(|_| start));
+        let has_line = drawing.width > 0.0 && points.len() > 1;
+        let line = has_line.then(|| {
+            let mut way = 0.0;
+            let dash = if drawing.is_dashed { 1.0 } else { 0.0 };
+            let parts = points.windows(2).flat_map(|p| {
+                let (from, to) = (at(&p[0]), at(&p[1]));
+                let style = [drawing.width / 2.0, dash, way, 0.0];
+                way += (to[0] - from[0]).hypot(to[1] - from[1]);
+                let ends = from.into_iter().chain(to);
+                ends.chain([r, g, b, 1.0]).chain(style)
+            });
+            let data = bytes(parts);
+            let count = points.len() as u32 - 1;
+            (self.data(&data, wgpu::BufferUsages::VERTEX), count)
+        });
+        Some(Drawn { start, fill, line })
+    }
+
     pub fn forget_picture(&mut self, tile: Tile) {
         self.ground.remove(&tile);
     }
@@ -782,6 +908,13 @@ impl Gpu {
             let place = shot.place(start, shot.camera.scale() / FINE, 0.0);
             (add(&mut numbers, place), route)
         });
+        let drawings = self.drawings.iter().map(|drawn| {
+            let x = drawn.start.x + (shot.camera.x - drawn.start.x).round();
+            let start = Point { x, ..drawn.start };
+            let place = shot.place(start, shot.camera.scale() / FINE, 0.0);
+            (add(&mut numbers, place), drawn)
+        });
+        let drawings: Vec<_> = drawings.collect();
         let count = numbers.len() as u64 / APART;
         if count > self.places.count {
             let count = count.next_power_of_two();
@@ -820,6 +953,15 @@ impl Gpu {
                 pass.set_bind_group(1, &targets.mask_group, &[]);
                 pass.draw(0..3, 0..1);
             }
+            // Houses are in front of areas, but not of lines.
+            for (at, drawn) in &drawings {
+                if let Some((corners, count)) = &drawn.fill {
+                    pass.set_pipeline(&pipelines.fills);
+                    pass.set_bind_group(0, places, &[*at]);
+                    pass.set_vertex_buffer(0, corners.slice(..));
+                    pass.draw(0..*count, 0..1);
+                }
+            }
             draw_roofs(&mut pass, &pipelines.roofs, places, &houses);
             draw_sides(&mut pass, &pipelines.walls, places, &houses);
             draw_sides(&mut pass, &pipelines.edges, places, &houses);
@@ -829,9 +971,38 @@ impl Gpu {
                 pass.set_vertex_buffer(0, route.parts.slice(..));
                 pass.draw(0..4, 0..route.count);
             }
+            for (at, drawn) in &drawings {
+                if let Some((parts, count)) = &drawn.line {
+                    pass.set_pipeline(&pipelines.lines);
+                    pass.set_bind_group(0, places, &[*at]);
+                    pass.set_vertex_buffer(0, parts.slice(..));
+                    pass.draw(0..4, 0..*count);
+                }
+            }
         }
         (encoder, targets.picture.clone())
     }
+}
+
+/// The corners of the triangles of an area
+fn filled(points: &[Point]) -> Vec<Point> {
+    // They are found with small whole numbers, which is exact enough for what is below a line.
+    let sides = |of: fn(&Point) -> f64| {
+        let all = points.iter().map(of);
+        let least = all.clone().fold(f64::MAX, f64::min);
+        (least, all.fold(f64::MIN, f64::max) - least)
+    };
+    let (x, y) = (sides(|p| p.x), sides(|p| p.y));
+    let side = x.1.max(y.1);
+    if side <= 0.0 || points.len() > MOST_CORNERS {
+        return Vec::new();
+    }
+    let small = |at: f64, least: f64| ((at - least) / side * 30000.0).round() as i16;
+    let ring = points.iter().map(|p| [small(p.x, x.0), small(p.y, y.0)]);
+    let ring: Vec<[i16; 2]> = ring.collect();
+    let triangles = mesh::triangles(&Shape::of(&[&ring]));
+    let corners = triangles.into_iter().flatten();
+    corners.map(|i| points[i as usize]).collect()
 }
 
 /// `targets` has where the depth is, and what the points become, if there are several for each pixel.

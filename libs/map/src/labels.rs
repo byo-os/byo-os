@@ -13,6 +13,7 @@ use byo_kit::out::val;
 use byo_kit::page::{Page, cut};
 
 use crate::geo::{Camera, Point, SIDE};
+use crate::ids::Ids;
 use crate::shapes::{Label, Shapes, Spot};
 use crate::style::{self, Ink, NAMES, Points, Shape, Theme};
 use crate::tiles::{self, Tile};
@@ -95,10 +96,18 @@ struct Chosen {
     wanted: Wanted,
 }
 
+struct Look {
+    size: At,
+    wanted: Wanted,
+}
+
 #[derive(Default)]
 pub struct Labels {
+    ids: Ids,
     shown: Vec<Shown>,
     chosen: Option<Chosen>,
+    /// What they look like
+    drawn: Option<Look>,
     /// Where they were put into their view
     placed: Option<Camera>,
     /// Where that view is
@@ -134,6 +143,10 @@ fn covers(a: &Rect, b: &Rect) -> bool {
 }
 
 impl Shown {
+    fn view(&self, ids: &Ids) -> String {
+        ids.of(&format!("label{}", self.id))
+    }
+
     fn shape(&self) -> Shape {
         NAMES[self.row].shape
     }
@@ -215,10 +228,10 @@ impl Shown {
         [x, y, turn, val("scale", format!("{scale:.3}"))]
     }
 
-    fn draw(&self, pose: Pose, wanted: &Wanted, page: &mut Page) {
+    fn draw(&self, ids: &Ids, pose: Pose, wanted: &Wanted, page: &mut Page) {
         let row = &NAMES[self.row];
         let (wide, high) = self.extent();
-        let id = format!("label{}", self.id);
+        let id = self.view(ids);
         let fades = match wanted.is_still {
             true => "",
             false => "transition-opacity duration-200",
@@ -313,12 +326,34 @@ fn along(parts: &[(Point, Point)], wide: f64, scale: f64) -> Vec<(Point, f64)> {
 }
 
 impl Labels {
-    /// The view that all of them are in. Around whatever is in it, there is a line in the color of the ground, so that
-    /// one can read it on anything.
-    pub fn window(page: &mut Page) {
+    pub fn new(ids: Ids) -> Self {
+        Self {
+            ids,
+            ..Self::default()
+        }
+    }
+
+    /// The view that all of them are in, with those that are shown now. Around whatever is in it, there is a line in the
+    /// color of the ground, so that one can read it on anything.
+    pub fn window(&self, page: &mut Page) {
         let class = "absolute left-0 top-0 w-full h-full overflow-clip pointer-events-none";
-        page.view("labels", class, |page| {
-            page.view("labels-at", "absolute left-0 top-0 w-0 h-0", |_| ());
+        let mut props = vec![val("class", class)];
+        let drawn = self.drawn.as_ref();
+        props.extend(drawn.into_iter().flat_map(|c| Self::halo(c.wanted.theme)));
+        page.put_with("view", &self.ids.of("labels"), &props, |page| {
+            let mut props = vec![val("class", "absolute left-0 top-0 w-0 h-0")];
+            if self.moved != (0.0, 0.0) {
+                props.extend(place(self.moved));
+            }
+            page.put_with("view", &self.ids.of("labels-at"), &props, |page| {
+                let Some((drawn, placed)) = self.drawn.as_ref().zip(self.placed) else {
+                    return;
+                };
+                for label in &self.shown {
+                    let pose = label.pose(&placed, drawn.size);
+                    label.draw(&self.ids, pose, &drawn.wanted, page);
+                }
+            });
         });
     }
 
@@ -338,9 +373,10 @@ impl Labels {
     /// Without any, as for a map that has them in its pictures
     pub fn clear(&mut self, page: &mut Page) {
         for label in self.shown.drain(..) {
-            page.remove("view", &format!("label{}", label.id));
+            page.remove("view", &label.view(&self.ids));
         }
         *self = Self {
+            ids: std::mem::take(&mut self.ids),
             next: self.next,
             ..Self::default()
         };
@@ -364,7 +400,7 @@ impl Labels {
         let new = self.choose(camera, size, most, wanted, data);
         let old = std::mem::take(&mut self.shown);
         for gone in old.iter().filter(|o| new.iter().all(|n| n.id != o.id)) {
-            page.remove("view", &format!("label{}", gone.id));
+            page.remove("view", &gone.view(&self.ids));
         }
         // They are put where they are for the camera that the others were put for.
         let base = match self.placed {
@@ -373,19 +409,20 @@ impl Labels {
         };
         let theme = self.chosen.as_ref().map(|c| c.wanted.theme);
         if theme != Some(wanted.theme) {
-            page.patch("view", "labels", &Self::halo(wanted.theme));
+            page.patch("view", &self.ids.of("labels"), &Self::halo(wanted.theme));
         }
         let changed = new.iter().filter(|n| !is_same || !old.contains(n));
         let changed: Vec<&Shown> = changed.collect();
         if !changed.is_empty() {
-            page.patch_with("view", "labels-at", |page| {
+            page.patch_with("view", &self.ids.of("labels-at"), |page| {
                 for label in changed {
-                    label.draw(label.pose(&base, size), &wanted, page);
+                    label.draw(&self.ids, label.pose(&base, size), &wanted, page);
                 }
             });
         }
         self.shown = new;
         self.placed = Some(base);
+        self.drawn = Some(Look { size, wanted });
         self.chosen = Some(Chosen {
             camera: *camera,
             size,
@@ -426,7 +463,7 @@ impl Labels {
         if placed != *camera && (!is_same || is_far) {
             for label in &self.shown {
                 let to = label.place(label.pose(camera, size));
-                page.patch("view", &format!("label{}", label.id), &to);
+                page.patch("view", &label.view(&self.ids), &to);
             }
             self.placed = Some(*camera);
             moved = (0.0, 0.0);
@@ -435,7 +472,7 @@ impl Labels {
         let moved = (moved.0.round(), moved.1.round());
         if moved != self.moved {
             self.moved = moved;
-            page.patch("view", "labels-at", &place(moved));
+            page.patch("view", &self.ids.of("labels-at"), &place(moved));
         }
     }
 
@@ -453,7 +490,9 @@ impl Labels {
         let text_size = |row: usize| f64::from(style::at(NAMES[row].size, f32::from(level)));
         let is_there = |row: usize, rank: f32| {
             let name = &NAMES[row];
-            let is_wanted = wanted.points.has(row) && (wanted.names || name.icon().is_some());
+            let is_wanted = wanted.points.has(row)
+                && (wanted.names || name.icon().is_some())
+                && !wanted.theme.hides(name.layer());
             let has_level = (name.from..=name.until).contains(&level);
             is_wanted && has_level && rank <= style::at(name.rank, f32::from(level))
         };
@@ -583,7 +622,6 @@ impl Labels {
         chosen.into_iter().map(|(label, _)| label).collect()
     }
 
-    #[cfg(test)]
     pub fn is_empty(&self) -> bool {
         self.shown.is_empty()
     }
@@ -627,10 +665,7 @@ mod tests {
 
     const SIZE: At = (800.0, 600.0);
     const WANTED: Wanted = Wanted {
-        theme: Theme {
-            is_dark: false,
-            is_quiet: false,
-        },
+        theme: Theme::new(false, false),
         names: true,
         points: Points::Few,
         is_still: false,

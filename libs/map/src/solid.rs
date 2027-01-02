@@ -849,7 +849,7 @@ mod tests {
         drawn(&scene, &[(TILE, tile_of(vec![upside_down, line]))]);
     }
 
-    /// `cargo test -p byo-maps how_fast -- --nocapture`, with `BYO_MAPS_PICTURES=/tmp/maps` for pictures
+    /// `cargo test -p byo-map how_fast -- --nocapture`, with `BYO_MAPS_PICTURES=/tmp/maps` for pictures
     #[test]
     fn how_fast() {
         let folder = std::env::var_os("BYO_MAPS_PICTURES").map(std::path::PathBuf::from);
@@ -861,10 +861,7 @@ mod tests {
                 (17.0, true, false),
                 (17.0, false, true),
             ] {
-                let theme = Theme {
-                    is_dark,
-                    is_quiet: false,
-                };
+                let theme = Theme::new(is_dark, false);
                 let scene = Scene {
                     camera: Camera {
                         x: (VILLAGE.x as f64 + 0.11) / count,

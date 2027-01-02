@@ -2,13 +2,16 @@
 //!
 //! The main loop says which ones can be seen, and two threads look for them. What can't be seen any
 //! more before its turn has come is never asked for.
+//!
+//! A program with several maps has one of these for each, and all of them share the threads, the cache and what was
+//! loaded. What several maps need is only asked for once.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::{Arc, Condvar, Mutex, MutexGuard};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, Weak};
 use std::time::{Duration, Instant};
 
 use byo_kit::icons::Picture;
@@ -40,7 +43,7 @@ const LATER: Duration = Duration::from_secs(600);
 const WEEK: u64 = 7 * DAY;
 
 /// What a server gives
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Kind {
     /// Whether to make them dark
     Pictures { is_dark: bool },
@@ -54,13 +57,14 @@ impl Default for Kind {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
 pub struct Server {
     /// With `{z}`, `{x}` and `{y}`, or where a file (TileJSON) is that says this
     pub url: String,
     pub kind: Kind,
 }
 
+#[derive(Clone)]
 pub enum Content {
     Picture(Picture),
     Shapes(Arc<Shapes>),
@@ -94,14 +98,28 @@ enum State {
     Done,
 }
 
-/// Which tiles are to be loaded, and how far that is
-#[derive(Default)]
-struct Queue {
+type Tell = Arc<dyn Fn(News) + Send + Sync>;
+
+/// Which tiles a map needs, and how far that is
+struct Client {
     server: Server,
     generation: u64,
     visible: Vec<Tile>,
     states: HashMap<Tile, State>,
-    blocked: Option<Instant>,
+    tell: Tell,
+}
+
+/// Those of all maps
+#[derive(Default)]
+struct Queue {
+    clients: BTreeMap<u64, Client>,
+    last: u64,
+    /// The map that had its turn last
+    turn: u64,
+    /// Servers that aren't asked until then
+    blocked: HashMap<String, Instant>,
+    /// What some map still has
+    kept: HashMap<(Server, Tile), Weak<Shapes>>,
 }
 
 #[derive(Debug, PartialEq)]
@@ -138,39 +156,124 @@ impl Answer {
     }
 }
 
+impl Client {
+    /// Those in this state that can be seen
+    fn of(&self, state: State) -> impl Iterator<Item = Tile> {
+        let has = move |t: &&Tile| self.states.get(*t) == Some(&state);
+        self.visible.iter().filter(has).copied()
+    }
+}
+
 impl Queue {
-    fn next_to_look(&mut self) -> Option<Tile> {
-        let mut visible = self.visible.iter();
-        let tile = *visible.find(|t| !self.states.contains_key(*t))?;
-        self.states.insert(tile, State::Looking);
-        Some(tile)
+    fn join(&mut self, tell: Tell) -> u64 {
+        self.last += 1;
+        let client = Client {
+            server: Server::default(),
+            generation: 0,
+            visible: Vec::new(),
+            states: HashMap::new(),
+            tell,
+        };
+        self.clients.insert(self.last, client);
+        self.last
     }
 
-    /// The next to ask the server for, with those first that there is nothing of
-    fn next_to_load(&mut self, now: Instant) -> Vec<Tile> {
-        if self.blocked.is_some_and(|until| now < until) {
-            return Vec::new();
+    /// One map after the other, so that none waits for all of another one
+    fn turns(&self) -> Vec<u64> {
+        let after = self.clients.range(self.turn + 1..);
+        let all = after.chain(self.clients.range(..=self.turn));
+        all.map(|(id, _)| *id).collect()
+    }
+
+    fn next_to_look(&mut self) -> Option<(Server, Tile)> {
+        let (id, tile) = self.turns().into_iter().find_map(|id| {
+            let client = &self.clients[&id];
+            let mut visible = client.visible.iter();
+            let tile = visible.find(|t| !client.states.contains_key(*t))?;
+            Some((id, *tile))
+        })?;
+        self.turn = id;
+        let server = self.clients[&id].server.clone();
+        for client in self.clients.values_mut().filter(|c| c.server == server) {
+            if client.visible.contains(&tile) {
+                client.states.entry(tile).or_insert(State::Looking);
+            }
         }
-        let (visible, states) = (&self.visible, &self.states);
-        let of = |state| {
-            let has = move |t: &&Tile| states.get(*t) == Some(&state);
-            visible.iter().filter(has)
-        };
-        let batch = of(State::Missing).chain(of(State::Old));
-        let batch: Vec<Tile> = batch.take(BATCH).copied().collect();
-        let loading = batch.iter().map(|t| (*t, State::Loading));
-        self.states.extend(loading);
-        batch
+        Some((server, tile))
+    }
+
+    /// The next to ask a server for, with those first that there is nothing of
+    fn next_to_load(&mut self, now: Instant) -> Option<(Server, Vec<Tile>)> {
+        let (id, tiles) = self.turns().into_iter().find_map(|id| {
+            let client = &self.clients[&id];
+            let until = self.blocked.get(&client.server.url);
+            if until.is_some_and(|until| now < *until) {
+                return None;
+            }
+            let batch = client.of(State::Missing).chain(client.of(State::Old));
+            let batch: Vec<Tile> = batch.take(BATCH).collect();
+            (!batch.is_empty()).then_some((id, batch))
+        })?;
+        self.turn = id;
+        let server = self.clients[&id].server.clone();
+        for client in self.clients.values_mut().filter(|c| c.server == server) {
+            for tile in &tiles {
+                if let Some(state @ (State::Missing | State::Old)) = client.states.get_mut(tile) {
+                    *state = State::Loading;
+                }
+            }
+        }
+        Some((server, tiles))
+    }
+
+    /// How long until a server can be asked again that a map needs
+    fn rest(&self, now: Instant) -> Option<Duration> {
+        let needed = self.clients.values().filter(|c| {
+            let mut waiting = c.of(State::Missing).chain(c.of(State::Old));
+            waiting.next().is_some()
+        });
+        let until = needed.filter_map(|c| self.blocked.get(&c.server.url));
+        until.min().map(|u| u.saturating_duration_since(now))
+    }
+
+    /// A tile has got further. Returns the maps that have waited for that, with the number that news for them have.
+    fn settle(&mut self, server: &Server, tile: Tile, from: State, to: State) -> Vec<(Tell, u64)> {
+        let clients = self.clients.values_mut().filter(|c| c.server == *server);
+        let waits = clients.filter_map(|client| {
+            let state = client.states.get_mut(&tile).filter(|s| **s == from)?;
+            *state = to;
+            Some((client.tell.clone(), client.generation))
+        });
+        waits.collect()
     }
 
     /// Those that were asked for, but not answered, can be asked for again.
-    fn give_back(&mut self, tile: Tile, was_there: bool) {
+    fn give_back(&mut self, server: &Server, tile: Tile, was_there: bool) {
         let state = if was_there {
             State::Old
         } else {
             State::Missing
         };
-        self.states.insert(tile, state);
+        self.settle(server, tile, State::Loading, state);
+    }
+
+    /// So that other maps don't have to read it again
+    fn keep(&mut self, server: &Server, tile: Tile, content: &Option<Content>) {
+        if let Some(Content::Shapes(shapes)) = content {
+            self.kept.retain(|_, shapes| shapes.strong_count() > 0);
+            let key = (server.clone(), tile);
+            self.kept.insert(key, Arc::downgrade(shapes));
+        }
+    }
+}
+
+fn tell_all(all: Vec<(Tell, u64)>, tile: Tile, content: &Option<Content>) {
+    for (tell, generation) in all {
+        tell(News::Tile {
+            tile,
+            generation,
+            content: content.clone(),
+        });
     }
 }
 
@@ -180,61 +283,94 @@ fn lock(shared: &Shared) -> MutexGuard<'_, Queue> {
     shared.0.lock().expect("nobody panics with it")
 }
 
+/// What one map needs
 pub struct Loader {
     shared: Shared,
+    id: u64,
 }
 
 impl Loader {
     /// Without a cache, nothing is ever loaded, as in tests.
-    pub fn new(folder: Option<PathBuf>, tell: impl Fn(News) + Clone + Send + 'static) -> Self {
+    pub fn new(folder: Option<PathBuf>, tell: impl Fn(News) + Send + Sync + 'static) -> Self {
         let shared = Shared::default();
         if let Some(folder) = folder {
-            let (one, other) = (shared.clone(), shared.clone());
-            let (from, tells) = (folder.clone(), tell.clone());
-            std::thread::spawn(move || look(&one, &from, tells));
-            std::thread::spawn(move || load(&other, &folder, tell));
+            let (one, other, from) = (shared.clone(), shared.clone(), folder.clone());
+            std::thread::spawn(move || look(&one, &from));
+            std::thread::spawn(move || load(&other, &folder));
         }
-        Self { shared }
+        let id = lock(&shared).join(Arc::new(tell));
+        Self { shared, id }
+    }
+
+    /// For another map of the same program
+    pub fn another(&self, tell: impl Fn(News) + Send + Sync + 'static) -> Self {
+        let id = lock(&self.shared).join(Arc::new(tell));
+        Self {
+            shared: self.shared.clone(),
+            id,
+        }
+    }
+
+    fn change<T>(&self, change: impl FnOnce(&mut Client) -> T) -> T {
+        let mut queue = lock(&self.shared);
+        change(queue.clients.get_mut(&self.id).expect("it has joined"))
     }
 
     /// Returns the number that the news about its tiles have.
     pub fn use_server(&self, server: Server) -> u64 {
         let mut queue = lock(&self.shared);
-        if queue.server != server {
-            let generation = queue.generation + 1;
-            *queue = Queue {
-                server,
-                generation,
-                ..Queue::default()
-            };
+        let mut others = queue.clients.iter().filter(|(id, _)| **id != self.id);
+        let is_used = others.any(|(_, c)| c.server.url == server.url);
+        let client = &queue.clients[&self.id];
+        if client.server == server {
+            return client.generation;
         }
-        queue.generation
+        // Whoever has just chosen it wants to see whether it works.
+        if !is_used {
+            queue.blocked.remove(&server.url);
+        }
+        let client = queue.clients.get_mut(&self.id).expect("it has joined");
+        client.server = server;
+        client.generation += 1;
+        client.visible.clear();
+        client.states.clear();
+        client.generation
     }
 
     /// These can be seen now. The first ones are the most important.
     pub fn want(&self, visible: Vec<Tile>) {
-        let mut queue = lock(&self.shared);
-        if queue.visible != visible {
-            queue.visible = visible;
+        let is_other = self.change(|client| {
+            let is_other = client.visible != visible;
+            client.visible = visible;
+            is_other
+        });
+        if is_other {
             self.shared.1.notify_all();
         }
     }
 
     /// Its picture isn't in memory any more.
     pub fn forget(&self, tile: Tile) {
-        lock(&self.shared).states.remove(&tile);
+        self.change(|client| client.states.remove(&tile));
     }
 
     /// None of the pictures is.
     pub fn forget_all(&self) {
         let is_there = |state: &State| matches!(state, State::Done | State::Old);
-        lock(&self.shared).states.retain(|_, s| !is_there(s));
+        self.change(|client| client.states.retain(|_, s| !is_there(s)));
         self.shared.1.notify_all();
     }
 
-    #[cfg(test)]
+    /// For tests
     pub fn wanted(&self) -> Vec<Tile> {
-        lock(&self.shared).visible.clone()
+        self.change(|client| client.visible.clone())
+    }
+}
+
+impl Drop for Loader {
+    fn drop(&mut self) {
+        let mut queue = self.shared.0.lock().unwrap_or_else(|e| e.into_inner());
+        queue.clients.remove(&self.id);
     }
 }
 
@@ -268,71 +404,67 @@ fn decode(tile: Tile, data: &[u8], kind: &Kind) -> Option<Content> {
 }
 
 /// Looks for tiles in the cache.
-fn look(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
+fn look(shared: &Shared, cache: &Path) {
     loop {
         let mut queue = lock(shared);
-        let tile = loop {
+        let (server, tile) = loop {
             match queue.next_to_look() {
-                Some(tile) => break tile,
+                Some(next) => break next,
                 None => queue = shared.1.wait(queue).expect("nobody panics with it"),
             }
         };
-        let (server, generation) = (queue.server.clone(), queue.generation);
+        let key = (server, tile);
+        let kept = queue.kept.get(&key).and_then(Weak::upgrade);
+        let server = key.0;
         drop(queue);
-        let folder = cache::folder_of(cache, &server.url);
-        let cached = cache::read(&cache::path(&folder, tile));
-        let is_good = cached
-            .as_ref()
-            .is_some_and(|c| c.facts.until > cache::now());
-        let content = cached.and_then(|c| decode(tile, &c.data, &server.kind));
-        let mut queue = lock(shared);
-        if queue.generation != generation {
-            continue;
-        }
+        let (content, is_good) = match kept {
+            Some(shapes) => (Some(Content::Shapes(shapes)), true),
+            None => {
+                let folder = cache::folder_of(cache, &server.url);
+                let cached = cache::read(&cache::path(&folder, tile));
+                let is_good = cached
+                    .as_ref()
+                    .is_some_and(|c| c.facts.until > cache::now());
+                let content = cached.and_then(|c| decode(tile, &c.data, &server.kind));
+                (content, is_good)
+            }
+        };
         let state = match (&content, is_good) {
             (None, _) => State::Missing,
             (Some(_), true) => State::Done,
             (Some(_), false) => State::Old,
         };
-        queue.states.insert(tile, state);
+        let mut queue = lock(shared);
+        queue.keep(&server, tile, &content);
+        let waited = queue.settle(&server, tile, State::Looking, state);
         drop(queue);
         if state != State::Done {
             shared.1.notify_all();
         }
         if content.is_some() {
-            tell(News::Tile {
-                tile,
-                generation,
-                content,
-            });
+            tell_all(waited, tile, &content);
         }
     }
 }
 
-/// Asks the server for tiles.
-fn load(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
-    let mut had_trouble = false;
+/// Asks servers for tiles.
+fn load(shared: &Shared, cache: &Path) {
+    // The servers that something was wrong with
+    let mut had_trouble = HashSet::new();
     let mut known = None;
     loop {
         let mut queue = lock(shared);
-        let tiles = loop {
-            let tiles = queue.next_to_load(Instant::now());
-            if !tiles.is_empty() {
-                break tiles;
+        let (server, tiles) = loop {
+            let now = Instant::now();
+            if let Some(next) = queue.next_to_load(now) {
+                break next;
             }
             let expect = "nobody panics with it";
-            queue = match queue.blocked.take_if(|until| *until <= Instant::now()) {
-                Some(_) => queue,
-                None => match queue.blocked {
-                    Some(until) => {
-                        let rest = until.saturating_duration_since(Instant::now());
-                        shared.1.wait_timeout(queue, rest).expect(expect).0
-                    }
-                    None => shared.1.wait(queue).expect(expect),
-                },
+            queue = match queue.rest(now) {
+                Some(rest) => shared.1.wait_timeout(queue, rest).expect(expect).0,
+                None => shared.1.wait(queue).expect(expect),
             };
         };
-        let (server, generation) = (queue.server.clone(), queue.generation);
         drop(queue);
         let folder = cache::folder_of(cache, &server.url);
         let old: Vec<Option<Facts>> = tiles
@@ -357,20 +489,14 @@ fn load(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
             went_well |= answer.trouble().is_none();
             trouble = answer.trouble().or(trouble);
             let mut queue = lock(shared);
-            if queue.generation != generation {
-                return;
+            if answer.trouble().is_some() {
+                return queue.give_back(&server, *tile, old[i].is_some());
             }
-            match answer.trouble() {
-                Some(_) => queue.give_back(*tile, old[i].is_some()),
-                None => drop(queue.states.insert(*tile, State::Done)),
-            }
+            queue.keep(&server, *tile, &content);
+            let waited = queue.settle(&server, *tile, State::Loading, State::Done);
             drop(queue);
             if content.is_some() || answer == Answer::None {
-                tell(News::Tile {
-                    tile: *tile,
-                    generation,
-                    content,
-                });
+                tell_all(waited, *tile, &content);
             }
         };
         let refusal = match address(&server.url, &folder, &mut known) {
@@ -389,22 +515,35 @@ fn load(shared: &Shared, cache: &Path, tell: impl Fn(News)) {
             trouble = trouble.or(Answer::Offline.trouble());
         }
         let mut queue = lock(shared);
-        if queue.generation == generation {
-            for (i, tile) in tiles.iter().enumerate().filter(|(i, _)| !answered[*i]) {
-                queue.give_back(*tile, old[i].is_some());
+        for (i, tile) in tiles.iter().enumerate().filter(|(i, _)| !answered[*i]) {
+            queue.give_back(&server, *tile, old[i].is_some());
+        }
+        // If nobody uses it any more, whoever chooses it again wants to see whether it works then.
+        let clients = queue.clients.values().filter(|c| c.server == server);
+        let clients: Vec<_> = clients.map(|c| (c.tell.clone(), c.generation)).collect();
+        match trouble.filter(|_| !clients.is_empty()) {
+            Some((time, _)) => {
+                let until = Instant::now() + time;
+                queue.blocked.insert(server.url.clone(), until);
             }
-            queue.blocked = trouble.map(|(time, _)| Instant::now() + time);
+            None => drop(queue.blocked.remove(&server.url)),
         }
         drop(queue);
+        let had_trouble = match trouble {
+            Some(_) => !had_trouble.insert(server.url.clone()),
+            None => had_trouble.remove(&server.url),
+        };
+        if trouble.is_none() && !had_trouble {
+            continue;
+        }
         let is_lasting = trouble.is_some_and(|(time, _)| time != OFFLINE) && !went_well;
-        if trouble.is_some() || had_trouble {
+        for (tell, generation) in clients {
             tell(News::Trouble {
                 text: trouble.map_or("", |(_, text)| text),
                 generation,
                 is_lasting,
             });
         }
-        had_trouble = trouble.is_some();
     }
 }
 
@@ -653,32 +792,80 @@ mod tests {
         Tile { z: 4, x, y: 0 }
     }
 
+    fn queue(count: usize) -> Queue {
+        let mut queue = Queue::default();
+        for _ in 0..count {
+            queue.join(Arc::new(|_| ()));
+        }
+        queue
+    }
+
     #[test]
     fn what_comes_next() {
         let now = Instant::now();
-        let mut queue = Queue {
-            visible: (0..12).map(tile).collect(),
-            ..Queue::default()
+        let mut queue = queue(1);
+        let look = |queue: &mut Queue| queue.next_to_look().map(|(_, tile)| tile);
+        let load = |queue: &mut Queue, now| {
+            let next = queue.next_to_load(now);
+            next.map(|(_, tiles)| tiles).unwrap_or_default()
         };
-        assert_eq!(queue.next_to_look(), Some(tile(0)));
-        assert_eq!(queue.next_to_look(), Some(tile(1)));
-        assert!(queue.next_to_load(now).is_empty(), "the cache is first");
-        queue.states.insert(tile(0), State::Old);
+        queue.clients.get_mut(&1).unwrap().visible = (0..12).map(tile).collect();
+        assert_eq!(look(&mut queue), Some(tile(0)));
+        assert_eq!(look(&mut queue), Some(tile(1)));
+        assert!(load(&mut queue, now).is_empty(), "the cache is first");
+        let states = &mut queue.clients.get_mut(&1).unwrap().states;
+        states.insert(tile(0), State::Old);
         for x in 1..12 {
-            queue.states.insert(tile(x), State::Missing);
+            states.insert(tile(x), State::Missing);
         }
-        assert_eq!(queue.next_to_look(), None);
-        let batch = queue.next_to_load(now);
+        assert_eq!(look(&mut queue), None);
+        let batch = load(&mut queue, now);
         assert_eq!(batch, (1..9).map(tile).collect::<Vec<_>>());
         // The others can't be seen any more.
-        queue.visible = vec![tile(0), tile(3), tile(20)];
-        assert_eq!(queue.next_to_load(now), [tile(0)]);
-        assert!(queue.next_to_load(now).is_empty());
+        queue.clients.get_mut(&1).unwrap().visible = vec![tile(0), tile(3), tile(20)];
+        assert_eq!(load(&mut queue, now), [tile(0)]);
+        assert!(load(&mut queue, now).is_empty());
 
-        queue.give_back(tile(3), false);
-        queue.blocked = Some(now + OFFLINE);
-        assert!(queue.next_to_load(now).is_empty());
-        assert_eq!(queue.next_to_load(now + OFFLINE), [tile(3)]);
+        queue.give_back(&Server::default(), tile(3), false);
+        queue.blocked.insert(String::new(), now + OFFLINE);
+        assert!(load(&mut queue, now).is_empty());
+        assert_eq!(queue.rest(now), Some(OFFLINE));
+        assert_eq!(load(&mut queue, now + OFFLINE), [tile(3)]);
+    }
+
+    #[test]
+    fn several_maps() {
+        let now = Instant::now();
+        let mut queue = queue(3);
+        let url = |url: &str| Server {
+            url: url.into(),
+            ..Server::default()
+        };
+        let servers = ["a", "a", "b"].map(url);
+        for (client, server) in queue.clients.values_mut().zip(servers) {
+            client.server = server;
+            client.visible = vec![tile(1), tile(2)];
+        }
+        queue.clients.get_mut(&2).unwrap().visible = vec![tile(2), tile(1)];
+        // Two of them have the same server, and both hear of it.
+        assert_eq!(queue.next_to_look(), Some((url("a"), tile(1))));
+        assert_eq!(queue.next_to_look(), Some((url("a"), tile(2))));
+        assert_eq!(queue.next_to_look(), Some((url("b"), tile(1))));
+        let settle =
+            |queue: &mut Queue, x, from, to| queue.settle(&url("a"), tile(x), from, to).len();
+        assert_eq!(settle(&mut queue, 1, State::Looking, State::Missing), 2);
+        assert_eq!(settle(&mut queue, 1, State::Looking, State::Missing), 0);
+        let wanted = Some((url("a"), vec![tile(1)]));
+        assert_eq!(queue.next_to_load(now), wanted);
+        assert_eq!(queue.next_to_load(now), None, "it is only asked for once");
+        assert_eq!(settle(&mut queue, 1, State::Loading, State::Done), 2);
+
+        // One that can't be reached doesn't keep others from theirs.
+        queue.settle(&url("b"), tile(1), State::Looking, State::Missing);
+        settle(&mut queue, 2, State::Looking, State::Missing);
+        queue.blocked.insert("a".into(), now + OFFLINE);
+        assert_eq!(queue.next_to_load(now), Some((url("b"), vec![tile(1)])));
+        assert_eq!(queue.next_to_load(now), None);
     }
 
     #[test]

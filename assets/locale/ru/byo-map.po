@@ -1,0 +1,317 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/map/src/chrome.rs
+msgid "Compass"
+msgstr "Компас"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, сервер фонда OpenStreetMap Foundation"
+
+#: libs/map/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, сервер FOSSGIS, немецкой ассоциации OpenStreetMap. Он записывает запросы в журнал"
+
+#: libs/map/src/consent.rs
+msgid "Search online?"
+msgstr "Искать в интернете?"
+
+#: libs/map/src/consent.rs
+msgid "Get directions online?"
+msgstr "Строить маршруты через интернет?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: libs/map/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "Текст «{text}» отправляется на {server}. Без вашего согласия ничего не отправляется."
+
+#: libs/map/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "Текст «{text}» и примерная область карты, которую вы просматриваете, отправляются на {server}. Без вашего согласия ничего не отправляется."
+
+#: libs/map/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Эта точная геопозиция отправляется на {server}. Без вашего согласия ничего не отправляется."
+
+#: libs/map/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Точные точки отправления и назначения отправляются на {server}. Без вашего согласия ничего не отправляется."
+
+#: libs/map/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "Точная геопозиция {count} места отправляется на {server}. Без вашего согласия ничего не отправляется."
+msgstr[1] "Точные геопозиции всех {count} мест отправляются на {server}. Без вашего согласия ничего не отправляется."
+msgstr[2] "Точные геопозиции всех {count} мест отправляются на {server}. Без вашего согласия ничего не отправляется."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Если вы согласитесь, на этот сервер будут отправляться и следующие запросы, а для «Что здесь?» — точная геопозиция. Каждый запрос содержит ваши языки, участок карты в целых градусах, название этого приложения и IP-адрес вашего компьютера. Пока вы вводите текст, ничего не отправляется."
+
+#: libs/map/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Если вы согласитесь, на этот сервер будут отправляться и точки следующих маршрутов. Каждый запрос содержит способ передвижения, название этого приложения и IP-адрес вашего компьютера. Названия мест не отправляются."
+
+#: libs/map/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Искать"
+
+#: libs/map/src/consent.rs
+msgid "Get Directions"
+msgstr "Построить маршрут"
+
+#: libs/map/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} фт"
+
+#: libs/map/src/geo.rs
+msgid "{length} m"
+msgstr "{length} м"
+
+#: libs/map/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} мили"
+
+#: libs/map/src/geo.rs
+msgid "{length} km"
+msgstr "{length} км"
+
+#: libs/map/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ч"
+
+#: libs/map/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ч {minutes} мин"
+
+#: libs/map/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Сервер карт недоступен"
+
+#: libs/map/src/loader.rs
+msgid "The map server is busy"
+msgstr "Сервер карт перегружен"
+
+#: libs/map/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Сервер карт отказал этому приложению в доступе"
+
+#: libs/map/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "В этой системе приложению недоступна ваша геопозиция"
+
+#: libs/map/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Не удалось определить вашу геопозицию"
+
+#: libs/map/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Этому приложению не разрешено использовать вашу геопозицию"
+
+#: libs/map/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Для определения геопозиции нужен GeoClue, который не установлен или не работает"
+
+#: libs/map/src/map.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Стандартная карта недоступна, поэтому показана классическая"
+
+#: libs/map/src/search.rs
+msgid "The server address isn’t encrypted"
+msgstr "Адрес сервера не использует шифрование"
+
+#: libs/map/src/search.rs
+msgid "The server can’t be reached"
+msgstr "Сервер недоступен"
+
+#: libs/map/src/search.rs
+msgid "The server is no longer at this address"
+msgstr "Сервера по этому адресу больше нет"
+
+#: libs/map/src/search.rs
+msgid "The server refused access to this app"
+msgstr "Сервер отказал этому приложению в доступе"
+
+#: libs/map/src/search.rs
+msgid "The server is busy. Try again later."
+msgstr "Сервер перегружен. Повторите попытку позже."
+
+#: libs/map/src/search.rs
+msgid "The server reported an error ({status})"
+msgstr "Сервер сообщил об ошибке ({status})"
+
+#: libs/map/src/style.rs
+msgid "Airport"
+msgstr "Аэропорт"
+
+#: libs/map/src/style.rs
+msgid "Airfield"
+msgstr "Аэродром"
+
+#. A railway or bus station on the map
+#: libs/map/src/style.rs
+msgid "Station"
+msgstr "Станция"
+
+#: libs/map/src/style.rs
+msgid "Bus station"
+msgstr "Автовокзал"
+
+#: libs/map/src/style.rs
+msgid "Ferry"
+msgstr "Паром"
+
+#: libs/map/src/style.rs
+msgid "Hospital"
+msgstr "Больница"
+
+#: libs/map/src/style.rs
+msgid "Museum"
+msgstr "Музей"
+
+#: libs/map/src/style.rs
+msgid "Castle"
+msgstr "Замок"
+
+#: libs/map/src/style.rs
+msgid "Monument"
+msgstr "Памятник"
+
+#. A sight for tourists, on a map
+#: libs/map/src/style.rs
+msgid "Attraction"
+msgstr "Достопримечательность"
+
+#. A place on the map with a nice view
+#: libs/map/src/style.rs
+msgid "Viewpoint"
+msgstr "Смотровая площадка"
+
+#: libs/map/src/style.rs
+msgid "Stadium"
+msgstr "Стадион"
+
+#: libs/map/src/style.rs
+msgid "Theater"
+msgstr "Театр"
+
+#: libs/map/src/style.rs
+msgid "Mountain"
+msgstr "Гора"
+
+#: libs/map/src/style.rs
+msgid "Bus stop"
+msgstr "Автобусная остановка"
+
+#: libs/map/src/style.rs
+msgid "Tram stop"
+msgstr "Трамвайная остановка"
+
+#: libs/map/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "Библиотека"
+
+#: libs/map/src/style.rs
+msgid "Government building"
+msgstr "Правительственное здание"
+
+#: libs/map/src/style.rs
+msgid "Place of worship"
+msgstr "Культовое сооружение"
+
+#: libs/map/src/style.rs
+msgid "School"
+msgstr "Школа"
+
+#: libs/map/src/style.rs
+msgid "Police"
+msgstr "Полиция"
+
+#: libs/map/src/style.rs
+msgid "Fire station"
+msgstr "Пожарная часть"
+
+#: libs/map/src/style.rs
+msgid "Pharmacy"
+msgstr "Аптека"
+
+#: libs/map/src/style.rs
+msgid "Doctor"
+msgstr "Врач"
+
+#: libs/map/src/style.rs
+msgid "Movie theater"
+msgstr "Кинотеатр"
+
+#: libs/map/src/style.rs
+msgid "Art gallery"
+msgstr "Художественная галерея"
+
+#: libs/map/src/style.rs
+msgid "Hotel"
+msgstr "Гостиница"
+
+#: libs/map/src/style.rs
+msgid "Restaurant"
+msgstr "Ресторан"
+
+#: libs/map/src/style.rs
+msgid "Café"
+msgstr "Кафе"
+
+#. A place where people drink, on a map
+#: libs/map/src/style.rs
+msgid "Bar"
+msgstr "Бар"
+
+#: libs/map/src/style.rs
+msgid "Groceries"
+msgstr "Продукты"
+
+#. A kind of place on the map
+#: libs/map/src/style.rs
+msgid "Shop"
+msgstr "Магазин"
+
+#: libs/map/src/style.rs
+msgid "Post office"
+msgstr "Почтовое отделение"
+
+#. A bank for money, on a map
+#: libs/map/src/style.rs
+msgid "Bank"
+msgstr "Банк"
+
+#: libs/map/src/style.rs
+msgid "Gas station"
+msgstr "АЗС"
+
+#. A kind of place on the map: where cars can park
+#: libs/map/src/style.rs
+msgid "Parking"
+msgstr "Парковка"
+
+#: libs/map/src/style.rs
+msgid "Sports"
+msgstr "Спорт"
+
+#. A swimming pool on the map
+#: libs/map/src/style.rs
+msgid "Swimming"
+msgstr "Плавание"
+
+#: libs/map/src/style.rs
+msgid "Playground"
+msgstr "Детская площадка"

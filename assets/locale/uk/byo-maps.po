@@ -22,64 +22,6 @@ msgstr "Прокладання маршруту…"
 msgid "Nothing was sent"
 msgstr "Нічого не надіслано"
 
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by the OpenStreetMap Foundation"
-msgstr "{host}, сервер OpenStreetMap Foundation"
-
-#: apps/maps/src/consent.rs
-msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
-msgstr "{host}, сервер FOSSGIS, німецького об’єднання OpenStreetMap. Він записує запити в журнал"
-
-#: apps/maps/src/consent.rs
-msgid "Search online?"
-msgstr "Шукати онлайн?"
-
-#: apps/maps/src/consent.rs
-msgid "Get directions online?"
-msgstr "Прокласти маршрут онлайн?"
-
-#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
-#: apps/maps/src/consent.rs
-msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
-msgstr "«{text}» надсилається на {server}. Нічого не буде надіслано без вашої згоди."
-
-#: apps/maps/src/consent.rs
-msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
-msgstr "«{text}» і приблизна ділянка карти, яку ви переглядаєте, надсилаються на {server}. Нічого не буде надіслано без вашої згоди."
-
-#: apps/maps/src/consent.rs
-msgid "This exact location is sent to {server}. Nothing is sent until you agree."
-msgstr "Це точне місце надсилається на {server}. Нічого не буде надіслано без вашої згоди."
-
-#: apps/maps/src/consent.rs
-msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
-msgstr "Точні початок і пункт призначення надсилаються на {server}. Нічого не буде надіслано без вашої згоди."
-
-#: apps/maps/src/consent.rs
-msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
-msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
-msgstr[0] "Точне розташування {count} місця надсилається на {server}. Нічого не буде надіслано без вашої згоди."
-msgstr[1] "Точне розташування всіх {count} місць надсилається на {server}. Нічого не буде надіслано без вашої згоди."
-msgstr[2] "Точне розташування всіх {count} місць надсилається на {server}. Нічого не буде надіслано без вашої згоди."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
-msgstr "Якщо ви погодитеся, на цей сервер також надсилатимуться наступні пошукові запити, а для «Що тут?» — точне місце. Кожен запит містить ваші мови, ділянку карти в цілих градусах, назву цієї програми та IP-адресу вашого комп’ютера. Під час введення нічого не надсилається."
-
-#: apps/maps/src/consent.rs
-msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
-msgstr "Якщо ви погодитеся, на цей сервер також надсилатимуться місця наступних маршрутів. Кожен запит містить спосіб пересування, назву цієї програми та IP-адресу вашого комп’ютера. Назви місць не надсилаються."
-
-#: apps/maps/src/consent.rs
-msgctxt "button"
-msgid "Search"
-msgstr "Шукати"
-
-#: apps/maps/src/consent.rs
-#: apps/maps/src/draw.rs
-msgid "Get Directions"
-msgstr "Прокласти маршрут"
-
 #: apps/maps/src/draw.rs
 msgid "Add to Favorites"
 msgstr "Додати в обране"
@@ -134,6 +76,10 @@ msgstr "Будівлі"
 #: apps/maps/src/settings.rs
 msgid "Labels"
 msgstr "Написи"
+
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Прокласти маршрут"
 
 #: apps/maps/src/draw.rs
 msgid "Reverse Route"
@@ -297,10 +243,6 @@ msgid "End Navigation"
 msgstr "Завершити навігацію"
 
 #: apps/maps/src/draw.rs
-msgid "Compass"
-msgstr "Компас"
-
-#: apps/maps/src/draw.rs
 msgid "What’s Here?"
 msgstr "Що тут?"
 
@@ -336,66 +278,6 @@ msgstr "Сервер надіслав неприпустиму відповід�
 #: apps/maps/src/following.rs
 msgid "Your places can’t be saved"
 msgstr "Не вдалося зберегти ваші місця"
-
-#: apps/maps/src/geo.rs
-msgid "{length} ft"
-msgstr "{length} фт"
-
-#: apps/maps/src/geo.rs
-msgid "{length} m"
-msgstr "{length} м"
-
-#: apps/maps/src/geo.rs
-msgid "{length} mi"
-msgstr "{length} миль"
-
-#: apps/maps/src/geo.rs
-msgid "{length} km"
-msgstr "{length} км"
-
-#: apps/maps/src/geo.rs
-msgid "{minutes} min"
-msgstr "{minutes} хв"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h"
-msgstr "{hours} год"
-
-#: apps/maps/src/geo.rs
-msgid "{hours} h {minutes} min"
-msgstr "{hours} год {minutes} хв"
-
-#: apps/maps/src/loader.rs
-msgid "The map server can’t be reached"
-msgstr "Сервер карт недосяжний"
-
-#: apps/maps/src/loader.rs
-msgid "The map server is busy"
-msgstr "Сервер карт перевантажений"
-
-#: apps/maps/src/loader.rs
-msgid "The map server refused access to this app"
-msgstr "Сервер карт відмовив цій програмі в доступі"
-
-#: apps/maps/src/locate.rs
-msgid "Your location isn’t available to this app on this system"
-msgstr "У цій системі ваше місцезнаходження недоступне для цієї програми"
-
-#: apps/maps/src/locate.rs
-msgid "Your location can’t be determined"
-msgstr "Не вдалося визначити ваше місцезнаходження"
-
-#: apps/maps/src/locate.rs
-msgid "This app isn’t allowed to use your location"
-msgstr "Цій програмі не дозволено використовувати ваше місцезнаходження"
-
-#: apps/maps/src/locate.rs
-msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
-msgstr "Щоб визначити місцезнаходження, потрібен GeoClue, який не встановлено або який не працює"
-
-#: apps/maps/src/main.rs
-msgid "The standard map isn’t available, so the classic map is shown"
-msgstr "Стандартна карта недоступна, тому показано класичну"
 
 #: apps/maps/src/main.rs
 msgid "Then {distance}"
@@ -498,171 +380,6 @@ msgstr "Онлайн-маршрути"
 #: apps/maps/src/settings.rs
 msgid "Sends exact locations to a server"
 msgstr "Надсилає точні місця на сервер"
-
-#: apps/maps/src/style.rs
-msgid "Airport"
-msgstr "Аеропорт"
-
-#: apps/maps/src/style.rs
-msgid "Airfield"
-msgstr "Аеродром"
-
-#. A railway or bus station on the map
-#: apps/maps/src/style.rs
-msgid "Station"
-msgstr "Станція"
-
-#: apps/maps/src/style.rs
-msgid "Bus station"
-msgstr "Автовокзал"
-
-#: apps/maps/src/style.rs
-msgid "Ferry"
-msgstr "Пором"
-
-#: apps/maps/src/style.rs
-msgid "Hospital"
-msgstr "Лікарня"
-
-#: apps/maps/src/style.rs
-msgid "Museum"
-msgstr "Музей"
-
-#: apps/maps/src/style.rs
-msgid "Castle"
-msgstr "Замок"
-
-#: apps/maps/src/style.rs
-msgid "Monument"
-msgstr "Пам’ятник"
-
-#. A sight for tourists, on a map
-#: apps/maps/src/style.rs
-msgid "Attraction"
-msgstr "Пам’ятка"
-
-#. A place on the map with a nice view
-#: apps/maps/src/style.rs
-msgid "Viewpoint"
-msgstr "Оглядовий майданчик"
-
-#: apps/maps/src/style.rs
-msgid "Stadium"
-msgstr "Стадіон"
-
-#: apps/maps/src/style.rs
-msgid "Theater"
-msgstr "Театр"
-
-#: apps/maps/src/style.rs
-msgid "Mountain"
-msgstr "Гора"
-
-#: apps/maps/src/style.rs
-msgid "Bus stop"
-msgstr "Автобусна зупинка"
-
-#: apps/maps/src/style.rs
-msgid "Tram stop"
-msgstr "Трамвайна зупинка"
-
-#: apps/maps/src/style.rs
-msgctxt "map"
-msgid "Library"
-msgstr "Бібліотека"
-
-#: apps/maps/src/style.rs
-msgid "Government building"
-msgstr "Урядова будівля"
-
-#: apps/maps/src/style.rs
-msgid "Place of worship"
-msgstr "Культова споруда"
-
-#: apps/maps/src/style.rs
-msgid "School"
-msgstr "Школа"
-
-#: apps/maps/src/style.rs
-msgid "Police"
-msgstr "Поліція"
-
-#: apps/maps/src/style.rs
-msgid "Fire station"
-msgstr "Пожежна частина"
-
-#: apps/maps/src/style.rs
-msgid "Pharmacy"
-msgstr "Аптека"
-
-#: apps/maps/src/style.rs
-msgid "Doctor"
-msgstr "Лікар"
-
-#: apps/maps/src/style.rs
-msgid "Movie theater"
-msgstr "Кінотеатр"
-
-#: apps/maps/src/style.rs
-msgid "Art gallery"
-msgstr "Картинна галерея"
-
-#: apps/maps/src/style.rs
-msgid "Hotel"
-msgstr "Готель"
-
-#: apps/maps/src/style.rs
-msgid "Restaurant"
-msgstr "Ресторан"
-
-#: apps/maps/src/style.rs
-msgid "Café"
-msgstr "Кафе"
-
-#. A place where people drink, on a map
-#: apps/maps/src/style.rs
-msgid "Bar"
-msgstr "Бар"
-
-#: apps/maps/src/style.rs
-msgid "Groceries"
-msgstr "Продукти"
-
-#. A kind of place on the map
-#: apps/maps/src/style.rs
-msgid "Shop"
-msgstr "Магазин"
-
-#: apps/maps/src/style.rs
-msgid "Post office"
-msgstr "Пошта"
-
-#. A bank for money, on a map
-#: apps/maps/src/style.rs
-msgid "Bank"
-msgstr "Банк"
-
-#: apps/maps/src/style.rs
-msgid "Gas station"
-msgstr "Автозаправка"
-
-#. A kind of place on the map: where cars can park
-#: apps/maps/src/style.rs
-msgid "Parking"
-msgstr "Стоянка"
-
-#: apps/maps/src/style.rs
-msgid "Sports"
-msgstr "Спорт"
-
-#. A swimming pool on the map
-#: apps/maps/src/style.rs
-msgid "Swimming"
-msgstr "Плавання"
-
-#: apps/maps/src/style.rs
-msgid "Playground"
-msgstr "Дитячий майданчик"
 
 #. The verb: go by car
 #: apps/maps/src/web.rs
@@ -937,29 +654,229 @@ msgstr "Маршрут не знайдено"
 msgid "The route is too long for the server"
 msgstr "Маршрут задовгий для сервера"
 
-#: apps/maps/src/web.rs
-msgid "The server address isn’t encrypted"
-msgstr "Адресу сервера не зашифровано"
+#~ msgid "{host}, a server run by the OpenStreetMap Foundation"
+#~ msgstr "{host}, сервер OpenStreetMap Foundation"
 
-#: apps/maps/src/web.rs
-msgid "The server can’t be reached"
-msgstr "Сервер недосяжний"
+#~ msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+#~ msgstr "{host}, сервер FOSSGIS, німецького об’єднання OpenStreetMap. Він записує запити в журнал"
 
-#: apps/maps/src/web.rs
-msgid "The server is no longer at this address"
-msgstr "Сервера за цією адресою більше немає"
+#~ msgid "Search online?"
+#~ msgstr "Шукати онлайн?"
 
-#: apps/maps/src/web.rs
-msgid "The server refused access to this app"
-msgstr "Сервер відмовив цій програмі в доступі"
+#~ msgid "Get directions online?"
+#~ msgstr "Прокласти маршрут онлайн?"
 
-#: apps/maps/src/web.rs
-msgid "The server is busy. Try again later."
-msgstr "Сервер зайнятий. Спробуйте ще раз пізніше."
+#~ msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "«{text}» надсилається на {server}. Нічого не буде надіслано без вашої згоди."
 
-#: apps/maps/src/web.rs
-msgid "The server reported an error ({status})"
-msgstr "Сервер повідомив про помилку ({status})"
+#~ msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "«{text}» і приблизна ділянка карти, яку ви переглядаєте, надсилаються на {server}. Нічого не буде надіслано без вашої згоди."
+
+#~ msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Це точне місце надсилається на {server}. Нічого не буде надіслано без вашої згоди."
+
+#~ msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+#~ msgstr "Точні початок і пункт призначення надсилаються на {server}. Нічого не буде надіслано без вашої згоди."
+
+#~ msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+#~ msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+#~ msgstr[0] "Точне розташування {count} місця надсилається на {server}. Нічого не буде надіслано без вашої згоди."
+#~ msgstr[1] "Точне розташування всіх {count} місць надсилається на {server}. Нічого не буде надіслано без вашої згоди."
+#~ msgstr[2] "Точне розташування всіх {count} місць надсилається на {server}. Нічого не буде надіслано без вашої згоди."
+
+#~ msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+#~ msgstr "Якщо ви погодитеся, на цей сервер також надсилатимуться наступні пошукові запити, а для «Що тут?» — точне місце. Кожен запит містить ваші мови, ділянку карти в цілих градусах, назву цієї програми та IP-адресу вашого комп’ютера. Під час введення нічого не надсилається."
+
+#~ msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+#~ msgstr "Якщо ви погодитеся, на цей сервер також надсилатимуться місця наступних маршрутів. Кожен запит містить спосіб пересування, назву цієї програми та IP-адресу вашого комп’ютера. Назви місць не надсилаються."
+
+#~ msgctxt "button"
+#~ msgid "Search"
+#~ msgstr "Шукати"
+
+#~ msgid "Compass"
+#~ msgstr "Компас"
+
+#~ msgid "{length} ft"
+#~ msgstr "{length} фт"
+
+#~ msgid "{length} m"
+#~ msgstr "{length} м"
+
+#~ msgid "{length} mi"
+#~ msgstr "{length} миль"
+
+#~ msgid "{length} km"
+#~ msgstr "{length} км"
+
+#~ msgid "{minutes} min"
+#~ msgstr "{minutes} хв"
+
+#~ msgid "{hours} h"
+#~ msgstr "{hours} год"
+
+#~ msgid "{hours} h {minutes} min"
+#~ msgstr "{hours} год {minutes} хв"
+
+#~ msgid "The map server can’t be reached"
+#~ msgstr "Сервер карт недосяжний"
+
+#~ msgid "The map server is busy"
+#~ msgstr "Сервер карт перевантажений"
+
+#~ msgid "The map server refused access to this app"
+#~ msgstr "Сервер карт відмовив цій програмі в доступі"
+
+#~ msgid "Your location isn’t available to this app on this system"
+#~ msgstr "У цій системі ваше місцезнаходження недоступне для цієї програми"
+
+#~ msgid "Your location can’t be determined"
+#~ msgstr "Не вдалося визначити ваше місцезнаходження"
+
+#~ msgid "This app isn’t allowed to use your location"
+#~ msgstr "Цій програмі не дозволено використовувати ваше місцезнаходження"
+
+#~ msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+#~ msgstr "Щоб визначити місцезнаходження, потрібен GeoClue, який не встановлено або який не працює"
+
+#~ msgid "The standard map isn’t available, so the classic map is shown"
+#~ msgstr "Стандартна карта недоступна, тому показано класичну"
+
+#~ msgid "Airport"
+#~ msgstr "Аеропорт"
+
+#~ msgid "Airfield"
+#~ msgstr "Аеродром"
+
+#~ msgid "Station"
+#~ msgstr "Станція"
+
+#~ msgid "Bus station"
+#~ msgstr "Автовокзал"
+
+#~ msgid "Ferry"
+#~ msgstr "Пором"
+
+#~ msgid "Hospital"
+#~ msgstr "Лікарня"
+
+#~ msgid "Museum"
+#~ msgstr "Музей"
+
+#~ msgid "Castle"
+#~ msgstr "Замок"
+
+#~ msgid "Monument"
+#~ msgstr "Пам’ятник"
+
+#~ msgid "Attraction"
+#~ msgstr "Пам’ятка"
+
+#~ msgid "Viewpoint"
+#~ msgstr "Оглядовий майданчик"
+
+#~ msgid "Stadium"
+#~ msgstr "Стадіон"
+
+#~ msgid "Theater"
+#~ msgstr "Театр"
+
+#~ msgid "Mountain"
+#~ msgstr "Гора"
+
+#~ msgid "Bus stop"
+#~ msgstr "Автобусна зупинка"
+
+#~ msgid "Tram stop"
+#~ msgstr "Трамвайна зупинка"
+
+#~ msgctxt "map"
+#~ msgid "Library"
+#~ msgstr "Бібліотека"
+
+#~ msgid "Government building"
+#~ msgstr "Урядова будівля"
+
+#~ msgid "Place of worship"
+#~ msgstr "Культова споруда"
+
+#~ msgid "School"
+#~ msgstr "Школа"
+
+#~ msgid "Police"
+#~ msgstr "Поліція"
+
+#~ msgid "Fire station"
+#~ msgstr "Пожежна частина"
+
+#~ msgid "Pharmacy"
+#~ msgstr "Аптека"
+
+#~ msgid "Doctor"
+#~ msgstr "Лікар"
+
+#~ msgid "Movie theater"
+#~ msgstr "Кінотеатр"
+
+#~ msgid "Art gallery"
+#~ msgstr "Картинна галерея"
+
+#~ msgid "Hotel"
+#~ msgstr "Готель"
+
+#~ msgid "Restaurant"
+#~ msgstr "Ресторан"
+
+#~ msgid "Café"
+#~ msgstr "Кафе"
+
+#~ msgid "Bar"
+#~ msgstr "Бар"
+
+#~ msgid "Groceries"
+#~ msgstr "Продукти"
+
+#~ msgid "Shop"
+#~ msgstr "Магазин"
+
+#~ msgid "Post office"
+#~ msgstr "Пошта"
+
+#~ msgid "Bank"
+#~ msgstr "Банк"
+
+#~ msgid "Gas station"
+#~ msgstr "Автозаправка"
+
+#~ msgid "Parking"
+#~ msgstr "Стоянка"
+
+#~ msgid "Sports"
+#~ msgstr "Спорт"
+
+#~ msgid "Swimming"
+#~ msgstr "Плавання"
+
+#~ msgid "Playground"
+#~ msgstr "Дитячий майданчик"
+
+#~ msgid "The server address isn’t encrypted"
+#~ msgstr "Адресу сервера не зашифровано"
+
+#~ msgid "The server can’t be reached"
+#~ msgstr "Сервер недосяжний"
+
+#~ msgid "The server is no longer at this address"
+#~ msgstr "Сервера за цією адресою більше немає"
+
+#~ msgid "The server refused access to this app"
+#~ msgstr "Сервер відмовив цій програмі в доступі"
+
+#~ msgid "The server is busy. Try again later."
+#~ msgstr "Сервер зайнятий. Спробуйте ще раз пізніше."
+
+#~ msgid "The server reported an error ({status})"
+#~ msgstr "Сервер повідомив про помилку ({status})"
 
 #~ msgid "Standard"
 #~ msgstr "Стандартно"

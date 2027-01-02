@@ -90,6 +90,7 @@ members = [
     "libs/feeds",
     "apps/reader",
     "libs/link",
+    "libs/map",
     "libs/peers",
     "services/devices",
     "services/devices/pages",
@@ -182,6 +183,7 @@ byo-words = { path = "libs/words" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }
 byo-link = { path = "libs/link" }
+byo-map = { path = "libs/map" }
 byo-peers = { path = "libs/peers" }
 byo-pads = { path = "libs/pads" }
 byo-pointers = { path = "libs/pointers" }

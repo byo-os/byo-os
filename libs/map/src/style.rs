@@ -61,13 +61,118 @@ pub enum Ink {
     Dot,
 }
 
-/// Which colors the map has
+/// Which colors the map has, and what is left out
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Theme {
     pub is_dark: bool,
     /// Only gray
     pub is_quiet: bool,
+    /// Other colors, see [`Paint`]
+    paints: [Option<[u8; 3]>; PAINTS.len()],
+    /// What isn't there: a bit for each [`Layer`]
+    hidden: u16,
 }
+
+/// What an app can give another color. All that belongs to it gets one that fits, such as the edges of streets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Paint {
+    Land,
+    Water,
+    Green,
+    Streets,
+    Roads,
+    Buildings,
+    Borders,
+    Text,
+}
+
+/// Their names, in their order
+const PAINTS: [(Paint, &str); 8] = [
+    (Paint::Land, "land"),
+    (Paint::Water, "water"),
+    (Paint::Green, "green"),
+    (Paint::Streets, "streets"),
+    (Paint::Roads, "roads"),
+    (Paint::Buildings, "buildings"),
+    (Paint::Borders, "borders"),
+    (Paint::Text, "text"),
+];
+
+/// How a color is made from that of a [`Paint`]
+enum Shade {
+    Same,
+    /// With so much less light
+    Darker(f32),
+    /// With such a share of the ground
+    Fainter(f32),
+}
+
+impl Ink {
+    /// What decides about its color, if an app wants that
+    fn paint(self) -> Option<(Paint, Shade)> {
+        use Shade::{Darker, Fainter, Same};
+        Some(match self {
+            Self::Ground => (Paint::Land, Same),
+            Self::Built | Self::School | Self::Hospital => (Paint::Land, Darker(0.02)),
+            Self::Airport => (Paint::Land, Darker(0.05)),
+            Self::Tunnel => (Paint::Land, Darker(0.04)),
+            Self::Water => (Paint::Water, Same),
+            Self::Ferry => (Paint::Water, Darker(0.15)),
+            Self::WaterText => (Paint::Water, Darker(0.45)),
+            Self::Park | Self::Wood | Self::Pitch => (Paint::Green, Same),
+            Self::Grass => (Paint::Green, Fainter(0.4)),
+            Self::GreenText => (Paint::Green, Darker(0.5)),
+            Self::Street | Self::Dot => (Paint::Streets, Same),
+            Self::StreetEdge => (Paint::Streets, Darker(0.14)),
+            Self::Path | Self::Runway => (Paint::Streets, Darker(0.1)),
+            Self::Trunk | Self::Motorway | Self::Shield => (Paint::Roads, Same),
+            Self::TrunkEdge | Self::MotorwayEdge => (Paint::Roads, Darker(0.14)),
+            Self::House => (Paint::Buildings, Same),
+            Self::HouseEdge | Self::LitWall => (Paint::Buildings, Darker(0.08)),
+            Self::DarkWall => (Paint::Buildings, Darker(0.2)),
+            Self::Country => (Paint::Borders, Same),
+            Self::State => (Paint::Borders, Fainter(0.5)),
+            Self::Text => (Paint::Text, Same),
+            Self::StreetText => (Paint::Text, Fainter(0.2)),
+            Self::FaintText => (Paint::Text, Fainter(0.3)),
+            Self::Rail | Self::Sand | Self::Ice => return None,
+        })
+    }
+}
+
+/// What can be left out. Houses and points aren't here, as they have switches of their own.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Layer {
+    PlaceNames,
+    StreetNames,
+    WaterNames,
+    ParkNames,
+    RoadNumbers,
+    Roads,
+    Paths,
+    Rails,
+    Ferries,
+    Airports,
+    Borders,
+    Water,
+    Green,
+}
+
+const LAYERS: [(Layer, &str); 13] = [
+    (Layer::PlaceNames, "place-names"),
+    (Layer::StreetNames, "street-names"),
+    (Layer::WaterNames, "water-names"),
+    (Layer::ParkNames, "park-names"),
+    (Layer::RoadNumbers, "road-numbers"),
+    (Layer::Roads, "roads"),
+    (Layer::Paths, "paths"),
+    (Layer::Rails, "rails"),
+    (Layer::Ferries, "ferries"),
+    (Layer::Airports, "airports"),
+    (Layer::Borders, "borders"),
+    (Layer::Water, "water"),
+    (Layer::Green, "green"),
+];
 
 /// In the order of [`Ink`]: light, dark, quiet and light, quiet and dark
 const COLORS: [(Ink, [u32; 4]); 36] = [
@@ -110,19 +215,59 @@ const COLORS: [(Ink, [u32; 4]); 36] = [
 ];
 
 impl Theme {
+    /// With all there is, in our colors
+    pub const fn new(is_dark: bool, is_quiet: bool) -> Self {
+        Self {
+            is_dark,
+            is_quiet,
+            paints: [None; PAINTS.len()],
+            hidden: 0,
+        }
+    }
+
     pub fn color(self, ink: Ink) -> [u8; 3] {
+        if let Some((paint, shade)) = ink.paint()
+            && let Some(color) = self.paints[paint as usize]
+        {
+            let towards = |to: [u8; 3], share| blend(color, to, share);
+            return match shade {
+                Shade::Same => color,
+                Shade::Darker(share) => towards([0; 3], share),
+                Shade::Fainter(share) => towards(self.color(Ink::Ground), share),
+            };
+        }
         let i = usize::from(self.is_dark) + 2 * usize::from(self.is_quiet);
         let [_, r, g, b] = COLORS[ink as usize].1[i].to_be_bytes();
         [r, g, b]
     }
 
+    /// With other colors: names such as `water`, each with one
+    pub fn painted<'a>(mut self, colors: impl Iterator<Item = (&'a str, [u8; 3])>) -> Self {
+        for (name, color) in colors {
+            if let Some((paint, _)) = PAINTS.iter().find(|(_, n)| *n == name) {
+                self.paints[*paint as usize] = Some(color);
+            }
+        }
+        self
+    }
+
+    /// Without these: names such as `roads`
+    pub fn without<'a>(mut self, names: impl Iterator<Item = &'a str>) -> Self {
+        for name in names {
+            if let Some((layer, _)) = LAYERS.iter().find(|(_, n)| *n == name) {
+                self.hidden |= 1 << *layer as u16;
+            }
+        }
+        self
+    }
+
+    pub fn hides(self, layer: Option<Layer>) -> bool {
+        layer.is_some_and(|layer| self.hidden & 1 << layer as u16 != 0)
+    }
+
     /// The first one with a share of the second one, from 0 to 1
     pub fn mix(self, from: Ink, to: Ink, share: f32) -> [u8; 3] {
-        let (from, to) = (self.color(from), self.color(to));
-        [0, 1, 2].map(|i| {
-            let (from, to) = (f32::from(from[i]), f32::from(to[i]));
-            (from + (to - from) * share).round() as u8
-        })
+        blend(self.color(from), self.color(to), share)
     }
 
     /// For a prop
@@ -130,6 +275,13 @@ impl Theme {
         let [r, g, b] = self.color(ink);
         format!("#{r:02x}{g:02x}{b:02x}")
     }
+}
+
+fn blend(from: [u8; 3], to: [u8; 3], share: f32) -> [u8; 3] {
+    [0, 1, 2].map(|i| {
+        let (from, to) = (f32::from(from[i]), f32::from(to[i]));
+        (from + (to - from) * share).round() as u8
+    })
 }
 
 fn fits(row: (&str, &[&str]), layer: &str, classes: [&str; 2]) -> bool {
@@ -144,6 +296,19 @@ pub struct Area {
     classes: &'static [&'static str],
     pub ink: Ink,
     pub from: u8,
+}
+
+impl Area {
+    pub fn layer(&self) -> Option<Layer> {
+        match self.ink {
+            Ink::Water => Some(Layer::Water),
+            Ink::Grass | Ink::Park | Ink::Wood | Ink::Pitch => Some(Layer::Green),
+            Ink::Airport | Ink::Runway => Some(Layer::Airports),
+            // Such as squares
+            Ink::Street => Some(Layer::Roads),
+            _ => None,
+        }
+    }
 }
 
 const fn area(layer: &'static str, classes: &'static [&'static str], ink: Ink, from: u8) -> Area {
@@ -262,6 +427,18 @@ const fn line(
 }
 
 impl Line {
+    pub fn layer(&self) -> Option<Layer> {
+        match self.ink {
+            Ink::Water => Some(Layer::Water),
+            Ink::Ferry => Some(Layer::Ferries),
+            Ink::Runway => Some(Layer::Airports),
+            Ink::Rail => Some(Layer::Rails),
+            Ink::Path => Some(Layer::Paths),
+            Ink::Country | Ink::State => Some(Layer::Borders),
+            _ => Some(Layer::Roads),
+        }
+    }
+
     const fn edge(mut self, ink: Ink) -> Self {
         self.edge = Some(ink);
         self
@@ -535,6 +712,17 @@ impl Name {
 
     const fn along(self) -> Self {
         self.shape(Shape::Along)
+    }
+
+    pub fn layer(&self) -> Option<Layer> {
+        match (self.shape, self.ink) {
+            (Shape::Dot(_), _) => None,
+            (Shape::Shield, _) => Some(Layer::RoadNumbers),
+            (_, Ink::WaterText) => Some(Layer::WaterNames),
+            (_, Ink::GreenText) => Some(Layer::ParkNames),
+            (_, Ink::StreetText) => Some(Layer::StreetNames),
+            _ => Some(Layer::PlaceNames),
+        }
     }
 
     pub fn icon(&self) -> Option<&'static str> {
@@ -988,7 +1176,7 @@ mod tests {
         assert_eq!(light.hex(Ink::Street), "#ffffff");
         // One can read names on the ground, whatever the theme.
         for (is_dark, is_quiet) in [(false, false), (true, false), (false, true), (true, true)] {
-            let theme = Theme { is_dark, is_quiet };
+            let theme = Theme::new(is_dark, is_quiet);
             let light = |ink| theme.color(ink).map(i32::from).iter().sum::<i32>() / 3;
             for ink in [Ink::Text, Ink::FaintText, Ink::StreetText, Ink::WaterText] {
                 assert!(
@@ -997,6 +1185,32 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn colors_of_an_app() {
+        for (i, (paint, _)) in PAINTS.iter().enumerate() {
+            assert_eq!(*paint as usize, i);
+        }
+        for (i, (layer, _)) in LAYERS.iter().enumerate() {
+            assert_eq!(*layer as usize, i);
+        }
+        let plain = Theme::default();
+        let red = [0xff, 0, 0];
+        let theme = plain.painted([("streets", red), ("nothing", [0; 3])].into_iter());
+        assert_eq!(theme.color(Ink::Street), red);
+        let [r, g, b] = theme.color(Ink::StreetEdge);
+        assert!(r < 0xff && r > 0xc0 && (g, b) == (0, 0), "a bit darker");
+        assert_eq!(theme.color(Ink::Water), plain.color(Ink::Water));
+
+        let theme = plain.without("roads water-names oops".split(' '));
+        let line = |class| line_of("transportation", [class, ""]).map(|i| LINES[i].layer());
+        assert!(theme.hides(line("primary").unwrap()));
+        assert!(!theme.hides(line("rail").unwrap()));
+        let name = |layer, class| names_of(layer, [class, ""]).next().unwrap();
+        assert!(theme.hides(NAMES[name("water_name", "sea")].layer()));
+        assert!(!theme.hides(NAMES[name("place", "city")].layer()));
+        assert!(!theme.hides(NAMES[name("poi", "museum")].layer()));
     }
 
     #[test]

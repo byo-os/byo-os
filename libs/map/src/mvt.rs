@@ -129,7 +129,6 @@ impl Shape {
         ranges.map(|(start, end)| &self.points[start as usize..*end as usize])
     }
 
-    #[cfg(test)]
     pub fn of(parts: &[&[[i16; 2]]]) -> Self {
         let mut shape = Self::default();
         parts.iter().for_each(|part| shape.add(part));

@@ -149,7 +149,7 @@ up to level 14.
 
 The map goes up to the edges of the window, and also below the toolbar. The buttons, the scale and who made the map are in front of it. What counts as the middle is
 that of the part that nothing covers: places, routes and *Current Location* are shown there. If someone hides the sidebar or changes the
-size of the window, that stays so until they move the map (`motion.rs`). The sidebar is next to the map, in a `navigation-view`, so people can change
+size of the window, that stays so until they move the map (`motion.rs` of the library). The sidebar is next to the map, in a `navigation-view`, so people can change
 how wide it is. Narrow windows have it at the bottom, in front of the map, with a grip (`panel.rs`): it can be pulled up to the toolbar, or
 down to only the field for searching, and stays where it is nearest. A tap on the grip does the same in steps. On a phone, that is how it
 begins, and there are no buttons for zooming.
@@ -161,6 +161,9 @@ The map can be tilted by up to 60°. The names stay upright, further ones are sm
 go along with them. Zooming, turning and tilting are around the pointer or the middle, and what is there stays there.
 
 ## How it is drawn
+
+All of this is in the library `byo-map` ([`libs/map`](../../libs/map/src)), as other programs show maps, too. This app
+is only what is around the map.
 
 There are two ways: with the GPU, or without one. Both use the same data, colors, names and pins.
 
@@ -226,7 +229,7 @@ While the map moves, the app only changes `translate-x`, `translate-y` and `scal
 - A route is drawn as at most 500 thin, turned views (`line.rs`), with only as many corners as one can see. It is below the names.
 - For a dark classic map, the pictures are turned from light to dark once when they are loaded, but keep their hue, so water stays blue.
 
-`BYO_MAPS_PICTURES=/tmp/maps cargo test -p byo-maps how_fast -- --nocapture` says how long drawing takes, and writes
+`BYO_MAPS_PICTURES=/tmp/maps cargo test -p byo-map how_fast -- --nocapture` says how long drawing takes, and writes
 some pictures there, also of houses with walls, and from the GPU if there is any.
 
 **`curl` instead of a library.** It is on every Mac and Linux computer, has HTTP/2, knows the proxies and certificates of the
@@ -234,7 +237,7 @@ system, and gets its own process. All that it is told goes through its stdin, an
 
 ## Data in the repository
 
-`tests/14-7327-4429.pbf.gz` is a tile with the village Vík in Iceland, for the tests. It isn't in the program. It is
+`libs/map/tests/14-7327-4429.pbf.gz` is a tile with the village Vík in Iceland, for the tests. It isn't in the program. It is
 © OpenStreetMap contributors, under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), from
 OpenFreeMap, with the schema © [OpenMapTiles](https://openmaptiles.org/).
 

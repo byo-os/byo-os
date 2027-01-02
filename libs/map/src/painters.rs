@@ -3,8 +3,10 @@
 //! The main loop says which tiles can be seen, and gives the data as soon as it is there. What can't be seen any
 //! more before its turn has come is never drawn. Several tiles have the same data, and it stays here for as long
 //! as it may be needed, also for the names.
+//!
+//! A program with several maps has one of these for each, and all of them share the threads.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 
 use byo_kit::icons::Picture;
@@ -36,6 +38,9 @@ struct Held {
     used: u64,
 }
 
+type Tell = Arc<dyn Fn(Painted) + Send + Sync>;
+
+/// That of one map
 #[derive(Default)]
 struct Work {
     look: Look,
@@ -47,6 +52,36 @@ struct Work {
     /// What was drawn, or is being drawn
     done: HashSet<(Tile, Part)>,
     time: u64,
+}
+
+/// That of all maps
+#[derive(Default)]
+struct Queue {
+    clients: BTreeMap<u64, (Work, Tell)>,
+    last: u64,
+    /// The map that had its turn last
+    turn: u64,
+}
+
+impl Queue {
+    fn join(&mut self, tell: Tell) -> u64 {
+        self.last += 1;
+        self.clients.insert(self.last, (Work::default(), tell));
+        self.last
+    }
+
+    /// One map after the other, so that none waits for all of another one
+    fn next(&mut self) -> Option<(Job, Tell)> {
+        let after = self.clients.range(self.turn + 1..);
+        let all = after.chain(self.clients.range(..=self.turn));
+        let turns: Vec<u64> = all.map(|(id, _)| *id).collect();
+        turns.into_iter().find_map(|id| {
+            let (work, tell) = self.clients.get_mut(&id)?;
+            let job = work.next()?;
+            self.turn = id;
+            Some((job, tell.clone()))
+        })
+    }
 }
 
 struct Job {
@@ -85,14 +120,15 @@ impl Work {
     }
 }
 
-type Shared = Arc<(Mutex<Work>, Condvar)>;
+type Shared = Arc<(Mutex<Queue>, Condvar)>;
 
-fn lock(shared: &Shared) -> MutexGuard<'_, Work> {
+fn lock(shared: &Shared) -> MutexGuard<'_, Queue> {
     shared.0.lock().expect("nobody panics with it")
 }
 
 pub struct Painters {
     shared: Shared,
+    id: u64,
 }
 
 /// As many as there are processors, but not all of them, as the compositor needs one, too
@@ -103,119 +139,144 @@ pub fn count() -> usize {
 
 impl Painters {
     /// With none, nothing is ever drawn, as in tests.
-    pub fn new(count: usize, tell: impl Fn(Painted) + Clone + Send + 'static) -> Self {
+    pub fn new(count: usize, tell: impl Fn(Painted) + Send + Sync + 'static) -> Self {
         let shared = Shared::default();
         for _ in 0..count {
-            let (shared, tell) = (shared.clone(), tell.clone());
-            std::thread::spawn(move || work(&shared, tell));
+            let shared = shared.clone();
+            std::thread::spawn(move || work(&shared));
         }
-        Self { shared }
+        let id = lock(&shared).join(Arc::new(tell));
+        Self { shared, id }
+    }
+
+    /// For another map of the same program
+    pub fn another(&self, tell: impl Fn(Painted) + Send + Sync + 'static) -> Self {
+        let id = lock(&self.shared).join(Arc::new(tell));
+        Self {
+            shared: self.shared.clone(),
+            id,
+        }
+    }
+
+    fn change<T>(&self, change: impl FnOnce(&mut Work) -> T) -> T {
+        let mut queue = lock(&self.shared);
+        let (work, _) = queue.clients.get_mut(&self.id).expect("it has joined");
+        change(work)
     }
 
     /// Returns the number that everything drawn from now on has.
     pub fn use_look(&self, look: Look) -> u64 {
-        let mut work = lock(&self.shared);
-        if work.look != look {
-            work.look = look;
-            work.generation += 1;
-            work.done.clear();
-            self.shared.1.notify_all();
-        }
-        work.generation
+        self.change(|work| {
+            if work.look != look {
+                work.look = look;
+                work.generation += 1;
+                work.done.clear();
+                self.shared.1.notify_all();
+            }
+            work.generation
+        })
     }
 
     /// `part` says how, if at all.
     pub fn show_houses(&self, part: Option<Part>) {
-        let mut work = lock(&self.shared);
-        if work.houses != part {
-            work.houses = part;
-            self.shared.1.notify_all();
-        }
+        self.change(|work| {
+            if work.houses != part {
+                work.houses = part;
+                self.shared.1.notify_all();
+            }
+        });
     }
 
     /// All data is from somewhere else now.
     pub fn clear(&self) {
-        let mut work = lock(&self.shared);
-        work.data.clear();
-        work.done.clear();
-        work.generation += 1;
+        self.change(|work| {
+            work.data.clear();
+            work.done.clear();
+            work.generation += 1;
+        });
     }
 
     pub fn put(&self, source: Tile, shapes: Arc<Shapes>) {
-        let mut work = lock(&self.shared);
-        let used = work.time;
-        let old = work.data.insert(source, Held { shapes, used });
-        // If it was only thrown away in the meantime, the pictures are still good.
-        if old.is_some() {
-            work.done.retain(|(tile, part)| match part {
-                Part::Walls => *tile != source,
-                _ => tile.source() != source,
-            });
-        }
+        self.change(|work| {
+            let used = work.time;
+            let old = work.data.insert(source, Held { shapes, used });
+            // If it was only thrown away in the meantime, the pictures are still good.
+            if old.is_some() {
+                work.done.retain(|(tile, part)| match part {
+                    Part::Walls => *tile != source,
+                    _ => tile.source() != source,
+                });
+            }
+        });
         self.shared.1.notify_all();
     }
 
     pub fn get(&self, source: Tile) -> Option<Arc<Shapes>> {
-        lock(&self.shared)
-            .data
-            .get(&source)
-            .map(|h| h.shapes.clone())
+        self.change(|work| work.data.get(&source).map(|h| h.shapes.clone()))
     }
 
     /// These can be seen now. The first ones are the most important. Returns whose data isn't here any more.
     pub fn want(&self, visible: Vec<Tile>) -> Vec<Tile> {
-        let mut work = lock(&self.shared);
-        if work.visible == visible {
-            return Vec::new();
-        }
-        work.time += 1;
-        let time = work.time;
-        for tile in &visible {
-            if let Some(held) = work.data.get_mut(&tile.source()) {
-                held.used = time;
+        self.change(|work| {
+            if work.visible == visible {
+                return Vec::new();
             }
-        }
-        work.visible = visible;
-        self.shared.1.notify_all();
-        let many = work.data.len().saturating_sub(KEPT);
-        if many == 0 {
-            return Vec::new();
-        }
-        let old = work.data.iter().filter(|(_, held)| held.used < time);
-        let mut old: Vec<(u64, Tile)> = old.map(|(tile, held)| (held.used, *tile)).collect();
-        old.sort();
-        let gone: Vec<Tile> = old.into_iter().take(many).map(|(_, tile)| tile).collect();
-        gone.iter().for_each(|tile| drop(work.data.remove(tile)));
-        gone
+            work.time += 1;
+            let time = work.time;
+            for tile in &visible {
+                if let Some(held) = work.data.get_mut(&tile.source()) {
+                    held.used = time;
+                }
+            }
+            work.visible = visible;
+            self.shared.1.notify_all();
+            let many = work.data.len().saturating_sub(KEPT);
+            if many == 0 {
+                return Vec::new();
+            }
+            let old = work.data.iter().filter(|(_, held)| held.used < time);
+            let mut old: Vec<(u64, Tile)> = old.map(|(tile, held)| (held.used, *tile)).collect();
+            old.sort();
+            let gone: Vec<Tile> = old.into_iter().take(many).map(|(_, tile)| tile).collect();
+            gone.iter().for_each(|tile| drop(work.data.remove(tile)));
+            gone
+        })
     }
 
     /// None of the pictures is in memory any more.
     pub fn forget_all(&self) {
-        lock(&self.shared).done.clear();
+        self.change(|work| work.done.clear());
         self.shared.1.notify_all();
     }
 
     /// Its picture isn't in memory any more.
     pub fn forget(&self, tile: Tile, part: Part) {
-        lock(&self.shared).done.remove(&(tile, part));
+        self.change(|work| work.done.remove(&(tile, part)));
     }
 
-    #[cfg(test)]
+    /// For tests
     pub fn wanted(&self) -> Vec<Tile> {
-        lock(&self.shared).visible.clone()
+        self.change(|work| work.visible.clone())
     }
 }
 
-fn work(shared: &Shared, tell: impl Fn(Painted)) {
+impl Drop for Painters {
+    fn drop(&mut self) {
+        let mut queue = self.shared.0.lock().unwrap_or_else(|e| e.into_inner());
+        queue.clients.remove(&self.id);
+    }
+}
+
+fn work(shared: &Shared) {
     loop {
-        let mut work = lock(shared);
-        let job = loop {
-            match work.next() {
-                Some(job) => break job,
-                None => work = shared.1.wait(work).expect("nobody panics with it"),
+        let mut queue = lock(shared);
+        let (job, tell) = loop {
+            match queue.next() {
+                Some(next) => break next,
+                None => queue = shared.1.wait(queue).expect("nobody panics with it"),
             }
         };
-        drop(work);
+        drop(queue);
         let is_mesh = job.part == Part::Walls;
         let picture = match is_mesh {
             true => None,
@@ -242,7 +303,7 @@ mod tests {
     }
 
     fn take(painters: &Painters) -> Option<(Tile, Part)> {
-        lock(&painters.shared).next().map(|j| (j.tile, j.part))
+        lock(&painters.shared).next().map(|(j, _)| (j.tile, j.part))
     }
 
     #[test]
@@ -285,6 +346,24 @@ mod tests {
         assert_eq!(std::iter::from_fn(|| take(&painters)).count(), 3);
         painters.forget_all();
         assert_eq!(std::iter::from_fn(|| take(&painters)).count(), 3);
+    }
+
+    #[test]
+    fn several_maps() {
+        let one = Painters::new(0, |_| ());
+        let other = one.another(|_| ());
+        for (painters, x) in [(&one, 0), (&other, 8)] {
+            painters.want(vec![tile(16, x), tile(16, x + 1)]);
+            painters.put(tile(14, x / 4), Arc::default());
+        }
+        let all: Vec<_> = std::iter::from_fn(|| take(&one))
+            .map(|(t, _)| t.x)
+            .collect();
+        assert_eq!(all, [0, 8, 1, 9], "each has its turn");
+        assert!(one.get(tile(14, 2)).is_none());
+        drop(other);
+        one.forget_all();
+        assert_eq!(std::iter::from_fn(|| take(&one)).count(), 2);
     }
 
     #[test]
