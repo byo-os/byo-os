@@ -451,7 +451,9 @@ impl Labels {
         if self.is_enough(camera, size, level, wanted) {
             return self.place(camera, size, page);
         }
-        let same = |c: &Chosen| c.level == level && c.wanted.theme == wanted.theme;
+        // Where they are also depends on how large the map is, as its middle is what stays.
+        let same =
+            |c: &Chosen| (c.level, c.size) == (level, size) && c.wanted.theme == wanted.theme;
         let is_same = self.chosen.as_ref().is_some_and(same) && self.placed.is_some();
         let new = self.choose(camera, size, most, wanted, data);
         let old = std::mem::take(&mut self.shown);
@@ -744,13 +746,17 @@ mod tests {
         }
 
         fn draw(&mut self, camera: &Camera, wanted: Wanted) -> String {
+            self.draw_in(camera, SIZE, wanted)
+        }
+
+        fn draw_in(&mut self, camera: &Camera, size: At, wanted: Wanted) -> String {
             let (out, take) = test_out();
             let mut page = Page::new(());
             let data = |tile| match tile == village::TILE {
                 true => Some(self.shapes.clone()),
                 false => Some(Arc::default()),
             };
-            self.labels.draw(camera, SIZE, 20, wanted, data, &mut page);
+            self.labels.draw(camera, size, 20, wanted, data, &mut page);
             page.send(&out);
             take()
         }
@@ -785,6 +791,28 @@ mod tests {
         }
         let same = t.draw(&camera(16.0), WANTED);
         assert_eq!(same, "", "nothing has changed");
+    }
+
+    #[test]
+    fn a_map_that_gets_smaller() {
+        let mut t = Test::new();
+        let camera = camera(16.0);
+        t.draw(&camera, WANTED);
+        let old = t.labels.shown.clone();
+        let small = (SIZE.0 * 0.6, SIZE.1 * 0.8);
+        let out = t.draw_in(&camera, small, WANTED);
+        let kept: Vec<_> = t.labels.shown.iter().filter(|l| old.contains(l)).collect();
+        assert!(!kept.is_empty());
+        for label in kept {
+            let [x, ..] = label.place(label.pose(&camera, small));
+            let Prop::Value { value, .. } = x else {
+                panic!()
+            };
+            assert!(
+                out.contains(&format!("translate-x={value}")),
+                "{label:?}: {out}"
+            );
+        }
     }
 
     #[test]
