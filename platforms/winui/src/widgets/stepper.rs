@@ -26,10 +26,10 @@ const AROUND: f32 = 11.0;
 const LEAST: f32 = 40.0;
 const SIGN: f32 = 12.0;
 
-/// The arrows, and what they are called as long as `NumberBox` hasn’t said it in the language of Windows, see [`super::Bench`]
+/// The arrows, and the props with what they are called
 const PARTS: [(&str, &str, bool); 2] = [
-    ("\u{e70e}", "Increase", true),
-    ("\u{e70d}", "Decrease", false),
+    ("\u{e70e}", "more-label", true),
+    ("\u{e70d}", "less-label", false),
 ];
 
 #[derive(Clone)]
@@ -90,7 +90,7 @@ impl Stepper {
         let framework = row.framework()?;
         framework.SetHorizontalAlignment(HorizontalAlignment::Right)?;
         let is_in_field = !style.is_empty();
-        let make = |(sign, name, is_up): (&str, &str, bool)| {
+        let make = |(sign, _, is_up): (&str, &str, bool)| {
             let button = RepeatButton::new()?;
             button.SetDelay(FIRST)?;
             button.SetInterval(NEXT)?;
@@ -109,7 +109,6 @@ impl Stepper {
             button
                 .cast::<IContentControl>()?
                 .SetContent(&button::symbol(sign, SIGN)?)?;
-            AutomationProperties::SetName(&element, name)?;
             row.children()?.Append(&element)?;
             let now = now.clone();
             let click = button
@@ -158,11 +157,10 @@ impl Kind for Stepper {
         }
     }
 
-    fn set(&self, props: Props, env: &Env) -> Result<()> {
-        if let Some(names) = env.arrows.get() {
-            for (button, name) in self.buttons.iter().zip(names) {
-                AutomationProperties::SetName(&button.element()?, name)?;
-            }
+    fn set(&self, props: Props, _env: &Env) -> Result<()> {
+        for (button, (_, name, _)) in self.buttons.iter().zip(PARTS) {
+            let name = props.get(name).unwrap_or_default();
+            AutomationProperties::SetName(&button.element()?, name)?;
         }
         let text = props.get("text");
         self.has_field.set(Some(text.is_some()));

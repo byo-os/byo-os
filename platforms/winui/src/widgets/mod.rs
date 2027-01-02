@@ -13,7 +13,6 @@ mod source_item;
 mod stepper;
 mod text_frame;
 
-use std::cell::OnceCell;
 use std::rc::Rc;
 
 use byo_compositor::engine::{Input, NodeId, Widget};
@@ -75,8 +74,6 @@ pub struct Env {
     pub accent: [u8; 3],
     /// Whether lines begin at the right in the language of the app
     pub is_rtl: bool,
-    /// What screen readers call the arrows of a `stepper`, once Windows has said it
-    pub arrows: Rc<OnceCell<[String; 2]>>,
 }
 
 /// Where our layout has space in a widget for what it shows: `x y width height`. None if the app has something there.

@@ -109,16 +109,16 @@ msgstr "Choisir un dossier"
 msgid "Choose"
 msgstr "Choisir"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "« {name} » existe déjà. Le remplacer ?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "{count} sélectionné"
 msgstr[1] "{count} sélectionnés"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "« {name} » existe déjà. Le remplacer ?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

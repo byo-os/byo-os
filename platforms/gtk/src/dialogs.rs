@@ -538,9 +538,13 @@ impl Files {
     /// Whether to replace what is there. If not, someone can choose another name.
     fn ask(self: &Rc<Self>, path: &Path) {
         let name = path.file_name().unwrap_or_default().to_string_lossy();
-        let text = format!("“{name}” already exists. Replacing it will overwrite what is in it.");
-        let question = adw::AlertDialog::new(Some("Replace File?"), Some(&text));
-        question.add_responses(&[("cancel", "Cancel"), ("replace", "Replace")]);
+        let props = Props(&self.props);
+        let text = props.text("replace-text").replace("{name}", &name);
+        let question = adw::AlertDialog::new(Some(&text), None);
+        question.add_responses(&[
+            ("cancel", &plain(props.text("cancel"))),
+            ("replace", &plain(props.text("replace"))),
+        ]);
         question.set_response_appearance("replace", adw::ResponseAppearance::Destructive);
         question.set_default_response(Some("cancel"));
         question.set_close_response("cancel");

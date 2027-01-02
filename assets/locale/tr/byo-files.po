@@ -109,16 +109,16 @@ msgstr "Klasör Seçin"
 msgid "Choose"
 msgstr "Seç"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "“{name}” zaten var. Değiştirilsin mi?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "{count} seçili"
 msgstr[1] "{count} seçili"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "“{name}” zaten var. Değiştirilsin mi?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

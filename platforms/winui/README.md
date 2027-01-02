@@ -38,7 +38,6 @@ It needs the Windows App Runtime 2, which isn't a part of Windows. If it is miss
 - **Screen readers** know controls, menus and dialogs from WinUI. The grid around the content is a class of ours, whose automation peer has all that is in the window, in the order in which it is drawn: our own peers for what we draw,
   and between them those of the controls. What something is, is called and can do is in `access/what.rs` of the host for Win32, for both. XAML gives the focus to the content or the hidden field, so both have `EventsSource` set to that peer, which knows
   what really has it. The ID of an element is that of its object, such as `save`. Changes are only said at the end of a step, and only if someone listens.
-- **Arrows of a stepper** are called what those of a `NumberBox` are, in the language of Windows. One that nobody sees is asked for that once.
 - **Pictures for tests**: with `BYO_HOST_SHOT=<path.png>`, there is one of the first window once nothing has changed for a moment, also with the title bar. `BYO_HOST_SHOT_EXIT=1` ends the host after that.
 - New windows are never larger than the free part of their screen, and don't stick out of it.
 

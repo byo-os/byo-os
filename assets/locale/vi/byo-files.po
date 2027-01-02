@@ -106,15 +106,15 @@ msgstr "Chọn một thư mục"
 msgid "Choose"
 msgstr "Chọn"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "“{name}” đã tồn tại. Thay thế?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "Đã chọn {count}"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "“{name}” đã tồn tại. Thay thế?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

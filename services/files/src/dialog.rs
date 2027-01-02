@@ -147,6 +147,14 @@ impl Dialog {
         all.extend(folder.map(|f| val("folder", f.to_string_lossy())));
         if self.mode == Mode::Save {
             all.push(val("name", &*self.name));
+            // Not all platforms ask that themselves in the same way.
+            let name = "{name}";
+            all.push(val(
+                "replace-text",
+                tr!("“{name}” already exists. Replace it?", name),
+            ));
+            all.push(val("replace", tr!("Replace")));
+            all.push(val("cancel", tr!("Cancel")));
         } else {
             flag_if(&mut all, "multiple", has(props, "multiple"));
             flag_if(&mut all, "photos", has(props, "photos"));

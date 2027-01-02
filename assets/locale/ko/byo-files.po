@@ -106,15 +106,15 @@ msgstr "폴더 선택"
 msgid "Choose"
 msgstr "선택"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "‘{name}’ 항목이 이미 있습니다. 바꾸겠습니까?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "{count}개 선택됨"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "‘{name}’ 항목이 이미 있습니다. 바꾸겠습니까?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

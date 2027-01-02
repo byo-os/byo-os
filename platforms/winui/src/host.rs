@@ -138,7 +138,6 @@ impl Host {
             is_dark: false,
             is_rtl: false,
             accent: surroundings::accent(&settings, false),
-            arrows: Rc::default(),
         };
         let bench = Rc::new(Bench::new()?);
         let wake = waker.clone();
@@ -348,7 +347,6 @@ impl Host {
                 }
                 Happened::CanMeasure => {
                     eprintln!("controls can be measured");
-                    self.name_arrows();
                     self.inputs.borrow_mut().push(Input::Restyle);
                 }
                 Happened::Recolored => {
@@ -367,20 +365,6 @@ impl Host {
                     self.lose();
                 }
             }
-        }
-    }
-
-    /// Controls that are there already hear it with their next props, which are the same.
-    fn name_arrows(&self) {
-        let Some(names) = self.bench.arrows() else {
-            return;
-        };
-        let _ = self.env.borrow().arrows.set(names);
-        let windows = self.windows.borrow();
-        let mut fresh = self.fresh.borrow_mut();
-        fresh.windows.extend(windows.keys());
-        for window in windows.values() {
-            fresh.natives.extend(window.view.natives());
         }
     }
 

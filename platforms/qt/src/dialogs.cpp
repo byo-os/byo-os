@@ -498,9 +498,10 @@ void Dialogs::askReplace(NodeId id, const QString &path, const QString &filter)
     box->setWindowTitle(window ? window->windowTitle() : shown.says.props.value(QStringLiteral("title")));
     box->setIcon(QMessageBox::Warning);
     box->setTextFormat(Qt::PlainText);
-    box->setText(QStringLiteral("“%1” already exists. Replace it?").arg(file.fileName()));
-    const QPushButton *replace = box->addButton(QStringLiteral("Replace"), QMessageBox::DestructiveRole);
-    QPushButton *cancel = box->addButton(QStringLiteral("Cancel"), QMessageBox::RejectRole);
+    const Props &says = shown.says.props;
+    box->setText(says.value(QStringLiteral("replace-text")).replace(QLatin1String("{name}"), file.fileName()));
+    const QPushButton *replace = box->addButton(says.value(QStringLiteral("replace")), QMessageBox::DestructiveRole);
+    QPushButton *cancel = box->addButton(says.value(QStringLiteral("cancel")), QMessageBox::RejectRole);
     box->setDefaultButton(cancel);
     box->setEscapeButton(cancel);
     connect(box, &QDialog::finished, this, [this, id, box, replace, path, filter] {

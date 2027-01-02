@@ -823,6 +823,7 @@ window with a `screen` of its own for. The code is in `alone.rs`.
 | `min-width`, `min-height`, `max-width`, `max-height`, `resizable=false` | as the app says |
 | `parent`, `modal`, `sheet` | the `native-window` that a dialog belongs to, and what it is. One that isn't `modal` is a panel, such as for colors, which platforms can show above the others, with a smaller title bar |
 | `minimizable=false` | for dialogs, and those whose `buttons` don't have it |
+| `close-label` | what the button for closing is called, if the platform has no word for it itself |
 | `decorations` | `overlay` if the buttons of the system are on top of the content, or `none` |
 
 - `!resize width= height= state=` becomes `!configure`. The `state` is `normal`, `maximized`, `fullscreen` or `minimized`. The first three are the `mode`, which only changes once the

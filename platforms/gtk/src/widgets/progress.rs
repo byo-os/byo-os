@@ -72,6 +72,10 @@ impl Kind for Progress {
             self.bar
                 .update_property(&[gtk::accessible::Property::Label(label)]);
         }
+        self.bar
+            .update_property(&[gtk::accessible::Property::Description(
+                props.text("state-label"),
+            )]);
         let value = props.number("value");
         let state = props.text("state");
         self.pulse(value.is_none() && state.is_empty());

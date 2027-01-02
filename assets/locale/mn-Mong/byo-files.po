@@ -109,16 +109,16 @@ msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
 msgid "Choose"
 msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "《{name}》 ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠣᠯᠢᠬᠤ ᠤᠤ?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "{count} ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
 msgstr[1] "{count} ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "《{name}》 ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠣᠯᠢᠬᠤ ᠤᠤ?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

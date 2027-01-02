@@ -11,6 +11,7 @@ use crate::screens::Display;
 use crate::window::{length, window_skin};
 use byo_kit::native::Native;
 use byo_kit::out::{flag as is_set, val};
+use byo_kit::tr;
 
 /// The type of the objects, and the end of their IDs
 const KIND: &str = "native-window";
@@ -599,6 +600,7 @@ impl Daemon {
         let mut all: Vec<_> = self.windows.keys().filter(inside).cloned().collect();
         all.sort();
         props.push(val("for", all.join(" ")));
+        props.push(val("close-label", tr!("Close")));
         props
     }
 

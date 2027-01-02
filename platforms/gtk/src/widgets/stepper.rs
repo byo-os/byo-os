@@ -80,12 +80,8 @@ impl Stepper {
             press: Cell::new(0),
             was_held: Cell::new(false),
         });
-        for (button, way, name) in [
-            (&state.less, -1.0, "Decrease"),
-            (&state.more, 1.0, "Increase"),
-        ] {
+        for (button, way) in [(&state.less, -1.0), (&state.more, 1.0)] {
             button.set_valign(gtk::Align::Center);
-            button.update_property(&[gtk::accessible::Property::Label(name)]);
             listen(button, way, &state);
         }
         Self { all, text, state }
@@ -156,6 +152,9 @@ impl Kind for Stepper {
             .step
             .set(props.number("step").filter(|s| *s > 0.0).unwrap_or(1.0));
         state.show_limits();
+        for (button, name) in [(&state.less, "less-label"), (&state.more, "more-label")] {
+            button.update_property(&[gtk::accessible::Property::Label(props.text(name))]);
+        }
         let text = props.text("text");
         self.text.set_label(text);
         self.text.set_visible(!text.is_empty());

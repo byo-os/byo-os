@@ -121,6 +121,10 @@ msgstr "اختيار مجلد"
 msgid "Choose"
 msgstr "اختيار"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "يوجد عنصر باسم \"{name}\" بالفعل. هل تريد استبداله؟"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
@@ -131,10 +135,6 @@ msgstr[2] "عنصران محددان"
 msgstr[3] "{count} عناصر محددة"
 msgstr[4] "{count} عنصرًا محددًا"
 msgstr[5] "{count} عنصر محدد"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "يوجد عنصر باسم \"{name}\" بالفعل. هل تريد استبداله؟"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

@@ -13,6 +13,7 @@ function windowFrames(root: HTMLElement, tell: (kind: string, id: string, props:
         outer: HTMLElement;
         bar: HTMLElement;
         title: HTMLElement;
+        button: HTMLElement;
         scrim: HTMLElement;
     }
     const open: Open[] = [];
@@ -31,12 +32,13 @@ function windowFrames(root: HTMLElement, tell: (kind: string, id: string, props:
         const page = main();
         if (page) document.title = words(page.item.props.title) || document.title;
         open.forEach((window, i) => {
-            const { item, outer, bar, title, scrim } = window;
+            const { item, outer, bar, title, button, scrim } = window;
             const { props } = item, isPage = window === page, isModal = !isPage && flag(props.modal);
             outer.className = isPage ? "byo-page" : "byo-dialog";
             outer.toggleAttribute("open", true);
             bar.hidden = isPage || props.decorations === "none";
             title.textContent = words(props.title);
+            button.setAttribute("aria-label", words(props["close-label"]));
             // Programs also have what belongs in front of all windows, such as menus. That has a much higher `order`.
             outer.style.zIndex = isPage ? "" : String(1001 + 2 * i);
             scrim.style.zIndex = String(1000 + 2 * i);
@@ -80,12 +82,11 @@ function windowFrames(root: HTMLElement, tell: (kind: string, id: string, props:
             const scrim = document.createElement("div");
             scrim.className = "byo-scrim";
             button.type = "button";
-            button.setAttribute("aria-label", "Close");
             button.textContent = "×";
             button.addEventListener("click", () => tell("close", item.id, {}));
             bar.append(title, button);
             outer.append(bar, item.el);
-            const own: Open = { item, outer, bar, title, scrim };
+            const own: Open = { item, outer, bar, title, button, scrim };
             open.push(own);
             queueMicrotask(() => {
                 if (open.includes(own) && document.hasFocus()) focus(item);

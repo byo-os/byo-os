@@ -109,16 +109,16 @@ msgstr "Kies een map"
 msgid "Choose"
 msgstr "Kies"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "‘{name}’ bestaat al. Vervangen?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "{count} geselecteerd"
 msgstr[1] "{count} geselecteerd"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "‘{name}’ bestaat al. Vervangen?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

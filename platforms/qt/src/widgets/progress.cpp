@@ -32,7 +32,12 @@ public:
         state.busy = !hasValue();
         return state;
     }
-    QString spokenValue() const override { return text("detail"); }
+    QString spokenValue() const override
+    {
+        QStringList all{text("state-label"), text("detail")};
+        all.removeAll(QString());
+        return all.join(QLatin1String(", "));
+    }
     bool hasValue() const override { return number("value").has_value(); }
     double value() const override { return std::clamp(number("value").value_or(0), 0.0, 1.0); }
     double maximum() const override { return 1; }

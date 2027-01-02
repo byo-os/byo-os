@@ -112,6 +112,10 @@ msgstr "בחירת תיקייה"
 msgid "Choose"
 msgstr "בחירה"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "״{name}״ כבר קיים. להחליף אותו?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
@@ -119,10 +123,6 @@ msgid_plural "{count} selected"
 msgstr[0] "פריט אחד נבחר"
 msgstr[1] "שני פריטים נבחרו"
 msgstr[2] "{count} נבחרו"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "״{name}״ כבר קיים. להחליף אותו?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

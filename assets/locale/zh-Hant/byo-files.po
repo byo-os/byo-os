@@ -106,15 +106,15 @@ msgstr "選擇資料夾"
 msgid "Choose"
 msgstr "選擇"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "「{name}」已存在。要取代嗎？"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "已選取 {count} 個"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "「{name}」已存在。要取代嗎？"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

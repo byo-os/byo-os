@@ -109,16 +109,16 @@ msgstr "Хавтас сонгох"
 msgid "Choose"
 msgstr "Сонгох"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "“{name}” аль хэдийн байна. Орлуулах уу?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "{count} сонгосон"
 msgstr[1] "{count} сонгосон"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "“{name}” аль хэдийн байна. Орлуулах уу?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

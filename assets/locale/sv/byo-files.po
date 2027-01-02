@@ -109,16 +109,16 @@ msgstr "Välj en mapp"
 msgid "Choose"
 msgstr "Välj"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "”{name}” finns redan. Vill du ersätta objektet?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "{count} markerat"
 msgstr[1] "{count} markerade"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "”{name}” finns redan. Vill du ersätta objektet?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

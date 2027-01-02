@@ -109,16 +109,16 @@ msgstr "फ़ोल्डर चुनें"
 msgid "Choose"
 msgstr "चुनें"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "“{name}” पहले से मौजूद है। इसे बदलें?"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "{count} चुना गया"
 msgstr[1] "{count} चुने गए"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "“{name}” पहले से मौजूद है। इसे बदलें?"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"

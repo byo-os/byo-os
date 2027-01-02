@@ -106,15 +106,15 @@ msgstr "เลือกโฟลเดอร์"
 msgid "Choose"
 msgstr "เลือก"
 
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "มี “{name}” อยู่แล้ว ต้องการแทนที่หรือไม่"
+
 #. Files and folders
 #: services/files/src/dialog.rs
 msgid "{count} selected"
 msgid_plural "{count} selected"
 msgstr[0] "เลือกอยู่ {count} รายการ"
-
-#: services/files/src/dialog.rs
-msgid "“{name}” already exists. Replace it?"
-msgstr "มี “{name}” อยู่แล้ว ต้องการแทนที่หรือไม่"
 
 #: services/files/src/dialog.rs
 msgid "Folder name"
