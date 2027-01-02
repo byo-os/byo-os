@@ -76,8 +76,8 @@ msgid "Keep your passwords in one place"
 msgstr "將密碼集中保管"
 
 #: apps/keyring/src/draw.rs
-msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
-msgstr "你的密碼會保留在這部電腦上只有你可以解鎖的加密檔案中。其他支援 KeePass 檔案的 App 也可以使用。"
+msgid "Your passwords are kept in an encrypted file that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "你的密碼會保留在只有你可以解鎖的加密檔案中。其他支援 KeePass 檔案的 App 也可以使用。"
 
 #: apps/keyring/src/draw.rs
 msgid "Create Vault"

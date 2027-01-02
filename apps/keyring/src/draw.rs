@@ -381,8 +381,8 @@ fn empty(keyring: &Keyring) -> Vec<Part> {
         None => Empty::new(tr!("Keep your passwords in one place"))
             .icon(key)
             .note(tr!(
-                "Your passwords are kept in an encrypted file on this computer that only you can \
-                 unlock. Other apps that support KeePass files can use it, too."
+                "Your passwords are kept in an encrypted file that only you can unlock. \
+                 Other apps that support KeePass files can use it, too."
             ))
             .button("do-vault", tr!("Create Vault"), "primary")
             .button("do-add", tr!("Open Existing File…"), ""),

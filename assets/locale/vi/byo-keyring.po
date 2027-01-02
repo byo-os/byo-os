@@ -76,8 +76,8 @@ msgid "Keep your passwords in one place"
 msgstr "Giữ mật khẩu của bạn ở một nơi"
 
 #: apps/keyring/src/draw.rs
-msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
-msgstr "Mật khẩu của bạn được lưu trong một tệp được mã hóa trên máy tính này mà chỉ bạn mới có thể mở khóa. Các ứng dụng khác hỗ trợ tệp KeePass cũng có thể dùng tệp này."
+msgid "Your passwords are kept in an encrypted file that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "Mật khẩu của bạn được lưu trong một tệp được mã hóa mà chỉ bạn mới có thể mở khóa. Các ứng dụng khác hỗ trợ tệp KeePass cũng có thể dùng tệp này."
 
 #: apps/keyring/src/draw.rs
 msgid "Create Vault"
