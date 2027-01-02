@@ -12,11 +12,22 @@ import SwiftUI
 struct SpinnerWidget: View {
   let widget: Widget
 
+  /// How large the platform draws it. SwiftUI doesn't hear about it if a view has another size from now on.
+  private var side: CGFloat {
+    let size: String = widget.text("size")
+    let isLarge: Bool = size == "lg" || size == "xl"
+    #if os(macOS)
+      return isLarge ? 32 : size == "sm" ? 10 : 16
+    #else
+      return isLarge ? 37 : 20
+    #endif
+  }
+
   var body: some View {
     let label: String = widget.text("label")
     HStack(spacing: 8) {
       Wheel(size: widget.text("size"), isPaused: widget.has("paused"))
-        .fixedSize()
+        .frame(width: side, height: side)
         .accessibilityLabel(Text(verbatim: widget.spoken))
       if !label.isEmpty {
         Text(verbatim: label).lineLimit(1).accessibilityHidden(true)
