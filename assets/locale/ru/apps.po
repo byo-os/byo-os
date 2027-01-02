@@ -17,6 +17,22 @@ msgid "Show details about this computer and its version of BYO/OS"
 msgstr "Сведения об этом компьютере и версии BYO/OS"
 
 #. The name of an app
+#. What kind of app it is
+#: apps/accessibility-inspector/app.toml
+msgid "Accessibility Inspector"
+msgstr "Инспектор универсального доступа"
+
+#. What an app is for
+#: apps/accessibility-inspector/app.toml
+msgid "Find what is missing in an app for people who use a screen reader"
+msgstr "Узнайте, чего не хватает в приложении тем, кто пользуется программой чтения с экрана"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/accessibility-inspector/app.toml
+msgid "accessibility;a11y;screen reader;aria;label;role;inspect;developer;audit"
+msgstr "универсальный доступ;специальные возможности;a11y;чтение с экрана;aria;метка;роль;проверка;разработчик"
+
+#. The name of an app
 #: apps/contacts/app.toml
 msgid "Contacts"
 msgstr "Контакты"

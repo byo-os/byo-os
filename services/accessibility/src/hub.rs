@@ -68,6 +68,11 @@ pub enum Ask {
     Picture(String),
     /// What is in a picture
     Description,
+    /// Where something is that is shown in the inspector: on the page of this view, or on the screen, from there and with this size
+    Inspected(String),
+    InspectedPlace([f64; 2], Option<[f64; 2]>),
+    /// What someone points at for the inspector
+    Inspecting,
     /// Nobody needs to know.
     Nothing,
 }

@@ -50,6 +50,27 @@ impl Document {
         }
     }
 
+    /// How large most of its pages are, which all of them get if they are turned
+    pub fn usual(&self) -> (f64, f64) {
+        let sizes: Vec<_> = (0..self.pages.len()).map(|i| self.size(i)).collect();
+        let times = |size: &(f64, f64)| sizes.iter().filter(|s| *s == size).count();
+        // The first one of those, if there are several
+        let most = sizes.iter().rev().max_by_key(|size| times(size));
+        most.copied().unwrap_or((1.0, 1.0))
+    }
+
+    /// How large a page is within that, without zoom
+    pub fn fitted(&self, index: usize) -> (f64, f64) {
+        let ((width, height), all) = (self.size(index), self.usual());
+        let times = (all.0 / width.max(1.0)).min(all.1 / height.max(1.0));
+        (width * times, height * times)
+    }
+
+    /// Whether its pages are turned, instead of scrolled
+    pub fn is_paged(&self, layout: crate::book::Layout) -> bool {
+        layout != crate::book::Layout::Scroll && self.is_paper && self.pages.len() > 1
+    }
+
     /// How high the space is that nothing covers
     pub fn free(&self, space: (f64, f64)) -> f64 {
         (space.1 - self.top).max(1.0)

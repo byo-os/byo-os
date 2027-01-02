@@ -118,6 +118,26 @@ msgstr "бараан {color}"
 msgid "light {color}"
 msgstr "цайвар {color}"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "текст"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "жагсаалтын зүйл"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "цэсийн зүйл"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "бүлэг"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "цонх"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "Дэлгэц уншигч асаалттай байна."
@@ -158,18 +178,6 @@ msgstr "сонгосон"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "сонгоогүй"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "тайлбаргүй зураг. Тайлбарлуулахын тулд Caps Lock-той хамт V дарна уу."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "тайлбаргүй зураг"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "нэргүй"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -232,6 +240,18 @@ msgstr "Дэлгэц дээрээс хайх"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "Олдсонгүй"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "тайлбаргүй зураг. Тайлбарлуулахын тулд Caps Lock-той хамт V дарна уу."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "тайлбаргүй зураг"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "нэргүй"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

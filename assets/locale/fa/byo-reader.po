@@ -6,6 +6,34 @@ msgstr ""
 "Language: fa\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "اخبار"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "علم"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "فناوری"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "هنر و فرهنگ"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "اوقات فراغت"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "کمیک"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "مقاله‌های جدید به طور منظم از این وبگاه درخواست می‌شوند و وبگاه نشانی IP شما را می‌بیند."
@@ -29,10 +57,6 @@ msgstr "نشانی وبگاه یا خوراکی را وارد کنید."
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "در حال جستجوی خوراک‌ها…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "پیشنهادها"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "متن کوچک‌تر"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "صفحه‌ها"
+msgid "Single Page"
+msgstr "یک صفحه"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "دو صفحه"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "پیمایش پیوسته"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "پرونده نوشته نشد."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "صفحه‌های {page}–{last} از {count} در این بخش · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "صفحهٔ {page} از {count} در این بخش · {share}"
 
@@ -208,6 +241,38 @@ msgstr "هایلایتی نیست"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "برای جستجو، Enter را بزنید."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} درخواست‌های بیش از حد زیادی دریافت کرده است. بعداً دوباره تلاش کنید."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} این کتاب را به‌صورت پروندهٔ EPUB ندارد."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} نتوانست پاسخ دهد (خطای {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "پاسخ {name} بیش از حد طول کشید."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} در دسترس نبود."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "کتاب بیش از حد بزرگ است."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "پاسخ {name} خوانده نشد."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "کتاب روی دیسک ذخیره نشد."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "خوانده‌شده"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "مقاله‌ها"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "ذخیره‌شده"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "کتاب‌ها"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "همهٔ کتاب‌ها"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "در حال خواندن"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "تمام شد"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "کتاب‌های رایگان"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "مقاله‌ای انتخاب نشده است"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "کتابی نیست"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "در حال جستجوی کتاب‌ها…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "کتاب‌های EPUB اضافه کنید، یا آن‌ها را در پوشهٔ کتاب‌ها بگذارید."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "کتابی نیست"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "محافظت‌شده"
 msgid "Can’t Be Read"
 msgstr "قابل خواندن نیست"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "تمام شد"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "کتاب باز نشد"
@@ -433,6 +518,55 @@ msgstr "کتاب‌های دارای محافظت در برابر رونوشت (
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "صفحه‌ای در این پرونده نیست."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "عنوان یا نویسنده"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "وبگاه"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "نتایج"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "کتاب‌های محبوب"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "وبگاه‌های بیشتر"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "در حال بارگیری…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "در {name} جستجو شود؟"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "متن جستجوی «{text}» و نشانی IP شما به {name} ({hosts}) فرستاده می‌شود. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "جستجو"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "از {name} بارگیری شود؟"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "درخواست «{title}» و نشانی IP شما به {name} ({hosts}) فرستاده می‌شود. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "اگر موافقت کنید، این وبگاه جستجوهای بعدی شما و کتاب‌هایی را که بارگیری می‌کنید هم دریافت می‌کند. درخواست‌ها نام این برنامه را در بر دارند. هنگام تایپ چیزی فرستاده نمی‌شود و آنچه می‌خوانید هم فرستاده نمی‌شود. کتاب‌های آنجا در آمریکا در مالکیت عمومی هستند. در کشورهای دیگر ممکن است حق نشر بیشتر طول بکشد."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -555,6 +689,33 @@ msgstr "مقاله‌های آن هم برداشته می‌شوند، از جم
 msgid "Image not loaded"
 msgstr "تصویر بارگذاری نشد"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "کتاب جیبی"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "جلد نرم"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "جلد سخت"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "مانند سامانه"
@@ -562,6 +723,11 @@ msgstr "مانند سامانه"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "سپیا"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "خاکستری"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -586,6 +752,10 @@ msgstr "هر روز"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "دستی"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "جستجوها و کتاب‌هایی را که بارگیری می‌کنید به این وبگاه می‌فرستد"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -624,8 +794,8 @@ msgid "Text direction"
 msgstr "جهت متن"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "«خودکار» متن را همان‌طور که منتشر شده نشان می‌دهد"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "«خودکار» متن‌ها را همان‌طور که منتشر شده‌اند، و ژاپنی و مغولی سنتی را عمودی نشان می‌دهد"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -648,8 +818,16 @@ msgid "Show books as"
 msgstr "نمایش کتاب‌ها به صورت"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "پیمایش پیوسته"
+msgid "Page size"
+msgstr "اندازهٔ صفحه"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "«خودکار» متن را با پنجره هماهنگ می‌کند. با هر اندازهٔ دیگری، صفحه‌ها ثابت می‌مانند و می‌توان آن‌ها را بزرگ یا کوچک کرد"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "ورق زدن"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -672,12 +850,49 @@ msgid "Speak from Here"
 msgstr "خواندن از اینجا"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "قلم سیستم"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "قلم‌های دیگر…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "اندازهٔ صفحه"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "ورق زدن"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "ظاهر متن"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "کتابی را در مطالعه باز کنید"
+
+#~ msgid "Page Curl"
+#~ msgstr "تا شدن صفحه"
+
+#~ msgid "Slide"
+#~ msgstr "لغزش"
+
+#~ msgid "Fade"
+#~ msgstr "رنگ‌پریده"
+
+#~ msgid "Suggestions"
+#~ msgstr "پیشنهادها"
+
+#~ msgid "Pages"
+#~ msgstr "صفحه‌ها"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "«خودکار» متن را همان‌طور که منتشر شده نشان می‌دهد"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "پیمایش پیوسته"
 
 #~ msgid "Note"
 #~ msgstr "یادداشت"

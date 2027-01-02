@@ -21,18 +21,21 @@ pub const SETTINGS: &[&str] = &["settings-domain"];
 
 /// Apps that agents never see or use, whatever someone has allowed: what has passwords, and what says what agents
 /// may do, or has all settings. The firewall has a rule for the same ones.
-const NEVER: [&str; 4] = [
+const NEVER: [&str; 5] = [
     "org.byo.Passwords",
     "org.byo.Agents",
     "org.byo.Rules",
     "org.byo.ConfigEditor",
+    // It shows what is in all other windows.
+    "org.byo.AccessibilityInspector",
 ];
 /// The same for programs that make windows without being an app
-const NEVER_BY: [&str; 11] = [
+const NEVER_BY: [&str; 12] = [
     "app-byo-keyring",
     "app-byo-agents",
     "app-byo-rules",
     "app-byo-config-editor",
+    "app-byo-accessibility-inspector",
     "assistant",
     "passwords",
     "permissions",

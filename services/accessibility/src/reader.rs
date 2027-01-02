@@ -608,23 +608,9 @@ impl Reader {
     // -- Saying it ---------------------------------------------------------------
 
     fn describe(&self, hub: &Hub, say: &mut Say) -> String {
-        let Some(at) = self.at else {
-            return String::new();
-        };
-        let text = say.element(hub, &self.all[at], rotor::position(&self.all, at));
-        let e = &self.all[at];
-        if e.role == Role::Image && e.name.is_empty() {
-            return match Self::can_describe(hub) && hub.get("reader-detail") != "low" {
-                true => tr!(
-                    "image without a description. To have it described, press V with Caps Lock."
-                )
-                .to_owned(),
-                false => tr!("image without a description").to_owned(),
-            };
-        }
-        match text.is_empty() {
-            true => tr!("unnamed").to_owned(),
-            false => text,
+        match self.at {
+            Some(at) => said(hub, say, &self.all, at),
+            None => String::new(),
         }
     }
 
@@ -1144,6 +1130,25 @@ impl Reader {
         self.all = hub.elements(&top);
         let at = self.all.iter().position(is_it);
         self.go(hub, say, at);
+    }
+}
+
+/// What is said about one of these things
+pub fn said(hub: &Hub, say: &mut Say, all: &[Element], at: usize) -> String {
+    let text = say.element(hub, &all[at], rotor::position(all, at));
+    let e = &all[at];
+    if e.role == Role::Image && e.name.is_empty() {
+        return match Reader::can_describe(hub) && hub.get("reader-detail") != "low" {
+            true => {
+                tr!("image without a description. To have it described, press V with Caps Lock.")
+                    .to_owned()
+            }
+            false => tr!("image without a description").to_owned(),
+        };
+    }
+    match text.is_empty() {
+        true => tr!("unnamed").to_owned(),
+        false => text,
     }
 }
 

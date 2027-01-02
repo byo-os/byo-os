@@ -2136,6 +2136,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "책이 있는 폴더입니다. 비어 있으면 문서 폴더의 Books입니다."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "책 페이지의 크기입니다. “auto”이면 페이지가 윈도우만큼 큽니다."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "크기가 고정된 페이지의 확대/축소: “fit” 또는 1.5와 같은 숫자입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "페이지를 넘기는 방식입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "이 웹사이트에서 책을 검색하는 데 동의했는지 여부입니다."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "형식에 적용되는 지역입니다(예: ‘und_PT’ 또는 ‘de_DE’). ‘auto’이면 시스템 언어를 따릅니다."
 
@@ -2534,6 +2550,10 @@ msgstr "사이드바에 페이지 축소판을 표시합니다."
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "투명한 이미지 뒤에 격자를 표시합니다."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "문서를 스크롤할지, 한 페이지 또는 두 페이지씩 넘길지 여부입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

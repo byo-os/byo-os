@@ -118,6 +118,26 @@ msgstr "{color}เข้ม"
 msgid "light {color}"
 msgstr "{color}อ่อน"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "ข้อความ"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "รายการในลิสต์"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "รายการเมนู"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "กลุ่ม"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "หน้าต่าง"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "โปรแกรมอ่านหน้าจอเปิดอยู่"
@@ -158,18 +178,6 @@ msgstr "เลือกอยู่"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "ไม่ได้เลือก"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "รูปภาพที่ไม่มีคำอธิบาย หากต้องการฟังคำอธิบาย ให้กด V พร้อม Caps Lock"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "รูปภาพที่ไม่มีคำอธิบาย"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "ไม่มีชื่อ"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -231,6 +239,18 @@ msgstr "ค้นหาบนหน้าจอ"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "ไม่พบ"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "รูปภาพที่ไม่มีคำอธิบาย หากต้องการฟังคำอธิบาย ให้กด V พร้อม Caps Lock"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "รูปภาพที่ไม่มีคำอธิบาย"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "ไม่มีชื่อ"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

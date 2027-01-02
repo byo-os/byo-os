@@ -44,6 +44,9 @@ A `Group` puts a picture from `Surfaces` into another one, with opacity, round c
 what was drawn so far, blurred, for the glass that comes after it. Only what the panes show of it is blurred, and if any of that
 changes, all of it is drawn again (`behind.rs`).
 
+A `Curl` bends one like a page that is turned (`curl.rs`). Only the sides of it that one sees are read, so it costs about as much as one that
+is scaled.
+
 ## What is kept
 
 Soft shadows and the edges of bubbles take far longer to calculate than anything else, and are mostly the same. Once one is there for the

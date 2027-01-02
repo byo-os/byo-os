@@ -23,6 +23,10 @@ pub struct PositionedGlyph {
     pub line_index: u32,
     /// BYO/OS: which one of the font it is, for those who draw it themselves
     pub glyph: u16,
+    /// BYO/OS: it lies on its side, as its line is vertical
+    pub is_turned: bool,
+    /// BYO/OS: how far after its place it really begins, as it is put at a whole pixel
+    pub rest: Vec2,
     /// BYO/OS: the index in `TextLayoutInfo::fonts`
     pub font_index: u32,
 }

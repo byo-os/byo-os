@@ -1006,7 +1006,7 @@ the letters where the language has them, never with `to_lowercase`.
 `menus::draw` makes the menus of an app from a table, and `menus::pressed` says
 which item a shortcut belongs to. `copied` has text that was copied, `consent` asks before something is sent to a server for the first time, and
 `Page::resize` answers `!configure`. A sheet is a `page::Sheet`: a title, what scrolls and buttons, as high as what is in it, so never guess heights. `text_tools` has the menu items for Look Up, Writing Tools and speech, `spelling`
-checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, `floating` is for small panels next to something, and `grips` has the grips, bar and magnifying glass for selecting text with fingers. `help` has the button that opens a page of help, at the end of a page or in a sheet (`Actions::help`). `motion` and `slide` have the springs and distances for whatever fingers swipe.
+checks words, `linked` reads `linked-device` and `remote-computer` (their order, symbols, why one is away and what it offers), `titles::item` is the title of a toolbar with the icon of its file, `floating` is for small panels next to something, and `grips` has the grips, bar and magnifying glass for selecting text with fingers. `help` has the button that opens a page of help, at the end of a page or in a sheet (`Actions::help`). `turning` turns pages like those of a book, and `desk` zooms and moves them. `motion` and `slide` have the springs and distances for whatever fingers swipe.
 
 Text from other programs, files and devices goes through `plain::line` (names and so on), `plain::lines` or `plain::marked` before people see it. `task::Task` is a
 `task` object, which comes once something has taken a while, and only sends what has changed. `pace::Pace` says how fast one of others is, and how long it still takes. `folders::runtime` is a private folder for sockets, and
@@ -1111,7 +1111,7 @@ They are off until someone chooses a provider, and nothing is sent to others bef
 `byo-accessibility` has the screen reader, zoom, color filters, Sticky Keys, Voice Control, Switch Control, Dwell Control, a pointer that follows the head, Live Captions, focus mode and so on. What only
 the compositor can do are objects such as `zoom`, `color-filter`, `key-filter`, `key-grab` and `touch-grab`. What can be computed without devices is in `libs/access` (`byo-access`).
 Whatever can be pressed and isn't a control needs a `role`, and an `aria-label` if it has no text. What is chosen in a list that has the focus as a whole says `aria-selected` or `aria-current`, and
-news say `role=alert`. What shows pictures of its own leaves out those of `byo_kit::phobias`. See [`services/accessibility/ACCESSIBILITY.md`](services/accessibility/ACCESSIBILITY.md) and
+news say `role=alert`. `byo-accessibility-inspector` shows what is missing in a window. What shows pictures of its own leaves out those of `byo_kit::phobias`. See [`services/accessibility/ACCESSIBILITY.md`](services/accessibility/ACCESSIBILITY.md) and
 [`system/compositor/ACCESSIBILITY.md`](system/compositor/ACCESSIBILITY.md).
 
 ### Small language models

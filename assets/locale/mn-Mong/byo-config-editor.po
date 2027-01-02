@@ -2142,6 +2142,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠣᠮ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠃ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠣᠯ 《ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ》 ᠬᠠᠪᠴᠢᠭᠤᠷ ᠳᠣᠲᠣᠷᠠᠬᠢ 《ᠨᠣᠮ》᠃"
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "ᠹᠣᠷᠮᠠᠲ᠋᠎ᠤᠨ ᠳᠠᠭᠠᠬᠤ ᠭᠠᠵᠠᠷ ᠣᠷᠣᠨ᠂ ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ 《und_PT》 ᠡᠰᠡᠪᠡᠯ 《de_DE》᠃ 《auto》 ᠪᠣᠯ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠬᠡᠯᠡ᠎ᠶᠢ ᠳᠠᠭᠠᠨ᠎ᠠ᠃"
 
@@ -2542,6 +2558,10 @@ msgid "Show a grid behind transparent images."
 msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠠᠷᠤ᠎ᠳᠤ ᠲᠣᠣᠷ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ᠃"
 
 #: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."
 msgstr "ᠡᠵᠡᠮᠳᠡᠭᠳᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ID᠃"
 
@@ -2665,47 +2685,47 @@ msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠧᠺᠰᠲ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪ
 msgid "The languages to translate text into."
 msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ ᠬᠡᠯᠡ᠃"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Config Editor"
 msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "No app is installed that can open this type of file."
 msgstr "ᠡᠨᠡ ᠲᠥᠷᠦᠯ᠎ᠦᠨ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "A key with this name already exists"
 msgstr "ᠡᠢᠮᠦ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠨᠢᠭᠡᠨᠲᠡ ᠪᠠᠢᠨ᠎ᠠ"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file is too large."
 msgstr "ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be imported"
 msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Apps can’t be opened because byo-apps isn’t running."
 msgstr "byo-apps ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "All files"
 msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Export “{domain}”"
 msgstr "ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ᠄ 《{domain}》"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Import Settings"
 msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The settings couldn’t be exported"
 msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 

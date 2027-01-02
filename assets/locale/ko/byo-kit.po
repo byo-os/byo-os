@@ -666,6 +666,20 @@ msgstr "항목이 사용 중입니다."
 msgid "The Trash is on another volume."
 msgstr "휴지통이 다른 볼륨에 있습니다."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "페이지 말기"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "밀기"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "페이드"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "실행 취소할 항목이 없습니다."

@@ -682,6 +682,15 @@ impl TextPipeline {
                             }
                             let size = atlas_info.rect.size();
 
+                            // BYO/OS: what is lost below
+                            let rest = match is_smooth && !is_vertical {
+                                true => Vec2::new(
+                                    glyph_pos.x - parts.div_euclid(PLACES) as f32,
+                                    glyph_pos.y - glyph_pos.y.round(),
+                                ),
+                                false => Vec2::ZERO,
+                            };
+
                             layout_info.glyphs.push(PositionedGlyph {
                                 position: size / 2.
                                     + if font_smoothing == FontSmoothing::None {
@@ -698,6 +707,8 @@ impl TextPipeline {
                                 section_index,
                                 line_index: line_index as u32,
                                 glyph: glyph_id,
+                                is_turned,
+                                rest,
                                 font_index,
                             });
                         }

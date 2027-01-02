@@ -39,11 +39,23 @@ Most programs for feeds can save their list as an OPML file. Choose *File › Im
 
 ## Read books
 
-Choose *Books* at the side, and *File › Add Books…* to copy EPUB files into the folder for books. You can also put them there yourself. To choose another folder, press ⌘,.
+Choose *All Books* at the side, and *File › Add Books…* to copy EPUB files into the folder for books. You can also put them there yourself. To choose another folder, press ⌘,.
 
 Press the arrow keys or Space to turn pages. On a touchscreen, swipe, or press the left or right edge of the page. Reader remembers where you were.
 
+The list *Reading Now* has the books you have begun, and *Finished* those you have read.
+
 Books with copy protection (DRM) can only be read in the apps of the store they are from.
+
+## Find free books
+
+1. Choose *Free Books* at the side.
+2. Choose *Download* next to one of the popular books. Or choose a website, enter a title or an author, and press Return.
+3. Choose *Open* to read it.
+
+Books are from Project Gutenberg, Wikisource and the Internet Archive. Reader asks you before it sends anything to one of these websites. Books from the Internet Archive were scanned, so their text can have mistakes.
+
+These books are free in the USA. In other countries, copyright can last longer.
 
 ## Mark what matters
 
@@ -56,9 +68,21 @@ Bookmarks and highlights are at the side, below the menu that says *Contents*.
 
 ## Change how text looks
 
-Choose *Text Appearance* in the toolbar to change the size and colors, and whether books have pages or scroll. The font and line spacing are in Settings.
+Choose *Text Appearance* in the toolbar to change the size, colors and font. To choose any font of this computer, choose *Font › Other Fonts…* there. The line spacing is in Settings.
 
-Lines of a book can go from top to bottom, as in many books in Japanese, Chinese and Mongolian. Reader shows them like that if the book says so. To read any book or article in another way, choose *Horizontal* or one of both kinds of *Vertical* in the menu with the size of the text.
+In the same menu of a book, choose *Single Page*, *Two Pages* or *Continuous Scroll*. Two pages are only shown if the window is wide enough. To change what happens when you turn a page, choose *Page Turning*.
+
+To have pages that stay the same, as in a printed book, choose a size in *Page Size*. Pages then get larger or smaller with the window, and the text on them doesn’t move. Pinch with two fingers to zoom, or use these keys:
+
+| Keys | Action |
+|---|---|
+| ⌥⌘= and ⌥⌘- | Zoom in and out |
+| ⌘0 | Actual size |
+| ⌘9 | Zoom to fit |
+
+To fit the text to the window again, choose *Page Size › Automatic*.
+
+Lines of a book can go from top to bottom, as in many books in Japanese, Chinese and Mongolian. Reader shows them like that if the book says so, and also if most of a text is Japanese or traditional Mongolian. To read any book or article in another way, choose *Horizontal* or one of both kinds of *Vertical* in the menu with the size of the text.
 
 To have text read aloud, choose *Speak Text* in the menu Article or Go.
 
@@ -68,4 +92,4 @@ The [widget](help:widgets) Continue Reading has the book that you read last, and
 
 ## What is sent to servers
 
-The websites you follow are asked for new articles regularly while Reader is open, and see your IP address. Nobody else learns what you follow, read or highlight. To check only when you press ⌘R, open the settings, and choose *Manually*.
+The websites you follow are asked for new articles regularly while Reader is open, and see your IP address. Nobody else learns what you follow, read or highlight. Websites with free books only receive your searches and downloads, after you agreed to that. To check only when you press ⌘R, open the settings, and choose *Manually*.

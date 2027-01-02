@@ -6,6 +6,34 @@ msgstr ""
 "Language: id\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "Berita"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "Sains"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "Teknologi"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "Seni dan Budaya"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "Waktu Luang"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "Komik"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "Situs web akan dimintai artikel baru secara berkala, dan melihat alamat IP Anda."
@@ -29,10 +57,6 @@ msgstr "Masukkan alamat situs web atau umpan."
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "Mencari umpan…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "Saran"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "Teks Lebih Kecil"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "Halaman"
+msgid "Single Page"
+msgstr "Satu Halaman"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "Dua Halaman"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "Gulir Terus-Menerus"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "File tidak dapat ditulis."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "Halaman {page}–{last} dari {count} di bagian ini · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "Halaman {page} dari {count} di bagian ini · {share}"
 
@@ -208,6 +241,38 @@ msgstr "Tidak Ada Sorotan"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "Tekan Enter untuk mencari."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} menerima terlalu banyak permintaan. Coba lagi nanti."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} tidak memiliki buku ini sebagai file EPUB."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} tidak dapat menjawab (kesalahan {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} terlalu lama menjawab."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} tidak dapat dihubungi."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "Buku terlalu besar."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "Jawaban dari {name} tidak dapat dibaca."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "Buku tidak dapat disimpan ke disk."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "Dibaca"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "Artikel"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "Disimpan"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "Buku"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "Semua Buku"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "Sedang Dibaca"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "Selesai"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "Buku Gratis"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "Tidak Ada Artikel yang Dipilih"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "Tidak Ada Buku"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "Mencari buku…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "Tambahkan buku EPUB, atau masukkan ke folder buku."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "Tidak Ada Buku"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "Dilindungi"
 msgid "Can’t Be Read"
 msgstr "Tidak Dapat Dibaca"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "Selesai"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "Buku tidak dapat dibuka"
@@ -433,6 +518,55 @@ msgstr "Buku dengan perlindungan salinan (DRM) hanya dapat dibaca di aplikasi da
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "Tidak ada halaman dalam file ini."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "Judul atau penulis"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "Situs web"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "Hasil"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "Buku Populer"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "Situs Web Lainnya"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "Mengunduh…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "Cari di {name}?"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "Teks pencarian Anda “{text}” dan alamat IP Anda dikirim ke {name} ({hosts}). Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Cari"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "Unduh dari {name}?"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "Permintaan untuk “{title}” dan alamat IP Anda dikirim ke {name} ({hosts}). Tidak ada yang dikirim sebelum Anda setuju."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "Jika Anda setuju, situs web ini juga menerima pencarian Anda selanjutnya dan buku yang Anda unduh. Permintaan menyertakan nama aplikasi ini. Tidak ada yang dikirim saat Anda mengetik, dan apa yang Anda baca tidak dikirim. Buku di sana bebas hak cipta di AS. Di negara lain, hak cipta dapat berlaku lebih lama."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -553,6 +687,33 @@ msgstr "Artikelnya juga dihapus, termasuk yang Anda simpan."
 msgid "Image not loaded"
 msgstr "Gambar tidak dimuat"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "Buku Saku"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "Sampul Lunak"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "Sampul Keras"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "Sama dengan Sistem"
@@ -560,6 +721,11 @@ msgstr "Sama dengan Sistem"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "Sepia"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "Abu-abu"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -584,6 +750,10 @@ msgstr "Setiap hari"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "Secara manual"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "Mengirim pencarian Anda dan buku yang Anda unduh ke situs web ini"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -622,8 +792,8 @@ msgid "Text direction"
 msgstr "Arah teks"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "Otomatis menampilkan teks sebagaimana diterbitkan"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "“Otomatis” menampilkan teks seperti saat diterbitkan, serta teks Jepang dan Mongolia tradisional secara vertikal"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -646,8 +816,16 @@ msgid "Show books as"
 msgstr "Tampilkan buku sebagai"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "Gulir terus-menerus"
+msgid "Page size"
+msgstr "Ukuran halaman"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "“Otomatis” menyesuaikan teks dengan jendela. Dengan ukuran lain, halaman tetap sama dan dapat diperbesar"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "Pergantian halaman"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -670,12 +848,49 @@ msgid "Speak from Here"
 msgstr "Bacakan dari Sini"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "Font Sistem"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "Font Lainnya…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "Ukuran Halaman"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "Pergantian Halaman"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Penampilan Teks"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Buka buku di Pembaca"
+
+#~ msgid "Page Curl"
+#~ msgstr "Lipatan Halaman"
+
+#~ msgid "Slide"
+#~ msgstr "Geser"
+
+#~ msgid "Fade"
+#~ msgstr "Pudar"
+
+#~ msgid "Suggestions"
+#~ msgstr "Saran"
+
+#~ msgid "Pages"
+#~ msgstr "Halaman"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "Otomatis menampilkan teks sebagaimana diterbitkan"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "Gulir terus-menerus"
 
 #~ msgid "Note"
 #~ msgstr "Catatan"

@@ -690,6 +690,20 @@ msgstr "Объект используется."
 msgid "The Trash is on another volume."
 msgstr "Корзина находится на другом томе."
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "Загибание страницы"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "Сдвиг"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "Выцветание"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "Нет действий для отмены."

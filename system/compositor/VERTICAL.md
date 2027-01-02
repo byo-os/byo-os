@@ -170,12 +170,14 @@ So what we want to hear from people who read it, most of all:
 ## Books and documents
 
 `byo-reader` shows books as they are written: with `writing-mode`, or `-epub-writing-mode` and `-webkit-writing-mode` of older ones, for a page or what is around all of it. Pages then go to the left. People can
-read any book or article in any direction, whatever the interface is: a horizontal one in an interface that goes down, a vertical one in any other, and both kinds of vertical. Ruby is in brackets after the word, as in browsers that don't know it. See [`READER.md`](../../apps/reader/READER.md).
+read any book or article in any direction, whatever the interface is: a horizontal one in an interface that goes down, a vertical one in any other, and both kinds of vertical. If a book says nothing, or it is an article, it is vertical if most of it is
+Japanese or Mongolian. Ruby is in brackets after the word, as in browsers that don't know it. See [`READER.md`](../../apps/reader/READER.md).
 
 `byo-editor` has the same four choices in *View > Text Direction*, for each document. It is the `class` of its `text-field`, such as `writing-vertical-rl`. Rich text keeps it in its file, for
 vertical text from right to left with what other programs know (`\\stextflow1`).
 
-`byo_kit::mirror::CHOICES` are the values and names of these choices, and `Writing::of_text` says that a text in Mongolian script is vertical if nobody has chosen.
+`byo_kit::mirror::CHOICES` are the values and names of these choices, and `Writing::of_text` says that a text in Mongolian script is vertical if nobody has chosen. `Writing::usual_for` is for books and articles: it also says so for
+Japanese, which is as often horizontal elsewhere.
 
 ## What it costs
 

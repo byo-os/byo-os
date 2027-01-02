@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "Hapus Anotasi"
 
 #: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "Gulir Terus-Menerus"
+
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "Satu Halaman"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "Dua Halaman"
+
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "Kisi Transparansi"
 
@@ -156,6 +172,18 @@ msgstr "Ukuran sebenarnya"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "Zoom default"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "Tampilkan dokumen sebagai"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "Pergantian halaman"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "Untuk dokumen yang ditampilkan sebagai satu atau dua halaman"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

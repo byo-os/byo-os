@@ -17,6 +17,22 @@ msgid "Show details about this computer and its version of BYO/OS"
 msgstr "이 컴퓨터와 BYO/OS 버전에 대한 정보 보기"
 
 #. The name of an app
+#. What kind of app it is
+#: apps/accessibility-inspector/app.toml
+msgid "Accessibility Inspector"
+msgstr "접근성 검사기"
+
+#. What an app is for
+#: apps/accessibility-inspector/app.toml
+msgid "Find what is missing in an app for people who use a screen reader"
+msgstr "스크린 리더를 사용하는 사람에게 앱에서 부족한 점을 찾습니다"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/accessibility-inspector/app.toml
+msgid "accessibility;a11y;screen reader;aria;label;role;inspect;developer;audit"
+msgstr "접근성;a11y;스크린 리더;aria;레이블;역할;검사;개발자;점검"
+
+#. The name of an app
 #: apps/contacts/app.toml
 msgid "Contacts"
 msgstr "연락처"

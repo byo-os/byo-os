@@ -2136,6 +2136,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "Thư mục chứa sách của bạn. Nếu để trống, đó là thư mục Sách trong thư mục Tài liệu."
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "Kích cỡ trang trong sách. Với “auto”, các trang lớn bằng cửa sổ."
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "Mức thu phóng cho trang có kích cỡ cố định: “fit” hoặc một số như 1.5."
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "Cách lật trang."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "Bạn đã đồng ý tìm kiếm sách trên trang web này hay chưa."
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "Vùng mà các định dạng tuân theo, chẳng hạn “und_PT” hoặc “de_DE”. “auto” theo ngôn ngữ của hệ thống."
 
@@ -2534,6 +2550,10 @@ msgstr "Hiển thị hình thu nhỏ của trang trong thanh bên."
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "Hiển thị lưới phía sau hình ảnh trong suốt."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "Tài liệu được cuộn hay có một hoặc hai trang để lật."
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."

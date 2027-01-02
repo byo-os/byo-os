@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "מחיקת ההערה"
 
 #: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "גלילה רציפה"
+
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "עמוד יחיד"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "שני עמודים"
+
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "רשת שקיפות"
 
@@ -156,6 +172,18 @@ msgstr "גודל מקורי"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "רמת הגדלה רגילה"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "הצגת מסמכים כ"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "דפדוף"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "עבור מסמכים שמוצגים כעמודים בודדים או כשני עמודים"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

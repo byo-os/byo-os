@@ -927,6 +927,7 @@ mod tests {
                 "app-byo-agents-2",
                 "app-byo-rules",
                 "app-byo-config-editor",
+                "app-byo-accessibility-inspector",
                 "passwords",
                 "permissions",
                 "lock",

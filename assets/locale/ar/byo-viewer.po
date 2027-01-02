@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "حذف التعليق التوضيحي"
 
 #: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "تمرير متواصل"
+
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "صفحة واحدة"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "صفحتان"
+
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "شبكة الشفافية"
 
@@ -156,6 +172,18 @@ msgstr "الحجم الفعلي"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "التكبير الافتراضي"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "عرض المستندات كـ"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "تقليب الصفحات"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "للمستندات المعروضة كصفحات مفردة أو صفحتين"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

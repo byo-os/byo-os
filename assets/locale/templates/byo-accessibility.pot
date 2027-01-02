@@ -116,6 +116,26 @@ msgstr ""
 msgid "light {color}"
 msgstr ""
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr ""
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr ""
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr ""
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr ""
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr ""
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr ""
@@ -155,18 +175,6 @@ msgstr ""
 
 #: services/accessibility/src/reader.rs
 msgid "not selected"
-msgstr ""
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr ""
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr ""
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
 msgstr ""
 
 #: services/accessibility/src/reader.rs
@@ -229,6 +237,18 @@ msgstr ""
 
 #: services/accessibility/src/reader.rs
 msgid "Not found"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr ""
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
 msgstr ""
 
 #: services/accessibility/src/reader.rs

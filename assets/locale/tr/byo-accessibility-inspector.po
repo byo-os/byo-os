@@ -1,0 +1,230 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "Kimliği Kopyala"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "Raporu Kopyala"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "Her Şey"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "Sorunlar"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "Denetimler"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "Başlıklar"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "Görüntüler"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "Ekranda Seç"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "Sonraki Sorun"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "Önceki Sorun"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "Erişilebilirlik Denetçisi"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "Pencereler"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "Göster"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "Bilgi"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "Adsız pencere"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "Erişilebilirlik hizmeti çalışmıyor."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "Pencereler İncelenemiyor"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "İncelemek için başka bir uygulamanın penceresini açın."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "Pencere Yok"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "Ekran okuyucu bu pencerede hiçbir şey bulamıyor."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "Okunacak Bir Şey Yok"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "Sorun Bulunamadı"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "Hiçbir Şey Bulunamadı"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "Her şey otomatik olarak bulunamaz. Uygulamayı ekran okuyucuyla da deneyin."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "Pencerenin içeriği"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "Ekran okuyucunun söylediği"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "İçindeki metin"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "Yanındaki metin"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "Web sitesi veya uygulama"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "Adın kaynağı"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "Rol"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "Değer"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "Durum"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "Uygulamanın ayarladığı"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "Kimlik"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "Sorun bulunamadı"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count} sorun"
+msgstr[1] "{count} sorun"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "Ad yok"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "Yalnızca ne tür bir denetim olduğu duyulur. İçine metin yazın veya “aria-label” ekleyin."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "Açıklaması olmayan görüntü"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "Görüntünün ne gösterdiğini “aria-label” içinde belirtin. Yalnızca süsleme ise “aria-hidden” ekleyin."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "Ad yalnızca bir simge"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "Ekran okuyucunun bu simge için bir sözcüğü yok. Ne yaptığını “aria-label” içinde belirtin."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "Rol yok"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "Tıklamalara veya tuşlara tepki verdiği için ekran okuyucu ne olduğunu tahmin etmek zorunda. Bir “role” ekleyin."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "Bilinmeyen rol"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "Ekran okuyucu bu rolü bilmiyor. ARIA rollerinden birini kullanın."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "Durum yok"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "Açık olup olmadığı duyulmaz. Kapalı olsa bile “aria-checked” ekleyin."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "Değer yok"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "Nasıl ayarlandığı duyulmaz. “aria-valuenow” veya “aria-valuetext” ekleyin."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "Atlanan başlık düzeyi"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "Önceki başlık birden fazla düzey yukarıda, bu yüzden bir şey eksik gibi görünüyor."

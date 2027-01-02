@@ -36,11 +36,12 @@ has one is drawn like a nested layer.
 | `glass`, `glass-tint`, `glass-lines`, `glass-shadow` | `glass`, `glass-60`, `glass-tint-titlebar/45`, `glass-lines-50`, `glass-shadow-[18px]` | a pane of [glass](#glass) |
 | `emerge` | `emerge-0` | how much of it has come out of a slot at its top, bent like paper: 0 to 1 |
 | `emerge-flat` | | with `true`, it isn't bent on the way, and keeps its width |
+| `curl`, `curl-from` | `curl-25` | how far a [page](#pages) has been turned, 0 to 1, and the side that it comes from (`right` or `left`) |
 | `clip-corners` | | with `true`, what is in it is cut off where its round corners are. `overflow-clip` alone only cuts off a rectangle. With `rounded-concentric`, only those corners are round that are in a corner of what is around it. It is drawn on its own as long as it has this, so have it only while something in it moves, if that is enough |
 | `drop-shadow` | | a shadow of what is drawn, whatever its shape: `0 10px 20px rgba(0,0,0,0.5)` |
 | `outline` | | with a `drop-shadow`, lines that follow the same shape |
 
-All but `backdrop-invert`, `emerge-flat` and the last three can have transitions, such as `backdrop-blur 300ms ease-out`, with which what is
+All but `backdrop-invert`, `emerge-flat`, `curl-from` and the last three can have transitions, such as `backdrop-blur 300ms ease-out`, with which what is
 behind gets out of focus. That looks better than something blurred that fades in with `opacity`. "Behind" is what the same drawing has so far. In a view
 with `opacity`, that is only what is in the view, as in CSS. In the window, it
 includes planes.
@@ -87,6 +88,27 @@ It is made to cost little, as every window can have one:
 
 A view in a drawing of its own, such as a window that is just opening, has nothing behind it: there, one sees the tint and the lines only.
 
+### Pages
+
+With `curl`, a view is a page of a book that is turned around the line in its middle, the spine. It is twice as wide as the page: its right half is
+the side that one sees first, and its left half the other side, where that is in the end. Only what is on the page right now is drawn:
+
+```
++view leaf class="absolute inset-0 curl-100" transition="curl 600ms ease-in-out" enter="curl-0" {
+  +view front class="absolute left-1/2 w-1/2 h-full bg-surface" { … }
+  +view back class="absolute left-0 w-1/2 h-full bg-surface" { … }
+}
+```
+
+- With `curl-0`, it is exactly the right half, and with `curl-100` exactly the left one, pixel by pixel. So it can take the place of what was there
+  without anybody noticing.
+- In between, it lies flat up to a line that goes from the lower corner to the spine, and is bent around a cylinder there. It is darker where it is
+  steep, and casts a shadow on what is below, so put the next pages there. The shadow goes a bit beyond the view.
+- With `curl-from=left`, all of that is mirrored, for pages that are turned back, or books that begin at the right.
+- To follow a finger, change `curl` without a transition. The edge of the page is at about `1 - 2 * curl` of its width, from the spine.
+- Other effects of the same view that change its shape, such as `emerge`, don't count. What draws [directly](SOFTWARE.md) only shows one half or the
+  other.
+
 ### Coming and going
 
 `enter` has classes for where a view comes from when it is new, and `exit` for where it goes when it is destroyed. How
@@ -97,7 +119,7 @@ long that takes is up to its `transition`:
   exit="-translate-y-full opacity-0"
 ```
 
-- `emerge-*`, `opacity`, `translate-*`, `scale-*`, `rotate`, `w-*`, `h-*`, `max-w-*`, `max-h-*` and the background color can be in
+- `emerge-*`, `curl-*`, `opacity`, `translate-*`, `scale-*`, `rotate`, `w-*`, `h-*`, `max-w-*`, `max-h-*` and the background color can be in
   them.
 - What was destroyed is only drawn from then on, for 2 seconds at most. It gets no events, and its ID can be used
   for something else at once. It still takes space in the layout, unless it is `absolute`.
@@ -198,7 +220,8 @@ A view whose own `scale` is below that becomes a group for as long as it is.
   screens in 4K. If they want more, all of them get less, in steps.
 - Groups in such a group are drawn with its pixels, and so is what their glass and shadows need. They aren't reduced on
   their own, unless they are much smaller still.
-- This is only so for groups. A view that is just scaled is drawn as it is.
+- This is only so for groups. A view that is just scaled is drawn as it is, with letters that are as sharp as others, see
+  [`TEXT.md`](TEXT.md#larger-and-smaller).
 
 To add an effect, add a field to `Effects`, pass it on in `GroupParams`, and use
 it in `group.wesl`.

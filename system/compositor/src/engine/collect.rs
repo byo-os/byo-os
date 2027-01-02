@@ -375,6 +375,9 @@ struct Walk<'a, 'w, 's> {
 struct Place {
     transform: Affine2,
     size: Vec2,
+    /// What is in its right half isn't shown, or in the left one: nothing bends here, so a page that is turned is either the
+    /// one side or the other.
+    hides_right: Option<bool>,
 }
 
 impl Walk<'_, '_, '_> {
@@ -423,6 +426,7 @@ impl Walk<'_, '_, '_> {
         let place = Place {
             transform: (*transform).into(),
             size: computed.size,
+            hides_right: None,
         };
         let id = object.to_bits();
         let on_top = on_top.filter(|e| self.node(*e, Some((id, &place))).is_some());
@@ -441,9 +445,11 @@ impl Walk<'_, '_, '_> {
             inverse if inverse > 0.0 => 1.0 / inverse,
             _ => 1.0,
         };
+        let effects = self.parts.boxes.get(entity).ok().and_then(|b| b.6);
         let place = Place {
             transform: (*transform).into(),
             size: computed.size,
+            hides_right: effects.and_then(|e| Some((e.curl? >= 0.5) != e.curl_from_left)),
         };
         let (own, middle) = match parent {
             Some((_, parent)) => (
@@ -452,9 +458,12 @@ impl Walk<'_, '_, '_> {
             ),
             None => (Affine2::IDENTITY, place.size / 2.0),
         };
+        let hides_right = parent.and_then(|(_, p)| p.hides_right);
+        if hides_right.is_some_and(|is_right| (own.translation.x > 0.0) == is_right) {
+            return None;
+        }
         let min = own.translation + middle - place.size / 2.0;
         let is_plain = (own.matrix2 - Mat2::IDENTITY).abs_diff_eq(Mat2::ZERO, 1e-4);
-        let effects = self.parts.boxes.get(entity).ok().and_then(|b| b.6);
         let clips = |axis: OverflowAxis| axis != OverflowAxis::Visible;
         let radius = &computed.border_radius;
         let corners = [

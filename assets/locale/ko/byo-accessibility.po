@@ -118,6 +118,26 @@ msgstr "어두운 {color}"
 msgid "light {color}"
 msgstr "밝은 {color}"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "텍스트"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "목록 항목"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "메뉴 항목"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "그룹"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "윈도우"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "스크린 리더가 켜져 있습니다."
@@ -158,18 +178,6 @@ msgstr "선택됨"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "선택 안 됨"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "설명이 없는 이미지. 설명을 들으려면 Caps Lock과 함께 V를 누르십시오."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "설명이 없는 이미지"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "이름 없음"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -231,6 +239,18 @@ msgstr "화면에서 찾기"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "찾을 수 없음"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "설명이 없는 이미지. 설명을 들으려면 Caps Lock과 함께 V를 누르십시오."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "설명이 없는 이미지"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "이름 없음"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

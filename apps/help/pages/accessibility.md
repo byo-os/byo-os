@@ -36,6 +36,8 @@ If an image has no description, press V with Caps Lock, or double-tap with four 
 
 Turn on *Show captions* in [Screen Reader](byo-settings:accessibility) settings to see what is read, and the most important keys, at the bottom of the screen. It also works without a voice.
 
+To see everything that it finds in a window, and what is missing there, open [Accessibility Inspector](help:accessibility-inspector).
+
 ## Use the screen reader with touch
 
 | Gesture | Action |

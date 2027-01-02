@@ -136,6 +136,87 @@ fn documents() {
 }
 
 #[test]
+fn turned_pages() {
+    let mut t = Test::new();
+    t.0.open(vec!["/a.pdf".into()]);
+    t.send("!resize 0 stage1 width=832 height=632");
+    let sizes = "400x600,400x600,400x600,800x600,400x600";
+    t.send(&format!(
+        "!load 0 pic1-1-0 type=application/pdf pages=5 sizes=\"{sizes}\""
+    ));
+    let out = t.send("!activate 0 do1-layout-pages-m");
+    // The next one is made where nobody sees it.
+    let (hidden, seen) = (
+        out.find("@view book1-next {"),
+        out.find("@view book1-sheets"),
+    );
+    assert!(seen < hidden && seen.is_some(), "{out}");
+    assert!(out.contains("-view page1-1-0"), "{out}");
+    assert_eq!(out.matches("+file-preview").count(), 2, "{out}");
+    assert!(
+        out.contains("@menu-item do1-layout-pages-m checked=true"),
+        "{out}"
+    );
+    assert!(out.contains("content=100%"), "{out}");
+
+    let out = t.send("!keydown 0 body1 key=ArrowDown");
+    assert!(
+        out.contains("Page 2 of 5") && out.contains("curl-from=right"),
+        "{out}"
+    );
+    // It was out of the view that is gone before that was, so the picture is still there.
+    let at = |text: &str| out.find(text).unwrap_or_else(|| panic!("{text}: {out}"));
+    assert!(at("+view leaf1-1-0") < at("-view book1-still"), "{out}");
+    assert!(
+        out.contains("+view leaf1-1-2") && !out.contains("-view leaf1-1"),
+        "{out}"
+    );
+    t.0.windows.get_mut(&1).unwrap().book.turner.finish();
+
+    // The pointer turns them as well, and a wide page fits into the others.
+    let drag =
+        |kind: &str, x: u32| format!("!pointer{kind} {x} book1 client-x={x} client-y=9 button=0");
+    t.send(&drag("down", 400));
+    t.send(&drag("move", 380));
+    let out = t.send(&drag("move", 80));
+    assert!(out.contains("curl=0.7500"), "{out}");
+    let out = t.send(&drag("up", 80));
+    assert!(out.contains("Page 3 of 5"), "{out}");
+    assert!(out.contains("width=400.00 height=300.00"), "{out}");
+
+    // Keys move a page that is larger than the window before they turn it.
+    let out = t.send("!press 0 do1-actual !press 0 do1-larger");
+    assert!(out.contains("content=125%"), "{out}");
+    let out = t.send("!keydown 1 body1 key=\" \"");
+    assert!(
+        !out.contains("Page 4") && out.contains("transition="),
+        "{out}"
+    );
+    let out = t.send("!keydown 2 body1 key=\" \"");
+    assert!(out.contains("Page 4 of 5"), "{out}");
+    let pinch = |phase: &str| format!("!pinch 0 hold1 phase={phase} scale=0.5 x=9 y=9");
+    t.send(&pinch("start"));
+    assert!(t.send(&pinch("move")).contains("content=62%"));
+    t.send(&pinch("end"));
+
+    let out = t.send("!activate 1 do1-layout-spread-m");
+    assert!(out.contains("+file-preview pic1-1-4"), "{out}");
+    let out = t.send("!keydown 3 body1 key=End !keydown 4 body1 key=ArrowRight");
+    assert!(!out.contains("curl"), "these are the last ones: {out}");
+    let out = t.send("!keydown 5 body1 key=Home");
+    assert!(
+        out.contains("+view book1-none0") && !out.contains("curl"),
+        "{out}"
+    );
+    t.send("!keydown 6 body1 key=ArrowRight");
+
+    // And back to where they scroll, at the same page
+    let out = t.send("!activate 2 do1-layout-scroll-m");
+    assert!(out.contains("-view book1"), "{out}");
+    assert!(out.contains(".scroll-to stage1"), "{out}");
+}
+
+#[test]
 fn fingers() {
     let mut t = Test::new();
     t.0.open(vec!["/none/a.png".into()]);

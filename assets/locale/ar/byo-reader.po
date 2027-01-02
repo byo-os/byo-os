@@ -6,6 +6,34 @@ msgstr ""
 "Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "الأخبار"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "العلوم"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "التقنية"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "الفن والثقافة"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "الترفيه"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "القصص المصورة"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "سيُسأل موقع الويب عن المقالات الجديدة بانتظام، ويرى عنوان IP الخاص بك."
@@ -29,10 +57,6 @@ msgstr "أدخل عنوان موقع ويب أو تغذية."
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "جارٍ البحث عن تغذيات…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "الاقتراحات"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "نص أصغر"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "الصفحات"
+msgid "Single Page"
+msgstr "صفحة واحدة"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "صفحتان"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "تمرير متواصل"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "تعذرت كتابة الملف."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "الصفحات {page}–{last} من {count} في هذا القسم · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "الصفحة {page} من {count} في هذا القسم · {share}"
 
@@ -208,6 +241,38 @@ msgstr "لا توجد مقاطع مميزة"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "اضغط على مفتاح الإدخال للبحث."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "استلم {name} طلبات كثيرة جدًا. أعد المحاولة لاحقًا."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "لا يوفر {name} هذا الكتاب كملف EPUB."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "تعذر على {name} الرد (الخطأ {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "استغرق {name} وقتًا طويلاً جدًا للرد."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "تعذر الوصول إلى {name}."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "الكتاب كبير جدًا."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "تعذرت قراءة رد {name}."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "تعذر حفظ الكتاب على القرص."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "مقروءة"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "المقالات"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "المحفوظة"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "الكتب"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "كل الكتب"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "قيد القراءة"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "انتهى"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "كتب مجانية"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "لم تُحدد أي مقالة"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "لا توجد كتب"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "جارٍ البحث عن كتب…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "أضف كتب EPUB، أو ضعها في مجلد الكتب."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "لا توجد كتب"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "محمي"
 msgid "Can’t Be Read"
 msgstr "تتعذر قراءته"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "انتهى"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "تعذر فتح الكتاب"
@@ -433,6 +518,55 @@ msgstr "لا يمكن قراءة الكتب المحمية من النسخ (DRM)
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "لا توجد صفحات في هذا الملف."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "العنوان أو المؤلف"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "موقع الويب"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "النتائج"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "كتب رائجة"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "المزيد من مواقع الويب"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "جارٍ التنزيل…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "هل تريد البحث في {name}؟"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "يُرسل نص البحث \"{text}\" وعنوان IP الخاص بك إلى {name} ({hosts}). لا يُرسل أي شيء إلى أن توافق."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "بحث"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "هل تريد التنزيل من {name}؟"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "يُرسل طلب الكتاب \"{title}\" وعنوان IP الخاص بك إلى {name} ({hosts}). لا يُرسل أي شيء إلى أن توافق."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "إذا وافقت، يستلم موقع الويب هذا أيضًا عمليات بحثك اللاحقة والكتب التي تنزّلها. تتضمن الطلبات اسم هذا التطبيق. لا يُرسل أي شيء أثناء الكتابة، ولا يُرسل ما تقرؤه. الكتب هناك متاحة مجانًا ضمن الملكية العامة في الولايات المتحدة. قد تستمر حقوق النشر مدة أطول في بلدان أخرى."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -563,6 +697,33 @@ msgstr "تُزال مقالاتها أيضًا، بما فيها المقالا�
 msgid "Image not loaded"
 msgstr "لم تُحمّل الصورة"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "كتاب جيب"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "غلاف ورقي"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "غلاف مقوّى"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "مثل النظام"
@@ -570,6 +731,11 @@ msgstr "مثل النظام"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "بني داكن"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "رمادي"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -594,6 +760,10 @@ msgstr "كل يوم"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "يدويًا"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "يرسل عمليات بحثك والكتب التي تنزّلها إلى موقع الويب هذا"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -632,8 +802,8 @@ msgid "Text direction"
 msgstr "اتجاه النص"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "يعرض الخيار «تلقائي» النص كما نُشر"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "يعرض الخيار \"تلقائي\" النصوص كما نُشرت، ويعرض اليابانية والمنغولية التقليدية عموديًا"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -656,8 +826,16 @@ msgid "Show books as"
 msgstr "إظهار الكتب بشكل"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "تمرير متواصل"
+msgid "Page size"
+msgstr "حجم الصفحة"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "يلائم «تلقائي» النص مع النافذة. ومع أي حجم آخر تبقى الصفحات كما هي ويمكن تكبيرها وتصغيرها"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "تقليب الصفحات"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -680,12 +858,49 @@ msgid "Speak from Here"
 msgstr "النطق من هنا"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "خط النظام"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "خطوط أخرى…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "حجم الصفحة"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "تقليب الصفحات"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "مظهر النص"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "افتح كتابًا في القارئ"
+
+#~ msgid "Page Curl"
+#~ msgstr "طي الصفحة"
+
+#~ msgid "Slide"
+#~ msgstr "انزلاق"
+
+#~ msgid "Fade"
+#~ msgstr "باهت"
+
+#~ msgid "Suggestions"
+#~ msgstr "الاقتراحات"
+
+#~ msgid "Pages"
+#~ msgstr "الصفحات"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "يعرض الخيار «تلقائي» النص كما نُشر"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "تمرير متواصل"
 
 #~ msgid "Note"
 #~ msgstr "ملاحظة"

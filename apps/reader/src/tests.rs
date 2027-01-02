@@ -157,6 +157,18 @@ impl Test {
         let out = test.work();
         (test, out)
     }
+
+    /// Say how high all that is in the book is.
+    fn lay_out(&mut self) -> String {
+        let paper = &self.app.books[0].reading.paper;
+        let (number, count) = (paper.number, paper.blocks.len());
+        let sizes = (0..count).map(|i| {
+            let seq = number as usize * 100 + i;
+            format!("!resize {seq} b1-in-{number}-{i} width=600 height=30 ")
+        });
+        let sizes: String = sizes.collect();
+        self.send(&sizes)
+    }
 }
 
 fn has(out: &str, what: &str) {
@@ -172,7 +184,7 @@ fn nobody_is_asked_before_a_feed_is_added() {
     let mut test = Test::open();
     test.work();
     let out = test.send("!press 0 now-add");
-    has(&out, "Suggestions");
+    has(&out, "BBC News");
     has(&out, "sees your IP address");
     test.work();
     test.send("!input 0 add-field value=a.org/feed");
@@ -275,13 +287,7 @@ fn a_book_in_its_own_window() {
     has_not(&out, "+app-window w ");
     assert!(!test.app.is_open);
     test.send("!resize 0 b1-stage width=700 height=600");
-    let number = test.app.books[0].reading.paper.number;
-    for i in 0..3 {
-        test.send(&format!(
-            "!resize {} b1-in-{number}-{i} width=600 height=30",
-            i + 1
-        ));
-    }
+    test.lay_out();
     let out = test.send("!keydown 0 b1-body key=ArrowRight");
     // It is all on one page, so this is the next file.
     has(&out, "The end is a sentence.");
@@ -303,14 +309,15 @@ fn searching_in_a_book() {
     test.send("!change 0 b1-find value=sentence entered");
     has(&test.work(), "The end is a sentence.");
     test.send("!resize 0 b1-stage width=700 height=600");
-    let out = test.send("!select 0 b1-list selected=0");
-    has(&out, "13-21 bg-accent/35");
+    test.send("!select 0 b1-list selected=0");
+    has(&test.lay_out(), "13-21 bg-accent/35");
 }
 
 #[test]
 fn highlights_with_notes() {
     let (mut test, _) = Test::with_book();
     test.send("!resize 0 b1-stage width=700 height=600");
+    test.lay_out();
     test.app.books[0].reading.paper.selection =
         Some((paper::Spot::new(1, 0), paper::Spot::new(1, 5)));
     let out = test.send("!press 0 b1-menu-note");
@@ -377,4 +384,67 @@ fn news_in_the_background() {
     let out = test.send(&format!("!open 9 main url=\"byo-reader:feed/{feed}\""));
     has(&out, ".activate w");
     assert!(test.app.choice == Choice::Feed(feed));
+}
+
+#[test]
+fn free_books_are_only_asked_for_after_a_question() {
+    let mut test = Test::open();
+    test.work();
+    let out = test.send("!navigate 0 nav route=/books/free");
+    has(&out, "Pride and Prejudice");
+    let out = test.send("!press 0 free-get-0");
+    has(&out, "www.gutenberg.org");
+    has(&out, "+app-window consent");
+    test.send("!press 1 consent-no");
+    test.work();
+    assert!(test.asked().is_empty());
+
+    test.send("!input 0 free-find value=alice");
+    test.work();
+    assert!(test.asked().is_empty());
+    let out = test.send("!change 0 free-find value=alice entered");
+    has(&out, "“alice”");
+    has(&test.send("!press 2 consent-yes"), "Searching…");
+    let out = test.work();
+    has(&out, "couldn’t answer (error 404)");
+    assert!(test.asked()[0].starts_with("https://www.gutenberg.org/ebooks/search.opds/"));
+    // Another website is another question.
+    test.send("!change 1 free-source value=archive");
+    has(
+        &test.send("!change 2 free-find value=alice entered"),
+        "archive.org",
+    );
+    test.work();
+    assert!(test.asked().is_empty());
+}
+
+#[test]
+fn sections_at_the_side() {
+    let mut test = Test::with_feed();
+    test.send("!select 0 places selected=6");
+    has(&test.work(), "No Books");
+    let out = test.send("!change 0 side-4 collapsed=true");
+    has(&out, "collapsed");
+    has_not(&out, "label=\"Free Books\"");
+    let out = test.send("!change 1 side-4 collapsed=false");
+    has(&out, "label=\"Free Books\"");
+    has(&test.send("!press 0 head-add"), "+app-window add-sheet");
+}
+
+#[test]
+fn japanese_books_are_vertical() {
+    let mut test = Test::new();
+    let path = test.folder.file("a.epub");
+    let text =
+        "<p>吾輩は猫である。名前はまだ無い。どこで生れたかとんと見当がつかぬ。</p>".repeat(9);
+    let page = format!("<html><body>{text}</body></html>");
+    let mut files = files();
+    for (_, data) in files.iter_mut().filter(|(n, _)| n.contains("/text/")) {
+        *data = &page;
+    }
+    write(&path, &files);
+    test.send(&format!("!open 0 main paths=\"{}\"", path.display()));
+    has(&test.work(), "writing-vertical-rl");
+    let out = test.send("!press 0 pop-writing-horizontal");
+    assert!(out.is_empty() || !out.contains("vertical"));
 }

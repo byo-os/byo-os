@@ -6,6 +6,34 @@ msgstr ""
 "Language: he\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "חדשות"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "מדע"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "טכנולוגיה"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "אומנות ותרבות"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "פנאי"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "קומיקס"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "האתר יתבקש באופן קבוע לשלוח כתבות חדשות, ויראה את כתובת ה-IP שלכם."
@@ -29,10 +57,6 @@ msgstr "הזינו כתובת של אתר או הזנה."
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "בחיפוש הזנות…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "הצעות"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "טקסט קטן יותר"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "עמודים"
+msgid "Single Page"
+msgstr "עמוד יחיד"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "שני עמודים"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "גלילה רציפה"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "לא ניתן היה לכתוב את הקובץ."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "עמודים {page}–{last} מתוך {count} בחלק הזה · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "עמוד {page} מתוך {count} בחלק הזה · {share}"
 
@@ -208,6 +241,38 @@ msgstr "אין הדגשות"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "לחצו על Enter כדי לחפש."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} קיבל יותר מדי בקשות. נסו שוב מאוחר יותר."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "ב-{name} אין קובץ EPUB של הספר הזה."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "ל-{name} לא הייתה אפשרות להשיב (שגיאה {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "ל-{name} לקח יותר מדי זמן להשיב."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "לא ניתן היה ליצור קשר עם {name}."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "הספר גדול מדי."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "לא ניתן היה לקרוא את התשובה של {name}."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "לא ניתן היה לשמור את הספר בדיסק."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "נקראה"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "כתבות"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "שמורים"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "ספרים"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "כל הספרים"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "בקריאה"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "הסתיים"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "ספרים חינמיים"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "לא נבחרה כתבה"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "אין ספרים"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "בחיפוש ספרים…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "הוסיפו ספרי EPUB, או העבירו אותם לתיקיית הספרים."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "אין ספרים"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "מוגן"
 msgid "Can’t Be Read"
 msgstr "לא ניתן לקריאה"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "הסתיים"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "לא ניתן היה לפתוח את הספר"
@@ -433,6 +518,55 @@ msgstr "ניתן לקרוא ספרים עם הגנה מפני העתקה (DRM) �
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "אין עמודים בקובץ הזה."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "שם הספר או המחבר"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "אתר אינטרנט"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "תוצאות"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "ספרים פופולריים"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "אתרי אינטרנט נוספים"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "בהורדה…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "לחפש ב-{name}?"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "טקסט החיפוש שלכם ״{text}״ וכתובת ה-IP שלכם נשלחים אל {name} ({hosts}). דבר לא יישלח עד שתסכימו."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "חיפוש"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "להוריד מ-{name}?"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "הבקשה לספר ״{title}״ וכתובת ה-IP שלכם נשלחות אל {name} ({hosts}). דבר לא יישלח עד שתסכימו."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "אם תסכימו, האתר הזה יקבל גם את החיפושים הבאים שלכם ואת המידע על הספרים שאתם מורידים. הבקשות כוללות את שם היישום הזה. דבר לא נשלח בזמן ההקלדה, וגם מה שאתם קוראים לא נשלח. הספרים שם הם נחלת הכלל בארה״ב. במדינות אחרות זכויות היוצרים יכולות להימשך זמן רב יותר."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -557,6 +691,33 @@ msgstr "גם הכתבות שלה יוסרו, כולל אלה ששמרתם."
 msgid "Image not loaded"
 msgstr "התמונה לא נטענה"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "ספר כיס"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "כריכה רכה"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "כריכה קשה"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "כמו במערכת"
@@ -564,6 +725,11 @@ msgstr "כמו במערכת"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "ספיה"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "אפור"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -588,6 +754,10 @@ msgstr "כל יום"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "באופן ידני"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "שולח את החיפושים שלכם ואת הספרים שאתם מורידים לאתר הזה"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -626,8 +796,8 @@ msgid "Text direction"
 msgstr "כיוון הטקסט"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "האפשרות ״אוטומטי״ מציגה את הטקסט כפי שפורסם"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "״אוטומטי״ מציג טקסטים כפי שפורסמו, ויפנית ומונגולית מסורתית בכתיבה אנכית"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -650,8 +820,16 @@ msgid "Show books as"
 msgstr "הצגת ספרים בתור"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "גלילה רציפה"
+msgid "Page size"
+msgstr "גודל עמוד"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "״אוטומטי״ מתאים את הטקסט לחלון. בכל גודל אחר העמודים נשארים כפי שהם וניתן להגדיל ולהקטין אותם"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "דפדוף"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -674,12 +852,49 @@ msgid "Speak from Here"
 msgstr "הקראה מכאן"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "גופן המערכת"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "גופנים אחרים…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "גודל עמוד"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "דפדוף"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "מראה הטקסט"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "פתחו ספר ביישום ״קורא״"
+
+#~ msgid "Page Curl"
+#~ msgstr "קיפול עמוד"
+
+#~ msgid "Slide"
+#~ msgstr "החלקה"
+
+#~ msgid "Fade"
+#~ msgstr "דהייה"
+
+#~ msgid "Suggestions"
+#~ msgstr "הצעות"
+
+#~ msgid "Pages"
+#~ msgstr "עמודים"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "האפשרות ״אוטומטי״ מציגה את הטקסט כפי שפורסם"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "גלילה רציפה"
 
 #~ msgid "Note"
 #~ msgstr "פתק"

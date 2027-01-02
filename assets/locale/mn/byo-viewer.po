@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "Тэмдэглэгээг устгах"
 
 #: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "Тасралтгүй гүйлгэх"
+
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "Нэг хуудас"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "Хоёр хуудас"
+
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "Тунгалаг хэсгийн тор"
 
@@ -156,6 +172,18 @@ msgstr "Бодит хэмжээ"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "Өгөгдмөл томруулалт"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "Баримтыг харуулах хэлбэр"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "Хуудас эргүүлэх"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "Нэг эсвэл хоёр хуудсаар харуулдаг баримтад"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

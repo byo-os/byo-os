@@ -6,7 +6,7 @@ use crate::frame::FrameRequests;
 use crate::render::skip::{Drawn, NeedsFrame};
 use crate::screens::MainCamera;
 use crate::screenshot::ScreenshotRequests;
-use crate::tests::{STACKS, app, send};
+use crate::tests::{STACKS, app, send, wait_for_letters};
 
 /// An app that draws into memory, in the size of its window
 fn drawing(software: Software) -> App {
@@ -801,6 +801,50 @@ fn letters_use_the_strips_of_pixels() {
     assert_eq!(seen(&mut app, "text-smoothing=subpixel").0, 0);
 }
 
+/// Those that are shown larger than they were laid out are drawn in the same way, wherever they are.
+#[test]
+fn letters_that_are_zoomed_are_as_sharp() {
+    let mut app = drawing(Software::default());
+    send(
+        &mut app,
+        "+view v class=\"w-full h-full bg-white p-4\" { +view z class=\"w-[60px] h-[30px]\" scale=2 { +text t content=\"lllll\" class=\"text-black text-sm\" } }",
+    );
+    wait_for_letters(&mut app);
+    // How dark each stroke is at most, and how many pixels have a color
+    let seen = |app: &mut App, smoothing: &str, x: &str| {
+        send(
+            app,
+            &format!(
+                "+appearance a color-scheme=light {smoothing} @view z translate-x={x} translate-y=40"
+            ),
+        );
+        (0..6).for_each(|_| app.update());
+        check(app, smoothing);
+        let picture = picture(app);
+        let dark = |x: u32, y: u32| 255 - (picture.row(y)[x as usize] >> 8 & 0xff);
+        let sum = |y: &u32| (0..200).map(|x| dark(x, *y)).sum::<u32>();
+        let middle = (0..120).max_by_key(sum).unwrap();
+        let row: Vec<u32> = (0..200).map(|x| dark(x, middle)).collect();
+        let strokes = row.split(|d| *d < 8).filter(|s| !s.is_empty());
+        let strokes: Vec<u32> = strokes.map(|s| *s.iter().max().unwrap()).collect();
+        let colored = picture.pixels.iter().filter(|p| {
+            let [b, g, r, _] = p.to_le_bytes();
+            r.abs_diff(b).max(r.abs_diff(g)) > 8
+        });
+        (strokes, colored.count())
+    };
+    for x in ["40", "40.25", "40.5", "40.8"] {
+        let (strokes, colored) = seen(&mut app, "", x);
+        assert!(
+            strokes.len() == 5 && colored == 0,
+            "{x}: {strokes:?} {colored}"
+        );
+        assert!(strokes.iter().all(|s| *s > 240), "{x}: {strokes:?}");
+        let (_, colored) = seen(&mut app, "text-smoothing=subpixel", x);
+        assert!(colored > 40, "{x}: {colored}");
+    }
+}
+
 /// A letter isn't blurred because of where it is, and dark ones aren't faint.
 #[test]
 fn letters_are_sharp_and_strong() {
@@ -1047,6 +1091,51 @@ fn dots_move_with_what_is_scrolled() {
                     assert!(row(&after, y) == row(&before, y + by), "{what}: {y}");
                 }
                 before = after;
+            }
+        }
+    }
+}
+
+/// A picture of something that is shown smaller has more pixels, several of which become one.
+#[test]
+fn letters_in_smaller_pictures_have_no_strips() {
+    let mut app = drawing(Software::default());
+    send(
+        &mut app,
+        "+appearance a color-scheme=light text-smoothing=subpixel",
+    );
+    let mut colored = |class: &str, scale: f32| {
+        send(
+            &mut app,
+            &format!(
+                "+view w class=\"absolute left-0 top-0 w-full h-full bg-white\" {{
+                   +view v class=\"absolute left-10 top-10 w-80 h-20 bg-white {class}\" scale={scale} {{
+                     +text t content=\"Illuminating the hillside\" class=\"text-black text-sm\"
+                   }}
+                 }}"
+            ),
+        );
+        app.update();
+        app.update();
+        let picture = picture(&mut app);
+        let is_colored = |p: &&u32| {
+            let [b, g, r, _] = p.to_le_bytes();
+            r.abs_diff(b).max(r.abs_diff(g)) > 8
+        };
+        let is_dark = |p: &&u32| **p & 0xff < 0x80;
+        assert!(
+            picture.pixels.iter().any(|p| is_dark(&p)),
+            "{class} {scale}"
+        );
+        picture.pixels.iter().filter(is_colored).count()
+    };
+    for class in ["", "opacity-90", "overflow-clip rounded-lg"] {
+        // The size changes back and forth, as letters are kept.
+        for scale in [0.5, 1.0, 0.6, 0.72] {
+            let count = colored(class, scale);
+            match scale {
+                1.0 => assert!(count > 40, "{class}: {count}"),
+                _ => assert_eq!(count, 0, "{class} {scale}"),
             }
         }
     }

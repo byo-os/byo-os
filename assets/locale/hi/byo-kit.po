@@ -678,6 +678,20 @@ msgstr "आइटम उपयोग में है।"
 msgid "The Trash is on another volume."
 msgstr "रद्दी किसी दूसरे वॉल्यूम पर है।"
 
+#. A page of a book bends like paper when it is turned
+#: libs/kit/src/turning.rs
+msgid "Page Curl"
+msgstr "पेज मुड़ना"
+
+#. How pages of a book change: they move to the side
+#: libs/kit/src/turning.rs
+msgid "Slide"
+msgstr "खिसकाएँ"
+
+#: libs/kit/src/turning.rs
+msgid "Fade"
+msgstr "फ़ेड"
+
 #: libs/kit/src/undo.rs
 msgid "There’s nothing to undo."
 msgstr "पूर्ववत करने के लिए कुछ नहीं है।"

@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "IDをコピー"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "レポートをコピー"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "すべて"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "問題"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "コントロール"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "見出し"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "画像"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "画面で選択"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "次の問題"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "前の問題"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "アクセシビリティインスペクタ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "ウィンドウ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "表示"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "情報"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "名称未設定のウインドウ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "アクセシビリティサービスが動作していません。"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "ウインドウを検査できません"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "検査するには、ほかのアプリのウインドウを開いてください。"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "ウインドウなし"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "スクリーンリーダーはこのウインドウで何も見つけられません。"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "読み上げる内容なし"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "問題は見つかりませんでした"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "何も見つかりませんでした"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "すべてを自動で見つけることはできません。スクリーンリーダーでもアプリを試してください。"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "ウインドウの内容"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "スクリーンリーダーの読み上げ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "中のテキスト"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "隣のテキスト"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "ウェブサイトまたはアプリ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "名前の取得元"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "役割"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "値"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "状態"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "アプリによる設定"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "問題は見つかりませんでした"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count}件の問題"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "名前なし"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "コントロールの種類しか読み上げられません。中にテキストを入れるか、“aria-label”を追加してください。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "説明のない画像"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "画像の内容を“aria-label”に書いてください。装飾だけの場合は、“aria-hidden”を追加してください。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "名前が記号だけです"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "スクリーンリーダーにはこの記号の読みがありません。何をするものかを“aria-label”に書いてください。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "役割なし"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "クリックやキーに反応するため、スクリーンリーダーは何であるかを推測するしかありません。“role”を追加してください。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "不明な役割"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "スクリーンリーダーはこの役割を認識できません。ARIAの役割を使ってください。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "状態なし"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "オンかどうかが読み上げられません。オフの場合も“aria-checked”を追加してください。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "値なし"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "現在の設定が読み上げられません。“aria-valuenow”または“aria-valuetext”を追加してください。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "見出しレベルの飛び越し"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "前の見出しが2レベル以上上のため、何かが抜けているように聞こえます。"

@@ -173,6 +173,7 @@ fn with_glass(items: Vec<Item>, step: u32, seed: u64) -> Vec<Item> {
             clips_corners: false,
             emerge: 1.0,
             is_emerge_flat: false,
+            curl: None,
             backdrop: Some(Backdrop {
                 image: 5,
                 at: (-at, vec2(190.0, 150.0)),
@@ -340,6 +341,7 @@ fn glass_sees_what_is_behind_it() {
         clips_corners: false,
         emerge: 1.0,
         is_emerge_flat: false,
+        curl: None,
         backdrop: Some(Backdrop {
             image: 5,
             at: (vec2(-20.0, -15.0), vec2(140.0, 80.0)),
@@ -445,6 +447,7 @@ fn corners_that_are_cut_off_show_what_is_behind() {
         clips_corners,
         emerge: 1.0,
         is_emerge_flat: false,
+        curl: None,
         backdrop: None,
         shadow: None,
         outer: (Vec4::ZERO, 0.0),

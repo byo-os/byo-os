@@ -109,10 +109,35 @@ Faces are found with the models for unlocking the screen with a face (`libs/face
 
 They need an accelerometer that the kernel knows (`iio`), which laptops with a hinge, tablets and handhelds have. What is left of it without gravity is smoothed, and dots at the edges move against it. Without a sensor, there are no dots.
 
+## The inspector
+
+The app `byo-accessibility-inspector` shows what the reader has of a window, and what is missing there. It sees nothing of other windows itself. This looks for it, with
+the same code as the reader, so what it shows is what people hear (`inspect.rs`). The app makes an object:
+
+```
++accessibility-inspector look window=app-byo-notes:w shown=app-byo-notes:save
+```
+
+| Prop | |
+|---|---|
+| `window` | The `app-window` that it is about. Without one, it only hears which there are |
+| `shown` | Something in it, which is scrolled to and gets a frame on the screen |
+| `picking` | Someone chooses something on the screen. All of it is covered for that, so the app below gets nothing of it |
+
+| Event | |
+|---|---|
+| `!outline` | `windows` has all windows but its own, and `nodes` what is in the one, both as JSON. It comes again if something changes, three times a second at most. Websites are asked every two seconds |
+| `!pick` | The `window` and `id` of what the pointer is on, and `final` if it was pressed or someone has pressed Escape |
+
+Each of the `nodes` has its `id`, `role`, `name`, `value`, `state` and `depth`, what is `said`, where the name is `from` (`label`, `text`, `beside` or `page`), the `props` that say
+what it is, and `problems`. Those are only names, such as `no-name`, and the app has the words for them. Passwords are never in there.
+
+Only the profile `accessibility-inspector` may make the object, as it tells what is in all windows. So agents can’t see the app, either. While the screen is locked, it hears nothing.
+
 ## Open
 
 - Braille displays. What is said is known in `say.rs`, so BRLTTY could get the same.
-- An inspector for developers, with the outline of a window, what the reader says about each object, and what has no name. Until then, there is `reader-captions`.
+- The inspector doesn’t check contrast, the size of what is pressed, or whether all can be reached with the keyboard.
 - Live Captions don't know who speaks, and also have what the screen reader says, as that is played, too.
 - Names of emoji are only in English, and so are those of keys and numbers as words for Voice Control (“press key page down”). Digits, letters and the other commands work in all languages.
 - Signals of AT-SPI, for changes as soon as they happen.

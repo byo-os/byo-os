@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "Xóa chú thích"
 
 #: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "Cuộn liên tục"
+
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "Một trang"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "Hai trang"
+
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "Lưới trong suốt"
 
@@ -156,6 +172,18 @@ msgstr "Kích cỡ thực"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "Thu phóng mặc định"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "Hiển thị tài liệu dưới dạng"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "Lật trang"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "Dành cho tài liệu được hiển thị dưới dạng một trang hoặc hai trang"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

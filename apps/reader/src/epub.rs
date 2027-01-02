@@ -103,6 +103,8 @@ pub struct Book {
     pub contents: Vec<Entry>,
     /// Text goes from right to left, and so do pages.
     pub is_reversed: bool,
+    /// It says that they go from left to right.
+    pub is_forward: bool,
     /// How the page that was read last is written, if it says so
     pub writing: Option<Writing>,
     sheets: HashMap<String, Sheet>,
@@ -149,6 +151,7 @@ impl Book {
             pages: Vec::new(),
             contents: Vec::new(),
             is_reversed: false,
+            is_forward: false,
             writing: None,
             sheets: HashMap::new(),
         };
@@ -274,7 +277,9 @@ impl Book {
         };
 
         let spine = package.child("spine");
-        self.is_reversed = spine.and_then(|s| s.get("page-progression-direction")) == Some("rtl");
+        let direction = spine.and_then(|s| s.get("page-progression-direction"));
+        self.is_reversed = direction == Some("rtl");
+        self.is_forward = direction == Some("ltr");
         for item in spine.into_iter().flat_map(|s| s.all("itemref")) {
             let file = item.value("idref").and_then(|id| files.get(id));
             // Those that aren't in the order of reading are notes and the like, which links lead to.
@@ -444,6 +449,23 @@ impl Book {
         let blocks = content::read(body, &places, &sheet);
         self.writing = writing;
         blocks
+    }
+
+    /// How a book like this is usually written. That is about all of it, as titles and notes can be in another language, so we look
+    /// at the longest files.
+    pub fn usual_writing(&mut self) -> Option<Writing> {
+        let mut longest: Vec<_> = (0..self.pages.len()).collect();
+        longest.sort_by_key(|i| std::cmp::Reverse(self.pages[*i].1));
+        let mut text = String::new();
+        for page in longest.into_iter().take(3) {
+            let blocks = self.read_page(page);
+            // Not its start, which can be a preface
+            let some = blocks.iter().skip(blocks.len() / 4).take(40);
+            some.for_each(|b| text.push_str(&b.rich.text));
+        }
+        // Japanese is from right to left if it is vertical, so one that says otherwise isn't.
+        let usual = Writing::usual_for(&text);
+        usual.filter(|w| !(self.is_forward && *w == Writing::VerticalRl))
     }
 
     fn sheet(&mut self, path: &str) -> &Sheet {

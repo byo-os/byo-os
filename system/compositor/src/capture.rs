@@ -265,7 +265,7 @@ impl Secrets<'_, '_> {
         let mut path = std::iter::once(entity).chain(self.parents.iter_ancestors(entity));
         path.all(|e| {
             let effects = self.effects.get(e).ok();
-            effects.is_none_or(|e| e.opacity >= 1.0 && e.emerge >= 1.0)
+            effects.is_none_or(|e| e.opacity >= 1.0 && e.emerge >= 1.0 && e.curl.is_none())
         })
     }
 }

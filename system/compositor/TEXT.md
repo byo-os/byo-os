@@ -80,12 +80,26 @@ FreeType does, and with `1`, letters are as sharp as they can be, but with color
 With a GPU, it has to be able to blend with two sources, which those with Metal, DirectX 12 and nearly all with Vulkan can. Letters are as usual where the strips would be at
 the wrong places:
 
-- if a picture is made smaller for the display, or pixels are [larger](SCALE.md#larger-pixels), as each of them then has whole pixels of the display, or if the screen or the
+- if a picture is made smaller for the display, also that of a single layer or view that is shown smaller than it is, or pixels are [larger](SCALE.md#larger-pixels), as each of them then has whole pixels of the display, or if the screen or the
   text is turned
 - without a GPU, in parts of groups with nothing opaque behind them, as there is only one alpha. With one, their colors are a bit different there
 - on paper and with few colors
 
 A screenshot has the colors, too, which look wrong if it is enlarged.
+
+## Larger and smaller
+
+Text in a view with a `scale` stays laid out as it was, so its lines end at the same letters. Its letters are drawn again in the size that one sees
+(`text/sharp.rs`), so they are as sharp as any. That is how pages of a fixed size can be zoomed, as in `byo-reader`.
+
+- Their edges, contrast and [strips](#with-the-strips-of-an-lcd) are those of other letters. Each is drawn for the part of a pixel of the screen that it begins at.
+- While the scale or place changes, the pictures of letters that are there are stretched and moved. Sharp ones come once it has been the same for 3 frames. New texts
+  have them at once.
+- It is done for scales from 0.75 on, except for those that are nearly 1. Below that, all of it is made smaller, see [`LAYERS.md`](LAYERS.md#what-is-scaled-down).
+- Letters that would be higher than 400 pixels are stretched, and so are those without smooth edges.
+- The pictures of these letters aren't with those of others, and all are forgotten once there are more than 48 sizes.
+
+Without a GPU, it is the same.
 
 ## Marks
 

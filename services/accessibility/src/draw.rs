@@ -50,6 +50,8 @@ pub const RING: &str = "border-[3px] border-accent shadow-md";
 pub struct Overlay {
     parts: Parts,
     marks: Vec<(&'static str, Vec<Mark>)>,
+    /// What takes the pointer everywhere, below the marks
+    pub cover: Option<&'static str>,
 }
 
 impl Overlay {
@@ -79,6 +81,23 @@ impl Overlay {
                 is_in(px, py, &whole)
                     || screen.is_main && !screens.iter().any(|s| is_in(px, py, &s.whole()))
             };
+            if let Some(cover) = self.cover {
+                let props = [
+                    val(
+                        "class",
+                        "absolute left-0 top-0 w-full h-full pointer-events-auto",
+                    ),
+                    val("order", (ORDER - 1).to_string()),
+                    val("screen", screen.id.as_str()),
+                    val("events", "pointermove, pointerdown, pointerup"),
+                    val("cursor", "crosshair"),
+                    val("aria-hidden", "true"),
+                    flag("whole-screen"),
+                ];
+                new.push(Part::new("view", format!("{cover}-{at}"), |id, page| {
+                    page.put("view", id, &props);
+                }));
+            }
             for (name, marks) in &self.marks {
                 let marks: Vec<&Mark> = marks.iter().filter(is_here).collect();
                 if marks.is_empty() {

@@ -6,6 +6,34 @@ msgstr ""
 "Language: mn\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. A heading above websites with news of the world
+#: apps/reader/src/add.rs
+msgid "News"
+msgstr "Мэдээ"
+
+#: apps/reader/src/add.rs
+msgid "Science"
+msgstr "Шинжлэх ухаан"
+
+#: apps/reader/src/add.rs
+msgid "Technology"
+msgstr "Технологи"
+
+#. A heading above websites about art, history and design
+#: apps/reader/src/add.rs
+msgid "Art and Culture"
+msgstr "Урлаг, соёл"
+
+#. A heading above websites about traveling, food and games
+#: apps/reader/src/add.rs
+msgid "Leisure"
+msgstr "Чөлөөт цаг"
+
+#. A heading above websites with funny drawings
+#: apps/reader/src/add.rs
+msgid "Comics"
+msgstr "Комикс"
+
 #: apps/reader/src/add.rs
 msgid "The website will be asked for new articles regularly, and sees your IP address."
 msgstr "Вебсайтаас шинэ нийтлэл тогтмол шалгах бөгөөд түүнд таны IP хаяг харагдана."
@@ -29,10 +57,6 @@ msgstr "Вебсайт эсвэл мэдээний урсгалын хаягий
 #: apps/reader/src/add.rs
 msgid "Looking for feeds…"
 msgstr "Мэдээний урсгал хайж байна…"
-
-#: apps/reader/src/add.rs
-msgid "Suggestions"
-msgstr "Санал болголт"
 
 #: apps/reader/src/add.rs
 msgid "Feeds of this website"
@@ -105,12 +129,17 @@ msgstr "Текстийг жижигрүүлэх"
 
 #: apps/reader/src/book.rs
 #: apps/reader/src/settings.rs
-#: apps/reader/src/text.rs
-msgid "Pages"
-msgstr "Хуудас"
+msgid "Single Page"
+msgstr "Нэг хуудас"
+
+#. Two pages of a book next to each other
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+msgid "Two Pages"
+msgstr "Хоёр хуудас"
 
 #: apps/reader/src/book.rs
-#: apps/reader/src/text.rs
+#: apps/reader/src/settings.rs
 msgid "Continuous Scroll"
 msgstr "Тасралтгүй гүйлгэх"
 
@@ -168,6 +197,10 @@ msgid "The file couldn’t be written."
 msgstr "Файлыг бичиж чадсангүй."
 
 #: apps/reader/src/book.rs
+msgid "Pages {page}–{last} of {count} in this section · {share}"
+msgstr "Энэ хэсгийн {count} хуудасны {page}–{last} · {share}"
+
+#: apps/reader/src/book.rs
 msgid "Page {page} of {count} in this section · {share}"
 msgstr "Энэ хэсгийн {count} хуудаснаас {page} · {share}"
 
@@ -208,6 +241,38 @@ msgstr "Тодруулсан хэсэг алга"
 #: apps/reader/src/book.rs
 msgid "Press Enter to search."
 msgstr "Хайхын тулд Enter товчлуурыг дарна уу."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} хэт олон хүсэлт хүлээн авлаа. Дараа дахин оролдоно уу."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} doesn’t have this book as an EPUB file."
+msgstr "{name} энэ номыг EPUB файлаар санал болгодоггүй."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t answer (error {number})."
+msgstr "{name} хариу өгч чадсангүй (алдаа {number})."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} took too long to answer."
+msgstr "{name} хариу өгөхдөө хэт удлаа."
+
+#: apps/reader/src/catalog.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} үйлчилгээнд холбогдож чадсангүй."
+
+#: apps/reader/src/catalog.rs
+msgid "The book is too large."
+msgstr "Ном хэт том байна."
+
+#: apps/reader/src/catalog.rs
+msgid "The answer of {name} couldn’t be read."
+msgstr "{name} хариуг уншиж чадсангүй."
+
+#: apps/reader/src/catalog.rs
+msgid "The book couldn’t be saved to the disk."
+msgstr "Номыг дискэнд хадгалж чадсангүй."
 
 #: apps/reader/src/draw.rs
 msgid "Add Feed…"
@@ -282,6 +347,10 @@ msgctxt "state"
 msgid "Read"
 msgstr "Уншсан"
 
+#: apps/reader/src/draw.rs
+msgid "Articles"
+msgstr "Нийтлэл"
+
 #. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgctxt "articles"
@@ -293,6 +362,27 @@ msgstr "Хадгалсан"
 #: apps/reader/src/settings.rs
 msgid "Books"
 msgstr "Ном"
+
+#. The list of all books that someone has
+#: apps/reader/src/draw.rs
+msgid "All Books"
+msgstr "Бүх ном"
+
+#. The books that someone has begun to read
+#: apps/reader/src/draw.rs
+msgid "Reading Now"
+msgstr "Одоо уншиж буй"
+
+#. The books that someone has read
+#. Someone has read the whole book
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "Дууссан"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/settings.rs
+msgid "Free Books"
+msgstr "Үнэгүй ном"
 
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
@@ -341,16 +431,16 @@ msgid "No Article Selected"
 msgstr "Нийтлэл сонгоогүй байна"
 
 #: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "Ном алга"
+
+#: apps/reader/src/draw.rs
 msgid "Looking for books…"
 msgstr "Ном хайж байна…"
 
 #: apps/reader/src/draw.rs
 msgid "Add EPUB books, or put them into the folder for books."
 msgstr "EPUB ном нэмэх эсвэл номын хавтаст хийнэ үү."
-
-#: apps/reader/src/draw.rs
-msgid "No Books"
-msgstr "Ном алга"
 
 #: apps/reader/src/draw.rs
 msgid "Search articles"
@@ -405,11 +495,6 @@ msgstr "Хамгаалалттай"
 msgid "Can’t Be Read"
 msgstr "Унших боломжгүй"
 
-#. Someone has read the whole book
-#: apps/reader/src/draw.rs
-msgid "Finished"
-msgstr "Дууссан"
-
 #: apps/reader/src/epub.rs
 msgid "The book couldn’t be opened"
 msgstr "Номыг нээж чадсангүй"
@@ -433,6 +518,55 @@ msgstr "Хуулбарлахаас хамгаалсан (DRM) номыг зөв�
 #: apps/reader/src/epub.rs
 msgid "There are no pages in this file."
 msgstr "Энэ файлд хуудас алга."
+
+#: apps/reader/src/free.rs
+msgid "Title or author"
+msgstr "Гарчиг эсвэл зохиогч"
+
+#: apps/reader/src/free.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#: apps/reader/src/free.rs
+msgid "Results"
+msgstr "Үр дүн"
+
+#: apps/reader/src/free.rs
+msgid "Popular Books"
+msgstr "Алдартай ном"
+
+#: apps/reader/src/free.rs
+msgid "More Websites"
+msgstr "Бусад вебсайт"
+
+#: apps/reader/src/free.rs
+msgid "Downloading…"
+msgstr "Татаж байна…"
+
+#: apps/reader/src/free.rs
+msgid "Search {name}?"
+msgstr "{name} дотор хайх уу?"
+
+#: apps/reader/src/free.rs
+msgid "Your search text “{text}” and your IP address are sent to {name} ({hosts}). Nothing is sent until you agree."
+msgstr "Таны “{text}” гэсэн хайлтын текст болон IP хаягийг {name} ({hosts}) рүү илгээнэ. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/reader/src/free.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Хайх"
+
+#: apps/reader/src/free.rs
+msgid "Download from {name}?"
+msgstr "{name} сайтаас татах уу?"
+
+#: apps/reader/src/free.rs
+msgid "{name} ({hosts}) is asked for “{title}”, and sees your IP address. Nothing is sent until you agree."
+msgstr "“{title}” номын хүсэлт болон таны IP хаягийг {name} ({hosts}) рүү илгээнэ. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/reader/src/free.rs
+msgid "If you agree, this website also receives your later searches and which books you download. Requests include the name of this app. Nothing is sent while you type, and what you read isn’t sent. Books there are free in the USA. In other countries, copyright can last longer."
+msgstr "Хэрэв зөвшөөрвөл энэ вебсайт таны дараагийн хайлт болон ямар ном татсаныг ч хүлээн авна. Хүсэлтэд энэ аппын нэр орно. Бичиж байх үед юу ч илгээхгүй, уншсан зүйлийг тань ч илгээхгүй. Тэндхийн ном АНУ-д зохиогчийн эрхгүй, чөлөөтэй. Бусад улсад зохиогчийн эрх илүү удаан үргэлжилж болно."
 
 #: apps/reader/src/library.rs
 msgid "Yellow"
@@ -555,6 +689,33 @@ msgstr "Нийтлэлүүд нь, таны хадгалсныг оролцуу�
 msgid "Image not loaded"
 msgstr "Зургийг ачаалаагүй"
 
+#. A small paperback
+#: apps/reader/src/settings.rs
+msgid "Pocket Book"
+msgstr "Халаасны ном"
+
+#. A book with a soft cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Paperback"
+msgstr "Зөөлөн хавтастай"
+
+#. A book with a hard cover, as a size of pages
+#: apps/reader/src/settings.rs
+msgid "Hardcover"
+msgstr "Хатуу хавтастай"
+
+#: apps/reader/src/settings.rs
+msgid "A5"
+msgstr "A5"
+
+#: apps/reader/src/settings.rs
+msgid "A4"
+msgstr "A4"
+
+#: apps/reader/src/settings.rs
+msgid "US Letter"
+msgstr "US Letter"
+
 #: apps/reader/src/settings.rs
 msgid "Same as System"
 msgstr "Системтэй ижил"
@@ -562,6 +723,11 @@ msgstr "Системтэй ижил"
 #: apps/reader/src/settings.rs
 msgid "Sepia"
 msgstr "Сепиа"
+
+#. A theme for reading, between light and dark
+#: apps/reader/src/settings.rs
+msgid "Gray"
+msgstr "Саарал"
 
 #: apps/reader/src/settings.rs
 msgid "Every 15 minutes"
@@ -586,6 +752,10 @@ msgstr "Өдөр бүр"
 #: apps/reader/src/settings.rs
 msgid "Manually"
 msgstr "Гараар"
+
+#: apps/reader/src/settings.rs
+msgid "Sends your searches and the books you download to this website"
+msgstr "Таны хайлт болон татсан номын мэдээллийг энэ вебсайт руу илгээнэ"
 
 #. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
@@ -624,8 +794,8 @@ msgid "Text direction"
 msgstr "Текстийн чиглэл"
 
 #: apps/reader/src/settings.rs
-msgid "Automatic shows a text as it was published"
-msgstr "“Автомат” нь текстийг хэвлэгдсэн хэвээр нь харуулна"
+msgid "Automatic shows a text as it was published, and Japanese and traditional Mongolian vertically"
+msgstr "“Автомат” нь текстийг хэвлэгдсэнээр нь, япон болон монгол бичгийг босоогоор харуулна"
 
 #: apps/reader/src/settings.rs
 msgid "Check for new articles"
@@ -648,8 +818,16 @@ msgid "Show books as"
 msgstr "Ном харуулах хэлбэр"
 
 #: apps/reader/src/settings.rs
-msgid "Continuous scroll"
-msgstr "Тасралтгүй гүйлгэх"
+msgid "Page size"
+msgstr "Хуудасны хэмжээ"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic fits the text to the window. With any other size, pages stay the same and can be zoomed"
+msgstr "“Автомат” нь текстийг цонхонд тааруулна. Бусад хэмжээнд хуудас хэвээр үлдэх бөгөөд томруулж, жижигрүүлж болно"
+
+#: apps/reader/src/settings.rs
+msgid "Page turning"
+msgstr "Хуудас эргүүлэх"
 
 #: apps/reader/src/settings.rs
 msgid "Books in your Documents folder"
@@ -672,9 +850,46 @@ msgid "Speak from Here"
 msgstr "Эндээс чангаар унших"
 
 #: apps/reader/src/text.rs
+msgid "System Font"
+msgstr "Системийн фонт"
+
+#: apps/reader/src/text.rs
+msgid "Other Fonts…"
+msgstr "Бусад фонт…"
+
+#: apps/reader/src/text.rs
+msgid "Page Size"
+msgstr "Хуудасны хэмжээ"
+
+#: apps/reader/src/text.rs
+msgid "Page Turning"
+msgstr "Хуудас эргүүлэх"
+
+#: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr "Текстийн харагдах байдал"
 
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "“Уншигч” аппад ном нээх"
+
+#~ msgid "Page Curl"
+#~ msgstr "Хуудас нугалах"
+
+#~ msgid "Slide"
+#~ msgstr "Гулсуулах"
+
+#~ msgid "Fade"
+#~ msgstr "Бүдгэрэх"
+
+#~ msgid "Suggestions"
+#~ msgstr "Санал болголт"
+
+#~ msgid "Pages"
+#~ msgstr "Хуудас"
+
+#~ msgid "Automatic shows a text as it was published"
+#~ msgstr "“Автомат” нь текстийг хэвлэгдсэн хэвээр нь харуулна"
+
+#~ msgid "Continuous scroll"
+#~ msgstr "Тасралтгүй гүйлгэх"

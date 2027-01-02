@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "एनोटेशन डिलीट करें"
 
 #: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "लगातार स्क्रोल"
+
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "एक पेज"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "दो पेज"
+
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "पारदर्शिता ग्रिड"
 
@@ -156,6 +172,18 @@ msgstr "वास्तविक आकार"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "डिफ़ॉल्ट ज़ूम"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "दस्तावेज़ इस रूप में दिखाएँ"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "पेज पलटना"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "उन दस्तावेज़ों के लिए जो एक या दो पृष्ठों में दिखाए जाते हैं"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

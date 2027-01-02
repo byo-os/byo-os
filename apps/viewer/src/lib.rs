@@ -6,6 +6,7 @@
 //! Marks are drawn and saved by the pickers daemon, page by page, with an `annotation-view` in the place of each
 //! `file-preview`. What was drawn on all of them, and undoing it, is in `marks.rs`.
 
+mod book;
 mod dialogs;
 mod drawing;
 mod layout;
@@ -17,19 +18,24 @@ mod tools;
 use std::collections::{BTreeMap, HashMap};
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
 
+use book::{Book, Layout};
 use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_kit::activity::{self, Activity};
 use byo_kit::alert::Answer;
+use byo_kit::desk;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::settings::{Heard, Settings};
+use byo_kit::turning::{Look as Turning, Wish};
 use byo_kit::types;
 use byo_kit::{tr, tr_later, trc_later};
 use dialogs::{After, Dialog, Question};
-use drawing::{draw_bar, draw_menus, draw_sidebar, draw_stage, draw_tools};
+use drawing::{checked, draw_bar, draw_menus, draw_sidebar, draw_stage, draw_tools};
 use layout::{Document, Look, Spot, Zoom};
 use marks::Marks;
 use tools::{Can, Pen};
@@ -93,6 +99,11 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("smaller", tr_later!("Zoom Out"), "Ctrl+-"),
             ("actual", tr_later!("Actual Size"), "Ctrl+0"),
             ("fit", tr_later!("Zoom to Fit"), "Ctrl+9"),
+            LINE,
+            // How the pages of documents are shown
+            ("layout-scroll", tr_later!("Continuous Scroll"), ""),
+            ("layout-pages", tr_later!("Single Page"), ""),
+            ("layout-spread", tr_later!("Two Pages"), ""),
             LINE,
             ("right", tr_later!("Rotate Right"), "Ctrl+R"),
             ("left", tr_later!("Rotate Left"), "Ctrl+Shift+R"),
@@ -221,6 +232,8 @@ struct Window {
     /// Counts files that were shown, so that none has objects of another.
     round: u64,
     document: Document,
+    /// The pages of it, if they are turned
+    book: Book,
     zoom: Zoom,
     space: (f64, f64),
     scroll: (f64, f64),
@@ -268,6 +281,17 @@ impl Window {
     fn version(&self, path: &Path) -> Option<Prop> {
         let version = self.versions.get(path)?;
         Some(val("modified", version.to_string()))
+    }
+
+    fn is_paged(&self) -> bool {
+        self.document.is_paged(self.book.layout)
+    }
+
+    fn is_fit(&self) -> bool {
+        match self.is_paged() {
+            true => self.book.desk.zoom == desk::Zoom::Fit,
+            false => self.zoom == Zoom::Fit,
+        }
     }
 
     fn is_picture(&self) -> bool {
@@ -322,6 +346,7 @@ impl Window {
     fn percent(&self) -> String {
         match self.document.pages.is_empty() {
             true => String::new(),
+            false if self.is_paged() => format!("{:.0}%", self.book.desk.scale() * 100.0),
             false => format!("{:.0}%", self.look().scale * 100.0),
         }
     }
@@ -344,6 +369,9 @@ impl Window {
 
     /// The page in the middle
     fn page(&self) -> usize {
+        if self.is_paged() {
+            return self.book.page;
+        }
         let (pages, _) = self.document.place(self.scale());
         let middle = self.scroll.1 + (self.document.top + self.space.1) / 2.0;
         let above = pages.iter().take_while(|p| p.y <= middle).count();
@@ -470,7 +498,7 @@ impl Viewer {
                         page.view(&format!("side{n}"), "hidden", |_| ());
                         // Fingers are somewhere in this, which stays where it is.
                         let hold = [
-                            val("class", "flex-1 min-w-0 h-full"),
+                            val("class", "relative flex-1 min-w-0 h-full"),
                             val("events", "pinch"),
                         ];
                         page.put_with("view", &format!("hold{n}"), &hold, |page| {
@@ -507,7 +535,7 @@ impl Viewer {
                     });
                 });
             });
-            draw_menus(n, self.settings.is("checks"), page);
+            draw_menus(n, &self.settings, page);
         });
         let window = Window {
             files,
@@ -515,6 +543,7 @@ impl Viewer {
             doing: Activity::default(),
             round: 0,
             document: Document::default(),
+            book: Book::new(self.layout()),
             zoom: Zoom::Fit,
             space: (0.0, 0.0),
             scroll: (0.0, 0.0),
@@ -623,10 +652,16 @@ impl Viewer {
             top: window.document.top,
             ..Default::default()
         };
-        window.zoom = match self.settings.get("zoom") {
-            "actual" => Zoom::Times(1.0),
-            _ => Zoom::Fit,
+        let is_actual = self.settings.get("zoom") == "actual";
+        window.zoom = if is_actual {
+            Zoom::Times(1.0)
+        } else {
+            Zoom::Fit
         };
+        window.book.reset(match is_actual {
+            true => desk::Zoom::Times(1.0),
+            false => desk::Zoom::Fit,
+        });
         window.zooming = None;
         window.scroll = (0.0, 0.0);
         let path = window.path().to_owned();
@@ -677,8 +712,7 @@ impl Viewer {
     fn draw_all(&mut self) {
         let all: Vec<u64> = self.windows.keys().copied().collect();
         for n in all {
-            let checks = self.settings.is("checks");
-            self.page(|page| draw_menus(n, checks, page));
+            self.page(|page| draw_menus(n, &self.settings, page));
             self.draw(n);
         }
     }
@@ -689,14 +723,25 @@ impl Viewer {
 
     /// Together with something else
     fn draw_with(&mut self, n: u64, more: impl FnOnce(&mut Page)) {
+        let turning = Turning::named(self.settings.get("turn"));
         let Some(window) = self.windows.get_mut(&n) else {
             return;
         };
+        window.book.turner.look = turning;
+        // The bars say how large it is, which depends on the space.
+        window.book.arrange(&window.document, window.space);
         let mut page = Page::new(());
         draw_bar(n, window, &mut page);
         draw_tools(n, window, &mut page);
         draw_sidebar(n, window, &mut page);
-        draw_stage(n, window, &mut page);
+        // A page is only in one of both.
+        if window.is_paged() {
+            draw_stage(n, window, &mut page);
+            book::draw(n, window, &mut page);
+        } else {
+            book::draw(n, window, &mut page);
+            draw_stage(n, window, &mut page);
+        }
         more(&mut page);
         page.send(&self.out);
     }
@@ -788,6 +833,9 @@ impl Viewer {
     fn pinch(&mut self, n: u64, props: &[Prop]) -> bool {
         let at = |name| number(props, name).unwrap_or(0.0);
         let point = (at("x"), at("y"));
+        if self.windows.get(&n).is_some_and(Window::is_paged) {
+            return self.pinch_pages(n, point, props);
+        }
         let is_wheel = get(props, "source") == Some("wheel");
         match get(props, "phase").unwrap_or_default() {
             "start" => {
@@ -829,6 +877,30 @@ impl Viewer {
             self.settle(n);
         }
         true
+    }
+
+    /// The same if pages are turned
+    fn pinch_pages(&mut self, n: u64, at: (f64, f64), props: &[Prop]) -> bool {
+        let Some(window) = self.windows.get(&n) else {
+            return false;
+        };
+        let at = (at.0, at.1 - window.document.top);
+        self.turn_with(n, |book, _| {
+            match get(props, "phase").unwrap_or_default() {
+                "start" => {
+                    book.turner.drop_swipe();
+                    book.desk.hold(at);
+                }
+                "move" => {
+                    let times = number(props, "scale").unwrap_or(1.0);
+                    let is_wheel = get(props, "source") == Some("wheel");
+                    book.desk.pinch(times, at, is_wheel);
+                }
+                "double-tap" => book.desk.toggle(at),
+                _ => return book.desk.let_go(),
+            }
+            true
+        })
     }
 
     /// All of it, or something in it
@@ -943,6 +1015,10 @@ impl Viewer {
         let Some(window) = self.windows.get(&n) else {
             return;
         };
+        if window.is_paged() {
+            self.turn_with(n, |book, count| book.go(to, count));
+            return;
+        }
         if !window.has_pages() {
             if to != window.at && to < window.files.len() {
                 self.leave(n, After::Show(to));
@@ -971,16 +1047,150 @@ impl Viewer {
                 "pages" => self.change(n, |w| w.lists_pages = lists_pages),
                 "checks" => {
                     self.change(n, |w| w.checks = checks);
-                    let props = [val("checked", checks.to_string())];
-                    self.page(|page| page.patch("menu-item", &format!("do{n}-checks-m"), &props));
+                    self.show_check(n, "checks");
                 }
-                "zoom" if is_first && is_actual => self.change(n, |w| w.zoom = Zoom::Times(1.0)),
+                "layout" => {
+                    self.lay_out(n, self.layout());
+                    for (name, _) in settings::LAYOUTS {
+                        self.show_check(n, &format!("layout-{name}"));
+                    }
+                }
+                "zoom" if is_first && is_actual => self.change(n, |w| {
+                    w.zoom = Zoom::Times(1.0);
+                    w.book.desk.zoom = desk::Zoom::Times(1.0);
+                }),
                 _ => {}
             }
         }
     }
 
+    fn show_check(&self, n: u64, name: &str) {
+        if let Some((_, is_on)) = checked(name, &self.settings) {
+            let props = [val("checked", is_on.to_string())];
+            self.page(|page| page.patch("menu-item", &format!("do{n}-{name}-m"), &props));
+        }
+    }
+
+    fn layout(&self) -> Layout {
+        Layout::named(self.settings.get("layout"))
+    }
+
+    /// Have documents show their pages in another way, at the page that one sees.
+    fn lay_out(&mut self, n: u64, layout: Layout) {
+        self.settle(n);
+        let Some(window) = self.windows.get_mut(&n) else {
+            return;
+        };
+        if window.book.layout == layout {
+            return;
+        }
+        let page = window.page();
+        window.book.turner.lay_down();
+        window.book.layout = layout;
+        window.book.page = page;
+        self.draw(n);
+        // Without pages that are turned, this scrolls there.
+        if self
+            .windows
+            .get(&n)
+            .is_some_and(|w| w.has_pages() && !w.is_paged())
+        {
+            self.go(n, page);
+        }
+    }
+
+    /// Change something about pages that are turned. Returns whether something has changed.
+    fn turn_with(&mut self, n: u64, f: impl FnOnce(&mut Book, usize) -> bool) -> bool {
+        let Some(window) = self.windows.get_mut(&n).filter(|w| w.is_paged()) else {
+            return false;
+        };
+        let count = window.document.pages.len();
+        let has_changed = f(&mut window.book, count);
+        if has_changed {
+            self.draw(n);
+        }
+        has_changed
+    }
+
+    /// A wheel, fingers or the pointer over pages that are turned
+    fn turn_by(&mut self, n: u64, props: &[Prop]) {
+        self.turn_with(n, |book, count| {
+            let place = book.place(count);
+            let wish = book
+                .turner
+                .scroll(props, &place, Some(&mut book.desk), Instant::now());
+            let (by, is_done) = match wish {
+                Wish::Nothing => return false,
+                Wish::Draw => return true,
+                Wish::Turn(by) => (by, false),
+                Wish::Turned(by) => (by, true),
+            };
+            if let Some(to) = book.step(by, count) {
+                book.go(to, count);
+            }
+            if is_done {
+                book.turner.was_turned();
+            }
+            true
+        });
+    }
+
+    /// The same as [`Self::act`] for what is different if pages are turned. Returns nothing if it isn't.
+    fn act_on_pages(&mut self, n: u64, name: &str) -> Option<bool> {
+        let window = self.windows.get(&n).filter(|w| w.is_paged())?;
+        let has_marks = window.has_marks();
+        let zoom = |book: &mut Book, zoom| {
+            book.desk.resize(zoom, None);
+            true
+        };
+        let turn = |by| {
+            move |book: &mut Book, count| book.step(by, count).is_some_and(|to| book.go(to, count))
+        };
+        Some(match name {
+            "larger" | "smaller" => {
+                self.turn_with(n, |book, _| match book.desk.next(name == "larger") {
+                    Some(times) => zoom(book, desk::Zoom::Times(times)),
+                    None => false,
+                })
+            }
+            "actual" => self.turn_with(n, |book, _| zoom(book, desk::Zoom::Times(1.0))),
+            "fit" => self.turn_with(n, |book, _| zoom(book, desk::Zoom::Fit)),
+            "previous" => self.turn_with(n, turn(-1)),
+            "next" => self.turn_with(n, turn(1)),
+            "right" | "left" if !has_marks => {
+                let window = self.windows.get_mut(&n)?;
+                window.book.turner.lay_down();
+                let by = if name == "right" { 90 } else { 270 };
+                window.document.turn = (window.document.turn + by) % 360;
+                self.draw(n);
+                true
+            }
+            _ => return None,
+        })
+    }
+
+    /// Keys that move a page which is larger than the window, and turn it at its end
+    fn move_page(&mut self, n: u64, key: &str, is_back: bool) -> bool {
+        const STEP: f64 = 60.0;
+        let (is_screen, by) = match key {
+            "ArrowLeft" => (false, (STEP, 0.0)),
+            "ArrowRight" => (false, (-STEP, 0.0)),
+            "ArrowUp" => (false, (0.0, STEP)),
+            "ArrowDown" => (false, (0.0, -STEP)),
+            " " | "PageUp" | "PageDown" => (true, (0.0, 0.0)),
+            _ => return false,
+        };
+        let is_back = is_back || key == "PageUp";
+        self.turn_with(n, |book, _| match is_screen {
+            true => book.desk.screen(if is_back { -1 } else { 1 }),
+            false => book.desk.step(by),
+        })
+    }
+
     fn act(&mut self, n: u64, name: &str, seat: &str) -> bool {
+        if let Some(is_done) = self.act_on_pages(n, name) {
+            return is_done;
+        }
         let Some(window) = self.windows.get(&n) else {
             return false;
         };
@@ -1017,6 +1227,11 @@ impl Viewer {
                 let checks = !self.settings.is("checks");
                 self.settings.set("checks", &checks.to_string(), &self.out);
                 self.set("checks", false);
+            }
+            "layout-scroll" | "layout-pages" | "layout-spread" => {
+                let layout = name.trim_start_matches("layout-");
+                self.settings.set("layout", layout, &self.out);
+                self.set("layout", false);
             }
             "full" => {
                 let is_full = window.is_full;
@@ -1417,6 +1632,65 @@ impl Viewer {
                     window.grabbed = None;
                 }
             }
+            ("book", "scroll") => self.turn_by(n, props),
+            // A page goes along with the pointer, too. Fingers say that themselves.
+            ("book", "pointerdown") => {
+                let place = (number(props, "client-x"), number(props, "client-y"));
+                let is_ours = number(props, "button") == Some(0.0)
+                    && get(props, "pointer-type") != Some("touch");
+                if let (true, Some(x), Some(y), Some(window)) =
+                    (is_ours, place.0, place.1, self.windows.get_mut(&n))
+                {
+                    window.grabbed = (!window.is_marking).then_some((x, y));
+                }
+                self.page(|page| page.focus(&format!("body{n}"), seat));
+            }
+            ("book", "pointermove") => {
+                let (Some(x), Some(y)) = (number(props, "client-x"), number(props, "client-y"))
+                else {
+                    return false;
+                };
+                let Some(window) = self.windows.get_mut(&n) else {
+                    return false;
+                };
+                let Some(old) = window
+                    .grabbed
+                    .as_mut()
+                    .map(|g| std::mem::replace(g, (x, y)))
+                else {
+                    return false;
+                };
+                // Only to the side, unless there is more to see above or below.
+                let down = if window.book.desk.is_larger() {
+                    y - old.1
+                } else {
+                    0.0
+                };
+                let by = [
+                    val("phase", "move"),
+                    val("delta-x", (x - old.0).to_string()),
+                    val("delta-y", down.to_string()),
+                ];
+                self.turn_by(n, &by);
+            }
+            ("book", "pointerup" | "pointercancel") => {
+                let window = self.windows.get_mut(&n);
+                if window.is_some_and(|w| w.grabbed.take().is_some()) {
+                    self.turn_by(n, &[val("phase", "end")]);
+                }
+            }
+            ("book", "dblclick") => {
+                let Some(window) = self.windows.get(&n).filter(|w| !w.is_marking) else {
+                    return false;
+                };
+                let top = window.document.top;
+                let at = |name| number(props, name).unwrap_or(0.0);
+                let at = (at("x"), at("y") - top);
+                self.turn_with(n, |book, _| {
+                    book.desk.toggle(at);
+                    true
+                });
+            }
             ("hold", "pinch") => return self.pinch(n, props),
             // Dots are drawn fast.
             ("all", "dblclick") if self.windows.get(&n).is_some_and(|w| w.is_marking) => {
@@ -1476,6 +1750,26 @@ impl Viewer {
         {
             return false;
         }
+        if window.is_paged()
+            && let Some(key) = get(props, "key")
+        {
+            let is_back = has(props, "mod-shift") && key == " ";
+            if self.move_page(n, key, is_back) {
+                return true;
+            }
+            let action = match key {
+                "ArrowUp" | "PageUp" | "ArrowLeft" => Some("previous"),
+                " " if is_back => Some("previous"),
+                "ArrowDown" | "PageDown" | "ArrowRight" | " " => Some("next"),
+                _ => None,
+            };
+            if let Some(action) = action {
+                return self.act(n, action, seat);
+            }
+        }
+        let Some(window) = self.windows.get(&n) else {
+            return false;
+        };
         let space = window.document.free(window.space);
         let is_wider = window.document.place(window.scale()).1.0 > window.space.0 + 0.5;
         let is_paper = window.document.is_paper;
@@ -1520,6 +1814,24 @@ impl Viewer {
         self.act(n, action, seat)
     }
 
+    /// How long there is nothing to do by itself
+    fn rest(&self) -> Duration {
+        let turned = self.windows.values().filter_map(|w| w.book.turner.due());
+        let rest = turned
+            .min()
+            .map(|due| due.saturating_duration_since(Instant::now()));
+        rest.unwrap_or(Duration::from_secs(60))
+    }
+
+    /// Pages that were turned lie there now.
+    fn lay_pages(&mut self) {
+        let now = Instant::now();
+        let is_due = |w: &Window| w.book.turner.due().is_some_and(|due| due <= now);
+        let all = self.windows.iter().filter(|(_, w)| is_due(w));
+        let all: Vec<u64> = all.map(|(n, _)| *n).collect();
+        all.into_iter().for_each(|n| self.draw(n));
+    }
+
     fn scrolled(&self, n: u64, by: (f64, f64)) -> bool {
         self.scroll_by(n, by);
         true
@@ -1546,17 +1858,24 @@ pub fn run(io: Io, args: Vec<String>) -> i32 {
         true => viewer.start(),
         false => viewer.open(paths),
     }
-    byo_kit::input::read_from(io.input, |commands| {
-        if byo_kit::formats::is_new(&commands) {
-            viewer.draw_all();
-        }
-        for command in commands {
-            if !viewer.update(command) {
-                byo::pipes::exit(0);
-            }
-        }
+    let (sender, inputs) = mpsc::channel();
+    std::thread::spawn(move || {
+        byo_kit::input::read_from(io.input, |commands| drop(sender.send(commands)));
     });
-    0
+    loop {
+        match inputs.recv_timeout(viewer.rest()) {
+            Ok(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    viewer.draw_all();
+                }
+                if !commands.into_iter().all(|c| viewer.update(c)) {
+                    return 0;
+                }
+            }
+            Err(RecvTimeoutError::Timeout) => viewer.lay_pages(),
+            Err(RecvTimeoutError::Disconnected) => return 0,
+        }
+    }
 }
 
 #[cfg(test)]

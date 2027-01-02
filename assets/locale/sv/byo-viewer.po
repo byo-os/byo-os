@@ -82,6 +82,22 @@ msgid "Delete Annotation"
 msgstr "Radera märkning"
 
 #: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Continuous Scroll"
+msgstr "Kontinuerlig rullning"
+
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Single Page"
+msgstr "En sida"
+
+#. Two pages of a book next to each other
+#: apps/viewer/src/lib.rs
+#: apps/viewer/src/settings.rs
+msgid "Two Pages"
+msgstr "Två sidor"
+
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "Genomskinlighetsrutnät"
 
@@ -156,6 +172,18 @@ msgstr "Verklig storlek"
 #: apps/viewer/src/settings.rs
 msgid "Default zoom"
 msgstr "Förvald zoom"
+
+#: apps/viewer/src/settings.rs
+msgid "Show documents as"
+msgstr "Visa dokument som"
+
+#: apps/viewer/src/settings.rs
+msgid "Page turning"
+msgstr "Sidvändning"
+
+#: apps/viewer/src/settings.rs
+msgid "For documents that are shown as single pages or two pages"
+msgstr "För dokument som visas som enstaka sidor eller två sidor"
 
 #: apps/viewer/src/settings.rs
 msgid "Show document pages in the sidebar"

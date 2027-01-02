@@ -2140,6 +2140,22 @@ msgid "The folder with your books. If empty, it’s Books in your Documents fold
 msgstr "आपकी किताबों का फ़ोल्डर। ख़ाली होने पर दस्तावेज़ फ़ोल्डर में Books।"
 
 #: apps/config-editor/src/known.rs
+msgid "The size of pages in books. With “auto”, pages are as large as the window."
+msgstr "किताबों के पृष्ठों का आकार। “auto” के साथ पृष्ठ विंडो जितने बड़े होते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "The zoom for pages with a fixed size: “fit”, or a number such as 1.5."
+msgstr "तय आकार के पृष्ठों का ज़ूम: “fit” या 1.5 जैसी कोई संख्या।"
+
+#: apps/config-editor/src/known.rs
+msgid "How pages are turned."
+msgstr "पृष्ठ कैसे पलटे जाते हैं।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether you have agreed to search this website for books."
+msgstr "क्या आपने इस वेबसाइट पर किताबें खोजने की सहमति दी है।"
+
+#: apps/config-editor/src/known.rs
 msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
 msgstr "वह क्षेत्र जिसके अनुसार फ़ॉर्मैट चलते हैं, जैसे “und_PT” या “de_DE”। “auto” सिस्टम की भाषा के अनुसार चलता है।"
 
@@ -2538,6 +2554,10 @@ msgstr "साइडबार में पेज के थंबनेल द�
 #: apps/config-editor/src/known.rs
 msgid "Show a grid behind transparent images."
 msgstr "पारदर्शी इमेज के पीछे ग्रिड दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether documents scroll, or have one or two pages to turn."
+msgstr "दस्तावेज़ स्क्रोल होते हैं या उनमें पलटने के लिए एक या दो पृष्ठ होते हैं।"
 
 #: apps/config-editor/src/known.rs
 msgid "The ID of the device that is controlled."
