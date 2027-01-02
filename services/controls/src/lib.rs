@@ -46,6 +46,7 @@ use byo::pipes::Io;
 use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use byo::{byo_read_props, byo_write};
+use byo_kit::localized::second;
 use byo_kit::mirror;
 use byo_kit::native::Native;
 use tracing::{debug, info};
@@ -56,7 +57,7 @@ use crate::bottom::Target;
 use crate::expand::{
     expand_button, expand_checkbox, expand_scroll_view, expand_scrollbar, expand_slider,
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
-    patch_slider_state,
+    patch_second, patch_slider_state,
 };
 use crate::forms::Forms;
 use crate::list::Lists;
@@ -110,6 +111,8 @@ struct StdinHandler {
     tabs: Tabs,
     pulls: Pulls,
     menus: Menus,
+    /// The second language of labels, and which have one
+    second: (String, String),
     /// The language and so on that everything was drawn in
     written: byo_kit::formats::Since,
     /// Which controls are widgets of the platform
@@ -175,6 +178,7 @@ impl Handler for StdinHandler {
 impl StdinHandler {
     fn new(stdout: impl Write + 'static) -> Self {
         Self {
+            second: Default::default(),
             daemon: Daemon::new(),
             lists: Lists::default(),
             selects: Selects::default(),
@@ -308,6 +312,8 @@ impl StdinHandler {
                     "scroll-arrows",
                     "scroll-bar-side",
                     "group-look",
+                    "second-language",
+                    "second-language-for",
                     "switch-look",
                     "direction",
                     "tab-look",
@@ -944,6 +950,24 @@ impl StdinHandler {
                     self.alerts.set_vertical(is_vertical);
                     if mirror::set_vertical(is_vertical) {
                         self.bars.turned(&mut self.stdout)?;
+                    }
+                }
+                "second-language" | "second-language-for" => {
+                    let value = match prop {
+                        Prop::Value { value, .. } => value.to_string(),
+                        _ => String::new(),
+                    };
+                    match prop.key() {
+                        "second-language" => self.second.0 = value,
+                        _ => self.second.1 = value,
+                    }
+                    if second::set(&self.second.0, &self.second.1) {
+                        self.rows.show_second(&mut self.stdout)?;
+                        self.sources.show_second(&mut self.stdout)?;
+                        let all = self.daemon.controls.values();
+                        let mut all = all.filter(|s| matches!(s.kind(), ControlKind::Button));
+                        Emitter::new(&mut self.stdout)
+                            .frame(|em| all.try_for_each(|s| patch_second(em, s)))?;
                     }
                 }
                 "group-look" => self.rows.set_etched(&mut self.stdout, is("etched"))?,

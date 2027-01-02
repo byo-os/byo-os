@@ -422,6 +422,12 @@ const WIDGETS: &[(&str, &str)] = &[
         "form-group",
         "rounded-xl bg-raised border border-line px-4 py-1",
     ),
+    ("form-group-head", "w-full"),
+    ("second-label", "text-fg-muted"),
+    // The same for titles of windows and groups
+    ("second-title", ""),
+    ("window-label", "text-fg-muted"),
+    ("window-label-active", ""),
     ("form-group-title", "font-semibold text-fg"),
     ("form-group-note", "text-fg-muted"),
     ("form-row", "gap-4 py-2 min-h-[48px]"),
@@ -775,6 +781,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("floating-panel-close-pressed", "bg-highlight"),
     ("floating-panel-sign", "bg-fg-muted"),
     ("menu-bar", "bg-surface"),
+    // What is in the bar of the panel, which its background isn't around
+    ("menu-bar-content", ""),
     ("menu-bar-item", "rounded"),
     ("menu-bar-item-active", "bg-control"),
     // The titles of menus in windows, on top of the ones before, and what is after each. Without a theme, there is nothing.
@@ -856,6 +864,7 @@ const WIDGETS: &[(&str, &str)] = &[
     // What fills it in most apps, on top of that
     ("sidebar-back", "bg-raised"),
     ("side-item", "rounded-lg"),
+    ("side-item-label", "text-fg"),
     ("side-item-selected", "bg-row-selected"),
     // The same if the platform draws the row itself: only what colors the things in it have
     ("side-item-selected-inside", ""),
@@ -967,6 +976,10 @@ const WINDOWS: &[(&str, &str)] = &[
     ("window-button-hover", ""),
     ("window-button-inactive", ""),
     // The one at the other end of the title bar, and what is in it if it opens the menu
+    // What is written on them, in themes with words instead of signs
+    ("window-button-word", "text-fg"),
+    ("window-button-close-word", ""),
+    ("window-button-word-inactive", ""),
     ("window-button-menu", ""),
     ("window-menu-sign", "w-[11px] h-[3px] bg-fg"),
     ("window-menu-sign-inactive", "bg-fg-muted"),

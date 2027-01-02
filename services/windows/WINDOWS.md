@@ -228,7 +228,9 @@ them, everything is as described above:
 | `window-frame-corners=plain`, `notches` or `arms` | Marks at the corners of the frame, where it can be resized to both sides: lines across it, or two bars. They are only there to be seen |
 | `window-button-width`, `window-button-height`, `window-close-width` | Of squares and boxes, from 11 to 48 wide, 11 to 32 high, and lower than the title bar. The one that closes can be wider than the others, up to 64. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are, for windows that say so in `bar-height` |
-| `window-frame-width`, `window-frame-top`, `window-frame-bottom` | How wide the frame around windows is, and how high above the title bar, from 1 to 8, and below the window, from 1 to 12 |
+| `window-frame-width`, `window-frame-top`, `window-frame-bottom` | How wide the frame around windows is, and how high above the title bar and below the window, from 1 to 40 |
+| `window-labels=frame` | The frame says below the window which app it is, whether it is active, and how large it is, if there is enough space |
+| `window-words=none`, `usual` or `stern` | Words on the buttons instead of signs: Minimize, Maximize and Close, or Terminate if it is `stern`. They are in the language of the person |
 | `window-box-width` | The same for dialogs without a title bar, if it is something else |
 
 Sizes that are too small or too large get the closest one that works.
@@ -256,6 +258,9 @@ The setting `buttons` still counts if a theme says nothing about buttons and sig
 |---|---|
 | `window`, `window-active`, `sheet` | the whole window |
 | `window-frame`, `window-frame-active`, `window-frame-box` | the frame around it, and what is different about it for a [dialog in a box](#in-themes-without-sheets) |
+| `window-label`, `window-label-active` | what the frame says with `window-labels=frame` |
+| `window-button-word`, `window-button-word-inactive`, `window-button-close-word` | the words on the buttons with `window-words` |
+| `second-title` | the title in the [second language](../localization/LOCALIZATION.md#labels-in-two-languages), after the other one |
 | `titlebar`, `titlebar-text`, `titlebar-lines`, each also with `-active` | the title bar |
 | `titlebar-menu`, `titlebar-menu-sign`, `titlebar-menu-sign-active` | the sign after the title with `window-signs=flat` |
 | `titlebar-wide`, `titlebar-wide-sides`, `titlebar-wide-bar`, each also with `-active` | what is there instead with `titlebar-shape=wide`: the title bar up to the edge, lines at the sides of the whole window, and what is only between those |

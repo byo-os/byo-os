@@ -286,7 +286,7 @@ impl<W: Write> Panel<W> {
             "+view {bar} screen={id} order=540000 events=pointerdown
                 class=\"absolute left-0 top-0 w-full h-[{HEIGHT}px] dir-auto\" {{
                 +view {bar}-back class=\"absolute left-0 top-0 w-full h-full pointer-events-none skin-menu-bar\"
-                +view {bar}-in class=\"flex flex-row items-center w-full h-full px-2 opacity-50\" {{
+                +view {bar}-in class=\"flex flex-row items-center w-full h-full px-2 opacity-50 skin-menu-bar-content\" {{
                     {inside}
                     +view {bar}-space class=\"flex-1 min-w-0\"
                     +text {bar}-clock content={} class=\"text-sm px-2 text-fg\"

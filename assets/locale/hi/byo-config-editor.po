@@ -1092,6 +1092,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "सेटिंग्ज़ के समूहों की शैली: कार्ड पर पंक्तियाँ, या आउटलाइन वाला ज़्यादा सघन समूह। ख़ाली होने पर थीम तय करती है।"
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr "एक और भाषा जिसमें लेबल भी दिखाए जाते हैं, जैसे “ja”, या “none”। खाली होने पर, थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr "किन लेबल में दूसरी भाषा है और उसका आकार, जैसे “title=lg group=base menu=none”। खाली होने पर, थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr "“frame” होने पर, विंडो का फ़्रेम उसका ऐप, स्थिति और आकार दिखाता है। खाली होने पर, थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr "विंडो के बटनों पर चिह्नों के बजाय शब्द। खाली होने पर, थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "विंडो और डायलॉग में टैब की शैली। ख़ाली होने पर थीम तय करती है।"
 

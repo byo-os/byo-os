@@ -50,7 +50,7 @@ pub static LOGOS: &[Wall] = &[
     wall(
         ("logo-blueprint", tr_later!("Blueprint")),
         Group::Logo,
-        &["menlo-classic"],
+        &["menlo-classic", "blueprint"],
         &[0x1c4e8f, 0xdcebff],
         &[0x0b2344, 0x9cc4f5],
         logo_blueprint,
@@ -86,7 +86,7 @@ pub static ABSTRACT: &[Wall] = &[
         // Translators: The name of an abstract wallpaper
         ("bloom", tr_later!("Bloom")),
         Group::Abstract,
-        &["redmond-glass"],
+        &["redmond-glass", "text-mode", "phosphor"],
         &[0xdcebfb, 0x1f6fe5, 0x7cc5ff, 0x0a3fb0],
         &[0x050b1c, 0x0f4bd0, 0x58b0ff, 0x061a5c],
         bloom,
@@ -111,7 +111,7 @@ pub static ABSTRACT: &[Wall] = &[
     wall(
         ("swell-sea", tr_later!("Swell, Sea")),
         Group::Abstract,
-        &["cupertino-pinstripe"],
+        &["cupertino-pinstripe", "candy-shell"],
         &[0xe9f8f4, 0xa5e3df, 0x54bfd0, 0x258bbd, 0x17589a, 0x10306b],
         &[0x12343b, 0x10505a, 0x0c4562, 0x0a3157, 0x071f43, 0x04102a],
         swell,
@@ -127,7 +127,7 @@ pub static ABSTRACT: &[Wall] = &[
     wall(
         ("satin-graphite", tr_later!("Satin, Graphite")),
         Group::Abstract,
-        &["redwood-classic"],
+        &["redwood-classic", "rack-unit"],
         &[0xdadde2, 0x8d939e, 0xffffff],
         &[0x0b0c0e, 0x2d3138, 0x6a717d],
         satin,
@@ -159,7 +159,7 @@ pub static ABSTRACT: &[Wall] = &[
     wall(
         ("contours", tr_later!("Contour Lines")),
         Group::Abstract,
-        &["paper"],
+        &["paper", "hologram"],
         &[0xf3efe4, 0xe4dcc6, 0x7a6f55],
         &[0x12201c, 0x1a2e28, 0x6fa88f],
         contours,
@@ -167,7 +167,7 @@ pub static ABSTRACT: &[Wall] = &[
     wall(
         ("marbled", tr_later!("Marbled Ink")),
         Group::Abstract,
-        &["workstation-classic", "mountain-view-studio"],
+        &["workstation-classic", "mountain-view-studio", "illuminated"],
         &[0xf4ecdd, 0x27406b, 0xc2573f, 0xe0b45a, 0xf4ecdd],
         &[0x11131c, 0x2b4a80, 0x8a3b2f, 0x9a7a3c, 0x11131c],
         marbled,
@@ -224,7 +224,7 @@ pub static ABSTRACT: &[Wall] = &[
         // Translators: A wallpaper that looks like glazed ceramics
         ("glaze", tr_later!("Glazed")),
         Group::Abstract,
-        &["ceramic"],
+        &["ceramic", "candy-shell"],
         &[0x4f79b7, 0x7fa4d6, 0xdfeaf7],
         &[0x1a2c48, 0x2f4c78, 0x8fb0dd],
         glaze,
@@ -243,7 +243,7 @@ pub static SCENES: &[Wall] = &[
     wall(
         ("meadow", tr_later!("Green Hill")),
         Group::Scene,
-        &["redmond-blue"],
+        &["redmond-blue", "pocket-quest"],
         &[0x2f6fd0, 0xbfe0fb, 0x8fc13e, 0x3f7d1e],
         &[0x060d26, 0x24386b, 0x1f4a2c, 0x0a1f16],
         meadow,
@@ -251,7 +251,7 @@ pub static SCENES: &[Wall] = &[
     wall(
         ("clouds", tr_later!("Clouds")),
         Group::Scene,
-        &["redmond-classic"],
+        &["redmond-classic", "save-point"],
         &[0x3d7cc9, 0xa9cdf0, 0xffffff],
         &[0x080f22, 0x1d2f55, 0x5f7199],
         clouds,
@@ -259,7 +259,7 @@ pub static SCENES: &[Wall] = &[
     wall(
         ("spheres", tr_later!("Mirror Spheres")),
         Group::Scene,
-        &["redwood-classic", "mountain-view-studio"],
+        &["redwood-classic", "mountain-view-studio", "santa-clara"],
         &[0x5f8fd0, 0xe7eefb, 0xe8e2d6, 0x8a2f2b],
         &[0x05070d, 0x28304a, 0x5d6478, 0x1a1c24],
         spheres,
@@ -291,7 +291,7 @@ pub static SCENES: &[Wall] = &[
     wall(
         ("planet", tr_later!("Ringed Planet")),
         Group::Scene,
-        &["redwood-classic", "menlo-classic"],
+        &["redwood-classic", "menlo-classic", "hologram"],
         &[0x0a0a18, 0xe2b981, 0x8d5a4a],
         &[],
         planet,

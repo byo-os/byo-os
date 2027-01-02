@@ -57,6 +57,7 @@ use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 use byo_kit::formats;
 use byo_kit::keys::KeyStyle;
+use byo_kit::localized::second;
 
 use byo::tree::{ObjectState, ObjectTree};
 use byo_kit::objects::{is, text};
@@ -1365,6 +1366,8 @@ impl Daemon {
     fn update_look(&mut self) -> io::Result<()> {
         let appearances = self.others.objects_of_type("appearance").into_iter();
         let appearance = appearances.min_by(|a, b| a.id.cmp(&b.id));
+        let second = |name: &str| appearance.map(|a| text(a, name)).unwrap_or_default();
+        let is_translated = second::set(second("second-language"), second("second-language-for"));
         let look = Look {
             has_handle: match self.handle.as_str() {
                 "always" => true,
@@ -1390,7 +1393,10 @@ impl Daemon {
         // Those on a phone find out when they are on a desktop again.
         let is_old = |w: &Window| w.phone.is_none() && w.look != w.own_look(look);
         if look == old && !self.windows.values().any(is_old) {
-            return Ok(());
+            return match is_translated {
+                true => self.translate(),
+                false => Ok(()),
+            };
         }
         let with_opening = Look {
             opening: look.opening,

@@ -199,7 +199,11 @@ impl Areas {
 /// Whether colors change so slowly from one pixel to the next that one would see steps
 fn is_slow(look: &Look) -> bool {
     match look {
-        Look::Gradient(_) | Look::Shadow(_) | Look::Relief(_) | Look::Splash(_) => true,
+        Look::Gradient(_)
+        | Look::Shadow(_)
+        | Look::Relief(_)
+        | Look::Splash(_)
+        | Look::Matter(_) => true,
         Look::Group(group) => group.backdrop.is_some(),
         _ => false,
     }

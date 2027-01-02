@@ -6,6 +6,7 @@ use std::time::Instant;
 use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::localized::second::{self, Kind};
 
 use crate::Daemon;
 use crate::controls::{BarShape, Buttons, Use};
@@ -213,9 +214,14 @@ impl Window {
     }
 
     fn title_class(&self) -> &'static str {
-        match self.looks_active() {
-            true => "truncate skin-titlebar-text skin-titlebar-text-active",
-            false => "truncate skin-titlebar-text",
+        // The one in the second language is cut off first.
+        match (self.looks_active(), self.second().is_some()) {
+            (true, false) => "truncate skin-titlebar-text skin-titlebar-text-active",
+            (false, false) => "truncate skin-titlebar-text",
+            (true, true) => {
+                "truncate shrink-0 max-w-full skin-titlebar-text skin-titlebar-text-active"
+            }
+            (false, true) => "truncate shrink-0 max-w-full skin-titlebar-text",
         }
     }
 
@@ -233,7 +239,25 @@ impl Window {
         };
         // Without a title, the lines at its sides would have a gap.
         let look = if self.is_over { "hidden" } else { look };
-        format!("min-w-0 overflow-hidden{events} {look}")
+        let row = match self.second().is_some() {
+            true => " flex-row items-center gap-2",
+            false => "",
+        };
+        format!("min-w-0 overflow-hidden{row}{events} {look}")
+    }
+
+    /// The title in a second language, if the theme has one. That of a file or website isn't translated.
+    fn second(&self) -> Option<[Prop; 3]> {
+        let second = second::of(Kind::Title, "", &self.bar_title())?;
+        let class = format!(
+            "min-w-0 truncate skin-second-label skin-second-title {}",
+            second.size
+        );
+        Some([
+            Prop::val("content", second.text),
+            Prop::val("lang", second.language),
+            Prop::val("class", class),
+        ])
     }
 
     /// The lines at both sides of the title, which only some themes have
@@ -415,12 +439,13 @@ impl Window {
         if !self.shown_path().is_empty() {
             around.push(Prop::val("events", "pointerdown"));
         }
-        em.upsert_with(
-            "view",
-            &clip,
-            &around,
-            |em| byo_write!(em, +text {title_id} content={title.as_str()} class={class}),
-        )?;
+        em.upsert_with("view", &clip, &around, |em| {
+            byo_write!(em, +text {title_id} content={title.as_str()} class={class})?;
+            match self.second() {
+                Some(props) => em.upsert("text", &part("second"), &props),
+                None => Ok(()),
+            }
+        })?;
         let Some(sign) = self.title_sign() else {
             return Ok(());
         };
@@ -532,6 +557,7 @@ impl Window {
             parts.extend(self.grips().iter().map(|(name, _)| *name));
         }
         parts.extend(self.marks().iter().map(|(name, _)| *name));
+        parts.extend(self.has_labels().then_some("labels"));
         parts.extend(self.wide_back().iter().map(|(name, _)| *name));
         parts
     }

@@ -7,6 +7,16 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Terminate"
+msgstr "Завершити"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Maximize"
+msgstr "Розгорнути"
+
+#: services/windows/src/controls.rs
 #: services/windows/src/manager.rs
 msgid "Minimize"
 msgstr "Згорнути"
@@ -104,6 +114,14 @@ msgstr "Перемістити на {screen}"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "Робочий стіл {number}"
+
+#: services/windows/src/window.rs
+msgid "Active"
+msgstr "Активне"
+
+#: services/windows/src/window.rs
+msgid "Inactive"
+msgstr "Неактивне"
 
 #~ msgid "Edited"
 #~ msgstr "Змінено"

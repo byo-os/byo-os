@@ -1088,6 +1088,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "设置分组的样式：卡片上的行，或更紧凑的带轮廓分组。如果为空，则由主题决定。"
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr "标签同时显示的另一种语言，例如“ja”，或“none”。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr "哪些标签有第二语言及其大小，例如“title=lg group=base menu=none”。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr "使用“frame”时，窗口的边框会显示其应用、状态和大小。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr "窗口按钮上代替符号的文字。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "窗口和对话框中标签页的样式。如果为空，则由主题决定。"
 

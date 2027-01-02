@@ -763,6 +763,16 @@ msgstr "Спокойные"
 msgid "Playful"
 msgstr "Забавные"
 
+#. The border around a place that is defended
+#: libs/scenes/src/walls/alarm.rs
+msgid "Outer Perimeter"
+msgstr "Внешний периметр"
+
+#. A net of stations that pass on signals
+#: libs/scenes/src/walls/alarm.rs
+msgid "Relay Net"
+msgstr "Сеть ретрансляторов"
+
 #: libs/scenes/src/walls/art.rs
 msgid "Stacked Letters"
 msgstr "Буквы стопкой"
@@ -1082,6 +1092,26 @@ msgstr "Крошечные буквы"
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lost Pointers"
 msgstr "Потерянные указатели"
+
+#. The map of a game, seen from above
+#: libs/scenes/src/walls/worlds.rs
+msgid "Overworld"
+msgstr "Карта мира"
+
+#. The characters that programs filled the screen with before there were windows
+#: libs/scenes/src/walls/worlds.rs
+msgid "Character Cells"
+msgstr "Знакоместа"
+
+#. A planet drawn with lines, as on old screens
+#: libs/scenes/src/walls/worlds.rs
+msgid "Wireframe Planet"
+msgstr "Каркасная планета"
+
+#. A tower of steps in Mesopotamia
+#: libs/scenes/src/walls/worlds.rs
+msgid "Ziggurat"
+msgstr "Зиккурат"
 
 #. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs

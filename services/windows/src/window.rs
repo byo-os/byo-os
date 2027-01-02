@@ -7,6 +7,8 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 use byo_kit::app_menu::Titles;
+use byo_kit::localized::second::{self, Kind};
+use byo_kit::tr;
 
 pub use byo_kit::motion::Point;
 
@@ -150,6 +152,8 @@ const MARKS: [(&str, &str, &str, bool); 8] = [
     ("markbottomright", "right", "bottom", false),
     ("markrightbottom", "right", "bottom", true),
 ];
+/// How high the part of the frame below a window has to be for words in it
+const LEAST_FOR_LABELS: f64 = 13.0;
 /// How long they are if they are bars
 const ARM: f64 = 12.0;
 
@@ -1218,7 +1222,64 @@ impl Window {
         for (name, class) in self.marks() {
             em.patch("view", &part(name), &[class])?;
         }
-        Ok(())
+        self.draw_labels(em)
+    }
+
+    /// Whether the theme writes what there is to say about a window below it, in the frame
+    pub fn has_labels(&self) -> bool {
+        self.look.has_labels && self.has_frame() && !self.is_sheet() && !self.is_box()
+    }
+
+    /// The app, whether the window is the active one, and its size. They are only there to be seen: others get to know that from
+    /// the window itself.
+    fn draw_labels<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if !self.has_labels() {
+            return Ok(());
+        }
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let high = self.look.frame_bottom();
+        let is_shown = self.mode == Mode::Floating && high >= LEAST_FOR_LABELS;
+        let class = match is_shown {
+            true => format!(
+                "absolute dir-auto left-1 right-1 bottom-[-{high}px] h-[{high}px] flex-row items-center \
+                 justify-between gap-3 overflow-hidden pointer-events-none"
+            ),
+            false => "hidden".to_owned(),
+        };
+        let props = [
+            Prop::val("class", class),
+            Prop::val("aria-hidden", "true"),
+            Prop::val("order", "-1"),
+        ];
+        let state = match self.active {
+            true => tr!("Active"),
+            false => tr!("Inactive"),
+        };
+        let size = format!("{} × {}", self.size.w.round(), self.size.h.round());
+        let look = match self.active {
+            true => "skin-window-label skin-window-label-active",
+            false => "skin-window-label",
+        };
+        let second = second::of(Kind::Title, "xs", state);
+        let second = second.map_or("", |s| s.text).to_owned();
+        let texts = [
+            ("labelapp", self.app.clone()),
+            (
+                "labelstate",
+                format!("{state} {second}").trim_end().to_owned(),
+            ),
+            ("labelsize", size),
+        ];
+        em.upsert_with("view", &part("labels"), &props, |em| {
+            texts.into_iter().try_for_each(|(name, content)| {
+                let class = match content.is_empty() {
+                    true => "hidden".to_owned(),
+                    false => format!("text-xs whitespace-nowrap {look}"),
+                };
+                let props = [Prop::val("content", content), Prop::val("class", class)];
+                em.upsert("text", &part(name), &props)
+            })
+        })
     }
 
     /// What some themes have at the corners of the frame. They show where it can be resized to both sides, and are only
@@ -1714,7 +1775,7 @@ impl Window {
             let props = [class, Prop::val("order", "-1")];
             em.upsert("view", &format!("{}-{name}", self.prefix), &props)?;
         }
-        Ok(())
+        self.draw_labels(em)
     }
 
     /// What one can resize it with, with their props. In some themes, only the corners are for that, and

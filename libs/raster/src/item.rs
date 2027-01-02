@@ -6,6 +6,7 @@ use glam::{Affine2, IVec2, Mat2, Vec2, Vec4};
 
 use crate::effect::{Edges, Relief, Splash};
 use crate::group::Group;
+use crate::matter::Matter;
 use crate::region::{IRect, Region};
 use crate::shape::{Border, Fill, Glyphs, Gradient, Picture, RoundBox, Shadow};
 
@@ -22,6 +23,7 @@ pub enum Look {
     Invert(RoundBox),
     Relief(Arc<Relief>),
     Splash(Splash),
+    Matter(Arc<Matter>),
     Group(Box<Group>),
     /// Nothing is drawn, but what there is so far is kept for something later.
     Capture(Capture),
@@ -163,7 +165,7 @@ impl Item {
     /// About how many pixels with only a color one of these is
     pub(crate) fn work(&self) -> i64 {
         match &self.look {
-            Look::Relief(_) | Look::Splash(_) | Look::Shadow(_) => 16,
+            Look::Relief(_) | Look::Splash(_) | Look::Shadow(_) | Look::Matter(_) => 16,
             Look::Group(group) if !group.is_simple() => 16,
             _ => 1,
         }
@@ -190,6 +192,7 @@ impl Item {
             Look::Invert(shape) => of(shape),
             Look::Relief(l) => of(&l.shape),
             Look::Splash(l) => of(&l.shape),
+            Look::Matter(l) => of(&l.shape),
             Look::Group(l) => (Vec2::ZERO, l.size),
             Look::Capture(_) => {
                 let matrix = self.place.matrix2;

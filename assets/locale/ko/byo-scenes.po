@@ -761,6 +761,16 @@ msgstr "차분함"
 msgid "Playful"
 msgstr "장난기 가득"
 
+#. The border around a place that is defended
+#: libs/scenes/src/walls/alarm.rs
+msgid "Outer Perimeter"
+msgstr "외곽 방어선"
+
+#. A net of stations that pass on signals
+#: libs/scenes/src/walls/alarm.rs
+msgid "Relay Net"
+msgstr "중계망"
+
 #: libs/scenes/src/walls/art.rs
 msgid "Stacked Letters"
 msgstr "쌓아 올린 글자"
@@ -1080,6 +1090,26 @@ msgstr "아주 작은 글자"
 #: libs/scenes/src/walls/tiles.rs
 msgid "Lost Pointers"
 msgstr "길 잃은 포인터"
+
+#. The map of a game, seen from above
+#: libs/scenes/src/walls/worlds.rs
+msgid "Overworld"
+msgstr "월드맵"
+
+#. The characters that programs filled the screen with before there were windows
+#: libs/scenes/src/walls/worlds.rs
+msgid "Character Cells"
+msgstr "문자 셀"
+
+#. A planet drawn with lines, as on old screens
+#: libs/scenes/src/walls/worlds.rs
+msgid "Wireframe Planet"
+msgstr "와이어프레임 행성"
+
+#. A tower of steps in Mesopotamia
+#: libs/scenes/src/walls/worlds.rs
+msgid "Ziggurat"
+msgstr "지구라트"
 
 #. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs

@@ -55,7 +55,7 @@ pub static ALL: &[Wall] = &[
     ),
     fun(
         ("night-shift", tr_later!("Night Shift")),
-        &["menlo-classic", "redmond-vintage"],
+        &["menlo-classic", "redmond-vintage", "light-grid"],
         &[0x0b0f2a, 0x2b2a5c, 0xffd873],
         &[],
         night_shift,
@@ -76,7 +76,7 @@ pub static ALL: &[Wall] = &[
     ),
     fun(
         ("memphis", tr_later!("Saturday Morning")),
-        &["mountain-view-studio"],
+        &["mountain-view-studio", "sketchbook"],
         &[0xffd9e6, 0x24252e, 0xffc93c, 0x1fb5ad, 0xff5d5d, 0x6a5cff],
         &[0x2b2140, 0xf4eefc, 0xffc93c, 0x1fb5ad, 0xff5d5d, 0x8f84ff],
         memphis,
@@ -90,7 +90,7 @@ pub static ALL: &[Wall] = &[
     ),
     fun(
         ("cat-stars", tr_later!("Cat Among the Stars")),
-        &["redwood-classic"],
+        &["redwood-classic", "captains-desk"],
         &[0x0a1030, 0x27386e, 0xfff3cf],
         &[],
         cat_stars,
@@ -104,14 +104,14 @@ pub static ALL: &[Wall] = &[
     ),
     fun(
         ("calm-screen", tr_later!("Everything Is Fine")),
-        &["redmond-classic"],
+        &["redmond-classic", "text-mode"],
         &[0x0a2f9e, 0xffffff],
         &[],
         calm_screen,
     ),
     fun(
         ("paper-planes", tr_later!("Paper Planes")),
-        &["cupertino-classic"],
+        &["cupertino-classic", "sketchbook"],
         &[0xbfe3f5, 0xeaf6fb, 0xffffff, 0x8fb4c9],
         &[0x17263c, 0x24405c, 0xc9d8e6, 0x6c86a0],
         paper_planes,

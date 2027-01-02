@@ -64,7 +64,7 @@ static DOMAINS: [Domain; 68] = [
          launcher-look scroll-bar-side window-frame-bottom dock-side window-title search-sign panel-logo window-signs \
          window-frame-corners sheet-look button-order dialog-buttons window-animation window-drag window-zoom titlebar-height window-button-width window-button-gap \
          window-close-width window-button-height window-frame-width window-frame-top window-box-width scroll-bars overscroll \
-         scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look dial-look",
+         scroll-arrows pixel-fonts menu-look menu-signs group-look second-language second-language-for window-labels window-words tab-look select-look navigation-look stepper-look switch-look dial-look",
         "text-scale text-smoothing text-contrast text-sharpness pointer-size", "device"),
     domain("audio-recorder", "quality", "", "input folder"),
     // Turned off on one device, it must not end the backups of the others.

@@ -1092,6 +1092,22 @@ msgid "The style of groups of settings: rows on a card, or a more compact group 
 msgstr "Тохиргооны бүлгийн хэв маяг: карт дээрх мөрүүд эсвэл хүрээтэй, илүү нягт бүлэг. Хоосон бол загвар шийднэ."
 
 #: apps/config-editor/src/known.rs
+msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
+msgstr "Шошгыг мөн харуулах өөр хэл, жишээ нь “ja”, эсвэл “none”. Хоосон бол загвар шийднэ."
+
+#: apps/config-editor/src/known.rs
+msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
+msgstr "Аль шошго хоёр дахь хэлтэй, ямар хэмжээтэй байх, жишээ нь “title=lg group=base menu=none”. Хоосон бол загвар шийднэ."
+
+#: apps/config-editor/src/known.rs
+msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
+msgstr "“frame” бол цонхны хүрээ апп, төлөв, хэмжээг нь харуулна. Хоосон бол загвар шийднэ."
+
+#: apps/config-editor/src/known.rs
+msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
+msgstr "Цонхны товчлуур дээр тэмдгийн оронд үг. Хоосон бол загвар шийднэ."
+
+#: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
 msgstr "Цонх болон харилцах цонхон дахь табын хэв маяг. Хоосон бол загвар шийднэ."
 

@@ -329,7 +329,7 @@ impl FontStore {
         let new = self.whole_size(family, size, density)?;
         // Small headings are only bold, as they were with such fonts, instead of in another one.
         let is_heading = new < size && size <= new * 1.4;
-        (is_heading || (new - size).abs() <= size * 0.15).then_some(new)
+        (is_heading || (new - size).abs() <= size * 0.17).then_some(new)
     }
 
     /// The same for a font that someone has asked for, which is better in another size than blurred.

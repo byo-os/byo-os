@@ -118,7 +118,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 557] = [
+static KEYS: [Known; 561] = [
     key("accessibility", "reader", "false", &[],
         tr_later!("Read what is on the screen aloud.")),
     key("accessibility", "reader-rate", "1.25", &[],
@@ -329,7 +329,7 @@ static KEYS: [Known; 557] = [
         tr_later!("How strong the edges of smooth text are, from 0 to 2.")),
     key("appearance", "text-sharpness", "0.5", &[],
         tr_later!("How sharp text is that uses the strips of an LCD, from 0 to 1. With more, its colored edges are easier to see.")),
-    key("appearance", "theme", "''", &["", "redmond-classic", "cupertino-classic", "redmond-glass", "redmond-blue", "redmond-vintage", "cupertino-vintage", "cupertino-pinstripe", "mountain-view-classic", "mountain-view-studio", "workstation-classic", "redwood-classic", "menlo-classic", "ceramic", "paper"],
+    key("appearance", "theme", "''", &["", "redmond-classic", "cupertino-classic", "redmond-glass", "redmond-blue", "redmond-vintage", "cupertino-vintage", "cupertino-pinstripe", "mountain-view-classic", "mountain-view-studio", "workstation-classic", "redwood-classic", "menlo-classic", "ceramic", "paper", "code-amber", "illuminated", "ea-nasir", "santa-clara", "palo-alto", "cupertino-pocket", "text-mode", "phosphor", "light-grid", "hologram", "rack-unit", "candy-shell", "captains-desk", "save-point", "pocket-quest", "gingerbread", "blueprint", "sketchbook"],
         tr_later!("The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look.")),
     key("appearance", "theme-accent", "''", &[],
         tr_later!("The accent color of the theme, such as “lake”. If empty, its first one.")),
@@ -427,6 +427,14 @@ static KEYS: [Known; 557] = [
         tr_later!("With “always”, menus have space for check marks even if there are none. If empty, the theme decides.")),
     key("appearance", "group-look", "''", &["", "card", "etched"],
         tr_later!("The style of groups of settings: rows on a card, or a more compact group with an outline. If empty, the theme decides.")),
+    key("appearance", "second-language", "''", &[],
+        tr_later!("Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides.")),
+    key("appearance", "second-language-for", "''", &[],
+        tr_later!("Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides.")),
+    key("appearance", "window-labels", "''", &["", "none", "frame"],
+        tr_later!("With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides.")),
+    key("appearance", "window-words", "''", &["", "none", "usual", "stern"],
+        tr_later!("Words on the buttons of windows instead of symbols. If empty, the theme decides.")),
     key("appearance", "tab-look", "''", &["", "pill", "wide", "folder"],
         tr_later!("The style of tabs in windows and dialogs. If empty, the theme decides.")),
     key("appearance", "select-look", "''", &["", "menu", "list"],

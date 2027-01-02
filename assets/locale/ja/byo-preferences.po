@@ -1424,6 +1424,7 @@ msgid "Sticks"
 msgstr "スティック"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/system.rs
 msgid "Buttons"
 msgstr "ボタン"
 
@@ -1723,6 +1724,7 @@ msgid "More space"
 msgstr "スペースを拡大"
 
 #: apps/preferences/src/display.rs
+#: apps/preferences/src/system.rs
 msgid "Larger"
 msgstr "大きく"
 
@@ -2710,6 +2712,7 @@ msgid "Desktop and Dock"
 msgstr "デスクトップとDock"
 
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/system.rs
 msgid "Menus"
 msgstr "メニュー"
 
@@ -4693,6 +4696,16 @@ msgstr "言語 翻訳 未完成 未翻訳 代替"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
+msgid "Second language"
+msgstr "第2言語"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "learn bilingual translation labels"
+msgstr "学習 二か国語 翻訳 ラベル"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
 msgid "Vertical layout (Beta)"
 msgstr "縦書きレイアウト(ベータ版)"
 
@@ -5384,6 +5397,7 @@ msgid "Where apps show their sections"
 msgstr "アプリのセクションの表示場所"
 
 #: apps/preferences/src/programs.rs
+#: apps/preferences/src/system.rs
 msgid "Sidebars"
 msgstr "サイドバー"
 
@@ -6409,6 +6423,35 @@ msgid "{language} (Beta)"
 msgstr "{language}(ベータ版)"
 
 #: apps/preferences/src/system.rs
+msgid "Based on theme"
+msgstr "テーマに従う"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Second Language"
+msgstr "第2言語"
+
+#: apps/preferences/src/system.rs
+msgid "Window titles"
+msgstr "ウインドウのタイトル"
+
+#: apps/preferences/src/system.rs
+msgid "Group titles"
+msgstr "グループのタイトル"
+
+#: apps/preferences/src/system.rs
+msgid "Labels of settings"
+msgstr "設定のラベル"
+
+#: apps/preferences/src/system.rs
+msgid "Large buttons"
+msgstr "大きなボタン"
+
+#: apps/preferences/src/system.rs
+msgid "Largest"
+msgstr "最大"
+
+#: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
 msgstr "自動（{language}）"
 
@@ -6472,6 +6515,10 @@ msgstr "システムと同じ（{language}）"
 #: apps/preferences/src/system.rs
 msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
 msgstr "翻訳は未完成で、この言語を読める人による確認も受けていません。それ以外はここで選んだ言語で表示されます"
+
+#: apps/preferences/src/system.rs
+msgid "Shows labels in another language, too, such as one that you are learning"
+msgstr "学習中の言語など、別の言語でもラベルを表示します"
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
@@ -6610,6 +6657,31 @@ msgstr "Mountain View"
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "ワークステーション"
+
+#. A group of themes that look like computers people had at home in the 1980s and 1990s
+#: apps/preferences/src/themes.rs
+msgid "Home Computers"
+msgstr "ホームコンピュータ"
+
+#. A group of themes that look like computers in films about the future
+#: apps/preferences/src/themes.rs
+msgid "Science Fiction"
+msgstr "SF"
+
+#. A group of themes that look like the menus of old video games
+#: apps/preferences/src/themes.rs
+msgid "Video Games"
+msgstr "ビデオゲーム"
+
+#. A group of themes that look like things, such as a music player made of metal or a wooden desk
+#: apps/preferences/src/themes.rs
+msgid "Objects"
+msgstr "もの"
+
+#. A group of themes that look as if someone had made them by hand, such as of clay or with crayons
+#: apps/preferences/src/themes.rs
+msgid "Made by Hand"
+msgstr "手作り"
 
 #: apps/preferences/src/themes.rs
 msgid "Others"

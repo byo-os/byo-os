@@ -417,7 +417,7 @@ impl<W: Write> Panel<W> {
 /// The classes of the places in the bar: over the whole width, or only at the right end of it. One can use what is
 /// next to it then.
 const USUAL: &str =
-    "@view bar class=\"absolute left-0 top-0 w-full h-[32px] dir-auto flex flex-row items-center px-2\"
+    "@view bar class=\"absolute left-0 top-0 w-full h-[32px] dir-auto flex flex-row items-center px-2 skin-menu-bar-content\"
 @view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 @view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\"
 @view menus class=\"flex flex-row items-center flex-none\"

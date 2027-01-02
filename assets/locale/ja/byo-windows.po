@@ -7,6 +7,16 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Terminate"
+msgstr "強制終了"
+
+#: services/windows/src/controls.rs
+msgctxt "window"
+msgid "Maximize"
+msgstr "最大化"
+
+#: services/windows/src/controls.rs
 #: services/windows/src/manager.rs
 msgid "Minimize"
 msgstr "しまう"
@@ -104,6 +114,14 @@ msgstr "{screen}へ移動"
 #: services/windows/src/spaces.rs
 msgid "Desktop {number}"
 msgstr "デスクトップ{number}"
+
+#: services/windows/src/window.rs
+msgid "Active"
+msgstr "アクティブ"
+
+#: services/windows/src/window.rs
+msgid "Inactive"
+msgstr "非アクティブ"
 
 #~ msgid "Edited"
 #~ msgstr "編集済み"
