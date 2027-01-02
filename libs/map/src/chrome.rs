@@ -86,7 +86,8 @@ pub fn button(ids: &Ids, name: &str, what: Vec<Prop>, place: &[Prop]) -> Part {
             let mut props = what;
             props.extend([
                 val("variant", "bubble"),
-                val("class", "w-8 px-0"),
+                // Those of a phone are larger.
+                val("class", "min-w-8 px-0"),
                 flag("solid"),
             ]);
             page.put("button", &id, &props);

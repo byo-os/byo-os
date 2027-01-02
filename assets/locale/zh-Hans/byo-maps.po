@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "上一步"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "当前位置"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "自动"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "地图"
 
@@ -279,11 +279,11 @@ msgstr "服务器发送了无效的响应"
 msgid "Your places can’t be saved"
 msgstr "无法保存你的地点"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "然后行驶{distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "正在查找你的位置…"
 

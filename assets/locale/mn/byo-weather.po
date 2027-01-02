@@ -6,51 +6,51 @@ msgstr ""
 "Language: mn\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server has changed. Try again."
 msgstr "Сервер өөрчлөгдсөн. Дахин оролдоно уу."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server can’t be reached."
 msgstr "Серверт холбогдох боломжгүй."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server sent an invalid response."
 msgstr "Сервер буруу хариу илгээлээ."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server rejected the request."
 msgstr "Сервер хүсэлтээс татгалзлаа."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server is busy. Try again later."
 msgstr "Сервер завгүй байна. Дараа дахин оролдоно уу."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The server reported an error."
 msgstr "Сервер алдаа мэдээллээ."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "Газар нэмээгүй байна."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The place doesn’t exist."
 msgstr "Ийм газар байхгүй."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "Буцаах зүйл алга."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The coordinates aren’t valid."
 msgstr "Координат буруу байна."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The name is missing."
 msgstr "Нэр дутуу байна."
 
-#: services/weather/src/main.rs
+#: services/weather/src/lib.rs
 msgid "The search text is missing."
 msgstr "Хайх текст дутуу байна."
 

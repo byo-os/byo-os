@@ -6,26 +6,26 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: services/dictionary/src/library.rs
-msgid "{language} Thesaurus"
-msgstr "Diccionario de sinónimos: {language}"
-
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 #: services/dictionary/src/panel.rs
 msgid "Dictionary"
 msgstr "Diccionario"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary doesn’t exist."
 msgstr "El diccionario no existe."
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "This dictionary was installed by your system’s package manager."
 msgstr "Este diccionario lo ha instalado el gestor de paquetes del sistema."
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary couldn’t be removed: {error}"
 msgstr "No se ha podido quitar el diccionario: {error}"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "Diccionario de sinónimos: {language}"
 
 #: services/dictionary/src/panel.rs
 msgid "No dictionaries installed"

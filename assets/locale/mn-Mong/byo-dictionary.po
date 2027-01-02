@@ -6,26 +6,26 @@ msgstr ""
 "Language: mn_Mong\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: services/dictionary/src/library.rs
-msgid "{language} Thesaurus"
-msgstr "ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ ({language})"
-
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 #: services/dictionary/src/panel.rs
 msgid "Dictionary"
 msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary doesn’t exist."
 msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "This dictionary was installed by your system’s package manager."
 msgstr "ᠡᠨᠡ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠢ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠪᠠᠭᠯᠠᠭ᠎ᠠ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢᠶᠠᠷ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ᠃"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary couldn’t be removed: {error}"
 msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠢ ᠬᠠᠰᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "ᠠᠳᠠᠯᠢ ᠤᠲᠭ᠎ᠠ᠎ᠲᠠᠢ ᠦᠭᠡᠰ᠎ᠦᠨ ᠲᠣᠯᠢ ({language})"
 
 #: services/dictionary/src/panel.rs
 msgid "No dictionaries installed"

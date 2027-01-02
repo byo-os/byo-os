@@ -65,7 +65,8 @@ An app is only there if nothing is missing:
 byo-native apps ios
 ```
 
-Only say what the app is useless without. If one thing in it doesn't work somewhere, that isn't a need.
+Only say what the app is useless without. If one thing in it doesn't work somewhere, that isn't a need. What a service makes use of if it can, such as `places` of the web, is in
+`[uses]` of `platforms.toml`, so an app with a map gets the permission for that on Android without saying anything.
 
 On Android, needs also become permissions of the app, and `types`, `schemes` and `shares` what it can be chosen for (`text/uri-list` is `text/plain` there, as links have no type of
 their own). `icon` becomes an adaptive one with `accent`, or a color of the picture, behind it, and the `-symbolic` one is for icons in one color.

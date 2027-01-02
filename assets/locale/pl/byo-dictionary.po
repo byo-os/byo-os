@@ -6,26 +6,26 @@ msgstr ""
 "Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: services/dictionary/src/library.rs
-msgid "{language} Thesaurus"
-msgstr "Tezaurus: {language}"
-
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 #: services/dictionary/src/panel.rs
 msgid "Dictionary"
 msgstr "Słownik"
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary doesn’t exist."
 msgstr "Słownik nie istnieje."
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "This dictionary was installed by your system’s package manager."
 msgstr "Ten słownik zainstalował menedżer pakietów systemu."
 
-#: services/dictionary/src/main.rs
+#: services/dictionary/src/lib.rs
 msgid "The dictionary couldn’t be removed: {error}"
 msgstr "Nie udało się usunąć słownika: {error}"
+
+#: services/dictionary/src/library.rs
+msgid "{language} Thesaurus"
+msgstr "Tezaurus: {language}"
 
 #: services/dictionary/src/panel.rs
 msgid "No dictionaries installed"

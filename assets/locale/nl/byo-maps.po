@@ -102,7 +102,7 @@ msgid "Previous Step"
 msgstr "Vorige stap"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Current Location"
 msgstr "Huidige locatie"
 
@@ -136,7 +136,7 @@ msgid "Auto"
 msgstr "Automatisch"
 
 #: apps/maps/src/draw.rs
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Maps"
 msgstr "Kaarten"
 
@@ -279,11 +279,11 @@ msgstr "De server stuurde een ongeldig antwoord"
 msgid "Your places can’t be saved"
 msgstr "Je plaatsen kunnen niet worden bewaard"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Then {distance}"
 msgstr "Daarna {distance}"
 
-#: apps/maps/src/main.rs
+#: apps/maps/src/lib.rs
 msgid "Finding your location…"
 msgstr "Je locatie bepalen…"
 

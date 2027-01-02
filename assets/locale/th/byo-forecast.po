@@ -70,7 +70,7 @@ msgid "Show in Menu Bar"
 msgstr "แสดงในแถบเมนู"
 
 #: apps/forecast/src/draw.rs
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather"
 msgstr "สภาพอากาศ"
 
@@ -181,43 +181,43 @@ msgstr "สถานที่"
 msgid "Results"
 msgstr "ผลลัพธ์"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
 msgstr "บริการสภาพอากาศไม่ได้ทำงานอยู่ หรือสภาพอากาศไม่ได้รับอนุญาตให้ใช้บริการนี้"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "This is no longer allowed in Settings."
 msgstr "สิ่งนี้ไม่ได้รับอนุญาตในการตั้งค่าแล้ว"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "ดำเนินการไม่สำเร็จ"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Next update at {time}."
 msgstr "อัปเดตครั้งถัดไปเวลา {time}"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Allowed"
 msgstr "อนุญาตแล้ว"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "The forecast is up to date. {next}"
 msgstr "พยากรณ์อากาศเป็นข้อมูลล่าสุดแล้ว {next}"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "No server is configured for this."
 msgstr "ไม่ได้กำหนดค่าเซิร์ฟเวอร์สำหรับสิ่งนี้ไว้"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Nothing was sent."
 msgstr "ไม่มีการส่งข้อมูลใดๆ"
 
-#: apps/forecast/src/main.rs
+#: apps/forecast/src/lib.rs
 msgid "Weather in {place}"
 msgstr "สภาพอากาศใน {place}"
 

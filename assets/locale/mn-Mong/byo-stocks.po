@@ -45,7 +45,7 @@ msgstr "ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠳᠣᠷᠣᠭᠰᠢ ᠰᠢᠯᠵᠢᠭᠦᠯ�
 
 #. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Stocks"
 msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ"
 
@@ -205,61 +205,61 @@ msgstr "1 ᠵᠢᠯ"
 msgid "5Y"
 msgstr "5 ᠵᠢᠯ"
 
-#. Shares and funds that someone follows
-#: apps/stocks/src/lists.rs
-msgid "Watchlist"
-msgstr "ᠠᠵᠢᠭᠯᠠᠬᠤ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
-
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 #: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠭᠦᠢᠴᠡᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Your changes couldn’t be saved to the disk."
 msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Next attempt at {time}."
 msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠲᠤᠷᠰᠢᠯᠲᠠ᠄ {time}᠃"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Prices are up to date."
 msgstr "ᠦᠨ᠎ᠡ ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "No results for “{text}”"
 msgstr "《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠢᠭᠰᠠᠨ ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠦᠭᠡᠢ"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Enter the letters and digits of the key you received."
 msgstr "ᠲᠠᠨ᠎ᠤ ᠠᠪᠤᠭᠰᠠᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠦᠨ ᠦᠰᠦᠭ ᠪᠠ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Nothing was sent."
 msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Delete “{name}”?"
 msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "This list has {count} symbol."
 msgid_plural "This list has {count} symbols."
 msgstr[0] "ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ {count} ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"
 msgstr[1] "ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ {count} ᠲᠡᠮᠳᠡᠭ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "New list"
 msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
 
-#: apps/stocks/src/main.rs
+#: apps/stocks/src/lib.rs
 msgid "Rename list"
 msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠷᠡᠯᠡᠬᠦ"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "ᠠᠵᠢᠭᠯᠠᠬᠤ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
 
 #: apps/stocks/src/settings.rs
 #: apps/stocks/src/sources/ecb.rs

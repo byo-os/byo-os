@@ -184,6 +184,9 @@ fn in_common(all: &Workspace, system: &System) -> Vec<String> {
         .iter()
         .filter(|a| !common.needs.contains_key(*a));
     found.extend(unknown.map(|a| format!("“{a}” in “asks” isn’t in “needs”")));
+    let used = common.uses.values().flatten();
+    let unknown = used.filter(|a| !common.needs.contains_key(*a));
+    found.extend(unknown.map(|a| format!("“{a}” in “uses” isn’t in “needs”")));
     found
 }
 

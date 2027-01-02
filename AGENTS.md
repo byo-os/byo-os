@@ -995,7 +995,7 @@ itself. If you change what an app can do, change its page, too. See [`apps/help/
 
 ### Shared code
 
-Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` gets things over HTTPS (with `curl`, limits, and only from hosts
+Don't write these again in Rust, but use what `libs/kit` has: `byo_kit::web` gets things over HTTPS (with `curl`, or by itself on phones, which have none, limits, and only from hosts
 that may be asked; `Fetch` is for tests), `files::store` and `files::write` replace a file as a whole (the first is for files of our own, the
 second for those of people), `files::free` and `names` find a name that nothing has yet, `folders::config`, `data`, `state` and `cache` say where files of
 programs are, `component::program` finds a program, `programs::run` runs one with a limit to how long it may take, `watch` (a feature of the crate)

@@ -40,6 +40,8 @@ pub struct Made<'a> {
     pub platform: &'a Platform,
     pub place: &'a Place,
     pub app: &'a App,
+    /// What it and its services make use of, in words of `[needs]`
+    pub uses: &'a [String],
     pub look: Look,
     pub words: &'a Words,
     pub is_windows: bool,

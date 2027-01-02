@@ -13,12 +13,11 @@ target = "aarch64-linux-android"
 bundle = "apk"
 programs = "threads"
 looks = ["native", "byo"]
-provides = ["own-files", "network"]
+provides = ["own-files", "network", "web"]
 # The engine of the browser only runs on Linux and macOS.
 without = ["webview"]
 
 [lacks]
-web = "Websites are asked with the program curl, which Android doesn’t have."
 other-programs = "Android doesn’t let apps see or end others."
 system-files = "Android only shows an app its own files, and those that someone chooses."
 camera = "Nothing passes on pictures from the cameras of Android yet."
