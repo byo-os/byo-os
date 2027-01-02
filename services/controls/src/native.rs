@@ -311,6 +311,12 @@ fn button(state: &ControlState) -> Vec<Prop> {
         if spot.is_in_bar || spot.is_in_group {
             all.retain(|p| !matches!(p.key(), "class" | "size"));
             all.push(Prop::val("class", format!("shrink-0 {}", spot.hidden)));
+        } else if text(&state.props, "icon").is_some() {
+            // As in one that we draw: the icon says it, and the pointer what it means.
+            let label =
+                text(&state.props, "label").filter(|_| !state.props.contains_key("tooltip"));
+            all.extend(label.map(|label| Prop::val("tooltip", label)));
+            hide_label(&mut all);
         }
     }
     for (name, is_so) in [
