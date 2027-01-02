@@ -80,7 +80,7 @@ FreeType does, and with `1`, letters are as sharp as they can be, but with color
 With a GPU, it has to be able to blend with two sources, which those with Metal, DirectX 12 and nearly all with Vulkan can. Letters are as usual where the strips would be at
 the wrong places:
 
-- if a picture is made smaller for the display, or pixels are [larger](SCALE.md#larger-pixels), as each of them then has whole pixels of the display, or if the screen or the
+- if a picture is made smaller for the display, also that of a single layer or view that is shown smaller than it is, or pixels are [larger](SCALE.md#larger-pixels), as each of them then has whole pixels of the display, or if the screen or the
   text is turned
 - without a GPU, in parts of groups with nothing opaque behind them, as there is only one alpha. With one, their colors are a bit different there
 - on paper and with few colors

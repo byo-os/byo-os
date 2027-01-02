@@ -52,6 +52,7 @@ use bevy_ecs::system::SystemParam;
 use bevy_image::{prelude::*, TRANSPARENT_IMAGE_HANDLE};
 use bevy_math::{proj, Affine2, FloatOrd, Mat2, Rect, UVec4, Vec2};
 use bevy_render::{
+    extract_component::{ExtractComponent, ExtractComponentPlugin},
     extract_resource::{ExtractResource, ExtractResourcePlugin},
     render_asset::RenderAssets,
     render_phase::{
@@ -231,7 +232,10 @@ impl Plugin for UiRenderPlugin {
 
         // BYO/OS
         app.init_resource::<Letters>()
-            .add_plugins(ExtractResourcePlugin::<Letters>::default());
+            .add_plugins((
+                ExtractResourcePlugin::<Letters>::default(),
+                ExtractComponentPlugin::<IsReduced>::default(),
+            ));
 
         let Some(render_app) = app.get_sub_app_mut(RenderApp) else {
             return;
@@ -419,6 +423,11 @@ pub struct Letters {
     /// Whether some can have strips. The GPU has to be able to blend with two sources.
     pub has_strips: bool,
 }
+
+/// BYO/OS: on a camera. What it draws is made smaller afterwards, so letters can't use the strips of pixels.
+#[derive(Component, Clone, Copy, Debug, Default, PartialEq, ExtractComponent)]
+#[extract_app(RenderApp)]
+pub struct IsReduced(pub bool);
 
 impl Letters {
     /// For a letter of some color: how light it is for people, how light what is behind it probably is, and how much contrast it
@@ -2092,7 +2101,10 @@ pub fn queue_uinodes(
     ui_pipeline: Res<UiPipeline>,
     mut pipelines: ResMut<SpecializedRenderPipelines<UiPipeline>>,
     mut transparent_render_phases: ResMut<ViewSortedRenderPhases<TransparentUi>>,
-    render_views: Query<(&UiCameraView, Option<&UiAntiAlias>), With<ExtractedView>>,
+    render_views: Query<
+        (&UiCameraView, Option<&UiAntiAlias>, Option<&IsReduced>),
+        With<ExtractedView>,
+    >,
     camera_views: Query<&ExtractedView>,
     pipeline_cache: Res<PipelineCache>,
     draw_functions: Res<DrawFunctions<TransparentUi>>,
@@ -2107,7 +2119,7 @@ pub fn queue_uinodes(
     {
         if current_camera_entity != *extracted_camera_entity {
             current_phase = render_views.get(*extracted_camera_entity).ok().and_then(
-                |(default_camera_view, ui_anti_alias)| {
+                |(default_camera_view, ui_anti_alias, is_reduced)| {
                     camera_views
                         .get(default_camera_view.0)
                         .ok()
@@ -2124,7 +2136,8 @@ pub fn queue_uinodes(
                                                 ui_anti_alias,
                                                 None | Some(UiAntiAlias::On)
                                             ),
-                                            has_strips: letters.has_strips,
+                                            has_strips: letters.has_strips
+                                                && is_reduced.is_none_or(|r| !r.0),
                                         },
                                     );
                                     (pipeline, transparent_phase)

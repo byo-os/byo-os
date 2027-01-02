@@ -415,6 +415,7 @@ impl Painter {
                 target: Target {
                     raster: drawing.map_or_else(Raster::default, |d| d.drawn),
                     size,
+                    is_reduced: drawing.is_some_and(|d| d.reduction().is_some()),
                     space,
                 },
                 reduction: (drawing.filter(|_| !is_main))

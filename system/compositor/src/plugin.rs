@@ -255,8 +255,10 @@ pub fn add_object_systems(app: &mut App) {
         mirror::arrange
             .after(group::arrange_groups)
             .before(AssetEventSystems),
-    )
-    .add_systems(
+    );
+    #[cfg(feature = "gpu")]
+    app.add_systems(PostUpdate, group::mark_reduced.after(group::arrange_groups));
+    app.add_systems(
         PostUpdate,
         edges::draw_edges
             .after(UiSystems::PostLayout)

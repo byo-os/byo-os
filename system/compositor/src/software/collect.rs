@@ -150,11 +150,16 @@ pub struct Parts<'w, 's> {
     materials: Option<Res<'w, Assets<GroupMaterial>>>,
 }
 
+/// By the picture that letters are in, where, and whether the strips of pixels are used
+type Masks = HashMap<(AssetId<Image>, [u32; 4], bool), Arc<Mask>>;
+
 /// What a camera draws into
 #[derive(Clone, Copy, Debug)]
 pub struct Target {
     pub raster: Raster,
     pub size: UVec2,
+    /// Whether it is made smaller afterwards, so that letters can't use the strips of pixels
+    pub is_reduced: bool,
     /// For planes in space: from the world to the camera, and how many pixels something is that is as large as far away
     pub space: Option<(Mat4, f32)>,
 }
@@ -183,6 +188,8 @@ struct Around {
 struct Letters {
     /// As in the theme
     contrast: f32,
+    /// As in [`Target`]
+    is_reduced: bool,
     glyphs: Arc<Glyphs>,
     shadow: Option<(Color, Arc<Glyphs>)>,
 }
@@ -190,7 +197,7 @@ struct Letters {
 /// What is kept from one time to the next
 #[derive(Default)]
 pub struct Kept {
-    masks: HashMap<(AssetId<Image>, [u32; 4]), Arc<Mask>>,
+    masks: Masks,
     letters: EntityHashMap<Letters>,
     /// How many there were after the last time that someone has looked
     checked: usize,
@@ -199,7 +206,7 @@ pub struct Kept {
 impl Kept {
     /// A picture with letters is gone, or there are too many.
     pub fn forget(&mut self, is_gone: impl Fn(AssetId<Image>) -> bool) {
-        self.masks.retain(|(image, _), _| !is_gone(*image));
+        self.masks.retain(|(image, ..), _| !is_gone(*image));
     }
 
     /// Look which texts are still there, once there are many.
@@ -253,6 +260,7 @@ pub fn collect(
             rank: u32::MAX,
             place: target.place(),
             bounds: target.bounds(),
+            is_reduced: target.is_reduced,
             opacity: 1.0,
             clip: None,
         };
@@ -619,6 +627,7 @@ impl Plane<'_> {
             rank,
             place: self.place,
             bounds: target.bounds(),
+            is_reduced: target.is_reduced,
             opacity: self.opacity,
             clip: Some(ClipShape {
                 to_local,
@@ -637,6 +646,7 @@ struct Space {
     /// From the window to the pixels
     place: Affine2,
     bounds: IRect,
+    is_reduced: bool,
     opacity: f32,
     /// In the pixels
     clip: Option<ClipShape>,
@@ -1327,11 +1337,13 @@ impl NodeItems<'_, '_, '_> {
         };
         let shadow = shadow.filter(|s| !s.color.is_fully_transparent());
         let contrast = crate::style::theme::current().text_contrast;
+        let is_reduced = self.space.is_reduced;
         let is_new = info.is_changed()
             || color.is_changed()
             || opacity < 1.0
             || self.kept.letters.get(&self.entity).is_none_or(|l| {
                 l.contrast != contrast
+                    || l.is_reduced != is_reduced
                     || l.glyphs.0.len() != info.glyphs.len()
                     || l.shadow.as_ref().map(|s| s.0) != shadow.map(|s| s.color)
             })
@@ -1352,7 +1364,7 @@ impl NodeItems<'_, '_, '_> {
                     &parts.images,
                     atlas.texture,
                     atlas.rect,
-                    (atlas.is_alpha_mask, atlas.has_strips),
+                    (atlas.is_alpha_mask, atlas.has_strips && !is_reduced),
                 );
                 glyphs.push(Glyph {
                     mask,
@@ -1371,6 +1383,7 @@ impl NodeItems<'_, '_, '_> {
             });
             let letters = Letters {
                 contrast,
+                is_reduced,
                 glyphs: Arc::new(Glyphs(glyphs)),
                 shadow,
             };
@@ -1450,14 +1463,14 @@ fn line_along(run: &RunGeometry, across: f32, width: f32) -> (Vec2, Vec2) {
 
 /// What a letter looks like, which Bevy has put into a larger picture
 fn mask(
-    masks: &mut HashMap<(AssetId<Image>, [u32; 4]), Arc<Mask>>,
+    masks: &mut Masks,
     images: &Assets<Image>,
     atlas: AssetId<Image>,
     rect: Rect,
     (is_alpha, has_strips): (bool, bool),
 ) -> Arc<Mask> {
     let r = rect.as_urect();
-    let key = (atlas, [r.min.x, r.min.y, r.max.x, r.max.y]);
+    let key = (atlas, [r.min.x, r.min.y, r.max.x, r.max.y], has_strips);
     if let Some(known) = masks.get(&key) {
         return known.clone();
     }

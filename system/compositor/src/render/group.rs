@@ -798,6 +798,18 @@ struct Placed {
     drawing: Drawing,
 }
 
+/// PostUpdate system: letters in pictures that are made smaller can't use the strips of pixels.
+#[cfg(feature = "gpu")]
+pub fn mark_reduced(
+    cameras: Query<(Entity, &Drawing), (With<GroupOrigin>, Changed<Drawing>)>,
+    mut commands: Commands,
+) {
+    for (camera, drawing) in &cameras {
+        let is_reduced = bevy::ui_render::IsReduced(drawing.reduction().is_some());
+        commands.entity(camera).insert(is_reduced);
+    }
+}
+
 /// PostUpdate system: decide what is drawn where. This runs after layout.
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn arrange_groups(
