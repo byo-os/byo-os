@@ -281,6 +281,100 @@ msgstr "模式"
 msgid "Image"
 msgstr "影像"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "查看並使用 {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "查看 {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "查看並使用整個桌面"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "查看整個桌面"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "排列視窗"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "查看哪些視窗已開啟"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "已打開的 App"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "讀取設定"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "更改「{domain}」中的設定"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "在螢幕上繪圖"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "將「{window}」移到最前面"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "最大化「{window}」"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "還原「{window}」的大小"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "並排「{window}」（{place}）"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "以全螢幕顯示「{window}」"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "最小化「{window}」"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "將「{window}」移到其他桌面（{desktop}）"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "將「{window}」移到其他螢幕（{screen}）"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "關閉「{window}」"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "開啟 {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "更改「{domain}」中的設定「{key}」"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "預設"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "無法復原此更動"
+
 #~ msgid "Input"
 #~ msgstr "輸入"
 

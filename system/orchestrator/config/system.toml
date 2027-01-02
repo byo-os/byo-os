@@ -219,7 +219,7 @@ profile = "screen"
 [[process]]
 name = "localization"
 command = "cargo run -p byo-localization"
-rules = ["allow claim t,catalog", "allow handle t?text"]
+rules = ["allow claim t,catalog", "allow handle t,catalog?text"]
 
 # Emoji, symbols and all other characters, also where someone types
 [[process]]
@@ -373,6 +373,7 @@ rules = ["allow make network-firewall,on-top"]
 [[process]]
 name = "assistant"
 command = "cargo run -p byo-assistant"
+profile = "computer-use"
 rules = ["allow make agent-sessions,writing-tools"]
 
 # Holds what someone drags until they drag it on

@@ -4516,6 +4516,10 @@ msgstr "Selalu berbeda setiap kali."
 msgid "Start Now"
 msgstr "Mulai Sekarang"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Pilihan…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6275,6 +6279,10 @@ msgstr "Pesan Screen Saver"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Folder Screen Saver"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Pilihan Screen Saver"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

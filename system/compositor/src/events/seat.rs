@@ -56,6 +56,13 @@ const PANELS: i32 = 500_000;
 /// last one took, within these limits.
 const PATIENCE: [Duration; 2] = [Duration::from_millis(3), Duration::from_millis(50)];
 
+/// Props of a `seat` itself
+#[derive(Component, Debug, Default, Clone, FromProps)]
+pub struct SeatProps {
+    /// Input methods have nothing to do with it, as what is typed there is what was meant already.
+    pub no_ime: bool,
+}
+
 /// Props of what belongs to a seat: a `keyboard`, `pointer` or `ime`.
 #[derive(Component, Debug, Default, Clone, FromProps)]
 pub struct SeatMember {
@@ -72,6 +79,51 @@ pub struct SeatMember {
     /// For a `keyboard`: it is the cross of a controller. What its arrows do if nobody handles them is going to what is closest in
     /// that direction.
     pub directional: bool,
+    /// For a `keyboard`, and the `pointer` of a guest: what it can do something in, as the IDs of views. Everything
+    /// else isn't there for it.
+    pub within: Option<String>,
+    /// The same for what it can do nothing in. This counts more.
+    pub without: Option<String>,
+}
+
+/// What `within` and `without` of a device lead to
+#[derive(Debug, Default, PartialEq)]
+pub struct Limits {
+    within: Option<Vec<Entity>>,
+    without: Vec<Entity>,
+}
+
+impl Limits {
+    /// `id` is that of the device.
+    pub fn of(id: &str, member: &SeatMember, ids: &IdMap) -> Self {
+        let find = |names: &str| {
+            let names = names.split_whitespace();
+            let found = names.filter_map(|name| ids.get_entity(&relative_to(id, name)));
+            found.collect::<Vec<_>>()
+        };
+        Self {
+            // Those that are gone leave nothing that it may do.
+            within: member.within.as_deref().map(find),
+            without: member.without.as_deref().map(find).unwrap_or_default(),
+        }
+    }
+
+    /// Whether there is nothing that it can't reach
+    pub fn is_none(&self) -> bool {
+        self.within.is_none() && self.without.is_empty()
+    }
+
+    /// `path` is an object, and all that it is in.
+    pub fn allow(&self, path: impl Iterator<Item = Entity>) -> bool {
+        let mut is_in = self.within.is_none();
+        for entity in path {
+            if self.without.contains(&entity) {
+                return false;
+            }
+            is_in |= self.within.as_ref().is_some_and(|w| w.contains(&entity));
+        }
+        is_in
+    }
 }
 
 /// What the compositor has to know of the `key-bindings` object.
@@ -210,6 +262,8 @@ pub struct Seats {
     pointer_seat: Option<String>,
     /// Keys that nobody had a use for, see [`Self::take_left`]
     left: Vec<KeyLeft>,
+    /// Who wants to know when all keys of a keyboard have got to what they are for
+    typing: Vec<(String, u64)>,
 }
 
 /// A key that nobody had a use for
@@ -236,7 +290,13 @@ impl Seats {
             modifiers: HashSet::new(),
             pointer_seat: None,
             left: Vec::new(),
+            typing: Vec::new(),
         }
+    }
+
+    /// Answer `?typed` once nothing that was typed on a keyboard is on its way any more.
+    pub fn tell_when_typed(&mut self, keyboard: String, seq: u64) {
+        self.typing.push((keyboard, seq));
     }
 
     /// Keys that nobody had a use for, so the system can have them, or the widget that has the focus
@@ -361,6 +421,7 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
         run.start_keys();
         run.finish_quickly();
         run.update_imes();
+        run.tell_typed();
         let Run {
             used,
             revealed,
@@ -1424,7 +1485,11 @@ impl Run<'_> {
             .get::<EventSubscriptions>(entity)
             .is_some_and(|s| s.get(&EventKind::TextInput).is_some());
         let is_secret = self.is_secret(target);
-        if !takes_text || self.world.contains_resource::<Locked>() {
+        let seat_props = self
+            .entity(seat)
+            .and_then(|e| self.world.get::<SeatProps>(e));
+        let has_none = seat_props.is_some_and(|s| s.no_ime);
+        if !takes_text || has_none || self.world.contains_resource::<Locked>() {
             return Vec::new();
         }
         // This is so in each update, so it must not look at everything that there is.
@@ -1847,6 +1912,20 @@ impl Run<'_> {
         }
     }
 
+    /// See [`Seats::tell_when_typed`].
+    fn tell_typed(&mut self) {
+        for (keyboard, seq) in std::mem::take(&mut self.seats.typing) {
+            let seat = self.seat_of_device(&keyboard);
+            let state = seat.and_then(|seat| self.seats.seats.get(&seat));
+            if state.is_some_and(|s| s.current.is_some() || !s.queue.is_empty()) {
+                self.seats.typing.push((keyboard, seq));
+                continue;
+            }
+            let emitter = self.world.resource::<StdoutEmitter>();
+            emitter.frame(|em| byo::byo_write!(em, .typed {seq}));
+        }
+    }
+
     /// The client whose view gets all keys now: it has the focus and the mouse, and isn't behind a lock.
     fn all_keys(&self, seat: &str) -> Option<String> {
         let (held, _) = self.world.get_resource::<PointerLock>()?.0?;
@@ -2041,7 +2120,36 @@ impl Run<'_> {
         true
     }
 
+    /// What the keyboard of a key can do something in
+    fn limits(&self, key: &KeyInput) -> Limits {
+        let member = self.entity(&key.keyboard);
+        let member = member.and_then(|e| self.world.get::<SeatMember>(e));
+        member.map_or(Limits::default(), |member| {
+            Limits::of(&key.keyboard, member, self.world.resource::<IdMap>())
+        })
+    }
+
+    /// Whether a key would go to something that isn't there for its keyboard. It is looked at right before, as the one
+    /// before it may have moved the focus.
+    fn is_kept_out(&self, seat: &str, limits: &Limits) -> bool {
+        let Some(focused) = self.focused(seat) else {
+            return limits.within.is_some();
+        };
+        let around = |e: &Entity| self.world.get::<ChildOf>(*e).map(ChildOf::parent);
+        !limits.allow(std::iter::successors(Some(focused), around))
+    }
+
     fn start_key(&mut self, seat: &str, key: KeyInput) {
+        // What is held is still let go of.
+        let limits = match key.down {
+            true => self.limits(&key),
+            false => Limits::default(),
+        };
+        if !limits.is_none() && self.is_kept_out(seat, &limits) {
+            return;
+        }
+        // Shortcuts do something elsewhere.
+        let has_shortcuts = limits.within.is_none();
         // While someone types with a controller, its buttons are for that.
         let target = { self.seats.focus_of(seat) }
             .filter(|t| key.is_directional && self.is_usable(t))
@@ -2052,7 +2160,9 @@ impl Run<'_> {
             return;
         }
         let is_steering = key.is_directional && self.seats.is_entered(seat);
-        if !is_steering && (self.move_in_group(seat, &key) || self.shortcut(seat, &key)) {
+        if !is_steering
+            && (self.move_in_group(seat, &key) || (has_shortcuts && self.shortcut(seat, &key)))
+        {
             if key.down {
                 self.finish_accent(seat);
             }

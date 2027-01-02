@@ -13,6 +13,7 @@ use crate::diff::{self, Kind as Line};
 use crate::session::{Content, Item, Picture, Piece, Plan, Status, Step, Tool, path_of};
 use crate::words;
 use crate::{App, State, Terminal, paths};
+use byo_acp::tools::{self, Access, Deed, Level, Scope};
 
 /// So many items are there at first, and more for each time that someone wants to see earlier ones.
 pub const SHOWN: usize = 60;
@@ -448,47 +449,74 @@ fn status_icon(status: Status) -> (&'static str, &'static str) {
     }
 }
 
-/// The line that opens and closes something
+/// The line that opens and closes something. There are many, so they only are a bit of text.
 fn fold(id: &str, name: &str, title: &str, is_open: bool, more: &str, page: &mut Page) {
-    let class = "w-full flex-row items-center gap-2 px-3 min-h-9 py-1.5";
+    let class = "max-w-full self-start flex-row items-center gap-1.5 min-h-6 phone:min-h-9 rounded";
     page.press(id, class, |page| {
-        icon(
-            &format!("{id}-icon"),
-            name,
-            "15",
-            "shrink-0 opacity-70",
-            page,
-        );
-        let class = "text-sm text-fg truncate flex-1 min-w-0";
+        let class = "shrink-0 opacity-60";
+        icon(&format!("{id}-icon"), name, "13", class, page);
+        let class = "text-sm text-fg-muted truncate min-w-0";
         page.text(&format!("{id}-title"), title, class);
-        page.text(
-            &format!("{id}-state"),
-            more,
-            "text-xs text-fg-muted shrink-0",
-        );
+        if !more.is_empty() {
+            let class = "text-xs text-fg-muted shrink-0 opacity-80";
+            page.text(&format!("{id}-state"), more, class);
+        }
         page.row_sign(&format!("{id}-sign"), is_open);
     });
 }
 
+/// What to call a tool, in one line, with what it was given if that is short
+fn tool_title(tool: &Tool) -> String {
+    let Some((_, name)) = tool.of_server() else {
+        // Commands are often written as code in Markdown.
+        return match words::line(tool.title.trim().trim_matches('`'), 200) {
+            none if none.is_empty() => match words::line(&tool.name, 100) {
+                none if none.is_empty() => tr!("Something").to_owned(),
+                name => name,
+            },
+            title => title,
+        };
+    };
+    let name = name.replace('_', " ");
+    let mut letters = name.chars();
+    let first = letters.next().map(|c| c.to_uppercase().to_string());
+    let mut all = vec![first.unwrap_or_default() + letters.as_str()];
+    for (key, value) in tool.input.as_object().into_iter().flatten() {
+        let text = match value {
+            _ if key == "reason" => continue,
+            serde_json::Value::String(text) => text.clone(),
+            serde_json::Value::Number(number) => number.to_string(),
+            _ => continue,
+        };
+        if !text.is_empty() && !text.contains('\n') && text.len() <= 80 {
+            all.push(text);
+        }
+    }
+    words::line(&words::reveal(&all.join(" ")), 120)
+}
+
 fn tool(item: &Item, tool: &Tool, is_open: bool, cx: &mut Context, drawn: &mut Drawn) {
     let part = Part::new("view", format!("tool-{}", item.id), |id, page| {
-        page.view(id, BOX, |page| {
-            let title = match words::line(&tool.title, 200) {
-                none if none.is_empty() => words::line(&tool.name, 100),
-                title => title,
+        // Several are close to each other.
+        page.view(id, "w-full flex-col -my-1", |page| {
+            // That it has worked is nothing special.
+            let state = match tool.status {
+                Status::Done => "",
+                status => status_icon(status).1,
             };
-            let title = if title.is_empty() {
-                tr!("Something")
-            } else {
-                &title
-            };
-            let (_, state) = status_icon(tool.status);
             let fold_id = format!("fold-{}", item.id);
-            fold(&fold_id, kind_icon(&tool.kind), title, is_open, state, page);
+            let title = tool_title(tool);
+            let name = match tool.of_server() {
+                Some((s, _)) if s.starts_with("byo-computer-") || s.starts_with("byo-desktop-") => {
+                    "sf:desktopcomputer fd:computer"
+                }
+                _ => kind_icon(&tool.kind),
+            };
+            fold(&fold_id, name, &title, is_open, state, page);
             if !is_open {
                 return;
             }
-            let class = "w-full flex-col gap-2 px-3 pb-3";
+            let class = "w-full flex-col gap-2 ps-5 pt-1 pb-2";
             page.view(&format!("{id}-in"), class, |page| {
                 tool_body(id, item.id, tool, cx, drawn, page);
             });
@@ -614,7 +642,7 @@ pub fn item(item: &Item, is_open: bool, cx: &mut Context) -> Drawn {
                         );
                         if is_open {
                             let (start, _) = words::start(text, LINES, LETTERS);
-                            let class = "text-sm text-fg-muted break-words w-full ps-9 pe-3 pb-2";
+                            let class = "text-sm text-fg-muted break-words w-full ps-5 pb-2";
                             long(
                                 &format!("{id}-text"),
                                 words::plain(start).trim(),
@@ -702,7 +730,8 @@ pub fn state(app: &App) -> Vec<Part> {
             let is_asking = app.asks.iter().any(|a| a.session == app.current);
             let text = match (is_asking, chat.is_stopping) {
                 (_, true) => tr!("Stopping {name}…", name),
-                (true, _) => tr!("{name} is waiting for your answer", name),
+                // The question is right below.
+                (true, _) => return Vec::new(),
                 _ => with_time(tr!("{name} is working…", name), &time),
             };
             vec![row(text, calm, None)]
@@ -762,7 +791,7 @@ pub fn plans(plans: &[(String, Plan)], is_working: bool, is_open: bool) -> Vec<P
     // Translators: The steps that an agent is going to take. A noun
     let title = title.unwrap_or_else(|| tr!("Plan").to_owned());
     let line = Part::new("view", "plans", |id, page| {
-        page.view(id, "w-full flex-col rounded-lg bg-control/50", |page| {
+        page.view(id, "w-full flex-col", |page| {
             let name = "sf:checklist fd:view-list-bullet";
             fold("plans-fold", name, &title, is_open, "", page);
         });
@@ -797,12 +826,18 @@ fn plan_step(id: &str, step: &Step, is_working: bool, page: &mut Page) {
 
 // -- What an agent asks ---------------------------------------------------------------
 
-/// A name and what it is, all of it
+/// A name and what it is, all of it. Without a name, it is what the question is about. The name looks different, so that
+/// nothing in the value can be taken for another one.
 fn fact(id: &str, label: &str, value: &str, page: &mut Page) {
-    page.view(id, "w-full shrink-0 flex-col gap-0.5", |page| {
-        page.text(&format!("{id}-label"), label, SMALL);
-        long(&format!("{id}-value"), value, MONO, page);
-    });
+    let mut props = vec![val("class", MONO)];
+    if label.is_empty() {
+        props.push(val("content", value));
+    } else {
+        let end = label.chars().count();
+        props.push(val("content", format!("{label}  {value}")));
+        props.push(val("spans", format!("0-{end} font-sans text-fg-muted")));
+    }
+    page.put("text", id, &props);
 }
 
 fn title_of(ask: &Ask, name: &str) -> String {
@@ -830,6 +865,70 @@ fn title_of(ask: &Ask, name: &str) -> String {
         About::Run { .. } => tr!("Allow {name} to run a command?", name),
         About::Form { .. } => tr!("{name} has a question", name),
         About::Website { .. } => tr!("Allow {name} to open a website?", name),
+        About::Access { access, .. } => may_title(access, name),
+        About::Change { deed, .. } => match deed {
+            Deed::Window { .. } => tr!("Allow {name} to change a window?", name),
+            Deed::Open(_) => tr!("Allow {name} to open an app?", name),
+            Deed::Setting { .. } => tr!("Allow {name} to change a setting?", name),
+        },
+    }
+}
+
+/// Whether an agent may see or use something
+fn may_title(access: &Access, name: &str) -> String {
+    let can_use = access.level == Level::Control;
+    match &access.scope {
+        Scope::App { name: app, .. } if can_use => {
+            tr!("Allow {name} to see and use {app}?", name, app)
+        }
+        Scope::App { name: app, .. } => tr!("Allow {name} to see {app}?", name, app),
+        Scope::Desktop if can_use => tr!("Allow {name} to see and use the whole desktop?", name),
+        Scope::Desktop => tr!("Allow {name} to see the whole desktop?", name),
+        Scope::Windows if can_use => tr!("Allow {name} to arrange windows?", name),
+        Scope::Windows => tr!("Allow {name} to see which windows are open?", name),
+        Scope::Opening => tr!("Allow {name} to open apps?", name),
+        Scope::Settings => tr!("Allow {name} to read your settings?", name),
+        Scope::Domain(_) => tr!("Allow {name} to change settings?", name),
+        Scope::Drawing => tr!("Allow {name} to draw on the screen?", name),
+    }
+}
+
+/// What that means
+fn may_note(access: &Access) -> &'static str {
+    let can_use = access.level == Level::Control;
+    match &access.scope {
+        Scope::App { .. } if can_use => tr!(
+            "Until the session ends, it can do anything there that you can, such as sending or deleting something."
+        ),
+        Scope::App { .. } => {
+            tr!("It sees everything in the windows of this app until the session ends.")
+        }
+        Scope::Desktop if can_use => tr!(
+            "Until the session ends, it can click and type anywhere, arrange windows and open apps. Only apps with passwords and questions like this one are out of its reach."
+        ),
+        Scope::Desktop => tr!(
+            "It sees everything on your screen until the session ends, except apps with passwords and questions like this one."
+        ),
+        Scope::Windows => tr!(
+            "The agent sees the titles of all windows, which can contain names of files and websites."
+        ),
+        Scope::Settings => tr!("The agent sees the settings of the desktop and apps."),
+        Scope::Drawing => tr!(
+            "The agent can show arrows, text and shapes on top of all windows. You can clear them at any time."
+        ),
+        Scope::Opening | Scope::Domain(_) => "",
+    }
+}
+
+/// What the agent has said about why, which can be anything
+fn reason(why: &str, page: &mut Page) {
+    if !why.is_empty() {
+        fact(
+            "ask-why",
+            tr!("Reason given by the agent"),
+            &words::reveal(why),
+            page,
+        );
     }
 }
 
@@ -837,22 +936,20 @@ fn title_of(ask: &Ask, name: &str) -> String {
 fn details(ask: &Ask, page: &mut Page) {
     match &ask.about {
         About::Tool { tool, .. } => {
-            if let Some(command) = tool.command() {
-                fact(
-                    "ask-command",
-                    tr!("Command"),
-                    &words::reveal(&command),
-                    page,
-                );
+            let command = tool.command();
+            if let Some(command) = &command {
+                fact("ask-command", "", &words::reveal(command), page);
             }
-            if !tool.title.trim().is_empty() {
-                // The agent can write anything there, so nobody should mistake it for ours.
-                let title = words::reveal(tool.title.trim());
+            // The agent can write anything there, so nobody should mistake it for ours.
+            let title = tool.title.trim();
+            let is_same = command.is_some_and(|c| c.trim() == title.trim_matches('`').trim());
+            if !title.is_empty() && !is_same {
+                let title = words::reveal(title);
                 fact("ask-title", tr!("Description by the agent"), &title, page);
             }
             for (i, (path, _)) in tool.places.iter().enumerate() {
                 let path = words::reveal(&paths::show(std::path::Path::new(path)));
-                fact(&format!("ask-place-{i}"), tr!("File"), &path, page);
+                fact(&format!("ask-place-{i}"), "", &path, page);
             }
             for (i, piece) in tool.pieces.iter().enumerate() {
                 let id = format!("ask-piece-{i}");
@@ -873,7 +970,7 @@ fn details(ask: &Ask, page: &mut Page) {
         }
         About::Read { path, line, limit } => {
             let path = words::reveal(&path.to_string_lossy());
-            fact("ask-path", tr!("File"), &path, page);
+            fact("ask-path", "", &path, page);
             if let (Some(line), Some(limit)) = (line, limit) {
                 let lines = tr!("{number}, from line {line}", number = limit, line);
                 // Translators: Which lines of a file an agent wants to read
@@ -892,12 +989,7 @@ fn details(ask: &Ask, page: &mut Page) {
             );
         }
         About::Run { launch, .. } => {
-            fact(
-                "ask-command",
-                tr!("Command"),
-                &asks::command_of(launch),
-                page,
-            );
+            fact("ask-command", "", &asks::command_of(launch), page);
             let folder = launch
                 .folder
                 .as_deref()
@@ -920,7 +1012,29 @@ fn details(ask: &Ask, page: &mut Page) {
         About::Website { message, address } => {
             let class = "text-sm text-fg break-words w-full";
             long("ask-message", message, class, page);
-            fact("ask-address", tr!("Address"), &words::reveal(address), page);
+            fact("ask-address", "", &words::reveal(address), page);
+        }
+        About::Access { access, why } => {
+            let note = may_note(access);
+            if !note.is_empty() {
+                let class = "text-xs text-fg-muted break-words w-full";
+                long("ask-means", note, class, page);
+            }
+            if let Scope::App { id, .. } = &access.scope {
+                // Several could have the same name.
+                fact("ask-app", tr!("App ID"), &words::reveal(id), page);
+            }
+            reason(why, page);
+        }
+        About::Change { deed, why } => {
+            fact("ask-deed", "", &deed.label(), page);
+            if let Deed::Setting { old, new, .. } = deed {
+                let value = |value: &Option<String>| tools::value_of(value.as_deref());
+                // Translators: The value of a setting that is there now
+                fact("ask-old", tr!("Current value"), &value(old), page);
+                fact("ask-new", tr!("New value"), &value(new), page);
+            }
+            reason(why, page);
         }
     }
 }
@@ -1011,6 +1125,22 @@ fn answers(ask: &Ask) -> Vec<(String, &'static str)> {
         About::Run { .. } => own(tr!("Allow Command for This Session").to_owned()),
         About::Form { .. } => two(tr!("Send"), tr!("Decline")),
         About::Website { .. } => two(tr!("Open in Browser"), tr!("Don’t Open")),
+        // For the session. Who wants to can allow everything at once.
+        About::Access { access, .. } => match access.wider() {
+            Some(_) => own(tr!("Allow Whole Desktop").to_owned()),
+            None => two(tr!("Allow"), tr!("Don’t Allow")),
+        },
+        About::Change { deed, .. } => match deed.access().map(|a| a.scope) {
+            Some(Scope::Windows) => {
+                own(tr!("Allow All Window Changes for This Session").to_owned())
+            }
+            Some(Scope::Opening) => own(tr!("Allow Opening Apps for This Session").to_owned()),
+            Some(Scope::Domain(domain)) => own(tr!(
+                "Allow All Changes in “{domain}” for This Session",
+                domain = words::reveal(&domain)
+            )),
+            _ => two(tr!("Allow"), tr!("Don’t Allow")),
+        },
     }
 }
 
@@ -1027,20 +1157,14 @@ pub fn ask(all: &[&Ask], name: &str, error: Option<&str>) -> Option<Part> {
     let ask = all.first()?;
     let count = all.len() - 1;
     Some(Part::new("view", format!("ask-{}", ask.id), |id, page| {
-        let class = "w-full flex-col gap-3 p-card rounded-xl border border-line bg-raised";
+        let class =
+            "w-full flex-col gap-2 px-3 py-2.5 rounded-lg border border-line-faint bg-raised";
         // No program can answer for someone.
         let props = [val("class", class), flag("only-people")];
         page.put_with("view", id, &props, |page| {
             page.view("ask-head", "w-full flex-row items-center gap-2", |page| {
-                icon(
-                    "ask-icon",
-                    "sf:hand.raised fd:dialog-question",
-                    "18",
-                    "shrink-0",
-                    page,
-                );
                 let title = title_of(ask, name).replace('\n', " ");
-                filling("ask-what", &title, "text-sm font-semibold text-fg", page);
+                filling("ask-what", &title, "text-sm font-medium text-fg", page);
                 if count > 0 {
                     page.text(
                         "ask-count",
@@ -1051,8 +1175,8 @@ pub fn ask(all: &[&Ask], name: &str, error: Option<&str>) -> Option<Part> {
                 }
             });
             // Its bar is at the edge of the card.
-            let class = "min-h-0 max-h-72 -mx-card";
-            page.scroll("ask-details", class, "flex-col gap-2 px-card", |page| {
+            let class = "min-h-0 max-h-48 -mx-3";
+            page.scroll("ask-details", class, "flex-col gap-1 px-3", |page| {
                 details(ask, page);
             });
             if let Some(error) = error {
@@ -1065,7 +1189,11 @@ pub fn ask(all: &[&Ask], name: &str, error: Option<&str>) -> Option<Part> {
             }
             page.view("ask-buttons", "w-full flex-row flex-wrap gap-2", |page| {
                 for (i, (label, variant)) in answers(ask).iter().enumerate() {
-                    let props = [val("label", &**label), val("variant", *variant)];
+                    let props = [
+                        val("label", &**label),
+                        val("variant", *variant),
+                        val("size", "sm"),
+                    ];
                     page.put("button", &format!("ans-{}-{i}", ask.id), &props);
                 }
             });

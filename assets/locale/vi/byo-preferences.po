@@ -4516,6 +4516,10 @@ msgstr "Mỗi lần một kiểu khác."
 msgid "Start Now"
 msgstr "Bắt đầu ngay"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Tùy chọn…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6275,6 +6279,10 @@ msgstr "Lời nhắn của trình bảo vệ màn hình"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Thư mục của trình bảo vệ màn hình"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Tùy chọn của trình bảo vệ màn hình"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

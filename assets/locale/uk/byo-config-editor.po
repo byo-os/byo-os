@@ -492,6 +492,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "Показувати сповіщення, коли агент закінчив або чекає на відповідь, а його сеанс не видно."
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "Дозволити агентам просити про перегляд і використання програм."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "Дозволити агентам просити про малювання на екрані."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "Дозволити агентам просити про впорядкування вікон, відкривання програм і зміну параметрів."
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "Дозволити агентам показувати власні вікна."
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "Ідентифікатори програм, які агенти ніколи не бачать, через пробіл."
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "Темний або світлий вигляд."
 
@@ -1906,6 +1926,10 @@ msgstr "Що показує заставка «Повідомлення»."
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "Папка із зображеннями для заставки «Зображення». Якщо порожньо — ваша папка зображень."
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "Що ви змінили в заставках, наприклад «pipes.speed=1.5»."
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

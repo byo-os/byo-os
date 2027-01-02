@@ -4,6 +4,7 @@
 
 pub(crate) mod art;
 pub(crate) mod fun;
+mod neon;
 mod tiles;
 
 use crate::draw::{Color, Sheet, hex};

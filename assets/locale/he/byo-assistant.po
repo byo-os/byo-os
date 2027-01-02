@@ -153,6 +153,30 @@ msgstr "הטקסט נשלח לספק שמוגדר עבור {name}."
 msgid "Text is sent to {name}."
 msgstr "הטקסט נשלח אל {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} משתמש במחשב הזה"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} צייר על המסך"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "ניקוי ציורים"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "נוצר על ידי {agent}. מה שתזינו כאן יישלח אליו."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "לחצתי על “{name}” ב-“{title}”."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "שיניתי את “{name}” ב-“{title}”."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "השרת דורש מפתח, ודבר זה עדיין אינו נתמך."

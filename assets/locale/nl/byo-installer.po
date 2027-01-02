@@ -46,6 +46,10 @@ msgid "Making the disk start up"
 msgstr "Schijf wordt opstartbaar gemaakt"
 
 #: apps/installer/src/engine.rs
+msgid "The partition that this computer starts from, “{path}”, is almost full. {needed} is needed there, but only {free} is available. Free up space from the other system, and try again. Nothing has been changed on the disk."
+msgstr "De partitie waarvan deze computer opstart, ‘{path}’, is bijna vol. Er is {needed} nodig, maar slechts {free} beschikbaar. Maak ruimte vrij vanuit het andere systeem en probeer het opnieuw. Er is niets op de schijf gewijzigd."
+
+#: apps/installer/src/engine.rs
 msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
 msgstr "Het systeem wordt gedownload van ‘{server}’, maar die server reageert niet. Maak verbinding met internet en probeer het opnieuw. Er is niets op de schijf gewijzigd."
 

@@ -44,7 +44,10 @@ There is one process for each agent, for all of its sessions. It ends when no se
 Below the text field are the options that the agent has, such as the model and how much effort it takes. What was chosen last for each agent is used for new sessions, too, except for
 the mode, as that can say that an agent may do everything.
 
-Not there: MCP servers of our own, deleting sessions at the agent, sound, and version 2, which is a draft.
+Agents also get MCP servers of ours, with which they can see and use apps, draw on the screen, arrange windows, change settings and show windows of their own, once someone has
+allowed it. See [Tools for agents](../../services/assistant/ASSISTANT.md#tools-for-agents).
+
+Not there: deleting sessions at the agent, sound, and version 2, which is a draft.
 
 ## Without the window
 
@@ -94,8 +97,10 @@ again if it can. Text that wasn't sent is in `state` objects, so it survives a c
 | `folder` | | the folder for them, in the same way |
 | `thoughts` | `false` | whether what agents think is shown at once |
 | `notify` | `true` | whether there is a notification if an agent is done or waits for an answer, and its session can't be seen |
+| `computer-use`, `drawing`, `desktop-control`, `custom-ui` | `true` | which [tools](../../services/assistant/ASSISTANT.md#tools-for-agents) new sessions get |
+| `blocked-apps` | | IDs of apps that agents never see, separated by spaces |
 
-Nothing here can allow an agent something.
+Nothing here can allow an agent something. With tools, it can only ask.
 
 ## The code
 
@@ -108,6 +113,7 @@ The parts without a window are in `libs/acp`, which `byo-assistant` uses, too:
 | `link.rs` | What agents want, and what we want from them |
 | `session.rs` | A conversation, from its updates |
 | `asks.rs` | Permissions and forms |
+| `mcp.rs`, `tools.rs` | MCP servers, and what someone has allowed our tools |
 | `paths.rs`, `words.rs`, `compose.rs` | Files and text |
 | `pty.rs` | Commands in terminals |
 | `agents.rs`, `store.rs` | Which agents there are, and what is saved |

@@ -153,6 +153,30 @@ msgstr "Metin, {name} için ayarlanan sağlayıcıya gönderilir."
 msgid "Text is sent to {name}."
 msgstr "Metnin gönderildiği yer: {name}."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} bu bilgisayarı kullanıyor"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} ekrana çizim yaptı"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "Çizimleri Temizle"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "{agent} tarafından oluşturuldu. Buraya girdikleriniz ona gönderilir."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "“{title}” içinde “{name}” düğmesine bastım."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "“{title}” içinde “{name}” öğesini değiştirdim."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "Sunucu, henüz desteklenmeyen bir anahtar gerektiriyor."

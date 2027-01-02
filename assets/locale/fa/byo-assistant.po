@@ -153,6 +153,30 @@ msgstr "متن به ارائه‌دهنده‌ای که {name} برای آن ر�
 msgid "Text is sent to {name}."
 msgstr "متن به {name} فرستاده می‌شود."
 
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} is using this computer"
+msgstr "{agent} در حال استفاده از این رایانه است"
+
+#: services/assistant/src/tools/draw.rs
+msgid "{agent} has drawn on the screen"
+msgstr "{agent} روی صفحه‌نمایش ترسیم کرده است"
+
+#: services/assistant/src/tools/draw.rs
+msgid "Clear Drawings"
+msgstr "پاک کردن ترسیم‌ها"
+
+#: services/assistant/src/tools/ui.rs
+msgid "Made by {agent}. What you enter here is sent to it."
+msgstr "ساختهٔ {agent}. آنچه اینجا وارد می‌کنید برای آن فرستاده می‌شود."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I pressed “{name}” in “{title}”."
+msgstr "«{name}» را در «{title}» فشار دادم."
+
+#: services/assistant/src/tools/ui.rs
+msgid "I changed “{name}” in “{title}”."
+msgstr "«{name}» را در «{title}» تغییر دادم."
+
 #: services/assistant/src/web.rs
 msgid "The server requires a key, which isn’t supported yet."
 msgstr "سرور به کلید نیاز دارد که هنوز پشتیبانی نمی‌شود."

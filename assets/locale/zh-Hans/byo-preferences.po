@@ -4516,6 +4516,10 @@ msgstr "每次都不同。"
 msgid "Start Now"
 msgstr "立即开始"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "选项…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6275,6 +6279,10 @@ msgstr "屏幕保护程序留言"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "屏幕保护程序文件夹"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "屏幕保护程序选项"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"
