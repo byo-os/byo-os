@@ -155,7 +155,7 @@ Everything is drawn by your graphics card if there is one. In [Display](byo-sett
 
 With Limit Colors, everything has only as many colors as old computers had, or is black and white. Both change at once, and nothing has to be restarted.
 
-With a larger Pixel Size, each pixel is a square of 2 × 2, 3 × 3 or 4 × 4 of the display. That looks like an old display, and is faster on a slow computer with a large one. Everything also gets larger, unless the display has very small pixels.
+With a larger Pixel Size, each pixel is a square of 2 × 2, 3 × 3 or 4 × 4 of the display. That looks like an old display, and is faster on a slow computer with a large one. Everything also gets larger, unless the display has very small pixels. If little would fit on the display then, the recommended scale is a bit smaller.
 
 ## See videos in high dynamic range
 

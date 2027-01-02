@@ -9,7 +9,9 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use bevy::math::{IVec2, Mat2, Vec2};
-use byo_raster::{Area, Dither, IRect, Item, Look, Paper, Photo, Pixmap, Region, Screen, is_photo};
+use byo_raster::{
+    Area, Dither, IRect, Item, Look, Paper, Photo, Pixmap, Region, Screen, is_photo, still_dotted,
+};
 
 /// What has changed twice within this time is a video, or something that moves.
 const MOVING: Duration = Duration::from_millis(400);
@@ -21,6 +23,8 @@ const MOST_DEPTH: usize = 8;
 pub struct Areas {
     known: HashMap<(u64, u32), Known>,
     last: Vec<Area>,
+    /// Those of the frame before
+    before: Vec<Area>,
     /// When something that has changed is a photo, if it stays as it is until then
     pub later: Option<Instant>,
 }
@@ -63,14 +67,30 @@ impl Areas {
         self.later = None;
         let mut areas: Vec<Area> = Vec::new();
         let mut seen = Vec::new();
+        let mut scrolled = Vec::new();
         for Found { item, by, clip } in all {
             let rect = item.bounds().shifted(by).intersect(&clip);
             if rect.is_empty() {
                 continue;
             }
+            // The dots of all that one sees in a list move with it, also those of what is behind its rows, or there would be seams.
+            let by_scroll = item.by();
+            if let Some(list) = item.scrolled {
+                let list = (list.part.shifted(by).intersect(&clip), list.by);
+                if !scrolled.contains(&list) {
+                    scrolled.push(list);
+                    areas.push(Area {
+                        rect: list.0,
+                        dither: Dither::Even,
+                        by: list.1,
+                        photo: None,
+                    });
+                }
+            }
             let area = |dither: Dither, photo: Option<Arc<Photo>>| Area {
                 rect,
                 dither,
+                by: by_scroll,
                 photo,
             };
             match &item.look {
@@ -130,11 +150,15 @@ impl Areas {
                 _ => {
                     for cover in item.covers() {
                         let rect = cover.shifted(by).intersect(&clip);
-                        if areas.iter().any(|a| a.rect.touches(&rect)) {
+                        let is_other = |a: &Area| {
+                            (a.dither, a.by) != (Dither::Even, by_scroll) || a.photo.is_some()
+                        };
+                        if areas.iter().any(|a| a.rect.touches(&rect) && is_other(a)) {
                             areas.retain(|a| !rect.contains(&a.rect));
                             areas.push(Area {
                                 rect,
                                 dither: Dither::Even,
+                                by: by_scroll,
                                 photo: None,
                             });
                         }
@@ -150,15 +174,21 @@ impl Areas {
                 _ => false,
             };
             all.iter().any(|o| {
-                (o.rect, o.dither) == (area.rect, area.dither) && same(&o.photo, &area.photo)
+                (o.rect, o.dither, o.by) == (area.rect, area.dither, area.by)
+                    && same(&o.photo, &area.photo)
             })
         };
         let mut other = Region::default();
         let gone = self.last.iter().filter(|a| !is_in(a, &areas));
         let new = areas.iter().filter(|a| !is_in(a, &self.last));
         gone.chain(new).for_each(|area| other.add(area.rect));
-        self.last = areas;
+        self.before = std::mem::replace(&mut self.last, areas);
         other
+    }
+
+    /// The part of something that has moved in which the dots have moved with it, too
+    pub fn moved(&self, to: &Region, by: IVec2) -> Region {
+        still_dotted(&self.before, &self.last, to, by)
     }
 
     pub fn all(&self) -> &[Area] {

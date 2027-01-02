@@ -66,6 +66,10 @@ impl PaletteProps {
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Palette {
     colors: HashMap<String, Color>,
+    /// What is different on screens with only a few colors, one of which is a gray (`few-colors-…`), and with black, white and
+    /// maybe inks that are no grays (`no-grays-…`)
+    few: HashMap<String, Color>,
+    no_grays: HashMap<String, Color>,
     lengths: HashMap<String, f32>,
     pub font: Option<String>,
     /// For bold text, if that has another one
@@ -87,6 +91,17 @@ impl Palette {
         self.colors.get(name).copied()
     }
 
+    /// If that is another one on a screen with few colors, with a gray or without
+    pub fn few_color(&self, name: &str, has_gray: bool) -> Option<Color> {
+        let colors = if has_gray { &self.few } else { &self.no_grays };
+        colors.get(name).copied()
+    }
+
+    /// Whether it was made for a few colors, too
+    pub fn has_few(&self) -> bool {
+        !self.few.is_empty()
+    }
+
     pub fn length(&self, name: &str) -> Option<f32> {
         self.lengths.get(name).copied()
     }
@@ -99,7 +114,13 @@ impl Palette {
                 let most = if key == "font-weight" { 900.0 } else { LONGEST };
                 self.lengths.insert(key.clone(), length.clamp(0.0, most));
             } else if let Some(color) = parse_color(value) {
-                self.colors.insert(key.clone(), color);
+                let few = key.strip_prefix("few-colors-");
+                let (colors, key) = match (few, key.strip_prefix("no-grays-")) {
+                    (Some(key), _) => (&mut self.few, key),
+                    (_, Some(key)) => (&mut self.no_grays, key),
+                    _ => (&mut self.colors, &**key),
+                };
+                colors.insert(key.to_owned(), color);
             }
         }
         let font = |name| {
@@ -299,6 +320,22 @@ mod tests {
         assert_eq!(dark.length("control-radius"), Some(0.0));
         assert_eq!(light.length("control-radius"), Some(3.0));
         assert_eq!(light.font.as_deref(), Some("A, B"));
+    }
+
+    #[test]
+    fn colors_for_few_colors() {
+        let usual = palette(&[("surface", "#c0c0c0"), ("monospace-font", "A")]);
+        let few = palette(&[
+            ("few-colors-line", "#808080"),
+            ("no-grays-titlebar", "#000000"),
+        ]);
+        let look = Look::new([&usual, &few].into_iter(), std::iter::empty());
+        let light = look.palette(true);
+        assert!(light.has_few());
+        assert_eq!(light.few_color("line", true), parse_color("#808080"));
+        assert_eq!(light.few_color("line", false), None);
+        assert_eq!(light.few_color("titlebar", false), parse_color("#000000"));
+        assert_eq!((light.color("line"), light.color("titlebar")), (None, None));
     }
 
     #[test]

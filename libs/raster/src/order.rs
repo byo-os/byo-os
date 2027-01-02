@@ -35,11 +35,19 @@ const SIDE: usize = 64;
 /// Blue noise: each dot is as far away from the others as it can be, but not in a grid.
 static NOISE: LazyLock<Vec<[u8; SIDE]>> = LazyLock::new(noise);
 
-/// A row of an order
+/// After how many pixels it begins again
+pub(crate) fn side(dither: Dither) -> i32 {
+    match dither {
+        Dither::Even => 16,
+        Dither::Noise => SIDE as i32,
+    }
+}
+
+/// A row of an order, which can also begin above 0
 pub(crate) fn row(dither: Dither, y: i32) -> &'static [u8] {
     match dither {
-        Dither::Even => &EVEN[y as usize % 16],
-        Dither::Noise => &NOISE[y as usize % SIDE],
+        Dither::Even => &EVEN[y.rem_euclid(16) as usize],
+        Dither::Noise => &NOISE[y.rem_euclid(SIDE as i32) as usize],
     }
 }
 

@@ -38,6 +38,8 @@ pub struct Theme {
     pub is_still: bool,
     /// There are only black and white, or a few inks. Everything else would be dots.
     pub is_bare: bool,
+    /// One of these inks is a gray, so there can be edges that look raised.
+    pub has_gray: bool,
     /// There are too few colors for smooth edges, so letters are made of whole pixels.
     pub is_hard: bool,
     /// How everything is drawn
@@ -134,6 +136,7 @@ const DEFAULT: Theme = Theme {
     has_reduced_motion: false,
     is_still: false,
     is_bare: false,
+    has_gray: true,
     is_hard: false,
     drawn: Drawn::USUAL,
     smooth_from: 0.0,
@@ -375,7 +378,14 @@ impl Theme {
 
     /// A color by its name. `None` if it isn't one of these.
     pub fn color(&self, name: &str) -> Option<Color> {
-        if self.is_bare {
+        if self.is_hard
+            && let Some(color) = (self.palette()).and_then(|p| p.few_color(name, self.has_gray))
+        {
+            return Some(color);
+        }
+        // A theme that was made for these colors has them as it wants.
+        let is_made_for_it = self.has_gray && self.palette().is_some_and(Palette::has_few);
+        if self.is_bare && !is_made_for_it {
             let (paper, ink) = match self.is_light {
                 true => (Color::WHITE, Color::BLACK),
                 false => (Color::BLACK, Color::WHITE),
@@ -796,6 +806,7 @@ impl Theme {
             has_reduced_motion: props.reduced_motion,
             is_still: false,
             is_bare: false,
+            has_gray: true,
             is_hard: false,
             drawn: Drawn::USUAL,
             smooth_from: match props.text_smoothing.as_deref() {
@@ -884,6 +895,14 @@ pub fn update_theme(
         // Paper is white. `byo-settings` knows that, too, so this is only for as long as there is nobody who says it.
         theme.is_light |= software.is_eink && last.is_none();
         theme.is_bare = matches!(software.paper, Some(Screen::Mono | Screen::Inks(_)));
+        theme.has_gray = match &software.paper {
+            Some(Screen::Mono) => false,
+            Some(Screen::Inks(inks)) => inks.all().iter().any(|ink| {
+                let [b, g, r, _] = ink.color.to_le_bytes();
+                r == g && g == b && !matches!(r, 0 | 255)
+            }),
+            _ => true,
+        };
         theme.is_hard = is_rough;
         theme.drawn = Drawn::new(&software);
     }
