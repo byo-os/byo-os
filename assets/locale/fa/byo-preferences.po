@@ -312,6 +312,7 @@ msgstr[0] "{count} موجود"
 msgstr[1] "{count} موجود"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "آنالوگ چپ"
 
@@ -419,8 +420,8 @@ msgid "Use"
 msgstr "استفاده"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "با دکمه‌های جهت‌دار یا آنالوگ چپ میان کنترل‌ها جابه‌جا شوید و با آنالوگ راست پیمایش کنید"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "با دکمه‌های جهت‌دار میان کنترل‌ها جابه‌جا شوید و با آنالوگ راست پیمایش کنید"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -435,6 +436,18 @@ msgstr "تأیید با دکمه‌ای که معمولاً برای بازگش�
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "جابه‌جایی تأیید و بازگشت"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "جابه‌جایی اشاره‌گر"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "مانند دکمه‌های جهت‌دار"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "سرعت اشاره‌گر"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -503,6 +516,12 @@ msgstr "دوبخشی"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "روی بازی"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "شناور"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3316,6 +3335,11 @@ msgid "controller buttons a b cross circle"
 msgstr "دسته دکمه تأیید بازگشت ضربدر دایره a b cross circle"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "دسته موشی ماوس اشاره‌گر مکان‌نما تمرکز"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "لرزش دسته"
 
@@ -3353,8 +3377,8 @@ msgstr "جای دستهٔ روی صفحه"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "چسبیده دوتکه جداشده روی بازی docked split overlay"
+msgid "docked split overlay floating"
+msgstr "چسبیده دوتکه جداشده روی بازی docked split overlay شناور"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4451,11 +4475,6 @@ msgstr "دست چپ"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "دست راست"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "شناور"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5917,6 +5936,14 @@ msgid "Scrolling Speed"
 msgstr "سرعت پیمایش"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "آنالوگ چپ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "سرعت اشاره‌گر"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "دسته در برنامه‌های دیگر"
 
@@ -6480,6 +6507,13 @@ msgstr "متن فقط وقتی فرستاده می‌شود که یک ابزار
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "اجازهٔ دریافت متن"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "با دکمه‌های جهت‌دار یا آنالوگ چپ میان کنترل‌ها جابه‌جا شوید و با آنالوگ راست پیمایش کنید"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "چسبیده دوتکه جداشده روی بازی docked split overlay"
 
 #~ msgid "Power"
 #~ msgstr "برق"

@@ -1341,6 +1341,7 @@ impl Forms {
                 };
                 match form.kind.as_str() {
                     // On is the first one.
+                    "switch" if step != 0 && has("directional") => return Ok(false),
                     "switch" if step != 0 && form.is_pair() => value = Some((step < 0).to_string()),
                     "switch" if matches!(key, " " | "Enter") => {
                         value = Some((!form.is_on()).to_string());

@@ -4,7 +4,7 @@ use byo_kit::out::val;
 use byo_kit::page::{Page, Part};
 
 use crate::hands::Hands;
-use crate::layout::{Layout, Rect};
+use crate::layout::{Layout, Panel, Rect};
 use crate::names::{Input, Lettering};
 use crate::symbols;
 use crate::wants::{Control, Shape, Wants};
@@ -46,15 +46,63 @@ pub fn area(at: Rect) -> Rect {
     }
 }
 
-/// What is behind everything, in the docked ones
+/// What is behind everything, in the docked ones and the floating one
 pub fn panes(layout: &Layout) -> Vec<Part> {
+    let panel = layout.panel;
     let one = |(i, at): (usize, &Rect)| {
-        let class = format!("{} skin-keyboard", within(*at));
+        let loose = if panel.is_some() {
+            "skin-keyboard-loose"
+        } else {
+            ""
+        };
+        let class = format!("{} skin-keyboard {loose}", within(*at));
         Part::new("view", format!("pane-{i}"), move |id, page| {
-            page.put("view", id, &touch_props(&class));
+            page.put_with("view", id, &touch_props(&class), |page| {
+                if let Some(panel) = panel {
+                    grips(id, &panel, page);
+                }
+            });
         })
     };
     layout.panes.iter().enumerate().map(one).collect()
+}
+
+/// What shows that a panel can be moved, made larger and closed. The panel hears the fingers itself.
+fn grips(id: &str, panel: &Panel, page: &mut Page) {
+    let Rect { w, h, .. } = panel.at;
+    let class = format!(
+        "absolute left-[{:.0}px] top-[10px] w-[40px] h-[4px] rounded-full bg-fg-faint pointer-events-none",
+        (w - 40.0) / 2.0
+    );
+    page.view(&format!("{id}-handle"), &class, |_| ());
+    let close = panel.close();
+    let at = Rect {
+        x: close.x - panel.at.x,
+        y: close.y - panel.at.y,
+        ..close
+    };
+    let class = format!(
+        "{} flex-row items-center justify-center pointer-events-none",
+        within(at)
+    );
+    let symbol = |name: &str, size: &str| {
+        [
+            val("name", name),
+            val("size", size),
+            val("class", "text-fg-muted"),
+        ]
+    };
+    page.view(&format!("{id}-close"), &class, |page| {
+        let props = symbol("sf:xmark fd:window-close", "12");
+        page.put("icon", &format!("{id}-close-icon"), &props);
+    });
+    let class = format!(
+        "absolute left-[{:.0}px] top-[{:.0}px] w-[12px] h-[12px] border-b-2 border-r-2 rounded-br-[7px] \
+         border-fg-faint pointer-events-none",
+        w - 18.0,
+        h - 18.0
+    );
+    page.view(&format!("{id}-corner"), &class, |_| ());
 }
 
 /// The text on a button, and how large that may be

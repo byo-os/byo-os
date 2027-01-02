@@ -1040,6 +1040,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "屏幕控制器所在的位置。“auto”表示由游戏决定。"
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "浮动控制器的位置，例如“120 400”。"
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "屏幕控制器的大小，0.6 到 1.6。"
 
@@ -1064,12 +1068,20 @@ msgid "Use controllers outside of games."
 msgstr "在游戏之外使用控制器。"
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "左摇杆在游戏之外的作用：移动指针，或像方向键一样移动焦点。“auto”为移动指针，手机除外。"
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "控制器振动的强度，0 到 1。"
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "右摇杆滚动的速度。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "左摇杆移动指针的速度。"
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

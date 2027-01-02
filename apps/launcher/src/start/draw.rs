@@ -512,7 +512,7 @@ fn tile_part(launcher: &Launcher, id: String, tile: &Tile, area: [f64; 4], how: 
         };
         let [x, y, width, height] = area;
         let side = |name, value: f64| val(name, format!("{value:.1}"));
-        let props = [
+        let mut props = vec![
             val("class", format!("absolute overflow-clip {inside} {look}")),
             side("start", x),
             side("top", y),
@@ -520,6 +520,8 @@ fn tile_part(launcher: &Launcher, id: String, tile: &Tile, area: [f64; 4], how: 
             side("height", height),
             val("transition", moves),
         ];
+        // With a controller, the ring is around this one.
+        flag_if(&mut props, "focus-mark", how.is_current);
         page.put_with("view", id, &props, |page| {
             let scale = if how.is_joined && !how.is_list {
                 "scale-[1.12]"

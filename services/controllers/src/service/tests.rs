@@ -171,12 +171,24 @@ fn everything_else_is_gone_through() {
     has(&t.hold("a", &[], [0.0, 0.0]), ".keyup keys key=ArrowDown");
     has(
         &t.hold("a", &[Button::Start], [0.0, 0.0]),
-        ".show-menu notes:w",
+        ".keydown keys key=GamepadStart",
     );
     has(
         &t.hold("a", &[Button::Mode], [0.0, 0.0]),
         ".show-windows windows:manager",
     );
+    has(&t.hold("a", &[], [1.0, 0.0]), "");
+    has(&t.later(20), ".point compositor:pointer dx=");
+    has(
+        &t.hold("a", &[], [0.0, 0.0]),
+        ".point compositor:pointer snap",
+    );
+    // The keyboard on the screen gets the buttons, and arrows from the stick.
+    t.send("+keyboard keyboard:screen-keys steered");
+    let out = t.hold("a", &[Button::West], [1.0, 0.0]);
+    has(&out, ".keydown keys key=GamepadWest");
+    has(&out, ".keydown keys key=ArrowRight");
+    t.hold("a", &[], [0.0, 0.0]);
     t.send("!change 0 set-navigate value=false");
     has_no(&t.hold("a", &[Button::DPadDown], [0.0, 0.0]), ".keydown");
 }
@@ -232,7 +244,7 @@ fn on_top_of_a_game() {
     has_no(&out, "+screen-inset");
     has(&out, "+view area-0");
     has(&out, "place=overlay");
-    has(&t.send("!change 0 set-show value=never"), "-view all");
+    has(&t.send("!change 0 set-show value=never"), "-view on-screen");
 }
 
 #[test]
@@ -261,4 +273,57 @@ fn only_the_game_that_is_played_rumbles() {
     t.start_game("");
     t.send(".rumble other:pad strong=1 time=100 .rumble chess:pad strong=1 weak=0.5 time=100000");
     t.later(10);
+}
+
+#[test]
+fn a_controller_that_one_can_move() {
+    let mut t = Test::new();
+    t.send(&format!("{SCREEN} +appearance s:a device=phone"));
+    t.send("!change 0 set-place value=floating");
+    let out = t.start_game("for=board");
+    lacks_takes(&out);
+    let panel = |t: &Test| t.service.screen.layout.panel.unwrap();
+    let old = panel(&t);
+    let touch = |t: &mut Test, kind: &str, (x, y): (f64, f64)| {
+        t.send(&format!(
+            "!pointer{kind} 0 pane-0 pointer-id=3 pointer-type=touch client-x={x} client-y={y}"
+        ))
+    };
+    let bar = (old.at.x + 60.0, old.at.y + 10.0);
+    touch(&mut t, "down", bar);
+    touch(&mut t, "move", (bar.0, bar.1 - 100.0));
+    assert_eq!(panel(&t).at.y, old.at.y - 100.0);
+    let out = touch(&mut t, "up", (bar.0, bar.1 - 100.0));
+    has(&out, ".set set-moved value=");
+    assert!((panel(&t).at.y - old.at.y + 100.0).abs() < 1.0);
+    // Closing it is about this game.
+    let close = panel(&t).close().middle();
+    touch(&mut t, "down", close);
+    has(&touch(&mut t, "up", close), "-view on-screen");
+}
+
+/// Everything else stays where it is.
+fn lacks_takes(out: &str) {
+    has(out, "+view pane-0");
+    has_no(out, "+screen-inset");
+    has_no(out, "+reserve");
+}
+
+#[test]
+fn a_mouse_moves_the_controller() {
+    let mut t = Test::new();
+    t.send("+screen compositor:screen-1 x=0 y=0 width=1000 height=700 scale=2 main");
+    t.send("!change 0 set-place value=floating");
+    t.send("!change 0 set-show value=always");
+    t.start_game("for=board");
+    let mouse = |t: &mut Test, kind: &str, x: f64, y: f64| {
+        t.send(&format!(
+            "!pointer{kind} 0 pane-0 pointer-id=1 pointer-type=mouse client-x={x} client-y={y}"
+        ))
+    };
+    mouse(&mut t, "move", 500.0, 505.0);
+    mouse(&mut t, "down", 500.0, 505.0);
+    t.send("!gotpointercapture 0 pane-0 pointer-id=1");
+    has(&mouse(&mut t, "move", 480.0, 400.0), "+view pane-0 class");
+    has(&mouse(&mut t, "up", 480.0, 160.0), ".set set-moved value=");
 }

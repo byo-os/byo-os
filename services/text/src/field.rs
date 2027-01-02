@@ -1103,6 +1103,8 @@ impl Field {
                     true => Prop::val("focusable", "tab"),
                     false => Prop::flag("focusable"),
                 }),
+                // With a controller, one goes past it until one wants to type.
+                (enabled && !is_native).then(|| Prop::flag("focus-enter")),
                 self.autofocus().filter(|_| !is_native),
                 (enabled && is_native).then(|| Prop::val("events", self.native_events())),
                 (enabled && !is_native).then(|| {

@@ -13,6 +13,8 @@ names! {
         Split = "split",
         /// On top of the game
         Overlay = "overlay",
+        /// In a small panel that one can move, with everything else around it
+        Floating = "floating",
     }
 }
 
@@ -90,6 +92,60 @@ pub struct Layout {
     pub panes: Vec<Rect>,
     /// How much it covers at each edge of the screen
     pub takes: Edges,
+    /// The floating one, which is also what is behind it
+    pub panel: Option<Panel>,
+}
+
+/// What a floating one has besides the controls
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Panel {
+    pub at: Rect,
+    /// How large the controls are there
+    pub scale: f64,
+}
+
+/// The bar at the top of a panel, with which one moves it
+pub const BAR: f64 = 26.0;
+/// The lower right corner, which changes its size
+const CORNER: f64 = 26.0;
+
+/// The parts of a panel that aren't controls
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Grip {
+    Move,
+    Resize,
+    Close,
+}
+
+impl Panel {
+    pub fn close(&self) -> Rect {
+        let Rect { x, y, w, .. } = self.at;
+        Rect {
+            x: x + w - BAR - 2.0,
+            y: y + 2.0,
+            w: BAR,
+            h: BAR,
+        }
+    }
+
+    /// What is at a place. Controls come first where they are, except for the bar and the corner.
+    pub fn grip(&self, (x, y): (f64, f64)) -> Option<Grip> {
+        let Rect {
+            x: left,
+            y: top,
+            w,
+            h,
+        } = self.at;
+        let (right, bottom) = (left + w, top + h);
+        let is_in = x >= left && x <= right && y >= top && y <= bottom;
+        Some(match () {
+            () if !is_in => return None,
+            () if self.close().distance((x, y)) <= 2.0 => Grip::Close,
+            () if y <= top + BAR => Grip::Move,
+            () if x >= right - CORNER && y >= bottom - CORNER => Grip::Resize,
+            () => return None,
+        })
+    }
 }
 
 /// What there is space on
@@ -113,6 +169,9 @@ const TRIGGER: f64 = 40.0;
 const PILL: (f64, f64) = (64.0, 30.0);
 /// What has to be left for a game between both halves
 const BETWEEN: f64 = 300.0;
+
+/// The same between Start and Select on top of a game
+const APART: f64 = 150.0;
 
 /// Things that belong together, from their own corner
 struct Group {
@@ -295,14 +354,71 @@ fn column(groups: Vec<Group>, inwards: f64) -> Option<Group> {
     Some(new)
 }
 
+/// The same in a panel. It is where someone has put it, or else above the lower edge.
+pub fn float(wants: &Wants, space: &Space, scale: f64, at: Option<(f64, f64)>) -> Layout {
+    /// More than any of them needs
+    const FREE: f64 = 4000.0;
+    /// From the edges of the screen
+    const AWAY: f64 = 8.0;
+    let inside = |width: f64, scale: f64| {
+        let space = Space {
+            width,
+            height: FREE - 1.0,
+            safe: Edges::default(),
+        };
+        arrange(wants, Place::Floating, &space, scale, true)
+    };
+    // The sides as they are, and what is in the middle next to each other
+    let size = |scale: f64| {
+        let all = inside(FREE, scale);
+        let is_pill = |s: &&Spot| (s.at.h - PILL.1 * scale).abs() < 0.1 && s.at.w > s.at.h;
+        let pills = all.spots.iter().filter(is_pill).count().max(1) as f64;
+        let wide = all.takes.left + all.takes.right + pills * (PILL.0 + GAP) * scale;
+        let top = { all.spots.iter() }.map(|s| s.at.y).fold(FREE, f64::min);
+        (wide, FREE - 1.0 - top + BAR + 4.0)
+    };
+    let (wide, high) = size(scale);
+    let fits = ((space.width - 2.0 * AWAY) / wide).min((space.height - 2.0 * AWAY) / high);
+    let scale = scale * fits.min(1.0);
+    let (w, h) = size(scale);
+    let most = (
+        (space.width - w - AWAY).max(0.0),
+        (space.height - h - AWAY).max(0.0),
+    );
+    let (x, y) = at.unwrap_or(((space.width - w) / 2.0, most.1 - 16.0));
+    let (x, y) = (
+        x.clamp(AWAY.min(most.0), most.0),
+        y.clamp(AWAY.min(most.1), most.1),
+    );
+    let mut new = inside(w, scale);
+    let down = y + h - (FREE - 1.0);
+    for spot in &mut new.spots {
+        spot.at = spot.at.moved(x, down);
+    }
+    let at = Rect { x, y, w, h };
+    Layout {
+        panes: vec![at],
+        takes: Edges::default(),
+        panel: Some(Panel { at, scale }),
+        ..new
+    }
+}
+
 pub fn lay_out(wants: &Wants, place: Place, space: &Space, scale: f64) -> Layout {
+    if place == Place::Floating {
+        return float(wants, space, scale, None);
+    }
+    arrange(wants, place, space, scale, space.width > space.height)
+}
+
+/// `is_wide` is whether there is space for something between both sides.
+fn arrange(wants: &Wants, place: Place, space: &Space, scale: f64, is_wide: bool) -> Layout {
     let Space {
         width,
         height,
         safe,
     } = *space;
     use Button as B;
-    let is_wide = width > height;
     let right = [Input::RightStick, Input::Ball, Input::RightZ];
     let left = [Input::LeftStick, Input::Dpad, Input::LeftZ];
     let on_right = buttons(wants);
@@ -320,7 +436,7 @@ pub fn lay_out(wants: &Wants, place: Place, space: &Space, scale: f64) -> Layout
     let is_split = match place {
         Place::Docked => is_wide && width >= needed && height < 700.0,
         Place::Split => width >= needed,
-        Place::Overlay => false,
+        Place::Overlay | Place::Floating => false,
     };
     // Between both halves, there is no space in the middle.
     let few = [B::Select, B::Touchpad, B::Share, B::Start];
@@ -341,12 +457,16 @@ pub fn lay_out(wants: &Wants, place: Place, space: &Space, scale: f64) -> Layout
     };
     let others: Vec<B> = B::ALL.iter().copied().filter(is_left).collect();
     let mut middle = None;
+    let at_left = pills(wants, &[B::Select, B::LeftThumb]);
+    let at_right = pills(wants, &[&[B::Start, B::RightThumb], &others[..]].concat());
+    // On top of a game, those next to the thumbs leave the middle free, where most of it happens.
+    let mut beside = None;
     if is_split {
-        of_left.extend(pills(wants, &[B::Select, B::LeftThumb]));
-        of_right.extend(pills(
-            wants,
-            &[&[B::Start, B::RightThumb], &others[..]].concat(),
-        ));
+        of_left.extend(at_left);
+        of_right.extend(at_right);
+    } else if matches!(place, Place::Overlay | Place::Floating) && is_wide {
+        beside = Some((at_left, at_right));
+        middle = pills(wants, &[&all[..], &others].concat());
     } else {
         middle = pills(wants, &[&all[..], &others].concat()).or_else(|| pills(wants, &few));
     }
@@ -390,7 +510,29 @@ pub fn lay_out(wants: &Wants, place: Place, space: &Space, scale: f64) -> Layout
     let top = top_of(side, row) - up;
     add(left, safe.left + MARGIN, top);
     add(right, width - safe.right - MARGIN - r.0 * scale, top);
-    add(middle, (width - m.0 * scale) / 2.0, top_of(m.1, 0.0));
+    let (left_end, right_end) = (
+        safe.left + MARGIN + l.0 * scale,
+        width - safe.right - MARGIN - r.0 * scale,
+    );
+    let wide = beside
+        .as_ref()
+        .map_or(0.0, |(a, b)| sizes(a).0 + sizes(b).0)
+        * scale;
+    match beside.filter(|_| right_end - left_end >= wide + 2.0 * GAP + APART) {
+        Some((at_left, at_right)) => {
+            let (a, b) = (sizes(&at_left), sizes(&at_right));
+            add(at_left, left_end + GAP, top_of(a.1, 0.0));
+            add(at_right, right_end - GAP - b.0 * scale, top_of(b.1, 0.0));
+        }
+        None => {
+            // In a panel, one side can be much smaller.
+            let (from, to) = match place {
+                Place::Floating => (left_end, right_end),
+                _ => (0.0, width),
+            };
+            add(middle, (from + to - m.0 * scale) / 2.0, top_of(m.1, 0.0));
+        }
+    }
     let usable = |s: &Spot| wants.controls.get(s.control).is_some_and(|c| !c.is_hidden);
     spots.retain(usable);
     for spot in &mut spots {
@@ -422,7 +564,7 @@ pub fn lay_out(wants: &Wants, place: Place, space: &Space, scale: f64) -> Layout
             pane(0.0, sides.left),
             pane(width - sides.right, sides.right),
         ];
-    } else if place != Place::Overlay {
+    } else if !matches!(place, Place::Overlay | Place::Floating) {
         new.takes.bottom = below;
         new.panes = vec![Rect {
             x: 0.0,
@@ -513,6 +655,51 @@ mod tests {
         assert!(turned.takes.left > 150.0);
         let over = lay_out(&wants, Place::Overlay, &SIDEWAYS, 1.0);
         assert!(over.panes.is_empty() && over.takes.left > 150.0);
+    }
+
+    #[test]
+    fn start_and_select_are_at_the_sides_on_a_wide_screen() {
+        let wants = Wants::new(Kind::Gamepad);
+        let at = |space: &Space, button| {
+            let all = lay_out(&wants, Place::Overlay, space, 1.0);
+            let control = find(&wants, Input::Button(button)).unwrap();
+            let spot = all.spots.into_iter().find(|s| s.control == control);
+            spot.unwrap().at.middle().0
+        };
+        let middle = SIDEWAYS.width / 2.0;
+        assert!(at(&SIDEWAYS, Button::Select) < middle - APART / 2.0);
+        assert!(at(&SIDEWAYS, Button::Start) > middle + APART / 2.0);
+        let apart = at(&PHONE, Button::Start) - at(&PHONE, Button::Select);
+        assert!(apart < 2.0 * (PILL.0 + GAP) + 1.0);
+    }
+
+    #[test]
+    fn a_panel_is_where_it_was_put() {
+        let wants = Wants::new(Kind::Gamepad);
+        for space in [&PHONE, &SIDEWAYS] {
+            let all = float(&wants, space, 1.0, Some((5000.0, 0.0)));
+            let at = all.panel.unwrap().at;
+            assert!(at.x + at.w <= space.width && at.y >= 0.0 && at.y + at.h <= space.height);
+            for spot in &all.spots {
+                let Rect { x, y, w, h } = spot.at;
+                assert!(x >= at.x && x + w <= at.x + at.w, "{spot:?} {at:?}");
+                assert!(y >= at.y + BAR && y + h <= at.y + at.h, "{spot:?} {at:?}");
+            }
+        }
+        let large = Space {
+            width: 1600.0,
+            height: 1000.0,
+            safe: Edges::default(),
+        };
+        let panel = float(&wants, &large, 1.0, Some((100.0, 50.0)))
+            .panel
+            .unwrap();
+        assert_eq!((panel.at.x, panel.at.y, panel.scale), (100.0, 50.0, 1.0));
+        assert_eq!(panel.grip((300.0, 60.0)), Some(Grip::Move));
+        let corner = (panel.at.x + panel.at.w - 3.0, panel.at.y + panel.at.h - 3.0);
+        assert_eq!(panel.grip(corner), Some(Grip::Resize));
+        assert_eq!(panel.grip(panel.close().middle()), Some(Grip::Close));
+        assert_eq!(panel.grip((10.0, 10.0)), None);
     }
 
     #[test]

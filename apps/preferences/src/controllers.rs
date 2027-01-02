@@ -199,9 +199,7 @@ impl Controllers {
         });
         // Translators: A heading above how controllers are used outside of games
         card("pads-use", trc!("noun", "Use"), page, |page| {
-            let note = tr!(
-                "Move between controls with the D-pad or left stick, and scroll with the right stick"
-            );
+            let note = tr!("Move between controls with the D-pad, and scroll with the right stick");
             toggle(
                 "navigate",
                 tr!("Navigate with controllers"),
@@ -214,6 +212,20 @@ impl Controllers {
                 "swap-confirm",
                 tr!("Swap confirm and back"),
                 note,
+                settings,
+                page,
+            );
+            let options = &choices(&[
+                ("auto", tr!("Automatic")),
+                ("pointer", tr!("Move Pointer")),
+                ("focus", tr!("Same as D-Pad")),
+            ]);
+            choice("left-stick", tr!("Left stick"), "", options, settings, page);
+            range(
+                "pointer-speed",
+                tr!("Pointer speed"),
+                "",
+                (0.2, 3.0, 0.1),
                 settings,
                 page,
             );
@@ -275,6 +287,7 @@ impl Controllers {
                     ("docked", tr!("Docked")),
                     ("split", tr!("Split")),
                     ("overlay", tr!("On Top of the Game")),
+                    ("floating", tr!("Floating")),
                 ]);
                 choice("place", tr!("Position"), "", options, settings, page);
                 range("size", tr!("Size"), "", (0.6, 1.6, 0.1), settings, page);

@@ -130,7 +130,7 @@ impl Service {
     }
 
     /// Do what a key is for, once it is released.
-    fn act(&mut self, act: &Act) {
+    pub(super) fn act(&mut self, act: &Act) {
         match act {
             Act::Type(sign) => {
                 self.finish_composing();

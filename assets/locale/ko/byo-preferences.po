@@ -310,6 +310,7 @@ msgid_plural "{count} available"
 msgstr[0] "{count}개 사용 가능"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "왼쪽 스틱"
 
@@ -417,8 +418,8 @@ msgid "Use"
 msgstr "사용"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "방향 패드나 왼쪽 스틱으로 제어 항목 사이를 이동하고 오른쪽 스틱으로 스크롤합니다"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "방향 패드로 제어 항목 사이를 이동하고 오른쪽 스틱으로 스크롤합니다"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -433,6 +434,18 @@ msgstr "보통 뒤로 갈 때 쓰는 버튼으로 확인합니다"
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "확인과 뒤로 서로 바꾸기"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "포인터 이동"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "방향 패드와 동일"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "포인터 속도"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -501,6 +514,12 @@ msgstr "분할"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "게임 위에 겹침"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "떠 있음"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3309,6 +3328,11 @@ msgid "controller buttons a b cross circle"
 msgstr "컨트롤러 버튼 a b 엑스 동그라미 확인 뒤로"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "컨트롤러 마우스 포인터 커서 초점 포커스"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "컨트롤러 진동"
 
@@ -3346,8 +3370,8 @@ msgstr "화면 컨트롤러 위치"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "고정 가장자리 분할 나누기 겹치기 오버레이"
+msgid "docked split overlay floating"
+msgstr "고정 가장자리 분할 나누기 겹치기 오버레이 떠 있음"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4439,11 +4463,6 @@ msgstr "왼손"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "오른손"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "떠 있음"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5904,6 +5923,14 @@ msgid "Scrolling Speed"
 msgstr "스크롤 속도"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "왼쪽 스틱"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "포인터 속도"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "다른 앱에서의 컨트롤러"
 
@@ -6467,6 +6494,13 @@ msgstr "글쓰기 도구를 선택할 때만 텍스트가 전송됩니다"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "텍스트 수신 허용됨"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "방향 패드나 왼쪽 스틱으로 제어 항목 사이를 이동하고 오른쪽 스틱으로 스크롤합니다"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "고정 가장자리 분할 나누기 겹치기 오버레이"
 
 #~ msgid "Power"
 #~ msgstr "전원"

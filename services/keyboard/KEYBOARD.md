@@ -246,6 +246,12 @@ keyboard may see these objects. They come before all others, and aren't learned.
 | `previews` | The letter is shown above the finger |
 | `sounds`, `haptics` | Keys click, or the device vibrates a bit. [`byo-hardware`](../hardware/HARDWARE.md#feeling-keys) does that |
 
+## With a controller
+
+If someone confirms on a text field with a [controller](../controllers/CONTROLLERS.md#without-a-game), its `!focus` says `entered`. The keyboard comes, and its `keyboard` object has the flag `steered`:
+`byo-controllers` then sends all buttons there, as keys such as `GamepadWest`. A ring, which looks like the one around what has the focus, goes from key to key (`service/steering.rs`). Presses from before the keys
+can be seen don't count.
+
 ## Passwords
 
 While someone types a password, keys don't look pressed, no letter is shown above a finger, and nobody asks what is in the field. There are no emoji

@@ -310,6 +310,7 @@ msgid_plural "{count} available"
 msgstr[0] "มีให้ {count} รายการ"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "ก้านควบคุมซ้าย"
 
@@ -417,8 +418,8 @@ msgid "Use"
 msgstr "การใช้งาน"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "ย้ายระหว่างตัวควบคุมด้วยปุ่มทิศทางหรือก้านควบคุมซ้าย และเลื่อนด้วยก้านควบคุมขวา"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "ย้ายระหว่างตัวควบคุมด้วยปุ่มทิศทาง และเลื่อนด้วยก้านควบคุมขวา"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -433,6 +434,18 @@ msgstr "ยืนยันด้วยปุ่มที่ปกติใช้
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "สลับปุ่มยืนยันกับกลับ"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "ย้ายตัวชี้"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "เหมือนกับปุ่มทิศทาง"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "ความเร็วของตัวชี้"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -501,6 +514,12 @@ msgstr "แยก"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "ซ้อนบนเกม"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "ลอย"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3309,6 +3328,11 @@ msgid "controller buttons a b cross circle"
 msgstr "อุปกรณ์ควบคุม จอย ปุ่ม a b กากบาท วงกลม ยืนยัน กลับ"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "อุปกรณ์ควบคุม จอย เมาส์ ตัวชี้ เคอร์เซอร์ โฟกัส"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "การสั่นของอุปกรณ์ควบคุม"
 
@@ -3346,8 +3370,8 @@ msgstr "ตำแหน่งอุปกรณ์ควบคุมบนหน
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "ติดขอบจอ แยก แบ่ง ซ้อนทับ"
+msgid "docked split overlay floating"
+msgstr "ติดขอบจอ แยก แบ่ง ซ้อนทับ ลอย"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4439,11 +4463,6 @@ msgstr "มือซ้าย"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "มือขวา"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "ลอย"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5904,6 +5923,14 @@ msgid "Scrolling Speed"
 msgstr "ความเร็วในการเลื่อน"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "ก้านควบคุมซ้าย"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "ความเร็วของตัวชี้"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "อุปกรณ์ควบคุมในแอปอื่น"
 
@@ -6467,6 +6494,13 @@ msgstr "ข้อความจะถูกส่งเฉพาะเมื่
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "อนุญาตให้รับข้อความ"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "ย้ายระหว่างตัวควบคุมด้วยปุ่มทิศทางหรือก้านควบคุมซ้าย และเลื่อนด้วยก้านควบคุมขวา"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "ติดขอบจอ แยก แบ่ง ซ้อนทับ"
 
 #~ msgid "Power"
 #~ msgstr "พลังงาน"

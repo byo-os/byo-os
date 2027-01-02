@@ -379,6 +379,13 @@ impl Selects {
             ("pointerenter", _) => select.hover = true,
             ("pointerleave", _) => select.hover = false,
             ("pointerdown", "root") if get("button").unwrap_or("0") != "0" => return Ok(false),
+            // With a controller, those go on to what is next to it.
+            ("keydown", "root")
+                if byo_kit::props::has(props, "directional")
+                    && get("key").is_some_and(|k| k.starts_with("Arrow")) =>
+            {
+                return Ok(false);
+            }
             ("keydown", "root")
                 if !matches!(get("key"), Some("Enter" | " " | "ArrowDown" | "ArrowUp")) =>
             {

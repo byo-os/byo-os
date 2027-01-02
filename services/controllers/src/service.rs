@@ -22,10 +22,10 @@ use tracing::{info, warn};
 use crate::Input;
 use crate::foreign::{self, Made, Press};
 use crate::games::{self, Game, Heard, MOST_PLAYERS};
-use crate::navigate::{Do, Key, Navigation};
+use crate::navigate::{self, Do, Key, Navigation};
 use crate::real::{self, Handle, Info, News};
-use crate::screen::{OnScreen, Wish};
-use crate::setup::{Options, Others, SETTINGS, Show};
+use crate::screen::{Done, OnScreen, Wish};
+use crate::setup::{Options, Others, SETTINGS, Show, StickUse};
 
 /// The keyboard that stands for the cross
 const KEYS: &str = "keys";
@@ -105,6 +105,8 @@ pub struct Service {
     pads: Vec<Pad>,
     pub screen: OnScreen,
     navigation: Navigation,
+    /// Someone has closed the one on the screen for this game.
+    is_closed: bool,
     target: Target,
     game: Option<Game>,
     players: Vec<Player>,
@@ -145,6 +147,7 @@ impl Service {
             pads: Vec::new(),
             screen: OnScreen::default(),
             navigation: Navigation::default(),
+            is_closed: false,
             target: Target::Desktop,
             game: None,
             players: Vec::new(),
@@ -177,6 +180,7 @@ impl Service {
                 "window-info",
                 "game-controls",
                 "game-control",
+                "keyboard",
             ])?;
             em.handle_many(&[
                 "game-controls?rumble",
@@ -486,7 +490,29 @@ impl Service {
         if get(props, "pointer-type") == Some("touch") {
             self.is_touched = true;
         }
+        if let Some(done) = self.screen.carry(kind, props) {
+            done.into_iter().for_each(|d| self.changed_panel(d));
+            return true;
+        }
         self.screen.touch(kind, props, self.now)
+    }
+
+    /// Someone has moved the floating one and so on. It is the same the next time.
+    fn changed_panel(&mut self, done: Done) {
+        let is_always = self.options.show == Show::Always;
+        let mut choose = |key: &str, value: &str| {
+            self.options.set(key, value);
+            let id = format!("set-{key}");
+            self.out
+                .batch(|em| em.message("set", &id, &[val("value", value)]));
+        };
+        match done {
+            Done::Moved(x, y) => choose("moved", &format!("{x:.0} {y:.0}")),
+            Done::Resized(size) => choose("size", &format!("{size:.2}")),
+            Done::Closed if is_always => choose("show", "auto"),
+            Done::Closed => self.is_closed = true,
+        }
+        self.told.layout = None;
     }
 
     // -- Who gets it -----------------------------------------------------------------
@@ -569,6 +595,7 @@ impl Service {
     }
 
     fn begin(&mut self) {
+        self.is_closed = false;
         let count = self.game.as_ref().map_or(1, |g| g.wants.players);
         let mut players: Vec<Player> = Vec::new();
         for index in 0..count {
@@ -648,13 +675,8 @@ impl Service {
             Target::Desktop => {
                 if self.options.navigates {
                     let state = self.players[0].state;
-                    let lettering = self
-                        .options
-                        .labels
-                        .or(self.lettering)
-                        .unwrap_or(Lettering::Generic);
-                    let swapped = self.options.is_swapped;
-                    let all = self.navigation.update(&state, lettering, swapped, self.now);
+                    let around = self.around();
+                    let all = self.navigation.update(&state, around, self.now);
                     self.act(all);
                 }
                 is_home = false;
@@ -662,6 +684,21 @@ impl Service {
         }
         if is_home {
             self.act(vec![Do::Home]);
+        }
+    }
+
+    fn around(&self) -> navigate::Around {
+        let lettering = self.options.labels.or(self.lettering);
+        let keyboards = self.tree.objects_of_type("keyboard");
+        navigate::Around {
+            lettering: lettering.unwrap_or(Lettering::Generic),
+            is_swapped: self.options.is_swapped,
+            types: keyboards.into_iter().any(|k| is(k, "steered")),
+            has_pointer: match self.options.stick {
+                StickUse::Auto => !self.is_phone,
+                StickUse::Pointer => true,
+                StickUse::Focus => false,
+            },
         }
     }
 
@@ -694,7 +731,7 @@ impl Service {
         if all.is_empty() {
             return;
         }
-        let window = self.active_window();
+        let seat = [val("seat", "compositor:seat")];
         self.out.batch(|em| {
             for act in all {
                 let press = |Key {
@@ -717,30 +754,42 @@ impl Service {
                         let by = [val("dx", format!("{x:.1}")), val("dy", format!("{y:.1}"))];
                         em.message("scroll-by", KEYS, &by)?;
                     }
-                    Do::Menu => {
-                        if let Some(window) = &window {
-                            let seat = [val("seat", "compositor:seat")];
-                            em.message("show-menu", window, &seat)?;
-                        }
+                    Do::Move(x, y) => {
+                        let by = [
+                            val("dx", format!("{x:.2}")),
+                            val("dy", format!("{y:.2}")),
+                            flag("shown"),
+                            flag("snap"),
+                        ];
+                        em.message("point", POINTER, &by)?;
                     }
+                    Do::Snap => em.message("point", POINTER, &[flag("snap")])?,
+                    Do::Hide => em.message("point", POINTER, &[val("dx", "0")])?,
+                    Do::Click(button, is_down) => {
+                        let kind = if is_down { "press" } else { "release" };
+                        em.message(kind, POINTER, &[val("button", button)])?;
+                    }
+                    Do::Switch(is_next) => {
+                        let kind = match is_next {
+                            true => "switch-next",
+                            false => "switch-previous",
+                        };
+                        em.message(kind, MANAGER, &seat)?;
+                    }
+                    Do::Switched => em.message("switch-done", MANAGER, &seat)?,
+                    Do::Stay => em.message("switch-cancel", MANAGER, &seat)?,
                     Do::Home => {
                         let kind = if self.is_phone {
                             "go-home"
                         } else {
                             "show-windows"
                         };
-                        em.message(kind, MANAGER, &[val("seat", "compositor:seat")])?;
+                        em.message(kind, MANAGER, &seat)?;
                     }
                 }
             }
             Ok(())
         });
-    }
-
-    fn active_window(&self) -> Option<String> {
-        let infos = self.tree.objects_of_type("window-info");
-        let active = infos.into_iter().find(|i| is(i, "active"))?;
-        Some(text(active, "window").to_owned())
     }
 
     // -- Apps that don't know us ------------------------------------------------------
@@ -885,7 +934,7 @@ impl Service {
                 is_wanted && !has_real && (self.is_phone || self.is_touched)
             }
         };
-        if !show {
+        if !show || self.is_closed {
             return None;
         }
         let game = self.game.as_ref();
@@ -897,6 +946,7 @@ impl Service {
             place,
             size: self.options.size,
             opacity: self.options.opacity,
+            moved: self.options.moved,
             look: Look {
                 lettering: self.shown_lettering(),
                 is_over: place == Place::Overlay,
@@ -960,6 +1010,7 @@ impl Service {
             props.push(flag("on-screen"));
             let place = match self.screen.is_over() {
                 true => "overlay",
+                false if self.screen.layout.panel.is_some() => "floating",
                 false if left + right > 0.0 => "split",
                 false => "docked",
             };
@@ -1043,7 +1094,9 @@ impl Service {
             self.waiting = None;
         }
         if self.target == Target::Desktop {
-            let all = self.navigation.wait(self.options.speed, now);
+            let all = self
+                .navigation
+                .wait((self.options.speed, self.options.pointer_speed), now);
             self.act(all);
         }
         if is_due(self.looks_at) {

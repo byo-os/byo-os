@@ -561,6 +561,10 @@ impl View {
         }
         // Files come out from behind their stacks.
         files.extend(stacks);
+        let current = desk.current.as_ref().or_else(|| self.selected.last());
+        if let Some(tile) = files.iter_mut().find(|f| Some(&f.path) == current) {
+            tile.props.push(flag("focus-mark"));
+        }
         (files, enter)
     }
 
@@ -889,7 +893,14 @@ impl View {
                 }
                 "focus" | "blur" => {
                     desk.has_focus = kind == "focus";
+                    let is_directed = desk.has_focus && has(props, "directional");
                     self.show_desk(page);
+                    // Someone with a controller has to see where they are.
+                    if is_directed && self.selected.is_empty() {
+                        let mut home = vec![val("key", "Home")];
+                        home.extend(props.iter().filter(|p| p.key() == "seat").cloned());
+                        self.desk_key(&home, folders, page, told);
+                    }
                     true
                 }
                 "keydown" => self.desk_key(props, folders, page, told),
@@ -1129,8 +1140,11 @@ impl View {
             Some(from) => layout.and_then(|l| l.next(from, key)),
             None => layout.and_then(|l| l.next(0, "Home")),
         };
+        let is_directed = has(props, "directional");
+        let to = to.filter(|to| !is_directed || Some(*to) != from);
         let Some(path) = to.and_then(|t| self.path_on(t)) else {
-            return true;
+            // With a controller, there is another way out of it than Tab.
+            return !(is_directed && key.starts_with("Arrow"));
         };
         let Some(desk) = self.desk.as_deref_mut() else {
             return true;

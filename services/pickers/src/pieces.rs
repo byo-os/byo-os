@@ -221,7 +221,11 @@ fn usable(look: &Look, class: String, events: &str) -> Vec<Prop> {
     let class = format!("{class} {faint} {}", look.class);
     let mut props = vec![val("class", class), val("label", look.label)];
     if !look.is_disabled {
-        props.extend([val("events", events), flag("focusable")]);
+        props.extend([
+            val("events", events),
+            flag("focusable"),
+            flag("focus-enter"),
+        ]);
     }
     props
 }

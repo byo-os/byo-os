@@ -997,6 +997,10 @@ impl Sources {
         let Some(index) = index else {
             return Ok(false.into());
         };
+        // At an end, a controller goes on to what is next to the list.
+        if current == Some(index) && has("directional") && key.starts_with("Arrow") {
+            return Ok(false.into());
+        }
         if current != Some(index) {
             self.choose(&mut *out, daemon, id, index, seat)?;
         }

@@ -314,6 +314,7 @@ msgstr[1] "Доступно: {count}"
 msgstr[2] "Доступно: {count}"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "Левый стик"
 
@@ -421,8 +422,8 @@ msgid "Use"
 msgstr "Использование"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "Переход между элементами крестовиной или левым стиком, прокрутка правым стиком"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "Переход между элементами крестовиной, прокрутка правым стиком"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -437,6 +438,18 @@ msgstr "Подтверждать кнопкой, которая обычно в�
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "Поменять местами подтверждение и возврат"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "Перемещение указателя"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "Как крестовина"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "Скорость указателя"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -505,6 +518,12 @@ msgstr "Раздельная"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "Поверх игры"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Плавающая"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3323,6 +3342,11 @@ msgid "controller buttons a b cross circle"
 msgstr "контроллер геймпад кнопки a b крестик круг"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "контроллер геймпад мышь указатель курсор фокус"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "Вибрация контроллера"
 
@@ -3360,8 +3384,8 @@ msgstr "Положение экранного контроллера"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "закреплен внизу раздельный поверх"
+msgid "docked split overlay floating"
+msgstr "закреплен внизу раздельный поверх плавающая"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4463,11 +4487,6 @@ msgstr "Левая рука"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Правая рука"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "Плавающая"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5930,6 +5949,14 @@ msgid "Scrolling Speed"
 msgstr "Скорость прокрутки"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "Левый стик"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "Скорость указателя"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "Контроллеры в других приложениях"
 
@@ -6493,6 +6520,13 @@ msgstr "Текст отправляется, только когда вы выб
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Разрешено получать текст"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "Переход между элементами крестовиной или левым стиком, прокрутка правым стиком"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "закреплен внизу раздельный поверх"
 
 #~ msgid "Power"
 #~ msgstr "Питание"
