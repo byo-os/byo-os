@@ -981,11 +981,11 @@ fn time_line(look: &Look) -> Vec<Part> {
     };
     let mut all = vec![Part::new("view", "time-row", |id, page| {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
-            page.text(
-                "time-label",
-                &label,
-                "text-sm font-semibold text-fg flex-1 min-w-0 truncate",
-            );
+            let class = "text-sm font-semibold text-fg flex-1 min-w-0 truncate";
+            match now.is_none() && look.is_asking {
+                true => page.busy("time-label", &label, class),
+                false => page.text("time-label", &label, class),
+            }
             page.text("time-note", &note, SMALL);
         });
     })];

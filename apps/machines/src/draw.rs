@@ -348,7 +348,7 @@ fn item(index: usize, entry: &Entry) -> Part {
 fn nothing(app: &App) -> Part {
     let has_qemu = app.found.as_ref().is_some_and(|f| !f.archs().is_empty());
     if app.found.is_none() || !app.is_known {
-        return Empty::line(tr!("Looking for machines…")).part("empty");
+        return Empty::busy(tr!("Looking for machines…")).part("empty");
     }
     if !has_qemu || app.tool().is_none() {
         return Part::new("view", "empty", |id, page| {

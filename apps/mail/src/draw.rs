@@ -651,11 +651,10 @@ fn title_of_place(mail: &Mail) -> String {
 /// Where else to look for messages, or that it goes on
 fn about_search(mail: &Mail) -> Option<Part> {
     match mail.finds {
-        Finds::Asking => Some(text(
-            "head-busy",
-            tr!("Searching…"),
-            "text-xs text-fg-muted shrink-0",
-        )),
+        Finds::Asking => {
+            let class = "text-xs text-fg-muted shrink-0";
+            Some(Part::note("head-busy", tr!("Searching…"), class, true))
+        }
         Finds::Here if can(mail, "server") => {
             Some(button("server", tr!("Search on Server"), "default"))
         }
@@ -862,7 +861,7 @@ fn paper(mail: &Mail) -> Vec<Part> {
     }
     if !open.is_there {
         all.push(middle("loading", |page| {
-            page.text("loading-text", tr!("Loading…"), "text-sm text-fg-muted");
+            page.busy("loading-text", tr!("Loading…"), "text-sm text-fg-muted");
         }));
         return all;
     }

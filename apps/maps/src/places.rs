@@ -19,6 +19,11 @@ impl Maps {
         self.draw();
     }
 
+    /// Whether the note is about something that will be there soon
+    pub(super) fn is_busy(&self) -> bool {
+        !self.note.is_empty() && (self.asked.is_some() || self.is_locating)
+    }
+
     pub(super) fn view_area(&self) -> Option<Area> {
         let size = self.map.mover.size;
         let corner = |at| self.map.mover.camera.to_world(at, size).place();

@@ -376,7 +376,7 @@ pub fn empty(title: &str, more: &str) -> Part {
 }
 
 pub fn loading() -> Part {
-    Empty::line(tr!("Loading…")).part("empty")
+    Empty::busy(tr!("Loading…")).part("empty")
 }
 
 fn middle(app: &mut App, page: &mut Page) {

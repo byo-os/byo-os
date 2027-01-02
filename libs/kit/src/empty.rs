@@ -22,6 +22,8 @@ pub struct Empty {
     title: String,
     icon: String,
     note: String,
+    /// Something goes on that it waits for, so there is a spinner.
+    is_busy: bool,
     /// Their IDs, labels and variants
     buttons: Vec<[String; 3]>,
 }
@@ -34,9 +36,17 @@ impl Empty {
         }
     }
 
-    /// Only a line, such as “Loading…”, or a whole sentence
+    /// Only a line, or a whole sentence. For “Loading…”, there is [`Empty::busy`].
     pub fn line(note: impl Into<String>) -> Self {
         Self::default().note(note)
+    }
+
+    /// A line such as “Loading…”, with a spinner above it
+    pub fn busy(note: impl Into<String>) -> Self {
+        Self {
+            is_busy: true,
+            ..Self::line(note)
+        }
     }
 
     pub fn icon(mut self, name: &str) -> Self {
@@ -74,6 +84,9 @@ impl Empty {
                 val("class", "opacity-50"),
             ];
             page.put("icon", &format!("{id}-icon"), &props);
+        }
+        if self.is_busy {
+            page.put("spinner", &format!("{id}-spinner"), &[val("size", "lg")]);
         }
         if !self.title.is_empty() {
             let class = "text-lg font-semibold text-fg text-center max-w-md";
@@ -129,8 +142,15 @@ mod tests {
     }
 
     #[test]
+    fn waiting() {
+        let out = draw(&Empty::busy("Loading…"));
+        assert!(out.contains("+spinner nothing-spinner size=lg"), "{out}");
+        assert!(out.contains("+text nothing-note content="), "{out}");
+    }
+
+    #[test]
     fn only_a_line() {
-        let out = draw(&Empty::line("Loading…"));
+        let out = draw(&Empty::line("All is well."));
         assert!(out.contains("+text nothing-note content="), "{out}");
         for part in ["nothing-title", "nothing-icon", "nothing-buttons"] {
             assert!(!out.contains(part), "{part} in {out}");

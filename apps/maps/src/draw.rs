@@ -411,7 +411,8 @@ pub fn top(maps: &Maps) -> Vec<Part> {
         (note, _) => note,
     };
     if !note.is_empty() {
-        all.push(text("note", note, "text-xs text-fg-muted w-full px-1"));
+        let class = "text-xs text-fg-muted w-full px-1";
+        all.push(Part::note("note", note, class, maps.is_busy()));
     } else if maps.results.is_none()
         && maps.chosen.is_none()
         && !maps.is_routing
@@ -927,7 +928,7 @@ pub fn over(maps: &Maps) -> Vec<Part> {
         Part::new("view", "over-note", |id, page| {
             let class = "min-w-0 px-2 py-1 flex-row rounded-md bg-raised/90";
             page.view(id, class, |page| {
-                page.text("over-note-text", note, "text-xs text-fg");
+                Part::note("over-note-text", note, "text-xs text-fg", maps.is_busy()).draw(page);
             });
         })
     });

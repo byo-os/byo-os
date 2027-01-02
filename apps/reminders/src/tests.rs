@@ -169,7 +169,7 @@ fn all_about_one() {
     assert!(out.contains("due=2026-06-10 remind=-540"), "{out}");
     let out = t.send(&format!("!change 2 in{form}-repeat value=1"));
     assert!(out.contains("FREQ=DAILY"), "{out}");
-    let out = t.send(&format!("!change 3 in{form}-tags value=\"#shop, new\""));
+    let out = t.send(&format!("!change 3 in{form}-tags values=\"#shop\nnew\""));
     assert!(out.contains("tags=\"shop,new\""), "{out}");
     let out = t.send(&format!("!change 4 in{form}-day value=nonsense"));
     assert!(
