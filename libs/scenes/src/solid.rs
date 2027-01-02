@@ -501,10 +501,12 @@ impl View {
 
     pub fn clear(&mut self, f: impl Fn(f32, f32) -> Color + Sync) {
         let (w, h) = (self.width as f32, self.height as f32);
+        let fine = self.fine;
         rows(&mut self.pixels, self.width, |y, row| {
-            for (x, pixel) in row.iter_mut().enumerate() {
-                pixel.near = 0.0;
-                pixel.color = f(x as f32 / w, y as f32 / h);
+            // It has no edges, so one color for each pixel of the sheet is enough.
+            for (x, pixels) in row.chunks_mut(fine).enumerate() {
+                let color = f((x * fine) as f32 / w, y as f32 / h);
+                pixels.fill(Pixel { near: 0.0, color });
             }
         });
     }
@@ -576,7 +578,7 @@ impl View {
 
     /// Draws something where it isn't behind what is there. The function says what color each pixel has.
     pub fn draw(&mut self, mesh: &Mesh, color: impl Fn(&Hit) -> Color + Sync) {
-        const BAND: usize = 16;
+        const BAND: usize = 4;
         let all = self.ready(mesh);
         let mut bands: Vec<Vec<u32>> = vec![Vec::new(); self.height.div_ceil(BAND)];
         for (i, t) in all.iter().enumerate() {
