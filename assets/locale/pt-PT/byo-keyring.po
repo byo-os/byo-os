@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "Nenhuma palavra-passe selecionada"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Site"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "Esta palavra-passe é fácil de adivinhar. Altere-a no site ou na app e atualize-a aqui."
 
@@ -114,10 +118,6 @@ msgstr "Também utiliza esta palavra-passe noutros locais. Se alguém a descobri
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "Nome de utilizador"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "Site"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

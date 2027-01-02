@@ -24,6 +24,24 @@ Pages that belong together are in one place, such as Date and Time in General. A
 | [Privacy and Security](byo-settings:privacy) | What apps may use, such as your calendars |
 | [Components](byo-settings:components) | Programs, dictionaries and voices that apps use: what is installed, how large it is, and removing it |
 
+## Connect to a network
+
+Open [Wi-Fi](byo-settings:wifi), and select a network. If yours isn’t listed because it’s hidden, choose *Join Other Network…*, and enter its name.
+
+Cables need no setup. To add a VPN, open [Network](byo-settings:network), choose *Import…*, and select the WireGuard or OpenVPN file that you got from its provider.
+
+## Set a network address yourself
+
+Most networks give this computer an address. Only change this if whoever manages the network asks you to.
+
+1. Open the details of the network that you’re connected to.
+2. Next to *Configure IPv4*, choose *Manual*.
+3. Enter the IP address, the subnet mask and the router. The mask can be `255.255.255.0` or only `24`.
+4. Enter the DNS servers. Press Return or type a comma after each.
+5. Choose *Apply*.
+
+If you can’t connect any more after that, choose *Automatic (DHCP)* again.
+
 ## Set up an account
 
 An account connects your devices, and you with the people you know. Select *Set Up Account* at the top, and choose one:

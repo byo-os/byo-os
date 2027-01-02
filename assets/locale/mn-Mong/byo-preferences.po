@@ -6509,8 +6509,8 @@ msgid "Looking for models…"
 msgstr "ᠵᠠᠭᠪᠤᠷ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "ᠡᠨᠡ ᠬᠠᠩᠭᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠵᠠᠭᠪᠤᠷ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠥᠭᠳᠡᠭ ᠦᠭᠡᠢ"
+msgid "This provider lists no models. Enter the name of one."
+msgstr ""
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6535,6 +6535,9 @@ msgstr "ᠵᠥᠪᠬᠡᠨ ᠪᠢᠴᠢᠬᠦ ᠪᠠᠭᠠᠵᠢ ᠰᠣᠩᠭᠣ
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "ᠲᠧᠺᠰᠲ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "ᠡᠨᠡ ᠬᠠᠩᠭᠠᠭᠴᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠵᠠᠭᠪᠤᠷ᠎ᠤᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠥᠭᠳᠡᠭ ᠦᠭᠡᠢ"
 
 #~ msgid "Screen recording"
 #~ msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"

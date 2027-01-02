@@ -648,10 +648,6 @@ msgid "Each port of this computer can only be used once."
 msgstr "Mỗi cổng của máy tính này chỉ có thể được dùng một lần."
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr "“{text}” không hợp lệ. Nhập cổng theo dạng “2222:22” hoặc “5353:53/udp”."
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr "Không thể hiển thị thư mục: {error}"
 
@@ -728,6 +724,9 @@ msgstr "Bạn không có quyền dùng KVM. Hãy thêm tài khoản của bạn 
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM không khả dụng. Có thể ảo hóa phần cứng đã bị tắt trong cài đặt firmware của máy tính này."
+
+#~ msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+#~ msgstr "“{text}” không hợp lệ. Nhập cổng theo dạng “2222:22” hoặc “5353:53/udp”."
 
 #~ msgid "Restart"
 #~ msgstr "Khởi động lại"

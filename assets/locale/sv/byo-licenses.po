@@ -207,6 +207,10 @@ msgid "About {name}"
 msgstr "Om {name}"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "Källkod"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "Erkännanden för öppen källkod"
 

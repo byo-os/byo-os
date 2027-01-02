@@ -39,6 +39,8 @@ pub const KINDS: [&str; 18] = [
 #[derive(Default)]
 pub struct Hardware {
     pub tree: ObjectTree,
+    /// Pages of help can be opened.
+    pub has_help: bool,
     /// The page that someone looks at
     page: String,
     /// The network that wants a password, and what was typed

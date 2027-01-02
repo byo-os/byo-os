@@ -494,8 +494,16 @@ msgid "Same as in the Menu Bar"
 msgstr "메뉴 막대와 동일"
 
 #: services/widgets/standard/src/weather.rs
+msgid "Other Location"
+msgstr "다른 위치"
+
+#: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "위치"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Other location"
+msgstr "다른 위치"
 
 #~ msgid "Selection"
 #~ msgstr "선택 영역"

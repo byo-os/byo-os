@@ -104,6 +104,10 @@ msgid "No Password Selected"
 msgstr "未選取密碼"
 
 #: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "網站"
+
+#: apps/keyring/src/draw.rs
 msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
 msgstr "此密碼很容易猜到。請在網站或 App 中更改，然後在這裡更新。"
 
@@ -114,10 +118,6 @@ msgstr "你也在其他地方使用此密碼。如果有人得知此密碼，所
 #: apps/keyring/src/draw.rs
 msgid "User name"
 msgstr "使用者名稱"
-
-#: apps/keyring/src/draw.rs
-msgid "Website"
-msgstr "網站"
 
 #: apps/keyring/src/draw.rs
 msgctxt "remarks"

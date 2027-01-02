@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠮᠡᠳᠡᠭᠳᠡᠪᠡ᠃"
 
 #: services/weather/src/lib.rs
+msgid "The coordinates aren’t valid."
+msgstr "ᠺᠣᠣᠷᠳ᠋ᠢᠨᠠᠲ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "ᠭᠠᠵᠠᠷ ᠨᠡᠮᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
 
@@ -41,10 +45,6 @@ msgstr "ᠡᠨᠡ ᠭᠠᠵᠠᠷ ᠦᠭᠡᠢ᠃"
 #: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "ᠪᠤᠴᠠᠭᠠᠬᠤ ᠵᠦᠢᠯ ᠦᠭᠡᠢ᠃"
-
-#: services/weather/src/lib.rs
-msgid "The coordinates aren’t valid."
-msgstr "ᠺᠣᠣᠷᠳ᠋ᠢᠨᠠᠲ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ᠃"
 
 #: services/weather/src/lib.rs
 msgid "The name is missing."

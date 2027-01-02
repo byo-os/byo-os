@@ -207,6 +207,10 @@ msgid "About {name}"
 msgstr "{name} का परिचय"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "सोर्स कोड"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "ओपन सोर्स श्रेय"
 

@@ -1364,6 +1364,13 @@ impl App {
         }
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
+        if let (Some(opener), "press", Some(wish)) =
+            (self.opener.clone(), kind, byo_kit::help::wanted(props))
+        {
+            let asked = Asked::Other(tr!("Can’t open the help page"));
+            self.ask(&opener, "open", &wish, asked);
+            return true;
+        }
         match (id, kind) {
             ("main", "activate" | "open") => self.show(),
             ("main", "action") => {
@@ -1510,8 +1517,12 @@ impl App {
         match command {
             Command::Upsert { kind, id, .. } if kind == "opener" => {
                 self.opener = Some(id.to_string());
+                self.draw();
             }
-            Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Destroy { kind, .. } if kind == "opener" => {
+                self.opener = None;
+                self.draw();
+            }
             // Someone may just have connected the disk for the backups.
             Command::Upsert { kind, .. } | Command::Destroy { kind, .. }
                 if kind == "storage" && self.shown == Shown::Add =>

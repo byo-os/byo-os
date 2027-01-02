@@ -321,6 +321,9 @@ fn a_window_about_an_app() {
     has_all(&out, &["Version 0.3.0"]);
     // Nobody has decided about that.
     assert!(!out.contains("opyright"), "{out}");
+    has_all(&t.send("+opener apps:opener"), &["+hyperlink about-source"]);
+    let out = t.send("!press 3 about-source");
+    has_all(&out, &["apps:opener url=https://github.com/byo-os/byo-os"]);
 
     let out = t.send("!press 0 about-credits");
     has_all(&out, &["+app-window w "]);

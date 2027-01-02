@@ -14,7 +14,7 @@ See the weather, your next events, a note and much more without opening an app. 
 
 While you edit widgets, drag them to put them in another order, and click the buttons at their corners to remove or resize them. You can also right-click a widget at any time, or touch and hold it.
 
-Some widgets have settings of their own, such as the city of a clock. Right-click the widget and choose Edit.
+Some widgets have settings of their own, such as the city of a clock. Right-click the widget and choose Edit. To see the weather of a place that isn’t in Weather, choose Other Location there.
 
 ## Use a widget
 

@@ -1699,11 +1699,16 @@ fn writing_tools() {
     has(&out, "Looking for models…");
     has_not(&t.send(".allow 3 allowed"), "?models");
     let out = t.send(".models 4 ids=\"a\\nb\" labels=\"A\\nB\" efforts=\"low high\\n\"");
-    has(&out, "auto=Automatic\\n-\\na=A\\nb=B");
+    has(&out, "auto=Automatic\\na=A\\nb=B");
     has(&out, "auto=Lowest\\nlow=Low\\nhigh=High");
     // The other one has none.
     t.send("!change 0 writing-model value=b");
     assert_eq!(t.0.writing.values_for_tests(), ["agent:claude", "b"]);
+    // Also one that isn't in the list
+    t.send("!change 1 writing-model value=\" own-model \"");
+    assert_eq!(t.0.writing.values_for_tests()[1], "own-model");
+    t.send("!change 2 writing-model value=auto");
+    assert_eq!(t.0.writing.values_for_tests()[1], "");
 
     let out = t.send("!change 0 write-allowed value=\"agent:claude\\nserver:https://a.org\"");
     has(&out, "https://a.org");
@@ -2131,4 +2136,20 @@ fn what_is_on_a_controller() {
     press(1);
     std::thread::sleep(std::time::Duration::from_millis(820));
     has(&press(0), "-app-window pad-sheet");
+}
+
+#[test]
+fn help_about_networks() {
+    let mut t = Test::with_settings();
+    t.send(HARDWARE);
+    has(
+        &t.send("!activate 0 to-wifi +opener a:opener"),
+        "+help-button network-help",
+    );
+    let out =
+        t.send("!press 0 network-help url=\"help:preferences#connect-to-a-network\" seat=c:s");
+    has(
+        &out,
+        "a:opener url=\"help:preferences#connect-to-a-network\"",
+    );
 }

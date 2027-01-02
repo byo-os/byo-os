@@ -207,6 +207,10 @@ msgid "About {name}"
 msgstr "{name} аппын тухай"
 
 #: apps/licenses/src/draw.rs
+msgid "Source Code"
+msgstr "Эх код"
+
+#: apps/licenses/src/draw.rs
 msgid "Open Source Credits"
 msgstr "Нээлттэй эхийн зохиогчид"
 

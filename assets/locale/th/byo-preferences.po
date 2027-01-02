@@ -6494,8 +6494,8 @@ msgid "Looking for models…"
 msgstr "กำลังค้นหาโมเดล…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "ผู้ให้บริการนี้ไม่มีรายการโมเดลให้เลือก"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "ผู้ให้บริการนี้ไม่มีรายการโมเดล ป้อนชื่อโมเดล"
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6520,6 +6520,9 @@ msgstr "ข้อความจะถูกส่งเฉพาะเมื่
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "อนุญาตให้รับข้อความ"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "ผู้ให้บริการนี้ไม่มีรายการโมเดลให้เลือก"
 
 #~ msgid "Screen recording"
 #~ msgstr "การบันทึกหน้าจอ"

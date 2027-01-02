@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "Сервер алдаа мэдээллээ."
 
 #: services/weather/src/lib.rs
+msgid "The coordinates aren’t valid."
+msgstr "Координат буруу байна."
+
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "Газар нэмээгүй байна."
 
@@ -41,10 +45,6 @@ msgstr "Ийм газар байхгүй."
 #: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "Буцаах зүйл алга."
-
-#: services/weather/src/lib.rs
-msgid "The coordinates aren’t valid."
-msgstr "Координат буруу байна."
 
 #: services/weather/src/lib.rs
 msgid "The name is missing."

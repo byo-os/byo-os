@@ -31,6 +31,10 @@ msgid "The server reported an error."
 msgstr "सर्वर ने त्रुटि बताई।"
 
 #: services/weather/src/lib.rs
+msgid "The coordinates aren’t valid."
+msgstr "निर्देशांक मान्य नहीं हैं।"
+
+#: services/weather/src/lib.rs
 msgid "There are no places."
 msgstr "कोई जगह नहीं है।"
 
@@ -41,10 +45,6 @@ msgstr "जगह मौजूद नहीं है।"
 #: services/weather/src/lib.rs
 msgid "There’s nothing to undo."
 msgstr "पूर्ववत करने के लिए कुछ नहीं है।"
-
-#: services/weather/src/lib.rs
-msgid "The coordinates aren’t valid."
-msgstr "निर्देशांक मान्य नहीं हैं।"
 
 #: services/weather/src/lib.rs
 msgid "The name is missing."

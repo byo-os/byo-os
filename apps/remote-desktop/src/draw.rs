@@ -6,7 +6,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::empty::Empty;
 use byo_kit::form;
 use byo_kit::lists;
-use byo_kit::out::{flag, val};
+use byo_kit::out::{clean, flag, val};
 use byo_kit::page::{Page, Part, Sheet, cut, flag_if};
 use byo_kit::{tr, tr_later, tr_now, trc_later};
 
@@ -375,7 +375,20 @@ pub fn draft(draft: &Draft) -> Vec<Part> {
                 );
             });
             form::row("in-address", tr!("Address"), "", page, |page| {
-                field("in-address", &draft.address, "user@computer.local", page);
+                let lines = |of: fn(&(String, String)) -> &String| {
+                    let all = draft.known.iter().map(|k| clean(of(k), 80));
+                    all.collect::<Vec<_>>().join("\n")
+                };
+                let props = [
+                    val("value", &*draft.address),
+                    val("placeholder", "user@computer.local"),
+                    val("options", lines(|k| &k.0)),
+                    val("details", lines(|k| &k.1)),
+                    val("spelling", "off"),
+                    val("events", "input,change"),
+                    val("class", "w-60 shrink-0"),
+                ];
+                page.put("combo-box", "in-address", &props);
             });
             form::row("in-name", tr!("Name"), "", page, |page| {
                 field("in-name", &draft.name, tr!("Same as address"), page);

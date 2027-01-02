@@ -647,10 +647,6 @@ msgid "Each port of this computer can only be used once."
 msgstr ""
 
 #: apps/machines/src/main.rs
-msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
-msgstr ""
-
-#: apps/machines/src/main.rs
 msgid "Couldn’t show the folder: {error}"
 msgstr ""
 

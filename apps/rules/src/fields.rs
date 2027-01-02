@@ -398,8 +398,9 @@ pub fn window(title: &str, page: &mut Page) {
     });
 }
 
-/// What is in it: the rows, and below them the buttons, which don't scroll. `ok` is what the form is for.
-pub fn body(title: &str, rows: Vec<Part>, ok: &str) -> Vec<Part> {
+/// What is in it: the rows, and below them the buttons, which don't scroll. `ok` is what the form is for, and `help` the page
+/// about it, if it can be opened.
+pub fn body(title: &str, rows: Vec<Part>, ok: &str, help: Option<&str>) -> Vec<Part> {
     let rows = Part::new("scroll-view", "sheet-rows-scroll", |_, page| {
         let class = "w-full flex-1 min-h-0";
         page.scroll_fit("sheet-rows", class, "flex-col gap-3", |page| {
@@ -407,6 +408,9 @@ pub fn body(title: &str, rows: Vec<Part>, ok: &str) -> Vec<Part> {
         });
     });
     let actions = Actions::new()
+        .when(help.is_some(), |all| {
+            all.help("sheet-help", help.unwrap_or_default())
+        })
         .cancel("do-cancel", tr!("Cancel"))
         .confirm("do-ok", ok);
     let dialog = Dialog::new("sheet-dialog", title, actions).fills();

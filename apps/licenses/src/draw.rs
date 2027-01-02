@@ -817,11 +817,12 @@ fn head(app: &App, package: &Package) -> Part {
                     let link = package.homepage.trim_end_matches('/');
                     let link = link.split_once("://").map_or(link, |(_, l)| l);
                     let props = [
-                        val("label", cut(link, 56)),
+                        val("label", link),
+                        val("url", &*package.homepage),
                         val("size", "sm"),
-                        val("variant", "ghost"),
+                        val("class", "max-w-full"),
                     ];
-                    page.put("button", "page-website", &props);
+                    page.put("hyperlink", "page-website", &props);
                 });
             }
         });
@@ -1031,6 +1032,7 @@ pub fn about(app: &mut App, page: &mut Page) {
     // Only for ours, and only once someone has decided what it says
     let copyright = own.map_or("", |_| &app.catalog.copyright).to_owned();
     let is_ours = app_id.starts_with("org.byo.");
+    let has_opener = app.opener.is_some();
     let title = [val("title", tr!("About {name}", name))];
     page.patch("app-window", "about", &title);
     let parts = vec![
@@ -1058,6 +1060,15 @@ pub fn about(app: &mut App, page: &mut Page) {
                 if !copyright.is_empty() {
                     let class = format!("{SMALL} text-center w-full break-words pt-2");
                     page.text("about-copyright", &copyright, &class);
+                }
+                if is_ours && has_opener {
+                    let props = [
+                        val("label", tr!("Source Code")),
+                        val("url", super::HOME),
+                        val("size", "sm"),
+                        val("class", "pt-2"),
+                    ];
+                    page.put("hyperlink", "about-source", &props);
                 }
             });
         }),

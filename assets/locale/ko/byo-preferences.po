@@ -6494,8 +6494,8 @@ msgid "Looking for models…"
 msgstr "모델 찾는 중…"
 
 #: apps/preferences/src/writing.rs
-msgid "This provider lists no models to choose from"
-msgstr "이 제공업체에는 선택할 수 있는 모델 목록이 없습니다"
+msgid "This provider lists no models. Enter the name of one."
+msgstr "이 제공업체에는 모델 목록이 없습니다. 모델 이름을 입력하십시오."
 
 #: apps/preferences/src/writing.rs
 msgid "To choose a model, allow this provider to receive text first"
@@ -6520,6 +6520,9 @@ msgstr "글쓰기 도구를 선택할 때만 텍스트가 전송됩니다"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "텍스트 수신 허용됨"
+
+#~ msgid "This provider lists no models to choose from"
+#~ msgstr "이 제공업체에는 선택할 수 있는 모델 목록이 없습니다"
 
 #~ msgid "Screen recording"
 #~ msgstr "화면 기록"
