@@ -10,6 +10,8 @@ Add-Type -Namespace Native -Name Mouse -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr window, int how);
 [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
 [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
+[StructLayout(LayoutKind.Sequential)] public struct Place { public int X, Y; }
+[DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(Place at);
 [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Rect rect);
 [DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint what, int value, IntPtr data, uint how);
 [DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
@@ -23,11 +25,22 @@ $rect = New-Object Native.Mouse+Rect
 
 function Test-Ours([Diagnostics.Process]$process) { $process.Path -like '*\target\native\*' }
 
-function Test-Front {
+function Test-Window([IntPtr]$window) {
     [uint32]$id = 0
-    [void][Native.Mouse]::GetWindowThreadProcessId([Native.Mouse]::GetForegroundWindow(), [ref]$id)
+    [void][Native.Mouse]::GetWindowThreadProcessId($window, [ref]$id)
     $process = Get-Process -Id $id -ErrorAction SilentlyContinue
     $null -ne $process -and (Test-Ours $process)
+}
+
+function Test-Front { Test-Window ([Native.Mouse]::GetForegroundWindow()) }
+
+# Whether a place in our window isn't next to it, where the button that closes the console can be.
+function Test-Place([string]$to) {
+    $at = New-Object Native.Mouse+Place
+    $x, $y = $to.Split(' ')
+    $at.X = $rect.Left + [int]$x
+    $at.Y = $rect.Top + [int]$y
+    Test-Window ([Native.Mouse]::WindowFromPoint($at))
 }
 
 # Windows only lets a program do this that has just got a key, or that is at the front. Otherwise, a window that is minimized and comes back does.
@@ -71,6 +84,10 @@ foreach ($step in $args) {
     $what, $rest = $step.Split(' ', 2)
     if ($what -notin 'wait', 'scale', 'picture' -and -not (Show-App)) {
         "left out, as no window of the app is at the front: $step"
+        continue
+    }
+    if ($what -in 'press', 'right', 'down' -and -not (Test-Place $rest)) {
+        "left out, as no window of the app is there: $step"
         continue
     }
     switch ($what) {

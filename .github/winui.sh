@@ -65,7 +65,7 @@ arabic() {
   for app in gallery reminders; do
     (cd target/native/winui/$app && LC_ALL=ar_EG.UTF-8 start $app.cmd) > shots/arabic-$app.log 2>&1 < /dev/null
     sleep 15; screen arabic-$app
-    hands 'press 995 52' 'wait 800' "picture arabic-$app-menu" 'keys {ESC}'
+    hands 'press 891 52' 'wait 800' "picture arabic-$app-menu" 'keys {ESC}'
     taskkill //F //IM byo-orchestrator.exe || true
   done
 }
