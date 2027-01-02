@@ -287,7 +287,7 @@ impl Field {
             self.tokens.set(&values);
         } else if is_first && !self.is_touched() {
             let values = prop(&self.props, "default-values").unwrap_or_default();
-            self.tokens.set(&values.to_owned());
+            self.tokens.set(values);
         }
     }
 
