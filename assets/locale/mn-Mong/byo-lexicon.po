@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
+msgid "Available"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠣᠯᠬᠤ"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "ᠴᠥᠭᠡᠬᠡᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "ᠪᠤᠰᠤᠳ ᠪᠠᠭᠤᠯᠭᠠᠯᠲᠠ"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠯᠡ"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "ᠪᠤᠴᠠᠬᠤ ᠪᠠ ᠤᠷᠠᠭᠰᠢᠯᠠᠬᠤ"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠦᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "ᠬᠠᠢᠬᠤ ᠦᠭᠡ᠎ᠪᠡᠨ ᠪᠢᠴᠢᠭᠡᠷᠡᠢ"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠢᠭᠰᠠᠨ ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠦᠭᠡᠢ"
+
+#: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
+msgid "Installed"
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠹᠠᠢᠯ ᠤᠰᠠᠳᠬᠠᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠢ ᠬᠠᠰᠤᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"

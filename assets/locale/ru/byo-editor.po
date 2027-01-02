@@ -519,6 +519,10 @@ msgstr "Простой текст"
 msgid "Wrap lines"
 msgstr "Переносить строки"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "Направление текста"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

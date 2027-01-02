@@ -1,0 +1,661 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "ᠭᠠᠷᠬᠤ…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "ᠶᠠᠪᠤᠴᠠ"
+
+#. A page with charts of how busy the computer is
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "ᠴᠢᠳᠠᠮᠵᠢ"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "ᠡᠨᠧᠷᠭᠢ"
+
+#. What takes the computer a while, such as copying files
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "ᠡᠭᠦᠷᠭᠡ"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠪᠠᠷ"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "ᠮᠣᠳᠣᠨ ᠪᠦᠲᠦᠴᠡ᠎ᠪᠡᠷ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "ᠴᠥᠮ᠎ᠡ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠠᠰᠤ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "ᠣᠢᠷᠠᠬᠢ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ"
+
+#. Electrical power, such as in watts
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "ᠴᠠᠳᠠᠯ"
+
+#. Column with the average energy use of a program
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "ᠳᠤᠮᠳᠠᠵᠢ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr ""
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "ᠡᠷᠴᠢᠮ ᠬᠦᠴᠦᠨ᠎ᠦ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#: apps/task-manager/src/draw.rs
+msgctxt "noun"
+msgid "View"
+msgstr "ᠦᠵᠡᠬᠦ"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. Processes
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
+msgstr[1] "{count} ᠰᠣᠩᠭᠣᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} ᠶᠠᠪᠤᠴᠠ"
+msgstr[1] "{count} ᠶᠠᠪᠤᠴᠠ"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠠᠴᠠ ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "{count} ᠶᠠᠪᠤᠴᠠ᠎ᠠᠴᠠ ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+msgstr[1] "{count} ᠶᠠᠪᠤᠴᠠ᠎ᠠᠴᠠ ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "{count} ᠶᠠᠪᠤᠴᠠ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+msgstr[1] "{count} ᠶᠠᠪᠤᠴᠠ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ ᠤᠤ?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠪᠡᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ᠎ᠶᠢ ᠲᠠᠨ᠎ᠠᠴᠠ ᠠᠰᠠᠭᠤᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠳᠠᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "ᠡᠨᠡ ᠨᠢ BYO/OS᠎ᠦᠨ ᠬᠡᠰᠡᠭ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠣᠯᠠᠩᠬᠢ ᠬᠡᠰᠡᠭ ᠨᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠨ᠎ᠡ᠃ ᠬᠠᠷᠢᠨ compositor ᠮᠡᠲᠦ ᠵᠠᠷᠢᠮ ᠬᠡᠰᠡᠭ᠎ᠡᠴᠡ ᠭᠠᠷᠪᠠᠯ ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠬᠠᠭᠠᠭᠳᠠᠨ᠎ᠠ᠃ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠳᠠᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "ᠶᠠᠪᠤᠴᠠ᠎ᠶᠢᠨ ID"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "ᠡᠬᠡ ᠶᠠᠪᠤᠴᠠ"
+
+#. A label for when the process was started
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "ᠡᠬᠢᠯᠡᠭᠰᠡᠨ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠡᠴᠡ ᠤᠩᠰᠢᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠪᠢᠴᠢᠭᠰᠡᠨ"
+
+#. A noun: the file of the program
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "ᠭᠦᠢᠴᠡᠳᠭᠡᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "ᠵᠠᠷᠯᠢᠭ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "ᠠᠵᠢᠯ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#. Places for processors on the board of the computer, not network connections
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr ""
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "ᠴᠥᠮ᠎ᠡ"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "ᠯᠣᠭᠢᠺ ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "L{level} ᠨᠠᠮᠬᠠᠳᠬᠠᠯ"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "ᠥᠨᠳᠥᠷ ᠴᠢᠳᠠᠮᠵᠢ᠎ᠲᠠᠢ ᠴᠥᠮ᠎ᠡ"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "ᠡᠷᠴᠢᠮ ᠬᠦᠴᠦ ᠬᠡᠮᠨᠡᠬᠦ ᠴᠥᠮ᠎ᠡ"
+
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "{name} ᠴᠥᠮ᠎ᠡ"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "ᠴᠥᠮ᠎ᠡ ᠪᠦᠷᠢ᠎ᠶᠢᠨ L1 ᠨᠠᠮᠬᠠᠳᠬᠠᠯ"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "L2 ᠨᠠᠮᠬᠠᠳᠬᠠᠯ"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "L3 ᠨᠠᠮᠬᠠᠳᠬᠠᠯ"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "ᠨᠠᠮᠬᠠᠳᠬᠠᠭᠰᠠᠨ"
+
+#. An amount of memory
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr ""
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "ᠬᠠᠲᠠᠭᠤ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠠᠴᠠ ᠭᠠᠷᠴᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠨᠡ ᠶᠠᠪᠤᠴᠠ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "ᠲᠡᠭᠦᠨ᠎ᠦ ᠶᠠᠪᠤᠴᠠ᠎ᠶᠢ ᠣᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "ᠠᠴᠢᠶᠠᠯᠠᠯ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "ᠬᠤᠷᠳᠤᠴᠠ"
+
+#. Parts of processes that run at the same time
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr ""
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠰᠠᠨ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "ᠠᠴᠢᠶᠠᠯᠠᠯ (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "ᠴᠥᠮ᠎ᠡ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠠᠴᠢᠶᠠᠯᠠᠯ (%)"
+
+#. How much memory is used
+#: apps/task-manager/src/perf.rs
+msgctxt "memory"
+msgid "In use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#. Space on a disk that is used when memory is full
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "ᠰᠣᠯᠢᠯᠴᠠᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ (ᠲᠠᠰᠤᠷᠠᠯᠲᠠ ᠦᠭᠡᠢ ᠵᠢᠷᠤᠭᠠᠰᠤ)᠂ ᠪᠢᠴᠢᠭᠰᠡᠨ (ᠲᠠᠰᠤᠷᠬᠠᠢ ᠵᠢᠷᠤᠭᠠᠰᠤ)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "ᠢᠳᠡᠪᠬᠢᠲᠡᠢ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "ᠢᠳᠡᠪᠬᠢᠲᠡᠢ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Read"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Written"
+msgstr "ᠪᠢᠴᠢᠭᠰᠡᠨ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "ᠪᠠᠭᠲᠠᠭᠠᠮᠵᠢ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ᠎ᠡᠴᠡ ᠬᠣᠢᠰᠢ ᠤᠩᠰᠢᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠰᠡᠨ᠎ᠡᠴᠡ ᠬᠣᠢᠰᠢ ᠪᠢᠴᠢᠭᠰᠡᠨ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ (ᠲᠠᠰᠤᠷᠠᠯᠲᠠ ᠦᠭᠡᠢ ᠵᠢᠷᠤᠭᠠᠰᠤ)᠂ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ (ᠲᠠᠰᠤᠷᠬᠠᠢ ᠵᠢᠷᠤᠭᠠᠰᠤ)"
+
+#. A network interface, such as eth0
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠵᠠᠭᠠᠭ ᠭᠠᠳᠠᠷᠭᠤ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "ᠬᠠᠶᠢᠭ"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MAC ᠬᠠᠶᠢᠭ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "ᠨᠡᠢᠲᠡ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "ᠨᠡᠢᠲᠡ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Received"
+msgstr "ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "bytes"
+msgid "Sent"
+msgstr "ᠢᠯᠡᠭᠡᠭᠰᠡᠨ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "ᠴᠡᠨᠡᠭ (%)"
+
+#. A noun: how full the battery is
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "ᠴᠡᠨᠡᠭ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠬᠦ ᠴᠠᠳᠠᠯ"
+
+#: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr "ᠴᠠᠬᠢᠯᠭᠠᠨ ᠡᠭᠦᠰᠭᠡᠭᠴᠢ"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "ᠨᠡᠢᠲᠡ"
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "ᠴᠥᠮ᠎ᠡ ᠪᠦᠷᠢ"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}᠄ {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}᠂ {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "ᠤᠨᠲᠠᠬᠤ᠎ᠶᠢ ᠰᠡᠷᠭᠡᠢᠯᠡᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠴᠠᠳᠠᠯ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠴᠠᠳᠠᠯ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ (CPU᠎ᠲᠠᠢ ᠬᠠᠮᠲᠤ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number}°C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "macOS ᠵᠥᠪᠬᠡᠨ ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠶᠠᠪᠤᠴᠠ᠎ᠶᠢ ᠬᠡᠮᠵᠢᠨ᠎ᠡ᠃"
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ ᠪᠠ ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ᠎ᠶᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ᠂ ᠰᠡᠷᠢᠭᠦᠯᠦᠭᠰᠡᠨ ᠤᠳᠠᠭ᠎ᠠ᠎ᠠᠴᠠ ᠪᠠᠷᠤᠭᠴᠠᠭᠠᠯᠠᠵᠤ ᠪᠣᠳᠣᠭᠰᠠᠨ᠃ 100 ᠨᠢ ᠪᠦᠷᠢᠨ ᠠᠴᠢᠶᠠᠯᠠᠯ᠎ᠲᠠᠢ ᠨᠢᠭᠡ ᠴᠥᠮ᠎ᠡ᠎ᠲᠡᠢ ᠲᠡᠩᠴᠡᠨ᠎ᠡ᠃"
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "ᠨᠡᠢᠲᠡ ᠴᠠᠳᠠᠯ᠎ᠢ ᠦᠵᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠥᠪᠬᠡᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠡᠭᠦᠨ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "ᠨᠡᠢᠲᠡ ᠴᠠᠳᠠᠯ᠎ᠢ ᠦᠵᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠡᠭᠦᠨ᠎ᠢ ᠣᠳᠣ ᠮᠡᠳᠡᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#. The model of a computer or a part, such as a product name
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "ᠬᠡᠪ ᠵᠠᠭᠪᠤᠷ"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr ""
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#. How worn a battery is
+#: apps/task-manager/src/power.rs
+msgctxt "battery"
+msgid "Health"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ᠎ᠤᠨ ᠴᠢᠨᠠᠷ"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠭᠰᠡᠨ ᠤᠳᠠᠭ᠎ᠠ"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ᠎ᠢᠶᠠᠷ"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "ᠵᠠᠯᠭᠠᠭᠰᠠᠨ᠂ ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "ᠳᠦᠭᠦᠷᠡᠩ"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}᠂ ᠳᠦᠭᠦᠷᠲᠡᠯ᠎ᠡ {time}"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state} ({time} ᠦᠯᠡᠳᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ)"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#. How much memory nothing uses
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "ᠰᠤᠯᠠ"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "ᠰᠧᠺᠦ᠋ᠨᠳ᠋ ᠪᠦᠷᠢ"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "2 ᠰᠧᠺᠦ᠋ᠨᠳ᠋ ᠲᠤᠲᠤᠮ"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "5 ᠰᠧᠺᠦ᠋ᠨᠳ᠋ ᠲᠤᠲᠤᠮ"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "10 ᠰᠧᠺᠦ᠋ᠨᠳ᠋ ᠲᠤᠲᠤᠮ"
+
+#. Which page is shown when the app starts
+#: apps/task-manager/src/settings.rs
+msgctxt "page"
+msgid "Open with"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "ᠶᠠᠪᠤᠴᠠ᠎ᠶᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠶᠠᠪᠤᠴᠠ᠎ᠠᠴᠠ ᠭᠠᠷᠬᠤ᠎ᠠᠴᠠ ᠡᠮᠦᠨ᠎ᠡ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/task-manager/src/table.rs
+msgctxt "processes"
+msgid "Background"
+msgstr "ᠠᠷᠤ ᠦᠵᠡᠭᠳᠡᠯ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/ᠰ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} / {total}"
+
+#. The state of a task
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "ᠬᠦᠯᠢᠶᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "ᠢᠯᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "ᠦᠭᠡᠢᠰᠬᠡᠭᠰᠡᠨ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "ᠡᠭᠦᠷᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠯᠲᠠ᠂ ᠬᠠᠭᠤᠯᠬᠤ ᠵᠡᠷᠭᠡ ᠤᠳᠠᠭᠠᠨ ᠡᠭᠦᠷᠭᠡ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ᠎ᠪᠡᠨ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr "ᠣᠢᠷᠠᠬᠢ"
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state}᠂ {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/ᠰ"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ᠴᠠᠭ {minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} ᠡᠳᠦᠷ {hours} ᠴᠠᠭ"

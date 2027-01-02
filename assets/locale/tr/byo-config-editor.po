@@ -512,6 +512,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Animasyonları en aza indir."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Durum ışıklarında olduğu gibi, yalnızca renkle gösterilecek şeyleri şekillerle de göster."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "Her şeyi masaüstündeki veya telefondaki gibi göster. “auto” ile ekranın boyutuna bağlıdır."
 
@@ -770,6 +774,10 @@ msgstr "Araç çubuklarındaki Geri ve İleri düğmelerinin stili: diğerleri g
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "Artırma ve azaltma düğmelerinin konumu. Boşsa tema belirler."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "Döner düğmelerin çevresindeki ölçek: yay veya çizgiler. Boşsa tema karar verir."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1274,6 +1282,10 @@ msgstr "Dosyaları yeni pencereler yerine sekmelerde aç."
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "Son açılan dosyalar."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "Metnin yatay mı dikey mi olduğu. “auto” metne uyar."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1818,6 +1830,10 @@ msgstr "Önerilen para birimi, örneğin “EUR”. “auto” bölgeye uyar."
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "Uygulamaların dilleri, en iyisi önce olmak üzere, örneğin “pt-BR en”. Dil yoksa sistemin dili."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "Uygulamaların yukarıdan aşağıya yerleştirilip yerleştirilmeyeceği; bu bir beta özelliğidir. “auto”, Moğolca gibi dile göre belirlenir."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

@@ -620,6 +620,14 @@ msgid "Justify text"
 msgstr "Marginaljustera text"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "Textriktning"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "Automatiskt visar en text så som den publicerades"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "Sök efter nya artiklar"
 

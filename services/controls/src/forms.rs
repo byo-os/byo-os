@@ -117,8 +117,8 @@ pub struct Forms {
     native: Native,
 }
 
-type Out<'a> = &'a mut dyn Write;
-type Em = Emitter<Vec<u8>>;
+pub type Out<'a> = &'a mut dyn Write;
+pub type Em = Emitter<Vec<u8>>;
 
 pub fn class(class: impl Into<String>) -> Prop {
     Prop::val("class", class.into())
@@ -184,7 +184,7 @@ fn option_in(target: Option<&str>, prefix: &str) -> Option<usize> {
 }
 
 /// As few digits as there can be
-fn show(value: f64) -> String {
+pub fn show(value: f64) -> String {
     let text = format!("{value:.6}");
     let text = text.trim_end_matches('0').trim_end_matches('.');
     if text == "-0" { "0" } else { text }.to_owned()
@@ -1018,7 +1018,7 @@ pub fn frame(out: Out, write: impl FnOnce(&mut Em) -> io::Result<()>) -> io::Res
     Emitter::new(out).frame(|em| em.raw(&commands))
 }
 
-fn arm(em: &mut Em, id: &str, delay: u64) -> io::Result<()> {
+pub fn arm(em: &mut Em, id: &str, delay: u64) -> io::Result<()> {
     em.upsert("timer", id, &[Prop::val("delay", delay.to_string())])
 }
 

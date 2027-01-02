@@ -323,6 +323,22 @@ progress-track = "h-2 rounded-full bg-transparent"
 progress-fill = "rounded-full bg-accent"
 progress-fill-error = "bg-danger"
 progress-fill-paused = "bg-fg-faint"
+
+# Links, dials, lights, spinners and the button for help
+link = "text-accent underline"
+link-visited = "text-accent"
+link-hover = "text-accent-hover"
+link-pressed = "text-accent-pressed"
+link-disabled = "text-fg/40 no-underline"
+help-button = "rounded-full bg-selected transition-all ease-physics-spring-stiff splash-fg/12 inside-fg-normal"
+help-button-hover = "bg-linear-to-b from-fg/8 to-fg/8"
+help-button-pressed = "bg-linear-to-b from-fg/10 to-fg/10"
+help-button-disabled = "bg-fg/10 splash-none"
+dial-knob = "rounded-full bg-control"
+dial-knob-hover = "bg-control-hover"
+dial-knob-pressed = "bg-control-pressed"
+dial-mark = "rounded-full bg-accent"
+spinner-spoke = "rounded-full bg-accent"
 progress-rest = "ms-1 rounded-full bg-accent/25"
 
 # One of several: connected buttons, like groups in a toolbar. Tabs have a line below the one that is chosen.

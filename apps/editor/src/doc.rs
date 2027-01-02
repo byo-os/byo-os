@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use byo_kit::files;
+use byo_kit::mirror::Writing;
 use byo_kit::tr;
 use byo_kit::uri::{decode, encode};
 
@@ -73,6 +74,8 @@ pub struct Document {
     pub is_gone: bool,
     /// What the file has that wouldn't be there any more after saving
     pub loses: Vec<String>,
+    /// Where someone wants its lines to go. Only rich text keeps that in its file.
+    pub writing: Option<Writing>,
 }
 
 impl Document {
@@ -90,6 +93,7 @@ impl Document {
             stamp: None,
             is_gone: false,
             loses: Vec::new(),
+            writing: None,
         }
     }
 
@@ -141,6 +145,7 @@ impl Document {
             }
             document.kind = Kind::Rich(rich.base);
             document.loses = rich.loses;
+            document.writing = rich.writing;
         } else {
             let Some(decoded) = text::decode(bytes) else {
                 return Err(tr!("This isn’t a text file.").into());
@@ -185,7 +190,11 @@ impl Document {
     pub fn bytes(&self) -> Result<Vec<u8>, char> {
         match &self.kind {
             Kind::Plain(format) => text::encode(&self.content.text, *format),
-            Kind::Rich(base) => Ok(rtf::write(&self.content.to_paragraphs(), base)),
+            Kind::Rich(base) => Ok(rtf::write(
+                &self.content.to_paragraphs(),
+                base,
+                self.writing,
+            )),
             Kind::Large(_) => Ok(self.content.text.clone().into_bytes()),
         }
     }
@@ -245,6 +254,9 @@ impl Document {
             }
             Kind::Large(_) => {}
         }
+        if let Some(writing) = self.writing {
+            add("writing", writing.name().as_bytes());
+        }
         for lost in &self.loses {
             add("loses", lost.as_bytes());
         }
@@ -275,6 +287,7 @@ impl Document {
         document.folder = get("folder").map(PathBuf::from);
         document.content = Content::plain(text);
         document.saved = None;
+        document.writing = get("writing").map(|w| Writing::named(&w));
         let loses = entries().filter(|(key, _)| *key == "loses");
         document.loses = loses.map(|(_, value)| decode(value)).collect();
         document.kind = match get("font") {

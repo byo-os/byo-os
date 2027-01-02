@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ ᠪᠠ ᠳᠠᠭᠤᠰᠬᠤ ᠨᠢ ᠬᠣᠶᠠᠭᠤᠯᠠ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ ᠪᠤᠶᠤ ᠬᠣᠶᠠᠭᠤᠯᠠ ᠴᠠᠭ ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ᠃"
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠴᠠᠭ ᠡᠬᠢᠯᠡᠬᠦ ᠴᠠᠭ᠎ᠤᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ᠃"
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "ᠲᠡᠷᠢᠭᠦᠯᠡᠬᠦ ᠵᠡᠷᠭᠡ ᠥᠨᠳᠥᠷ᠂ ᠳᠤᠮᠳᠠ᠂ ᠳᠣᠣᠷ᠎ᠠ ᠪᠤᠶᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠬᠤ ᠶᠣᠰᠣᠲᠠᠢ᠃"
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "5 ᠮᠢᠨᠦ᠋ᠲ ᠬᠣᠢᠰᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#. The verb, on a button: mark a reminder as completed
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "ᠳᠠᠭᠤᠰᠭᠠᠬᠤ"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "1 ᠴᠠᠭ ᠬᠣᠢᠰᠢᠯᠠᠭᠤᠯᠬᠤ"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠎ᠳᠤ ᠡᠬᠢᠯᠡᠬᠦ ᠴᠠᠭ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ ᠦᠭᠡᠢ᠃"
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "ᠹᠠᠢᠯ ᠣᠷᠣᠰᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "ᠳᠠᠪᠲᠠᠭᠳᠠᠬᠤ ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ ᠥᠪᠡᠷ᠎ᠦᠨ ᠰᠠᠯᠪᠤᠷᠢ ᠡᠭᠦᠷᠭᠡ ᠪᠣᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "ᠡᠨᠡ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠳᠤ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠪᠠᠰᠠ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ 《ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"

@@ -620,6 +620,14 @@ msgid "Justify text"
 msgstr "Metni iki yana yasla"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "Metin yönü"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "Otomatik, metni yayımlandığı gibi gösterir"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "Yeni makaleleri denetle"
 

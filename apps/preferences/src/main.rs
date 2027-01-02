@@ -339,8 +339,10 @@ impl App {
                     page.slot("sidebar", |page| {
                         page.view("side-all", split::side_class(Panes::Both), |page| {
                             split::phone_bar(page, name, tr!("Settings"));
-                            side::draw_field(page);
-                            side::draw_list(page);
+                            page.view("side-below", split::SIDE_BELOW, |page| {
+                                side::draw_field(page);
+                                side::draw_list(page);
+                            });
                         });
                     });
                     page.view("right", "w-full h-full flex-col", |page| {

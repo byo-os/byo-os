@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "《{name}》 ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠪᠡ᠃"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "《{name}》 ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠵᠣᠭᠰᠣᠪᠠ᠃"
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠨᠢᠭᠡ ᠬᠡᠰᠡᠭ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ"
+
+#. A button that opens a window to report the crash
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "ᠮᠡᠳᠡᠭᠦᠯᠬᠦ…"
+
+#. A button that opens the app again
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "《{name}》 ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ"
+
+#. A button that opens the app again
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"

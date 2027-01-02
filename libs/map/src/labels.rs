@@ -9,6 +9,7 @@ use std::cmp::Ordering;
 use std::sync::Arc;
 
 use byo::Prop;
+use byo_kit::mirror;
 use byo_kit::out::val;
 use byo_kit::page::{Page, cut};
 
@@ -47,6 +48,10 @@ const SAME: f64 = 60.0;
 const DOT: f64 = 20.0;
 const ICON: &str = "13";
 const LONGEST: usize = 32;
+/// From this on, in degrees, the names of streets go down in scripts that can do that, and they still do until `LEVEL`, so that
+/// they don't change all the time while the map is turned.
+const STEEP: f64 = 55.0;
+const LEVEL: f64 = 40.0;
 
 /// What people want to see
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -69,6 +74,8 @@ struct Shown {
     turn: f64,
     /// How large the text is
     size: f64,
+    /// Written from top to bottom
+    goes_down: bool,
 }
 
 /// Where something is on the screen, and how it is turned and scaled there
@@ -86,6 +93,11 @@ fn upright(turn: f64) -> f64 {
         t if t <= -90.0 => t + 180.0,
         t => t,
     }
+}
+
+/// Mongolian and its relatives, which always go down if they can
+fn is_mongolian(text: &str) -> bool {
+    text.chars().any(|c| ('\u{1800}'..='\u{18af}').contains(&c)) && mirror::goes_down(text)
 }
 
 /// What they were chosen for
@@ -127,6 +139,9 @@ pub struct Hit {
 fn width(text: &str, size: f64) -> f64 {
     let of = |c: char| match c {
         'i' | 'j' | 'l' | 'I' | 't' | 'f' | 'r' | ' ' | '.' | ',' | '\'' | '’' | '-' => 0.36,
+        // Marks that only say how the letter before them looks
+        '\u{180b}'..='\u{180f}' => 0.0,
+        '\u{1800}'..='\u{18af}' => 0.6,
         'm' | 'w' | 'M' | 'W' => 0.9,
         '\u{1100}'.. => 1.0,
         c if c.is_uppercase() => 0.7,
@@ -175,6 +190,28 @@ impl Shown {
         Pose { at, turn, scale }
     }
 
+    /// Whether its letters should be below each other if it is there, as on maps of Japan and China. What is turned by almost 90°
+    /// is hard to read, and these scripts don't need that.
+    fn should_go_down(&self, pose: Pose) -> bool {
+        match self.shape() {
+            Shape::Along if mirror::goes_down(&self.text) => {
+                let least = if self.goes_down { LEVEL } else { STEEP };
+                pose.turn.abs() > least
+            }
+            Shape::Dot(_) | Shape::Flat => is_mongolian(&self.text),
+            Shape::Along | Shape::Shield => false,
+        }
+    }
+
+    /// How far its view is turned, which is less for what goes down by itself
+    fn view_turn(&self, turn: f64) -> f64 {
+        match (self.shape(), self.goes_down) {
+            (Shape::Along, true) if turn > 0.0 => turn - 90.0,
+            (Shape::Along, true) => turn + 90.0,
+            _ => turn,
+        }
+    }
+
     /// The space that it takes there. What is turned takes several small ones.
     fn rects(&self, Pose { at, turn, scale }: Pose) -> Vec<Rect> {
         let around = |at: At, wide: f64, high: f64| {
@@ -187,10 +224,19 @@ impl Shown {
         };
         let (wide, high) = (self.width() + 8.0, self.size * 1.3 + 4.0);
         let (wide, high, dot) = (wide * scale, high * scale, DOT * scale);
+        // Along a street, it takes the same space either way.
+        let (across, tall) = if self.goes_down {
+            (high, wide)
+        } else {
+            (wide, high)
+        };
         match self.shape() {
             Shape::Dot(_) => {
-                let below = (at.0, at.1 + dot / 2.0 + high / 2.0);
-                vec![around(at, dot + 6.0, dot + 6.0), around(below, wide, high)]
+                let below = (at.0, at.1 + dot / 2.0 + tall / 2.0);
+                vec![
+                    around(at, dot + 6.0, dot + 6.0),
+                    around(below, across, tall),
+                ]
             }
             Shape::Along => {
                 let count = (wide / high).ceil().max(1.0);
@@ -201,7 +247,7 @@ impl Shown {
                 };
                 (0..count as u32).map(|i| part(f64::from(i))).collect()
             }
-            Shape::Flat | Shape::Shield => vec![around(at, wide, high)],
+            Shape::Flat | Shape::Shield => vec![around(at, across, tall)],
         }
     }
 
@@ -212,7 +258,11 @@ impl Shown {
             Shape::Dot(_) => DOT,
             _ => 0.0,
         };
-        (self.width() * 1.3 + 12.0, high + dot)
+        let long = self.width() * 1.3 + 12.0;
+        match self.goes_down {
+            true => (high.max(dot), long + dot),
+            false => (long, high + dot),
+        }
     }
 
     /// Where its view has to be. It is turned and scaled around its middle.
@@ -224,7 +274,7 @@ impl Shown {
             _ => 0.0,
         };
         let [x, y] = place((at.0 - wide / 2.0, at.1 + down - high / 2.0));
-        let turn = val("rotate", format!("{turn:.1}"));
+        let turn = val("rotate", format!("{:.1}", self.view_turn(turn)));
         [x, y, turn, val("scale", format!("{scale:.3}"))]
     }
 
@@ -263,7 +313,13 @@ impl Shown {
                 });
             }
             let text = |page: &mut Page| {
-                let class = format!("shrink-0 whitespace-nowrap text-center {}", row.class);
+                let writing = match self.goes_down {
+                    true if is_mongolian(&self.text) => "writing-vertical-lr",
+                    true => "writing-vertical-rl",
+                    false => "writing-horizontal",
+                };
+                let class = &row.class;
+                let class = format!("shrink-0 whitespace-nowrap text-center {writing} {class}");
                 let props = [
                     val("content", &*self.text),
                     val("class", class),
@@ -516,7 +572,7 @@ impl Labels {
             }
             let old = old(label.row, text, screen);
             let kept = old.filter(|_| is_same_level);
-            let new = Shown {
+            let mut new = Shown {
                 id: old.map_or(u64::MAX, |s| s.id),
                 row: label.row,
                 text: text.to_owned(),
@@ -524,10 +580,13 @@ impl Labels {
                 at: kept.map_or(at, |s| s.at),
                 turn: kept.map_or(turn, |s| s.turn),
                 size: text_size(label.row),
+                goes_down: old.is_some_and(|s| s.goes_down),
             };
+            let pose = new.pose(camera, size);
+            new.goes_down = new.should_go_down(pose);
             all.push(Candidate {
                 was: old.is_some(),
-                pose: new.pose(camera, size),
+                pose,
                 label: new,
             });
         };
@@ -835,6 +894,62 @@ mod tests {
             t.labels.shown.is_empty() && out.contains("-view label"),
             "{out}"
         );
+    }
+
+    #[test]
+    fn names_that_go_down() {
+        let row = |shape: fn(&Shape) -> bool| NAMES.iter().position(|n| shape(&n.shape)).unwrap();
+        let along = row(|s| *s == Shape::Along);
+        let camera = camera(16.0);
+        let of = |text: &str, row: usize, turn: f64, goes_down: bool| {
+            let mut label = Shown {
+                id: 1,
+                row,
+                text: text.to_owned(),
+                rank: 1.0,
+                at: Point {
+                    x: camera.x,
+                    y: camera.y,
+                },
+                turn,
+                size: 12.0,
+                goes_down,
+            };
+            label.goes_down = label.should_go_down(label.pose(&camera, SIZE));
+            label
+        };
+        let is_down = |text: &str, turn: f64, was: bool| of(text, along, turn, was).goes_down;
+        assert!(is_down("明治通り", 80.0, false) && is_down("明治通り", -80.0, false));
+        assert!(!is_down("明治通り", 30.0, true));
+        assert!(
+            !is_down("明治通り", 48.0, false) && is_down("明治通り", 48.0, true),
+            "it stays as it is for a bit"
+        );
+        assert!(!is_down("Hauptstraße", 85.0, false) && !is_down("Broadway 中", 85.0, false));
+        assert!(is_down("세종대로", 85.0, false));
+        // The view is only turned by what is missing, and the letters go along the street.
+        let turned = |turn: f64| {
+            let label = of("明治通り", along, turn, false);
+            label.view_turn(label.pose(&camera, SIZE).turn)
+        };
+        assert_eq!((turned(80.0), turned(-80.0)), (-10.0, 10.0));
+        assert_eq!((turned(90.0), turned(30.0)), (0.0, 30.0));
+
+        // Names of places go down in Mongolian only, below their dot.
+        let dot = row(|s| matches!(s, Shape::Dot(_)));
+        let town = of("ᠬᠥᠬᠡᠬᠣᠲᠠ", dot, 0.0, false);
+        assert!(town.goes_down && !of("東京", dot, 0.0, false).goes_down);
+        let (wide, high) = town.extent();
+        assert!(wide < high);
+        let rects = town.rects(town.pose(&camera, SIZE));
+        assert!(rects[1][3] - rects[1][1] > rects[1][2] - rects[1][0]);
+        assert!(rects[1][1] >= rects[0][1] + DOT, "it is below");
+        let mut page = Page::new(());
+        town.draw(town.pose(&camera, SIZE), &WANTED, &mut page);
+        let (out, take) = test_out();
+        page.send(&out);
+        let said = take();
+        assert!(said.contains("writing-vertical-lr"), "{said}");
     }
 
     #[test]

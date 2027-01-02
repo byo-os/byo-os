@@ -511,6 +511,10 @@ msgstr "纯文本"
 msgid "Wrap lines"
 msgstr "自动换行"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "文字方向"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

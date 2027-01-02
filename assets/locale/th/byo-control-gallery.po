@@ -117,6 +117,119 @@ msgstr "ความคืบหน้า"
 msgid "Nobody knows how long"
 msgstr "ไม่ทราบระยะเวลา"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "ตัวแสดงกิจกรรม"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "ปุ่มหมุน"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "สมดุลเสียง"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "ไฟ ลิงก์ และวิธีใช้"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "ไฟสถานะ"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "ช้า"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "ล้มเหลว"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "ลิงก์"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "เยี่ยมชมแล้ว"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "คำศัพท์"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "ปุ่มวิธีใช้"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "ตัวเลข"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "สกุลเงิน"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "การบัญชี"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "เปอร์เซ็นต์"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "แบบมีรูปแบบ"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "หมายเลขบัตร"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "ที่อยู่ IP"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "ที่อยู่ MAC"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "หมายเลขประจำเครื่อง"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "แบบมีตัวเลือก"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "กล่องคำสั่งผสม"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "ช่องโทเค็น"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "ปกติ"

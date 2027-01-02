@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠥᠭᠡᠷ᠎ᠡ ᠬᠦᠮᠦᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "ᠲᠠ ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠭᠡᠰᠢᠭᠦᠨ ᠪᠢᠰᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "ᠲᠠ {person} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠢ ᠬᠣᠷᠢᠭᠯᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "ᠡᠢᠮᠦ ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "ᠵᠠᠩᠭᠢ ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "ᠨᠢᠭᠡ ᠵᠠᠩᠭᠢ᠎ᠳᠤ ᠬᠠᠮᠤᠭ ᠣᠯᠠᠨ᠎ᠳᠤ ᠪᠠᠨ {count} ᠹᠠᠢᠯ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+msgstr[1] "ᠨᠢᠭᠡ ᠵᠠᠩᠭᠢ᠎ᠳᠤ ᠬᠠᠮᠤᠭ ᠣᠯᠠᠨ᠎ᠳᠤ ᠪᠠᠨ {count} ᠹᠠᠢᠯ ᠪᠠᠢᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠥᠪᠡᠷ᠎ᠦᠨ ᠵᠠᠩᠭᠢ᠎ᠪᠠᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "ᠡᠨᠡ ᠵᠠᠩᠭᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠷᠢᠭᠤ ᠦᠢᠯᠡᠳᠦᠯ ᠪᠣᠯᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "ᠬᠠᠭᠤᠴᠢᠨ ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ᠎ᠢ ᠬᠣᠷᠢᠭᠯᠠᠭᠰᠠᠨ᠃"
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "ᠡᠨᠡ ᠬᠦᠮᠦᠨ ᠨᠢᠭᠡᠨᠲᠡ ᠲᠠᠨ᠎ᠤ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠪᠤᠰᠤ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "30 ᠬᠣᠨᠣᠭ᠎ᠤᠨ ᠳᠣᠲᠣᠷ᠎ᠠ ᠬᠦᠷᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "ᠵᠠᠩᠭᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠹᠠᠢᠯ ᠪᠣᠯᠭᠠᠵᠤ ᠢᠯᠡᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ"
+msgstr[1] "{count} ᠹᠠᠢᠯ"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "ᠵᠠᠩᠭᠢ᠎ᠶᠢ ᠬᠠᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠩᠭᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ᠃"
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠨᠡ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠩᠭᠠᠬᠤ᠎ᠪᠠᠨ ᠪᠣᠯᠢᠭᠰᠠᠨ᠃"
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "ᠡᠮᠦᠨ᠎ᠡ ᠨᠢ {count} ᠵᠠᠩᠭᠢ"
+msgstr[1] "ᠡᠮᠦᠨ᠎ᠡ ᠨᠢ {count} ᠵᠠᠩᠭᠢ"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "ᠬᠠᠷᠢᠭᠤᠯᠠᠬᠤ"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "ᠤᠩᠰᠢᠭᠰᠠᠨ ᠭᠡᠵᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "《{name}》 ᠨᠢ ᠹᠠᠢᠯ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠢᠯᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠠᠪᠴᠢᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠬᠦᠮᠦᠨ"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠪᠦᠯᠦᠭ"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "ᠬᠠᠭᠤᠴᠢᠨ ᠭᠡᠰᠢᠭᠦᠨ"

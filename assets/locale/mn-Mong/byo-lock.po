@@ -1,0 +1,495 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠬᠤ"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/setup.rs
+msgid "PIN"
+msgstr "PIN ᠺᠣᠳ᠋"
+
+#: services/lock/src/draw.rs
+msgid "Use PIN"
+msgstr "PIN ᠺᠣᠳ᠋ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/lock/src/draw.rs
+msgid "Use Pattern"
+msgstr "ᠬᠡᠭᠡ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/lock/src/draw.rs
+msgid "Use Password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/lock/src/draw.rs
+msgid "Use Face"
+msgstr "ᠨᠢᠭᠤᠷ᠎ᠢᠶᠠᠷ ᠲᠠᠨᠢᠭᠤᠯᠬᠤ"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ ᠰᠣᠯᠢᠬᠤ"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "ᠤᠨᠲᠠᠬᠤ"
+
+#: services/lock/src/draw.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "ᠮᠠᠰᠢᠨ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "No camera was found."
+msgstr "ᠺᠠᠮᠧᠷ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/lock/src/face.rs
+msgid "The face models aren’t installed."
+msgstr "ᠨᠢᠭᠤᠷ ᠲᠠᠨᠢᠬᠤ ᠵᠠᠭᠪᠤᠷ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/lock/src/face.rs
+#: services/lock/src/setup.rs
+msgid "Look at the camera."
+msgstr "ᠺᠠᠮᠧᠷ᠎ᠢ ᠬᠠᠷᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/face.rs
+msgid "Only one person should be in front of the camera."
+msgstr "ᠺᠠᠮᠧᠷ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: services/lock/src/face.rs
+msgid "Move closer to the camera."
+msgstr "ᠺᠠᠮᠧᠷ᠎ᠲᠤ ᠣᠢᠷᠠᠲᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/face.rs
+msgid "It’s hard to see you. Try more light in front of you, and less behind you."
+msgstr "ᠲᠠᠨ᠎ᠢ ᠬᠠᠷᠠᠬᠤ᠎ᠳᠤ ᠪᠡᠷᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠡᠮᠦᠨ᠎ᠡ ᠲᠠᠯ᠎ᠠ᠎ᠪᠠᠨ ᠢᠯᠡᠭᠦᠦ ᠭᠡᠷᠡᠯᠲᠡᠢ᠂ ᠠᠷᠤ ᠲᠠᠯ᠎ᠠ᠎ᠪᠠᠨ ᠪᠠᠭ᠎ᠠ ᠭᠡᠷᠡᠯᠲᠡᠢ ᠪᠣᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/face.rs
+msgid "Turn your head slowly."
+msgstr "ᠲᠣᠯᠣᠭᠠᠢ᠎ᠪᠠᠨ ᠠᠭᠤᠵᠢᠮ ᠡᠷᠭᠢᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#: services/lock/src/face.rs
+msgid "Your face couldn’t be recorded. Try again with more light."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠷ᠎ᠢ ᠪᠦᠷᠢᠳᠬᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ ᠢᠯᠡᠭᠦᠦ ᠭᠡᠷᠡᠯᠲᠡᠢ ᠭᠠᠵᠠᠷ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "Right Index Finger"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠳᠣᠯᠣᠭᠣᠪᠤᠷ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Right Thumb"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠡᠷᠡᠬᠡᠢ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Right Middle Finger"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠳᠤᠮᠳᠠᠳᠤ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Right Ring Finger"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠶᠠᠳᠠᠮ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Right Little Finger"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠴᠢᠭᠡᠴᠡᠢ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Index Finger"
+msgstr "ᠵᠡᠭᠦᠨ ᠳᠣᠯᠣᠭᠣᠪᠤᠷ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Thumb"
+msgstr "ᠵᠡᠭᠦᠨ ᠡᠷᠡᠬᠡᠢ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Middle Finger"
+msgstr "ᠵᠡᠭᠦᠨ ᠳᠤᠮᠳᠠᠳᠤ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Ring Finger"
+msgstr "ᠵᠡᠭᠦᠨ ᠶᠠᠳᠠᠮ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+msgid "Left Little Finger"
+msgstr "ᠵᠡᠭᠦᠨ ᠴᠢᠭᠡᠴᠡᠢ ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/fingers.rs
+#: services/lock/src/setup.rs
+msgid "No fingerprint reader was found."
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t know any fingers."
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠳᠤ ᠪᠦᠷᠢᠳᠬᠡᠭᠰᠡᠨ ᠬᠤᠷᠤᠭᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "You aren’t allowed to use the fingerprint reader."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "Another program is using the fingerprint reader."
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠫᠷᠣᠭᠷᠠᠮ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader doesn’t work."
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "Try again."
+msgstr "ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "Swipe your finger a bit longer."
+msgstr "ᠬᠤᠷᠤᠭᠤ᠎ᠪᠠᠨ ᠪᠠᠭ᠎ᠠ ᠵᠡᠷᠭᠡ ᠤᠳᠠᠭᠠᠨ ᠭᠤᠯᠭᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "Put your finger on the middle of the reader."
+msgstr "ᠬᠤᠷᠤᠭᠤ᠎ᠪᠠᠨ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠶᠢᠨ ᠳᠤᠮᠳᠠ ᠲᠠᠯᠪᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "Lift your finger, then try again."
+msgstr "ᠬᠤᠷᠤᠭᠤ᠎ᠪᠠᠨ ᠠᠪᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader knows this finger already."
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠳᠤ ᠡᠨᠡ ᠬᠤᠷᠤᠭᠤ ᠨᠢᠭᠡᠨᠲᠡ ᠪᠦᠷᠢᠳᠬᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader has no space for another finger."
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠳᠤ ᠥᠭᠡᠷ᠎ᠡ ᠬᠤᠷᠤᠭᠤ ᠪᠦᠷᠢᠳᠬᠡᠬᠦ ᠵᠠᠢ ᠦᠭᠡᠢ᠃"
+
+#: services/lock/src/fingers.rs
+msgid "The fingerprint reader was disconnected."
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠶᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠯᠲᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ᠃"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "ᠳᠠᠩᠰᠠᠯᠠᠯᠲᠠ᠎ᠶᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠣᠨᠢᠰᠤᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#. The name of the program that locks the screen
+#: services/lock/src/main.rs
+msgctxt "noun"
+msgid "Lock"
+msgstr "ᠣᠨᠢᠰᠤ"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/lock/src/main.rs
+msgid "A PIN has only digits"
+msgstr "PIN ᠺᠣᠳ᠋ ᠵᠥᠪᠬᠡᠨ ᠲᠣᠭ᠎ᠠ᠎ᠠᠴᠠ ᠪᠦᠷᠢᠯᠳᠦᠨ᠎ᠡ"
+
+#: services/lock/src/main.rs
+msgid "Incorrect pattern"
+msgstr "ᠬᠡᠭᠡ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/lock/src/main.rs
+#: services/lock/src/setup.rs
+msgid "Incorrect PIN"
+msgstr "PIN ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your password."
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠲᠤᠷᠰᠢᠭᠰᠠᠨ᠃ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#. What is shown while the screen is locked. A noun
+#: services/lock/src/main.rs
+msgid "Lock Screen"
+msgstr "ᠣᠨᠢᠰᠤᠯᠠᠭᠰᠠᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Enter your PIN."
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠲᠤᠷᠰᠢᠭᠰᠠᠨ᠃ PIN ᠺᠣᠳ᠋᠎ᠢᠶᠠᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/main.rs
+msgid "Too many attempts. Draw your pattern."
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠲᠤᠷᠰᠢᠭᠰᠠᠨ᠃ ᠬᠡᠭᠡ᠎ᠪᠡᠨ ᠵᠢᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/main.rs
+msgid "Face not recognized"
+msgstr "ᠨᠢᠭᠤᠷ᠎ᠢ ᠲᠠᠨᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/lock/src/main.rs
+msgid "Fingerprint not recognized"
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ᠎ᠢ ᠲᠠᠨᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/lock/src/main.rs
+msgid "Looking for your face…"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠷ᠎ᠢ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader or your security key"
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ ᠪᠤᠶᠤ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠲᠦ ᠬᠦᠷᠦᠯᠴᠡᠭᠡᠷᠡᠢ"
+
+#: services/lock/src/main.rs
+msgid "Touch the fingerprint reader"
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠳᠤ ᠬᠦᠷᠦᠯᠴᠡᠭᠡᠷᠡᠢ"
+
+#: services/lock/src/main.rs
+msgid "Touch your security key"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠲᠡᠭᠡᠨ ᠬᠦᠷᠦᠯᠴᠡᠭᠡᠷᠡᠢ"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠲᠤᠷᠰᠢᠭᠰᠠᠨ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "ᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ({result})"
+
+#. What someone draws with a finger to unlock the screen
+#: services/lock/src/pattern.rs
+msgid "Pattern"
+msgstr "ᠬᠡᠭᠡ"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠳᠡᠭᠡᠭᠰᠢ ᠭᠤᠯᠭᠤᠭᠠᠷᠠᠢ"
+
+#: services/lock/src/setup.rs
+msgid "Set PIN"
+msgstr "PIN ᠺᠣᠳ᠋ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/lock/src/setup.rs
+msgid "Set Pattern"
+msgstr "ᠬᠡᠭᠡ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#: services/lock/src/setup.rs
+msgid "Add Fingerprint"
+msgstr "ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/lock/src/setup.rs
+msgid "Add Security Key"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/lock/src/setup.rs
+msgid "Set Up Face Recognition"
+msgstr "ᠨᠢᠭᠤᠷ ᠲᠠᠨᠢᠬᠤ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ ᠬᠢᠬᠦ"
+
+#: services/lock/src/setup.rs
+msgid "It doesn’t work on this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "This couldn’t be saved ({reason})."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ({reason})᠃"
+
+#: services/lock/src/setup.rs
+msgid "Your account has no password. Set one first."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠᠨ᠎ᠳᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠦᠭᠡᠢ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "The PINs don’t match. Try again."
+msgstr "PIN ᠺᠣᠳ᠋ ᠲᠠᠭᠠᠷᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Connect at least 4 dots."
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ 4 ᠴᠡᠭ ᠬᠣᠯᠪᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "The patterns don’t match. Try again."
+msgstr "ᠬᠡᠭᠡ ᠲᠠᠭᠠᠷᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Finger…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠤᠷᠤᠭᠤ ᠨᠡᠮᠡᠬᠦ…"
+
+#: services/lock/src/setup.rs
+msgid "Add Another Key…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠨᠡᠮᠡᠬᠦ…"
+
+#: services/lock/src/setup.rs
+msgid "Add Finger"
+msgstr "ᠬᠤᠷᠤᠭᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: services/lock/src/setup.rs
+msgid "Use Known Fingers"
+msgstr "ᠪᠦᠷᠢᠳᠬᠡᠭᠰᠡᠨ ᠬᠤᠷᠤᠭᠤ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: services/lock/src/setup.rs
+msgid "Start"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: services/lock/src/setup.rs
+msgid "Enter your password to change how the screen is unlocked."
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ ᠲᠠᠢᠯᠤᠬᠤ ᠠᠷᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Checking this computer…"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠪᠠᠢᠴᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/lock/src/setup.rs
+msgid "Choose a PIN of 4 to 16 digits."
+msgstr "4–16 ᠣᠷᠣᠨ᠎ᠲᠠᠢ PIN ᠺᠣᠳ᠋ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "New PIN"
+msgstr "ᠰᠢᠨ᠎ᠡ PIN ᠺᠣᠳ᠋"
+
+#: services/lock/src/setup.rs
+msgid "After 5 wrong attempts, only your password unlocks the screen."
+msgstr "5 ᠤᠳᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠲᠤᠷᠰᠢᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠵᠥᠪᠬᠡᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠲᠠᠢᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN again."
+msgstr "PIN ᠺᠣᠳ᠋᠎ᠢ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Draw a pattern that connects at least 4 dots."
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ 4 ᠴᠡᠭ ᠬᠣᠯᠪᠣᠭᠰᠠᠨ ᠬᠡᠭᠡ ᠵᠢᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Draw the pattern again."
+msgstr "ᠬᠡᠭᠡ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠵᠢᠷᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Others can easily see a pattern while you draw it. A PIN is safer."
+msgstr "ᠲᠠᠨ᠎ᠢ ᠵᠢᠷᠤᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ ᠬᠡᠭᠡ᠎ᠶᠢ ᠬᠢᠯᠪᠠᠷ ᠬᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ PIN ᠺᠣᠳ᠋ ᠢᠯᠡᠭᠦᠦ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠃"
+
+#: services/lock/src/setup.rs
+msgid "{finger}: touch the fingerprint reader, and lift it again, until this is done."
+msgstr "{finger} — ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ ᠤᠩᠰᠢᠭᠴᠢ᠎ᠳᠤ ᠬᠦᠷᠦᠯᠴᠡᠭᠡᠳ ᠬᠤᠷᠤᠭᠤ᠎ᠪᠠᠨ ᠠᠪᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠬᠦᠷᠦᠯᠴᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "The reader knows these already: {names}"
+msgstr "ᠤᠩᠰᠢᠭᠴᠢ᠎ᠳᠤ ᠨᠢᠭᠡᠨᠲᠡ ᠪᠦᠷᠢᠳᠬᠡᠭᠳᠡᠭᠰᠡᠨ᠄ {names}"
+
+#: services/lock/src/setup.rs
+msgid "Finger"
+msgstr "ᠬᠤᠷᠤᠭᠤ"
+
+#: services/lock/src/setup.rs
+msgid "All fingers that the reader knows unlock the screen."
+msgstr "ᠤᠩᠰᠢᠭᠴᠢ᠎ᠳᠤ ᠪᠦᠷᠢᠳᠬᠡᠭᠰᠡᠨ ᠪᠦᠬᠦ ᠬᠤᠷᠤᠭᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Connect your security key, and touch it once it blinks."
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢᠶᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ᠂ ᠭᠡᠷᠡᠯ ᠨᠢ ᠠᠨᠢᠰᠪᠠᠭᠠᠯᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠨᠢ ᠬᠦᠷᠦᠯᠴᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Whoever has this key can unlock the screen with it."
+msgstr "ᠡᠨᠡ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠲᠡᠢ ᠬᠡᠨ ᠴᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: services/lock/src/setup.rs
+msgid "Enter the PIN of your security key."
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠦᠨ PIN ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "The camera looks at your face, and turns it into numbers that stay on this computer. No pictures are kept."
+msgstr "ᠺᠠᠮᠧᠷ ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠤᠷ᠎ᠢ ᠬᠠᠷᠠᠵᠤ᠂ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠬᠦ ᠲᠣᠭ᠎ᠠ ᠪᠣᠯᠭᠠᠨ ᠬᠤᠪᠢᠷᠭᠠᠨ᠎ᠠ᠃ ᠵᠢᠷᠤᠭ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "This is less safe than a PIN: someone who looks like you, or a good photo of you, may unlock the screen."
+msgstr "ᠡᠨᠡ ᠨᠢ PIN ᠺᠣᠳ᠋᠎ᠠᠴᠠ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠪᠠᠭ᠎ᠠ᠄ ᠲᠠᠨ᠎ᠲᠠᠢ ᠲᠥᠰᠲᠡᠢ ᠬᠦᠮᠦᠨ ᠪᠤᠶᠤ ᠲᠠᠨ᠎ᠤ ᠰᠠᠢᠨ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠤᠵᠤ ᠮᠠᠭᠠᠳ ᠦᠭᠡᠢ᠃"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your fingerprint now."
+msgstr "ᠣᠳᠣ ᠲᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠬᠤᠷᠤᠭᠤᠨ᠎ᠤ ᠣᠷᠣᠮ᠎ᠢᠶᠠᠷ ᠲᠠᠢᠯᠤᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your security key now."
+msgstr "ᠣᠳᠣ ᠲᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢᠶᠡᠷ ᠲᠠᠢᠯᠤᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: services/lock/src/setup.rs
+msgid "You can unlock the screen with your face now."
+msgstr "ᠣᠳᠣ ᠲᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠣᠨᠢᠰᠤ᠎ᠶᠢ ᠨᠢᠭᠤᠷ᠎ᠢᠶᠠᠷ ᠲᠠᠢᠯᠤᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#. A small device to log in with, such as a YubiKey
+#: services/lock/src/tokens.rs
+msgid "Security key"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+#: services/lock/src/tokens.rs
+msgid "Connect only the security key that you want to add."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠨᠡᠮᠡᠬᠦ ᠭᠡᠵᠦ ᠪᠤᠢ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢᠶᠡᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/lock/src/tokens.rs
+msgid "This security key was added already."
+msgstr "ᠡᠨᠡ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠨᠡᠮᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/lock/src/tokens.rs
+msgid "This security key is blocked, as its PIN was wrong too often."
+msgstr "PIN ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠡᠨᠡ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠬᠣᠷᠢᠭᠯᠠᠭᠳᠠᠭᠰᠠᠨ᠃"
+
+#: services/lock/src/tokens.rs
+msgid "The PIN was wrong too often. Disconnect the security key, then connect it again."
+msgstr "PIN ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠤᠳᠠᠭ᠎ᠠ ᠪᠤᠷᠤᠭᠤ ᠣᠷᠣᠭᠤᠯᠤᠭᠰᠠᠨ᠃ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠰᠠᠯᠭᠠᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/lock/src/tokens.rs
+msgid "The security key doesn’t work."
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠎ᠦ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/lock/src/ways.rs
+msgid "Use only digits."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠲᠣᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/lock/src/ways.rs
+msgid "Use at least 4 digits."
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ 4 ᠣᠷᠣᠨ᠎ᠲᠠᠢ ᠲᠣᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/lock/src/ways.rs
+msgid "Use at most 16 digits."
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ᠎ᠪᠡᠷ 16 ᠣᠷᠣᠨ᠎ᠲᠠᠢ ᠲᠣᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: services/lock/src/ways.rs
+msgid "This PIN is too easy to guess."
+msgstr "ᠡᠨᠡ PIN ᠺᠣᠳ᠋᠎ᠢ ᠲᠠᠭᠠᠬᠤ᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠬᠢᠯᠪᠠᠷ᠃"

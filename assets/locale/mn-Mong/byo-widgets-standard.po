@@ -1,0 +1,501 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr "ᠶᠠᠭᠤ᠎ᠴᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "ᠡᠭᠦᠷᠭᠡ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] "{count} ᠡᠭᠦᠷᠭᠡ"
+msgstr[1] "{count} ᠡᠭᠦᠷᠭᠡ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "ᠢᠯᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr "ᠣᠳᠣ ᠪᠣᠯᠠᠲᠠᠯ᠎ᠠ ᠶᠠᠭᠤ᠎ᠴᠢ ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ {number, number}"
+
+#. Takes a picture of the whole screen
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ"
+
+#. Takes a picture of a selected part of the screen
+#: services/widgets/standard/src/apps.rs
+msgctxt "area"
+msgid "Selection"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ"
+
+#. Takes a picture of one window
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "ᠴᠣᠩᠬᠣ"
+
+#. A button that starts recording a video of the screen
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠬᠠᠭᠤᠴᠢᠷᠠᠵᠠᠢ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠰᠡᠨ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "ᠣᠳᠣ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠡᠬᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "ᠪᠦᠲᠦᠨ ᠡᠳᠦᠷ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr "ᠣᠢᠷᠠᠬᠢ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#. The state of one reminder
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ ᠬᠡᠲᠦᠷᠡᠭᠰᠡᠨ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr "ᠪᠦᠭᠦᠳᠡ ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠡᠬᠢᠯᠡᠬᠦ ᠡᠳᠦᠷ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠡᠨ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠡᠳᠦᠷ"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠵᠢᠷᠭᠤᠭᠠᠨ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr "ᠯᠣᠰ ᠠᠨᠵᠧᠯᠧᠰ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr "ᠳ᠋ᠧᠨᠸᠧᠷ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr "ᠮᠧᠺᠰᠢᠺᠣ ᠬᠣᠲᠠ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr "ᠴᠢᠺᠠᠭᠣ᠋"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr "ᠨᠶᠤ ᠶᠣᠷᠺ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr "ᠲᠣᠷᠣᠨᠲᠣ᠋"
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr "ᠰᠠᠨ ᠫᠠᠤᠯᠣ᠋"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr "ᠪᠤᠡᠨᠣᠰ ᠠᠢᠷᠧᠰ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr "ᠷᠧᠢᠺᠢᠶᠠᠸᠢᠺ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr "ᠯᠣᠨᠳᠣᠨ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr "ᠯᠠᠭᠣᠰ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr "ᠫᠠᠷᠢᠰ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr "ᠪᠧᠷᠯᠢᠨ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr "ᠺᠢᠶᠧᠸ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr "ᠺᠠᠢᠷ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr "ᠨᠠᠢᠷᠣᠪᠢ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr "ᠢᠰᠲᠠᠨᠪᠤᠯ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr "ᠳᠤᠪᠠᠢ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr "ᠳᠧᠯᠢ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr "ᠳ᠋ᠠᠺᠠ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr "ᠪᠠᠩᠺᠣᠺ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr "ᠱᠠᠩᠬᠠᠢ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr "ᠰᠢᠩᠭᠠᠫᠦᠷ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr "ᠰᠧᠦᠯ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr "ᠲᠣᠺᠢᠣ᠋"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr "ᠰᠢᠳ᠋ᠨᠧᠢ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr "ᠲᠡᠮᠳᠡᠭᠲᠦ ᠡᠳᠦᠷ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠯ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] "{count} ᠡᠳᠦᠷ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠡᠳᠦᠷ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr "ᠥᠨᠥᠳᠥᠷ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day since} other {days since}}"
+msgstr "{count, plural, one {ᠡᠳᠦᠷ ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ} other {ᠡᠳᠦᠷ ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count, plural, one {day until} other {days until}}"
+msgstr "{count, plural, one {ᠡᠳᠦᠷ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ} other {ᠡᠳᠦᠷ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ}}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr "ᠲᠤᠬᠠᠢ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠴᠠᠭ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "ᠰᠧᠺᠦ᠋ᠨ᠋ᠳ᠋᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr "ᠬᠣᠲᠠ {number, number}"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr "ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ 2027᠎06᠎21"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "ᠤᠯᠠᠪᠤᠷ ᠥᠩᠭᠡ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "ᠬᠥᠬᠡ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "ᠶᠠᠭᠠᠨ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "ᠬᠣᠲᠠ"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠨᠢᠭᠤᠷ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "ᠯᠠᠨᠶᠠ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "ᠦᠢᠮᠡᠭᠦᠯᠬᠦ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠵᠠᠭᠪᠤᠷ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠭᠠᠷᠭᠠᠯᠲᠠ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "ᠭᠡᠷᠡᠯᠲᠦᠴᠡ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr "{name} ᠬᠣᠭᠣᠰᠣᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "ᠪᠦᠷᠢᠨ ᠴᠡᠨᠡᠭᠯᠡᠭᠳᠡᠭᠰᠡᠨ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "ᠵᠠᠯᠭᠠᠭᠰᠠᠨ᠂ ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "ᠳᠦᠭᠦᠷᠬᠦ ᠬᠦᠷᠲᠡᠯ᠎ᠡ {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "ᠴᠡᠨᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ᠎ᠢᠶᠠᠷ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr "ᠰᠢᠤᠳᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠳᠠᠩᠰᠠ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr "{count, plural, one {ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠰᠢᠤᠳᠠᠨ} other {ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠰᠢᠤᠳᠠᠨ}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr "ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ · ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ {count, number}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr "ᠰᠢᠤᠳᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr "{count, plural, one {ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠵᠠᠩᠭᠢ} other {ᠤᠩᠰᠢᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠵᠠᠩᠭᠢ}}"
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "ᠵᠠᠩᠭᠢ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] "{count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+msgstr[1] "{count} ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr "ᠣᠢᠷᠠᠬᠢ ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr "{day} · {age} ᠨᠠᠰᠤ ᠬᠦᠷᠦᠨ᠎ᠡ"
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr "{age} ᠨᠠᠰᠤ ᠬᠦᠷᠦᠨ᠎ᠡ"
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{used} / {total}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/ᠰ"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr "{name} ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#. Free space on a disk, such as “20 GB free”
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "{size} ᠦᠯᠡᠳᠡᠭᠰᠡᠨ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr "ᠥᠨᠥᠳᠥᠷ ᠨᠠᠷᠠ ᠵᠢᠷᠭᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr "ᠥᠨᠥᠳᠥᠷ ᠨᠠᠷᠠ ᠭᠠᠷᠬᠤ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr "ᠡᠨᠳᠡ ᠨᠠᠷᠠ ᠬᠡᠵᠢᠶ᠎ᠡ ᠵᠢᠷᠭᠠᠬᠤ ᠨᠢ ᠲᠣᠳᠤᠷᠬᠠᠢ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "ᠨᠠᠷᠠ ᠭᠠᠷᠬᠤ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr "ᠨᠠᠷᠠ ᠵᠢᠷᠭᠠᠭᠰᠠᠨ ᠴᠠᠭ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "ᠨᠠᠷᠠ ᠰᠢᠩᠭᠡᠬᠦ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr "ᠤᠷᠢᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠴᠠᠭ ᠠᠭᠤᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ᠎ᠤᠨ ᠮᠡᠳᠡᠭᠡ ᠠᠪᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠦ ᠭᠠᠵᠠᠷ ᠨᠡᠮᠡᠭᠡᠷᠡᠢ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr "ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠠᠢ ᠠᠳᠠᠯᠢ"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ"

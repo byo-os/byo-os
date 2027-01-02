@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -35,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -62,7 +63,8 @@ import org.byo.host.system.LocalSymbols
 import org.byo.host.system.symbol
 import kotlin.math.max
 
-private val back = Widget("button", mapOf("toolbar" to "", "icon" to "sf:arrow.left", "label" to "Back"))
+private fun back(name: String, isRtl: Boolean) =
+    Widget("button", mapOf("toolbar" to "", "icon" to if (isRtl) "sf:arrow.right" else "sf:arrow.left", "label" to name))
 
 /** The button to go back and the title, at the start. What the app has in it begins after that. */
 @Composable
@@ -75,10 +77,12 @@ internal fun ToolbarWidget(widget: Widget, item: Item) {
     val row = item.children.firstOrNull() ?: return
     val (x, y, inside, height) = row.rect
     val room = if (width > 0f) width + GAP else 0f
+    val isRtl = widget.has("rtl")
     // Our layout has left space before the row, so this also follows if something covers the top of the window.
-    val start = x - room
+    val left = if (isRtl) x + inside + GAP else x - room
+    val isThere = if (isRtl) x + inside + room <= item.rect.c else left >= 0f
     LaunchedEffect(row, room) { item.session?.send(Input.room(row.id, room)) }
-    SideEffect { item.ownButton = if (isBack) Four(start, y, BUTTON, height) else null }
+    SideEffect { item.ownButton = if (isBack) Four(if (isRtl) x + inside + room - BUTTON else left, y, BUTTON, height) else null }
     DisposableEffect(row) {
         onDispose {
             item.ownButton = null
@@ -88,12 +92,12 @@ internal fun ToolbarWidget(widget: Widget, item: Item) {
     // The title takes what nothing else needs.
     val taken = row.children.filter { it.look != Look.Nothing || it.children.isNotEmpty() }
         .sumOf { it.rect.c.toDouble() }.toFloat()
-    val left = room + inside - GAP - (if (isBack) BUTTON + GAP else 0f)
+    val most = room + inside - GAP - (if (isBack) BUTTON + GAP else 0f)
     // The bar is often higher than its row, as it also goes below that of the system.
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize(), AbsoluteAlignment.TopLeft) {
         Row(
             // It isn't there until the space for it is.
-            Modifier.offset(start.dp, y.dp).height(height.dp).alpha(if (start < 0f) 0f else 1f),
+            Modifier.absoluteOffset(left.dp, y.dp).height(height.dp).alpha(if (isThere) 1f else 0f),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
@@ -101,11 +105,11 @@ internal fun ToolbarWidget(widget: Widget, item: Item) {
                 horizontalArrangement = Arrangement.spacedBy(GAP.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (isBack) Box(Modifier.size(BUTTON.dp)) { ButtonWidget(back, Act(item, "back")) }
+                if (isBack) Box(Modifier.size(BUTTON.dp)) { ButtonWidget(back(widget.text("back"), isRtl), Act(item, "back")) }
                 if (title.isNotEmpty()) {
                     Text(
                         title,
-                        Modifier.widthIn(max = max(left - taken, left / 3).coerceAtLeast(0f).dp).semantics { heading() },
+                        Modifier.widthIn(max = max(most - taken, most / 3).coerceAtLeast(0f).dp).semantics { heading() },
                         maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge,
                     )
                 }
@@ -206,7 +210,7 @@ internal fun SourceItemWidget(widget: Widget, item: Item) {
 private fun BoxScope.At(part: Item, content: @Composable BoxScope.() -> Unit) {
     val (x, y, width, height) = part.rect
     Box(
-        Modifier.align(Alignment.TopStart).offset(x.dp, y.dp).size(width.dp, height.dp).clearAndSetSemantics {},
+        Modifier.align(AbsoluteAlignment.TopLeft).absoluteOffset(x.dp, y.dp).size(width.dp, height.dp).clearAndSetSemantics {},
         Alignment.Center, content = content,
     )
 }
@@ -234,7 +238,7 @@ private fun SourceLabel(widget: Widget, isHeading: Boolean, isSelected: Boolean)
         val count = widget.text("count")
         if (count.isNotEmpty()) Text(count, maxLines = 1, style = type.labelLarge)
         if (isHeading && widget.has("collapsible") && !isSelected) {
-            symbol(if (widget.has("collapsed")) "chevron.right" else "chevron.down")?.let {
+            symbol(if (widget.has("collapsed")) forward() else "chevron.down")?.let {
                 Icon(it, null, Modifier.size(20.dp))
             }
         }

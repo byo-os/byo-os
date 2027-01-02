@@ -511,6 +511,10 @@ msgstr "일반 텍스트"
 msgid "Wrap lines"
 msgstr "줄 바꿈"
 
+#: apps/editor/src/settings.rs
+msgid "Text direction"
+msgstr "텍스트 방향"
+
 #. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"

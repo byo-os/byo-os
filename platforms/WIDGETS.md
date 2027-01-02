@@ -27,6 +27,8 @@ The object also says what people have chosen in the system around the app, if th
 | `tooltip` | A hint while the pointer is on it |
 | `size` | `sm`, `lg` or `xl`. Without it, the usual one. A platform with fewer sizes takes the closest |
 | `disabled` | A flag. It takes no input |
+| `rtl` | A flag, from the engine. What is in it goes from right to left. Where it is has been turned around already |
+| `mirrored-icon` | A flag, from the engine, with `rtl`: its `icon` points to where lines go to or come from, such as `sf:chevron.left`, so its picture has to be turned around if the platform doesn’t do that by itself |
 | `focusable`, `focus-group`, `events` | For the engine, as with a `view`. The events in the tables below come without being in `events` |
 
 - **Flags** are there without a value, or not there. Numbers are plain, such as `0.5`. A prop that isn't there has the meaning that the table says, or none. Ignore props that you don't know.
@@ -73,6 +75,11 @@ it has the focus.
 | `stepper` | `value`, `text` (what is shown between or next to the buttons, with its unit; nothing without it), `min` and `max` (no limit without them), `step` | `!change value=`, each time. If it can't hold a button down by itself, it sends one after 400 ms, and then every 60 ms |
 | `scroll-bar` | `direction` (`vertical` or `horizontal`), `value` (how far it is scrolled, from 0 to `max`) and `page` (how much one sees), all in pixels. Only those that have their own space (`scroll-bars=always` in `look.toml`) are widgets. How wide they are is `scroll-bar-padding` in the palette | `!input value=` while the thumb is dragged, then `!change value=` once, also for each step of a button or the track |
 | `progress-bar` | `value` from 0 to 1 (nobody knows how far it is without it), `label` above it at the start, `detail` above it at the end, `state`: `paused` or `error` | |
+| `spinner` | `label` next to it, `paused`. Something goes on, and nobody knows for how long | |
+| `hyperlink` | `label` (or else the `url`), `url` to show and copy, `visited`, `variant=term` for a word that is explained. The app opens it, never the widget | `!press` |
+| `help-button` | `aria-label`. Only for a platform that has a button with a question mark of its own, as macOS does. Without it, this is a `button` with the `label` `?` | `!press` |
+| `dial` | as a `slider`, with `endless` if it goes around | as a `slider` |
+| `status-light` | `state`: `good`, `warning`, `bad`, `info` or `off`, `label` next to it, `aria-label`, which also says the state, and `shapes` if it may not only be a color. Hardly any platform has one, and ours is fine anywhere | |
 
 `!press` for a `checkbox` or `switch` also works, and turns it over, for a platform that only says that.
 
@@ -114,7 +121,7 @@ If `toolbar` is in `types`:
 
 | `widget` | Props | Events |
 |---|---|---|
-| `toolbar` | `title` and `back`: what is at the start while a `navigation-view` has only space for one page, and that one can go back. Only if `toolbar-title` is in `types`, as they are in the row otherwise. `solid`: it is on top of a picture | `!back` |
+| `toolbar` | `title` and `back`: what is at the start while a `navigation-view` has only space for one page, and that one can go back, with the word for it. Only if `toolbar-title` is in `types`, as they are in the row otherwise. `solid`: it is on top of a picture | `!back` |
 | `button-group` | `toolbar`, `label`, `separators`, `disabled`, `solid`, and `caption` if its `label` is to be seen below it. Most platforms draw nothing for it | |
 | `button` with the flag `toolbar` | `icon`, `label`: with both, one only sees the icon, and the label is for screen readers and the `tooltip`. `caption`: the label is below it. `selected`: it stays down, as what it is about is there. `spot` in a group: `first`, `middle`, `last` or `only`, and `navigation` if all in there go back or forward. `overflow`: it shows what there was no space for. `tone`: `accent`, `danger` or `quiet`. `solid`. `opens-menu`. `toggles`: it shows and hides a sidebar, so it can be above that | `!press` |
 
@@ -286,6 +293,9 @@ If `text-frame` is in `types`, the text daemon draws the text of its fields, and
 }
 ```
 
+A `combo-box` and a `token-field` have the same frame, with `invalid` if what is in it isn't right. The list, its button and the tokens are ours, as what people type has to be in the text daemon, and no
+platform has all three with the same behavior. `variant` is none for them.
+
 Its flags are `focused`, `disabled`, `read-only`, `multiline` and `search`, and `variant` is `bubble` in a toolbar, or `inline` if it takes the place of a name while someone changes that. It has no events, gets no pointers, and
 says nothing to screen readers. How high fields are, and how far their text is from the edge, is in `look.toml` (`field-padding`). A field with `variant=plain` has no frame.
 
@@ -308,6 +318,9 @@ The text daemon still draws the frame of a `text-field`, its label and its butto
 | `wrap`, `spelling` | `off` and `none` turn that off |
 | `autofocus` | It gets the focus when it appears |
 
+- In one line, Enter, Escape, ↑ and ↓ only go to the daemon, with `!keydown`, such as for the list of a `combo-box`. `keys-at-start` are those that do so as well while the
+  caret is before all text, such as `Backspace,ArrowLeft` if there are tokens.
+- `invalid` is a flag for screen readers. The frame shows it for others.
 - `!input value=` says all that is in it, with every change. `!focus`, `!blur` and `!keydown` are those of a view. Enter in a field with one line is only told to the app, as `!change`.
 - Messages for the field, such as `.focus` and `.select`, come to it.
 

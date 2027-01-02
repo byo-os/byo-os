@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/reach/src/service.rs
+msgid "Controlling “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠵᠡᠮᠰᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. {keys} is a keyboard shortcut
+#: services/reach/src/service.rs
+msgid "{keys} to stop"
+msgstr "{keys} ᠳᠠᠷᠤᠵᠤ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is controlling this device"
+msgstr "《{device}》 ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠵᠡᠮᠰᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is a game controller"
+msgstr "《{device}》 ᠨᠢ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠪᠠᠷᠢᠭᠤᠯ ᠪᠣᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/reach/src/service.rs
+msgid "Unknown Device"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is using the pointer and keyboard."
+msgstr "《{device}》 ᠵᠢᠭᠠᠭᠴᠢ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/reach/src/service.rs
+msgid "{person} is using the pointer and keyboard with “{device}”."
+msgstr "{person} 《{device}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠷ ᠵᠢᠭᠠᠭᠴᠢ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/reach/src/service.rs
+msgid "Trackpad"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#: services/reach/src/service.rs
+msgid "This device is being controlled"
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠡᠵᠡᠮᠰᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is playing sound here"
+msgstr "《{device}》 ᠡᠨᠳᠡ ᠳᠠᠭᠤ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is using the microphone"
+msgstr "《{device}》 ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/reach/src/sound/mod.rs
+msgid "This device isn’t known."
+msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠲᠠᠨᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/reach/src/sound/mod.rs
+msgid "Too many devices are connected for sound."
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠳᠤ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠣᠯᠠᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound may use a lot of data, and this network is metered."
+msgstr "ᠳᠠᠭᠤ ᠶᠡᠬᠡ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠮᠠᠭᠠᠳ᠃ ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠲᠣᠭ᠎ᠠ ᠬᠡᠮᠵᠢᠶᠡᠨ᠎ᠦ ᠲᠥᠯᠥᠪᠦᠷᠢ᠎ᠲᠡᠢ᠃"
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound isn’t playing on “{name}”"
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠳᠠᠭᠤ ᠨᠡᠪᠲᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/reach/src/sound/mod.rs
+msgid "The microphone of “{name}” isn’t available"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire couldn’t be started."
+msgstr "PipeWire ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/reach/src/sound/mod.rs
+msgid "It was stopped there."
+msgstr "ᠲᠡᠨᠳᠡ ᠵᠣᠭᠰᠣᠭᠠᠪᠠ᠃"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire can’t send sound to other devices, here or there."
+msgstr "ᠡᠨᠳᠡᠬᠢ ᠪᠤᠶᠤ ᠲᠡᠨᠳᠡᠬᠢ PipeWire ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠳᠠᠭᠤ ᠢᠯᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire has ended."
+msgstr "PipeWire ᠵᠣᠭᠰᠣᠪᠠ᠃"
+
+#: services/reach/src/sound/mod.rs
+msgid "The connection was lost."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠪᠠ᠃"
+
+#: services/reach/src/sound/mod.rs
+msgid "Allow “{name}” to use the microphone?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠮᠢᠺᠷᠣᠹᠣᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠦ?"
+
+#: services/reach/src/sound/mod.rs
+msgid "It hears everything around this device until you stop it in the menu bar."
+msgstr "ᠲᠠ ᠲᠣᠪᠶᠣᠭ᠎ᠤᠨ ᠪᠠᠭᠠᠷ᠎ᠠᠴᠠ ᠵᠣᠭᠰᠣᠭᠠᠲᠠᠯ᠎ᠠ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠣᠷᠴᠢᠨ᠎ᠳᠠᠬᠢ ᠪᠦᠬᠦ ᠳᠠᠭᠤ᠎ᠶᠢ ᠰᠣᠨᠣᠰᠤᠨ᠎ᠠ᠃"
+
+#: services/reach/src/sound/run.rs
+msgid "Sound can only be shared between computers with Linux."
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠵᠥᠪᠬᠡᠨ Linux᠎ᠲᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: services/reach/src/sound/run.rs
+msgid "Sharing sound needs PipeWire, which isn’t installed."
+msgstr "ᠳᠠᠭᠤ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠎ᠳᠤ PipeWire ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠣᠯᠪᠠᠴᠤ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"

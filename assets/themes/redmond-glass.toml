@@ -321,6 +321,31 @@ progress-fill = "bg-[linear-gradient(to_bottom,#cdf7d3,#8fee9d_40%,#0bd82c_40%,#
 progress-fill-error = "bg-[linear-gradient(to_bottom,#f7a8a0,#ee7468_40%,#d7392a_40%,#e4695c)]"
 progress-fill-paused = "bg-[linear-gradient(to_bottom,#f8f0a4,#eee05e_40%,#d9c71c_40%,#e6d850)]"
 
+# Links
+link = "text-[#0066cc] no-underline"
+link-visited = "text-[#700070] dark:text-[#d090d0]"
+link-hover = "text-[#1f78e0] underline"
+link-pressed = "text-[#0066cc] underline"
+link-disabled = "text-fg-faint no-underline"
+link-term = "text-fg underline"
+link-term-hover = "text-accent"
+
+# Dials, lights, spinners and the button for help
+help-button = "rounded-full rounded-always border border-control-line bg-[linear-gradient(to_bottom,#f2f2f2_0%_45%,#ebebeb_45%,#cfcfcf_100%)] edge-[#ffffffcc] inside-fg-normal"
+help-button-hover = "border-control-hover-line bg-[linear-gradient(to_bottom,#eaf6fd_0%_45%,#bee6fd_45%,#a7d9f5_100%)]"
+help-button-pressed = "border-control-hover-line bg-[linear-gradient(to_bottom,#e5f4fc_0%,#c4e5f6_50%,#98d1ef_50%,#68b3db_100%)]"
+help-button-disabled = "bg-none bg-control border-[#adb2b5] edge-none"
+help-button-label = "font-bold text-fg"
+help-button-label-disabled = "text-fg-faint"
+dial-knob = "rounded-full rounded-always border border-control-line bg-linear-to-b from-white to-control-pressed"
+dial-value = "text-fg"
+status-light = "rounded-full rounded-always border border-black/50"
+status-light-good = "bg-[#28c028]"
+status-light-warning = "bg-[#f0c000]"
+status-light-bad = "bg-[#e02020]"
+status-light-info = "bg-[#3878e0]"
+status-light-off = "bg-edge-dark"
+
 # One of several
 segmented = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#f2f2f2_0%_45%,#ebebeb_45%,#cfcfcf_100%)] inside-fg-normal"
 segmented-item = "rounded-control border border-transparent"

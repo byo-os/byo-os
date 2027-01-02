@@ -397,6 +397,16 @@ impl App {
                 theme == *name,
             )
         }));
+        let writing = self.settings.get("writing");
+        rows.push(Row::Line);
+        rows.extend(byo_kit::mirror::CHOICES.iter().map(|(name, label)| {
+            Row::check(
+                &format!("writing-{name}"),
+                tr_now!(label),
+                "radio",
+                writing == *name,
+            )
+        }));
         if is_book {
             let is_paged = self.is_paged();
             rows.push(Row::Line);
@@ -457,6 +467,7 @@ impl App {
                 let key = match key {
                     "theme" => "theme",
                     "layout" => "layout",
+                    "writing" => "writing",
                     _ => return None,
                 };
                 self.settings.set(key, value, &self.out);

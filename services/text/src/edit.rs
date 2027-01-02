@@ -6,9 +6,11 @@
 
 use std::collections::{BTreeMap, HashSet};
 use std::ops::Range;
+use std::rc::Rc;
 
 use byo_kit::diff;
 
+use crate::form::Form;
 use crate::html::{self, Pasted};
 use crate::rich::{self, Block, Look, Run, Runs, Walk, clean_link};
 use unicode_segmentation::{GraphemeCursor, UnicodeSegmentation};
@@ -154,6 +156,10 @@ pub struct Editor {
     pub is_rich: bool,
     /// One can only select and copy.
     pub is_read_only: bool,
+    /// What the text has to look like, if it can't be anything
+    pub form: Option<Rc<Form>>,
+    /// What a line break becomes in one line, if that isn't a space
+    pub line_break: Option<char>,
     runs: Runs,
     /// How what each seat types will look, and where, if that isn't as what is before it
     pending: BTreeMap<String, (usize, Look)>,
@@ -692,7 +698,42 @@ impl Editor {
         self.put_caret(seat, start + new.len(), true);
     }
 
+    /// Put a text that has the right form in the place of all, such as once someone is done with it.
+    pub fn settle(&mut self, seat: &str, new: &str) {
+        let old = &self.text;
+        if old == new || self.is_read_only {
+            return;
+        }
+        // Only what is different, so that it can be undone together with what was typed
+        let same = old.char_indices().zip(new.chars());
+        let same = same.take_while(|((_, a), b)| a == b);
+        let start = same.map(|((i, a), _)| i + a.len_utf8()).last().unwrap_or(0);
+        let (rest, new_rest) = (&old[start..], &new[start..]);
+        let same = rest.chars().rev().zip(new_rest.chars().rev());
+        let same = same.take_while(|(a, b)| a == b);
+        let end: usize = same.map(|(a, _)| a.len_utf8()).sum();
+        let range = start..old.len() - end;
+        let inserted = new[start..new.len() - end].to_owned();
+        let runs = [(inserted.len(), Look::default())];
+        self.edit_with(seat, range, &inserted, &runs);
+    }
+
     pub fn edit(&mut self, seat: &str, range: Range<usize>, inserted: &str) {
+        if let Some(form) = self.form.clone() {
+            let inserted = clean(inserted, false);
+            if range.is_empty() && inserted.is_empty() {
+                return;
+            }
+            // What can't be there isn't taken at all.
+            if let Some(shaped) = form.edit(&self.text, range, &inserted) {
+                self.settle(seat, &shaped.text);
+                self.put_caret(seat, shaped.caret, false);
+            }
+            return;
+        }
+        let broken = self.line_break.filter(|_| inserted.contains('\n'));
+        let broken = broken.map(|c| inserted.replace('\n', &c.to_string()));
+        let inserted = broken.as_deref().unwrap_or(inserted);
         let one_line = (!self.is_multiline).then(|| clean(inserted, false));
         let inserted = one_line.as_deref().unwrap_or(inserted);
         let mut look = Look::default();
@@ -827,7 +868,11 @@ impl Editor {
         self.seat(seat).composition = None;
         let range = self.seat(seat).range();
         let range = self.before(range.start, before)..self.after(range.end, after);
-        let text = clean(text, self.is_multiline);
+        let text = match self.line_break {
+            // `edit` needs the line breaks.
+            Some(_) => text.to_owned(),
+            None => clean(text, self.is_multiline),
+        };
         self.edit(seat, range, &text);
     }
 

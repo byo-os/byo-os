@@ -459,10 +459,17 @@ impl View {
 
 /// Where our layout has space in a widget for what it shows
 fn boxes(scene: &Scene, id: NodeId) -> Boxes {
+    let around = scene.get(id);
+    let is_rtl = scene
+        .widget(id)
+        .is_some_and(|w| w.props.contains_key("rtl"));
+    let width = around.filter(|_| is_rtl).map(|e| e.rect[2]);
     // The app can have something of its own there instead.
     let free = |name: &str| {
         let slot = scene.slot(id, name);
-        slot.filter(|e| e.children.is_empty()).map(|e| e.rect)
+        let [x, y, w, h] = slot.filter(|e| e.children.is_empty())?.rect;
+        // Our layout has turned them around already, and XAML does that as well.
+        Some([width.map_or(x, |width| width - x - w), y, w, h])
     };
     Boxes {
         start: free("start"),

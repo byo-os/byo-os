@@ -100,6 +100,24 @@ fn a_sidebar_becomes_tabs() {
     has(&t.go_to_phone(false), "-view app_-n-tabs");
 }
 
+/// Only the tabs, as Android has no widget for all of it
+#[test]
+fn tabs_of_the_platform_stay() {
+    let mut t = on_a_phone();
+    t.send("+native-widgets host:w types=\"button tab-bar\"");
+    let view = "kind=navigation-view compact=tabs showing=content";
+    t.send(&format!("?expand 0 app:n {view}"));
+    t.send("!resize 0 app_-n-root width=390 height=700");
+    t.send("?expand 1 app:l kind=source-list in=app:n count=2 selected=1");
+    t.send("?expand 2 app:i0 kind=source-item in=app:l index=0 label=A");
+    let out = t.send("?expand 3 app:i1 kind=source-item in=app:l index=1 label=B");
+    has(&out, "+native app_-n-tabs ");
+    // The app has another title for it, such as while someone searches.
+    let out = t.send(&format!("?expand 4 app:n {view} title=Results"));
+    has(&out, "+native app_-n-tabs ");
+    has_not(&out, "skin-bottom-bar");
+}
+
 #[test]
 fn nothing_is_selected_in_a_list_that_is_a_page() {
     let (mut t, _) = with_sources("", 4);
@@ -641,6 +659,17 @@ fn another_page_folds_a_field() {
     let out = t.send(&page("Porto"));
     has(&out, "+button app_-search-unfold ");
     has(&out, "+text app_-bar-heading content=Porto");
+}
+
+/// With a key or a swipe, which don't go to the toolbar, and while the field still has the focus
+#[test]
+fn leaving_a_page_folds_a_field() {
+    let mut t = with_field("showing=content");
+    t.send(UNFOLD);
+    let out = t.send("!keydown 0 app_-n-root key=BrowserBack seat=c:s");
+    has(&out, "!back 0 app:n seat=c:s");
+    has(&out, ".blur app_-search-root");
+    has(&out, "+button app_-search-unfold ");
 }
 
 #[test]

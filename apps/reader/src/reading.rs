@@ -5,6 +5,7 @@ use std::collections::VecDeque;
 use std::time::Instant;
 
 use byo::Prop;
+use byo_kit::mirror::Writing;
 use byo_kit::out::val;
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, number};
@@ -78,7 +79,7 @@ pub struct Reading {
     goal: Option<Goal>,
     pages: Vec<(f64, f64)>,
     page: usize,
-    /// How large the place for all of it is
+    /// How large the place for all of it is: how long lines can be, and how much space there is for them next to each other
     size: (f64, f64),
     /// How far it is scrolled, how much one sees, and how much there is
     scrolled: f64,
@@ -154,19 +155,44 @@ impl Reading {
         }
     }
 
+    /// Where lines go, which lays it out anew, too
+    pub fn set_writing(&mut self, writing: Writing) {
+        let old = std::mem::replace(&mut self.paper.writing, writing);
+        if old == writing {
+            return;
+        }
+        if old.is_vertical() != writing.is_vertical() {
+            self.size = (self.size.1, self.size.0);
+        }
+        self.scrolled = 0.0;
+        if !self.paper.blocks.is_empty() {
+            let blocks = std::mem::take(&mut self.paper.blocks);
+            self.set(blocks, Some(self.spot));
+        }
+    }
+
     /// Something about how texts look has changed.
     pub fn restyle(&mut self) {
         self.paper.restyle();
         self.goal.get_or_insert(Goal::Spot(self.spot));
     }
 
+    /// How much there is for lines on a page
     fn view(&self) -> f64 {
-        (self.size.1 - ABOVE - BELOW).max(0.0)
+        let around = match self.paper.writing.is_vertical() {
+            true => 2.0 * SIDE,
+            false => ABOVE + BELOW,
+        };
+        (self.size.1 - around).max(0.0)
     }
 
     /// The style with the width that there is
     pub fn fit(&self, style: Style) -> Style {
-        let width = (self.size.0 - 2.0 * SIDE)
+        let around = match self.paper.writing.is_vertical() {
+            true => ABOVE + BELOW,
+            false => 2.0 * SIDE,
+        };
+        let width = (self.size.0 - around)
             .min(style.size * WIDEST)
             .max(120.0)
             .floor();
@@ -268,7 +294,9 @@ impl Reading {
     }
 
     fn scroll_to(&self, y: f64, page: &mut Page) {
-        let to = [val("x", "0"), val("y", format!("{:.0}", y.max(0.0)))];
+        let to = format!("{:.0}", y.max(0.0));
+        let (x, y) = self.paper.writing.exchanged(("0", &*to));
+        let to = [val("x", x), val("y", y)];
         page.message("scroll-to", &self.paper.name("scroll"), &to);
     }
 
@@ -319,7 +347,8 @@ impl Reading {
         page: &mut Page,
     ) -> Option<Wish> {
         let of = |name| number(props, name).unwrap_or(0.0);
-        let (width, height) = (of("width"), of("height"));
+        let writing = self.paper.writing;
+        let (width, height) = writing.exchanged((of("width"), of("height")));
         if id == self.paper.name("stage") {
             if self.size == (width, height) {
                 return Some(Wish::Draw);
@@ -338,7 +367,10 @@ impl Reading {
         }
         if id == self.paper.name("scroll") {
             self.seen = height;
-            self.all = of("content-height");
+            self.all = match writing.is_vertical() {
+                true => of("content-width"),
+                false => of("content-height"),
+            };
             return Some(Wish::Draw);
         }
         if self.paper.measured(id, height) {
@@ -368,7 +400,12 @@ impl Reading {
 
     /// It was scrolled, by whatever.
     pub fn scrolled(&mut self, props: &[Prop]) {
-        self.scrolled = number(props, "scroll-y").unwrap_or(self.scrolled);
+        // From the right, if the first line is there
+        let name = match self.paper.writing.is_vertical() {
+            true => "scroll-x",
+            false => "scroll-y",
+        };
+        self.scrolled = number(props, name).unwrap_or(self.scrolled);
         if let Some(layout) = self.paper.layout().filter(|_| self.goal.is_none()) {
             self.spot = layout.spot_at((self.scrolled - self.above()).max(0.0));
         }
@@ -560,17 +597,32 @@ impl Reading {
 
     fn scroll_frame(&self, style: &Style, head: Option<Part>, tail: Option<Part>, page: &mut Page) {
         let name = |what: &str| self.paper.name(what);
-        let props = [
-            val("class", "w-full flex-1 min-h-0 flex-col"),
-            val("events", "scroll,resize"),
-        ];
+        let writing = self.paper.writing;
+        let class = format!("w-full flex-1 min-h-0 flex-col {}", writing.class());
+        let mut props = vec![val("class", class), val("events", "scroll,resize")];
+        props.extend(
+            writing
+                .is_vertical()
+                .then(|| val("direction", "horizontal")),
+        );
+        let across = if writing.is_vertical() {
+            "height"
+        } else {
+            "width"
+        };
         page.put_with("scroll-view", &name("scroll"), &props, |page| {
-            let class =
-                "w-full min-h-full shrink-0 flex-col items-center pt-[28px] pb-safe-offset-10";
+            let class = match writing.is_vertical() {
+                true => {
+                    "h-full min-w-full shrink-0 flex-col items-center pbs-[28px] pbe-10 pb-safe"
+                }
+                false => {
+                    "w-full min-h-full shrink-0 flex-col items-center pt-[28px] pb-safe-offset-10"
+                }
+            };
             page.put_with("view", &name("page"), &self.surface(class, ""), |page| {
                 let props = [
                     val("class", "flex-col shrink-0"),
-                    val("width", style.width.to_string()),
+                    val(across, style.width.to_string()),
                     val("events", "resize"),
                 ];
                 page.put_with("view", &name("head"), &props, |page| {
@@ -580,7 +632,7 @@ impl Reading {
                 });
                 let lines = [
                     val("class", "flex-col shrink-0"),
-                    val("width", style.width.to_string()),
+                    val(across, style.width.to_string()),
                 ];
                 page.put("view", &self.paper.lines(), &lines);
                 if let Some(tail) = tail {
@@ -592,10 +644,15 @@ impl Reading {
 
     fn pages_frame(&self, style: &Style, tail: Option<Part>, page: &mut Page) {
         let name = |what: &str| self.paper.name(what);
-        let mut props = self.surface(
-            "w-full flex-1 min-h-0 flex-col items-center pt-[28px]",
-            ",scroll",
-        );
+        let writing = self.paper.writing;
+        // The first line is at the side where lines begin, also on a page that isn't full.
+        let place = match writing {
+            Writing::Horizontal => "flex-col items-center",
+            Writing::VerticalRl => "flex-col items-end justify-center pr-[28px]",
+            Writing::VerticalLr => "flex-col items-start justify-center pl-[28px]",
+        };
+        let class = format!("w-full flex-1 min-h-0 flow-horizontal {place} pt-[28px]");
+        let mut props = self.surface(&class, ",scroll");
         props.push(val("touch-action", "scroll"));
         let (top, bottom) = self
             .pages
@@ -603,16 +660,27 @@ impl Reading {
             .copied()
             .unwrap_or((0.0, style.height));
         page.put_with("view", &name("page"), &props, |page| {
+            let long = style.width.to_string();
+            let wide = format!("{:.2}", (bottom - top).min(style.height));
+            let (width, height) = writing.exchanged((&*long, &*wide));
             let window = [
                 val("class", "relative shrink-0 overflow-clip"),
-                val("width", style.width.to_string()),
-                val("height", format!("{:.2}", (bottom - top).min(style.height))),
+                val("width", width),
+                val("height", height),
             ];
             page.put_with("view", &name("window"), &window, |page| {
+                let (corner, across, moved, by) = match writing {
+                    Writing::Horizontal => ("top-0 start-0", "width", "translate-y", -top),
+                    Writing::VerticalRl => ("top-0 right-0", "height", "translate-x", top),
+                    Writing::VerticalLr => ("top-0 left-0", "height", "translate-x", -top),
+                };
                 let lines = [
-                    val("class", "absolute top-0 start-0 flex-col"),
-                    val("width", style.width.to_string()),
-                    val("translate-y", format!("{:.2}", -top)),
+                    val(
+                        "class",
+                        format!("absolute {corner} flex-col {}", writing.class()),
+                    ),
+                    val(across, &*long),
+                    val(moved, format!("{by:.2}")),
                 ];
                 page.put("view", &self.paper.lines(), &lines);
             });
@@ -692,6 +760,23 @@ mod tests {
         reading.go(Spot::default(), &mut page);
         assert_eq!(reading.page(), Some((1, 3)));
         assert_eq!(reading.turn(-1, &mut page), Wish::Beyond(-1));
+    }
+
+    /// Lines go down, and the first one is at the right.
+    #[test]
+    fn vertical_pages() {
+        let mut reading = reading(true);
+        reading.set_writing(Writing::VerticalRl);
+        assert!(!reading.paper.blocks.is_empty());
+        let old = reading.size;
+        // Of a page that is 700 wide and 400 high, 72 are above and below the lines.
+        reading.size = (400.0, 700.0);
+        let fitted = reading.fit(style());
+        assert_eq!((fitted.width, fitted.height), (328.0, 644.0));
+        reading.size = old;
+        let text = draw(&mut reading);
+        assert!(text.contains("writing-vertical-rl"), "{text}");
+        assert!(text.contains("items-end"), "{text}");
     }
 
     #[test]

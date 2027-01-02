@@ -96,10 +96,26 @@ extension Widget {
   }
 }
 
+/// Arrows to the left are the way back here, which the system turns around in languages from right to left, by other names.
+private func turning(_ name: String) -> String {
+  guard name.hasPrefix("arrow.") || name.hasPrefix("chevron.") else { return name }
+  let parts: [Substring] = name.split(separator: ".")
+  // Those with both are about directions.
+  guard parts.contains("left") != parts.contains("right") else { return name }
+  let new: [Substring] = parts.map { $0 == "left" ? "backward" : $0 == "right" ? "forward" : $0 }
+  let wanted: String = new.joined(separator: ".")
+  #if os(macOS)
+    let isThere: Bool = NSImage(systemSymbolName: wanted, accessibilityDescription: nil) != nil
+  #else
+    let isThere: Bool = UIImage(systemName: wanted) != nil
+  #endif
+  return isThere ? wanted : name
+}
+
 /// The first name for us that there is, such as `sf:xmark fd:window-close`
 func symbol(_ names: String) -> String? {
   for name in names.split(separator: " ") where name.hasPrefix("sf:") {
-    let own = String(name.dropFirst(3))
+    let own = turning(String(name.dropFirst(3)))
     #if os(macOS)
       let isThere: Bool = NSImage(systemSymbolName: own, accessibilityDescription: nil) != nil
     #else

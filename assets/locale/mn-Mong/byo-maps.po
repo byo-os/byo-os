@@ -1,0 +1,961 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠡᠭᠦᠨ᠎ᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠢ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ ᠠᠪᠴᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host} (OpenStreetMap Foundation᠎ᠤᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ)"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host} (ᠭᠧᠷᠮᠠᠨ ᠤᠯᠤᠰ᠎ᠤᠨ OpenStreetMap ᠬᠣᠯᠪᠣᠭ᠎ᠠ FOSSGIS᠎ᠦᠨ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠂ ᠬᠦᠰᠡᠯᠲᠡ᠎ᠶᠢ ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠳᠦ ᠲᠡᠮᠳᠡᠭᠯᠡᠨ᠎ᠡ)"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ ᠤᠤ?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ᠎ᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠠᠪᠬᠤ ᠤᠤ?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ 《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ 《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠦᠵᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠣᠢᠷᠠᠯᠴᠠᠭ᠎ᠠ ᠬᠡᠰᠡᠭ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠡᠨᠡ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠡᠬᠢᠯᠡᠬᠦ ᠪᠠ ᠬᠦᠷᠬᠦ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ {count} ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+msgstr[1] "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠪᠦᠬᠦ {count} ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠄ {server}"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ ᠳᠠᠷᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠬᠠᠢᠯᠲᠠ᠎ᠶᠢ ᠴᠤ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ 《ᠡᠨᠳᠡ ᠶᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ?》᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠪᠡᠯ ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠪᠠᠰᠠ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠰᠡᠯᠲᠡ ᠪᠦᠷᠢ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠬᠡᠯᠡ᠂ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠬᠡᠰᠡᠭ (ᠪᠦᠬᠦ ᠭᠷᠠᠳᠤᠰ᠎ᠢᠶᠠᠷ)᠂ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ IP ᠬᠠᠶᠢᠭ ᠪᠠᠭᠲᠠᠨ᠎ᠠ᠃ ᠪᠢᠴᠢᠵᠦ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠪᠡᠯ ᠳᠠᠷᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ᠎ᠦᠨ ᠭᠠᠵᠠᠷ᠎ᠢ ᠴᠤ ᠡᠨᠡ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ᠃ ᠬᠦᠰᠡᠯᠲᠡ ᠪᠦᠷᠢ᠎ᠳᠦ ᠲᠠ ᠶᠠᠭᠤ᠎ᠪᠠᠷ ᠶᠠᠪᠤᠬᠤ᠂ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ IP ᠬᠠᠶᠢᠭ ᠪᠠᠭᠲᠠᠨ᠎ᠠ᠃ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr "ᠬᠠᠢᠬᠤ"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ ᠠᠪᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ᠎ᠳᠤ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "ᠣᠢᠷ᠎ᠠ᠎ᠶᠢᠨ ᠭᠠᠵᠠᠷ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "ᠺᠣᠣᠷᠳ᠋ᠢᠨᠠᠲ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "ᠪᠦᠬᠦ ᠳᠡᠯᠡᠬᠡᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠬᠠᠵᠠᠢᠯᠭᠠᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "ᠪᠠᠭ᠎ᠠ ᠬᠠᠵᠠᠢᠯᠭᠠᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "ᠡᠷᠭᠢᠭᠦᠯᠦᠯᠲᠡ ᠪᠠ ᠬᠠᠵᠠᠢᠯᠲᠠ᠎ᠶᠢ ᠠᠩᠬᠠᠨ᠎ᠤ ᠪᠠᠢᠳᠠᠯ᠎ᠳᠤ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "ᠰᠣᠨᠢᠷᠬᠠᠯᠲᠠᠢ ᠭᠠᠵᠠᠷ"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡᠲᠦ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "ᠪᠠᠷᠢᠯᠭ᠎ᠠ"
+
+#. Names of places on the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ᠎ᠢ ᠰᠣᠯᠢᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠯ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "ᠵᠠᠮᠴᠢᠯᠠᠯ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠠᠯᠬᠤᠮ"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠠᠯᠬᠤᠮ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "ᠣᠳᠣ᠎ᠶᠢᠨ ᠪᠠᠢᠷᠢᠰᠢᠯ"
+
+#. The ordinary look of the map, next to “Quiet”
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Standard"
+msgstr "ᠪᠠᠷᠢᠮᠵᠢᠶ᠎ᠠ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgctxt "map"
+msgid "Quiet"
+msgstr "ᠨᠠᠮᠤᠭᠤᠨ"
+
+#. A style of the map
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "ᠰᠣᠩᠭᠣᠳᠠᠭ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "ᠴᠥᠭᠡᠬᠡᠨ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ"
+
+#. Adds this to the favorites, or removes it
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ"
+
+#. How to get to a place, a route
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "ᠭᠠᠵᠠᠷ ᠪᠤᠶᠤ ᠬᠠᠶᠢᠭ ᠬᠠᠢᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠤᠷᠠᠲᠠᠢ ᠭᠠᠵᠠᠷ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠭᠰᠠᠨ ᠭᠠᠵᠠᠷ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr "ᠣᠢᠷ᠎ᠠ᠎ᠶᠢᠨ"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠠᠯ᠎ᠠᠴᠠ ᠬᠠᠰᠤᠬᠤ"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "From"
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ ᠭᠠᠵᠠᠷ"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "To"
+msgstr "ᠬᠦᠷᠬᠦ ᠭᠠᠵᠠᠷ"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠯ"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "{roads} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠢᠶᠠᠷ"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ᠄ OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠪᠤᠷᠤᠭᠤ᠎ᠶᠢ ᠮᠡᠳᠡᠭᠦᠯᠬᠦ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "ᠣᠳᠣ"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "{distance} ᠶᠠᠪᠤᠭᠠᠳ"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "{distance} ᠶᠠᠪᠤᠭᠰᠠᠨ᠎ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ᠄ {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "ᠠᠯᠬᠤᠮ {number} / {count, number}"
+
+#: apps/maps/src/draw.rs
+msgctxt "directions"
+msgid "Next"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "ᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠵᠠᠮ᠎ᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "ᠵᠠᠮᠴᠢᠯᠠᠯ᠎ᠢ ᠳᠠᠭᠤᠰᠬᠠᠬᠤ"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "ᠵᠦᠭ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "ᠡᠨᠳᠡ ᠶᠠᠭᠤ ᠪᠠᠢᠨ᠎ᠠ?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "ᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠶᠠᠪᠤᠬᠤ ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "ᠡᠨᠳᠡ ᠵᠣᠭᠰᠣᠭᠠᠯ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "ᠡᠨᠳᠡ ᠬᠦᠷᠬᠦ ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠣᠯᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃ 《ᠳᠠᠷᠠᠭᠠᠬᠢ》 ᠪᠠ 《ᠪᠤᠴᠠᠬᠤ》 ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢᠶᠠᠷ ᠠᠯᠬᠤᠮ᠎ᠢ ᠳᠠᠷᠠᠭᠠᠯᠠᠨ ᠦᠵᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ ᠵᠥᠪᠬᠡᠨ ᠣᠢᠷᠠᠯᠴᠠᠭ᠎ᠠ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "ᠲᠠ ᠶᠠᠪᠤᠬᠤ ᠵᠠᠮ᠎ᠠᠴᠠ ᠭᠠᠷᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ ᠢᠯᠡᠭᠡᠪᠡ"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠭᠠᠵᠠᠷ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ft"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} mi"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ᠴᠠᠭ"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ᠴᠠᠭ {minutes} ᠮᠢᠨᠦ᠋ᠲ"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠵᠠᠪᠰᠠᠷ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "ᠡᠨᠡ ᠰᠢᠰᠲ᠋ᠧᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠣᠯᠵᠤ ᠮᠡᠳᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠣᠯᠬᠤ᠎ᠳᠤ GeoClue ᠬᠡᠷᠡᠭᠲᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠡᠭᠦᠨ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠤᠶᠤ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "ᠪᠠᠷᠢᠮᠵᠢᠶ᠎ᠠ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠣᠯᠬᠣᠷ ᠰᠣᠩᠭᠣᠳᠠᠭ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠡᠷᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "ᠬᠠᠪᠲᠠᠭᠠᠢ᠎ᠶᠢᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ᠎ᠶᠢ ᠢᠯᠡᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "ᠺᠢᠯᠣᠮᠧᠲ᠋ᠷ"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "ᠮᠢᠯ"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠢᠭᠵᠢᠭᠦᠯᠬᠦ"
+
+#. What the mouse wheel does: “Move the map” or “Zoom”
+#: apps/maps/src/settings.rs
+msgctxt "button"
+msgid "Zoom"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠬᠦ᠂ ᠪᠠᠭᠠᠰᠬᠠᠬᠤ"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠶᠠᠩᠵᠤ"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can see them."
+msgstr "OpenFreeMap ᠲᠠᠨ᠎ᠤ ᠶᠠᠮᠠᠷ ᠭᠠᠵᠠᠷ ᠦᠵᠡᠭᠰᠡᠨ᠎ᠢ ᠮᠡᠳᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ 《ᠰᠣᠩᠭᠣᠳᠠᠭ》᠎ᠢ ᠰᠣᠩᠭᠣᠪᠠᠯ OpenStreetMap Foundation ᠮᠡᠳᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "ᠭᠦᠨ ᠥᠩᠭᠡᠲᠦ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "ᠰᠣᠨᠢᠷᠬᠠᠯᠲᠠᠢ ᠭᠠᠵᠠᠷ"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "《ᠴᠥᠭᠡᠬᠡᠨ》 ᠨᠢ ᠥᠷᠲᠡᠭᠡ᠂ ᠡᠮᠨᠡᠯᠭᠡ ᠪᠠ ᠦᠵᠡᠮᠵᠢ᠎ᠶᠢᠨ ᠭᠠᠵᠠᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "ᠶᠡᠬᠡᠰᠬᠡᠭᠰᠡᠨ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "ᠵᠠᠢ ᠬᠡᠮᠵᠢᠶ᠎ᠡ"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ ᠬᠦᠷᠳᠦ"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Ctrl ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠵᠤ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠪᠡᠯ ᠦᠷᠭᠦᠯᠵᠢᠳᠡ ᠶᠡᠬᠡᠰᠬᠡᠬᠦ ᠪᠤᠶᠤ ᠪᠠᠭᠠᠰᠬᠠᠨ᠎ᠠ"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "ᠨᠠᠮᠬᠠᠳᠬᠠᠯ᠎ᠤᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "ᠤᠷᠢᠳᠠ ᠦᠵᠡᠭᠰᠡᠨ ᠭᠠᠵᠠᠷ ᠢᠯᠡᠭᠦᠦ ᠬᠤᠷᠳᠤᠨ ᠠᠴᠢᠶᠠᠯᠠᠭᠳᠠᠨ᠎ᠠ"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠢᠬᠤ"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠬᠠᠢᠭᠰᠠᠨ ᠦᠭᠡ᠎ᠶᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "ᠶᠠᠭ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "ᠨᠢᠰᠬᠦ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠤ ᠪᠠᠭᠤᠳᠠᠯ"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "ᠨᠢᠰᠬᠦ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠤ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#. A railway or bus station on the map
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "ᠥᠷᠲᠡᠭᠡ"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠲᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "ᠭᠠᠲᠤᠯᠭ᠎ᠠ ᠣᠩᠭᠣᠴᠠ"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "ᠡᠮᠨᠡᠯᠭᠡ"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "ᠮᠦᠽᠧᠢ"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "ᠴᠠᠢᠵᠠ"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "ᠬᠥᠰᠢᠶ᠎ᠡ"
+
+#. A sight for tourists, on a map
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "ᠦᠵᠡᠮᠵᠢ᠎ᠶᠢᠨ ᠭᠠᠵᠠᠷ"
+
+#. A place on the map with a nice view
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "ᠦᠵᠡᠮᠵᠢ᠎ᠶᠢᠨ ᠴᠡᠭ"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠲᠠᠮᠢᠷ᠎ᠤᠨ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "ᠵᠦᠵᠦᠭᠡ᠎ᠶᠢᠨ ᠲᠠᠩᠬᠢᠮ"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "ᠠᠭᠤᠯᠠ"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠲᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠵᠣᠭᠰᠣᠭᠠᠯ"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "ᠲᠷᠠᠮᠸᠠᠢ᠎ᠶᠢᠨ ᠵᠣᠭᠰᠣᠭᠠᠯ"
+
+#: apps/maps/src/style.rs
+msgctxt "map"
+msgid "Library"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠰᠠᠩ"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "ᠵᠠᠰᠠᠭ᠎ᠤᠨ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠪᠠᠷᠢᠯᠭ᠎ᠠ"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "ᠰᠢᠲᠦᠯᠭᠡ᠎ᠶᠢᠨ ᠭᠠᠵᠠᠷ"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "ᠰᠤᠷᠭᠠᠭᠤᠯᠢ"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "ᠴᠠᠭᠳᠠᠭ᠎ᠠ"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠠᠩᠭᠢ"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "ᠡᠮ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "ᠡᠮᠴᠢ"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "ᠺᠢᠨᠣᠨ᠎ᠤ ᠲᠠᠩᠬᠢᠮ"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "ᠤᠷᠠᠯᠢᠭ᠎ᠤᠨ ᠦᠵᠡᠰᠬᠦᠯᠡᠩ"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "ᠵᠣᠴᠢᠳ᠎ᠤᠨ ᠪᠠᠭᠤᠳᠠᠯ"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "ᠬᠣᠭᠣᠯᠠᠨ᠎ᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "ᠺᠣᠹᠧ᠎ᠶᠢᠨ ᠭᠠᠵᠠᠷ"
+
+#. A place where people drink, on a map
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "ᠠᠷᠢᠬᠢᠨ᠎ᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "ᠬᠦᠨᠡᠰᠦᠨ᠎ᠦ ᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#. A kind of place on the map
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "ᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠲᠣᠪᠴᠢᠶ᠎ᠠ"
+
+#. A bank for money, on a map
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "ᠪᠠᠩᠺ"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "ᠲᠣᠰᠤ ᠨᠡᠮᠡᠬᠦ ᠥᠷᠲᠡᠭᠡ"
+
+#. A kind of place on the map: where cars can park
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "ᠲᠡᠷᠭᠡ ᠵᠣᠭᠰᠣᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "ᠪᠡᠶ᠎ᠡ᠎ᠶᠢᠨ ᠲᠠᠮᠢᠷ"
+
+#. A swimming pool on the map
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "ᠤᠰᠤ ᠰᠡᠯᠡᠬᠦ ᠴᠥᠭᠥᠷᠦᠮ"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#. The verb: go by car
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "ᠲᠡᠷᠭᠡ᠎ᠪᠡᠷ ᠶᠠᠪᠤᠬᠤ"
+
+#. The verb: go by bicycle
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "ᠳᠤᠭᠤᠢ ᠲᠡᠷᠭᠡ᠎ᠪᠡᠷ ᠶᠠᠪᠤᠬᠤ"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "ᠶᠠᠪᠠᠭᠠᠨ ᠶᠠᠪᠤᠬᠤ"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction} (ᠴᠢᠭᠯᠡᠯ᠄ {places})"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "ᠬᠦᠷᠬᠦ ᠵᠣᠭᠰᠣᠭᠠᠯ᠄ {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "ᠬᠦᠷᠬᠦ ᠭᠠᠵᠠᠷ᠎ᠲᠤ᠎ᠪᠠᠨ ᠬᠦᠷᠦᠨ᠎ᠡ"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "ᠬᠦᠷᠬᠦ ᠭᠠᠵᠠᠷ᠎ᠲᠤ᠎ᠪᠠᠨ ᠬᠦᠷᠦᠨ᠎ᠡ᠃ ᠵᠡᠭᠦᠨ ᠲᠠᠯ᠎ᠠ᠎ᠳᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "ᠬᠦᠷᠬᠦ ᠭᠠᠵᠠᠷ᠎ᠲᠤ᠎ᠪᠠᠨ ᠬᠦᠷᠦᠨ᠎ᠡ᠃ ᠪᠠᠷᠠᠭᠤᠨ ᠲᠠᠯ᠎ᠠ᠎ᠳᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "ᠭᠠᠲᠤᠯᠭ᠎ᠠ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠳᠤ ᠰᠠᠭᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "《{road}》 ᠭᠡᠬᠦ ᠭᠠᠲᠤᠯᠭ᠎ᠠ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠳᠤ ᠰᠠᠭᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "ᠭᠠᠲᠤᠯᠭ᠎ᠠ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠠᠴᠠ ᠪᠠᠭᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "ᠭᠠᠲᠤᠯᠭ᠎ᠠ ᠣᠩᠭᠣᠴᠠᠨ᠎ᠠᠴᠠ ᠪᠠᠭᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "ᠳᠤᠭᠤᠢ ᠲᠡᠷᠭᠡ᠎ᠪᠡᠨ ᠬᠥᠲᠥᠯᠵᠦ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "ᠳᠤᠭᠤᠢ ᠲᠡᠷᠭᠡ᠎ᠪᠡᠨ ᠬᠥᠲᠥᠯᠵᠦ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠢᠶᠠᠷ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "ᠪᠤᠴᠠᠵᠤ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "ᠪᠤᠴᠠᠵᠤ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "ᠰᠢᠭᠤᠳ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "{road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠢᠶᠠᠷ ᠰᠢᠭᠤᠳ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "ᠵᠡᠭᠦᠨᠰᠢ ᠪᠠᠭ᠎ᠠ ᠵᠡᠷᠭᠡ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "ᠵᠡᠭᠦᠨᠰᠢ ᠪᠠᠭ᠎ᠠ ᠵᠡᠷᠭᠡ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠪᠠᠭ᠎ᠠ ᠵᠡᠷᠭᠡ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠪᠠᠭ᠎ᠠ ᠵᠡᠷᠭᠡ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "ᠵᠡᠭᠦᠨᠰᠢ ᠣᠭᠴᠣᠮ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "ᠵᠡᠭᠦᠨᠰᠢ ᠣᠭᠴᠣᠮ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠣᠭᠴᠣᠮ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠣᠭᠴᠣᠮ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "ᠵᠡᠭᠦᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "ᠵᠡᠭᠦᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "{road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠠᠴᠠ ᠡᠬᠢᠯᠡᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "{name} ᠭᠡᠬᠦ ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ {exit} ᠳᠤᠭᠠᠷ ᠭᠠᠷᠤᠯᠲᠠ᠎ᠪᠠᠷ ᠭᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ {exit} ᠳᠤᠭᠠᠷ ᠭᠠᠷᠤᠯᠲᠠ᠎ᠪᠠᠷ ᠭᠠᠷᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "{name} ᠭᠡᠬᠦ ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ {exit} ᠳᠤᠭᠠᠷ ᠭᠠᠷᠤᠯᠲᠠ᠎ᠪᠠᠷ ᠭᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "{name} ᠭᠡᠬᠦ ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ {exit} ᠳᠤᠭᠠᠷ ᠭᠠᠷᠤᠯᠲᠠ᠎ᠪᠠᠷ ᠭᠠᠷᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ᠎ᠠᠴᠠ ᠭᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ᠎ᠠᠴᠠ ᠭᠠᠷᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠡᠭᠦᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠡᠭᠦᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠤᠴᠠᠵᠤ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠪᠤᠴᠠᠵᠤ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠭᠤᠳ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "ᠲᠣᠭᠣᠷᠢᠭ ᠵᠠᠮ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠢᠭᠤᠳ ᠶᠠᠪᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgctxt "road"
+msgid "Merge"
+msgstr "ᠲᠡᠷᠭᠡ᠎ᠶᠢᠨ ᠤᠷᠤᠰᠬᠠᠯ᠎ᠳᠤ ᠨᠡᠢᠯᠡᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "{road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠤᠨ ᠤᠷᠤᠰᠬᠠᠯ᠎ᠳᠤ ᠨᠡᠢᠯᠡᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠴᠢ ᠵᠠᠮ᠎ᠢᠶᠠᠷ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠴᠢ ᠵᠠᠮ᠎ᠢᠶᠠᠷ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "ᠭᠠᠷᠤᠯᠲᠠ᠎ᠪᠠᠷ ᠭᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "ᠭᠠᠷᠤᠯᠲᠠ᠎ᠪᠠᠷ ᠭᠠᠷᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "{number} ᠳᠤᠭᠠᠷ ᠭᠠᠷᠤᠯᠲᠠ᠎ᠪᠠᠷ ᠭᠠᠷᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "{number} ᠳᠤᠭᠠᠷ ᠭᠠᠷᠤᠯᠲᠠ᠎ᠪᠠᠷ ᠭᠠᠷᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "ᠵᠡᠭᠦᠨ ᠲᠠᠯ᠎ᠠ᠎ᠪᠠᠷ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "ᠵᠡᠭᠦᠨ ᠲᠠᠯ᠎ᠠ᠎ᠪᠠᠷ ᠶᠠᠪᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠲᠠᠯ᠎ᠠ᠎ᠪᠠᠷ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "ᠪᠠᠷᠠᠭᠤᠨ ᠲᠠᠯ᠎ᠠ᠎ᠪᠠᠷ ᠶᠠᠪᠤᠭᠠᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "{road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠢᠶᠠᠷ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ ᠶᠠᠪᠤᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠲᠡᠭᠦᠰᠬᠡᠯ᠎ᠳᠦ ᠵᠡᠭᠦᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠲᠡᠭᠦᠰᠬᠡᠯ᠎ᠳᠦ ᠵᠡᠭᠦᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠲᠡᠭᠦᠰᠬᠡᠯ᠎ᠳᠦ ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠷᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "ᠵᠠᠮ᠎ᠤᠨ ᠲᠡᠭᠦᠰᠬᠡᠯ᠎ᠳᠦ ᠪᠠᠷᠠᠭᠤᠨᠰᠢ ᠡᠷᠭᠢᠭᠡᠳ {road} ᠭᠡᠬᠦ ᠵᠠᠮ᠎ᠳᠤ ᠣᠷᠣᠭᠠᠷᠠᠢ"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "ᠶᠠᠪᠤᠬᠤ ᠵᠠᠮ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "ᠶᠠᠪᠤᠬᠤ ᠵᠠᠮ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ᠎ᠲᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠨᠢᠭᠡᠨᠲᠡ ᠡᠨᠡ ᠬᠠᠶᠢᠭ᠎ᠲᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠶᠠᠭᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠦᠷ ᠬᠦᠯᠢᠶᠡᠭᠡᠳ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ ᠪᠤᠷᠤᠭᠤ ᠮᠡᠳᠡᠭᠦᠯᠪᠡ ({status})"

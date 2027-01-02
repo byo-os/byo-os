@@ -23,10 +23,11 @@ First take in `fonts` and `images`, then `windows`, `changed` and `removed`, the
   nothing is laid out. If someone wants to close it, send `Input::Close`, and leave it open: it is in `closed` when it is time.
 - Files and links that people open with the app while it runs, such as in a file manager, are `Input::Open`, and what they share with it is `Input::Share`. The app gets `!open` or `!share`, as soon as it has an `app` object. What it is started with can be arguments instead.
 - `Input::Place` is for what the platform puts somewhere itself, such as into a toolbar of its own. What is in it is still laid out by the engine.
-- `Input::Room` is for what the platform has before something, such as a title of its own at the start of a toolbar. The rest stays as the engine has it, so it also
+- `Input::Room` is for what the platform has before something, such as a title of its own at the start of a toolbar, which is the right with `rtl`. The rest stays as the engine has it, so it also
   follows if something covers the top of the window later.
 - What the platform does with a window is `Input::State`, and what it draws on top of it (buttons with `decorations=overlay`, the status bar of a phone, a keyboard) is `Input::Covered`.
 - With **`is_dark`**, widgets and title bars have to be dark or light like everything else.
+- With **`is_rtl`**, menus, title bars and so on go from right to left from now on, or not any more. It begins with `false`. Single widgets have the flag `rtl`.
 - An **element** has all that it is, not only what has changed. Its `rect` is where it is in its parent, and `children` are from the back to the front. Something can move to another parent. Then the old one is in
   `changed`, too, without it.
 - What is drawn, in this order: `shadows` (not below the box itself), `background`, `gradients`, `image`, `rings`, `border`, its children, and `outlines` on top. With `clips`, children are cut off at the inner edge of the border,

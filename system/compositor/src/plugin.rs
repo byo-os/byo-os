@@ -102,6 +102,7 @@ impl Plugin for ByoPlugin {
         app.add_plugins((
             crate::render::backdrop::GroupPlugin,
             crate::render::rings::RingsPlugin,
+            crate::render::stack::StackPlugin,
             crate::hdr::SurfacePlugin,
             crate::buffer::render::BufferPlugin,
         ));

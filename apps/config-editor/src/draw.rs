@@ -149,8 +149,12 @@ pub fn window(page: &mut Page) {
                 split::phone_bar(page, "w", tr_now!(NAME));
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 page.put_with("view", "tree-box", &with_menu, |page| {
-                    let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
-                    page.put("source-list", "tree", &list);
+                    let class = val("class", "w-full flex-1 min-h-0");
+                    page.put(
+                        "source-list",
+                        "tree",
+                        &[val("count", "0"), flag("tree"), class],
+                    );
                 });
             };
             split::split_at(page, APP, 260, Route::At("/"), side, |page| {

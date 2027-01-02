@@ -44,7 +44,7 @@ const fn domain(
 static DOMAINS: [Domain; 67] = [
     domain("agents", "thoughts notify", "", "agent folder"),
     domain("appearance",
-        "color-scheme accent app-accents icon-colors contrast reduced-motion icon-theme app-icon-shape app-icon-background \
+        "color-scheme accent app-accents icon-colors contrast reduced-motion differentiate-without-color icon-theme app-icon-shape app-icon-background \
          app-icon-shading symbol-theme pointer-color pointer-shake pointer-theme theme theme-accent colors-redmond-classic \
          colors-cupertino-classic colors-redmond-vintage colors-cupertino-vintage colors-mountain-view-classic \
          colors-mountain-view-studio colors-workstation-classic colors-redwood-classic colors-menlo-classic colors-ceramic \
@@ -52,7 +52,7 @@ static DOMAINS: [Domain; 67] = [
          launcher-look scroll-bar-side window-frame-bottom dock-side window-title search-sign panel-logo window-signs \
          window-frame-corners sheet-look button-order dialog-buttons window-animation window-drag window-zoom titlebar-height window-button-width window-button-gap \
          window-close-width window-button-height window-frame-width window-frame-top window-box-width scroll-bars overscroll \
-         scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look",
+         scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look dial-look",
         "text-scale text-smoothing pointer-size", "device"),
     domain("audio-recorder", "quality", "", "input folder"),
     // Turned off on one device, it must not end the backups of the others.
@@ -76,7 +76,7 @@ static DOMAINS: [Domain; 67] = [
     domain("controllers", "labels swap-confirm speed changes", "", "show place size opacity rest navigate rumble others"),
     domain("dock", "",
         "style position autohide minimize-into-app background previews taskbar-pinned taskbar-group apps", ""),
-    domain("editor", "wrap font-family open-in-tabs", "font-size", "recent"),
+    domain("editor", "wrap writing font-family open-in-tabs", "font-size", "recent"),
     domain("files", "view sort descending columns info open-archives stacks", "icon-size", "widths start-folder"),
     domain("font-book", "view list-sample grid-sample grid-size", "", ""),
     domain("global", "", "", ""),
@@ -101,8 +101,8 @@ static DOMAINS: [Domain; 67] = [
     domain("passwords", "", "", "lock-after length symbols readable"),
     domain("photos", "order slideshow import-folders", "", "folders"),
     domain("player", "play-next fit-window", "", ""),
-    domain("reader", "font spacing theme justify refresh mark-scrolled images layout", "font-size", "closed folder"),
-    domain("region", "locale language clock date short-date first-day numbers digits currency temperature units", "", ""),
+    domain("reader", "font spacing theme justify refresh mark-scrolled images layout writing", "font-size", "closed folder"),
+    domain("region", "locale language clock date short-date first-day numbers digits currency temperature units vertical", "", ""),
     domain("reminders", "start sort completed remind-at", "", "list"),
     domain("remote-desktop", "", "", "clipboard screens share"),
     domain("screensaver", "saver text", "after display-off sleep-power sleep-battery", "folder"),

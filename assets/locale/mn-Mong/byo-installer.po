@@ -1,0 +1,500 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr "ᠭᠠᠳᠠᠭᠠᠳᠤ ᠳ᠋ᠢᠰᠺ"
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr "ᠬᠡᠲᠦᠷᠬᠡᠢ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠪᠡᠯᠡᠳᠬᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠬᠦ ᠪᠣᠯᠤᠮᠵᠢ᠎ᠲᠠᠢ ᠪᠣᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠯᠠᠲᠢᠨ ᠪᠠᠭ᠎ᠠ ᠦᠰᠦᠭ᠂ ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ᠂ - ᠪᠣᠯᠣᠨ _᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃ ᠦᠰᠦᠭ᠎ᠢᠶᠡᠷ ᠡᠬᠢᠯᠡᠭᠡᠷᠡᠢ"
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠤᠷᠲᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr "ᠡᠨᠡ ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠰᠢᠰᠲ᠋ᠧᠮ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠨᠡᠷ᠎ᠡ᠎ᠳᠦ ᠵᠥᠪᠬᠡᠨ ᠯᠠᠲᠢᠨ ᠦᠰᠦᠭ᠂ ᠲᠣᠭᠠᠨ ᠲᠡᠮᠳᠡᠭ ᠪᠣᠯᠣᠨ - ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr "ᠨᠡᠷ᠎ᠡ᠎ᠳᠦ 《:》᠂ 《,》 ᠪᠤᠶᠤ 《=》 ᠪᠠᠢᠵᠤ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ"
+
+#: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠰᠢᠨ᠎ᠡ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠨᠢᠭᠡᠨᠲᠡ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {why}"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ ᠲᠠ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ᠎ᠠᠴᠠ ᠬᠣᠢᠰᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠳᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠲᠡᠭᠦᠨ᠎ᠳᠦ ᠶᠠᠭᠤ ᠴᠤ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "ᠦᠭᠡᠢ"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr ""
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "ᠡᠨᠡ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠲᠠ 《ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ》᠎ᠳᠤ ᠬᠡᠵᠢᠶ᠎ᠡ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr "{system} ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr "{system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠳᠦ ᠲᠠᠪᠲᠠᠢ ᠮᠣᠷᠢᠯᠠᠭᠠᠷᠠᠢ"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Time Zone"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠣᠷᠣᠨ"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Account"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr "ᠤᠭᠰᠠᠷᠠᠬᠤ᠎ᠳᠤ ᠪᠡᠯᠡᠨ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr "{system} ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr "{system} ᠤᠭᠰᠠᠷᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr "{system} ᠤᠭᠰᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr "{system} ᠲᠤᠷᠰᠢᠵᠤ ᠦᠵᠡᠬᠦ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠨ ᠲᠤᠷᠰᠢᠬᠤ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr "ᠣᠳᠣ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠡᠭᠦᠰᠭᠡᠭᠴᠢ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠳᠠᠯ᠎ᠲᠠᠢ ᠪᠠᠢᠭᠠᠷᠠᠢ᠃ ᠡᠨᠡ ᠬᠤᠭᠤᠴᠠᠭᠠᠨ᠎ᠳᠤ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃ ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠷᠠᠩᠭᠤᠢ ᠪᠣᠯᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ ᠪᠤᠶᠤ USB ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠢ ᠰᠠᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr "ᠪᠠᠰᠠ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠦᠨ ᠲᠤᠷᠰᠢᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠬᠢᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ ᠪᠣᠯᠣᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠬᠡᠯᠡ᠂ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ᠂ ᠲᠣᠭ᠎ᠠ᠎ᠶᠢ ᠪᠢᠴᠢᠬᠦ ᠬᠡᠯᠪᠡᠷᠢ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr "ᠬᠡᠯᠡ ᠪᠠ ᠭᠠᠵᠠᠷ ᠣᠷᠣᠨ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠡᠪᠯᠡᠭᠰᠡᠨ ᠲᠡᠮᠳᠡᠭ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ ᠬᠠᠢᠬᠤ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠴᠠᠭ᠎ᠤᠨ ᠣᠷᠣᠨ᠎ᠳᠠᠬᠢ ᠬᠣᠲᠠ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr "ᠬᠣᠲᠠ ᠬᠠᠢᠬᠤ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr "ᠣᠳᠣᠬᠢ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠲᠤᠷᠰᠢᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠡᠨᠳᠡ ᠪᠢᠴᠢᠭᠡᠷᠡᠢ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr "{name} ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr "{name}᠂ ᠠᠷᠢᠯᠭᠠᠭᠰᠠᠨ"
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr "{name} ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ {size} ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ"
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr "{path} ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr "{path} ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ ᠤᠰᠠᠳᠬᠠᠭᠳᠠᠨ᠎ᠠ᠄ {names}᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr "{path} ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠵᠦᠢᠯ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠄ {names}᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠳ᠋ᠢᠰᠺ ᠦᠭᠡᠢ᠃ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ 26 GB ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠲᠡᠢ᠂ ᠣᠳᠣ ᠬᠡᠷᠡᠭᠯᠡᠭᠳᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠭ᠎ᠠ ᠳ᠋ᠢᠰᠺ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠳ᠋ᠢᠰᠺ ᠴᠥᠷᠬᠡᠯᠡᠭᠡᠡᠳ 《ᠰᠢᠨᠡᠳᠬᠡᠬᠦ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr "{system} ᠤᠭᠰᠠᠷᠠᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠰᠢᠯᠵᠢᠭᠦᠯᠦᠭᠰᠡᠨ ᠴᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠬᠡᠨ ᠴᠤ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠨᠢᠭᠤᠴᠠᠯᠠᠬᠤ"
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠡᠬᠢᠯᠡᠬᠦ ᠪᠦᠷᠢ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠮᠠᠷᠲᠠᠪᠠᠯ ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠳᠠᠪᠲᠠᠨ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "ᠪᠦᠲᠦᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ ᠴᠤ ᠮᠥᠨ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "ᠳᠠᠩᠰᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠡᠢᠮᠦ ᠨᠡᠷ᠎ᠡ᠎ᠪᠡᠷ ᠬᠠᠷᠠᠭᠳᠠᠨ᠎ᠠ"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠡᠬᠢᠯᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠠᠰᠠᠭᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr "ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠶᠠᠭᠤ᠎ᠶᠢ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠳᠤ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠂ ᠥᠩᠭᠡ᠂ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠪᠠ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠴᠣᠩᠬᠣ Dock ᠪᠤᠶᠤ ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠣᠷᠣᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "ᠡᠳᠦᠷ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠬᠠᠮᠲᠤ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠭᠤᠯᠵᠤ᠂ ᠨᠥᠭᠥᠭᠡ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠢ ᠨᠠᠭᠠᠬᠤ᠂ ᠹᠠᠢᠯ ᠢᠯᠡᠭᠡᠬᠦ᠂ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠭᠡᠷ ᠪᠦᠯᠢ ᠪᠠ ᠨᠠᠢᠵᠠ᠎ᠲᠠᠢ᠎ᠪᠠᠨ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ᠃"
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "ᠲᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠳᠦ ᠶᠠᠭᠤ ᠴᠤ ᠢᠯᠡᠭᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠠᠨ᠎ᠤ ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ᠂ ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ ᠪᠤᠶᠤ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠠᠰᠠᠭᠤᠨ᠎ᠠ᠃"
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "ᠹᠠᠢᠯ᠎ᠢᠶᠠᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "《ᠨᠥᠭᠡᠴᠡᠯᠡᠯ》 ᠨᠢ ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠎ᠢ ᠳ᠋ᠢᠰᠺ᠂ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠪᠤᠶᠤ ᠥᠭᠡᠷ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠳᠦ ᠬᠠᠭᠤᠯᠵᠤ᠂ ᠡᠮᠦᠨ᠎ᠡ ᠨᠢ ᠶᠠᠮᠠᠷ ᠪᠠᠢᠭᠰᠠᠨ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃"
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ᠎ᠢ ᠮᠡᠳᠡᠬᠦ"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠦᠷᠢ᠎ᠶᠢᠨ 《ᠲᠤᠰᠠᠯᠠᠮᠵᠢ》 ᠨᠢ ᠲᠡᠭᠦᠨ᠎ᠢ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ᠎ᠶᠢ ᠲᠠᠢᠯᠪᠤᠷᠢᠯᠠᠨ᠎ᠠ᠃ 《ᠲᠤᠰᠠᠯᠠᠮᠵᠢ》᠎ᠳᠤ ᠪᠦᠬᠦ ᠵᠠᠷᠯᠢᠭ᠎ᠤᠨ ᠭᠠᠷ ᠳᠡᠪᠲᠡᠷ᠎ᠦᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠴᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "ᠡᠬᠢᠯᠡᠭᠡᠳ ᠲᠤᠷᠰᠢᠵᠤ ᠦᠵᠡᠬᠦ"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "ᠪᠦᠬᠦ ᠵᠦᠢᠯ ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ ᠪᠤᠶᠤ USB ᠳ᠋ᠢᠰᠺ᠎ᠡᠴᠡ ᠠᠵᠢᠯᠯᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠤ ᠬᠢᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠠᠯᠠᠭ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "{system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "ᠪᠦᠬᠦᠯᠢ ᠳ᠋ᠢᠰᠺ᠎ᠢ᠂ ᠡᠰᠡᠪᠡᠯ ᠥᠭᠡᠷ᠎ᠡ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠬᠠᠵᠠᠭᠤᠳᠠᠬᠢ ᠰᠤᠯᠠ ᠵᠠᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃ ᠲᠠ ᠡᠴᠦᠰ᠎ᠲᠦ ᠨᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ᠎ᠶᠢᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠭᠤ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "ᠡᠨᠡ ᠬᠣᠭᠣᠷᠣᠨᠳᠣ ᠠᠵᠢᠯ᠎ᠢᠶᠠᠨ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠬᠦ"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr ""
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "ᠠᠯᠬᠤᠮ {step, number} / {count, number}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr "ᠤᠭᠰᠠᠷᠠᠭᠤᠷ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠄ {reason}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr "ᠤᠭᠰᠠᠷᠠᠯᠲᠠ ᠭᠡᠨᠡᠳᠲᠡ ᠵᠣᠭᠰᠣᠪᠠ᠃"
+
+#: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "ᠲᠠᠪᠲᠠᠢ ᠮᠣᠷᠢᠯᠠᠭᠠᠷᠠᠢ"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠲᠠᠭᠠᠷᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "ᠤᠭᠰᠠᠷᠠᠯᠲᠠ"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠪᠠᠭᠠᠵᠢ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠡᠨᠡ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢᠶᠠᠷ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠨ᠎ᠡ᠃ ᠡᠬᠢᠯᠡᠭᠡᠳ ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠳᠡᠬᠢ ᠠᠵᠢᠯ᠎ᠢᠶᠠᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠤᠭᠰᠠᠷᠠᠭᠤᠷ ᠡᠨᠳᠡ᠎ᠡᠴᠡ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠨ᠎ᠡ᠃"
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr "ᠡᠨᠡ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠤᠨ ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠦᠦ?"
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ᠎ᠢ ᠠᠷᠢᠯᠭᠠᠭᠠᠳ {system} ᠤᠭᠰᠠᠷᠠᠬᠤ ᠤᠤ?"
+
+#: apps/installer/src/window.rs
+msgid "You can’t undo this action."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr "ᠠᠷᠢᠯᠭᠠᠭᠠᠳ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ {system} ᠤᠭᠰᠠᠷᠠᠬᠤ ᠤᠤ?"
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr "ᠦᠯᠡᠳᠡᠭᠰᠡᠨ ᠣᠷᠣᠨ ᠵᠠᠢ᠎ᠳᠤ ᠰᠢᠨ᠎ᠡ ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ ᠪᠠᠢᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠤᠰᠤᠳ ᠵᠦᠢᠯ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "ᠴᠠᠭ᠎ᠤᠨ ᠣᠷᠣᠨ"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "ᠨᠢᠭᠤᠴᠠᠯᠠᠯ"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "ᠳᠠᠩᠰᠠ"
+
+#: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠭᠡᠷᠡᠯ ᠳ᠋ᠢᠰᠺ ᠪᠤᠶᠤ USB ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠡᠴᠡ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "ᠲᠠ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠶᠠᠭᠤ᠎ᠶᠢ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ ᠦᠭᠡᠢ᠎ᠪᠡᠷ {system} ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠲᠤᠷᠰᠢᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠂ ᠡᠰᠡᠪᠡᠯ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷ᠎ᠡ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠪᠣᠯᠤᠨ᠎ᠠ᠃ ᠲᠤᠷᠰᠢᠵᠤ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠬᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#~ msgid "Security"
+#~ msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ"
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "ᠡᠨᠡ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠹᠠᠢᠯ ᠪᠣᠯᠣᠨ ᠰᠢᠰᠲ᠋ᠧᠮ ᠤᠰᠠᠳᠬᠠᠭᠳᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"

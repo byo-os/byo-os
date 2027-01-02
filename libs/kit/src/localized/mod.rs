@@ -17,6 +17,7 @@
 mod cldr;
 pub mod dates;
 pub mod message;
+mod mongolian;
 pub mod names;
 pub mod numbers;
 pub mod plural;
@@ -31,7 +32,7 @@ use std::sync::{Arc, LazyLock, RwLock};
 
 use crate::alphabet::Alphabet;
 use crate::formats;
-use crate::language::{is_rtl, main_part};
+use crate::language::{is_rtl, main_part, with_instead};
 use message::{Filling, fill};
 use numbers::Numbers;
 use po::Po;
@@ -45,11 +46,20 @@ pub const COMMON: &str = "common";
 const LARGEST: u64 = 16 << 20;
 
 /// What there is for one language. The files are only read when something in them is needed.
+#[derive(PartialEq)]
 struct Language {
     /// As people want it, such as `pt-BR`
     code: String,
     /// The folder with the files, unless it is the language of the source
     folder: Option<PathBuf>,
+    /// Where texts that it doesn't have come from, in this order, before those in the source
+    others: Vec<(String, PathBuf)>,
+}
+
+/// A translation, and the language that it is in
+struct Found<'a> {
+    text: &'static str,
+    code: &'a str,
 }
 
 /// All files that were read, which are never forgotten, so that texts can be used like those in the source. There are only as many
@@ -124,6 +134,12 @@ pub fn closest<'a>(wanted: &str, all: impl Iterator<Item = &'a str> + Clone) -> 
     if let Some(found) = find(wanted) {
         return Some(found);
     }
+    // Who reads one of both doesn't read the other. Nobody has these scripts mixed by accident.
+    let is_down = crate::language::is_vertical(wanted);
+    let all = all
+        .clone()
+        .filter(move |l| crate::language::is_vertical(l) == is_down);
+    let find = |code: &str| all.clone().find(|l| l.eq_ignore_ascii_case(code));
     let main = main_part(wanted);
     let has = |parts: &[&str]| {
         let mut all = wanted.split('-').skip(1);
@@ -180,20 +196,28 @@ impl Language {
         Self {
             code: code.to_owned(),
             folder: None,
+            others: Vec::new(),
         }
     }
 
-    /// The first of these that there is something for
+    /// The first of these that there is something for. What it doesn't have comes from the next ones, until one is the language
+    /// of the source.
     fn choose(wanted: &[String], folder: &Path) -> Self {
         let all = in_folder(folder);
-        for code in wanted {
+        let wanted = with_instead(wanted.to_vec(), "");
+        for (i, code) in wanted.iter().enumerate() {
             if [ACCENTS, MIRRORED].contains(&&**code) {
                 return Self::source(code);
             }
-            if let Some(found) = closest(code, all.iter().map(String::as_str)) {
+            let find = |code: &str| closest(code, all.iter().map(String::as_str));
+            if let Some(found) = find(code) {
+                let next = wanted[i + 1..].iter();
+                let next = next.take_while(|l| main_part(l) != "en");
+                let others = next.filter_map(|l| Some((l.clone(), folder.join(find(l)?))));
                 return Self {
                     code: code.clone(),
                     folder: Some(folder.join(found)),
+                    others: others.collect(),
                 };
             }
             if main_part(code) == "en" {
@@ -209,13 +233,17 @@ impl Language {
         context: Option<&str>,
         id: &str,
         count: Option<f64>,
-    ) -> Option<&'static str> {
-        let folder = self.folder.as_ref()?;
-        let of = |domain: &str| {
-            let po = read_once(folder.join(format!("{domain}.po")))?;
-            po.find(context, id, count)
-        };
-        of(domain).or_else(|| of(COMMON))
+    ) -> Option<Found<'_>> {
+        let own = self.folder.iter().map(|f| (&self.code, f));
+        let mut all = own.chain(self.others.iter().map(|(l, f)| (l, f)));
+        all.find_map(|(code, folder)| {
+            let of = |domain: &str| {
+                let po = read_once(folder.join(format!("{domain}.po")))?;
+                po.find(context, id, count)
+            };
+            let text = of(domain).or_else(|| of(COMMON))?;
+            Some(Found { text, code })
+        })
     }
 }
 
@@ -232,6 +260,15 @@ fn current() -> Arc<Language> {
 /// what they have chosen.
 pub fn code() -> String {
     current().code.clone()
+}
+
+/// The languages to look for something in, such as the name of a country: that of [`code`], and what is instead of it
+fn codes() -> Vec<String> {
+    let current = current();
+    let others = current.others.iter().map(|(code, _)| code.clone());
+    std::iter::once(current.code.clone())
+        .chain(others)
+        .collect()
 }
 
 /// The alphabetical order of the language
@@ -262,7 +299,7 @@ pub fn set(wanted: &[String]) -> bool {
     let Ok(mut current) = CURRENT.write() else {
         return false;
     };
-    if current.code == new.code {
+    if **current == new {
         return false;
     }
     *current = Arc::new(new);
@@ -309,7 +346,7 @@ impl Domain {
         // In quotes, braces are only text.
         let is_plain = |t: &str| !t.contains('{') && !t.contains("''");
         match found {
-            Some(found) if is_plain(found) => found,
+            Some(Found { text, .. }) if is_plain(text) => text,
             None if is_plain(text) && !pseudo::is_one(&language.code) => text,
             _ => keep(self.say(context, text, &[])),
         }
@@ -364,11 +401,12 @@ impl Domain {
             )
         };
         if let Some(found) = found {
-            if let Some(said) = fill(found, &language.code) {
+            let Found { text, code } = found;
+            if let Some(said) = fill(text, code) {
                 return said;
             }
-            let (code, domain) = (&language.code, self.0);
-            tracing::warn!("{domain}: there is a mistake in the translation for {code}: {found}");
+            let domain = self.0;
+            tracing::warn!("{domain}: there is a mistake in the translation for {code}: {text}");
         }
         if let Some(pretended) = pseudo::pretend(&language.code, source)
             && let Some(said) = fill(&pretended, &language.code)
@@ -488,6 +526,14 @@ mod tests {
         assert_eq!(of("en-AU"), Some("en-GB"));
         assert_eq!(of("en-US"), None);
         assert_eq!(of("fr"), None);
+        assert_eq!(closest("mn-Mong", ["mn"].into_iter()), None);
+        assert_eq!(closest("mn", ["mn-Mong"].into_iter()), None);
+        let both = ["mn", "mn-Mong"];
+        assert_eq!(
+            closest("mn-Mong-CN", both.into_iter()),
+            Some("mn-Mong"),
+            "the script counts more than the country"
+        );
         assert_eq!(closest("pt", ["pt-PT"].into_iter()), Some("pt-PT"));
         assert_eq!(
             closest("sr-Latn-RS", ["sr", "sr-Latn"].into_iter()),
@@ -543,6 +589,20 @@ mod tests {
         assert_eq!(tr_now!(tr_later!("noun", "Archive")), "Archiv");
         assert_eq!(tr!("Unknown"), "Unknown");
         assert_eq!(code(), "de-AT");
+
+        // What one doesn't have comes from the next ones, each text by itself.
+        let next = folder.join("ja");
+        std::fs::create_dir(&next).unwrap();
+        let more = "msgid \"Cancel\"\nmsgstr \"キャンセル\"\n\nmsgid \"Save\"\nmsgstr \"保存\"\n";
+        std::fs::write(next.join("common.po"), more).unwrap();
+        let mut said = |wanted: &[&str]| {
+            let wanted: Vec<String> = wanted.iter().map(|l| (*l).to_owned()).collect();
+            HERE.set(Some(Arc::new(Language::choose(&wanted, &folder))));
+            [tr!("Cancel"), tr!("Save")]
+        };
+        assert_eq!(said(&["de", "ja"]), ["Abbrechen", "保存"]);
+        assert_eq!(said(&["ja", "de"]), ["キャンセル", "保存"]);
+        assert_eq!(said(&["de", "en", "ja"]), ["Abbrechen", "Save"]);
         HERE.set(None);
     }
 }

@@ -1646,6 +1646,15 @@ msgstr "Aumenta contrasto"
 msgid "Reduce motion"
 msgstr "Riduci movimento"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "Differenzia senza colore"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "Le spie di stato hanno forme diverse."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "Le impostazioni non sono disponibili perché byo-settings non è in esecuzione"
@@ -2777,6 +2786,11 @@ msgstr "meno animazioni accessibilità"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "daltonico daltonismo colore forme spie stato accessibilità"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "background picture image"
 msgstr "sfondo immagine foto"
 
@@ -3577,6 +3591,26 @@ msgstr "12 ore formato orologio 24 ore am pm"
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "regione traduzione tradurre"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Testi mancanti"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "lingua traduzione incompleta alternativa"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Layout verticale (beta)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "mongolo colonne direzione"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -5293,6 +5327,14 @@ msgid "Add language"
 msgstr "Aggiungi lingua"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (beta)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Automatico ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Data e ora"
 
@@ -5350,12 +5392,20 @@ msgid "Same as system ({language})"
 msgstr "Come il sistema ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Le modifiche avranno effetto al prossimo accesso"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "La traduzione non è completa e non è stata controllata da chi legge questa lingua. Tutto il resto è in questa lingua"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Per le lingue che si scrivono dall’alto in basso, come il mongolo. Alcune app non sono ancora pronte"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "In base alla lingua"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Le modifiche avranno effetto al prossimo accesso"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5631,6 +5681,10 @@ msgid "Reduced Motion"
 msgstr "Movimento ridotto"
 
 #: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "Differenzia senza colore"
+
+#: apps/preferences/src/undo.rs
 msgid "Pointer Size"
 msgstr "Dimensioni del puntatore"
 
@@ -5810,6 +5864,10 @@ msgstr "Colore del logo"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Orologio"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Layout verticale"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

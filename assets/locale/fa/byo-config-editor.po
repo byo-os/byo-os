@@ -512,6 +512,10 @@ msgid "Reduce animations to a minimum."
 msgstr "کاهش پویانمایی‌ها به حداقل."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "آنچه فقط با رنگ نشان داده می‌شود، مانند چراغ‌های وضعیت، با شکل هم نشان داده شود."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "نمایش همه‌چیز مانند میزکار یا تلفن. با «auto»، به اندازهٔ صفحه بستگی دارد."
 
@@ -770,6 +774,10 @@ msgstr "سبک «بازگشت» و «جلو» در نوارهای ابزار: د
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "جای دکمه‌های افزایش و کاهش. اگر خالی باشد، زمینه تعیین می‌کند."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "درجه‌بندی دور پیچ‌ها: کمان یا خط. اگر خالی باشد، زمینه تعیین می‌کند."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1274,6 +1282,10 @@ msgstr "باز کردن پرونده‌ها در زبانه‌ها به جای �
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "پرونده‌های اخیراً بازشده."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "اینکه متن افقی باشد یا عمودی. «auto» از متن پیروی می‌کند."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1818,6 +1830,10 @@ msgstr "واحد پول پیشنهادی، مانند «EUR». «auto» از م�
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "زبان‌های برنامه‌ها، به ترتیب اولویت، مانند «pt-BR en». اگر خالی باشد، زبان سامانه."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "اینکه برنامه‌ها از بالا به پایین چیده شوند، که آزمایشی است. «auto» از زبان پیروی می‌کند، مانند مغولی."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

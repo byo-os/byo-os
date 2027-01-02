@@ -1642,6 +1642,15 @@ msgstr "대비 증가"
 msgid "Reduce motion"
 msgstr "동작 줄이기"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "색상 없이 구별"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "상태 표시등의 모양이 서로 다릅니다."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "byo-settings가 실행 중이 아니어서 설정을 사용할 수 없습니다"
@@ -2770,6 +2779,11 @@ msgstr "적게 애니메이션 접근성"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "색맹 색약 색상 모양 상태 표시등 손쉬운 사용"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "background picture image"
 msgstr "배경 그림 사진 이미지"
 
@@ -3570,6 +3584,26 @@ msgstr "12시간 시계 형식 오전 오후"
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "로캘 번역"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "번역되지 않은 텍스트"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "언어 번역 미완성 대체"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "세로 레이아웃(베타)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "몽골어 세로쓰기 방향"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -5280,6 +5314,14 @@ msgid "Add language"
 msgstr "언어 추가"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language}(베타)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "자동({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "날짜 및 시간"
 
@@ -5337,12 +5379,20 @@ msgid "Same as system ({language})"
 msgstr "시스템과 동일({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "변경 사항은 다음에 로그인할 때 적용됩니다"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "번역이 완전하지 않으며 이 언어를 읽는 사람이 확인하지 않았습니다. 나머지는 이 언어로 표시됩니다"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "몽골어와 같이 위에서 아래로 쓰는 언어를 위한 레이아웃입니다. 일부 앱은 아직 준비되지 않았습니다"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "언어에 따라"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "변경 사항은 다음에 로그인할 때 적용됩니다"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5618,6 +5668,10 @@ msgid "Reduced Motion"
 msgstr "동작 줄이기"
 
 #: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "색상 없이 구별"
+
+#: apps/preferences/src/undo.rs
 msgid "Pointer Size"
 msgstr "포인터 크기"
 
@@ -5797,6 +5851,10 @@ msgstr "로고 색상"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "시계"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "세로 레이아웃"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

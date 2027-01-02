@@ -161,6 +161,12 @@ impl Host {
         if let Some(is_dark) = frame.is_dark {
             surroundings::set_dark(is_dark);
         }
+        if let Some(is_rtl) = frame.is_rtl {
+            gtk::Widget::set_default_direction(match is_rtl {
+                true => gtk::TextDirection::Rtl,
+                false => gtk::TextDirection::Ltr,
+            });
+        }
         let mut new = Vec::new();
         for state in &frame.windows {
             if !self.windows.contains_key(&state.id) {

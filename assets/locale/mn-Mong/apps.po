@@ -1,0 +1,1321 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The name of an app
+#: apps/about/app.toml
+msgid "About This Computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠲᠤᠬᠠᠢ"
+
+#. What an app is for
+#: apps/about/app.toml
+msgid "Show details about this computer and its version of BYO/OS"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠪᠠ BYO/OS᠎ᠦᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. The name of an app
+#: apps/contacts/app.toml
+msgid "Contacts"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ"
+
+#. What kind of app it is
+#: apps/contacts/app.toml
+msgid "Address Book"
+msgstr "ᠬᠠᠶᠢᠭ᠎ᠤᠨ ᠳᠡᠪᠲᠡᠷ"
+
+#. What an app is for
+#: apps/contacts/app.toml
+msgid "Addresses, phone numbers, and birthdays"
+msgstr "ᠬᠠᠶᠢᠭ᠂ ᠤᠲᠠᠰᠤᠨ᠎ᠤ ᠨᠣᠮᠧᠷ ᠪᠠ ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/contacts/app.toml
+msgid "contact;address;phone;mail;people;vcard;birthday"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠭᠴᠢ;ᠬᠠᠶᠢᠭ;ᠤᠲᠠᠰᠤ;ᠨᠣᠮᠧᠷ;ᠰᠢᠤᠳᠠᠨ;ᠬᠦᠮᠦᠨ;ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ;contact;address;phone;mail;people;vcard;birthday"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/agenda/app.toml
+msgid "Calendar"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ"
+
+#. What an app is for
+#: apps/agenda/app.toml
+msgid "Events, birthdays, and schedules"
+msgstr "ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ᠂ ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ ᠪᠠ ᠴᠠᠭ᠎ᠤᠨ ᠬᠤᠪᠢᠶᠠᠷᠢ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agenda/app.toml
+msgid "calendar;events;birthday;agenda;appointment;event;date;schedule"
+msgstr "ᠴᠠᠭ ᠤᠯᠠᠷᠢᠯ᠎ᠤᠨ ᠪᠢᠴᠢᠭ;ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ;ᠲᠥᠷᠥᠭᠰᠡᠨ ᠡᠳᠦᠷ;ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ;ᠴᠠᠭ᠎ᠤᠨ ᠬᠤᠪᠢᠶᠠᠷᠢ;ᠠᠭᠤᠯᠵᠠᠯᠲᠠ;calendar;events;birthday;agenda;appointment;event;date;schedule"
+
+#. The name of an app
+#: apps/agents/app.toml
+msgid "Agents"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
+
+#. What kind of app it is
+#: apps/agents/app.toml
+msgid "Coding Agents"
+msgstr "ᠺᠣᠳ᠋ ᠪᠢᠴᠢᠬᠦ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ"
+
+#. What an app is for
+#: apps/agents/app.toml
+msgid "Work with Claude Code, Codex, Antigravity, Grok Build, OpenCode and other coding agents"
+msgstr "Claude Code, Codex, Antigravity, Grok Build, OpenCode ᠪᠠ ᠺᠣᠳ᠋ ᠪᠢᠴᠢᠬᠦ ᠪᠤᠰᠤᠳ ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ᠎ᠲᠡᠢ ᠠᠵᠢᠯᠯᠠᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/agents/app.toml
+msgid "New Session"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/agents/app.toml
+msgid "ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
+msgstr "ᠲᠥᠯᠦᠭᠡᠯᠡᠭᠴᠢ;ᠬᠠᠪᠰᠤᠷᠤᠭᠴᠢ;ᠺᠣᠳ᠋;ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ;ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;opencode"
+
+#. The name of an app
+#: apps/audio-recorder/app.toml
+msgid "Audio Recorder"
+msgstr "ᠳᠠᠭᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠦᠷ"
+
+#. What kind of app it is
+#: apps/audio-recorder/app.toml
+msgid "Voice and Sound Recorder"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ ᠪᠠ ᠳᠠᠭᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠦᠷ"
+
+#. What an app is for
+#: apps/audio-recorder/app.toml
+msgid "Record with a microphone, and play and trim your recordings"
+msgstr "ᠮᠢᠺᠷᠣᠹᠣᠨ᠎ᠢᠶᠠᠷ ᠳᠠᠭᠤ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ᠂ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ ᠪᠠ ᠲᠠᠢᠷᠠᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/audio-recorder/app.toml
+msgid "New Recording"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/audio-recorder/app.toml
+msgid "voice;memo;microphone;record;recording;sound;audio;dictaphone;wav"
+msgstr "ᠳᠠᠭᠤ;ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ;ᠶᠠᠷᠢᠶ᠎ᠠ;ᠲᠡᠮᠳᠡᠭᠯᠡᠯ;ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ;ᠮᠢᠺᠷᠣᠹᠣᠨ;voice;memo;microphone;record;recording;sound;audio;dictaphone;wav"
+
+#. The name of an app
+#: apps/backup/app.toml
+msgid "Backups"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#. What kind of app it is
+#: apps/backup/app.toml
+msgid "Backup"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#. What an app is for
+#: apps/backup/app.toml
+msgid "Back up your files, and restore earlier versions"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ ᠪᠠ ᠡᠮᠦᠨᠡᠬᠢ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/backup/app.toml
+msgid "backup;restore;history;version;snapshot;recovery;disk;restic"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ;ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ;ᠰᠡᠷᠭᠦᠭᠡᠬᠦ;ᠲᠡᠦᠬᠡ;ᠬᠡᠪᠯᠡᠯ;ᠳ᠋ᠢᠰᠺ;backup;restore;history;version;snapshot;recovery;disk;restic"
+
+#. The name of an app
+#: apps/browser/app.toml
+msgid "Browser"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What kind of app it is
+#: apps/browser/app.toml
+msgid "Web Browser"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What an app is for
+#: apps/browser/app.toml
+msgid "Browse the web with the Ladybird engine"
+msgstr "Ladybird ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠢᠶᠡᠷ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠦᠵᠡᠬᠦ"
+
+#. An item in the menu of an app’s icon
+#: apps/browser/app.toml
+msgid "New Private Window"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠴᠣᠩᠬᠣ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/browser/app.toml
+msgid "web;internet;www;website;ladybird;html"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ;ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ;ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ;ᠰᠦᠯᠵᠢᠶᠡᠨ ᠨᠢᠭᠤᠷ;ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ;web;internet;www;website;ladybird;html"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/calculator/app.toml
+msgid "Calculator"
+msgstr "ᠪᠣᠳᠣᠭᠤᠷ ᠮᠠᠰᠢᠨ"
+
+#. What an app is for
+#: apps/calculator/app.toml
+msgid "Basic, scientific and programmer calculations"
+msgstr "ᠡᠩ᠎ᠦᠨ᠂ ᠰᠢᠨᠵᠢᠯᠡᠬᠦ ᠤᠬᠠᠭᠠᠨ᠎ᠤ ᠪᠠ ᠫᠷᠣᠭᠷᠠᠮ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠪᠣᠳᠣᠯᠲᠠ"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Basic"
+msgstr "ᠡᠩ᠎ᠦᠨ"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Scientific"
+msgstr "ᠰᠢᠨᠵᠢᠯᠡᠬᠦ ᠤᠬᠠᠭᠠᠨ᠎ᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/calculator/app.toml
+msgid "Programmer"
+msgstr "ᠫᠷᠣᠭᠷᠠᠮ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ᠎ᠶᠢᠨ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/calculator/app.toml
+msgid "math;arithmetic;scientific;hexadecimal;binary;octal;sum"
+msgstr "ᠪᠣᠳᠣᠭᠤᠷ;ᠪᠣᠳᠣᠭᠤᠷ ᠮᠠᠰᠢᠨ;ᠲᠣᠭᠠᠨ ᠤᠬᠠᠭᠠᠨ;ᠲᠣᠭ᠎ᠠ;ᠪᠣᠳᠣᠬᠤ;math;arithmetic;scientific;hexadecimal;binary;octal;sum"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/camera/app.toml
+msgid "Camera"
+msgstr "ᠺᠠᠮᠧᠷ"
+
+#. What an app is for
+#: apps/camera/app.toml
+msgid "Take photos and videos"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠲᠠᠲᠠᠬᠤ᠂ ᠸᠢᠳᠧᠣ᠋ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Take Photo"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠲᠠᠲᠠᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/camera/app.toml
+msgid "Record Video"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/camera/app.toml
+msgid "photo;picture;video;webcam;selfie;booth;record"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ;ᠵᠢᠷᠤᠭ;ᠸᠢᠳᠧᠣ᠋;ᠺᠠᠮᠧᠷ;ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ;photo;picture;video;webcam;selfie;booth;record"
+
+#. The name of an app
+#: apps/character-map/app.toml
+msgid "Character Map"
+msgstr "ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ᠎ᠦᠨ ᠬᠦᠰᠦᠨᠦᠭᠲᠦ"
+
+#. What kind of app it is
+#: apps/character-map/app.toml
+msgid "Characters and Emoji"
+msgstr "ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠪᠠ Emoji"
+
+#. What an app is for
+#: apps/character-map/app.toml
+msgid "Find and copy emoji, symbols and letters"
+msgstr "Emoji᠂ ᠲᠡᠮᠳᠡᠭ ᠪᠠ ᠦᠰᠦᠭ ᠬᠠᠢᠬᠤ᠂ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/character-map/app.toml
+msgid "emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
+msgstr "ᠲᠡᠮᠳᠡᠭ;ᠦᠰᠦᠭ;ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ;ᠰᠤᠮᠤ;ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ;ᠢᠨᠢᠶᠡᠮᠰᠦᠭᠯᠡᠯ;emoji;symbol;unicode;character;letter;arrow;accent;font;smiley"
+
+#. The name of an app
+#: apps/chat/app.toml
+msgid "Chat"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ"
+
+#. What kind of app it is
+#: apps/chat/app.toml
+msgid "Messages"
+msgstr "ᠵᠠᠩᠭᠢ"
+
+#. What an app is for
+#: apps/chat/app.toml
+msgid "Write to family, friends and groups"
+msgstr "ᠭᠡᠷ ᠪᠦᠯᠢ᠂ ᠨᠠᠢᠵᠠ ᠪᠠ ᠪᠦᠯᠦᠭ᠎ᠲᠦ ᠵᠠᠩᠭᠢ ᠪᠢᠴᠢᠬᠦ"
+
+#. An item in the menu of an app’s icon
+#: apps/chat/app.toml
+msgid "New Conversation…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/chat/app.toml
+msgid "chat;message;messages;messenger;conversation;group;family;friends;write;text"
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠭ᠎ᠠ;ᠵᠠᠩᠭᠢ;ᠪᠦᠯᠦᠭ;ᠭᠡᠷ ᠪᠦᠯᠢ;ᠨᠠᠢᠵᠠ;ᠪᠢᠴᠢᠬᠦ;chat;message;messages;messenger;conversation;group;family;friends;write;text"
+
+#. The name of an app
+#: apps/clipboard-history/app.toml
+msgid "Clipboard"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#. What kind of app it is
+#: apps/clipboard-history/app.toml
+msgid "Clipboard Manager"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ᠎ᠶᠢᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/clipboard-history/app.toml
+msgid "Find and reuse copied items"
+msgstr "ᠬᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠢᠵᠤ ᠳᠠᠬᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/clipboard-history/app.toml
+msgid "clipboard;copy;paste;history;snippets"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤ;ᠬᠠᠭᠤᠯᠬᠤ;ᠨᠠᠭᠠᠬᠤ;ᠲᠡᠦᠬᠡ;clipboard;copy;paste;history;snippets"
+
+#. The name of an app
+#: apps/color-meter/app.toml
+msgid "Color Meter"
+msgstr "ᠥᠩᠭᠡ ᠬᠡᠮᠵᠢᠭᠦᠷ"
+
+#. What kind of app it is
+#: apps/color-meter/app.toml
+msgid "Screen Color Picker"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠥᠩᠭᠡ ᠰᠣᠩᠭᠣᠭᠤᠷ"
+
+#. What an app is for
+#: apps/color-meter/app.toml
+msgid "View and copy the color of anything on the screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠶᠠᠮᠠᠷ ᠴᠤ ᠵᠦᠢᠯ᠎ᠦᠨ ᠥᠩᠭᠡ᠎ᠶᠢ ᠦᠵᠡᠬᠦ ᠪᠠ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/color-meter/app.toml
+msgid "color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
+msgstr "ᠥᠩᠭᠡ;ᠫᠢᠺᠰᠧᠯ;ᠬᠠᠷᠢᠴᠠᠯ᠎ᠤᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ;color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast"
+
+#. The name of an app
+#: apps/commands/app.toml
+msgid "Commands"
+msgstr "ᠵᠠᠷᠯᠢᠭ"
+
+#. What an app is for
+#: apps/commands/app.toml
+msgid "Finds what the active app can do"
+msgstr "ᠣᠳᠣ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ᠎ᠶᠢ ᠬᠠᠢᠬᠤ"
+
+#. The name of an app
+#. An item in the menu of an app’s icon
+#: apps/config-editor/app.toml
+#: apps/preferences/app.toml
+msgid "Config Editor"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#. What kind of app it is
+#: apps/config-editor/app.toml
+msgid "Settings Editor"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/config-editor/app.toml
+msgid "View and edit the settings of all apps"
+msgstr "ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠦᠵᠡᠬᠦ ᠪᠠ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/config-editor/app.toml
+msgid "settings;registry;defaults;preferences;config;toml"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ;ᠠᠶᠠᠳᠠᠯ;settings;registry;defaults;preferences;config;toml"
+
+#. The name of an app
+#: apps/containers/app.toml
+msgid "Containers"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#. What kind of app it is
+#: apps/containers/app.toml
+msgid "Container Manager"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠦᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/containers/app.toml
+msgid "Run and manage containers, images and volumes"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠂ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠪᠠ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ᠂ ᠬᠠᠮᠢᠶᠠᠷᠤᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/containers/app.toml
+msgid "docker;podman;compose;container;image;volume;orbstack;colima"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ;ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ;ᠡᠪᠬᠡᠮᠡᠯ;docker;podman;compose;container;image;volume;orbstack;colima"
+
+#. The name of an app
+#: apps/gallery/app.toml
+msgid "Control Gallery"
+msgstr "ᠤᠳᠤᠷᠢᠳᠬᠤ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠦᠵᠡᠰᠬᠦᠯᠡᠩ"
+
+#. What kind of app it is
+#: apps/gallery/app.toml
+msgid "Controls"
+msgstr "ᠤᠳᠤᠷᠢᠳᠬᠤ ᠬᠡᠰᠡᠭ"
+
+#. What an app is for
+#: apps/gallery/app.toml
+msgid "See and try all controls, lists and dialogs"
+msgstr "ᠪᠦᠬᠦ ᠤᠳᠤᠷᠢᠳᠬᠤ ᠬᠡᠰᠡᠭ᠂ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠪᠠ ᠬᠠᠷᠢᠯᠴᠠᠬᠤ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠦᠵᠡᠬᠦ᠂ ᠲᠤᠷᠰᠢᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/gallery/app.toml
+msgid "button;widget;theme;design;developer"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ;ᠤᠳᠤᠷᠢᠳᠬᠤ ᠬᠡᠰᠡᠭ;ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ;ᠬᠥᠭᠵᠢᠭᠦᠯᠦᠭᠴᠢ;button;widget;theme;design;developer"
+
+#. What an app is for
+#: apps/desktop/app.toml
+msgid "The wallpaper, and the files on it"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠂ ᠲᠡᠭᠦᠨ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠹᠠᠢᠯ"
+
+#. What kind of app it is
+#: apps/devices/app.toml
+msgid "Connected Devices"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#. What an app is for
+#: apps/devices/app.toml
+msgid "Use your other devices from this one"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Device…"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠡᠮᠡᠬᠦ…"
+
+#. An item in the menu of an app’s icon
+#: apps/devices/app.toml
+msgid "Add Person…"
+msgstr "ᠬᠦᠮᠦᠨ ᠨᠡᠮᠡᠬᠦ…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/devices/app.toml
+msgid "devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ;ᠭᠠᠷ ᠤᠲᠠᠰᠤ;ᠭᠠᠷ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ;ᠬᠠᠪᠲᠠᠭᠠᠢ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ;ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ;ᠢᠯᠡᠭᠡᠬᠦ;ᠠᠯᠤᠰ᠎ᠤᠨ;ᠳᠡᠯᠭᠡᠴᠡ;devices;pair;phone;laptop;tablet;sharing;send;remote;screen;lost"
+
+#. The name of an app
+#: apps/device-info/app.toml
+msgid "Device Info"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ"
+
+#. What kind of app it is
+#: apps/device-info/app.toml
+msgid "System Information"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠮᠡᠳᠡᠭᠡ"
+
+#. What an app is for
+#: apps/device-info/app.toml
+msgid "View details about this computer’s hardware and software"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ ᠪᠠ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ᠎ᠤᠨ ᠳᠡᠯᠭᠡᠷᠡᠩᠭᠦᠢ᠎ᠶᠢ ᠦᠵᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/device-info/app.toml
+msgid "system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ;ᠮᠡᠳᠡᠭᠡ;ᠬᠠᠲᠠᠭᠤ ᠲᠣᠨᠣᠭ;ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ;ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ;ᠵᠢᠷᠤᠭ ᠳᠦᠷᠰᠦ;ᠳ᠋ᠢᠰᠺ;ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ;ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ;ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ;system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report"
+
+#. The name of an app
+#: apps/disk-usage/app.toml
+msgid "Disk Usage"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ"
+
+#. What kind of app it is
+#: apps/disk-usage/app.toml
+msgid "Disk Space Analyzer"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠣᠷᠣᠨ ᠵᠠᠢ᠎ᠶᠢᠨ ᠵᠠᠳᠠᠯᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/disk-usage/app.toml
+msgid "See which files and folders take up space"
+msgstr "ᠠᠯᠢ ᠹᠠᠢᠯ᠂ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠣᠷᠣᠨ ᠵᠠᠢ ᠡᠵᠡᠯᠡᠵᠦ ᠪᠠᠢᠭ᠎ᠠ᠎ᠶᠢ ᠦᠵᠡᠬᠦ"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "New Scan"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠢᠷᠪᠢᠯᠲᠡ"
+
+#. An item in the menu of an app’s icon
+#: apps/disk-usage/app.toml
+msgid "Scan Home Folder"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠢᠷᠪᠢᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-usage/app.toml
+msgid "disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
+msgstr "ᠳ᠋ᠢᠰᠺ;ᠬᠡᠷᠡᠭᠯᠡᠯᠲᠡ;ᠣᠷᠣᠨ ᠵᠠᠢ;ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ;ᠬᠡᠮᠵᠢᠶ᠎ᠡ;ᠴᠡᠪᠡᠷᠯᠡᠬᠦ;ᠹᠠᠢᠯ;ᠬᠠᠪᠴᠢᠭᠤᠷ;disk;usage;space;storage;size;full;free;clean;large;files;folders;treemap;analyzer;windirstat;baobab;grandperspective"
+
+#. The name of an app
+#: apps/disk-utility/app.toml
+msgid "Disk Utility"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠪᠠᠭᠠᠵᠢ"
+
+#. What kind of app it is
+#: apps/disk-utility/app.toml
+msgid "Partition Manager"
+msgstr "ᠳ᠋ᠢᠰᠺ᠎ᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/disk-utility/app.toml
+msgid "Erase, partition and repair disks"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠠᠷᠢᠯᠭᠠᠬᠤ᠂ ᠬᠡᠰᠡᠭ ᠪᠣᠯᠭᠠᠨ ᠬᠤᠪᠢᠶᠠᠬᠤ᠂ ᠵᠠᠰᠠᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/disk-utility/app.toml
+msgid "disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
+msgstr "ᠳ᠋ᠢᠰᠺ;ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ;ᠬᠤᠪᠢᠶᠠᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ;ᠹᠣᠷᠮᠠᠲ᠋ᠯᠠᠬᠤ;ᠠᠷᠢᠯᠭᠠᠬᠤ;ᠡᠯᠭᠦᠬᠦ;ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ;ᠵᠠᠰᠠᠬᠤ;disk;drive;partition;format;erase;mount;eject;usb;image;iso;smart;repair"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/editor/app.toml
+msgid "Text Editor"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠦᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/editor/app.toml
+msgid "Edit text files and rich text documents"
+msgstr "ᠲᠧᠺᠰᠲ ᠹᠠᠢᠯ ᠪᠠ ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠠᠢ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Text Document"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠧᠺᠰᠲ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#. An item in the menu of an app’s icon
+#: apps/editor/app.toml
+msgid "New Rich Text Document"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠹᠣᠷᠮᠠᠲ᠋᠎ᠲᠠᠢ ᠲᠧᠺᠰᠲ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/editor/app.toml
+msgid "text;edit;write;document;rtf;note;code"
+msgstr "ᠲᠧᠺᠰᠲ;ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ;ᠪᠢᠴᠢᠬᠦ;ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ;ᠲᠡᠮᠳᠡᠭᠯᠡᠯ;ᠺᠣᠳ᠋;text;edit;write;document;rtf;note;code"
+
+#. What kind of app it is
+#: apps/explorer/app.toml
+msgid "File Manager"
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/explorer/app.toml
+msgid "Browse and organize your files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢᠶᠠᠨ ᠦᠵᠡᠬᠦ᠂ ᠴᠡᠭᠴᠢᠯᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/explorer/app.toml
+msgid "folder;explorer;finder;directory;browse;copy;move;delete;trash"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ;ᠹᠠᠢᠯ;ᠬᠠᠭᠤᠯᠬᠤ;ᠰᠢᠯᠵᠢᠭᠦᠯᠬᠦ;ᠤᠰᠠᠳᠬᠠᠬᠤ;ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ;folder;explorer;finder;directory;browse;copy;move;delete;trash"
+
+#. The name of an app
+#: apps/feedback/app.toml
+msgid "Feedback Assistant"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠲᠤᠰᠬᠠᠯ᠎ᠤᠨ ᠬᠠᠪᠰᠤᠷᠤᠭᠴᠢ"
+
+#. What kind of app it is
+#: apps/feedback/app.toml
+msgid "Problem Reports"
+msgstr "ᠠᠰᠠᠭᠤᠳᠠᠯ᠎ᠤᠨ ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#. What an app is for
+#: apps/feedback/app.toml
+msgid "Report a problem or suggest an improvement"
+msgstr "ᠠᠰᠠᠭᠤᠳᠠᠯ ᠮᠡᠳᠡᠭᠦᠯᠬᠦ ᠪᠤᠶᠤ ᠰᠠᠢᠵᠢᠷᠠᠭᠤᠯᠬᠤ ᠰᠠᠨᠠᠯ ᠭᠠᠷᠭᠠᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/feedback/app.toml
+msgid "feedback;bug;crash;report;issue;problem;suggestion"
+msgstr "ᠬᠠᠷᠢᠭᠤ ᠲᠤᠰᠬᠠᠯ;ᠠᠯᠳᠠᠭ᠎ᠠ;ᠮᠡᠳᠡᠭᠦᠯᠦᠯᠲᠡ;ᠠᠰᠠᠭᠤᠳᠠᠯ;ᠰᠠᠨᠠᠯ;feedback;bug;crash;report;issue;problem;suggestion"
+
+#. The name of an app
+#: apps/font-book/app.toml
+msgid "Font Book"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠦᠨ ᠨᠣᠮ"
+
+#. What kind of app it is
+#: apps/font-book/app.toml
+msgid "Fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ"
+
+#. What an app is for
+#: apps/font-book/app.toml
+msgid "View and install fonts"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠦᠵᠡᠬᠦ ᠪᠠ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/font-book/app.toml
+msgid "font;typeface;character;glyph;symbol;install"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ;ᠦᠰᠦᠭ᠎ᠦᠨ ᠬᠡᠪ;ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ;ᠲᠡᠮᠳᠡᠭ;ᠤᠭᠰᠠᠷᠠᠬᠤ;font;typeface;character;glyph;symbol;install"
+
+#. The name of an app
+#: apps/forecast/app.toml
+msgid "Weather"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ"
+
+#. What kind of app it is
+#: apps/forecast/app.toml
+msgid "Weather Forecast"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ᠎ᠤᠨ ᠤᠷᠢᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠮᠡᠳᠡᠭᠡ"
+
+#. What an app is for
+#: apps/forecast/app.toml
+msgid "Forecasts for your places"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠴᠠᠭ ᠠᠭᠤᠷ᠎ᠤᠨ ᠤᠷᠢᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠮᠡᠳᠡᠭᠡ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/forecast/app.toml
+msgid "weather;forecast;rain;sun;temperature;wind"
+msgstr "ᠴᠠᠭ ᠠᠭᠤᠷ;ᠤᠷᠢᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠮᠡᠳᠡᠭᠡ;ᠪᠣᠷᠣᠭ᠎ᠠ;ᠴᠠᠰᠤ;ᠨᠠᠷᠠ;ᠳᠤᠯᠠᠭᠠᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ;ᠰᠠᠯᠬᠢ;weather;forecast;rain;sun;temperature;wind"
+
+#. What kind of app it is
+#: apps/help/app.toml
+msgid "Help and Manuals"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ ᠪᠠ ᠭᠠᠷ ᠳᠡᠪᠲᠡᠷ"
+
+#. What an app is for
+#: apps/help/app.toml
+msgid "Learn how to use this computer and its apps, and read manual pages"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠪᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠬᠢᠨ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠰᠤᠷᠬᠤ᠂ ᠭᠠᠷ ᠳᠡᠪᠲᠡᠷ ᠤᠩᠰᠢᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/help/app.toml
+msgid "help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
+msgstr "ᠲᠤᠰᠠᠯᠠᠮᠵᠢ;ᠭᠠᠷ ᠳᠡᠪᠲᠡᠷ;ᠰᠤᠷᠬᠤ;ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ;help;manual;man;guide;documentation;how to;support;learn;handbook;instructions;tips"
+
+#. The name of an app
+#: apps/icon-browser/app.toml
+msgid "Icon Browser"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What kind of app it is
+#: apps/icon-browser/app.toml
+msgid "Icons and Symbols"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠪᠠ ᠲᠡᠮᠳᠡᠭ"
+
+#. What an app is for
+#: apps/icon-browser/app.toml
+msgid "Browse the icons and symbols that apps can use, and find their names"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠪᠠ ᠲᠡᠮᠳᠡᠭ᠎ᠢ ᠦᠵᠡᠬᠦ᠂ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠨᠢ ᠬᠠᠢᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/icon-browser/app.toml
+msgid "icons;symbols;pictograms;theme;names;design"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ;ᠲᠡᠮᠳᠡᠭ;ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ;ᠨᠡᠷ᠎ᠡ;icons;symbols;pictograms;theme;names;design"
+
+#. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ ᠤᠭᠰᠠᠷᠠᠭᠤᠷ"
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr "ᠡᠨᠡ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠳ᠋ᠢᠰᠺ᠎ᠲᠦ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr "ᠤᠭᠰᠠᠷᠠᠬᠤ;ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ;ᠳ᠋ᠢᠰᠺ;ᠰᠢᠰᠲ᠋ᠧᠮ;install;setup;disk;live;linux"
+
+#. The name of an app
+#: apps/keyring/app.toml
+msgid "Passwords"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#. What kind of app it is
+#: apps/keyring/app.toml
+msgid "Password Manager"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/keyring/app.toml
+msgid "Store passwords and verification codes securely"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠠ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠺᠣᠳ᠋᠎ᠢ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/keyring/app.toml
+msgid "password;login;account;security;code;otp;2fa;keepass;keyring"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋;ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ;ᠳᠠᠩᠰᠠ;ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ;ᠺᠣᠳ᠋;password;login;account;security;code;otp;2fa;keepass;keyring"
+
+#. The name of an app
+#: apps/launcher/app.toml
+msgid "Launcher"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What an app is for
+#: apps/launcher/app.toml
+msgid "The dock and the menu with all apps"
+msgstr "Dock ᠪᠠ ᠪᠦᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠣᠪᠶᠣᠭ"
+
+#. The name of an app
+#: apps/lexicon/app.toml
+msgid "Dictionary"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. What kind of app it is
+#: apps/lexicon/app.toml
+msgid "Dictionary and Thesaurus"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ ᠪᠠ ᠣᠢᠷ᠎ᠠ ᠤᠳᠬᠠᠲᠤ ᠦᠭᠡᠨ᠎ᠦ ᠲᠣᠯᠢ"
+
+#. What an app is for
+#: apps/lexicon/app.toml
+msgid "Look up definitions, synonyms and translations"
+msgstr "ᠦᠭᠡᠨ᠎ᠦ ᠲᠠᠢᠯᠪᠤᠷᠢ᠂ ᠣᠢᠷ᠎ᠠ ᠤᠳᠬᠠᠲᠤ ᠦᠭᠡ ᠪᠠ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ ᠬᠠᠢᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/lexicon/app.toml
+msgid "Dictionaries"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/lexicon/app.toml
+msgid "dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
+msgstr "ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ;ᠲᠣᠯᠢ;ᠦᠭᠡ;ᠲᠠᠢᠯᠪᠤᠷᠢ;ᠣᠢᠷ᠎ᠠ ᠤᠳᠬᠠᠲᠤ ᠦᠭᠡ;ᠤᠳᠬ᠎ᠠ;ᠣᠷᠴᠢᠭᠤᠯᠬᠤ;ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ;dictionary;thesaurus;word;definition;synonym;antonym;meaning;translate;translation;lexicon"
+
+#. The name of an app
+#: apps/licenses/app.toml
+msgid "Licenses"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ"
+
+#. What kind of app it is
+#: apps/licenses/app.toml
+msgid "Open Source Credits"
+msgstr "ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠡᠬᠢ᠎ᠶᠢᠨ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ"
+
+#. What an app is for
+#: apps/licenses/app.toml
+msgid "See who made the software and fonts on this computer, and their licenses"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ ᠪᠠ ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠦᠨ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ᠂ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢ ᠦᠵᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/licenses/app.toml
+msgid "license;licence;copyright;credits;open source;free software;legal;about;attribution"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ;ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠡᠷᠬᠡ;ᠵᠣᠬᠢᠶᠠᠭᠴᠢ;ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠡᠬᠢ;license;licence;copyright;credits;open source;free software;legal;about;attribution"
+
+#. The name of an app
+#: apps/machines/app.toml
+msgid "Virtual Machines"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ"
+
+#. What kind of app it is
+#: apps/machines/app.toml
+msgid "Virtual Machine Manager"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ᠎ᠤ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/machines/app.toml
+msgid "Run other operating systems in windows"
+msgstr "ᠪᠤᠰᠤᠳ ᠦᠢᠯᠡᠳᠦᠯ᠎ᠦᠨ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/machines/app.toml
+msgid "New Virtual Machine…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/machines/app.toml
+msgid "vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ;ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ;ᠦᠢᠯᠡᠳᠦᠯ᠎ᠦᠨ ᠰᠢᠰᠲ᠋ᠧᠮ;vm;virtual;machine;qemu;kvm;emulator;boxes;linux;windows;iso"
+
+#. The name of an app
+#: apps/mail/app.toml
+msgid "Mail"
+msgstr "ᠰᠢᠤᠳᠠᠨ"
+
+#. What kind of app it is
+#: apps/mail/app.toml
+msgid "Mail Client"
+msgstr "ᠰᠢᠤᠳᠠᠨ᠎ᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#. What an app is for
+#: apps/mail/app.toml
+msgid "Send and receive email"
+msgstr "ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ ᠢᠯᠡᠭᠡᠬᠦ ᠪᠠ ᠬᠦᠯᠢᠶᠡᠨ ᠠᠪᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mail/app.toml
+msgid "mail;email;message;inbox;imap;newsletter"
+msgstr "ᠰᠢᠤᠳᠠᠨ;ᠡᠯᠧᠺᠲ᠋ᠷᠣᠨ ᠰᠢᠤᠳᠠᠨ;ᠵᠠᠩᠭᠢ;ᠢᠷᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠬᠠᠢᠷᠴᠠᠭ;mail;email;message;inbox;imap;newsletter"
+
+#. The name of an app
+#: apps/maps/app.toml
+msgid "Maps"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+#. What kind of app it is
+#: apps/maps/app.toml
+msgid "Map"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ"
+
+#. What an app is for
+#: apps/maps/app.toml
+msgid "Find places and get directions with OpenStreetMap"
+msgstr "OpenStreetMap᠎ᠢᠶᠠᠷ ᠭᠠᠵᠠᠷ ᠬᠠᠢᠬᠤ ᠪᠠ ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ ᠠᠪᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/maps/app.toml
+msgid "map;route;directions;place;address;navigation;osm;openstreetmap"
+msgstr "ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ;ᠵᠠᠮ;ᠵᠠᠮ᠎ᠤᠨ ᠴᠢᠭᠯᠡᠯ;ᠭᠠᠵᠠᠷ;ᠬᠠᠶᠢᠭ;map;route;directions;place;address;navigation;osm;openstreetmap"
+
+#. The name of an app
+#: apps/minefield/app.toml
+msgid "Minefield"
+msgstr "ᠮᠢᠨᠠ᠎ᠲᠠᠢ ᠲᠠᠯᠠᠪᠠᠢ"
+
+#. What kind of app it is
+#: apps/minefield/app.toml
+msgid "Logic Game"
+msgstr "ᠤᠬᠠᠭᠠᠨ ᠰᠢᠨᠵᠢᠯᠡᠬᠦ ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#. What an app is for
+#: apps/minefield/app.toml
+msgid "Find all the mines without hitting one"
+msgstr "ᠮᠢᠨᠠ᠎ᠳᠤ ᠬᠦᠷᠦᠯ ᠦᠭᠡᠢ ᠪᠦᠬᠦ ᠮᠢᠨᠠ᠎ᠶᠢ ᠣᠯᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Beginner"
+msgstr "ᠠᠩᠬᠠᠨ ᠵᠡᠷᠭᠡ"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Intermediate"
+msgstr "ᠳᠤᠮᠳᠠ ᠵᠡᠷᠭᠡ"
+
+#. An item in the menu of an app’s icon
+#: apps/minefield/app.toml
+msgid "Expert"
+msgstr "ᠳᠡᠭᠡᠳᠦ ᠵᠡᠷᠭᠡ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/minefield/app.toml
+msgid "game;mines;bombs;puzzle;logic"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ;ᠮᠢᠨᠠ;ᠤᠬᠠᠭᠠᠨ ᠰᠢᠨᠵᠢᠯᠡᠬᠦ;game;mines;bombs;puzzle;logic"
+
+#. The name of an app
+#: apps/mixer/app.toml
+msgid "Audio Mixer"
+msgstr "ᠳᠠᠭᠤ ᠬᠣᠯᠢᠭᠴᠢ"
+
+#. What kind of app it is
+#: apps/mixer/app.toml
+msgid "Volume Control"
+msgstr "ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#. What an app is for
+#: apps/mixer/app.toml
+msgid "Volume, input and output for each app"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠲᠤᠰ ᠪᠦᠷᠢ᠎ᠶᠢᠨ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠂ ᠣᠷᠣᠭᠤᠯᠲᠠ ᠪᠠ ᠭᠠᠷᠭᠠᠯᠲᠠ"
+
+#. An item in the menu of an app’s icon
+#: apps/mixer/app.toml
+msgid "Switchboard"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠰᠠᠮᠪᠠᠷ᠎ᠠ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/mixer/app.toml
+msgid "sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
+msgstr "ᠳᠠᠭᠤ;ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ;ᠬᠣᠯᠢᠭᠴᠢ;ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠬᠤ;ᠣᠷᠣᠭᠤᠯᠲᠠ;ᠭᠠᠷᠭᠠᠯᠲᠠ;ᠴᠠᠩᠭᠠ ᠶᠠᠷᠢᠭᠴᠢ;ᠮᠢᠺᠷᠣᠹᠣᠨ;ᠴᠢᠬᠢᠪᠴᠢ;sound;audio;volume;mixer;mute;output;input;loudspeaker;microphone;headphones;patchbay;pipewire"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/notes/app.toml
+msgid "Notes"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#. What an app is for
+#: apps/notes/app.toml
+msgid "Write and organize notes"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠪᠢᠴᠢᠬᠦ᠂ ᠴᠡᠭᠴᠢᠯᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/notes/app.toml
+msgid "note;text;write;list;markdown;memo"
+msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠯ;ᠲᠧᠺᠰᠲ;ᠪᠢᠴᠢᠬᠦ;ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ;note;text;write;list;markdown;memo"
+
+#. The name of an app
+#: apps/paint/app.toml
+msgid "Paint"
+msgstr "ᠵᠢᠷᠤᠬᠤ"
+
+#. What kind of app it is
+#: apps/paint/app.toml
+msgid "Image Editor"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/paint/app.toml
+msgid "Draw, and edit images"
+msgstr "ᠵᠢᠷᠤᠬᠤ ᠪᠠ ᠵᠢᠷᠤᠭ ᠨᠠᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/paint/app.toml
+msgid "New Image"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠵᠢᠷᠤᠭ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/paint/app.toml
+msgid "draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+msgstr "ᠵᠢᠷᠤᠬᠤ;ᠵᠢᠷᠤᠭ;ᠪᠢᠷ;ᠬᠠᠷᠠᠨᠳᠠ;ᠥᠩᠭᠡ;ᠲᠠᠭᠠᠷᠢᠬᠤ;ᠬᠡᠮᠵᠢᠶ᠎ᠡ;ᠫᠢᠺᠰᠧᠯ;draw;paint;picture;image;bitmap;brush;pencil;color;crop;resize;canvas;pixel;png;jpeg;bmp;webp"
+
+#. The name of an app
+#: apps/panel/app.toml
+msgid "Panel"
+msgstr "ᠰᠠᠮᠪᠠᠷ᠎ᠠ"
+
+#. What an app is for
+#: apps/panel/app.toml
+msgid "The clock, notifications, and what the computer is doing"
+msgstr "ᠴᠠᠭ᠂ ᠮᠡᠳᠡᠭᠳᠡᠯ ᠪᠠ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠠᠢᠭ᠎ᠠ ᠮᠡᠳᠡᠭᠡ"
+
+#. The name of an app
+#: apps/photos/app.toml
+msgid "Photos"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ"
+
+#. What kind of app it is
+#: apps/photos/app.toml
+msgid "Photo Library"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠰᠠᠩ"
+
+#. What an app is for
+#: apps/photos/app.toml
+msgid "Your photos and videos by date, album and place"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠪᠠ ᠸᠢᠳᠧᠣ᠋᠎ᠪᠠᠨ ᠡᠳᠦᠷ ᠰᠠᠷ᠎ᠠ᠂ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠴᠣᠮᠣᠭ᠂ ᠭᠠᠵᠠᠷ᠎ᠢᠶᠠᠷ ᠦᠵᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/photos/app.toml
+msgid "photo;picture;image;gallery;album;camera;import;slideshow;video"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ;ᠵᠢᠷᠤᠭ;ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠴᠣᠮᠣᠭ;ᠺᠠᠮᠧᠷ;ᠣᠷᠣᠭᠤᠯᠵᠤ ᠠᠪᠬᠤ;ᠸᠢᠳᠧᠣ᠋;photo;picture;image;gallery;album;camera;import;slideshow;video"
+
+#. The name of an app
+#: apps/player/app.toml
+msgid "Player"
+msgstr "ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What kind of app it is
+#: apps/player/app.toml
+msgid "Video and Music Player"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠪᠠ ᠬᠥᠭᠵᠢᠮ ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What an app is for
+#: apps/player/app.toml
+msgid "Watch videos and listen to music"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠦᠵᠡᠬᠦ ᠪᠠ ᠬᠥᠭᠵᠢᠮ ᠰᠣᠨᠣᠰᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/player/app.toml
+msgid "video;music;audio;movie;film;song;sound"
+msgstr "ᠸᠢᠳᠧᠣ᠋;ᠬᠥᠭᠵᠢᠮ;ᠳᠠᠭᠤ;ᠺᠢᠨᠣ;ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠬᠦ;video;music;audio;movie;film;song;sound"
+
+#. The name of an app
+#: apps/podcasts/app.toml
+msgid "Podcasts"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ"
+
+#. What kind of app it is
+#: apps/podcasts/app.toml
+msgid "Podcasts and Audiobooks"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ ᠪᠠ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ"
+
+#. What an app is for
+#: apps/podcasts/app.toml
+msgid "Listen to podcasts and audiobooks"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ ᠪᠠ ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ ᠰᠣᠨᠣᠰᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/podcasts/app.toml
+msgid "podcast;episode;audiobook;book;listen;audio;radio;show"
+msgstr "ᠫᠣᠳᠺᠠᠰᠲ;ᠠᠩᠭᠢ;ᠳᠠᠭᠤᠲᠤ ᠨᠣᠮ;ᠨᠣᠮ;ᠰᠣᠨᠣᠰᠬᠤ;ᠳᠠᠭᠤ;podcast;episode;audiobook;book;listen;audio;radio;show"
+
+#. What kind of app it is
+#: apps/preferences/app.toml
+msgid "System Settings"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#. What an app is for
+#: apps/preferences/app.toml
+msgid "Customize your system"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠦᠪᠡᠷᠳᠡᠭᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/preferences/app.toml
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ;ᠳᠠᠩᠰᠠ;ᠭᠡᠷ ᠪᠦᠯᠢ;ᠬᠦᠮᠦᠨ;ᠪᠦᠯᠦᠭ;ᠢᠵᠢᠯ ᠠᠯᠬᠤᠮᠴᠢᠯᠠᠬᠤ;ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ;ᠭᠦᠨ ᠥᠩᠭᠡ;ᠭᠦᠶᠦᠭᠡᠨ ᠥᠩᠭᠡ;ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ;ᠲᠦᠳᠡ ᠳᠠᠷᠤᠪᠴᠢ;ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ;ᠵᠢᠭᠠᠭᠴᠢ;ᠰᠦᠯᠵᠢᠶ᠎ᠡ;ᠯᠠᠨᠶᠠ;ᠳᠠᠭᠤ;ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ;ᠤᠨᠲᠠᠬᠤ;preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
+
+#. The name of an app
+#: apps/reader/app.toml
+msgid "Reader"
+msgstr "ᠤᠩᠰᠢᠭᠤᠷ"
+
+#. What kind of app it is
+#: apps/reader/app.toml
+msgid "Feeds and Books"
+msgstr "ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢᠨ ᠤᠷᠤᠰᠬᠠᠯ ᠪᠠ ᠨᠣᠮ"
+
+#. What an app is for
+#: apps/reader/app.toml
+msgid "Articles of websites you follow, and books"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠭᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡᠨ᠎ᠦ ᠥᠭᠦᠯᠡᠯ᠂ ᠮᠥᠨ ᠨᠣᠮ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reader/app.toml
+msgid "reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
+msgstr "ᠤᠩᠰᠢᠭᠤᠷ;ᠮᠡᠳᠡᠭᠡ;ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢᠨ ᠤᠷᠤᠰᠬᠠᠯ;ᠥᠭᠦᠯᠡᠯ;ᠨᠣᠮ;ᠨᠣᠮ᠎ᠤᠨ ᠰᠠᠩ;ᠤᠩᠰᠢᠬᠤ;reader;rss;atom;feeds;news;articles;blogs;opml;books;ebooks;epub;library;reading"
+
+#. The name of an app
+#: apps/reminders/app.toml
+msgid "Reminders"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ"
+
+#. What kind of app it is
+#: apps/reminders/app.toml
+msgid "To-Do Lists"
+msgstr "ᠬᠢᠬᠦ ᠵᠦᠢᠯ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#. What an app is for
+#: apps/reminders/app.toml
+msgid "To-do lists with due dates"
+msgstr "ᠳᠠᠭᠤᠰᠬᠤ ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ᠎ᠲᠠᠢ ᠬᠢᠬᠦ ᠵᠦᠢᠯ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/reminders/app.toml
+msgid "reminder;task;todo;to-do;list;shopping;due"
+msgstr "ᠰᠠᠨᠠᠭᠤᠯᠭ᠎ᠠ;ᠡᠭᠦᠷᠭᠡ;ᠬᠢᠬᠦ ᠵᠦᠢᠯ;ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ;ᠬᠤᠳᠠᠯᠳᠤᠨ ᠠᠪᠬᠤ;ᠬᠤᠭᠤᠴᠠᠭ᠎ᠠ;reminder;task;todo;to-do;list;shopping;due"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/remote-apps/app.toml
+msgid "Remote Apps"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#. What an app is for
+#: apps/remote-apps/app.toml
+msgid "Apps and files on other computers"
+msgstr "ᠪᠤᠰᠤᠳ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠹᠠᠢᠯ"
+
+#. An item in the menu of an app’s icon
+#: apps/remote-apps/app.toml
+msgid "Add Computer…"
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠡᠮᠡᠬᠦ…"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-apps/app.toml
+msgid "remote;ssh;server;computer;sftp;network"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ;ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠦᠷ;ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ;ᠰᠦᠯᠵᠢᠶ᠎ᠡ;remote;ssh;server;computer;sftp;network"
+
+#. The name of an app
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ"
+
+#. What kind of app it is
+#: apps/remote-desktop/app.toml
+msgid "Remote Desktop Viewer"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What an app is for
+#: apps/remote-desktop/app.toml
+msgid "View and control the screens of other computers"
+msgstr "ᠪᠤᠰᠤᠳ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠦᠵᠡᠬᠦ᠂ ᠤᠳᠤᠷᠢᠳᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/remote-desktop/app.toml
+msgid "remote;desktop;screen;sharing;vnc;ssh;control;viewer"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ;ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ;ᠳᠡᠯᠭᠡᠴᠡ;ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ;ᠤᠳᠤᠷᠢᠳᠬᠤ;remote;desktop;screen;sharing;vnc;ssh;control;viewer"
+
+#. The name of an app
+#: apps/rules/app.toml
+msgid "Firewall"
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ"
+
+#. What kind of app it is
+#: apps/rules/app.toml
+msgid "Security"
+msgstr "ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ"
+
+#. What an app is for
+#: apps/rules/app.toml
+msgid "Control network connections, and what apps may do to each other"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠦ ᠴᠥᠷᠬᠡᠯᠡᠯᠲᠡ᠂ ᠮᠥᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠡᠶ᠎ᠡ ᠪᠡᠶ᠎ᠡ᠎ᠳᠦ᠎ᠪᠡᠨ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠤᠳᠤᠷᠢᠳᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/rules/app.toml
+msgid "firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
+msgstr "ᠭᠠᠯ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠮ;ᠰᠦᠯᠵᠢᠶ᠎ᠡ;ᠴᠥᠷᠬᠡᠯᠡᠯᠲᠡ;ᠦᠵᠦᠭᠦᠷ;ᠳᠦᠷᠢᠮ;ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ;ᠡᠷᠬᠡ;ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ;ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠬᠤ;ᠬᠣᠷᠢᠭᠯᠠᠬᠤ;firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block"
+
+#. The name of an app
+#: apps/screenshot/app.toml
+msgid "Screenshot"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ"
+
+#. What kind of app it is
+#: apps/screenshot/app.toml
+msgid "Screenshots and Screen Recording"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ ᠪᠠ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#. What an app is for
+#: apps/screenshot/app.toml
+msgid "Take screenshots and record the screen"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠬᠤ ᠪᠠ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Entire Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Window"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Capture Selected Portion"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Entire Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#. An item in the menu of an app’s icon
+#: apps/screenshot/app.toml
+msgid "Record Selected Portion"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠬᠡᠰᠡᠭ᠎ᠢ ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/screenshot/app.toml
+msgid "screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
+msgstr "ᠳᠡᠯᠭᠡᠴᠡ᠎ᠶᠢᠨ ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠯ;ᠳᠡᠯᠭᠡᠴᠡ;ᠵᠢᠷᠤᠭᠴᠢᠯᠠᠬᠤ;ᠲᠡᠮᠳᠡᠭᠯᠡᠬᠦ;ᠲᠡᠮᠳᠡᠭᠯᠡᠯ;ᠸᠢᠳᠧᠣ᠋;ᠵᠢᠷᠤᠭ;screenshot;screen;capture;record;recorder;recording;video;snapshot;picture"
+
+#. The name of an app
+#: apps/solitaire/app.toml
+msgid "Solitaire"
+msgstr ""
+
+#. What kind of app it is
+#: apps/solitaire/app.toml
+msgid "Card Game"
+msgstr "ᠬᠥᠵᠦᠷ᠎ᠦᠨ ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#. What an app is for
+#: apps/solitaire/app.toml
+msgid "The classic Klondike card game"
+msgstr "Klondike ᠭᠡᠳᠡᠭ ᠰᠣᠩᠭᠣᠳᠠᠭ ᠬᠥᠵᠦᠷ᠎ᠦᠨ ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#. An item in the menu of an app’s icon
+#: apps/solitaire/app.toml
+msgid "New Game"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠲᠣᠭᠯᠠᠭᠠᠮ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/solitaire/app.toml
+msgid "game;cards;klondike;patience;vegas"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ;ᠬᠥᠵᠦᠷ;ᠬᠥᠵᠦᠷ᠎ᠦᠨ ᠲᠣᠭᠯᠠᠭᠠᠮ;game;cards;klondike;patience;vegas"
+
+#. The name of an app
+#: apps/stocks/app.toml
+msgid "Stocks"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ"
+
+#. What kind of app it is
+#: apps/stocks/app.toml
+msgid "Stock Prices"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠦᠨ᠎ᠡ"
+
+#. What an app is for
+#: apps/stocks/app.toml
+msgid "Prices of shares, funds, currencies and crypto"
+msgstr ""
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/stocks/app.toml
+msgid "stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
+msgstr "ᠬᠤᠪᠢᠴᠠᠭ᠎ᠠ;ᠵᠣᠭᠣᠰᠤᠨ ᠲᠡᠮᠳᠡᠭᠲᠦ;ᠵᠠᠬ᠎ᠠ ᠵᠡᠭᠡᠯᠢ;ᠦᠨ᠎ᠡ;stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance"
+
+#. The name of an app
+#: apps/task-manager/app.toml
+msgid "Task Manager"
+msgstr "ᠡᠭᠦᠷᠭᠡ᠎ᠶᠢᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠤᠷ"
+
+#. What kind of app it is
+#: apps/task-manager/app.toml
+msgid "System Monitor"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠬᠢᠨᠠᠯᠲᠠ"
+
+#. What an app is for
+#: apps/task-manager/app.toml
+msgid "View running apps and processes, and quit them"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠠ ᠶᠠᠪᠤᠴᠠ᠎ᠶᠢ ᠦᠵᠡᠬᠦ᠂ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠡᠴᠡ ᠭᠠᠷᠬᠤ"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Processes"
+msgstr "ᠶᠠᠪᠤᠴᠠ"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Performance"
+msgstr "ᠴᠢᠳᠠᠮᠵᠢ"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Energy"
+msgstr "ᠡᠨᠧᠷᠭᠢ"
+
+#. An item in the menu of an app’s icon
+#: apps/task-manager/app.toml
+msgid "Tasks"
+msgstr "ᠡᠭᠦᠷᠭᠡ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/task-manager/app.toml
+msgid "process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
+msgstr "ᠶᠠᠪᠤᠴᠠ;ᠰᠢᠢᠳᠪᠦᠷᠢᠯᠡᠭᠦᠷ;ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ;ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ;ᠰᠦᠯᠵᠢᠶ᠎ᠡ;ᠳ᠋ᠢᠰᠺ;ᠭᠠᠷᠬᠤ;ᠠᠯᠪᠠᠳᠠᠨ ᠭᠠᠷᠬᠤ;ᠬᠢᠨᠠᠯᠲᠠ;process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance"
+
+#. The name of an app
+#. What kind of app it is
+#: apps/terminal/app.toml
+msgid "Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ"
+
+#. What an app is for
+#: apps/terminal/app.toml
+msgid "Use the command line"
+msgstr "ᠵᠠᠷᠯᠢᠭ᠎ᠤᠨ ᠮᠥᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/terminal/app.toml
+msgid "shell;prompt;command;commandline;console;run;programs"
+msgstr "ᠵᠠᠷᠯᠢᠭ;ᠵᠠᠷᠯᠢᠭ᠎ᠤᠨ ᠮᠥᠷ;ᠦᠵᠦᠭᠦᠷ;ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ;ᠫᠷᠣᠭᠷᠠᠮ;shell;prompt;command;commandline;console;run;programs"
+
+#. The name of an app
+#: apps/torrents/app.toml
+msgid "Torrents"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ"
+
+#. What kind of app it is
+#: apps/torrents/app.toml
+msgid "BitTorrent Client"
+msgstr "BitTorrent ᠪᠠᠭᠤᠯᠭᠠᠭᠤᠷ"
+
+#. What an app is for
+#: apps/torrents/app.toml
+msgid "Download and share files over BitTorrent"
+msgstr "BitTorrent᠎ᠢᠶᠠᠷ ᠹᠠᠢᠯ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ ᠪᠠ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/torrents/app.toml
+msgid "torrent;bittorrent;magnet;download;p2p;share"
+msgstr "ᠲᠣᠷᠷᠧᠨᠲ;ᠪᠠᠭᠤᠯᠭᠠᠬᠤ;ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ;torrent;bittorrent;magnet;download;p2p;share"
+
+#. The name of an app
+#: apps/trackpad/app.toml
+msgid "Trackpad"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ"
+
+#. What kind of app it is
+#: apps/trackpad/app.toml
+msgid "Remote Trackpad and Keyboard"
+msgstr "ᠠᠯᠤᠰ᠎ᠤᠨ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ"
+
+#. What an app is for
+#: apps/trackpad/app.toml
+msgid "Control the pointer and keyboard of your other devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠵᠢᠭᠠᠭᠴᠢ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ᠎ᠢ ᠤᠳᠤᠷᠢᠳᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/trackpad/app.toml
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠬᠠᠪᠲᠠᠰᠤ;ᠬᠤᠯᠤᠭᠠᠨ᠎ᠠ;ᠵᠢᠭᠠᠭᠴᠢ;ᠳᠠᠷᠤᠭᠤᠯ᠎ᠤᠨ ᠲᠠᠪᠠᠭ;ᠠᠯᠤᠰ᠎ᠤᠨ;ᠤᠳᠤᠷᠢᠳᠬᠤ;ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠮᠵᠢᠶ᠎ᠡ;touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+
+#. The name of an app
+#: apps/translate/app.toml
+msgid "Translate"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#. What kind of app it is
+#: apps/translate/app.toml
+msgid "Translator"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/translate/app.toml
+msgid "Translate text into another language"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠯᠡ᠎ᠪᠡᠷ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translate/app.toml
+msgid "translate;translation;translator;language;foreign;phrases;interpreter"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠬᠤ;ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ;ᠣᠷᠴᠢᠭᠤᠯᠤᠭᠤᠷ;ᠬᠡᠯᠡ;ᠭᠠᠳᠠᠭᠠᠳᠤ ᠬᠡᠯᠡ;translate;translation;translator;language;foreign;phrases;interpreter"
+
+#. The name of an app
+#: apps/translations/app.toml
+msgid "Translations"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ"
+
+#. What kind of app it is
+#: apps/translations/app.toml
+msgid "Translation Editor"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#. What an app is for
+#: apps/translations/app.toml
+msgid "Translate the texts of apps in PO files"
+msgstr "PO ᠹᠠᠢᠯ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠨ᠎ᠦ ᠲᠧᠺᠰᠲ᠎ᠢ ᠣᠷᠴᠢᠭᠤᠯᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/translations/app.toml
+msgid "translation;translate;localization;gettext;po;pot;catalog;language;strings"
+msgstr "ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ;ᠣᠷᠴᠢᠭᠤᠯᠬᠤ;ᠬᠡᠯᠡ;ᠲᠧᠺᠰᠲ;translation;translate;localization;gettext;po;pot;catalog;language;strings"
+
+#. The name of an app
+#: apps/video-editor/app.toml
+msgid "Video Editor"
+msgstr "ᠸᠢᠳᠧᠣ᠋᠎ᠶᠢᠨ ᠨᠠᠢᠷᠠᠭᠤᠯᠤᠭᠤᠷ"
+
+#. What kind of app it is
+#: apps/video-editor/app.toml
+msgid "Cut and Convert Videos"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠬᠠᠢᠴᠢᠯᠠᠬᠤ ᠪᠠ ᠬᠥᠷᠪᠡᠭᠦᠯᠬᠦ"
+
+#. What an app is for
+#: apps/video-editor/app.toml
+msgid "Cut, crop, combine and convert videos, and extract their audio"
+msgstr "ᠸᠢᠳᠧᠣ᠋ ᠬᠠᠢᠴᠢᠯᠠᠬᠤ᠂ ᠲᠠᠭᠠᠷᠢᠬᠤ᠂ ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ᠂ ᠬᠥᠷᠪᠡᠭᠦᠯᠬᠦ᠂ ᠳᠠᠭᠤ᠎ᠶᠢ ᠨᠢ ᠭᠠᠷᠭᠠᠵᠤ ᠠᠪᠬᠤ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/video-editor/app.toml
+msgid "video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
+msgstr "ᠸᠢᠳᠧᠣ᠋;ᠬᠠᠢᠴᠢᠯᠠᠬᠤ;ᠲᠠᠢᠷᠠᠬᠤ;ᠲᠠᠭᠠᠷᠢᠬᠤ;ᠬᠤᠪᠢᠶᠠᠬᠤ;ᠨᠡᠢᠯᠡᠭᠦᠯᠬᠦ;ᠬᠥᠷᠪᠡᠭᠦᠯᠬᠦ;ᠠᠪᠴᠢᠭᠤᠯᠬᠤ;ᠳᠠᠭᠤ;video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg"
+
+#. The name of an app
+#: apps/viewer/app.toml
+msgid "Viewer"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What kind of app it is
+#: apps/viewer/app.toml
+msgid "Image and Document Viewer"
+msgstr "ᠵᠢᠷᠤᠭ ᠪᠠ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#. What an app is for
+#: apps/viewer/app.toml
+msgid "View images and PDF files"
+msgstr "ᠵᠢᠷᠤᠭ ᠪᠠ PDF ᠹᠠᠢᠯ ᠦᠵᠡᠬᠦ"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/viewer/app.toml
+msgid "image;picture;photo;pdf;preview;document"
+msgstr "ᠵᠢᠷᠤᠭ;ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ;ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠦᠵᠡᠬᠦ;ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ;image;picture;photo;pdf;preview;document"
+
+#. The name of an app
+#: apps/web-app/app.toml
+msgid "Web App"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ"
+
+#. What an app is for
+#: apps/web-app/app.toml
+msgid "Runs websites that were installed as apps"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠣᠯᠭᠠᠨ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ"

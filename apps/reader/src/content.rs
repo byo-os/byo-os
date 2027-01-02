@@ -7,6 +7,7 @@
 use std::ops::Range;
 
 use byo_feeds::markup::{self, Element, Node};
+use byo_kit::mirror::Writing;
 use serde::{Deserialize, Serialize};
 
 pub const BOLD: u8 = 1;
@@ -14,6 +15,8 @@ pub const ITALIC: u8 = 2;
 pub const CODE: u8 = 4;
 pub const STRIKE: u8 = 8;
 pub const UNDERLINE: u8 = 16;
+/// How a word is read, which is next to it in brackets
+pub const QUIET: u8 = 32;
 
 /// Longer texts and more blocks are cut into several, or left out.
 const LONGEST: usize = 8_000;
@@ -181,6 +184,7 @@ struct Look {
     is_struck: Option<bool>,
     is_hidden: bool,
     align: Option<Align>,
+    writing: Option<Writing>,
 }
 
 impl Look {
@@ -207,6 +211,15 @@ impl Look {
                     look.is_mono = Some(value.contains("mono") || value.contains("courier"))
                 }
                 "text-decoration" => look.is_struck = Some(value.contains("line-through")),
+                // Books still have the names from before it was a standard.
+                "writing-mode" | "-epub-writing-mode" | "-webkit-writing-mode" => {
+                    look.writing = match value {
+                        "vertical-rl" | "tb-rl" | "tb" => Some(Writing::VerticalRl),
+                        "vertical-lr" | "tb-lr" => Some(Writing::VerticalLr),
+                        "horizontal-tb" | "lr-tb" | "lr" => Some(Writing::Horizontal),
+                        _ => look.writing,
+                    }
+                }
                 "display" => look.is_hidden = value == "none",
                 "visibility" => look.is_hidden |= value == "hidden",
                 "text-align" => {
@@ -231,6 +244,7 @@ impl Look {
         self.is_struck = other.is_struck.or(self.is_struck);
         self.is_hidden |= other.is_hidden;
         self.align = other.align.or(self.align);
+        self.writing = other.writing.or(self.writing);
     }
 }
 
@@ -339,6 +353,27 @@ struct Builder<'a> {
     /// What `now` is, once there is something in it
     about: Option<(Kind, u8, Align)>,
     anchors: Vec<String>,
+}
+
+/// How a page is written, if it says so: what its first elements have, or the first one in those, as some have a `div` for all of it
+pub fn writing(root: &Element, sheet: &Sheet) -> Option<Writing> {
+    let mut found = None;
+    let mut next = Some(root);
+    while let Some(element) = next {
+        // What a paragraph says is only about that.
+        if !matches!(
+            &*element.name,
+            "html" | "body" | "div" | "section" | "article" | "main" | ""
+        ) {
+            break;
+        }
+        found = sheet.look(element).writing.or(found);
+        next = element.children.iter().find_map(|n| match n {
+            Node::Element(e) if e.name != "head" => Some(e),
+            _ => None,
+        });
+    }
+    found
 }
 
 /// All that is in an element, as blocks
@@ -523,6 +558,14 @@ impl Builder<'_> {
         }
         match name {
             "sup" => return self.raised(e, &new),
+            // How the characters before it are read. What is for browsers that don't know it isn't needed.
+            "rp" => return,
+            "rt" => {
+                new.style |= QUIET;
+                self.text("（", &new);
+                self.all(e, &new);
+                return self.text("）", &new);
+            }
             "ul" | "ol" | "menu" | "dir" => return self.list(e, &new),
             "q" => {
                 self.text("“", &new);
@@ -909,6 +952,35 @@ mod tests {
             ("xy", Align::Center)
         );
         assert_eq!(all[0].rich.spans, [(0..1, ITALIC)]);
+    }
+
+    #[test]
+    fn readings_of_words() {
+        let all = blocks("<p><ruby>漢字<rp>(</rp><rt>かんじ</rt><rp>)</rp></ruby>だ</p>");
+        assert_eq!(all[0].rich.text, "漢字（かんじ）だ");
+        assert_eq!(all[0].rich.spans, [(2..7, QUIET)]);
+    }
+
+    #[test]
+    fn how_it_is_written() {
+        let of = |html: &str, css: &str| {
+            let mut sheet = Sheet::default();
+            sheet.add(css);
+            writing(&markup::xml(html), &sheet)
+        };
+        let page = "<html class='v'><head><title>a</title></head><body><p>a</p></body></html>";
+        assert_eq!(of(page, ""), None);
+        let css = "html.v { -epub-writing-mode: vertical-rl } p { writing-mode: horizontal-tb }";
+        assert_eq!(
+            of(page, "html.v { -epub-writing-mode: vertical-rl }"),
+            Some(Writing::VerticalRl)
+        );
+        // That is only about a paragraph.
+        assert_eq!(of(page, css), Some(Writing::VerticalRl));
+        assert_eq!(
+            of(page, "body { writing-mode: vertical-lr }"),
+            Some(Writing::VerticalLr)
+        );
     }
 
     #[test]

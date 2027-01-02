@@ -24,24 +24,36 @@
              }
 --- a/src/layout/ui_surface.rs
 +++ b/src/layout/ui_surface.rs
-@@ -264,8 +264,15 @@
+@@ -262,12 +262,15 @@
+                                         buffer: None,
+                                         style,
                                      };
++                                    // BYO/OS: what it needs depends on where its lines go.
++                                    let needs_buffer = match ctx {
++                                        NodeMeasure::Text(text) => {
++                                            text.needs_buffer_for(&measure_args)
++                                        }
++                                        _ => false,
++                                    };
                                      let buffer = get_text_buffer(
-                                         crate::widget::TextMeasure::needs_buffer(
+-                                        crate::widget::TextMeasure::needs_buffer(
 -                                            measure_args.resolve_width().effective,
 -                                            measure_args.resolve_height().effective,
-+                                            // BYO/OS: see `ResolvedAxis::for_text`
-+                                            measure_args
-+                                                .resolve_width()
-+                                                .for_text(known_dimensions.width)
-+                                                .effective,
-+                                            measure_args
-+                                                .resolve_height()
-+                                                .for_text(known_dimensions.height)
-+                                                .effective,
-                                             available_space.width,
-                                         ),
+-                                            available_space.width,
+-                                        ),
++                                        needs_buffer,
                                          ctx,
+                                         buffer_query,
+                                     );
+@@ -415,7 +418,7 @@
+     if !needs_buffer {
+         return None;
+     }
+-    let NodeMeasure::Text(crate::widget::TextMeasure { info }) = ctx else {
++    let NodeMeasure::Text(crate::widget::TextMeasure { info, .. }) = ctx else {
+         return None;
+     };
+     let Ok(computed) = query.get_mut(info.entity) else {
 --- a/src/measurement.rs
 +++ b/src/measurement.rs
 @@ -48,6 +48,16 @@
@@ -63,7 +75,30 @@
      available_space: AvailableSpace,
 --- a/src/widget/text.rs
 +++ b/src/widget/text.rs
-@@ -203,8 +203,9 @@
+@@ -186,9 +186,22 @@
+ /// Text measurement for UI layout. See [`NodeMeasure`].
+ pub struct TextMeasure {
+     pub info: TextMeasureInfo,
++    /// BYO/OS: its lines go from top to bottom, so that it needs the height where others need the width.
++    pub is_vertical: bool,
+ }
+ 
+ impl TextMeasure {
++    /// BYO/OS: the same for a node, which may have vertical lines
++    pub fn needs_buffer_for(&self, args: &MeasureArgs) -> bool {
++        // See `ResolvedAxis::for_text`
++        let width = args.resolve_width().for_text(args.known_width).effective;
++        let height = args.resolve_height().for_text(args.known_height).effective;
++        match self.is_vertical {
++            true => Self::needs_buffer(height, width, args.available_height),
++            false => Self::needs_buffer(width, height, args.available_width),
++        }
++    }
++
+     /// Checks if the Parley text layout is needed for measuring the text.
+     #[inline]
+     pub const fn needs_buffer(
+@@ -203,17 +216,26 @@
  
  impl Measure for TextMeasure {
      fn measure(&mut self, measure_args: MeasureArgs) -> Vec2 {
@@ -71,13 +106,121 @@
 -        let height = measure_args.resolve_height();
 +        // BYO/OS: see `ResolvedAxis::for_text`
 +        let mut width = measure_args.resolve_width().for_text(measure_args.known_width);
-+        let height = measure_args.resolve_height().for_text(measure_args.known_height);
++        let mut height = measure_args.resolve_height().for_text(measure_args.known_height);
  
          let MeasureArgs {
              available_width,
++            available_height,
+             buffer,
+             font_system,
+             style,
+             ..
+         } = measure_args;
+ 
++        // BYO/OS: from here on, the width is how long lines are.
++        let is_vertical = self.is_vertical;
++        let available_width = match is_vertical {
++            true => available_height,
++            false => available_width,
++        };
++
+         // The text is wrapped inside the content box, so subtract horizontal padding and border.
+         if style.box_sizing == taffy::style::BoxSizing::BorderBox {
+             let context = taffy::Size {
+@@ -223,12 +245,18 @@
+             let calc = |_, _| 0.;
+             let padding = style.padding.resolve_or_zero(context, calc);
+             let border = style.border.resolve_or_zero(context, calc);
+-            let total_x_inset = padding.left + padding.right + border.left + border.right;
++            let mut total_x_inset = padding.left + padding.right + border.left + border.right;
++            if is_vertical {
++                total_x_inset = padding.top + padding.bottom + border.top + border.bottom;
++                core::mem::swap(&mut width, &mut height);
++            }
+             width.min = width.min.map(|min| (min - total_x_inset).max(0.));
+             width.max = width.max.map(|max| (max - total_x_inset).max(0.));
+             width.effective = width
+                 .effective
+                 .map(|effective| (effective - total_x_inset).max(0.));
++        } else if is_vertical {
++            core::mem::swap(&mut width, &mut height);
+         }
+ 
+         let x = width
+@@ -267,11 +295,16 @@
+             |y| Vec2::new(x, y),
+         );
+ 
+-        Vec2::new(
++        let size = Vec2::new(
+             size.x.maybe_clamp(width.min, width.max),
+             size.y.maybe_clamp(height.min, height.max),
+         )
+-        .ceil()
++        .ceil();
++        if is_vertical {
++            Vec2::new(size.y, size.x)
++        } else {
++            size
++        }
+     }
+ }
+ 
+@@ -343,14 +376,17 @@
+         ) {
+             Ok(measure) => {
+                 if block.linebreak == LineBreak::NoWrap {
+-                    let size = measure.max;
++                    let size = block.writing.exchanged(measure.max);
+                     let measure_changed = text_flags.cache_no_wrap_measure(size);
+                     if content_size.is_added() || measure_changed {
+                         content_size.set(NodeMeasure::Fixed(FixedMeasure { size }));
+                     }
+                 } else {
+                     text_flags.clear_no_wrap_measure();
+-                    content_size.set(NodeMeasure::Text(TextMeasure { info: measure }));
++                    content_size.set(NodeMeasure::Text(TextMeasure {
++                        info: measure,
++                        is_vertical: block.writing.is_vertical(),
++                    }));
+                 }
+ 
+                 // Text measure func created successfully, so set `TextNodeFlags` to schedule a recompute
+@@ -411,7 +447,13 @@
+ 
+             let physical_node_size = if block.linebreak == LineBreak::NoWrap {
+                 // With `NoWrap` set, no constraints are placed on the width of the text.
+-                TextBounds::UNBOUNDED
++                match block.writing {
++                    // BYO/OS: this is not about how long lines are, but where the first one is.
++                    bevy_text::Writing::VerticalRl => {
++                        TextBounds::new_horizontal(node.content_box().width())
++                    }
++                    _ => TextBounds::UNBOUNDED,
++                }
+             } else {
+                 let content_box_size = node.content_box().size();
+                 TextBounds::new(content_box_size.x, content_box_size.y)
 --- a/src/widget/text_input_layout.rs
 +++ b/src/widget/text_input_layout.rs
-@@ -432,6 +432,9 @@
+@@ -397,6 +397,8 @@
+                                     font_atlases,
+                                     GlyphCacheKey {
+                                         glyph_id: glyph.id as u16,
++                                        // BYO/OS
++                                        is_turned: false,
+                                     },
+                                 )
+                                 .map(Ok)
+@@ -420,6 +422,7 @@
+                                         &mut scaler,
+                                         text_font.font_smoothing,
+                                         glyph.id as u16,
++                                        false,
+                                     )
+                                 }) else {
+                                     continue;
+@@ -432,6 +435,9 @@
                                      atlas_info,
                                      section_index: brush.section_index,
                                      line_index: line_index as u32,
@@ -87,3 +230,11 @@
                                  });
                              }
  
+@@ -485,6 +491,7 @@
+                                 strikethrough_thickness: metrics.strikethrough_size,
+                                 underline_y,
+                                 underline_thickness,
++                                is_vertical: false,
+                             });
+                         }
+                         PositionedLayoutItem::InlineBox(_inline) => {

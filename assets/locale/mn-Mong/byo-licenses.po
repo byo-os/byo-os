@@ -1,0 +1,293 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/licenses/src/catalog.rs
+msgctxt "programming"
+msgid "Code"
+msgstr "ᠺᠣᠳ᠋"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ ᠪᠠ ᠵᠢᠷᠤᠭ"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "ᠰᠣᠩᠭᠣᠵᠤ ᠪᠣᠯᠬᠤ ᠵᠥᠭᠡᠯᠡᠨ ᠲᠣᠨᠣᠭ"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian ᠪᠠᠭᠯᠠᠭ᠎ᠠ"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine ᠪᠠᠭᠯᠠᠭ᠎ᠠ"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (ᠪᠠᠷᠢᠮᠵᠢᠶ᠎ᠠ ᠲᠧᠺᠰᠲ)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠄ {to}᠃"
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "ᠹᠠᠢᠯ ᠪᠦᠷᠢᠨ ᠪᠤᠰᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "ᠶᠡᠷᠦᠩᠬᠡᠢ ᠪᠠᠢᠳᠠᠯ"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "ᠪᠦᠬᠦ ᠰᠢᠭᠰᠢᠨ ᠰᠣᠩᠭᠣᠯᠲᠠ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ"
+msgstr[1] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "ᠪᠦᠭᠦᠳᠡ"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠂ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+msgstr[1] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠂ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+msgstr[1] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "BYO/OS ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "BYO/OS ᠪᠦᠷᠢᠯᠳᠦᠬᠦᠨ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ ᠪᠠᠢᠭᠤᠯᠬᠤ"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠡᠬᠢ ᠺᠣᠳ᠋᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ byo-licenses-collect ᠵᠠᠷᠯᠢᠭ᠎ᠢ ᠶᠠᠪᠤᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "{license} ᠪᠠᠢᠬᠤ ᠮᠠᠭᠠᠳᠯᠠᠯ᠎ᠲᠠᠢ"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠮᠡᠳᠡᠭᠡ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "ᠰᠢᠭᠰᠢᠭᠦᠷ᠎ᠲᠦ ᠲᠣᠬᠢᠷᠠᠬᠤ ᠪᠠᠭᠯᠠᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "ᠡᠨᠡ ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠳᠤ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠧᠺᠰᠲ ᠦᠭᠡᠢ᠃"
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ ᠡᠨᠡ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+msgstr[1] "{count} ᠪᠠᠭᠯᠠᠭ᠎ᠠ ᠡᠨᠡ ᠲᠧᠺᠰᠲ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "ᠲᠧᠺᠰᠲ ᠮᠠᠰᠢ ᠤᠷᠲᠤ ᠲᠤᠯᠠ ᠵᠥᠪᠬᠡᠨ ᠡᠬᠢ᠎ᠶᠢ ᠨᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "BYO/OS᠎ᠶᠢᠨ ᠪᠦᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ᠎ᠳᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠫᠷᠣᠭᠷᠠᠮ᠄ {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠫᠷᠣᠭᠷᠠᠮ᠄ {programs} ᠪᠣᠯᠣᠨ ᠪᠤᠰᠤᠳ {count}"
+msgstr[1] "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠫᠷᠣᠭᠷᠠᠮ᠄ {programs} ᠪᠣᠯᠣᠨ ᠪᠤᠰᠤᠳ {count}"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠡᠷᠬᠡ"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ᠪᠠ ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠ ᠪᠠᠰᠠ {count}"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "{count} ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠡᠷᠬᠡ ᠡᠵᠡᠮᠰᠢᠭᠴᠢ"
+msgstr[1] "{count} ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠡᠷᠬᠡ ᠡᠵᠡᠮᠰᠢᠭᠴᠢ"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "ᠭᠣᠣᠯ ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠡᠷᠬᠡ ᠡᠵᠡᠮᠰᠢᠭᠴᠢ"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#. Title of the window with information about an app
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "ᠲᠤᠬᠠᠢ"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "ᠬᠡᠪᠯᠡᠯ {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "{name} ᠭᠡᠬᠦ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠲᠤᠬᠠᠢ"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠡᠬᠢ᠎ᠶᠢᠨ ᠵᠣᠬᠢᠶᠠᠭᠴᠢ"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "{program} ᠫᠷᠣᠭᠷᠠᠮ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "ᠰᠢᠯᠲᠠᠭᠠᠨ᠎ᠢ ᠵᠢᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠯ᠎ᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢᠨ ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "ᠬᠡᠪᠯᠡᠯ᠎ᠦᠨ ᠡᠷᠬᠡ ᠡᠵᠡᠮᠰᠢᠭᠴᠢ"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "ᠨᠡᠩ ᠣᠯᠠᠨ…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠭᠠᠵᠠᠷ"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "ᠨᠡᠢᠲᠡ᠎ᠶᠢᠨ ᠥᠮᠴᠢ"
+
+#. A kind of software licenses that allow almost everything
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr ""
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr ""
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr ""
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "ᠨᠥᠬᠥᠴᠡᠯ ᠦᠭᠡᠢ"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "ᠨᠥᠬᠥᠴᠡᠯ ᠴᠥᠭᠡᠨ᠂ ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ ᠮᠡᠳᠡᠭᠳᠡᠯ᠎ᠢ ᠬᠡᠪᠡᠭᠡᠷ ᠦᠯᠡᠳᠡᠭᠡᠬᠦ"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢᠨ ᠡᠬᠢ ᠺᠣᠳ᠋ ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠬᠡᠪᠡᠭᠡᠷ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠠᠭᠤᠯᠤᠭᠰᠠᠨ ᠪᠦᠲᠦᠭᠡᠯ᠎ᠦᠨ ᠡᠬᠢ ᠺᠣᠳ᠋ ᠨᠡᠭᠡᠭᠡᠯᠲᠡᠲᠡᠢ ᠬᠡᠪᠡᠭᠡᠷ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠪᠤᠶᠤ ᠥᠪᠡᠰᠦᠪᠡᠨ ᠲᠣᠭᠲᠠᠭᠠᠭᠰᠠᠨ ᠨᠥᠬᠥᠴᠡᠯ"

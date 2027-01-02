@@ -36,6 +36,7 @@ import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -117,7 +118,7 @@ private fun Caption(widget: Widget, height: Dp) {
             return@Row
         }
         if (symbol != null) {
-            Icon(symbol, null, Modifier.size(ButtonDefaults.iconSizeFor(height)))
+            Icon(symbol, null, Modifier.size(ButtonDefaults.iconSizeFor(height)).turned(widget))
         }
         Text(
             widget.props["label"] ?: widget.spoken,
@@ -132,8 +133,11 @@ private fun Caption(widget: Widget, height: Dp) {
 @Composable
 internal fun IconOf(widget: Widget, size: Dp = ICON.dp) {
     val symbol = LocalSymbols.current.find(widget.text("icon"))
-    if (symbol == null || widget.has("drawn-icon")) Spacer(Modifier.size(size)) else Icon(symbol, null, Modifier.size(size))
+    if (symbol == null || widget.has("drawn-icon")) Spacer(Modifier.size(size)) else Icon(symbol, null, Modifier.size(size).turned(widget))
 }
+
+/** An arrow to where lines come from points to the other side in languages from right to left. */
+private fun Modifier.turned(widget: Widget) = if (widget.has("mirrored-icon")) scale(-1f, 1f) else this
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

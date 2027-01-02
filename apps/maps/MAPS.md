@@ -215,6 +215,9 @@ nowhere. They are chosen for all that can be seen: the rows of `style.rs` say wh
 is left out. At most 80 are there. They stay while the map moves, and others fade in at the edges. Streets have theirs along a straight part, if there is one that is
 long enough. The names are in the language of the computer if there are any, and otherwise what people there call it.
 
+- If a street goes up or down steeply (by more than 55°), its name has its letters below each other in scripts that can do that, as on maps of Japan and China: 明治通り
+  isn't turned by 90° then. While the map is turned, it stays like that down to 40°, so that names don't change back and forth. In Mongolian script, names of places always go down,
+  below their dot. In Cyrillic, Latin and so on, nothing of that happens.
 - Nobody tells an app how wide a text is before it is drawn, so that is guessed, and a bit more than it needs.
 - The line around them in the color of the ground is the `outline` of the view that all of them are in, as `text` has none.
 - Points can be clicked, and are chosen like something that was looked for. That asks nobody.

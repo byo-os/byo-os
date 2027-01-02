@@ -209,7 +209,10 @@ fn stage(app: &App) -> Part {
                     match place {
                         Place::Controls => controls(&values, page),
                         Place::Buttons => buttons(page),
-                        Place::Fields => fields(&values, page),
+                        Place::Fields => {
+                            fields(&values, page);
+                            formats(page);
+                        }
                         Place::Dialogs => dialogs(page),
                         Place::Lists => {}
                     }
@@ -327,6 +330,162 @@ fn controls(values: &Values, page: &mut Page) {
                 page.put("progress-bar", "busy", &[val("class", "w-48")]);
             },
         );
+        // Translators: A wheel that turns while something goes on
+        form::row("about-spinner", tr!("Spinner"), "", page, |page| {
+            page.view("spinners", in_row, |page| {
+                for size in ["sm", "md", "lg"] {
+                    page.put("spinner", &format!("spinner-{size}"), &[val("size", size)]);
+                }
+            });
+        });
+        // Translators: A round control that one turns, as on a stereo
+        form::row("about-dial", tr!("Dials"), "", page, |page| {
+            page.view("dials", in_row, |page| {
+                let volume = value(values, "dial-volume", "40");
+                // Translators: How loud something is
+                let label = val("label", tr!("Volume"));
+                page.put("dial", "dial-volume", &[label, volume]);
+                let props = [
+                    // Translators: Whether sound comes from the left or the right
+                    val("label", tr!("Balance")),
+                    value(values, "dial-balance", "0"),
+                    val("min", "-50"),
+                    val("max", "50"),
+                    val("from", "0"),
+                    val("mark", "0"),
+                ];
+                page.put("dial", "dial-balance", &props);
+            });
+        });
+    });
+    // Translators: What only shows something, or leads somewhere else
+    form::card("signs", tr!("Lights, links and help"), page, |page| {
+        form::row("about-lights", tr!("Status lights"), "", page, |page| {
+            page.view("lights", in_row, |page| {
+                for (state, label) in [
+                    ("good", tr!("Connected")),
+                    ("warning", tr!("Slow")),
+                    ("bad", tr!("Failed")),
+                    ("info", tr!("New")),
+                    ("off", tr!("Off")),
+                ] {
+                    let props = [val("state", state), val("label", label)];
+                    page.put("status-light", &format!("light-{state}"), &props);
+                }
+            });
+        });
+        form::row("about-links", tr!("Links"), "", page, |page| {
+            page.view("links", in_row, |page| {
+                let url = val("url", "https://example.org");
+                let link = [val("label", tr!("Website")), url.clone()];
+                page.put("hyperlink", "link-1", &link);
+                // Translators: A link that someone has followed before
+                let visited = [val("label", tr!("Visited")), url, flag("visited")];
+                page.put("hyperlink", "link-2", &visited);
+                // Translators: A word that is explained when one presses it
+                let term = [val("label", tr!("Term")), val("variant", "term")];
+                page.put("hyperlink", "link-3", &term);
+            });
+        });
+        form::row("about-help", tr!("Help button"), "", page, |page| {
+            page.put("help-button", "help", &[]);
+        });
+    });
+}
+
+/// Fields that only take something of one form
+fn formats(page: &mut Page) {
+    let mut card = |name: &str, label: &str, all: &[(&str, &str, &[Prop])]| {
+        form::card(name, label, page, |page| {
+            for (name, label, props) in all {
+                form::row(&format!("about-{name}"), label, "", page, |page| {
+                    let mut props = props.to_vec();
+                    props.push(val("class", "w-56"));
+                    props.push(val("aria-label", *label));
+                    page.put("text-field", &format!("format-{name}"), &props);
+                });
+            }
+        });
+    };
+    let amount = val("default-value", "-1234.5");
+    card(
+        "number-fields",
+        tr!("Numbers"),
+        &[
+            (
+                "number",
+                tr!("Number"),
+                &[val("format", "number"), amount.clone()],
+            ),
+            (
+                "currency",
+                // Translators: An amount of money
+                tr!("Currency"),
+                &[val("format", "currency"), amount.clone()],
+            ),
+            (
+                "accounting",
+                // Translators: How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+                tr!("Accounting"),
+                &[val("format", "accounting"), amount],
+            ),
+            (
+                "percent",
+                tr!("Percent"),
+                &[
+                    val("format", "percent"),
+                    val("default-value", "12.5"),
+                    val("min", "0"),
+                    val("max", "100"),
+                ],
+            ),
+        ],
+    );
+    card(
+        "mask-fields",
+        // Translators: Fields for phone numbers and so on, which check what one types
+        tr!("With a format"),
+        &[
+            ("phone", tr!("Phone"), &[val("format", "phone")]),
+            ("email", tr!("Email"), &[val("format", "email")]),
+            // Translators: The number of a credit card
+            ("card", tr!("Card number"), &[val("format", "card")]),
+            ("ip", tr!("IP address"), &[val("format", "ipv4 ipv6")]),
+            (
+                "mac",
+                tr!("MAC address"),
+                &[
+                    val("format", "mac"),
+                    val("default-value", "00:00:5e:00:53:01"),
+                ],
+            ),
+            (
+                "serial",
+                tr!("Serial number"),
+                &[val("mask", "AAA-0000"), flag("required")],
+            ),
+        ],
+    );
+    form::card("choice-fields", tr!("With choices"), page, |page| {
+        let class = val("class", "w-56");
+        // Translators: A field with a list of values, where one can also type something else
+        form::row("about-combo", tr!("Combo box"), "", page, |page| {
+            let props = [
+                val("options", fruits()),
+                val("default-value", "banana"),
+                class.clone(),
+            ];
+            page.put("combo-box", "combo", &props);
+        });
+        // Translators: A field where each value is a small box of its own, such as people that a mail goes to
+        form::row("about-tokens", tr!("Token field"), "", page, |page| {
+            let props = [
+                val("options", fruits()),
+                val("default-values", format!("apple={}", tr!("Apple"))),
+                class,
+            ];
+            page.put("token-field", "tokens", &props);
+        });
     });
 }
 

@@ -80,7 +80,8 @@ fn preview(scheme: &str, label: &str, is_chosen: bool, page: &mut Page) {
         &format!("scheme-{scheme}"),
         "flex flex-col items-center gap-1",
         |page| {
-            let class = format!("w-[96px] h-[60px] {border} {back} p-2 overflow-clip");
+            let class =
+                format!("flow-horizontal w-[96px] h-[60px] {border} {back} p-2 overflow-clip");
             page.view(&part("back"), &class, |page| {
                 let class = format!("w-full h-full rounded {window} flex flex-col overflow-clip");
                 page.view(&part("window"), &class, |page| {
@@ -408,6 +409,9 @@ const SMOOTHING: [(&str, &str); 4] = [
     ("off", tr_later!("Never")),
 ];
 
+/// Nothing is only said by its color.
+const DIFFERENTIATE: &str = "differentiate-without-color";
+
 /// What makes everything easier to see, also on the page for that
 pub fn reading(look: &[Prop], page: &mut Page) {
     let get = |name| get(look, name).unwrap_or_default();
@@ -438,9 +442,18 @@ pub fn reading(look: &[Prop], page: &mut Page) {
                 tr!("Reduce motion"),
                 has(look, "reduced-motion"),
             ),
+            (
+                DIFFERENTIATE,
+                tr!("Differentiate without color"),
+                has(look, DIFFERENTIATE),
+            ),
         ];
         for (id, label, is_on) in boxes {
-            row(&format!("{id}-r"), label, "", page, |page| {
+            let note = match id {
+                DIFFERENTIATE => tr!("Status lights have different shapes."),
+                _ => "",
+            };
+            row(&format!("{id}-r"), label, note, page, |page| {
                 switch(id, is_on, page);
             });
         }
@@ -496,9 +509,9 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             true => val("contrast", "high"),
             false => Prop::remove("contrast"),
         }),
-        ("change", "reduced-motion") => Some(match is_checked {
-            true => flag("reduced-motion"),
-            false => Prop::remove("reduced-motion"),
+        ("change", "reduced-motion" | DIFFERENTIATE) => Some(match is_checked {
+            true => flag(id),
+            false => Prop::remove(id),
         }),
         _ => None,
     }

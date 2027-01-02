@@ -4,10 +4,12 @@ mod bars;
 mod button;
 mod checks;
 mod choices;
+mod link;
 mod progress;
 mod select;
 mod slider;
 mod source_item;
+mod spinner;
 mod stepper;
 mod text_frame;
 
@@ -27,7 +29,7 @@ use crate::{inbox, menus};
 pub use bars::{note, settle};
 
 /// All that this host has, for `types`
-pub const TYPES: [&str; 21] = [
+pub const TYPES: [&str; 23] = [
     "window",
     "menu",
     "alert",
@@ -45,6 +47,8 @@ pub const TYPES: [&str; 21] = [
     "slider",
     "stepper",
     "progress-bar",
+    "spinner",
+    "hyperlink",
     "toolbar",
     "button-group",
     "source-item",
@@ -70,6 +74,7 @@ button.osd.byo-tool { min-width: 24px; min-height: 24px; }
 .linked button.byo-middle { border-radius: 0; margin-left: -1px; }
 .linked button.byo-last:dir(ltr), .linked button.byo-first:dir(rtl) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
 .linked button.byo-first:dir(ltr), .linked button.byo-last:dir(rtl) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+button.byo-link { min-height: 0; padding: 0; }
 .byo-row, .byo-row > row { min-height: 0; margin: 0; padding: 0; }
 .byo-row > row.byo-over { box-shadow: inset 0 0 0 2px @accent_bg_color; }
 entry.byo-frame { min-width: 0; min-height: 0; padding: 0; }
@@ -233,6 +238,8 @@ fn make(node: NodeId, name: &str) -> Option<Native> {
         "slider" => Box::new(slider::Slider::new(&teller)),
         "stepper" => Box::new(stepper::Stepper::new(&teller)),
         "progress-bar" => Box::new(progress::Progress::new()),
+        "spinner" => Box::new(spinner::Spinner::new()),
+        "hyperlink" => Box::new(link::Link::new(&teller)),
         "button-group" => Box::new(bars::Group::new()),
         "source-item" => Box::new(source_item::SourceItem::new()),
         "text-frame" => Box::new(text_frame::TextFrame::new()),

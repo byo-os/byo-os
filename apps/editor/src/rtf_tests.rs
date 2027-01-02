@@ -25,7 +25,7 @@ fn content(text: &str, spans: &str, paragraphs: &str) -> Content {
 
 #[track_caller]
 fn round(content: &Content) -> String {
-    let written = write(&content.to_paragraphs(), &Base::default());
+    let written = write(&content.to_paragraphs(), &Base::default(), None);
     let document = read(&written).unwrap();
     assert_eq!(Content::from_paragraphs(&document.paragraphs), *content);
     assert_eq!(document.base, Base::default());
@@ -86,15 +86,32 @@ fn fonts_and_sizes_stay() {
         size: 22,
     };
     let text = content("Title\ntext\nmore", "", "0 heading-1, 2 heading-3");
-    let document = read(&write(&text.to_paragraphs(), &base)).unwrap();
+    let document = read(&write(&text.to_paragraphs(), &base, None)).unwrap();
     assert_eq!(document.base, base);
     assert_eq!(Content::from_paragraphs(&document.paragraphs), text);
     let odd = Base {
         font: "A;b\\{}é".into(),
         size: -4,
     };
-    let document = read(&write(&text.to_paragraphs(), &odd)).unwrap();
+    let document = read(&write(&text.to_paragraphs(), &odd, None)).unwrap();
     assert_eq!(document.base.font, "Ab\\{}é");
+}
+
+#[test]
+fn directions_stay() {
+    let text = content("a", "", "").to_paragraphs();
+    for writing in [
+        None,
+        Some(Writing::Horizontal),
+        Some(Writing::VerticalLr),
+        Some(Writing::VerticalRl),
+    ] {
+        let bytes = write(&text, &Base::default(), writing);
+        assert_eq!(read(&bytes).unwrap().writing, writing);
+    }
+    // From others
+    let bytes = b"{\\rtf1\\ansi\\stextflow1 a}";
+    assert_eq!(read(bytes).unwrap().writing, Some(Writing::VerticalRl));
 }
 
 #[test]
@@ -305,7 +322,7 @@ fn broken_files() {
     ] {
         let document = read(text.as_bytes()).unwrap();
         assert!(!document.paragraphs.is_empty(), "{text}");
-        write(&document.paragraphs, &document.base);
+        write(&document.paragraphs, &document.base, document.writing);
     }
     assert_eq!(open("{\\rtf1 a}}}}{{ b").0.text, "a");
 }
@@ -377,7 +394,12 @@ fn random_files() {
             text.push_str(parts[random(parts.len())]);
         }
         let (first, document) = open(&text);
-        let again = read(&write(&document.paragraphs, &document.base)).unwrap();
+        let again = read(&write(
+            &document.paragraphs,
+            &document.base,
+            document.writing,
+        ))
+        .unwrap();
         assert_eq!(
             Content::from_paragraphs(&again.paragraphs).text,
             first.text,

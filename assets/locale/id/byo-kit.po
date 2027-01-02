@@ -350,6 +350,14 @@ msgstr "Riwayat"
 msgid "Other Devices"
 msgstr "Perangkat Lain"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Mongolia (Sirilik)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Mongolia (Tradisional)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"

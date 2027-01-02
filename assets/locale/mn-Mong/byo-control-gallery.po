@@ -1,0 +1,332 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "ᠠᠰᠠᠭᠤᠳᠠᠯ ᠠᠰᠠᠭᠤᠬᠤ…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠦᠢᠯᠡᠳᠦᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "ᠠᠯᠢᠮ᠎ᠠ"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "ᠭᠠᠳᠢᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr ""
+
+#. An app that shows buttons, switches, sliders and so on
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "ᠤᠳᠤᠷᠢᠳᠬᠤ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠦᠵᠡᠰᠬᠦᠯᠡᠩ"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "ᠵᠢᠮᠢᠰ"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠡᠰᠡᠪᠡᠯ ᠬᠠᠭᠠᠭᠰᠠᠨ"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ ᠨᠢᠳᠦ"
+
+#. A checkbox that is neither on nor off
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "ᠬᠣᠯᠢᠮᠠᠭ"
+
+#. An example of a button or checkbox that can’t be used
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "ᠴᠠᠭᠠᠵᠠᠯᠠᠭᠰᠠᠨ"
+
+#. A control that is on or off
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠠᠭᠠᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "ᠡᠬᠢᠨ᠎ᠳᠦ᠎ᠪᠡᠨ ᠨᠡᠭᠡᠭᠡᠭᠰᠡᠨ ᠪᠠᠢᠳᠠᠭ᠃"
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠨᠢᠭᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ ᠬᠠᠭᠠᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "ᠬᠡᠳ ᠬᠡᠳᠦᠨ᠎ᠦ ᠨᠢᠭᠡ"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "ᠦᠰᠦᠷᠦᠨ ᠭᠠᠷᠬᠤ ᠲᠣᠪᠶᠣᠭ"
+
+#. A control with a few choices next to each other
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "ᠬᠡᠰᠡᠭ"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "ᠨᠢᠭᠡ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠶᠠᠭᠤᠮ᠎ᠠ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "ᠵᠢᠮᠢᠰ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "ᠲᠣᠭ᠎ᠠ"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "ᠭᠤᠯᠠᠰᠤᠭᠤᠯᠤᠭᠴᠢ"
+
+#. A control with a plus and a minus to change a number
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "ᠨᠡᠮᠡᠬᠦ ᠬᠠᠰᠤᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "ᠠᠬᠢᠴᠠ"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "ᠬᠡᠳᠦᠢ ᠤᠳᠠᠬᠤ᠎ᠶᠢ ᠬᠡᠨ ᠴᠤ ᠮᠡᠳᠡᠬᠦ ᠦᠭᠡᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "ᠡᠩ᠎ᠦᠨ"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠴᠢᠬᠤᠯᠠ"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "ᠬᠦᠷᠢᠶ᠎ᠡ ᠦᠭᠡᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "ᠲᠥᠷᠥᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "ᠮᠠᠰᠢ ᠶᠡᠬᠡ"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "ᠣᠷᠣᠨ ᠵᠠᠢ᠎ᠪᠠᠨ ᠳᠦᠭᠦᠷᠭᠡᠭᠰᠡᠨ"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "ᠪᠥᠮᠪᠥᠯᠭᠡ"
+
+#. Where one enters text
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "ᠲᠧᠺᠰᠲ"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "ᠶᠠᠮᠠᠷ ᠨᠢᠭᠡ ᠲᠧᠺᠰᠲ"
+
+#: apps/gallery/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "ᠬᠣᠭᠣᠰᠣᠨ"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "ᠬᠡᠨ ᠴᠤ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "ᠣᠯᠠᠨ ᠮᠥᠷ"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"ᠨᠢᠭᠡ ᠮᠥᠷ\n"
+"ᠪᠠᠰᠠ ᠨᠢᠭᠡ ᠮᠥᠷ"
+
+#: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "ᠰᠠᠮᠪᠠᠷ᠎ᠠ᠎ᠲᠠᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "ᠵᠦᠢᠯ {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "ᠠᠩᠬᠠᠷᠤᠭᠤᠯᠭ᠎ᠠ ᠪᠠ ᠳᠡᠳ ᠴᠣᠩᠬᠣ"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ ᠭᠠᠷᠪᠠ"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "ᠨᠢᠭᠡ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "ᠠᠶᠤᠯᠲᠠᠢ ᠠᠰᠠᠭᠤᠳᠠᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "ᠤᠰᠠᠳᠬᠠᠬᠤ ᠪᠠ ᠦᠭᠡᠢᠰᠬᠡᠬᠦ"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#. An example of an alert that asks whether to save
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "ᠭᠤᠷᠪᠠᠨ ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ᠎ᠲᠡᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠠᠰᠠᠭᠤᠬᠤ"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ ᠪᠠ ᠰᠣᠩᠭᠣᠬᠤ ᠨᠢᠳᠦ᠎ᠲᠡᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "ᠳᠡᠳ ᠴᠣᠩᠬᠣ"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "ᠥᠪᠡᠷ᠎ᠦᠨ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ ᠪᠠ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠲᠠᠢ"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "ᠦᠳᠡ᠎ᠶᠢᠨ ᠬᠣᠭᠣᠯᠠ"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "ᠪᠦᠲᠦᠨ ᠡᠳᠦᠷ"
+
+#. Buttons, switches, sliders and so on in windows
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "ᠤᠳᠤᠷᠢᠳᠬᠤ ᠬᠡᠰᠡᠭ"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠬᠤ ᠴᠣᠩᠬᠣ"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠡᠭᠦᠨ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "《ᠲᠥᠯᠥᠪᠯᠡᠭᠡ》᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "《ᠲᠥᠯᠥᠪᠯᠡᠭᠡ》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠤᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠤᠤ?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠣᠯ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "《Office》᠎ᠤᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠰᠠᠨᠠᠬᠤ"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠦᠢᠯᠡ ᠶᠠᠪᠤᠳᠠᠯ"

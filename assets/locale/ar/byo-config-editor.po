@@ -528,6 +528,10 @@ msgid "Reduce animations to a minimum."
 msgstr "تقليل الحركات إلى الحد الأدنى."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "إظهار ما لا يوضحه سوى اللون بالأشكال أيضًا، كما في مصابيح الحالة."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "إظهار كل شيء كما على كمبيوتر مكتبي أو كما على هاتف. مع \"auto\" يعتمد ذلك على حجم الشاشة."
 
@@ -786,6 +790,10 @@ msgstr "نمط زري رجوع وتقدم في أشرطة الأدوات: زرا
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "موضع أزرار الزيادة والإنقاص. إذا كانت القيمة فارغة، تحدد السمة ذلك."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "التدريج حول الأقراص الدوّارة: قوس أو خطوط. إذا كان فارغًا، تقرّر السمة."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1290,6 +1298,10 @@ msgstr "فتح الملفات في علامات تبويب بدلاً من نو�
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "الملفات المفتوحة مؤخرًا."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "ما إذا كان النص أفقيًا أو عموديًا. يتبع \"auto\" النص."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1834,6 +1846,10 @@ msgstr "العملة المقترحة، مثل \"EUR\". يتبع \"auto\" الم
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "لغات التطبيقات، الأفضل أولاً، مثل \"pt-BR en\". إذا لم تُعيّن، تُستخدم لغة النظام."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "ما إذا كانت التطبيقات تُعرض من أعلى إلى أسفل، وهي ميزة تجريبية. “auto” يتبع اللغة، مثل المنغولية."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

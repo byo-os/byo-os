@@ -101,7 +101,7 @@ pub fn window(page: &mut Page) {
             page.view("sound", class, |_| ());
             let side = |page: &mut Page| {
                 split::phone_bar(page, "w", tr!("Audio Recorder"));
-                page.view("side-top", "w-full desktop:h-safe-top shrink-0", |_| ());
+                page.view("side-top", split::ABOVE_ALL, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", "48"),

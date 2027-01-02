@@ -251,6 +251,8 @@ impl Kind for SourceItem {
         let sign = sign.filter(|_| !props.has("drawn-icon"));
         if let Some(sign) = sign {
             self.icon.SetGlyph(&sign.to_string())?;
+            self.icon
+                .SetMirroredWhenRightToLeft(props.has("mirrored-icon"))?;
         }
         let [ink, _, weak] = colors::ink(self.is_dark);
         let ink = brush(if is_disabled { weak } else { ink })?;

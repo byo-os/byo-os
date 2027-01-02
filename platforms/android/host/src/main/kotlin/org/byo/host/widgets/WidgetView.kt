@@ -14,7 +14,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import kotlinx.coroutines.awaitCancellation
 import org.byo.host.engine.Item
 import org.byo.host.engine.Widget
@@ -24,14 +26,17 @@ import org.byo.host.system.Symbols
 @Composable
 internal fun WidgetView(item: Item, widget: Widget) {
     val start = widget.name == "checkbox" || widget.name == "switch" || widget.name == "radio-group"
-    Box(
-        // The engine has the focus, and says where to show it.
-        Modifier.focusProperties { canFocus = false },
-        contentAlignment = if (start) Alignment.CenterStart else Alignment.Center,
-        // The one with tabs would make each as wide as all of them.
-        propagateMinConstraints = !start && widget.name != "tab-bar",
-    ) {
-        WidgetBody(widget, item.chosen, Act(item))
+    val direction = if (widget.has("rtl")) LayoutDirection.Rtl else LayoutDirection.Ltr
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        Box(
+            // The engine has the focus, and says where to show it.
+            Modifier.focusProperties { canFocus = false },
+            contentAlignment = if (start) Alignment.CenterStart else Alignment.Center,
+            // The one with tabs would make each as wide as all of them.
+            propagateMinConstraints = !start && widget.name != "tab-bar",
+        ) {
+            WidgetBody(widget, item.chosen, Act(item))
+        }
     }
 }
 

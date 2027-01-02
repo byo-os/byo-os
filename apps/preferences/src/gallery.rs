@@ -18,8 +18,9 @@ use byo_scenes::walls;
 
 use crate::parts::ring;
 
-/// How wide tiles are at least. As many are next to each other as there is space for, and they share what is left.
-pub const TILE: &str = "flex-1 min-w-[144px] max-w-[200px]";
+/// How wide tiles are at least. As many are next to each other as there is space for, and they share what is left. If text goes down,
+/// they are below each other, and the pictures aren't turned, so each only needs the height of one.
+pub const TILE: &str = "flex-1 min-w-[144px] max-w-[200px] vertical-ui:min-w-[90px]";
 
 /// How large a picture is in its tile, always with the shape of a screen, and with how many pixels
 pub const SIZE: &str = "w-[144px] h-[90px]";
@@ -174,7 +175,8 @@ impl Gallery {
     /// Only the picture. `class` says how large it is.
     pub fn picture(&self, id: &str, of: &Of, class: &str, is_chosen: bool, page: &mut Page) {
         let class = format!(
-            "shrink-0 {} overflow-clip pointer-events-none flex {class}",
+            // It has the same shape wherever text goes.
+            "flow-horizontal shrink-0 {} overflow-clip pointer-events-none flex {class}",
             ring(is_chosen)
         );
         page.view(id, &class, |page| {

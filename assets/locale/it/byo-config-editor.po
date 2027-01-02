@@ -512,6 +512,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Riduce al minimo le animazioni."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Mostra anche con forme ciò che altrimenti mostrerebbe solo un colore, come nelle spie di stato."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "Mostra tutto come su un computer o su un telefono. Con “auto”, dipende dalle dimensioni dello schermo."
 
@@ -770,6 +774,10 @@ msgstr "Lo stile di Indietro e Avanti nelle barre degli strumenti: pulsanti come
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "La posizione dei pulsanti dei controlli incrementali. Se vuota, decide il tema."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "La scala intorno alle manopole: un arco o delle linee. Se è vuoto, decide il tema."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1274,6 +1282,10 @@ msgstr "Apre i file in schede anziché in nuove finestre."
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "File aperti di recente."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "Se il testo è orizzontale o verticale. “auto” segue il testo."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1818,6 +1830,10 @@ msgstr "La valuta suggerita, ad esempio “EUR”. “auto” segue la zona."
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "Le lingue delle app, a partire dalla preferita, ad esempio “it en”. Se vuoto, quella del sistema."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "Se le app sono disposte dall’alto in basso, il che è una beta. “auto” segue la lingua, come il mongolo."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

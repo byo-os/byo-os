@@ -1,0 +1,950 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "《container》 ᠫᠷᠣᠭᠷᠠᠮ᠎ᠤᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS᠂ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠪᠦᠷᠢ᠎ᠳᠦ ᠨᠢᠭᠡ ᠬᠡᠢᠰᠪᠦᠷᠢ ᠮᠠᠰᠢᠨ"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "ᠡᠨᠡ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠨᠢᠭᠡᠨᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ᠃"
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "ᠡᠨᠡ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "ᠡᠨᠡ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠲᠦ Shell ᠦᠭᠡᠢ᠃"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠲᠡᠢ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠲᠠᠰᠤᠷᠠᠭᠰᠠᠨ᠄ {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠃"
+
+#. The state of a container that isn’t running
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "ᠵᠣᠭᠰᠣᠭᠰᠠᠨ"
+
+#. Docker Compose, which isn’t translated
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Compose ᠲᠥᠰᠥᠯ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ 《docker-compose》 ᠪᠠᠭᠯᠠᠭ᠎ᠠ᠎ᠶᠢ ᠤᠭᠰᠠᠷᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ ᠳᠤᠲᠠᠭᠳᠠᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠳᠠᠭᠤᠰᠪᠠ"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠦᠨ ᠪᠤᠷᠤᠭᠤ᠄ {status}"
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "ᠡᠨᠡ socket ᠨᠢ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠦᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠦᠨ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠦᠨ ᠬᠠᠷᠢᠭᠤᠯᠲᠠ᠎ᠶᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Compose ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠡᠪᠬᠡᠮᠡᠯ…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠦᠯᠵᠢᠶ᠎ᠡ…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "ᠴᠡᠪᠡᠷᠯᠡᠬᠦ…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "ID᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "ᠠᠯᠪᠠᠳᠠᠨ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠦ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#: apps/containers/src/draw.rs
+msgctxt "container"
+msgid "Images"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#. Storage of containers, not loudness
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠬᠠᠢᠬᠤ"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "ᠮᠡᠳᠡᠭᠡ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "Terminal ᠦᠵᠦᠭᠦᠷ"
+
+#. The state of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ"
+
+#. Programs that run containers, such as Docker
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#. A program that runs containers, such as Docker
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ"
+
+#. A button that starts a container from an image
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "ᠴᠡᠪᠡᠷᠯᠡᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "{name} ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "ᠡᠭᠦᠨ᠎ᠳᠦ ᠬᠡᠳᠡᠨ ᠮᠢᠨᠦ᠋ᠲ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "{name} ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠦᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠦᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠄ {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "ᠲᠠᠨ᠎ᠳᠤ ᠳᠠᠷᠠᠭᠠᠬᠢ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠡᠷᠬᠡ ᠦᠭᠡᠢ᠄ {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠬᠠᠮᠢᠶᠠᠷᠤᠭᠴᠢ ᠪᠠ 《docker》 ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠭᠡᠰᠢᠭᠦᠨ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠡᠨᠡ ᠪᠦᠯᠦᠭ᠎ᠦᠨ ᠭᠡᠰᠢᠭᠦᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠪᠦᠷᠢᠨ ᠡᠷᠬᠡ᠎ᠲᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠠᠨ᠎ᠢ ᠨᠡᠮᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠤᠭᠠᠳ ᠳᠠᠬᠢᠨ ᠣᠷᠣᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "ᠪᠠᠢᠳᠠᠯ"
+
+#. Whether the container is running; not a country
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#. Software for a kind of network, not a person
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠬᠦ ᠫᠷᠣᠭᠷᠠᠮ"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "ᠳᠡᠳ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgctxt "container"
+msgid "Image"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#. Network ports
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "ᠦᠵᠦᠭᠦᠷ"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠪᠠᠭᠤᠯᠭᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "ᠡᠪᠬᠡᠮᠡᠯ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "ᠡᠪᠬᠡᠮᠡᠯ ᠨᠢ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠦᠨ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠪᠠᠢᠭᠤᠯᠬᠤ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "《{text}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠢᠭᠰᠠᠨ ᠦᠷ᠎ᠡ ᠳᠦᠩ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver} (ᠳᠣᠲᠣᠭᠠᠳᠤ)"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ᠄ {running} / {total}"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "ᠪᠦᠭᠦᠳᠡ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "ᠲᠡᠭᠦᠰᠭᠡᠯ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠥᠩᠬᠥᠷᠢᠭᠦᠯᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#. When the container is started again: always, unless someone has stopped it
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "ᠵᠣᠭᠰᠣᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠣᠯ"
+
+#. When a container starts again
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "ᠪᠤᠷᠤᠭᠤ ᠭᠠᠷᠪᠠᠯ"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago} (ᠺᠣᠳ᠋ {code})"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "ᠵᠠᠷᠯᠢᠭ"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "ᠠᠵᠢᠯ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ"
+
+#. A label for when the container was started
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "ᠡᠬᠢᠯᠡᠭᠰᠡᠨ"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Ended"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠯᠲᠡ"
+
+#. A label for how often the container was restarted, such as “3 times”
+#: apps/containers/src/draw.rs
+msgctxt "count"
+msgid "Restarted"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠰᠡᠨ"
+
+#. How often a container was restarted
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} ᠤᠳᠠᠭ᠎ᠠ"
+msgstr[1] "{count} ᠤᠳᠠᠭ᠎ᠠ"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ᠎ᠤᠨ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "CPU᠎ᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} CPU"
+msgstr[1] "{count} CPU"
+
+#. A container that may do everything on this computer
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "ᠣᠨᠴᠠᠭᠠᠢ ᠡᠷᠬᠡᠲᠡᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "ᠲᠡᠢᠮᠦ᠂ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠭᠠᠳᠠᠭᠠᠳᠤ ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠢ ᠪᠦᠷᠢᠨ ᠡᠷᠬᠡ᠎ᠲᠡᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Compose ᠲᠥᠰᠥᠯ"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠪᠤᠰᠤᠳ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠲᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ"
+
+#. Folders that a container can use. A noun
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "ᠡᠯᠭᠦᠭᠰᠡᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠡᠪᠬᠡᠮᠡᠯ ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "ᠡᠪᠬᠡᠮᠡᠯ 《{name}》"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "ᠳᠣᠲᠣᠭᠠᠳᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠤᠷ᠎ᠲᠤ"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source} (ᠵᠥᠪᠬᠡᠨ ᠤᠩᠰᠢᠬᠤ)"
+
+#: apps/containers/src/draw.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "ᠬᠣᠭᠣᠰᠣᠨ"
+
+#. The environment variables of a container
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "ᠣᠷᠴᠢᠨ᠎ᠤ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "ᠤᠳᠬ᠎ᠠ᠎ᠶᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "ᠤᠳᠬ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "ᠠᠵᠢᠯᠯᠠᠭᠤᠯᠬᠤ…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠬᠠᠶᠢᠭ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "TLS᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃ ᠣᠷᠣᠨ᠎ᠳᠤ ᠨᠢ ssh ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "ᠡᠨᠡ ᠵᠦᠢᠯ᠎ᠦᠨ ᠴᠥᠷᠬᠡᠯᠡᠭᠡ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠵᠦᠢᠯ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "ᠨᠡᠷ᠎ᠡ ᠨᠢ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ 2 ᠲᠡᠮᠳᠡᠭ᠎ᠲᠡᠢ ᠪᠠᠢᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃ ᠦᠰᠦᠭ᠂ ᠲᠣᠭ᠎ᠠ᠂ 《_》᠂ 《.》 ᠪᠠ 《-》 ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠦᠰᠦᠭ ᠪᠤᠶᠤ ᠲᠣᠭ᠎ᠠ᠎ᠪᠠᠷ ᠡᠬᠢᠯᠡᠬᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦᠨ᠎ᠦ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "《{image}》 ᠨᠢ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦᠨ᠎ᠦ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠨᠡᠷ᠎ᠡ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "{number} ᠳᠤᠭᠠᠷ ᠬᠤᠪᠢᠰᠤᠭᠴᠢ ᠬᠦᠴᠦᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠮᠥᠷ ᠪᠦᠷᠢ᠎ᠳᠦ ᠨᠢᠭᠡ᠎ᠶᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠂ ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ NAME=value᠃"
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "ᠵᠠᠷᠯᠢᠭ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠨᠢᠭᠡ ᠬᠠᠰᠢᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "《{text}》 ᠨᠢ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠦᠵᠦᠭᠦᠷ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ 8080:80 ᠭᠡᠵᠦ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "《{text}》 ᠨᠢ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠡᠪᠬᠡᠮᠡᠯ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠵᠢᠰᠢᠶᠡᠯᠡᠪᠡᠯ data:/data ᠪᠤᠶᠤ ~/Sites:/srv ᠭᠡᠵᠦ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡᠨ᠎ᠳᠦ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "ssh᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "《{host}》 ᠭᠡᠬᠦ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠡᠢ ᠴᠥᠷᠬᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "《{host}》 ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠦᠷᠭᠦᠯᠵᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ᠎ᠶᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {name} ({error})"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "《{name}》 ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "《{name}》 ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠪᠠᠭᠤᠯᠭᠠᠪᠠ᠃"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ᠎ᠶᠢ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "《{name}》 ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Compose ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Compose ᠹᠠᠢᠯ"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "《{project}》 ᠭᠡᠬᠦ ᠲᠥᠰᠥᠯ᠎ᠦᠨ Compose ᠹᠠᠢᠯ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "ᠡᠨᠡ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ Compose ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#. The container says that it has a problem
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "ᠠᠰᠠᠭᠤᠳᠠᠯ᠎ᠲᠠᠢ"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "ᠡᠬᠢᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#. The state of a container
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "ᠪᠠᠢᠭᠤᠯᠤᠭᠰᠠᠨ"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "ᠤᠰᠠᠳᠬᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "ᠢᠯᠠᠭᠳᠠᠭᠰᠠᠨ"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "ᠳᠠᠭᠤᠰᠤᠭᠰᠠᠨ ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ ᠦᠭᠡᠢ ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "ᠪᠠᠢᠭᠤᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠠᠮᠬᠠᠳᠬᠠᠯ"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "ᠠᠴᠢᠶᠠᠯᠠᠬᠤ ᠮᠥᠷ᠎ᠦᠨ ᠲᠣᠭ᠎ᠠ"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "ᠴᠠᠭ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠲᠢᠭ᠎ᠦᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "ᠵᠣᠭᠰᠣᠭᠰᠠᠨ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+msgstr[1] "{count} ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+msgstr[1] "{count} ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} ᠡᠪᠬᠡᠮᠡᠯ"
+msgstr[1] "{count} ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+msgstr[1] "{count} ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "ᠪᠠᠢᠭᠤᠯᠠᠯᠲᠠ᠎ᠶᠢᠨ ᠨᠠᠮᠬᠠᠳᠬᠠᠯ"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "ᠶᠠᠭᠤᠮ᠎ᠠ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠪᠠ᠄ {items}"
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠪᠠ᠄ {items} (ᠨᠡᠢᠲᠡ {size})"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+msgstr[1] "{count} ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃ {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "ᠡᠨᠡ ᠨᠢ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦᠨ᠎ᠦ ᠬᠦᠴᠦᠨᠲᠡᠢ ᠨᠡᠷ᠎ᠡ ᠪᠢᠰᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦ ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+#. The verb: downloads an image for containers
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠬᠤ"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠡᠪᠬᠡᠮᠡᠯ"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠰᠦᠯᠵᠢᠶ᠎ᠡ"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠪᠠᠢᠭ᠎ᠠ ᠲᠤᠯᠠ ᠡᠭᠦᠨ᠎ᠢ ᠵᠣᠭᠰᠣᠭᠠᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠳᠣᠲᠣᠷ᠎ᠠ ᠬᠢᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠨ᠎ᠡ᠄ {names}"
+msgstr[1] "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠨ᠎ᠡ᠄ {names}"
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "ᠲᠡᠭᠦᠨ᠎ᠦ ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ ᠡᠪᠬᠡᠮᠡᠯ ᠪᠠ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠬᠠᠮᠲᠤ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+msgstr[1] "ᠲᠡᠭᠦᠨ᠎ᠦ ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ {count} ᠡᠪᠬᠡᠮᠡᠯ ᠪᠠ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠬᠠᠮᠲᠤ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "ᠡᠨᠡ ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠮᠥᠨ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠄ {names}"
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "ᠡᠪᠬᠡᠮᠡᠯ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠪᠦᠬᠦ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "ᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠢ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠄ {containers}"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "ᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠢ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ᠂ ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠎ᠲᠡᠢ ᠨᠢ ᠬᠠᠮᠲᠤ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠄ {containers} — ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠄ {networks}"
+msgstr[1] "ᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠳᠠᠷᠠᠭᠠᠬᠢ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠢ ᠵᠣᠭᠰᠣᠭᠠᠵᠤ᠂ ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠎ᠲᠡᠢ ᠨᠢ ᠬᠠᠮᠲᠤ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠄ {containers} — ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠄ {networks}"
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠳᠣᠲᠣᠷ᠎ᠠ ᠬᠢᠭᠰᠡᠨ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠯᠲᠡ ᠦᠭᠡᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠪᠬᠡᠮᠡᠯ᠎ᠢ ᠦᠯᠡᠳᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "《{project}》 ᠭᠡᠬᠦ ᠲᠥᠰᠥᠯ᠎ᠦᠨ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose ᠨᠢ ᠡᠨᠳᠡ ᠪᠠᠢᠭ᠎ᠠ ᠹᠠᠢᠯ᠎ᠤᠨ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠨ᠎ᠡ᠃ ᠡᠭᠦᠨ᠎ᠢᠶᠡᠷ ᠺᠣᠨ᠋ᠲ᠋ᠧᠢᠨᠧᠷ ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠲᠦ ᠠᠢᠯᠴᠢᠯᠠᠬᠤ ᠡᠷᠬᠡ᠎ᠲᠡᠢ ᠪᠣᠯᠢᠵᠤ ᠮᠠᠭᠠᠳ᠄"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "《{name}》 ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠦ?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠰᠣᠩᠭᠣᠨ᠎ᠠ"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "ᠲᠣᠯᠢᠨ ᠳᠦᠷᠰᠦᠨ᠎ᠦ ᠤᠳᠬ᠎ᠠ"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠡᠴᠡ ᠴᠥᠷᠬᠡᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "ᠮᠥᠷ ᠪᠦᠷᠢ᠎ᠳᠦ ᠨᠢᠭᠡ"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠵᠦᠢᠯ ᠪᠠᠢᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ᠪᠠ ᠪᠠᠰᠠ {count}"
+msgstr[1] "ᠪᠠ ᠪᠠᠰᠠ {count}"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠲᠡᠮᠳᠡᠭᠯᠡᠯ ᠦᠭᠡᠢ"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠳᠠᠭᠤᠰᠪᠠ᠃"
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "Enter ᠳᠠᠷᠤᠪᠴᠢ᠎ᠶᠢ ᠳᠠᠷᠤᠵᠤ ᠰᠢᠨ᠎ᠡ ᠶᠠᠷᠢᠯᠴᠠᠯᠭ᠎ᠠ ᠡᠬᠢᠯᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠪᠤᠷᠤᠭᠤ"

@@ -321,7 +321,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 190] = [
+pub static SETTINGS: [Setting; 193] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -341,6 +341,7 @@ pub static SETTINGS: [Setting; 190] = [
     ("looks", "text-smoothing-r", tr_later!("Smooth text"), trc_later!("search", "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype")),
     ("looks", "contrast-r", tr_later!("Increase contrast"), trc_later!("search", "more high accessibility")),
     ("looks", "reduced-motion-r", tr_later!("Reduce motion"), trc_later!("search", "less animations accessibility")),
+    ("looks", "differentiate-without-color-r", tr_later!("Differentiate without color"), trc_later!("search", "color blind blindness shapes status lights accessibility")),
     ("desktop", "wall", tr_later!("Wallpaper"), trc_later!("search", "background picture image")),
     ("desktop", "wall-source-r", tr_later!("Wallpaper source"), trc_later!("search", "online web internet photos paintings museum wikimedia picture of the day")),
     ("desktop", "wall-topic-r", tr_later!("Wallpaper topic"), trc_later!("search", "landscapes animals cities online images")),
@@ -440,6 +441,8 @@ pub static SETTINGS: [Setting; 190] = [
     ("clock", "panel-clock-seconds-r", tr_later!("Show seconds in menu bar"), trc_later!("search", "clock time")),
     ("clock", "region-clock-r", "24-hour time", trc_later!("search", "12-hour clock format am pm")),
     ("region", "region-language-r", tr_later!("Language"), trc_later!("search", "locale translation translate")),
+    ("region", "missing-texts-r", tr_later!("Missing texts"), trc_later!("search", "language translation incomplete fallback")),
+    ("region", "region-vertical-r", tr_later!("Vertical layout (Beta)"), trc_later!("search", "mongolian columns direction")),
     ("region", "language-r", tr_later!("Language of the system"), trc_later!("search", "locale translation")),
     ("region", "region-short-date-r", tr_later!("Short dates"), trc_later!("search", "format year")),
     ("region", "region-numbers-r", tr_later!("Numbers"), trc_later!("search", "decimal separator comma point thousands")),

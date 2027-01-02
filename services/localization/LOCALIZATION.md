@@ -132,6 +132,8 @@ Views with the class `dir-auto`, and all that is inside, go in the direction of 
 `flex-row` begins at the right there, `items-start` in a `flex-col` is at the right, and text is at the right unless it says something else, also if it is a time or an untranslated word. `pl-4`,
 `left-0` and `text-left` stay as they are, as these are often about places that someone has computed. That is what CSS does, too.
 
+Mongolian goes from top to bottom, and `flow-auto` turns an interface for that, see [`VERTICAL.md`](../../system/compositor/VERTICAL.md). That is a beta.
+
 Our programs are turned around: `Page` and `Sheet` of the kit, and everything that daemons show at the top level, have `dir-auto`. Windows of Wayland and X11 apps and programs of others aren't, unless they
 say so themselves. The title bar and the buttons of a window are at the other side for all of them. What covers the content is still said in `safe-area` as left and right on the screen, so both fit together.
 

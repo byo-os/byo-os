@@ -1,0 +1,812 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ ᠨᠡᠮᠡᠬᠦ…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ ᠬᠠᠩᠭᠠᠬᠤ…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠰᠣᠩᠭᠣᠬᠤ…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "ᠣᠳᠣ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "ᠨᠢᠭᠡ ᠡᠳᠦᠷ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "ᠲᠡᠦᠬᠡ"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#. Goes to the backup before this one
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠰᠡᠨ ᠹᠠᠢᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ᠎ᠦ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "ᠪᠠᠢᠷᠢᠰᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "ᠶᠠᠮᠠᠷ ᠴᠤ ᠪᠠᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "ᠹᠠᠢᠯ᠎ᠢᠶᠠᠨ ᠡᠮᠦᠨ᠎ᠡ ᠶᠠᠮᠠᠷ ᠪᠠᠢᠭᠰᠠᠨ᠎ᠢᠶᠠᠷ ᠨᠢ ᠦᠵᠡᠵᠦ᠂ ᠰᠡᠷᠭᠦᠭᠡᠭᠡᠷᠡᠢ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠬᠡᠪᠯᠡᠯ"
+
+#. There has been no backup yet
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "ᠰᠡᠭᠦᠯ᠎ᠦᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "{time} ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠲᠦᠷ ᠵᠣᠭᠰᠣᠭᠰᠠᠨ"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠭᠠᠷ᠎ᠢᠶᠠᠷ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ ᠦᠶ᠎ᠡ"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "ᠠᠯᠢ ᠪᠣᠯᠬᠤ᠎ᠪᠠᠷ ᠬᠤᠷᠳᠤᠨ"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠬᠠᠭᠤᠴᠢᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free} / {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢᠶᠡᠷ ᠪᠠᠰᠠ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "ᠵᠥᠪᠬᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢᠶᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ ᠪᠤᠶᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠡᠳᠡᠭᠡᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠹᠠᠢᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "ᠲᠡᠳᠡᠭᠡᠷ᠎ᠢ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠪᠢᠰᠢ᠂ ᠲᠡᠨᠳᠡ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "ᠠᠯᠭ᠎ᠠ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "ᠬᠦᠮᠦᠨ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "ᠳᠠᠷᠤᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "1 ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "3 ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "7 ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "14 ᠡᠳᠦᠷ᠎ᠦᠨ ᠳᠠᠷᠠᠭ᠎ᠠ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "ᠳᠠᠩᠰᠠ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "ᠪᠦᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠳᠠᠩᠰᠠ᠎ᠪᠠᠨ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ ᠰᠢᠨ᠎ᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠳᠡᠭᠡᠷ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "《{device}》 ᠡᠳᠡᠭᠡᠷ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠩᠰᠢᠬᠤ ᠬᠦᠰᠡᠯᠲᠡ ᠭᠠᠷᠭᠠᠪᠠ"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠳᠠᠩᠰᠠ᠎ᠶᠢ ᠲᠡᠷᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠮᠢᠭ᠎ᠠ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ᠎ᠪᠠᠨ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠲᠡᠭᠦᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠪᠦᠭᠦᠳᠡ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠶᠠᠪᠤᠭᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ᠄ {free} / {total}"
+
+#. A button that chooses this disk or device for backups
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠣᠲᠣᠷ᠎ᠠ ᠪᠢᠰᠢ᠂ ᠲᠤᠰᠠᠭᠠᠷ ᠳ᠋ᠢᠰᠺ ᠢᠯᠡᠭᠦᠦ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠦᠷᠦᠯᠴᠡᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ᠄ {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "ᠰᠢᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}᠂ {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "0.17 ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠤᠭᠰᠠᠷᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ᠎ᠳᠦ restic᠎ᠦᠨ ᠢᠯᠡᠭᠦᠦ ᠰᠢᠨ᠎ᠡ ᠬᠡᠪᠯᠡᠯ ᠬᠡᠷᠡᠭᠲᠡᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠡᠴᠡ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "ᠳ᠋ᠢᠰᠺ ᠡᠰᠡᠪᠡᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "《{device}》 ᠳᠡᠭᠡᠷ᠎ᠡ᠂ {size}᠂ {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "ᠲᠡᠨᠳᠡᠬᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠦᠰᠡᠯᠲᠡ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "ᠲᠡᠨᠳᠡᠬᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠦᠰᠡᠯᠲᠡ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠳᠦ {count} ᠡᠳᠦᠷ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+msgstr[1] "ᠲᠡᠨᠳᠡᠬᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠦᠰᠡᠯᠲᠡ ᠭᠠᠷᠭᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠳᠦ {count} ᠡᠳᠦᠷ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠴᠠᠭ᠄ {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠢᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠪᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "ᠤᠷᠢᠳᠠᠪᠠᠷ ᠲᠡᠨᠳᠡ ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠪᠠᠲᠤᠯᠠᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/backup/src/draw.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "ᠬᠦᠰᠡᠯᠲᠡ ᠭᠠᠷᠭᠠᠬᠤ"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{count} ᠹᠠᠢᠯ᠂ {size}"
+msgstr[1] "{count} ᠹᠠᠢᠯ᠂ {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "ᠪᠣᠳᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠰᠡᠨ"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "ᠵᠢᠰᠢᠶ᠎ᠡ ᠨᠢ ᠥᠭᠡᠷ᠎ᠡ ᠳ᠋ᠢᠰᠺ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "ᠮᠥᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "ᠨᠠᠮᠬᠠᠳᠬᠠᠯ᠂ ᠬᠣᠭ᠎ᠤᠨ ᠰᠠᠪᠠ᠂ ᠪᠠᠰᠠ ᠳᠠᠬᠢᠨ ᠪᠠᠭᠤᠯᠭᠠᠵᠤ ᠪᠤᠶᠤ ᠳᠠᠬᠢᠨ ᠪᠠᠢᠭᠤᠯᠵᠤ ᠪᠣᠯᠬᠤ ᠵᠦᠢᠯ᠎ᠢ ᠶᠡᠷᠦ᠎ᠡᠴᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠤᠰᠤᠳ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠪᠤᠶᠤ ᠢᠲᠡᠭᠡᠮᠵᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢᠶᠡᠨ ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠨᠢᠭᠤᠴᠠᠯᠠᠭᠰᠠᠨ ᠲᠤᠯᠠ ᠲᠠ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "ᠪᠤᠰᠤᠳ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠬᠠᠩᠭᠠᠬᠤ ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "《{name}》 ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ᠄ {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "ᠬᠠᠩᠭᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "ᠣᠳᠣ ᠪᠣᠯᠲᠠᠯ᠎ᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "ᠦᠯᠦ ᠮᠡᠳᠡᠬᠦ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}᠂ ᠰᠡᠭᠦᠯ᠎ᠳᠦ ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ᠄ {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠬᠡᠪᠯᠡᠯ᠎ᠢ ᠬᠠᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠥᠭᠡᠷ᠎ᠡ ᠬᠡᠪᠯᠡᠯ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} / {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "《{name}》 ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "ᠥᠪᠡᠷ᠎ᠦᠨ"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "ᠬᠦᠴᠦᠲᠡᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠪᠠᠢᠭᠤᠯᠤᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢ ᠭᠡᠭᠡᠪᠡᠯ ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠷ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠨ᠎ᠡ᠃ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ᠂ ᠬᠡᠨ᠎ᠳᠦ ᠴᠤ ᠪᠦᠦ ᠦᠵᠡᠭᠦᠯᠦᠭᠡᠷᠡᠢ᠃"
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "QR ᠺᠣᠳ᠋"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ"
+
+#. Label: the person who may store backups here
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "ᠬᠡᠨ᠎ᠳᠦ"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠶᠡᠬᠡ"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} (ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ᠄ {size})"
+
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr "ᠳ᠋ᠢᠰᠺ"
+
+#. The verb: the button that lets others store backups here
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "ᠬᠠᠩᠭᠠᠬᠤ"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ ᠬᠠᠩᠭᠠᠬᠤ"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠄"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr ""
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠢᠶᠡᠨ ᠭᠡᠭᠡᠪᠡᠯ ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠪᠠᠷ ᠲᠡᠭᠦᠨ᠎ᠦ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠨ᠎ᠡ᠃"
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "ᠰᠢᠨ᠎ᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷ᠎ᠡ 《ᠨᠥᠭᠡᠴᠡᠯᠡᠯ》 ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ᠂ 《ᠪᠠᠢᠷᠢᠰᠢᠯ ᠨᠡᠮᠡᠬᠦ》᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠳ᠂ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠲᠡᠢ ᠳ᠋ᠢᠰᠺ ᠪᠤᠶᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠪᠤᠶᠤ ᠺᠣᠳ᠋᠎ᠢ ᠰᠢᠷᠪᠢᠭᠡᠷᠡᠢ᠃"
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ ᠪᠠ ᠲᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠪᠠᠢᠭ᠎ᠠ ᠶᠠᠮᠠᠷ ᠴᠤ ᠬᠦᠮᠦᠨ ᠲᠠᠨ᠎ᠤ ᠹᠠᠢᠯ᠎ᠢ ᠤᠩᠰᠢᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "ᠮᠢᠨᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠬᠠᠷᠢᠭᠤ ᠥᠭᠬᠦ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "ᠡᠨᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠲᠠᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ᠎ᠦᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠬᠣᠢᠰᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ ᠪᠦᠬᠦ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠳᠦ ᠡᠭᠦᠨ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃ ᠡᠭᠦᠨ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠬᠡᠨ ᠴᠤ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠠᠮᠤᠷ ᠲᠦᠪᠰᠢᠨ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠲᠣᠭᠲᠠᠭᠠᠪᠠ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "ᠡᠨᠡ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ ᠰᠠᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "ᠡᠭᠦᠨ᠎ᠢ ᠵᠥᠪᠬᠡᠨ ᠲᠤᠬᠠᠢ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "ᠨᠥᠭᠥᠭᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ BYO/OS᠎ᠦᠨ ᠬᠠᠭᠤᠴᠢᠨ ᠬᠡᠪᠯᠡᠯ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠰᠡᠨ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "ᠠᠯᠳᠠᠭ᠎ᠠ ᠭᠠᠷᠪᠠ᠃ ᠳᠠᠬᠢᠨ ᠲᠤᠷᠰᠢᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ ᠪᠠᠢᠯᠠ᠃"
+msgstr[1] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ ᠪᠠᠢᠯᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "ᠠᠳᠠᠯᠢ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠥᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ ᠪᠠᠢᠭᠰᠠᠨ ᠲᠤᠯᠠ {count} ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠃"
+msgstr[1] "ᠠᠳᠠᠯᠢ ᠨᠡᠷ᠎ᠡ᠎ᠲᠡᠢ ᠥᠭᠡᠷ᠎ᠡ ᠹᠠᠢᠯ ᠪᠠᠢᠭᠰᠠᠨ ᠲᠤᠯᠠ {count} ᠹᠠᠢᠯ᠎ᠤᠨ ᠨᠡᠷ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠰᠡᠨ᠃"
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠪᠣᠯ ᠳᠠᠩᠰᠠᠨ᠎ᠠᠴᠠ ᠭᠠᠷᠴᠤ᠂ ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+msgstr[1] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ"
+msgstr[1] "{count} ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "1 GB ᠪᠤᠶᠤ ᠲᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠶᠡᠬᠡ ᠪᠦᠬᠦᠯᠢ ᠲᠣᠭ᠎ᠠ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠲᠡᠢ ᠳ᠋ᠢᠰᠺ ᠪᠤᠶᠤ ᠬᠠᠪᠴᠢᠭᠤᠷ ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠡᠴᠡ ᠬᠠᠰᠤᠬᠤ"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "ᠬᠠᠪᠴᠢᠭᠤᠷ ᠨᠡᠮᠡᠬᠦ"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠭᠠᠵᠠᠷ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "ᠡᠨᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "ᠳᠠᠩᠰᠠ ᠰᠡᠷᠭᠦᠭᠡᠭᠰᠡᠨ᠎ᠦ ᠳᠠᠷᠠᠭ᠎ᠠ ᠶᠠᠭᠤ ᠪᠣᠯᠬᠤ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠫᠷᠢᠨᠲ᠋ᠧᠷᠯᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size} ᠬᠡᠷᠡᠭᠯᠡᠭᠰᠡᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠰᠢᠨ᠎ᠡ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢ GB᠎ᠢᠶᠠᠷ ᠣᠷᠣᠭᠤᠯᠤᠭᠠᠷᠠᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ᠎ᠶᠢᠨ ᠬᠡᠮᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ᠄ 《{name}》"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ (GB)"
+
+#. The verb, on a button
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠪᠡᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠬᠦᠮᠦᠨ᠎ᠳᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠮᠵᠢ ᠬᠠᠩᠭᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ ᠤᠤ?"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "ᠡᠨᠡ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠡᠳᠡᠭᠡᠷ᠎ᠦᠨ ᠪᠦᠬᠦ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠡᠭᠦᠷᠢᠳᠡ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "《{name}》 ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "{time} ᠭᠡᠬᠦ ᠴᠠᠭ᠎ᠠᠴᠠ ᠬᠣᠢᠰᠢ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ {count} ᠵᠦᠢᠯ ᠪᠤᠴᠠᠵᠤ ᠢᠷᠡᠨ᠎ᠡ᠃ ᠢᠯᠡᠭᠦᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠂ ᠭᠡᠪᠡᠴᠦ ᠬᠣᠷ ᠦᠭᠡᠢ᠃"
+msgstr[1] "{time} ᠭᠡᠬᠦ ᠴᠠᠭ᠎ᠠᠴᠠ ᠬᠣᠢᠰᠢ ᠤᠰᠠᠳᠬᠠᠭᠰᠠᠨ ᠪᠦᠬᠦ {count} ᠵᠦᠢᠯ ᠪᠤᠴᠠᠵᠤ ᠢᠷᠡᠨ᠎ᠡ᠃ ᠢᠯᠡᠭᠦᠦ ᠣᠷᠣᠨ ᠵᠠᠢ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠂ ᠭᠡᠪᠡᠴᠦ ᠬᠣᠷ ᠦᠭᠡᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "《{name}》 ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ᠎ᠶᠢᠨ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠤᠤ?"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "ᠡᠭᠦᠷᠢᠳᠡ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠰᠢᠨ᠎ᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢᠶᠡᠷ ᠳᠠᠬᠢᠨ ᠡᠬᠢᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "ᠶᠡᠷᠦ ᠨᠢ ᠬᠦᠴᠦᠲᠡᠢ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢ ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠪᠠᠢᠭᠤᠯᠳᠠᠭ᠃ ᠥᠪᠡᠷ ᠰᠣᠩᠭᠣᠭᠰᠠᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠢᠶᠠᠨ ᠮᠠᠷᠲᠠᠪᠠᠯ ᠬᠡᠨ ᠴᠤ ᠲᠠᠨ᠎ᠤ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠬᠠᠮᠤᠭ᠎ᠤᠨ ᠪᠠᠭ᠎ᠠ᠎ᠪᠠᠷ 12 ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠦᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "ᠰᠣᠩᠭᠣᠬᠤ"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠰᠤᠬᠤ ᠤᠤ?"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠳᠠᠷᠠᠭ᠎ᠠ ᠨᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠮᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "ᠡᠨᠳᠡ ᠴᠠᠭᠠᠰᠢᠳᠠ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ ᠦᠭᠡᠢ᠃ ᠲᠡᠨᠳᠡᠬᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ ᠦᠭᠡᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠨᠡᠭᠡᠭᠡᠬᠦ᠎ᠳᠦ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠨᠢ ᠬᠡᠷᠡᠭᠲᠡᠢ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "《{name}》 ᠳᠡᠭᠡᠷᠡᠬᠢ ᠪᠦᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠦᠦ?"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "ᠬᠠᠮᠤᠭ ᠰᠢᠨ᠎ᠡ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠭᠣᠣᠯ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠲᠤ ᠬᠠᠭᠤᠯᠤᠨ᠎ᠠ᠃ ᠲᠡᠨᠳᠡᠬᠢ ᠹᠠᠢᠯ ᠦᠯᠡᠳᠡᠨ᠎ᠡ᠂ ᠭᠡᠪᠡᠴᠦ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠨᠥᠭᠡᠴᠡᠯᠡᠯ ᠳᠡᠬᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠪᠠᠷ ᠰᠣᠯᠢᠨ᠎ᠠ᠃"
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "ᠨᠥᠭᠡᠴᠡᠯᠡᠯ᠎ᠢ ᠰᠡᠷᠭᠦᠭᠡᠬᠦ ᠬᠦᠰᠡᠯᠲᠡ ᠭᠠᠷᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "ᠡᠭᠦᠨ᠎ᠡᠴᠡ ᠲᠠᠲᠠᠭᠠᠯᠵᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "ᠠᠦ᠋ᠲ᠋ᠣ᠋᠎ᠪᠠᠷ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "ᠵᠠᠢ ᠬᠤᠷᠢᠶᠠᠭᠤᠷ᠎ᠢᠶᠠᠷ ᠠᠵᠢᠯᠯᠠᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠨᠥᠭᠡᠴᠡᠯᠡᠬᠦ"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "ᠴᠡᠨᠡᠭ 50%᠎ᠠᠴᠠ ᠶᠡᠬᠡ ᠪᠠᠢᠬᠤ ᠦᠶ᠎ᠡ᠎ᠳᠦ"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "ᠲᠥᠯᠥᠪᠦᠷᠢ ᠭᠠᠷᠴᠤ ᠮᠠᠭᠠᠳ ᠰᠦᠯᠵᠢᠶ᠎ᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "ᠳᠡᠭᠡᠭᠰᠢ ᠳᠠᠮᠵᠢᠭᠤᠯᠬᠤ ᠬᠤᠷᠳᠤ"
+
+#. How fast backups may be uploaded
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "ᠬᠢᠵᠠᠭᠠᠷᠯᠠᠯᠲᠠ ᠦᠭᠡᠢ"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"

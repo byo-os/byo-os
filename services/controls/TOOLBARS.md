@@ -73,7 +73,7 @@ That is about each toolbar by itself, see [`DEVICES.md`](../DEVICES.md#who-hears
   its own in the toolbar should leave it out then.
 - If there is such a title, a `toolbar-item` with `field` and a `label` is folded: there is a button with a magnifying glass in its place.
   Pressing that, or giving the focus to the field with `.focus`, unfolds it. It then has the whole toolbar, and the button to go back, which
-  is there on the first page, too, only folds it again. So does another page, unless the focus is still in the field, as what someone types may
+  is there on the first page, too, only folds it again. So does going back from a page with a swipe or a key, and another page, unless the focus is still in the field, as what someone types may
   be what changes the title. What is in the field stays there when it is folded. Only the app knows whether there is something, so it should
   say so with `selected` on the item, which the button then is, too. The field needs `grow` in its class, as in `w-36 shrink-0 grow`, to get
   wider. Those that are `flexible` aren't folded.

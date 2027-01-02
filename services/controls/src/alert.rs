@@ -6,6 +6,7 @@ use std::io::{self, Write};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::mirror;
 use byo_kit::native::Native;
 
 use crate::dialogs;
@@ -71,6 +72,9 @@ struct Alert {
     /// The platform shows it. That is only possible with nothing of the app in it, which is known once it was tried.
     is_native: bool,
     confirms_first: bool,
+    /// Lines go from top to bottom, and what was below something is next to it. Then widths are heights here, and the other way
+    /// around.
+    is_turned: bool,
 }
 
 #[derive(Default)]
@@ -85,6 +89,7 @@ pub struct Alerts {
     is_native: bool,
     has_check: bool,
     gap: Option<f64>,
+    is_turned: bool,
     /// That of all dialogs
     pub look: dialogs::Look,
 }
@@ -256,7 +261,8 @@ impl Alert {
 
     /// The same as in the window, but without anything that does something
     fn draw_trial(&self, em: &mut Em, is_expansion: bool) -> io::Result<()> {
-        let look = "absolute left-0 top-0 opacity-0 pointer-events-none flex-col items-start";
+        let look =
+            "absolute left-0 top-0 opacity-0 pointer-events-none flow-auto flex-col items-start";
         em.upsert_with("view", &self.part("try"), &[class(look)], |em| {
             let (min, max) = (WIDTH.0 - 2.0 * self.around, WIDTH.1 - 2.0 * self.around);
             let look = format!("flex-row gap-4 min-w-[{min}px] max-w-[{max}px]");
@@ -403,9 +409,15 @@ impl Alert {
     }
 
     fn size(&self, shape: Shape) -> [Prop; 2] {
+        let (long, wide) = (shape.width, shape.height.min(self.limit));
+        let (width, height) = if self.is_turned {
+            (wide, long)
+        } else {
+            (long, wide)
+        };
         [
-            Prop::val("width", shape.width.to_string()),
-            Prop::val("height", shape.height.min(self.limit).to_string()),
+            Prop::val("width", width.to_string()),
+            Prop::val("height", height.to_string()),
         ]
     }
 
@@ -496,7 +508,7 @@ impl Alert {
         }
         em.upsert_with("app-window", &self.part("window"), &window, |em| {
             let look = format!(
-                "w-full h-full flex-col gap-[{ABOVE}px] p-[{}px] overflow-clip skin-alert {corners}",
+                "w-full h-full flow-auto flex-col gap-[{ABOVE}px] p-[{}px] overflow-clip skin-alert {corners}",
                 self.around
             );
             let body = [
@@ -690,6 +702,11 @@ impl Alerts {
         self.around = around;
     }
 
+    /// Whether the interface is for a script that is written from top to bottom
+    pub fn set_vertical(&mut self, is_vertical: bool) {
+        self.is_turned = is_vertical;
+    }
+
     pub fn set_gap(&mut self, gap: Option<f64>) {
         self.gap = gap;
     }
@@ -706,6 +723,7 @@ impl Alerts {
         let around = self.around.unwrap_or(AROUND);
         let gap = self.gap.unwrap_or(GAP);
         let confirms_first = self.look.confirms_first;
+        let is_turned = self.is_turned;
         let alert = self.alerts.entry(id.to_owned()).or_insert_with(|| Alert {
             // Apps have objects such as `ask` and `ask-body`, which mustn't be taken for a part of this.
             prefix: format!("{}-al", expansion_prefix(id)),
@@ -725,6 +743,7 @@ impl Alerts {
             gap,
             is_native: false,
             confirms_first,
+            is_turned,
         });
 
         if !is_new && alert.props == props {
@@ -782,6 +801,7 @@ impl Alerts {
             "" => Vec::new(),
             seat => vec![Prop::val("seat", seat.to_owned())],
         };
+        let props = &*mirror::event(props);
         let size = || Some((number(get(props, "width"))?, number(get(props, "height"))?));
         match (part.as_str(), kind) {
             ("try-column", "resize") if alert.is_trying => {
@@ -837,7 +857,12 @@ impl Alerts {
                 }
             }
             ("window", "configure") => {
-                if let Some(limit) = number(get(props, "max-height")).filter(|l| *l > 0.0) {
+                let most = if alert.is_turned {
+                    "max-width"
+                } else {
+                    "max-height"
+                };
+                if let Some(limit) = number(get(props, most)).filter(|l| *l > 0.0) {
                     alert.limit = limit;
                 }
                 if let Some(shape) = alert.shape {

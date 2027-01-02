@@ -1,0 +1,669 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Black"
+msgstr "ᠬᠠᠷ᠎ᠠ"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Nothing at all. It uses the least energy."
+msgstr "ᠶᠠᠭᠤ ᠴᠤ ᠦᠭᠡᠢ᠃ ᠬᠠᠮᠤᠭ ᠪᠠᠭ᠎ᠠ ᠡᠷᠴᠢᠮ ᠬᠦᠴᠦ ᠬᠡᠷᠡᠭᠯᠡᠨ᠎ᠡ᠃"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Clock"
+msgstr "ᠴᠠᠭ"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The time and the day, which wander around slowly."
+msgstr "ᠠᠯᠭᠤᠷ ᠬᠥᠳᠡᠯᠦᠬᠦ ᠴᠠᠭ ᠪᠠ ᠡᠳᠦᠷ᠃"
+
+#. The text that a screen saver shows. A noun
+#: libs/scenes/src/savers/basics.rs
+msgid "Message"
+msgstr "ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠦᠭᠡ"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Your own words, as letters that wave."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠥᠪᠡᠷ᠎ᠦᠨ ᠦᠭᠡ᠂ ᠳᠣᠯᠭᠢᠯᠠᠬᠤ ᠦᠰᠦᠭ᠎ᠢᠶᠡᠷ᠃"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "The pictures of a folder, or our wallpapers."
+msgstr "ᠨᠢᠭᠡ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠤᠨ ᠵᠢᠷᠤᠭ ᠪᠤᠶᠤ ᠮᠠᠨ᠎ᠤ ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠃"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Into the Corner"
+msgstr "ᠪᠤᠯᠤᠩ᠎ᠳᠤ ᠬᠦᠷᠬᠦ"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Our logo goes from edge to edge. Will it hit the corner?"
+msgstr "ᠮᠠᠨ᠎ᠤ ᠲᠡᠮᠳᠡᠭ ᠵᠠᠬ᠎ᠠ᠎ᠠᠴᠠ ᠵᠠᠬ᠎ᠠ ᠬᠦᠷᠲᠡᠯ᠎ᠡ ᠶᠠᠪᠤᠨ᠎ᠠ᠃ ᠪᠤᠯᠤᠩ᠎ᠢ ᠣᠨᠣᠬᠤ ᠤᠤ?"
+
+#. The northern lights, a screen saver
+#: libs/scenes/src/savers/calm.rs
+msgid "Aurora"
+msgstr "ᠲᠤᠢᠯ᠎ᠤᠨ ᠲᠤᠶᠠᠭ᠎ᠠ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Northern lights above quiet mountains."
+msgstr "ᠨᠠᠮᠤᠭᠤᠨ ᠠᠭᠤᠯᠠ ᠳᠡᠭᠡᠷᠡᠬᠢ ᠲᠤᠢᠯ᠎ᠤᠨ ᠲᠤᠶᠠᠭ᠎ᠠ᠃"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drift"
+msgstr "ᠰᠠᠯᠬᠢᠨ᠎ᠤ ᠠᠶᠠᠰ᠎ᠢᠶᠠᠷ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of soft strokes that turn with a wind nobody feels."
+msgstr "ᠬᠡᠨ ᠴᠤ ᠮᠡᠳᠡᠷᠡᠬᠦ ᠦᠭᠡᠢ ᠰᠠᠯᠬᠢᠨ᠎ᠳᠤ ᠡᠷᠭᠢᠬᠦ ᠮᠢᠩᠭ᠎ᠠ ᠮᠢᠩᠭᠠᠨ ᠵᠥᠭᠡᠯᠡᠨ ᠵᠢᠷᠤᠭᠠᠰᠤ᠃"
+
+#. The name of a screen saver that writes this word
+#: libs/scenes/src/savers/calm.rs
+msgid "Hello"
+msgstr "ᠰᠠᠢᠨ ᠤᠤ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A friendly word in many languages, written by hand."
+msgstr "ᠣᠯᠠᠨ ᠬᠡᠯᠡ᠎ᠪᠡᠷ ᠭᠠᠷ᠎ᠢᠶᠠᠷ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠨᠠᠢᠷᠰᠠᠭ ᠦᠭᠡ᠃"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Aquarium"
+msgstr "ᠵᠢᠭᠠᠰᠤᠨ᠎ᠤ ᠰᠠᠪᠠ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Fish that never need to be fed."
+msgstr "ᠬᠡᠵᠢᠶᠡ ᠴᠤ ᠬᠣᠭᠣᠯᠯᠠᠬᠤ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ ᠵᠢᠭᠠᠰᠤ᠃"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lava Lamp"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Warm wax that goes up and comes down again."
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City Night"
+msgstr "ᠬᠣᠲᠠ᠎ᠶᠢᠨ ᠰᠥᠨᠢ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights go on and off behind windows, and sometimes a star falls."
+msgstr "ᠴᠣᠩᠬᠣᠨ᠎ᠤ ᠠᠷᠤ᠎ᠳᠤ ᠭᠡᠷᠡᠯ ᠠᠰᠠᠵᠤ ᠤᠨᠲᠠᠷᠠᠨ᠎ᠠ᠃ ᠵᠠᠷᠢᠮᠳᠠᠭᠠᠨ ᠣᠳᠤ ᠬᠠᠷᠪᠤᠨ᠎ᠠ᠃"
+
+#. Driving a car into the sunset
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/walls/fun.rs
+msgid "Sunset Drive"
+msgstr "ᠨᠠᠷᠠ ᠰᠢᠩᠭᠡᠬᠦ ᠴᠠᠭ᠎ᠤᠨ ᠵᠠᠮ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "A road that never ends, in a summer that never was."
+msgstr "ᠬᠡᠵᠢᠶᠡ ᠴᠤ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠵᠤᠨ᠎ᠤ᠂ ᠬᠡᠵᠢᠶᠡ ᠴᠤ ᠳᠠᠭᠤᠰᠬᠤ ᠦᠭᠡᠢ ᠵᠠᠮ᠃"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Rainy Window"
+msgstr "ᠪᠣᠷᠣᠭ᠎ᠠ᠎ᠲᠠᠢ ᠴᠣᠩᠬᠣ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Drops run down in front of your wallpaper."
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠳᠤᠰᠤᠯ ᠭᠣᠣᠵᠢᠨ᠎ᠠ᠃"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Slime Mold"
+msgstr ""
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Thousands of tiny ones that look for each other, and build roads."
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Starfield"
+msgstr "ᠣᠳᠤᠲᠤ ᠣᠭᠲᠠᠷᠭᠤᠢ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Through space, with more and more speed."
+msgstr "ᠰᠠᠨᠰᠠᠷ᠎ᠢᠶᠠᠷ ᠤᠯᠠᠮ ᠬᠤᠷᠳᠤᠨ ᠨᠢᠰᠦᠨ᠎ᠡ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Tangled Lines"
+msgstr "ᠣᠷᠢᠶᠠᠯᠳᠤᠭᠰᠠᠨ ᠱᠤᠭᠤᠮ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes of a few lines that leave echoes behind."
+msgstr "ᠠᠷᠤ᠎ᠳᠤ᠎ᠪᠠᠨ ᠮᠥᠷ ᠦᠯᠡᠳᠡᠭᠡᠳᠡᠭ ᠬᠡᠳᠦᠨ ᠵᠢᠷᠤᠭᠠᠰᠤᠨ᠎ᠤ ᠳᠦᠷᠰᠦ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Curves"
+msgstr "ᠮᠤᠷᠤᠢ ᠱᠤᠭᠤᠮ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The same with bends instead of corners."
+msgstr "ᠠᠳᠠᠯᠢ ᠪᠣᠯᠪᠠᠴᠤ ᠪᠤᠯᠤᠩ᠎ᠤᠨ ᠣᠷᠣᠨ᠎ᠳᠤ ᠮᠤᠷᠤᠢ ᠵᠢᠷᠤᠭᠠᠰᠤ᠎ᠲᠠᠢ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Flying Logos"
+msgstr "ᠨᠢᠰᠳᠡᠭ ᠲᠡᠮᠳᠡᠭ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Our letters come out of the dark and fly past."
+msgstr "ᠮᠠᠨ᠎ᠤ ᠦᠰᠦᠭ ᠬᠠᠷᠠᠩᠬᠤᠢ᠎ᠠᠴᠠ ᠭᠠᠷᠴᠤ ᠬᠠᠵᠠᠭᠤ᠎ᠪᠠᠷ ᠨᠢᠰᠦᠨ ᠥᠩᠭᠡᠷᠡᠨ᠎ᠡ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Soap Bubbles"
+msgstr "ᠰᠠᠪᠤᠩ᠎ᠤ ᠬᠥᠭᠡᠰᠦ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bubbles float in front of your wallpaper."
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠡᠮᠦᠨ᠎ᠡ ᠬᠥᠭᠡᠰᠦ ᠬᠥᠪᠦᠨ᠎ᠡ᠃"
+
+#. The name of a screen saver
+#: libs/scenes/src/savers/classics.rs
+msgid "Flurry"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams of light that turn around each other."
+msgstr "ᠬᠠᠷᠢᠯᠴᠠᠨ ᠲᠣᠭᠣᠷᠢᠨ ᠡᠷᠭᠢᠬᠦ ᠭᠡᠷᠡᠯ᠎ᠦᠨ ᠤᠷᠤᠰᠬᠠᠯ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Glyph Rain"
+msgstr "ᠦᠰᠦᠭ᠎ᠦᠨ ᠪᠣᠷᠣᠭ᠎ᠠ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Green characters fall. You know the movie."
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ ᠦᠰᠦᠭ ᠲᠡᠮᠳᠡᠭ ᠤᠨᠠᠨ᠎ᠠ᠃ ᠲᠡᠷᠡ ᠺᠢᠨᠣ᠎ᠶᠢ ᠲᠠ ᠮᠡᠳᠡᠨ᠎ᠡ᠃"
+
+#. The name of a screen saver: Conway’s Game of Life
+#: libs/scenes/src/savers/classics.rs
+msgid "Life"
+msgstr "ᠠᠮᠢᠳᠤᠷᠠᠯ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Cells that are born and die, after three simple rules."
+msgstr "ᠭᠤᠷᠪᠠᠨ ᠡᠩ᠎ᠦᠨ ᠳᠦᠷᠢᠮ᠎ᠢᠶᠡᠷ ᠲᠥᠷᠥᠵᠦ ᠦᠬᠦᠬᠦ ᠡᠰ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Strange Attractor"
+msgstr ""
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Chaos with a shape, made of millions of points."
+msgstr "ᠰᠠᠶ᠎ᠠ ᠰᠠᠶ᠎ᠠ ᠴᠡᠭ᠎ᠡᠴᠡ ᠪᠦᠷᠢᠯᠳᠦᠭᠰᠡᠨ᠂ ᠳᠦᠷᠰᠦ᠎ᠲᠡᠢ ᠡᠮᠬᠢ ᠵᠠᠮᠪᠠᠷᠠᠭ᠎ᠠ ᠦᠭᠡᠢ ᠪᠠᠢᠳᠠᠯ᠃"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Fireworks"
+msgstr "ᠭᠠᠯ ᠴᠡᠴᠡᠭ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Above a lake, without the noise."
+msgstr "ᠨᠠᠭᠤᠷ ᠳᠡᠭᠡᠷ᠎ᠡ᠂ ᠳᠠᠭᠤ ᠴᠢᠮᠡᠭᠡ ᠦᠭᠡᠢ᠃"
+
+#. A screen saver with jumping cards, as at the end of a card game
+#: libs/scenes/src/savers/classics.rs
+msgid "You Won"
+msgstr "ᠲᠠ ᠢᠯᠠᠪᠠ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "The best part of a card game, without having to play it."
+msgstr "ᠬᠥᠵᠦᠷ᠎ᠦᠨ ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠬᠠᠮᠤᠭ ᠰᠠᠢᠨ ᠬᠡᠰᠡᠭ᠂ ᠲᠣᠭᠯᠠᠬᠤ ᠬᠡᠷᠡᠭ ᠦᠭᠡᠢ᠃"
+
+#. The name of a screen saver with pipes
+#: libs/scenes/src/savers/depth.rs
+msgid "Plumbing"
+msgstr "ᠤᠰᠤᠨ ᠬᠣᠭᠣᠯᠠᠢ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Pipes that grow until there is no space left."
+msgstr "ᠣᠷᠣᠨ ᠵᠠᠢ ᠳᠠᠭᠤᠰᠲᠠᠯ᠎ᠠ ᠤᠷᠭᠤᠬᠤ ᠬᠣᠭᠣᠯᠠᠢ᠃"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick Maze"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Somebody looks for the way out. Don’t touch the gray stones."
+msgstr "ᠨᠢᠭᠡ ᠬᠦᠮᠦᠨ ᠭᠠᠷᠬᠤ ᠵᠠᠮ᠎ᠢᠶᠠᠨ ᠡᠷᠢᠵᠦ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠪᠣᠷᠣ ᠴᠢᠯᠠᠭᠤᠨ᠎ᠳᠤ ᠪᠦᠦ ᠬᠦᠷᠦᠭᠡᠷᠡᠢ᠃"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Flower Box"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "A cube that would rather be a ball, or a flower."
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Solid Logo"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Our letters in shiny metal."
+msgstr "ᠭᠢᠯᠠᠯᠵᠠᠬᠤ ᠮᠧᠲ᠋ᠠᠯ᠎ᠢᠶᠠᠷ ᠬᠢᠭᠰᠡᠨ ᠮᠠᠨ᠎ᠤ ᠦᠰᠦᠭ᠃"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Checkered Ball"
+msgstr "ᠠᠯᠠᠭ ᠪᠥᠮᠪᠦᠭᠡ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "The ball that once showed what a home computer could do."
+msgstr "ᠭᠡᠷ᠎ᠦᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠶᠠᠭᠤ ᠬᠢᠵᠦ ᠴᠢᠳᠠᠬᠤ᠎ᠶᠢ ᠨᠢᠭᠡ ᠴᠠᠭ᠎ᠲᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠪᠥᠮᠪᠦᠭᠡ᠃"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons"
+msgstr ""
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Ribbons of colored silk that fly through the dark."
+msgstr "ᠬᠠᠷᠠᠩᠬᠤᠢ᠎ᠪᠠᠷ ᠨᠢᠰᠬᠦ ᠥᠩᠭᠡ ᠥᠩᠭᠡ᠎ᠶᠢᠨ ᠲᠣᠷᠭ᠎ᠠ᠃"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Painted Wings"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠳᠠᠯᠠᠪᠴᠢ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turning sheets of color, as on the workstations of the nineties."
+msgstr "1990 ᠣᠨ᠎ᠤ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ ᠠᠵᠢᠯ᠎ᠤᠨ ᠥᠷᠲᠡᠭᠡ ᠮᠡᠲᠦ ᠡᠷᠭᠢᠬᠦ ᠥᠩᠭᠡᠲᠦ ᠬᠠᠪᠲᠠᠰᠤ᠃"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Winged Breakfast"
+msgstr "ᠳᠠᠯᠠᠪᠴᠢᠲᠠᠢ ᠥᠷᠯᠥᠭᠡ᠎ᠶᠢᠨ ᠬᠣᠭᠣᠯᠠ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "It is the most important meal of the day, and it is leaving."
+msgstr "ᠡᠳᠦᠷ᠎ᠦᠨ ᠬᠠᠮᠤᠭ ᠴᠢᠬᠤᠯᠠ ᠬᠣᠭᠣᠯᠠ᠂ ᠲᠡᠭᠡᠳ ᠨᠢᠰᠴᠦ ᠣᠳᠴᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Counting Sheep"
+msgstr "ᠬᠣᠨᠢ ᠲᠣᠭᠠᠯᠠᠬᠤ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your computer tries to fall asleep."
+msgstr "ᠲᠠᠨ᠎ᠤ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠤᠨᠲᠠᠬᠤ ᠭᠡᠵᠦ ᠣᠷᠣᠯᠳᠣᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Museum of Crashes"
+msgstr "ᠪᠤᠷᠤᠭᠤ᠎ᠶᠢᠨ ᠮᠦᠽᠧᠢ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "How computers of all times said sorry. Nothing is broken, really."
+msgstr "ᠦᠶ᠎ᠡ ᠦᠶ᠎ᠡ᠎ᠶᠢᠨ ᠺᠣᠮᠫᠢᠦ᠋ᠲ᠋ᠧᠷ ᠬᠡᠷᠬᠢᠨ ᠠᠭᠤᠴᠢᠯᠠᠯ ᠭᠤᠶᠤᠭᠰᠠᠨ ᠪᠤᠢ᠃ ᠦᠨᠡᠨᠳᠡᠭᠡᠨ ᠶᠠᠭᠤ ᠴᠤ ᠡᠪᠳᠡᠷᠡᠭᠰᠡᠨ ᠦᠭᠡᠢ᠃"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand Clock"
+msgstr "ᠡᠯᠡᠰᠦᠨ ᠴᠠᠭ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Sand falls, and becomes the time."
+msgstr "ᠡᠯᠡᠰᠦ ᠤᠨᠠᠵᠤ᠂ ᠴᠠᠭ ᠪᠣᠯᠤᠨ᠎ᠠ᠃"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Black Hole"
+msgstr "ᠬᠠᠷ᠎ᠠ ᠨᠦᠬᠡ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Bends light, and eats an office chair from time to time."
+msgstr "ᠭᠡᠷᠡᠯ᠎ᠢ ᠮᠠᠲᠠᠵᠤ᠂ ᠵᠠᠷᠢᠮᠳᠠᠭᠠᠨ ᠠᠯᠪᠠᠨ ᠭᠡᠷ᠎ᠦᠨ ᠨᠢᠭᠡ ᠰᠠᠨᠳᠠᠯᠢ᠎ᠶᠢ ᠢᠳᠡᠨ᠎ᠡ᠃"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Melting Screen"
+msgstr "ᠬᠠᠢᠯᠠᠵᠤ ᠪᠤᠢ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Your wallpaper gets too warm."
+msgstr "ᠬᠠᠨᠠᠨ ᠵᠢᠷᠤᠭ ᠨᠢ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠬᠠᠯᠠᠭᠤᠨ ᠪᠣᠯᠤᠵᠤ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: libs/scenes/src/savers.rs
+msgctxt "screen savers"
+msgid "Basic"
+msgstr "ᠡᠩ᠎ᠦᠨ"
+
+#. A group of screen savers as they were in the past
+#: libs/scenes/src/savers.rs
+msgid "Classics"
+msgstr "ᠰᠣᠩᠭᠣᠳᠠᠭ"
+
+#: libs/scenes/src/savers.rs
+msgctxt "mood"
+msgid "Calm"
+msgstr "ᠲᠠᠢᠪᠤᠩ"
+
+#: libs/scenes/src/savers.rs
+#: libs/scenes/src/walls.rs
+msgid "Playful"
+msgstr "ᠬᠥᠭᠵᠢᠯᠲᠡᠢ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Stacked Letters"
+msgstr "ᠳᠠᠪᠬᠤᠷᠯᠠᠭᠰᠠᠨ ᠦᠰᠦᠭ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Neon Sign"
+msgstr "ᠨᠧᠣᠨ ᠬᠠᠶᠢᠭ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Blueprint"
+msgstr "ᠬᠥᠬᠡ ᠵᠢᠷᠤᠭ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Echo"
+msgstr "ᠴᠤᠤᠷᠢᠶ᠎ᠠ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Glass Letters"
+msgstr "ᠰᠢᠯᠡᠨ ᠦᠰᠦᠭ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Terminal Prompt"
+msgstr "Terminal ᠮᠥᠷ"
+
+#. The name of an abstract wallpaper
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom"
+msgstr "ᠳᠡᠯᠪᠡᠷᠡᠯᠲᠡ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Bloom, Rose"
+msgstr "ᠳᠡᠯᠪᠡᠷᠡᠯᠲᠡ᠂ ᠶᠠᠭᠠᠨ"
+
+#. A wallpaper with long, smooth waves like those of the sea
+#: libs/scenes/src/walls/art.rs
+msgid "Swell"
+msgstr "ᠳᠠᠯᠠᠢ᠎ᠶᠢᠨ ᠳᠣᠯᠭᠢᠶᠠᠨ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Swell, Sea"
+msgstr "ᠳᠣᠯᠭᠢᠶᠠᠨ᠂ ᠳᠠᠯᠠᠢ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Satin, Graphite"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Soft Colors"
+msgstr "ᠵᠥᠭᠡᠯᠡᠨ ᠥᠩᠭᠡ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Facets, Ice"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Contour Lines"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Marbled Ink"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Halftone"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠴᠠᠭᠠᠰᠤ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Cut Paper, Sage"
+msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠴᠠᠭᠠᠰᠤ᠂ ᠪᠣᠷᠣ ᠨᠣᠭᠣᠭᠠᠨ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Aqua, Graphite"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Afterglow"
+msgstr "ᠦᠳᠡᠰᠢ᠎ᠶᠢᠨ ᠲᠤᠶᠠᠭ᠎ᠠ"
+
+#. A wallpaper that looks like glazed ceramics
+#: libs/scenes/src/walls/art.rs
+msgid "Glazed"
+msgstr ""
+
+#: libs/scenes/src/walls/art.rs
+msgid "Orbits"
+msgstr "ᠲᠣᠭᠣᠷᠢᠬᠤ ᠵᠠᠮ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Green Hill"
+msgstr "ᠨᠣᠭᠣᠭᠠᠨ ᠳᠣᠪᠣ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Clouds"
+msgstr "ᠡᠭᠦᠯᠡ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Mirror Spheres"
+msgstr "ᠲᠣᠯᠢᠨ ᠪᠥᠮᠪᠦᠭᠡ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Misty Ridges"
+msgstr "ᠮᠠᠨᠠᠩ᠎ᠲᠠᠢ ᠠᠭᠤᠯᠠ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Dunes"
+msgstr "ᠡᠯᠡᠰᠦᠨ ᠮᠠᠩᠬᠠᠨ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Northern Lights"
+msgstr "ᠤᠮᠠᠷᠠᠳᠤ ᠵᠦᠭ᠎ᠦᠨ ᠲᠤᠶᠠᠭ᠎ᠠ"
+
+#: libs/scenes/src/walls/art.rs
+msgid "Ringed Planet"
+msgstr "ᠴᠠᠭᠠᠷᠢᠭᠲᠤ ᠭᠠᠷᠠᠭ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Good Grazing"
+msgstr "ᠰᠠᠢᠨ ᠪᠡᠯᠴᠢᠭᠡᠷ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sky Whale"
+msgstr "ᠣᠭᠲᠠᠷᠭᠤᠢ᠎ᠶᠢᠨ ᠬᠠᠯᠢᠮᠤ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Night Shift"
+msgstr "ᠰᠥᠨᠢ᠎ᠶᠢᠨ ᠡᠭᠡᠯᠵᠢ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Arcade Carpet"
+msgstr "ᠲᠣᠭᠯᠠᠭᠠᠮ᠎ᠤᠨ ᠭᠠᠵᠠᠷ᠎ᠤᠨ ᠬᠢᠪᠰᠡ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Cup"
+msgstr "ᠴᠠᠭᠠᠰᠤᠨ ᠠᠶᠠᠭ᠎ᠠ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Saturday Morning"
+msgstr "ᠭᠠᠷᠠᠭ᠎ᠤᠨ ᠵᠢᠷᠭᠤᠭᠠᠨ᠎ᠤ ᠥᠷᠯᠦᠭᠡ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Bath Time"
+msgstr "ᠤᠰᠤᠨ᠎ᠳᠤ ᠣᠷᠣᠬᠤ ᠴᠠᠭ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Cat Among the Stars"
+msgstr "ᠣᠳᠤᠨ᠎ᠤ ᠳᠤᠮᠳᠠᠬᠢ ᠮᠤᠤᠷ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Somewhere Beyond Mars"
+msgstr ""
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Everything Is Fine"
+msgstr "ᠪᠦᠬᠦᠨ ᠵᠦᠭᠡᠷ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Paper Planes"
+msgstr "ᠴᠠᠭᠠᠰᠤᠨ ᠣᠩᠭᠣᠴᠠ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "No Connection"
+msgstr "ᠴᠥᠷᠬᠡᠯᠡᠭᠡ ᠦᠭᠡᠢ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Windows All the Way Down"
+msgstr "ᠴᠣᠩᠬᠣᠨ ᠳᠣᠲᠣᠷᠠᠬᠢ ᠴᠣᠩᠬᠣ"
+
+#: libs/scenes/src/walls/fun.rs
+msgid "Sleepy Moon"
+msgstr "ᠨᠣᠢᠷᠲᠠᠢ ᠰᠠᠷ᠎ᠠ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Desktop Gray"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠤᠨ ᠰᠠᠭᠠᠷᠠᠯ ᠥᠩᠭᠡ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Fish Scales"
+msgstr "ᠵᠢᠭᠠᠰᠤᠨ᠎ᠤ ᠬᠠᠢᠷᠠᠰᠤ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Small Bricks"
+msgstr "ᠵᠢᠵᠢᠭ ᠲᠣᠭᠣᠰᠭ᠎ᠠ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Clover"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Happy Machines"
+msgstr "ᠪᠠᠶᠠᠷᠲᠠᠢ ᠮᠠᠰᠢᠨ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Confetti"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Poppies"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Flannel"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tartan"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Castle Wall"
+msgstr "ᠴᠠᠢᠵᠠ᠎ᠶᠢᠨ ᠬᠡᠷᠡᠮ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Zigzag"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Argyle"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Thatch"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Houndstooth"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Rivets"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tumbling Blocks"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Pool Water"
+msgstr "ᠤᠮᠪᠠᠬᠤ ᠴᠥᠭᠥᠷᠦᠮ᠎ᠦᠨ ᠤᠰᠤ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Carved Stone"
+msgstr "ᠰᠡᠶᠢᠯᠦᠮᠡᠯ ᠴᠢᠯᠠᠭᠤ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lattice"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Root Weave"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Corduroy"
+msgstr ""
+
+#. A wallpaper that looks like wool
+#: libs/scenes/src/walls/tiles.rs
+msgid "Knitted"
+msgstr "ᠨᠣᠣᠰᠤᠨ ᠨᠡᠬᠡᠮᠡᠯ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Water Drops"
+msgstr "ᠤᠰᠤᠨ ᠳᠤᠰᠤᠯ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Rice Paper"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Granite"
+msgstr "ᠪᠣᠷᠵᠢᠨ ᠴᠢᠯᠠᠭᠤ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Brushed Slate"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Yellow Tabs"
+msgstr "ᠰᠢᠷ᠎ᠠ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Terrazzo"
+msgstr ""
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Blue Waves"
+msgstr "ᠬᠥᠬᠡ ᠳᠣᠯᠭᠢᠶᠠᠨ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Ten Print"
+msgstr "Ten Print"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Round Tracks"
+msgstr "ᠳᠣᠭᠣᠢ ᠵᠠᠮ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Tiny Letters"
+msgstr "ᠥᠴᠦᠬᠡᠨ ᠦᠰᠦᠭ"
+
+#: libs/scenes/src/walls/tiles.rs
+msgid "Lost Pointers"
+msgstr "ᠲᠥᠭᠡᠷᠢᠭᠰᠡᠨ ᠵᠢᠭᠠᠭᠴᠢ"
+
+#. An adjective: abstract wallpapers
+#: libs/scenes/src/walls.rs
+msgid "Abstract"
+msgstr "ᠬᠡᠢᠰᠪᠦᠷᠢ"
+
+#: libs/scenes/src/walls.rs
+msgid "Scenes"
+msgstr "ᠦᠵᠡᠭᠳᠡᠯ"
+
+#: libs/scenes/src/walls.rs
+msgid "Patterns"
+msgstr "ᠬᠡᠭᠡ ᠤᠭᠠᠯᠵᠠ"

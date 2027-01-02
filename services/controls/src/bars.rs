@@ -9,6 +9,7 @@ use std::io::{self, Write};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
+use byo_kit::mirror;
 use byo_kit::native::Native;
 use byo_kit::{tr, trc_later};
 
@@ -592,6 +593,8 @@ impl Bar {
             // Tab goes to one of the buttons, and arrows to the others.
             Prop::flag("focus-group"),
         ];
+        // Fields for searching hang down from it, over what is below.
+        props.extend(mirror::is_vertical().then(|| Prop::val("z", "1")));
         // It is the last one of a column then.
         let order = self.is_at_bottom().then(|| Prop::val("order", "1000000"));
         props.extend(order);
@@ -609,7 +612,7 @@ impl Bar {
         [
             title.map_or(Prop::remove("title"), |t| Prop::val("title", t.clone())),
             match self.drawn.back {
-                Some(_) => Prop::flag("back"),
+                Some(_) => Prop::val("back", tr!("Back")),
                 None => Prop::remove("back"),
             },
         ]
@@ -986,6 +989,18 @@ impl Bars {
     /// Others may draw toolbars from now on.
     pub fn set_native(&mut self, native: &Native) {
         self.drawn_by = DrawnBy::new(native);
+    }
+
+    /// The interface goes in another direction.
+    pub fn turned(&mut self, out: Out) -> io::Result<()> {
+        let z = match mirror::is_vertical() {
+            true => Prop::val("z", "1"),
+            false => Prop::remove("z"),
+        };
+        frame(out, |em| {
+            let mut bars = self.bars.values();
+            bars.try_for_each(|b| b.patch_root(em, std::slice::from_ref(&z), |_| Ok(())))
+        })
     }
 
     /// Everything in toolbars looks different now.

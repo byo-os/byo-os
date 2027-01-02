@@ -96,6 +96,8 @@ struct Popup {
     window: Option<String>,
     /// It is there until someone closes it, and can be moved.
     stays: bool,
+    /// It has what suits something that someone is typing, and the keys stay there. It stays, too, but can't be moved.
+    is_passive: bool,
     /// Where it was moved to
     moved: Option<Point>,
     /// The menu of it that someone moves by its title
@@ -159,6 +161,8 @@ struct Popups {
     screen: (f64, f64),
     known: byo::screens::Screens,
     seqs: HashMap<String, u64>,
+    /// The item that has to be scrolled into sight
+    reveals: Option<String>,
     /// Which popup and level a `?measure` is for
     measures: HashMap<u64, (u32, Place)>,
     drawn: Parts,
@@ -194,6 +198,7 @@ impl Popups {
             screen: (0.0, 0.0),
             known: Default::default(),
             seqs: HashMap::new(),
+            reveals: None,
             measures: HashMap::new(),
             drawn: Parts::default(),
             keys: KeyStyle::default(),
@@ -227,6 +232,12 @@ impl Popups {
             return Some(val("accent", accent));
         }
         Some(val("accent-from", popup.at.clone()?))
+    }
+
+    /// Whether the items of a menu go from top to bottom, next to each other. Those that are as wide as a phone keep theirs.
+    fn is_turned(&self, popup: &Popup) -> bool {
+        let all = self.tree.objects_of_type("appearance");
+        all.iter().any(|a| text(a, "direction") == "vertical") && !self.is_stacked(popup)
     }
 
     /// Whether what opens below a `select` is a list, instead of a menu
@@ -385,7 +396,8 @@ impl Popups {
         let bar = text(object, "bar").split_whitespace();
         let bar: Vec<_> = bar.map(|b| (whole(b), None)).collect();
         let window = of("window").map(whole);
-        let stays = is(object, "stays");
+        let is_passive = is(object, "passive");
+        let stays = is(object, "stays") || is_passive;
         let has_app_items = is(object, "app-items");
         let titles = phone::Pulled::new(object, now);
         let seat = of("seat").map(str::to_owned);
@@ -416,6 +428,7 @@ impl Popups {
             at: at.clone(),
             window,
             stays,
+            is_passive,
             moved: None,
             drag: None,
             titles,
@@ -443,7 +456,7 @@ impl Popups {
         for popup in self.popups.iter_mut().filter(|p| p.stays) {
             popup.rest();
         }
-        let open = self.popups.iter().filter(|p| !p.stays);
+        let open = self.popups.iter().filter(|p| !p.stays || p.is_passive);
         let open: Vec<u32> = open.map(|p| p.number).collect();
         open.into_iter().for_each(|n| self.close(n, "dismissed"));
     }
@@ -525,7 +538,7 @@ impl Popups {
         let level = popup.levels.get(index)?;
         let anchor = level.anchor?;
         let screen = self.screen_of(anchor);
-        if popup.stays && index == 0 {
+        if popup.stays && !popup.is_passive && index == 0 {
             return Some(place::within(
                 popup.moved.unwrap_or((anchor.x, anchor.y)),
                 screen,
@@ -533,6 +546,16 @@ impl Popups {
         }
         let size = level.size?;
         if index > 0 {
+            if self.is_turned(popup) {
+                let (x, y) = place::beside_turned(anchor, size, screen);
+                let before = popup
+                    .stays
+                    .then(|| self.place_of(number, index - 1))
+                    .flatten();
+                let screen = screen.exchanged();
+                let x = before.map_or(x, |(x, _)| place::up_to_the_end(x, size.0, screen));
+                return Some((x, y));
+            }
             let (x, y) = placed(place::beside, anchor, size, screen);
             let above = popup
                 .stays
@@ -541,6 +564,15 @@ impl Popups {
             // All of them have a title, so they are as high as the one that they are from.
             let y = above.map_or(y, |(_, y)| place::up_to_the_end(y, size.1, screen));
             return Some((x, y));
+        }
+        // Not below the keyboard of a phone, which is there while someone types
+        let screen = match popup.is_passive {
+            true => self.free(screen),
+            false => screen,
+        };
+        // A button whose label goes down has the items next to it, as the next line would be.
+        if self.is_turned(popup) && anchor.h > anchor.w {
+            return Some(place::below_turned(anchor, size, screen));
         }
         let (x, y) = placed(place::below, anchor, size, screen);
         let is_choice = self.tree.get(&popup.id).is_some_and(|p| is(p, "choice"));
@@ -656,12 +688,17 @@ impl Popups {
             // It isn't there yet, so nobody can go to it.
             return false;
         };
-        let (x, y) = placed(place::beside, anchor, size, self.screen_of(anchor));
+        let screen = self.screen_of(anchor);
         let (w, h) = size;
-        match (popup.trail.front(), popup.trail.back()) {
-            (Some((_, from)), Some((_, to))) => place::aims_at(*from, *to, Rect { x, y, w, h }),
-            _ => false,
+        let (Some((_, from)), Some((_, to))) = (popup.trail.front(), popup.trail.back()) else {
+            return false;
+        };
+        if self.is_turned(popup) {
+            let (x, y) = place::beside_turned(anchor, size, screen);
+            return place::aims_at_turned(*from, *to, Rect { x, y, w, h });
         }
+        let (x, y) = placed(place::beside, anchor, size, screen);
+        place::aims_at(*from, *to, Rect { x, y, w, h })
     }
 
     /// Remember where the pointer is.
@@ -953,8 +990,14 @@ impl Popups {
     }
 
     fn key(&mut self, number: u32, key: &str, now: Instant) {
-        // Submenus are to the left then.
+        let popup = self.popups.iter().find(|p| p.number == number);
+        let is_turned = popup.is_some_and(|p| self.is_turned(p));
+        // Submenus are to the left then, or below if items are next to each other.
         let key = match key {
+            "ArrowLeft" if is_turned => "ArrowUp",
+            "ArrowRight" if is_turned => "ArrowDown",
+            "ArrowUp" if is_turned => "ArrowLeft",
+            "ArrowDown" if is_turned => "ArrowRight",
             "ArrowLeft" if is_mirrored() => "ArrowRight",
             "ArrowRight" if is_mirrored() => "ArrowLeft",
             key => key,
@@ -1147,12 +1190,37 @@ impl Popups {
             self.popups[at].levels[n].current = current;
         }
         for command in &objects {
-            if let Command::Upsert { kind, id, .. } = command
-                && kind == "popup"
-            {
-                self.open(&id.to_string(), now);
+            match command {
+                Command::Upsert { kind, id, .. } if kind == "popup" => {
+                    self.open(&id.to_string(), now);
+                    self.mark_option(id);
+                }
+                Command::Patch { kind, id, props }
+                    if kind == "popup" && props.iter().any(|p| p.key() == "current") =>
+                {
+                    self.mark_option(id);
+                }
+                _ => {}
             }
         }
+    }
+
+    /// Show which item of a passive one is the current one, as its owner has the keys.
+    fn mark_option(&mut self, id: &str) {
+        let Some(at) = self.popups.iter().position(|p| p.id == id && p.is_passive) else {
+            return;
+        };
+        let object = self.tree.get(&id.to_owned());
+        let current = object.map_or("", |o| text(o, "current"));
+        let current = match id.split_once(':') {
+            Some((client, _)) if !current.contains(':') => format!("{client}:{current}"),
+            _ => current.to_owned(),
+        };
+        let items = self.items(&self.popups[at].levels[0]);
+        let index = items.iter().position(|i| i.id == current);
+        let popup = &mut self.popups[at];
+        popup.levels[0].current = index;
+        self.reveals = index.map(|i| draw::item_id(popup.number, 0, i));
     }
 
     /// Show the item that the pointer has stayed on.
@@ -1186,6 +1254,9 @@ impl Popups {
         self.draw_native(&mut page);
         for (id, seat) in new {
             page.focus(&id, seat.as_deref().unwrap_or_default());
+        }
+        if let Some(id) = self.reveals.take() {
+            page.message("reveal", &id, &[]);
         }
         page.send(&self.out);
     }

@@ -17,6 +17,7 @@ use jiff::civil::Weekday;
 use jiff::fmt::strtime::BrokenDownTime;
 
 use crate::dates::first_day_in;
+use crate::language::chosen;
 use crate::localized::numbers::{self, Digits, Numbers};
 use crate::localized::{self, dates};
 use crate::out::{SharedOut, val};
@@ -275,45 +276,19 @@ pub struct System {
 pub fn system() -> &'static System {
     static SYSTEM: OnceLock<System> = OnceLock::new();
     SYSTEM.get_or_init(|| {
-        let names = ["LC_ALL", "LC_TIME", "LANG"].map(std::env::var);
-        let mut set = names.into_iter().flatten();
-        let locale = set.find(|l| !l.is_empty()).unwrap_or_default();
-        of_system(locale)
+        let var = |name: &str| std::env::var(name).ok().filter(|l| !l.is_empty());
+        let wanted = var("LC_ALL").or_else(|| var("LC_TIME"));
+        // People choose this in the settings of the system, if it doesn't give variables to apps.
+        let has_12_hours = match wanted {
+            Some(_) => None,
+            None => chosen::has_12_hours(),
+        };
+        let locale = wanted.or_else(chosen::locale).or_else(|| var("LANG"));
+        System {
+            locale: locale.unwrap_or_default(),
+            has_12_hours,
+        }
     })
-}
-
-#[cfg(not(target_os = "macos"))]
-fn of_system(locale: String) -> System {
-    System {
-        locale,
-        has_12_hours: None,
-    }
-}
-
-/// Apps don't get variables there, and people choose this in System Settings.
-#[cfg(target_os = "macos")]
-fn of_system(locale: String) -> System {
-    use std::time::Duration;
-
-    use crate::programs;
-    let read = |key: &str| {
-        let mut defaults = std::process::Command::new("/usr/bin/defaults");
-        let answer = programs::ask(defaults.args(["read", "-g", key]), Duration::from_secs(5))?;
-        Some(answer.trim().to_owned()).filter(|t| !t.is_empty())
-    };
-    let is_on = |key| read(key).is_some_and(|v| v == "1");
-    let has_12_hours = match (
-        is_on("AppleICUForce24HourTime"),
-        is_on("AppleICUForce12HourTime"),
-    ) {
-        (true, _) => Some(false),
-        (_, true) => Some(true),
-        _ => None,
-    };
-    System {
-        locale: read("AppleLocale").unwrap_or(locale),
-        has_12_hours,
-    }
 }
 
 /// Follow what `byo-settings` says, also about the language. Until it has said so, that of the system is used.
@@ -401,6 +376,15 @@ impl Since {
 /// What someone has chosen, once that is known
 pub fn heard() -> Option<Formats> {
     HEARD.read().ok()?.1
+}
+
+/// The code of the country that they are of, such as `BR`, or nothing as long as nobody has said so
+pub fn country() -> String {
+    let heard = HEARD.read();
+    let country = heard
+        .ok()
+        .and_then(|h| get(&h.0, "country").map(str::to_owned));
+    country.unwrap_or_else(|| country_of(&system().locale))
 }
 
 pub fn now() -> Formats {

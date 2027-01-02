@@ -512,6 +512,10 @@ msgid "Reduce animations to a minimum."
 msgstr "ऐनिमेशन कम से कम करें।"
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "स्टेटस लाइट की तरह जो केवल रंग से दिखाया जाता है, उसे आकृतियों से भी दिखाएँ।"
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "सब कुछ डेस्कटॉप या फ़ोन जैसा दिखाएँ। “auto” होने पर यह स्क्रीन के आकार पर निर्भर करता है।"
 
@@ -770,6 +774,10 @@ msgstr "टूलबार में “वापस” और “आगे” �
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "स्टेपर के बटन की जगह। ख़ाली होने पर थीम तय करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "डायल के चारों ओर का स्केल: चाप या रेखाएँ। ख़ाली होने पर थीम तय करती है।"
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1274,6 +1282,10 @@ msgstr "फ़ाइलें नई विंडो के बजाय टै�
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "हाल में खोली गई फ़ाइलें।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "टेक्स्ट क्षैतिज हो या लंबवत। “auto” टेक्स्ट के अनुसार चलता है।"
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1818,6 +1830,10 @@ msgstr "सुझाई जाने वाली मुद्रा, जैस�
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "ऐप की भाषाएँ, सबसे अच्छी पहले, जैसे “pt-BR en”। कोई न होने पर सिस्टम की भाषा।"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "ऐप ऊपर से नीचे की ओर व्यवस्थित हों या नहीं, जो अभी बीटा है। “auto” भाषा के अनुसार चलता है, जैसे मंगोलियाई।"
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

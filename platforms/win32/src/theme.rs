@@ -78,7 +78,12 @@ pub enum What {
         align: Align,
     },
     /// A symbol of `windows_symbols`, as high as the picture
-    Sign { sign: char, color: [u8; 3] },
+    Sign {
+        sign: char,
+        color: [u8; 3],
+        /// It points to the other side.
+        is_turned: bool,
+    },
     /// The dots around what has the focus
     Focus { color: [u8; 3] },
 }
@@ -101,6 +106,14 @@ pub struct Pixels {
 }
 
 impl Pixels {
+    /// Left becomes right.
+    fn turn(&mut self) {
+        let (all, _) = self.data.as_chunks_mut::<4>();
+        for row in all.chunks_mut(self.width.max(1) as usize) {
+            row.reverse();
+        }
+    }
+
     pub fn size(&self) -> [u32; 2] {
         [self.width, self.height]
     }
@@ -445,10 +458,18 @@ impl Theme {
         let size = [piece.width, piece.height];
         match &piece.what {
             What::Focus { color } => dots(size, *color),
-            What::Sign { sign, color } => match self.sign_font(piece.height) {
+            What::Sign {
+                sign,
+                color,
+                is_turned,
+            } => match self.sign_font(piece.height) {
                 Some(font) => {
                     let format = DT_CENTER | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_NOCLIP;
-                    written(size, &sign.to_string(), *color, font, format)
+                    let mut pixels = written(size, &sign.to_string(), *color, font, format);
+                    if *is_turned {
+                        pixels.turn();
+                    }
+                    pixels
                 }
                 None => Pixels::default(),
             },

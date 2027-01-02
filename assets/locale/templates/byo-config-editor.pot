@@ -510,6 +510,10 @@ msgid "Reduce animations to a minimum."
 msgstr ""
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr ""
 
@@ -767,6 +771,10 @@ msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
 msgstr ""
 
 #: apps/config-editor/src/known.rs
@@ -1271,6 +1279,10 @@ msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
 msgstr ""
 
 #: apps/config-editor/src/known.rs
@@ -1815,6 +1827,10 @@ msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
 msgstr ""
 
 #: apps/config-editor/src/known.rs

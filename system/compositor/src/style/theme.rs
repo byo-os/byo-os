@@ -51,6 +51,8 @@ pub struct Theme {
     pub is_phone: bool,
     /// The language is written from right to left. It counts for what has `dir-auto`.
     pub is_rtl: bool,
+    /// The language is written from top to bottom, and then to the right. It counts for what has `flow-auto`.
+    pub is_vertical: bool,
     /// The language that someone has chosen, which decides how characters look that Chinese, Japanese and Korean share
     pub language: Option<Arc<str>>,
     /// Toolbars have space for names below what is in them.
@@ -138,6 +140,7 @@ const DEFAULT: Theme = Theme {
     subpixels: None,
     is_phone: false,
     is_rtl: false,
+    is_vertical: false,
     language: None,
     has_tool_names: false,
     density: 1.0,
@@ -609,6 +612,10 @@ impl Theme {
             "tool-field" if self.length("tool-field-size").is_none() => "tool",
             _ => name,
         };
+        // It is in a field, which is as high as other controls with one line of them.
+        if name == "token" {
+            return Some(self.size("control")? - 6.0);
+        }
         if let Some(height) = self.named(&HEIGHTS, name, "size") {
             let has_names = self.has_tool_names && !self.is_phone && name.starts_with("toolbar");
             return Some(height + if has_names { TOOL_NAMES } else { 0.0 });
@@ -807,6 +814,7 @@ impl Theme {
             },
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             is_rtl: props.direction.as_deref() == Some("rtl"),
+            is_vertical: props.direction.as_deref() == Some("vertical"),
             language: props.language.as_deref().map(Into::into),
             has_tool_names: props.toolbar_look.as_deref() == Some("labels"),
             density,

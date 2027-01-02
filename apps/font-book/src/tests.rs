@@ -366,3 +366,17 @@ fn fonts_have_an_address() {
         assert_eq!(t.0.route(), "/all/Inter");
     }
 }
+
+#[test]
+fn fonts_are_shown_as_they_are_written() {
+    let mut t = Test::new();
+    let out = t.choose();
+    // Latin letters would lie on their side in an interface for Mongolian.
+    has(
+        &out,
+        "+scroll-view pane-specimen-scroll class=\"w-full flex-1 min-h-0 flow-horizontal\"",
+    );
+    let mut details = t.0.details.clone().unwrap();
+    details.scripts = vec!["Latn".to_owned(), "Mong".to_owned()];
+    assert_eq!(draw::flow(&t.0, &details, "pane-specimen"), "flow-auto");
+}

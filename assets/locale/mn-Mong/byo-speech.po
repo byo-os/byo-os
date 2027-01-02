@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "ᠰᠢᠰᠲ᠋ᠧᠮ᠎ᠦᠨ ᠳᠠᠭᠤ"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "ᠤᠩᠰᠢᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠨᠢᠭᠡᠨᠲᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ ᠪᠣᠯᠤᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "ᠤᠩᠰᠢᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠳᠠᠭᠤ ᠭᠠᠷᠭᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "ᠤᠩᠰᠢᠬᠤ ᠫᠷᠣᠭᠷᠠᠮ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "ᠳᠠᠭᠤ ᠭᠠᠷᠭᠠᠬᠤ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠣᠯᠳᠤᠭᠰᠠᠨ ᠦᠭᠡᠢ᠃"
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "{other} ᠭᠡᠬᠦ ᠳᠠᠭᠤᠨ᠎ᠤ ᠬᠡᠯᠪᠡᠷᠢ᠎ᠶᠢ ᠳᠡᠮᠵᠢᠬᠦ ᠦᠭᠡᠢ᠃"
+
+#. The name of the service that reads text aloud
+#: services/speech/src/service.rs
+msgctxt "reading aloud"
+msgid "Speech"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "{language} ᠬᠡᠯᠡᠨ᠎ᠦ ᠳᠠᠭᠤ ᠬᠣᠭᠣᠯᠠᠢ ᠦᠭᠡᠢ ᠪᠠᠢᠨ᠎ᠠ᠃"
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "ᠲᠧᠺᠰᠲ᠎ᠢ ᠳᠠᠭᠤ᠎ᠪᠠᠷ ᠤᠩᠰᠢᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#. The title of a small panel while text is read aloud
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "ᠤᠩᠰᠢᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠤᠳᠠᠭᠠᠨ"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "ᠢᠯᠡᠭᠦᠦ ᠬᠤᠷᠳᠤᠨ"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "ᠳᠠᠭᠤᠳᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "ᠳᠠᠭᠤ ᠤᠭᠰᠠᠷᠠᠬᠤ…"

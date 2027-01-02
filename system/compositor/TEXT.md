@@ -8,6 +8,8 @@ With `truncate`, it is on one line, and ends with an ellipsis if there isn't eno
 among others work as for views: `hidden`, `flex-1`, `shrink-0`, `w-24`, `max-w-full`, `self-end`, margins and paddings. For a
 background, a border or a height, put it into a view.
 
+Lines can also go from top to bottom, for Japanese and Mongolian, see [`VERTICAL.md`](VERTICAL.md).
+
 ## Parts in other styles
 
 ```

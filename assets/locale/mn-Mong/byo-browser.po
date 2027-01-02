@@ -1,0 +1,422 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn_Mong\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "{site} ᠥᠷᠲᠡᠭᠡᠨ᠎ᠳᠦ ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠦᠭᠡᠢ"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "ᠤᠷᠢᠳᠠᠪᠠᠷ ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ᠎ᠶᠢᠨ ᠨᠡᠷ᠎ᠡ ᠪᠤᠶᠤ ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ᠎ᠢ ᠰᠣᠩᠭᠣᠭᠠᠷᠠᠢ"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "{engine} ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠬᠠᠢᠬᠤ"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠦᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ ᠬᠡᠳᠦᠨ ᠤᠳᠠᠭ᠎ᠠ ᠭᠡᠨᠡᠳᠲᠡ ᠬᠠᠭᠠᠭᠳᠠᠪᠠ᠃"
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠨᠢᠭᠤᠷ ᠪᠠ ᠵᠢᠷᠤᠭ"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "《{name}》 ᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠣᠯᠭᠠᠨ ᠤᠭᠰᠠᠷᠠᠪᠠ"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr ""
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠭᠰᠠᠷᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋᠎ᠤᠨ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠨᠢᠭᠤᠴᠠ ᠴᠣᠩᠬᠣ"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "ᠬᠠᠶᠢᠭ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "ᠹᠠᠢᠯ ᠨᠡᠭᠡᠭᠡᠬᠦ…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "ᠬᠠᠭᠠᠭᠰᠠᠨ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠣᠯᠭᠠᠨ ᠤᠭᠰᠠᠷᠠᠬᠤ…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "ᠬᠡᠪ ᠵᠠᠭᠪᠤᠷ᠎ᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠤᠨ ᠨᠠᠭᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠺᠣᠳ᠋ ᠪᠥᠭᠯᠡᠬᠦ…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "ᠠᠯᠪᠠᠳᠠᠨ ᠰᠢᠨᠡᠳᠬᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "ᠠᠴᠢᠶᠠᠯᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠭᠤ ᠦᠭᠡᠢ ᠪᠣᠯᠭᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢᠨ ᠡᠬᠢ ᠺᠣᠳ᠋᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "ᠲᠡᠦᠬᠡ"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "ᠪᠦᠬᠦ ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠤᠳᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "ᠲᠡᠦᠬᠡ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "ᠡᠨᠡ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠳᠤ ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ ᠲᠠᠯᠪᠢᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "ᠳᠠᠷᠠᠭᠠᠬᠢ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "ᠪᠦᠬᠦ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠣᠷᠣᠢ᠎ᠳᠤ ᠲᠣᠭᠲᠠᠭᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "ᠪᠤᠴᠠᠬᠤ ᠪᠠ ᠤᠷᠠᠭᠰᠢᠯᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠰᠤᠬᠤ"
+
+#. The verb, on a button: bookmark this page
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ ᠲᠠᠯᠪᠢᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "ᠨᠢᠭᠤᠴᠠ᠄ ᠬᠠᠢᠬᠤ ᠪᠤᠶᠤ ᠬᠠᠶᠢᠭ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "ᠬᠠᠢᠬᠤ ᠪᠤᠶᠤ ᠬᠠᠶᠢᠭ ᠣᠷᠣᠭᠤᠯᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠠᠴᠠ ᠡᠷᠢᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} / {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ"
+
+#. The title of an empty tab in a private window
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "ᠨᠢᠭᠤᠴᠠ"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "ᠲᠡᠦᠬᠡ ᠪᠠ Cookie᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠦᠭᠡᠢ᠃ ᠭᠡᠪᠡᠴᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠂ ᠠᠵᠢᠯ ᠣᠯᠭᠣᠭᠴᠢ᠂ ᠢᠨ᠋ᠲ᠋ᠧᠷᠨᠧᠲ᠎ᠦᠨ ᠬᠠᠩᠭᠠᠭᠴᠢ ᠲᠠᠨ᠎ᠤ ᠦᠵᠡᠭᠰᠡᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠮᠡᠳᠡᠵᠦ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ ᠪᠠ ᠦᠷᠭᠦᠯᠵᠢᠳᠡ ᠣᠴᠢᠬᠤ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠡᠨᠳᠡ ᠢᠯᠡᠷᠡᠨ᠎ᠡ"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "ᠨᠣᠮ᠎ᠤᠨ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "ᠦᠷᠭᠦᠯᠵᠢᠳᠡ ᠣᠴᠢᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "ᠡᠮᠦᠨᠡᠬᠢ ᠤᠳᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+msgstr[1] "ᠡᠮᠦᠨᠡᠬᠢ ᠤᠳᠠᠭ᠎ᠠ᠎ᠶᠢᠨ {count} ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠳᠠᠬᠢᠨ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "ᠲᠡᠦᠬᠡ"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "ᠲᠡᠦᠬᠡ ᠣᠯᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠣᠯᠭᠠᠨ ᠤᠭᠰᠠᠷᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "{site} ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠰᠢᠯᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "ᠡᠨᠡ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠨᠢᠭᠡᠨᠲᠡ ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠪᠠᠢᠨ᠎ᠠ᠃ ᠨᠡᠷ᠎ᠡ᠂ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ ᠪᠠ ᠪᠤᠰᠤᠳ ᠮᠡᠳᠡᠭᠡ᠎ᠶᠢ ᠨᠢ ᠰᠢᠨᠡᠴᠢᠯᠡᠨ᠎ᠡ᠃"
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠥᠪᠡᠷ᠎ᠦᠨ ᠴᠣᠩᠬᠣ ᠪᠠ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠪᠣᠯᠣᠨ᠎ᠠ᠃"
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "ᠡᠨᠡ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ᠎ᠶᠢ ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠪᠣᠯᠭᠠᠨ ᠵᠣᠬᠢᠶᠠᠭᠰᠠᠨ ᠪᠢᠰᠢ᠂ ᠭᠡᠪᠡᠴᠦ ᠥᠪᠡᠷ᠎ᠦᠨ ᠴᠣᠩᠬᠣ ᠪᠠ ᠢᠺᠣᠨ ᠵᠢᠷᠤᠭ᠎ᠲᠠᠢ ᠪᠣᠯᠵᠤ ᠴᠢᠳᠠᠨ᠎ᠠ᠃"
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "ᠬᠡᠷᠡᠭᠯᠡᠭᠡ ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ᠎ᠲᠡᠢ ᠲᠣᠭ᠎ᠠ ᠪᠠᠷᠢᠮᠲᠠ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠬᠤ ᠦᠭᠡᠢ ᠲᠤᠯᠠ ᠲᠠ ᠳᠠᠬᠢᠨ ᠳᠠᠩᠰᠠᠯᠠᠨ ᠣᠷᠣᠬᠤ ᠬᠡᠷᠡᠭᠲᠡᠢ ᠪᠠᠢᠵᠤ ᠮᠠᠭᠠᠳ᠃"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠰᠢᠨ᠎ᠡ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠰᠢᠨ᠎ᠡ ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠨᠢᠭᠤᠴᠠ ᠴᠣᠩᠬᠣᠨ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "ᠬᠣᠯᠪᠣᠭᠠᠰᠤ᠎ᠶᠢ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠰᠢᠨ᠎ᠡ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠭᠤᠯᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "ᠳᠠᠭᠤ᠎ᠶᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "ᠳᠠᠪᠬᠤᠷᠳᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "ᠳᠠᠪᠬᠤᠷᠳᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "ᠤᠳᠤᠷᠢᠳᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠨᠢᠭᠤᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "ᠤᠳᠤᠷᠢᠳᠬᠤ ᠳᠠᠷᠤᠭᠤᠯ᠎ᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠳᠤ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ᠎ᠡᠴᠡ 《{words}》 ᠭᠡᠬᠦ ᠦᠭᠡ᠎ᠶᠢ ᠬᠠᠢᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "ᠰᠣᠩᠭᠣᠭᠰᠠᠨ᠎ᠢ ᠲᠣᠯᠢ ᠪᠢᠴᠢᠭ᠎ᠡᠴᠡ ᠬᠠᠢᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "ᠳᠠᠭᠤᠳᠠᠵᠤ ᠡᠬᠢᠯᠡᠬᠦ"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "ᠳᠠᠭᠤᠳᠠᠬᠤ᠎ᠶᠢ ᠵᠣᠭᠰᠣᠭᠠᠬᠤ"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "ᠶᠠᠷᠢᠶ᠎ᠠ᠎ᠪᠠᠷ ᠪᠢᠴᠢᠵᠦ ᠡᠬᠢᠯᠡᠬᠦ"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "ᠰᠢᠨ᠎ᠡ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "ᠡᠮᠦᠨᠡᠬᠢ ᠤᠳᠠᠭ᠎ᠠ᠎ᠶᠢᠨ ᠱᠣᠰᠢᠭ᠎ᠠ"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "ᠲᠡᠷᠢᠭᠦᠨ ᠨᠢᠭᠤᠷ"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "ᠰᠢᠷᠡᠭᠡᠨ ᠨᠢᠭᠤᠷ᠎ᠲᠠᠢ ᠲᠣᠬᠢᠷᠠᠭᠤᠯᠬᠤ"
+
+#. The ordinary look of the browser, next to “Match the desktop”
+#: apps/browser/src/settings.rs
+msgctxt "look"
+msgid "Standard"
+msgstr "ᠪᠠᠷᠢᠮᠵᠢᠶ᠎ᠠ"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "ᠬᠠᠭᠤᠳᠠᠰᠤ᠎ᠶᠢ ᠬᠥᠳᠡᠯᠭᠡᠬᠦ"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "ᠰᠤᠮᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "ᠡᠬᠢᠯᠡᠬᠦ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠨᠡᠭᠡᠭᠡᠬᠦ"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "ᠱᠣᠰᠢᠭ᠎ᠠ᠎ᠶᠢ ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ᠎ᠲᠤ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "ᠭᠤᠯᠭᠤᠵᠤ ᠪᠤᠴᠠᠬᠤ ᠪᠤᠶᠤ ᠤᠷᠠᠭᠰᠢᠯᠠᠬᠤ"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ ᠭᠠᠵᠠᠷ"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "ᠪᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠹᠠᠢᠯ᠎ᠤᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr "ᠬᠠᠢᠯᠲᠠ"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "ᠬᠠᠢᠯᠲᠠ᠎ᠶᠢᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "ᠬᠠᠢᠯᠲᠠ᠎ᠶᠢᠨ ᠲᠠᠨᠢᠯᠴᠠᠭᠤᠯᠭ᠎ᠠ᠎ᠶᠢ ᠢᠯᠡᠷᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "ᠲᠠᠨ᠎ᠤ ᠪᠢᠴᠢᠭᠰᠡᠨ ᠵᠦᠢᠯ᠎ᠢ ᠬᠠᠢᠯᠲᠠ᠎ᠶᠢᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ᠎ᠲᠦ ᠢᠯᠡᠭᠡᠨ᠎ᠡ"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "ᠦᠰᠦᠷᠦᠨ ᠭᠠᠷᠬᠤ ᠴᠣᠩᠬᠣ᠎ᠶᠢ ᠬᠣᠷᠢᠭᠯᠠᠬᠤ"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "JavaScript᠎ᠢ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "ᠡᠭᠦᠨ ᠦᠭᠡᠢ᠎ᠪᠡᠷ ᠣᠯᠠᠨ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡ ᠠᠵᠢᠯᠯᠠᠵᠤ ᠴᠢᠳᠠᠬᠤ ᠦᠭᠡᠢ"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "ᠳᠠᠷᠤᠭᠤᠯ ᠪᠠ ᠲᠧᠺᠰᠲ ᠣᠷᠣᠭᠤᠯᠬᠤ ᠬᠡᠰᠡᠭ"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "ᠨᠢᠭᠤᠴᠠ ᠴᠣᠩᠬᠣᠨ᠎ᠠᠴᠠ ᠪᠤᠰᠤᠳ ᠦᠶ᠎ᠡ᠎ᠳᠦ ᠰᠦᠯᠵᠢᠶᠡᠨ ᠥᠷᠲᠡᠭᠡᠨ᠎ᠳᠦ ᠲᠠᠨ᠎ᠤ ᠭᠣᠣᠯ ᠰᠡᠳᠦᠪ᠎ᠢ ᠮᠡᠳᠡᠬᠦ᠎ᠶᠢ ᠵᠥᠪᠰᠢᠶᠡᠷᠡᠨ᠎ᠡ"

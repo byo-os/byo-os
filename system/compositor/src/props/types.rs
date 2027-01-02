@@ -435,6 +435,27 @@ byo_enum! {
 }
 
 byo_enum! {
+    /// Where lines of text go, and where the next one is, as in CSS. See `VERTICAL.md`.
+    ByoWritingMode => bevy::text::Writing {
+        Horizontal => "horizontal-tb" => bevy::text::Writing::Horizontal,
+        // Japanese, Chinese
+        VerticalRl => "vertical-rl" => bevy::text::Writing::VerticalRl,
+        // Mongolian
+        VerticalLr => "vertical-lr" => bevy::text::Writing::VerticalLr,
+    }
+}
+
+impl From<bevy::text::Writing> for ByoWritingMode {
+    fn from(writing: bevy::text::Writing) -> Self {
+        match writing {
+            bevy::text::Writing::Horizontal => Self::Horizontal,
+            bevy::text::Writing::VerticalRl => Self::VerticalRl,
+            bevy::text::Writing::VerticalLr => Self::VerticalLr,
+        }
+    }
+}
+
+byo_enum! {
     ByoTextAlign => bevy::text::Justify {
         Left => "left" => bevy::text::Justify::Left,
         Center => "center" => bevy::text::Justify::Center,

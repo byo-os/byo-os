@@ -29,6 +29,7 @@ impl Kind for TextFrame {
             true => self.0.set_state_flags(focus, false),
             false => self.0.unset_state_flags(focus),
         }
+        super::set_class(&self.0, "error", props.has("invalid"));
     }
 
     fn takes_pointers(&self) -> bool {

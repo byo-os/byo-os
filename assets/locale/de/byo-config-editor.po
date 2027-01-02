@@ -512,6 +512,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Animationen auf ein Minimum reduzieren."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Auch durch Formen zeigen, was sonst nur eine Farbe zeigen würde, etwa bei Statusleuchten."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "Alles wie auf einem Desktop oder wie auf einem Telefon anzeigen. Mit „auto“ hängt es von der Größe des Bildschirms ab."
 
@@ -770,6 +774,10 @@ msgstr "Der Stil von „Zurück“ und „Vorwärts“ in Symbolleisten: Schaltf
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "Die Position der Schaltflächen von Steppern. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "Die Skala um Drehregler: ein Bogen oder Striche. Ist das leer, entscheidet das Thema."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1274,6 +1282,10 @@ msgstr "Dateien in Tabs statt in neuen Fenstern öffnen."
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "Zuletzt geöffnete Dateien."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "Ob Text horizontal oder vertikal ist. „auto“ richtet sich nach dem Text."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1818,6 +1830,10 @@ msgstr "Die Währung, die vorgeschlagen wird, zum Beispiel „EUR“. „auto“
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "Die Sprachen von Apps, die beste zuerst, zum Beispiel „pt-BR en“. Ohne Angabe die des Systems."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "Ob Apps von oben nach unten aufgebaut sind, was eine Beta ist. „auto“ richtet sich nach der Sprache, etwa Mongolisch."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

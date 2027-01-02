@@ -1646,6 +1646,15 @@ msgstr "افزایش کنتراست"
 msgid "Reduce motion"
 msgstr "کاهش حرکت"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "تمایز بدون رنگ"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "چراغ‌های وضعیت شکل‌های متفاوتی دارند."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "تنظیمات در دسترس نیست، چون byo-settings در حال اجرا نیست"
@@ -2777,6 +2786,11 @@ msgstr "کمتر انیمیشن پویانمایی دسترس‌پذیری"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "کوررنگی رنگ شکل چراغ وضعیت دسترس‌پذیری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "background picture image"
 msgstr "پس‌زمینه تصویر عکس والپیپر"
 
@@ -3577,6 +3591,26 @@ msgstr "ساعت ۱۲ ساعته قالب ق.ظ ب.ظ صبح عصر"
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "محلی ترجمه language"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "متن‌های ترجمه‌نشده"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "زبان ترجمه ناقص جایگزین"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "چیدمان عمودی (آزمایشی)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "مغولی ستون جهت"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -5293,6 +5327,14 @@ msgid "Add language"
 msgstr "افزودن زبان"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (آزمایشی)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "خودکار ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "تاریخ و زمان"
 
@@ -5350,12 +5392,20 @@ msgid "Same as system ({language})"
 msgstr "مانند سامانه ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "تغییرات دفعهٔ بعد که وارد حساب شوید اعمال می‌شوند"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "ترجمه کامل نیست و کسانی که این زبان را می‌خوانند آن را بررسی نکرده‌اند. بقیهٔ متن‌ها به این زبان نمایش داده می‌شوند"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "برای زبان‌هایی که از بالا به پایین نوشته می‌شوند، مانند مغولی. بعضی برنامه‌ها هنوز برای آن آماده نیستند"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "بر اساس زبان"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "تغییرات دفعهٔ بعد که وارد حساب شوید اعمال می‌شوند"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5631,6 +5681,10 @@ msgid "Reduced Motion"
 msgstr "کاهش حرکت"
 
 #: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "تمایز بدون رنگ"
+
+#: apps/preferences/src/undo.rs
 msgid "Pointer Size"
 msgstr "اندازهٔ اشاره‌گر"
 
@@ -5810,6 +5864,10 @@ msgstr "رنگ نشان"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "ساعت"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "چیدمان عمودی"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

@@ -618,6 +618,14 @@ msgid "Justify text"
 msgstr "จัดข้อความเต็มแนว"
 
 #: apps/reader/src/settings.rs
+msgid "Text direction"
+msgstr "ทิศทางข้อความ"
+
+#: apps/reader/src/settings.rs
+msgid "Automatic shows a text as it was published"
+msgstr "“อัตโนมัติ” จะแสดงข้อความตามที่เผยแพร่ไว้"
+
+#: apps/reader/src/settings.rs
 msgid "Check for new articles"
 msgstr "ตรวจหาบทความใหม่"
 

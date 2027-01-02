@@ -190,7 +190,7 @@ fn sidebar(page: &mut Page) {
     // The other one has the route.
     split::split_below_at(page, APP, 190, split::Route::Private, places, |page| {
         let people = [
-            val("class", "w-full h-full flex-col"),
+            val("class", split::LIST_AREA),
             // Files with contacts can be dropped anywhere in the list.
             val("events", "dragover"),
         ];
@@ -210,7 +210,7 @@ fn sidebar(page: &mut Page) {
 }
 
 /// What is above the list if there is space for the groups next to it
-const HEAD: &str = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2";
+const HEAD: &str = split::LIST_HEAD;
 
 fn head_class(contacts: &Contacts) -> &'static str {
     match (

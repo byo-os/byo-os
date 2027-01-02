@@ -508,6 +508,10 @@ msgid "Reduce animations to a minimum."
 msgstr "アニメーションを最小限に減らします。"
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "ステータスランプなど、カラーだけで示されるものを形でも示します。"
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "すべてをデスクトップ向けまたはスマートフォン向けに表示します。「auto」では画面のサイズに応じて切り替わります。"
 
@@ -766,6 +770,10 @@ msgstr "ツールバーの「戻る」と「進む」のスタイル：ほかと
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "ステッパーのボタンの位置。空の場合はテーマに従います。"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "ダイヤルの周りの目盛り：円弧または線。空の場合はテーマに従います。"
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1270,6 +1278,10 @@ msgstr "ファイルを新規ウィンドウではなくタブで開きます。
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "最近開いたファイル。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "文字を横書きにするか縦書きにするか。「auto」では文章に従います。"
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1814,6 +1826,10 @@ msgstr "候補として表示する通貨（例：「EUR」）。「auto」で�
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "アプリの言語（優先順、例：「pt-BR en」）。指定しない場合はシステムの言語。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "アプリを上から下へレイアウトするかどうか(ベータ版)。“auto”ではモンゴル語など、言語に従います。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

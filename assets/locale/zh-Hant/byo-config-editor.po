@@ -508,6 +508,10 @@ msgid "Reduce animations to a minimum."
 msgstr "將動畫減到最少。"
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "對於狀態指示燈等僅以顏色表示的內容，也以形狀表示。"
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "以桌面或手機的方式顯示所有內容。使用「auto」時，取決於螢幕的大小。"
 
@@ -766,6 +770,10 @@ msgstr "工具列中「上一頁」和「下一頁」的樣式：與其他按鈕
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "步進器按鈕的位置。如果留空，則由佈景主題決定。"
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "旋鈕周圍的刻度：弧線或線條。如果留空，則由佈景主題決定。"
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1270,6 +1278,10 @@ msgstr "在分頁而非新視窗中打開檔案。"
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "最近打開的檔案。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "文字是橫排還是直排。「auto」會依照文字內容。"
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1814,6 +1826,10 @@ msgstr "建議的貨幣，例如「EUR」。「auto」會依照地區。"
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "App 的語言，以偏好順序排列，例如「pt-BR en」。如果沒有設定，則使用系統的語言。"
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "App 是否由上至下排列，此功能為測試版。「auto」會跟隨語言，例如蒙古文。"
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

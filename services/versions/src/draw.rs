@@ -74,7 +74,7 @@ pub fn window(path: &Path, title: &str, page: &mut Page) {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
                 split::phone_bar(page, "w", tr!("Versions"));
-                page.view("side-top", "w-full desktop:h-safe-top shrink-0", |_| ());
+                page.view("side-top", split::ABOVE_ALL, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", "46"),

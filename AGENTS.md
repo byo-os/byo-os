@@ -785,6 +785,11 @@ the layout, and is drawn on its own to be composited with effects such as
 A `text` can have parts in other styles with `spans="0-5 font-bold"`, and carets, selections and so on with
 `marks="3 bg-fg, 0-2 bg-selected"`. See [`system/compositor/TEXT.md`](system/compositor/TEXT.md).
 
+Lines go from top to bottom with `writing-vertical-rl` (Japanese) and `writing-vertical-lr` (Mongolian) on a text or view, as `writing-mode` in CSS. Interfaces for Mongolian are a
+beta: the frames of windows stay, and what has `flow-auto` in them is turned. What an app computes from events goes through `byo_kit::mirror::event`, as for right to left. Text that is shown for its
+letters, such as a sample of a font, gets the class from `mirror::flow_of(text)`, as Latin stays horizontal. What people read or write themselves offers `mirror::CHOICES`. Try an app with
+`byo-settings write region vertical always`. See [`VERTICAL.md`](system/compositor/VERTICAL.md).
+
 ### Buffers
 
 A program that draws by itself shares memory in a `buffer`, which any view can show with

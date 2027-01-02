@@ -508,6 +508,10 @@ msgid "Reduce animations to a minimum."
 msgstr "Kurangi animasi hingga seminimal mungkin."
 
 #: apps/config-editor/src/known.rs
+msgid "Show by shapes, too, what would only be shown by a color, such as in status lights."
+msgstr "Tampilkan juga dengan bentuk apa yang hanya ditunjukkan oleh warna, seperti pada lampu status."
+
+#: apps/config-editor/src/known.rs
 msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
 msgstr "Tampilkan semuanya seperti di desktop atau di telepon. Dengan “auto”, tergantung pada ukuran layar."
 
@@ -766,6 +770,10 @@ msgstr "Gaya Mundur dan Maju di bar alat: tombol seperti yang lain, atau dua tom
 #: apps/config-editor/src/known.rs
 msgid "The position of the buttons of steppers. If empty, the theme decides."
 msgstr "Posisi tombol stepper. Jika kosong, ditentukan oleh tema."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale around dials: an arc, or lines. If empty, the theme decides."
+msgstr "Skala di sekeliling kenop: busur atau garis. Jika kosong, tema yang menentukan."
 
 #: apps/config-editor/src/known.rs
 msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
@@ -1270,6 +1278,10 @@ msgstr "Buka file di tab, bukan di jendela baru."
 #: apps/config-editor/src/known.rs
 msgid "Recently opened files."
 msgstr "File yang baru dibuka."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether text is horizontal or vertical. “auto” follows the text."
+msgstr "Apakah teks horizontal atau vertikal. “auto” mengikuti teks."
 
 #: apps/config-editor/src/known.rs
 msgid "The view of new windows."
@@ -1814,6 +1826,10 @@ msgstr "Mata uang yang disarankan, seperti “EUR”. “auto” mengikuti wilay
 #: apps/config-editor/src/known.rs
 msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
 msgstr "Bahasa aplikasi, yang terbaik dahulu, seperti “pt-BR en”. Jika kosong, bahasa sistem."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether apps are laid out from top to bottom, which is a beta. “auto” follows the language, such as Mongolian."
+msgstr "Apakah app ditata dari atas ke bawah, yang masih beta. “auto” mengikuti bahasa, seperti bahasa Mongolia."
 
 #: apps/config-editor/src/known.rs
 msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."

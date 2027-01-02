@@ -6,6 +6,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use byo::Prop;
 use byo_kit::alert::{self, Alert};
+use byo_kit::mirror::Writing;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::props::{get, has, number};
@@ -142,7 +143,11 @@ pub struct BookWindow {
     /// How large each page file is, which says how far someone is
     sizes: Vec<u64>,
     contents: Vec<epub::Entry>,
+    /// Pages go from right to left, as the book says. `reading` has how it is now.
     is_reversed: bool,
+    /// How the page file that is shown is written, if it says so, and what someone has chosen
+    own_writing: Option<Writing>,
+    writing: String,
     state: State,
     /// The page file that is shown, all that is in it, and the part of that which is laid out
     page: usize,
@@ -253,7 +258,10 @@ impl BookWindow {
         let is_same = page == self.page && !self.blocks.is_empty();
         if !is_same {
             self.page = page;
-            self.blocks = lock(&self.book).read_page(page);
+            let mut book = lock(&self.book);
+            self.blocks = book.read_page(page);
+            self.own_writing = book.writing;
+            drop(book);
             // Pictures of all books are in one place.
             for block in &mut self.blocks {
                 if let Kind::Picture { key, .. } = &mut block.kind {
@@ -261,6 +269,9 @@ impl BookWindow {
                 }
             }
             self.parts = content::parts(&self.blocks);
+            // What was there before isn't shown any more.
+            self.reading.set(Vec::new(), None);
+            self.show_writing();
         }
         let part = match spot {
             Some(spot) => self
@@ -281,6 +292,25 @@ impl BookWindow {
                 self.reading.set(self.blocks[range].to_vec(), spot);
             }
         }
+    }
+
+    /// Write it as the book says, or as someone wants it.
+    fn show_writing(&mut self) {
+        let writing = settings::writing(
+            &self.writing,
+            self.own_writing,
+            &self.reading.paper.language,
+        );
+        self.reading.set_writing(writing);
+        self.reading.is_reversed = match writing {
+            Writing::VerticalRl => true,
+            Writing::VerticalLr => false,
+            // Its pages only go to the left because of its lines.
+            Writing::Horizontal => {
+                let was = self.own_writing.unwrap_or_default();
+                self.is_reversed && !was.is_vertical()
+            }
+        };
     }
 
     /// The place of an `id` in a page file, which is its start if there is no such thing
@@ -468,6 +498,8 @@ impl App {
             sizes: book.pages.iter().map(|(_, size)| *size).collect(),
             contents: book.contents.clone(),
             is_reversed: book.is_reversed,
+            own_writing: None,
+            writing: self.settings.get("writing").to_owned(),
             book: Arc::new(Mutex::new(book)),
             page: usize::MAX,
             blocks: Vec::new(),
@@ -492,7 +524,6 @@ impl App {
             place = Place::default();
         }
         window.reading.set_paged(self.is_paged());
-        window.reading.is_reversed = window.is_reversed;
         self.page(|page| {
             draw_window(&window, page);
             window.go(place.page, Some(place.spot), page);
@@ -563,9 +594,14 @@ impl App {
 
     pub fn show_layout(&mut self) {
         let is_paged = self.is_paged();
-        self.books
-            .iter_mut()
-            .for_each(|b| b.reading.set_paged(is_paged));
+        let writing = self.settings.get("writing");
+        for book in &mut self.books {
+            book.reading.set_paged(is_paged);
+            if book.writing != writing {
+                writing.clone_into(&mut book.writing);
+                book.show_writing();
+            }
+        }
     }
 
     // -- Going somewhere ------------------------------------------------------------------
@@ -721,7 +757,11 @@ impl App {
             };
             let is_left = x < width * 0.3;
             if is_left || x > width * 0.7 {
-                let by = if is_left == book.is_reversed { 1 } else { -1 };
+                let by = if is_left == book.reading.is_reversed {
+                    1
+                } else {
+                    -1
+                };
                 self.turn(Win::Book(number), by);
             }
         }
@@ -1062,7 +1102,7 @@ impl App {
         let Some(book) = self.book(number) else {
             return false;
         };
-        let forward = if book.is_reversed { -1 } else { 1 };
+        let forward = if book.reading.is_reversed { -1 } else { 1 };
         let is_paged = book.reading.is_paged;
         let by = match get(props, "key").unwrap_or_default() {
             "Escape" if book.reading.paper.selection.is_some() => {
@@ -1141,7 +1181,7 @@ fn foot(book: &BookWindow, class: &str) -> Part {
     };
     let has_next = book.part + 1 < book.parts.len() || book.page + 1 < book.sizes.len();
     let is_paged = book.reading.is_paged;
-    let (left, right) = if book.is_reversed {
+    let (left, right) = if book.reading.is_reversed {
         ("next", "previous")
     } else {
         ("previous", "next")
@@ -1158,12 +1198,16 @@ fn foot(book: &BookWindow, class: &str) -> Part {
             page.put("button", &book.id(&format!("do-{name}")), &props);
         };
         if !is_paged {
-            return page.view(id, "w-full flex-col items-center gap-3 pt-10", |page| {
-                if has_next {
-                    button(&book.id("do-next"), tr!("Next Section"), "", page);
-                }
-                page.text(&format!("{id}-text"), &text, &format!("text-xs {class}"));
-            });
+            return page.view(
+                id,
+                "inline-full flex-col items-center gap-3 pbs-10",
+                |page| {
+                    if has_next {
+                        button(&book.id("do-next"), tr!("Next Section"), "", page);
+                    }
+                    page.text(&format!("{id}-text"), &text, &format!("text-xs {class}"));
+                },
+            );
         }
         let label = |name: &str| {
             if name == "next" {
@@ -1246,7 +1290,7 @@ fn draw_window(book: &BookWindow, page: &mut Page) {
             page.put_with("view", &id("rest"), &rest, |page| {
                 page.put_with("navigation-view", &id("nav"), &navigation(book), |page| {
                     page.slot("sidebar", |page| {
-                        page.view(&id("left"), "w-full h-full flex-col skin-sidebar-back rounded-es-concentric", |page| {
+                        page.view(&id("left"), split::SIDE_AREA, |page| {
                             page.view(&id("top"), split::ABOVE_LIST, |_| ());
                             let list = [val("class", "w-full flex-1 min-h-0"), val("count", "0")];
                             page.put("source-list", &id("list"), &list);

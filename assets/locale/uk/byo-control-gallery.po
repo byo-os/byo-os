@@ -117,6 +117,119 @@ msgstr "Перебіг"
 msgid "Nobody knows how long"
 msgstr "Тривалість невідома"
 
+#. A wheel that turns while something goes on
+#: apps/gallery/src/draw.rs
+msgid "Spinner"
+msgstr "Індикатор активності"
+
+#. A round control that one turns, as on a stereo
+#: apps/gallery/src/draw.rs
+msgid "Dials"
+msgstr "Поворотні регулятори"
+
+#. How loud something is
+#: apps/gallery/src/draw.rs
+msgid "Volume"
+msgstr "Гучність"
+
+#. Whether sound comes from the left or the right
+#: apps/gallery/src/draw.rs
+msgid "Balance"
+msgstr "Баланс"
+
+#. What only shows something, or leads somewhere else
+#: apps/gallery/src/draw.rs
+msgid "Lights, links and help"
+msgstr "Індикатори, посилання й довідка"
+
+#: apps/gallery/src/draw.rs
+msgid "Status lights"
+msgstr "Індикатори стану"
+
+#: apps/gallery/src/draw.rs
+msgid "Slow"
+msgstr "Повільно"
+
+#: apps/gallery/src/draw.rs
+msgid "Failed"
+msgstr "Помилка"
+
+#: apps/gallery/src/draw.rs
+msgid "Links"
+msgstr "Посилання"
+
+#: apps/gallery/src/draw.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#. A link that someone has followed before
+#: apps/gallery/src/draw.rs
+msgid "Visited"
+msgstr "Відвідане"
+
+#. A word that is explained when one presses it
+#: apps/gallery/src/draw.rs
+msgid "Term"
+msgstr "Термін"
+
+#: apps/gallery/src/draw.rs
+msgid "Help button"
+msgstr "Кнопка довідки"
+
+#: apps/gallery/src/draw.rs
+msgid "Number"
+msgstr "Число"
+
+#. An amount of money
+#: apps/gallery/src/draw.rs
+msgid "Currency"
+msgstr "Валюта"
+
+#. How amounts of money are written in accounting: the sign at the start, and parentheses for what is negative
+#: apps/gallery/src/draw.rs
+msgid "Accounting"
+msgstr "Бухгалтерський облік"
+
+#: apps/gallery/src/draw.rs
+msgid "Percent"
+msgstr "Відсотки"
+
+#. Fields for phone numbers and so on, which check what one types
+#: apps/gallery/src/draw.rs
+msgid "With a format"
+msgstr "З форматом"
+
+#. The number of a credit card
+#: apps/gallery/src/draw.rs
+msgid "Card number"
+msgstr "Номер картки"
+
+#: apps/gallery/src/draw.rs
+msgid "IP address"
+msgstr "IP-адреса"
+
+#: apps/gallery/src/draw.rs
+msgid "MAC address"
+msgstr "MAC-адреса"
+
+#: apps/gallery/src/draw.rs
+msgid "Serial number"
+msgstr "Серійний номер"
+
+#: apps/gallery/src/draw.rs
+msgid "With choices"
+msgstr "З варіантами"
+
+#. A field with a list of values, where one can also type something else
+#: apps/gallery/src/draw.rs
+msgid "Combo box"
+msgstr "Поле зі списком"
+
+#. A field where each value is a small box of its own, such as people that a mail goes to
+#: apps/gallery/src/draw.rs
+msgid "Token field"
+msgstr "Поле токенів"
+
 #: apps/gallery/src/draw.rs
 msgid "Ordinary"
 msgstr "Звичайна"

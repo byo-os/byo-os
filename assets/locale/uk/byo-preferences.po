@@ -1650,6 +1650,15 @@ msgstr "Підвищити контраст"
 msgid "Reduce motion"
 msgstr "Зменшити рух"
 
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Differentiate without color"
+msgstr "Розрізняти без кольору"
+
+#: apps/preferences/src/looks.rs
+msgid "Status lights have different shapes."
+msgstr "Індикатори стану мають різну форму."
+
 #: apps/preferences/src/main.rs
 msgid "Settings aren’t available because byo-settings isn’t running"
 msgstr "Параметри недоступні, бо byo-settings не працює"
@@ -2784,6 +2793,11 @@ msgstr "менше анімації доступність"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "color blind blindness shapes status lights accessibility"
+msgstr "дальтонік дальтонізм колір форми індикатори стану доступність"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "background picture image"
 msgstr "тло фон зображення"
 
@@ -3584,6 +3598,26 @@ msgstr "12-годинний годинник формат am pm"
 msgctxt "search"
 msgid "locale translation translate"
 msgstr "локаль переклад перекласти"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Missing texts"
+msgstr "Неперекладені тексти"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language translation incomplete fallback"
+msgstr "мова переклад неповний заміна"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Vertical layout (Beta)"
+msgstr "Вертикальний макет (бета)"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mongolian columns direction"
+msgstr "монгольська стовпці напрямок"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -5306,6 +5340,14 @@ msgid "Add language"
 msgstr "Додати мову"
 
 #: apps/preferences/src/system.rs
+msgid "{language} (Beta)"
+msgstr "{language} (бета)"
+
+#: apps/preferences/src/system.rs
+msgid "Automatic ({language})"
+msgstr "Автоматично ({language})"
+
+#: apps/preferences/src/system.rs
 msgid "Date and time"
 msgstr "Дата й час"
 
@@ -5363,12 +5405,20 @@ msgid "Same as system ({language})"
 msgstr "Як у системі ({language})"
 
 #: apps/preferences/src/system.rs
-msgid "Changes take effect the next time you log in"
-msgstr "Зміни наберуть чинності під час наступного входу"
+msgid "The translation isn’t complete, and wasn’t checked by people who read it. Everything else is in this language"
+msgstr "Переклад неповний, і його не перевіряли люди, які читають цією мовою. Усе інше відображається цією мовою"
+
+#: apps/preferences/src/system.rs
+msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"
+msgstr "Для мов, якими пишуть згори донизу, наприклад монгольської. Деякі програми ще не готові до цього"
 
 #: apps/preferences/src/system.rs
 msgid "Based on language"
 msgstr "Залежно від мови"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "Зміни наберуть чинності під час наступного входу"
 
 #: apps/preferences/src/system.rs
 msgid "Day first"
@@ -5644,6 +5694,10 @@ msgid "Reduced Motion"
 msgstr "Зменшення руху"
 
 #: apps/preferences/src/undo.rs
+msgid "Differentiate Without Color"
+msgstr "Розрізняти без кольору"
+
+#: apps/preferences/src/undo.rs
 msgid "Pointer Size"
 msgstr "Розмір вказівника"
 
@@ -5823,6 +5877,10 @@ msgstr "Колір логотипа"
 #: apps/preferences/src/undo.rs
 msgid "Clock"
 msgstr "Годинник"
+
+#: apps/preferences/src/undo.rs
+msgid "Vertical Layout"
+msgstr "Вертикальний макет"
 
 #: apps/preferences/src/undo.rs
 msgid "Short Dates"

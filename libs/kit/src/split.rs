@@ -7,7 +7,7 @@ use std::cell::{Cell, RefCell};
 use byo::Prop;
 
 use crate::out::{flag, val};
-use crate::page::{Page, Part};
+use crate::page::{END, Page, Part};
 use crate::tr;
 
 /// The object that both are in
@@ -16,7 +16,27 @@ const SPLIT: &str = "split";
 /// The class of a view with the field to search in and so on, above the list of a sidebar. Themes can have a border around
 /// that list, and this has the same without a color, so that both are equally wide inside.
 pub const ABOVE_LIST: &str = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2 skin-source-list border-y-0 \
-     border-transparent bg-none bg-transparent edge-none";
+     border-transparent bg-none bg-transparent edge-none flow-auto vertical-ui:w-auto vertical-ui:h-full \
+     vertical-ui:border-0";
+
+/// The class of a view above such a list if nothing else is there. It only is as high as the buttons of the window.
+pub const ABOVE_ALL: &str = "w-full desktop:h-safe-top shrink-0 vertical-ui:hidden";
+
+/// The class of a view with a heading or [`ABOVE_LIST`], and a list below it. If lines go from top to bottom, that is as high as the
+/// list, and next to it.
+pub const LIST_AREA: &str = "w-full h-full flex-col vertical-ui:flex-row";
+
+/// The class of such a heading, in a list that is next to a sidebar
+pub const LIST_HEAD: &str = "w-full h-11 px-3 shrink-0 flex-row items-center gap-2 flow-auto vertical-ui:w-11 \
+     vertical-ui:h-full";
+
+/// The same as [`LIST_AREA`] for a sidebar that isn't drawn with [`split_below`]
+pub const SIDE_AREA: &str =
+    "w-full h-full flex-col vertical-ui:flex-row skin-sidebar-back rounded-es-concentric";
+
+/// The same for what is below the [`phone_bar`] of a sidebar, which is hidden on a computer
+pub const SIDE_BELOW: &str =
+    "w-full flex-1 min-h-0 flex-col vertical-ui:flex-row vertical-ui:desktop:pt-safe";
 
 /// The row of that field. If nothing else follows, the space below the field is that of the row, without the padding.
 const SEARCH: &str = "w-full shrink-0 flex-row items-center min-h-toolbar -mb-2";
@@ -147,7 +167,19 @@ fn draw<I>(
     props.extend(route.map(Route::prop));
     page.put_with("navigation-view", SPLIT, &props, |page| {
         page.slot("sidebar", |page| {
-            page.view("side", class, side);
+            page.view("side", class, |page| {
+                page.below_bar = None;
+                side(page);
+                let Some(at) = page.below_bar.take() else {
+                    return;
+                };
+                // Everything after the bar is in a view of its own.
+                let rest = page.commands.split_off(at);
+                page.view("side-below", SIDE_BELOW, |_| ());
+                page.commands.truncate(page.commands.len() - END.len());
+                page.commands.extend(rest);
+                page.commands.extend(END);
+            });
         });
         rest(page);
     });
@@ -162,7 +194,9 @@ pub fn go<I>(page: &mut Page<I>, route: &str) {
     page.patch("navigation-view", SPLIT, &[val("route", route)]);
 }
 
-/// What the sidebar looks like, for apps that make their `navigation-view` themselves. The view that fills it has this class,
+/// What the sidebar looks like.
+///
+/// This is for apps that make their `navigation-view` themselves. The view that fills it has this class,
 /// which has to be patched if the panes change.
 pub fn side_class(panes: Panes) -> &'static str {
     match panes {
@@ -262,6 +296,7 @@ fn phone_bar_with<I>(
         });
         more(page);
     });
+    page.below_bar = Some(page.commands.len());
 }
 
 /// The field to search in, as the first thing above the list of a sidebar. It is in the middle of a row that is as high
@@ -322,6 +357,33 @@ mod tests {
         assert!(first.contains("min-h-toolbar") && first.contains("desktop:pt-safe"));
         assert!(first.contains("+text-field find-0"));
         assert!(second.contains("min-h-toolbar") && !second.contains("pt-safe"));
+    }
+
+    #[test]
+    fn what_is_below_the_bar_of_a_phone() {
+        let mut page = Page::new(());
+        let side = |page: &mut Page| {
+            phone_bar(page, "w", "Help");
+            page.view("side-top", ABOVE_LIST, |_| ());
+            page.put("source-list", "list", &[]);
+        };
+        split(&mut page, "org.byo.Help", 200, side, |page| {
+            page.view("right", "", |_| ());
+        });
+        let out = String::from_utf8(page.commands).unwrap();
+        let (bar, below) = out.split_once("+view side-below ").unwrap();
+        assert!(bar.contains("+toolbar side-bar "), "{out}");
+        let (list, right) = below.split_once("+view right ").unwrap();
+        assert!(
+            list.contains("+view side-top ") && list.contains("+source-list list"),
+            "{out}"
+        );
+        // Everything is closed again: the view, the sidebar and its slot.
+        let level =
+            |text: &str| text.matches('{').count() as i32 - text.matches('}').count() as i32;
+        assert_eq!(level(&out), 0, "{out}");
+        assert_eq!(level(bar) + level(list), 1, "{out}");
+        assert!(right.ends_with('}'), "{out}");
     }
 
     #[test]

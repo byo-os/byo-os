@@ -6,6 +6,10 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: services/text/src/choices.rs
+msgid "Show Choices"
+msgstr "Seçenekleri Göster"
+
 #: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "Tahmin Bulunamadı"

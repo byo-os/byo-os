@@ -2,7 +2,7 @@ package org.byo.host.widgets
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
@@ -18,10 +18,12 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.byo.host.engine.Four
 import org.byo.host.engine.Input
@@ -78,7 +80,7 @@ internal fun BoxScope.MenuView(menus: Menus, window: NodeID, pointer: () -> Pair
             val (x, y) = pointer()
             Four(x, y, 0f, 0f)
         }
-        Box(Modifier.align(Alignment.TopStart).offset(at.a.dp, at.b.dp).size(at.c.dp, at.d.dp)) {
+        Box(Modifier.align(AbsoluteAlignment.TopLeft).absoluteOffset(at.a.dp, at.b.dp).size(at.c.dp, at.d.dp)) {
             OpenMenu(menus, menu)
         }
     }
@@ -102,7 +104,7 @@ private fun OpenMenu(menus: Menus, menu: MenuState) {
                     onClick = { path = path.dropLast(1) },
                     text = { Text(entry.text("label"), style = MaterialTheme.typography.titleSmall) },
                     shape = MenuDefaults.itemShape(0, 1).shape,
-                    leadingIcon = { Sign(symbol("arrow.left")) },
+                    leadingIcon = { Sign(symbol(if (isRtl()) "arrow.right" else "arrow.left")) },
                 )
             }
         }
@@ -119,6 +121,13 @@ private fun OpenMenu(menus: Menus, menu: MenuState) {
         }
     }
 }
+
+@Composable
+internal fun isRtl() = LocalLayoutDirection.current == LayoutDirection.Rtl
+
+/** The symbol for more of something, in the direction that one reads */
+@Composable
+internal fun forward() = if (isRtl()) "chevron.left" else "chevron.right"
 
 @Composable
 private fun Sign(icon: ImageVector?) {
@@ -143,7 +152,7 @@ private fun Entry(entry: MenuEntry, index: Int, count: Int, press: () -> Unit) {
         shapes = MenuDefaults.itemShape(index, count),
         leadingIcon = icon?.let { { Icon(it, null, tint = if (color == Color.Unspecified) scheme.onSurfaceVariant else color) } },
         selectedLeadingIcon = { Sign(symbol("checkmark")) },
-        trailingContent = if (entry.has("submenu")) ({ Sign(symbol("chevron.right")) }) else null,
+        trailingContent = if (entry.has("submenu")) ({ Sign(symbol(forward())) }) else null,
         enabled = isEnabled,
     )
 }

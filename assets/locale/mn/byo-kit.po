@@ -362,6 +362,14 @@ msgstr "Түүх"
 msgid "Other Devices"
 msgstr "Бусад төхөөрөмж"
 
+#: libs/kit/src/language.rs
+msgid "Mongolian (Cyrillic)"
+msgstr "Монгол (кирилл)"
+
+#: libs/kit/src/language.rs
+msgid "Mongolian (Traditional)"
+msgstr "Монгол (уламжлалт)"
+
 #. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
