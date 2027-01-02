@@ -3,7 +3,6 @@ package org.byo.host.widgets
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,12 +35,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import org.byo.host.engine.Widget
 import org.byo.host.system.LocalSymbols
@@ -53,19 +56,13 @@ import org.byo.host.system.symbol
 internal fun SegmentedWidget(widget: Widget, chosen: String?, act: Act) {
     val value = chosen ?: widget.props["value"]
     val choices = widget.choices()
-    Row(
-        // All are equally wide, also while somebody asks how wide that has to be.
-        (if (act.item == null) Modifier.width(IntrinsicSize.Max) else Modifier)
-            .selectableGroup().semantics { contentDescription = widget.spoken },
-        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    SideBySide(Modifier.selectableGroup().semantics { contentDescription = widget.spoken }) {
         choices.forEachIndexed { index, choice ->
             val isChosen = choice.value == value
             ToggleButton(
                 isChosen,
                 { if (!isChosen) act.change("value", choice.value) },
-                Modifier.weight(1f).semantics { role = Role.RadioButton },
+                Modifier.semantics { role = Role.RadioButton },
                 enabled = widget.isEnabled,
                 shapes = when {
                     choices.size == 1 -> ButtonGroupDefaults.connectedMiddleButtonShapes()
@@ -78,6 +75,48 @@ internal fun SegmentedWidget(widget: Widget, chosen: String?, act: Act) {
             ) { Text(choice.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
     }
+}
+
+/** Puts [buttons] into a row, as [shares] says, and is as wide as they are if all are as wide as the widest one */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun SideBySide(modifier: Modifier, buttons: @Composable () -> Unit) {
+    Layout(buttons, modifier) { measurables, limits ->
+        if (measurables.isEmpty()) return@Layout layout(limits.minWidth, limits.minHeight) {}
+        val gap = ButtonGroupDefaults.ConnectedSpaceBetween.roundToPx()
+        val gaps = gap * (measurables.size - 1)
+        val needs = measurables.map { it.maxIntrinsicWidth(limits.maxHeight) }
+        val width = limits.constrainWidth(needs.max() * needs.size + gaps)
+        val placed = measurables.zip(shares(needs, (width - gaps).coerceAtLeast(0))) { button, share ->
+            button.measure(Constraints(share, share, 0, limits.maxHeight))
+        }
+        val height = limits.constrainHeight(placed.maxOf { it.height })
+        layout(width, height) {
+            var x = 0
+            for (button in placed) {
+                button.placeRelative(x, (height - button.height) / 2)
+                x += button.width + gap
+            }
+        }
+    }
+}
+
+/**
+ * How wide each of several things is that need that much, and have [space] together. All get the same, unless one
+ * needs more than that while others have some left. If there isn't enough, only those that need the most get less.
+ */
+internal fun shares(needs: List<Int>, space: Int): List<Int> {
+    val shares = MutableList(needs.size) { 0 }
+    val fits = needs.sum() <= space
+    val order = needs.indices.sortedBy { if (fits) -needs[it] else needs[it] }
+    var left = space
+    for ((done, index) in order.withIndex()) {
+        val others = needs.size - done - 1
+        val equal = (left + others) / (others + 1)
+        shares[index] = if (fits) maxOf(needs[index], equal) else minOf(needs[index], equal)
+        left -= shares[index]
+    }
+    return shares
 }
 
 @Composable

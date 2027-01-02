@@ -5,6 +5,7 @@ import org.byo.host.engine.Widget
 import org.byo.host.system.Symbols
 import org.byo.host.widgets.Measures
 import org.byo.host.widgets.Measuring
+import org.byo.host.widgets.shares
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -54,5 +55,18 @@ class MeasuringTest {
         // All are as wide as the widest one, or else that would be cut off.
         val equal = measure("segmented", "options" to "a=Banana\nb=Banana\nc=Banana")
         assertEquals(equal, measure("segmented", "options" to "a=Fig\nb=Banana\nc=Fig"))
+    }
+
+    @Test
+    fun sharesSpaceInARow() {
+        assertEquals(listOf(100, 100, 100), shares(listOf(90, 20, 50), 300))
+        assertEquals(listOf(34, 33, 33), shares(listOf(1, 1, 1), 100))
+        // The first one needs more than a third, and the others have some left.
+        assertEquals(listOf(140, 80, 80), shares(listOf(140, 70, 50), 300))
+        assertEquals(listOf(50, 120, 130), shares(listOf(50, 120, 130), 300))
+        // There isn't enough for all, so only those that need the most get less.
+        assertEquals(listOf(125, 50, 125), shares(listOf(300, 50, 200), 300))
+        assertEquals(listOf(0, 0), shares(listOf(10, 10), 0))
+        assertEquals(emptyList<Int>(), shares(emptyList(), 10))
     }
 }

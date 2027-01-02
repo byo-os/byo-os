@@ -149,7 +149,9 @@ class PicturesTest {
         made.widget("switch", listOf(20, 215, 52, 32), "label" to "", "checked" to "")
         made.widget("switch", listOf(90, 215, 52, 32), "label" to "")
         made.widget("radio-group", listOf(200, 210, 160, 120), options, "value" to "b")
-        made.widget("segmented", listOf(20, 340, 371, 40), options, "value" to "a")
+        // One of these needs more than a third of it.
+        val kinds = "options" to "a=Shares and funds\nb=Currencies\nc=Crypto"
+        made.widget("segmented", listOf(20, 340, 371, 40), kinds, "value" to "a")
         made.widget("tabs", listOf(20, 390, 371, 48), options, "value" to "b")
         made.widget("select", listOf(20, 450, 180, 40), options, "value" to "c")
         made.widget("stepper", listOf(220, 450, 128, 40), "value" to "3", "text" to "3 px")
