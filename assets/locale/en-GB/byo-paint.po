@@ -26,7 +26,7 @@ msgstr "Colour {number}"
 msgid "Swap Colors"
 msgstr "Swap Colours"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Invert Colors"
 msgstr "Invert Colours"
 

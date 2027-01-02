@@ -97,63 +97,63 @@ msgstr "फिर से खोलें"
 msgid "Report on GitHub"
 msgstr "GitHub पर रिपोर्ट करें"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard this report?"
 msgstr "यह रिपोर्ट छोड़ दें?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Your changes will be lost."
 msgstr "आपके बदलाव खो जाएँगे।"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard"
 msgstr "छोड़ दें"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The app couldn’t be opened."
 msgstr "ऐप नहीं खोला जा सका।"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The page couldn’t be opened. Save the report to a file instead."
 msgstr "पेज नहीं खोला जा सका। इसके बजाय रिपोर्ट को फ़ाइल में सेव करें।"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Opened in your browser. Submit the report there."
 msgstr "आपके ब्राउज़र में खोला गया। रिपोर्ट वहाँ सबमिट करें।"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Saved as “{name}”."
 msgstr "“{name}” के रूप में सेव किया गया।"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
 msgstr "ब्राउज़र में पेज खुलने पर शीर्षक, वर्णन और विवरण GitHub को भेजे जाते हैं। वहाँ सबमिट करने पर रिपोर्ट सार्वजनिक हो जाती है। इसके लिए GitHub खाता ज़रूरी है।"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The screenshot isn’t included."
 msgstr "स्क्रीनशॉट शामिल नहीं है।"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Open this report on GitHub?"
 msgstr "यह रिपोर्ट GitHub पर खोलें?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "No app can open websites. Save the report to a file instead."
 msgstr "कोई ऐप वेबसाइटें नहीं खोल सकता। इसके बजाय रिपोर्ट को फ़ाइल में सेव करें।"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Save Report"
 msgstr "रिपोर्ट सेव करें"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Add Screenshot"
 msgstr "स्क्रीनशॉट जोड़ें"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Images"
 msgstr "इमेज"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Only images can be added."
 msgstr "सिर्फ़ इमेज जोड़ी जा सकती हैं।"
 

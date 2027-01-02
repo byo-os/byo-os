@@ -2351,47 +2351,47 @@ msgstr "De aanbieders die van jou tekst mogen ontvangen. Voor andere wordt het j
 msgid "The languages to translate text into."
 msgstr "De talen waarin tekst wordt vertaald."
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Config Editor"
 msgstr "Configuratie-editor"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "No app is installed that can open this type of file."
 msgstr "Er is geen app geïnstalleerd die dit type bestand kan openen."
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "Het bestand kon niet worden geopend"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "A key with this name already exists"
 msgstr "Er is al een sleutel met deze naam"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file is too large."
 msgstr "Het bestand is te groot."
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be imported"
 msgstr "Het bestand kon niet worden geïmporteerd"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Apps can’t be opened because byo-apps isn’t running."
 msgstr "Apps kunnen niet worden geopend omdat byo-apps niet actief is."
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "All files"
 msgstr "Alle bestanden"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Export “{domain}”"
 msgstr "Exporteer ‘{domain}’"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Import Settings"
 msgstr "Importeer instellingen"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The settings couldn’t be exported"
 msgstr "De instellingen konden niet worden geëxporteerd"
 

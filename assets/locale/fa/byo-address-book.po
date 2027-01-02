@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "مخاطب جدید"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "گروه جدید"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "فرستادن ایمیل"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "گروه‌ها"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "ایمیل به همه"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "مخاطبان"
 
@@ -199,7 +199,7 @@ msgid "No Contacts"
 msgstr "مخاطبی نیست"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} مخاطب"
@@ -325,51 +325,51 @@ msgstr "برداشتن عکس"
 msgid "Label"
 msgstr "برچسب"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "خدمت مخاطبان در حال اجرا نیست، یا برنامهٔ مخاطبان اجازهٔ استفاده از آن را ندارد."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "اجازهٔ انجام این تغییر را ندارید."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "دفترهای نشانی"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "پاک‌سازی"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "برنامه‌ای نمی‌تواند پیوندها را باز کند، یا برنامهٔ مخاطبان اجازهٔ باز کردن برنامه‌های دیگر را ندارد."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "این مورد باز نشد"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "مخاطب ذخیره نشد"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "نام گروه تغییر نکرد"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "این کار کامل نشد"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "گروه جدید {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "خدمت باز کردن پرونده‌ها و پیوندها در حال اجرا نیست."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "تصویرها"
 

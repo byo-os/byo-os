@@ -23,7 +23,7 @@ msgid "Everything outside the crop will be deleted. You can’t undo this action
 msgstr "Tout ce qui dépasse du cadrage sera supprimé. Cette action est irréversible."
 
 #: apps/viewer/src/dialogs.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy…"
 msgstr "Enregistrer une copie…"
 
@@ -49,75 +49,75 @@ msgstr "Zoom"
 
 #. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Markup"
 msgstr "Annoter"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Sidebar"
 msgstr "Barre latérale"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Crop…"
 msgstr "Rogner…"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Full Screen"
 msgstr "Plein écran"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Images and documents"
 msgstr "Images et documents"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "All files"
 msgstr "Tous les fichiers"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Delete Annotation"
 msgstr "Supprimer l’annotation"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "Grille de transparence"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Filled Shapes"
 msgstr "Formes remplies"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "New Signature…"
 msgstr "Nouvelle signature…"
 
 #. Goes to the first page
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "First"
 msgstr "Première page"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Last"
 msgstr "Dernière page"
 
 #. The name of the app for pictures and PDFs, not a person
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Viewer"
 msgstr "Visionneuse"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Open pictures or documents to view them"
 msgstr "Ouvrez des images ou des documents pour les afficher"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy"
 msgstr "Enregistrer une copie"
 
 #. The name of a copy of a file
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "{name} copy"
 msgstr "{name} copie"
 

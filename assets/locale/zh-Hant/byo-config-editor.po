@@ -2347,47 +2347,47 @@ msgstr "你已允許接收文字的供應商。其他供應商接收前會先詢
 msgid "The languages to translate text into."
 msgstr "翻譯文字的目標語言。"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Config Editor"
 msgstr "組態編輯器"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "No app is installed that can open this type of file."
 msgstr "沒有安裝可以打開此類型檔案的 App。"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "無法打開檔案"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "A key with this name already exists"
 msgstr "已有相同名稱的鍵"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file is too large."
 msgstr "檔案太大。"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be imported"
 msgstr "無法匯入檔案"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Apps can’t be opened because byo-apps isn’t running."
 msgstr "無法打開 App，因為 byo-apps 未執行。"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "All files"
 msgstr "所有檔案"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Export “{domain}”"
 msgstr "匯出「{domain}」"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Import Settings"
 msgstr "匯入設定"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The settings couldn’t be exported"
 msgstr "無法匯出設定"
 

@@ -25,6 +25,8 @@ env:
   APPS: gallery calculator reminders notes
   # What to show in the pictures, with the page that it begins with
   SHOWN: gallery calculator reminders notes gallery/numbers gallery/buttons gallery/fields gallery/lists gallery/maps gallery/dialogs
+  # Those that have more to do on phones, where all programs of an app are one
+  PHONE: forecast maps stocks lexicon viewer paint feedback config-editor contacts keyring character-map
 
 permissions:
   contents: read
@@ -160,13 +162,13 @@ jobs:
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install && rustup target add aarch64-apple-ios-sim
       - uses: Swatinem/rust-cache@v2
-      - run: cargo run -p byo-native -- build ios $APPS forecast maps stocks lexicon
+      - run: cargo run -p byo-native -- build ios $APPS $PHONE
       - name: Start them
         run: |
           mkdir shots
           phone=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
           xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone" -b
-          for shown in $SHOWN forecast maps stocks lexicon; do
+          for shown in $SHOWN $PHONE; do
             name=${shown/\//-} page=${shown#"${shown%%/*}"}
             app=$(find target/native/ios/${shown%%/*} -name '*.app' -maxdepth 2 | head -1)
             xcrun simctl install "$phone" "$app"
@@ -218,7 +220,7 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('platforms/android/platform.toml', 'platforms/android/gradle/libs.versions.toml') }}
       # The SDK and NDK are on this computer already, as are the licenses that GitHub has agreed to.
-      - run: JAVA_HOME=$JAVA_HOME_21_X64 cargo run -p byo-native -- build android $APPS forecast maps stocks lexicon --target x86_64-linux-android
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 cargo run -p byo-native -- build android $APPS $PHONE --target x86_64-linux-android
       - name: Look at the APKs
         run: |
           tools=$ANDROID_HOME/build-tools/36.0.0
@@ -255,7 +257,7 @@ jobs:
           for apk in target/native/android/*/*.apk; do adb install -r "$apk"; done
           for mode in light dark; do
             adb shell cmd uimode night $([ $mode = dark ] && echo yes || echo no)
-            for shown in $SHOWN forecast maps stocks lexicon; do
+            for shown in $SHOWN $PHONE; do
               name=$mode-${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
               id=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump packagename target/native/android/$app/*.apk)
               adb logcat -c || true

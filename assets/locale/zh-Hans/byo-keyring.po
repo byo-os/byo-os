@@ -36,12 +36,12 @@ msgid "Lock"
 msgstr "锁定"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy User Name"
 msgstr "复制用户名"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy Password"
 msgstr "复制密码"
 
@@ -50,12 +50,12 @@ msgid "Copy Code"
 msgstr "复制验证码"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open Website"
 msgstr "打开网站"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords"
 msgstr "密码"
 
@@ -205,64 +205,64 @@ msgstr "撤销删除"
 msgid "Redo Delete"
 msgstr "重做删除"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Permanently delete this password?"
 msgstr "永久删除此密码？"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You can’t undo this action."
 msgstr "此操作无法撤销。"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You have unsaved changes"
 msgstr "你有未保存的更改"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Save or cancel your changes first."
 msgstr "请先保存或取消更改。"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "CSV files"
 msgstr "CSV 文件"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Import Passwords"
 msgstr "导入密码"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open KeePass File"
 msgstr "打开 KeePass 文件"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords {number}"
 msgstr "密码 {number}"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
 msgstr "密码服务未运行，或“密码”未获准使用该服务。"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item no longer exists."
 msgstr "该项目已不存在。"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item doesn’t contain this information."
 msgstr "该项目不包含此信息。"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The vault no longer exists."
 msgstr "该密码库已不存在。"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "无法完成此操作"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Imported {count} password"
 msgid_plural "Imported {count} passwords"
 msgstr[0] "已导入 {count} 个密码"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Delete the original file. The passwords in it can be read by anyone."
 msgstr "请删除原始文件。任何人都可以读取其中的密码。"
 

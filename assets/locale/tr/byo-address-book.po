@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "Yeni Kişi"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "Yeni Grup"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "E-posta Gönder"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "Gruplar"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "Tümüne E-posta Gönder"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "Kişiler"
 
@@ -199,7 +199,7 @@ msgid "No Contacts"
 msgstr "Kişi Yok"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} kişi"
@@ -325,51 +325,51 @@ msgstr "Fotoğrafı Kaldır"
 msgid "Label"
 msgstr "Etiket"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "Kişiler servisi çalışmıyor veya Kişiler’in onu kullanma izni yok."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "Bu değişikliği yapma izniniz yok."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "Adres defterleri"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "Temizlik"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "Bağlantıları açabilecek uygulama yok veya Kişiler’in diğer uygulamaları açma izni yok."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "Bu öge açılamadı"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "Kişi kaydedilemedi"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "Grup yeniden adlandırılamadı"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "İşlem tamamlanamadı"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "Yeni Grup {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "Dosyaları ve bağlantıları açan servis çalışmıyor."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "Görüntüler"
 

@@ -36,12 +36,12 @@ msgid "Lock"
 msgstr "قفل"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy User Name"
 msgstr "نسخ اسم المستخدم"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy Password"
 msgstr "نسخ كلمة السر"
 
@@ -50,12 +50,12 @@ msgid "Copy Code"
 msgstr "نسخ الرمز"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open Website"
 msgstr "فتح موقع الويب"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords"
 msgstr "كلمات السر"
 
@@ -205,59 +205,59 @@ msgstr "تراجع عن الحذف"
 msgid "Redo Delete"
 msgstr "إعادة الحذف"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Permanently delete this password?"
 msgstr "هل تريد حذف كلمة السر هذه نهائيًا؟"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You can’t undo this action."
 msgstr "لا يمكنك التراجع عن هذا الإجراء."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You have unsaved changes"
 msgstr "لديك تغييرات غير محفوظة"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Save or cancel your changes first."
 msgstr "احفظ تغييراتك أو ألغها أولاً."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "CSV files"
 msgstr "ملفات CSV"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Import Passwords"
 msgstr "استيراد كلمات السر"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open KeePass File"
 msgstr "فتح ملف KeePass"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords {number}"
 msgstr "كلمات السر {number}"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
 msgstr "خدمة كلمات السر لا تعمل، أو لا يُسمح لتطبيق كلمات السر باستخدامها."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item no longer exists."
 msgstr "لم يعد العنصر موجودًا."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item doesn’t contain this information."
 msgstr "لا يحتوي العنصر على هذه المعلومات."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The vault no longer exists."
 msgstr "لم تعد الخزنة موجودة."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "تعذر إكمال الإجراء"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Imported {count} password"
 msgid_plural "Imported {count} passwords"
 msgstr[0] "لم تُستورد أي كلمة سر"
@@ -267,7 +267,7 @@ msgstr[3] "استُوردت {count} كلمات سر"
 msgstr[4] "استُوردت {count} كلمة سر"
 msgstr[5] "استُوردت {count} كلمة سر"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Delete the original file. The passwords in it can be read by anyone."
 msgstr "احذف الملف الأصلي. يمكن لأي شخص قراءة كلمات السر الموجودة فيه."
 

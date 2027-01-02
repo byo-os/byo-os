@@ -29,7 +29,7 @@ msgid "Clear Menu"
 msgstr "مسح القائمة"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Resize…"
 msgstr "تغيير الحجم…"
 
@@ -38,7 +38,7 @@ msgid "Zoom"
 msgstr "التكبير"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Crop to Selection"
 msgstr "اقتصاص إلى التحديد"
 
@@ -213,124 +213,124 @@ msgstr "الملف كبير جدًا."
 msgid "The image couldn’t be converted to {format}: {error}."
 msgstr "تعذر تحويل الصورة إلى {format}: {error}."
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Images"
 msgstr "الصور"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "All files"
 msgstr "جميع الملفات"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "New from Clipboard"
 msgstr "جديد من الحافظة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Open Recent"
 msgstr "فتح الأحدث"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Revert to Saved"
 msgstr "استرجاع المحفوظ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Deselect"
 msgstr "إلغاء التحديد"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgctxt "menu"
 msgid "Image"
 msgstr "الصورة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Canvas Size…"
 msgstr "حجم اللوحة…"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Rotate 180°"
 msgstr "تدوير 180°"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Horizontal"
 msgstr "قلب أفقي"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Vertical"
 msgstr "قلب عمودي"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Invert Colors"
 msgstr "عكس الألوان"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Transparent Background"
 msgstr "خلفية شفافة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pixel Grid"
 msgstr "شبكة البكسلات"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Full Screen"
 msgstr "ملء الشاشة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "There is no image on the clipboard."
 msgstr "لا توجد صورة في الحافظة."
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Paint"
 msgstr "الرسام"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Untitled {count}"
 msgstr "بدون عنوان {count}"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Opening “{name}”"
 msgstr "جارٍ فتح \"{name}\""
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be opened"
 msgstr "تعذر فتح \"{name}\""
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Saving “{name}”"
 msgstr "جارٍ حفظ \"{name}\""
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be saved"
 msgstr "تعذر حفظ \"{name}\""
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Save As"
 msgstr "حفظ باسم"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Preparing Image"
 msgstr "جارٍ تحضير الصورة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be shared"
 msgstr "تعذرت مشاركة الصورة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Image"
 msgstr "صورة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Copying Image"
 msgstr "جارٍ نسخ الصورة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pasting Image"
 msgstr "جارٍ لصق الصورة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be pasted"
 msgstr "تعذر لصق الصورة"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "تعذر فتح الملف"
 

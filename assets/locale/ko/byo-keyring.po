@@ -36,12 +36,12 @@ msgid "Lock"
 msgstr "잠금"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy User Name"
 msgstr "사용자 이름 복사"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy Password"
 msgstr "암호 복사"
 
@@ -50,12 +50,12 @@ msgid "Copy Code"
 msgstr "코드 복사"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open Website"
 msgstr "웹 사이트 열기"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords"
 msgstr "암호"
 
@@ -205,64 +205,64 @@ msgstr "삭제 실행 취소"
 msgid "Redo Delete"
 msgstr "삭제 다시 실행"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Permanently delete this password?"
 msgstr "이 암호를 영구적으로 삭제하겠습니까?"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You can’t undo this action."
 msgstr "이 동작은 실행 취소할 수 없습니다."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You have unsaved changes"
 msgstr "저장하지 않은 변경 사항이 있습니다"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Save or cancel your changes first."
 msgstr "먼저 변경 사항을 저장하거나 취소하세요."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "CSV files"
 msgstr "CSV 파일"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Import Passwords"
 msgstr "암호 가져오기"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open KeePass File"
 msgstr "KeePass 파일 열기"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords {number}"
 msgstr "암호 {number}"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
 msgstr "암호 서비스가 실행 중이 아니거나 암호 앱에 사용 권한이 없습니다."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item no longer exists."
 msgstr "항목이 더 이상 존재하지 않습니다."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item doesn’t contain this information."
 msgstr "항목에 이 정보가 없습니다."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The vault no longer exists."
 msgstr "보관함이 더 이상 존재하지 않습니다."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "작업을 완료할 수 없습니다"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Imported {count} password"
 msgid_plural "Imported {count} passwords"
 msgstr[0] "암호 {count}개를 가져왔습니다"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Delete the original file. The passwords in it can be read by anyone."
 msgstr "원본 파일을 삭제하세요. 누구나 파일에 있는 암호를 읽을 수 있습니다."
 

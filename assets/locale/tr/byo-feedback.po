@@ -97,63 +97,63 @@ msgstr "Yeniden Aç"
 msgid "Report on GitHub"
 msgstr "GitHub’da Bildir"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard this report?"
 msgstr "Bu rapor atılsın mı?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Your changes will be lost."
 msgstr "Değişiklikleriniz kaybolacak."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard"
 msgstr "At"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The app couldn’t be opened."
 msgstr "Uygulama açılamadı."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The page couldn’t be opened. Save the report to a file instead."
 msgstr "Sayfa açılamadı. Bunun yerine raporu bir dosyaya kaydedin."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Opened in your browser. Submit the report there."
 msgstr "Tarayıcınızda açıldı. Raporu orada gönderin."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Saved as “{name}”."
 msgstr "“{name}” adıyla kaydedildi."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
 msgstr "Sayfa tarayıcınızda açıldığında başlık, açıklama ve ayrıntılar GitHub’a gönderilir. Raporu orada gönderdiğinizde herkese açık olur, bunun için bir GitHub hesabı gerekir."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The screenshot isn’t included."
 msgstr "Ekran resmi dahil edilmez."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Open this report on GitHub?"
 msgstr "Bu rapor GitHub’da açılsın mı?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "No app can open websites. Save the report to a file instead."
 msgstr "Web sitesi açabilecek uygulama yok. Bunun yerine raporu bir dosyaya kaydedin."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Save Report"
 msgstr "Raporu Kaydet"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Add Screenshot"
 msgstr "Ekran Resmi Ekle"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Images"
 msgstr "Görüntüler"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Only images can be added."
 msgstr "Yalnızca görüntüler eklenebilir."
 

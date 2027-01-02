@@ -98,63 +98,63 @@ msgstr "פתיחה מחדש"
 msgid "Report on GitHub"
 msgstr "דיווח ב-GitHub"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard this report?"
 msgstr "למחוק את הדוח הזה?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Your changes will be lost."
 msgstr "השינויים שלכם יאבדו."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard"
 msgstr "מחיקה"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The app couldn’t be opened."
 msgstr "לא ניתן היה לפתוח את היישום."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The page couldn’t be opened. Save the report to a file instead."
 msgstr "לא ניתן היה לפתוח את העמוד. שמרו את הדוח לקובץ במקום זאת."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Opened in your browser. Submit the report there."
 msgstr "נפתח בדפדפן שלכם. שלחו שם את הדוח."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Saved as “{name}”."
 msgstr "נשמר בשם ״{name}״."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
 msgstr "הכותרת, התיאור והפרטים נשלחים אל GitHub כשהעמוד נפתח בדפדפן שלכם. הדוח יהפוך לציבורי כשתשלחו אותו שם, ולשם כך נדרש חשבון GitHub."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The screenshot isn’t included."
 msgstr "צילום המסך אינו נכלל."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Open this report on GitHub?"
 msgstr "לפתוח את הדוח הזה ב-GitHub?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "No app can open websites. Save the report to a file instead."
 msgstr "אין יישום שיכול לפתוח אתרי אינטרנט. שמרו את הדוח לקובץ במקום זאת."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Save Report"
 msgstr "שמירת דוח"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Add Screenshot"
 msgstr "הוספת צילום מסך"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Images"
 msgstr "תמונות"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Only images can be added."
 msgstr "ניתן להוסיף רק תמונות."
 

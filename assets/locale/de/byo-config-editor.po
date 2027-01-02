@@ -2351,47 +2351,47 @@ msgstr "Die Anbieter, denen du erlaubt hast, Text zu erhalten. Bevor andere welc
 msgid "The languages to translate text into."
 msgstr "Die Sprachen, in die Text übersetzt wird."
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Config Editor"
 msgstr "Konfigurationseditor"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "No app is installed that can open this type of file."
 msgstr "Es ist keine App installiert, die diesen Dateityp öffnen kann."
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "Die Datei konnte nicht geöffnet werden"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "A key with this name already exists"
 msgstr "Ein Schlüssel mit diesem Namen ist bereits vorhanden"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file is too large."
 msgstr "Die Datei ist zu groß."
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The file couldn’t be imported"
 msgstr "Die Datei konnte nicht importiert werden"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Apps can’t be opened because byo-apps isn’t running."
 msgstr "Apps können nicht geöffnet werden, da byo-apps nicht läuft."
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "All files"
 msgstr "Alle Dateien"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Export “{domain}”"
 msgstr "„{domain}“ exportieren"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "Import Settings"
 msgstr "Einstellungen importieren"
 
-#: apps/config-editor/src/main.rs
+#: apps/config-editor/src/lib.rs
 msgid "The settings couldn’t be exported"
 msgstr "Die Einstellungen konnten nicht exportiert werden"
 

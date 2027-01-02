@@ -97,63 +97,63 @@ msgstr "Rouvrir"
 msgid "Report on GitHub"
 msgstr "Signaler sur GitHub"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard this report?"
 msgstr "Abandonner ce rapport ?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Your changes will be lost."
 msgstr "Vos modifications seront perdues."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Discard"
 msgstr "Abandonner"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The app couldn’t be opened."
 msgstr "Impossible d’ouvrir l’app."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The page couldn’t be opened. Save the report to a file instead."
 msgstr "Impossible d’ouvrir la page. Enregistrez plutôt le rapport dans un fichier."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Opened in your browser. Submit the report there."
 msgstr "Ouvert dans votre navigateur. Envoyez-y le rapport."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Saved as “{name}”."
 msgstr "Enregistré sous « {name} »."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
 msgstr "Le titre, la description et les détails sont envoyés à GitHub à l’ouverture de la page dans votre navigateur. Le rapport devient public quand vous l’y envoyez, ce qui nécessite un compte GitHub."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "The screenshot isn’t included."
 msgstr "La capture d’écran n’est pas incluse."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Open this report on GitHub?"
 msgstr "Ouvrir ce rapport sur GitHub ?"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "No app can open websites. Save the report to a file instead."
 msgstr "Aucune app ne peut ouvrir de sites web. Enregistrez plutôt le rapport dans un fichier."
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Save Report"
 msgstr "Enregistrer le rapport"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Add Screenshot"
 msgstr "Ajouter une capture d’écran"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Images"
 msgstr "Images"
 
-#: apps/feedback/src/main.rs
+#: apps/feedback/src/lib.rs
 msgid "Only images can be added."
 msgstr "Seules des images peuvent être ajoutées."
 

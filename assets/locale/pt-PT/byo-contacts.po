@@ -31,32 +31,32 @@ msgstr "Profissão"
 msgid "Birthday: {date}"
 msgstr "Aniversário: {date}"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The birthday must look like 1985-04-12 or --04-12."
 msgstr "O aniversário tem de ter o formato 1985-04-12 ou --04-12."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This image is too large."
 msgstr "Esta imagem é demasiado grande."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This file isn’t a supported image."
 msgstr "Este ficheiro não é uma imagem suportada."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "Contactos"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 #: services/contacts/src/store.rs
 msgid "The contact doesn’t exist."
 msgstr "O contacto não existe."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This contact has no photo."
 msgstr "Este contacto não tem fotografia."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The photo couldn’t be read."
 msgstr "Não foi possível ler a fotografia."
 

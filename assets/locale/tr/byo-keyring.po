@@ -36,12 +36,12 @@ msgid "Lock"
 msgstr "Kilitle"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy User Name"
 msgstr "Kullanıcı Adını Kopyala"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Copy Password"
 msgstr "Parolayı Kopyala"
 
@@ -50,12 +50,12 @@ msgid "Copy Code"
 msgstr "Kodu Kopyala"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open Website"
 msgstr "Web Sitesini Aç"
 
 #: apps/keyring/src/draw.rs
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords"
 msgstr "Parolalar"
 
@@ -205,65 +205,65 @@ msgstr "Silmeyi Geri Al"
 msgid "Redo Delete"
 msgstr "Silmeyi Yinele"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Permanently delete this password?"
 msgstr "Bu parola kalıcı olarak silinsin mi?"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You can’t undo this action."
 msgstr "Bu işlemi geri alamazsınız."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "You have unsaved changes"
 msgstr "Kaydedilmemiş değişiklikleriniz var"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Save or cancel your changes first."
 msgstr "Önce değişikliklerinizi kaydedin veya onlardan vazgeçin."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "CSV files"
 msgstr "CSV dosyaları"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Import Passwords"
 msgstr "Parolaları İçe Aktar"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Open KeePass File"
 msgstr "KeePass Dosyası Aç"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Passwords {number}"
 msgstr "Parolalar {number}"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
 msgstr "Parola servisi çalışmıyor veya Parolalar’ın onu kullanma izni yok."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item no longer exists."
 msgstr "Öge artık yok."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The item doesn’t contain this information."
 msgstr "Öge bu bilgiyi içermiyor."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The vault no longer exists."
 msgstr "Kasa artık yok."
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "İşlem tamamlanamadı"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Imported {count} password"
 msgid_plural "Imported {count} passwords"
 msgstr[0] "{count} parola içe aktarıldı"
 msgstr[1] "{count} parola içe aktarıldı"
 
-#: apps/keyring/src/main.rs
+#: apps/keyring/src/lib.rs
 msgid "Delete the original file. The passwords in it can be read by anyone."
 msgstr "Özgün dosyayı silin. İçindeki parolaları herkes okuyabilir."
 

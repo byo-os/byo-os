@@ -29,7 +29,7 @@ msgid "Clear Menu"
 msgstr "ᠵᠢᠭᠰᠠᠭᠠᠯᠲᠠ᠎ᠶᠢ ᠠᠷᠢᠯᠭᠠᠬᠤ"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Resize…"
 msgstr "ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ᠎ᠶᠢ ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ…"
 
@@ -38,7 +38,7 @@ msgid "Zoom"
 msgstr "ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
 
 #: apps/paint/src/draw.rs
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Crop to Selection"
 msgstr "ᠰᠣᠩᠭᠣᠯᠲᠠ᠎ᠪᠠᠷ ᠲᠠᠭᠠᠷᠢᠬᠤ"
 
@@ -213,124 +213,124 @@ msgstr "ᠹᠠᠢᠯ ᠬᠡᠲᠦᠷᠬᠡᠢ ᠶᠡᠬᠡ ᠪᠠᠢᠨ᠎ᠠ᠃
 msgid "The image couldn’t be converted to {format}: {error}."
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ {format} ᠬᠡᠯᠪᠡᠷᠢ᠎ᠳᠦ ᠬᠤᠪᠢᠷᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ᠄ {error}"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Images"
 msgstr "ᠵᠢᠷᠤᠭ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "All files"
 msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "New from Clipboard"
 msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ᠎ᠠᠴᠠ ᠰᠢᠨ᠎ᠡ᠎ᠪᠡᠷ ᠪᠠᠢᠭᠤᠯᠬᠤ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Open Recent"
 msgstr "ᠰᠠᠶᠢ᠎ᠶᠢᠨ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠬᠦ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Revert to Saved"
 msgstr "ᠬᠠᠳᠠᠭᠠᠯᠠᠭᠰᠠᠨ ᠬᠡᠪᠯᠡᠯ᠎ᠳᠦ ᠪᠤᠴᠠᠭᠠᠬᠤ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Deselect"
 msgstr "ᠰᠣᠩᠭᠣᠯᠲᠠ᠎ᠶᠢ ᠪᠣᠯᠢᠬᠤ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgctxt "menu"
 msgid "Image"
 msgstr "ᠵᠢᠷᠤᠭ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Canvas Size…"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠲᠠᠯᠠᠪᠠᠢ᠎ᠶᠢᠨ ᠶᠡᠬᠡ ᠪᠠᠭ᠎ᠠ…"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Rotate 180°"
 msgstr "180° ᠡᠷᠭᠢᠭᠦᠯᠬᠦ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Horizontal"
 msgstr "ᠬᠥᠨᠳᠡᠯᠡᠨ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Flip Vertical"
 msgstr "ᠭᠤᠯᠳᠤ ᠤᠷᠪᠠᠭᠤᠯᠬᠤ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Invert Colors"
 msgstr "ᠥᠩᠭᠡ᠎ᠶᠢ ᠡᠰᠡᠷᠭᠦ ᠪᠣᠯᠭᠠᠬᠤ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Transparent Background"
 msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠠᠷᠤ ᠦᠵᠡᠭᠳᠡᠯ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pixel Grid"
 msgstr "ᠫᠢᠺᠰᠧᠯ᠎ᠦᠨ ᠲᠣᠷ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Full Screen"
 msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "There is no image on the clipboard."
 msgstr "ᠬᠠᠢᠴᠢᠯᠠᠮᠠᠯ ᠬᠠᠪᠲᠠᠰᠤᠨ ᠳᠡᠭᠡᠷ᠎ᠡ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ᠃"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Paint"
 msgstr "ᠵᠢᠷᠤᠬᠤ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Untitled {count}"
 msgstr "ᠨᠡᠷ᠎ᠡ ᠦᠭᠡᠢ {count}"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Opening “{name}”"
 msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be opened"
 msgstr "《{name}》 ᠭᠡᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Saving “{name}”"
 msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "“{name}” couldn’t be saved"
 msgstr "《{name}》 ᠭᠡᠬᠦ ᠹᠠᠢᠯ᠎ᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Save As"
 msgstr "ᠥᠭᠡᠷ᠎ᠡ ᠭᠠᠵᠠᠷ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Preparing Image"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠪᠡᠯᠡᠳᠬᠡᠵᠦ ᠪᠠᠢᠨ᠎ᠠ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be shared"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠤᠪᠢᠶᠠᠯᠴᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Image"
 msgstr "ᠵᠢᠷᠤᠭ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Copying Image"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠬᠠᠭᠤᠯᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "Pasting Image"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠨᠠᠭᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The image couldn’t be pasted"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠢ ᠨᠠᠭᠠᠵᠤ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 
-#: apps/paint/src/main.rs
+#: apps/paint/src/lib.rs
 msgid "The file couldn’t be opened"
 msgstr "ᠹᠠᠢᠯ᠎ᠢ ᠨᠡᠭᠡᠭᠡᠵᠦ ᠴᠢᠳᠠᠭᠰᠠᠨ ᠦᠭᠡᠢ"
 

@@ -23,7 +23,7 @@ msgid "Everything outside the crop will be deleted. You can’t undo this action
 msgstr "כל מה שמחוץ לאזור החיתוך יימחק. לא ניתן לבטל את הפעולה הזו."
 
 #: apps/viewer/src/dialogs.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy…"
 msgstr "שמירת עותק…"
 
@@ -49,75 +49,75 @@ msgstr "הגדלה והקטנה"
 
 #. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Markup"
 msgstr "סימון"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Sidebar"
 msgstr "סרגל הצד"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Crop…"
 msgstr "חיתוך…"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Full Screen"
 msgstr "מסך מלא"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Images and documents"
 msgstr "תמונות ומסמכים"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "All files"
 msgstr "כל הקבצים"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Delete Annotation"
 msgstr "מחיקת ההערה"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "רשת שקיפות"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Filled Shapes"
 msgstr "צורות מלאות"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "New Signature…"
 msgstr "חתימה חדשה…"
 
 #. Goes to the first page
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "First"
 msgstr "הראשון"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Last"
 msgstr "האחרון"
 
 #. The name of the app for pictures and PDFs, not a person
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Viewer"
 msgstr "מציג"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Open pictures or documents to view them"
 msgstr "פתחו תמונות או מסמכים כדי לצפות בהם"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy"
 msgstr "שמירת עותק"
 
 #. The name of a copy of a file
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "{name} copy"
 msgstr "עותק של {name}"
 

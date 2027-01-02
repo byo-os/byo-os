@@ -31,32 +31,32 @@ msgstr "職務"
 msgid "Birthday: {date}"
 msgstr "生日：{date}"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The birthday must look like 1985-04-12 or --04-12."
 msgstr "生日格式必須類似 1985-04-12 或 --04-12."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This image is too large."
 msgstr "此影像太大。"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This file isn’t a supported image."
 msgstr "此檔案不是支援的影像。"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "聯絡人"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 #: services/contacts/src/store.rs
 msgid "The contact doesn’t exist."
 msgstr "聯絡人不存在。"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This contact has no photo."
 msgstr "此聯絡人沒有照片。"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The photo couldn’t be read."
 msgstr "無法讀取照片。"
 

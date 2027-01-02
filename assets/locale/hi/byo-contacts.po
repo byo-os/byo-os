@@ -31,32 +31,32 @@ msgstr "पेशा"
 msgid "Birthday: {date}"
 msgstr "जन्मदिन: {date}"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The birthday must look like 1985-04-12 or --04-12."
 msgstr "जन्मदिन का रूप यह होना चाहिए: 1985-04-12 या --04-12."
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This image is too large."
 msgstr "यह इमेज बहुत बड़ी है।"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This file isn’t a supported image."
 msgstr "यह फ़ाइल सपोर्ट की जाने वाली इमेज नहीं है।"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "संपर्क"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 #: services/contacts/src/store.rs
 msgid "The contact doesn’t exist."
 msgstr "संपर्क मौजूद नहीं है।"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "This contact has no photo."
 msgstr "इस संपर्क की कोई तस्वीर नहीं है।"
 
-#: services/contacts/src/main.rs
+#: services/contacts/src/lib.rs
 msgid "The photo couldn’t be read."
 msgstr "तस्वीर नहीं पढ़ी जा सकी।"
 

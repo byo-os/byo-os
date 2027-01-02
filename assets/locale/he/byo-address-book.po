@@ -96,7 +96,7 @@ msgid "New Contact"
 msgstr "איש קשר חדש"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group"
 msgstr "קבוצה חדשה"
 
@@ -114,7 +114,7 @@ msgid "Send Email"
 msgstr "שליחת דוא״ל"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Groups"
 msgstr "קבוצות"
 
@@ -151,7 +151,7 @@ msgid "Email All"
 msgstr "דוא״ל לכולם"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Contacts"
 msgstr "אנשי קשר"
 
@@ -200,7 +200,7 @@ msgid "No Contacts"
 msgstr "אין אנשי קשר"
 
 #: apps/contacts/src/draw.rs
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "איש קשר אחד"
@@ -328,51 +328,51 @@ msgstr "הסרת התמונה"
 msgid "Label"
 msgstr "תווית"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
 msgstr "שירות אנשי הקשר אינו פועל, או שהיישום ״אנשי קשר״ אינו מורשה להשתמש בו."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "You don’t have permission to make this change."
 msgstr "אין לכם הרשאה לבצע את השינוי הזה."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Address books"
 msgstr "ספרי כתובות"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Cleanup"
 msgstr "ניקוי"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "No app can open links, or Contacts isn’t allowed to open other apps."
 msgstr "אין יישום שיכול לפתוח קישורים, או שהיישום ״אנשי קשר״ אינו מורשה לפתוח יישומים אחרים."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "This item couldn’t be opened"
 msgstr "לא ניתן היה לפתוח את הפריט הזה"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The contact couldn’t be saved"
 msgstr "לא ניתן היה לשמור את איש הקשר"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The group couldn’t be renamed"
 msgstr "לא ניתן היה לשנות את שם הקבוצה"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The action couldn’t be completed"
 msgstr "לא ניתן היה להשלים את הפעולה"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "New Group {n}"
 msgstr "קבוצה חדשה {n}"
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "The service that opens files and links isn’t running."
 msgstr "השירות שפותח קבצים וקישורים אינו פועל."
 
-#: apps/contacts/src/main.rs
+#: apps/contacts/src/lib.rs
 msgid "Images"
 msgstr "תמונות"
 

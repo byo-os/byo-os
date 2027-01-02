@@ -23,7 +23,7 @@ msgid "Everything outside the crop will be deleted. You can’t undo this action
 msgstr "ᠲᠠᠭᠠᠷᠢᠯᠲᠠ᠎ᠶᠢᠨ ᠭᠠᠳᠠᠨᠠᠬᠢ ᠪᠦᠬᠦ ᠵᠦᠢᠯ᠎ᠢ ᠤᠰᠠᠳᠬᠠᠨ᠎ᠠ᠃ ᠡᠭᠦᠨ᠎ᠢ ᠪᠤᠴᠠᠭᠠᠬᠤ ᠠᠷᠭ᠎ᠠ ᠦᠭᠡᠢ᠃"
 
 #: apps/viewer/src/dialogs.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy…"
 msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ…"
 
@@ -49,75 +49,75 @@ msgstr "ᠶᠡᠬᠡᠰᠬᠡᠯᠲᠡ"
 
 #. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Markup"
 msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠡ"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Sidebar"
 msgstr "ᠬᠠᠵᠠᠭᠤ ᠪᠠᠭᠠᠷ"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Crop…"
 msgstr "ᠲᠠᠭᠠᠷᠢᠬᠤ…"
 
 #: apps/viewer/src/drawing.rs
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Full Screen"
 msgstr "ᠪᠦᠲᠦᠨ ᠳᠡᠯᠭᠡᠴᠡ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Images and documents"
 msgstr "ᠵᠢᠷᠤᠭ ᠪᠠ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "All files"
 msgstr "ᠪᠦᠬᠦ ᠹᠠᠢᠯ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Delete Annotation"
 msgstr "ᠲᠡᠮᠳᠡᠭᠯᠡᠭᠡ᠎ᠶᠢ ᠤᠰᠠᠳᠬᠠᠬᠤ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Transparency Grid"
 msgstr "ᠲᠤᠩᠭᠠᠯᠠᠭ ᠬᠡᠰᠡᠭ᠎ᠦᠨ ᠲᠣᠣᠷ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 #: apps/viewer/src/tools.rs
 msgid "Filled Shapes"
 msgstr "ᠳᠦᠭᠦᠷᠭᠡᠭᠰᠡᠨ ᠳᠦᠷᠰᠦ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "New Signature…"
 msgstr "ᠰᠢᠨ᠎ᠡ ᠭᠠᠷ᠎ᠤᠨ ᠦᠰᠦᠭ…"
 
 #. Goes to the first page
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "First"
 msgstr "ᠨᠢᠭᠡᠳᠦᠭᠡᠷ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Last"
 msgstr "ᠰᠡᠭᠦᠯ᠎ᠦᠨ"
 
 #. The name of the app for pictures and PDFs, not a person
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Viewer"
 msgstr "ᠦᠵᠡᠭᠦᠯᠦᠭᠦᠷ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Open pictures or documents to view them"
 msgstr "ᠦᠵᠡᠬᠦ᠎ᠶᠢᠨ ᠲᠤᠯᠠ ᠵᠢᠷᠤᠭ ᠪᠤᠶᠤ ᠪᠢᠴᠢᠭ ᠪᠠᠷᠢᠮᠲᠠ ᠨᠡᠭᠡᠭᠡᠭᠡᠷᠡᠢ"
 
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "Save a Copy"
 msgstr "ᠬᠠᠭᠤᠯᠪᠤᠷᠢ᠎ᠶᠢ ᠬᠠᠳᠠᠭᠠᠯᠠᠬᠤ"
 
 #. The name of a copy of a file
-#: apps/viewer/src/main.rs
+#: apps/viewer/src/lib.rs
 msgid "{name} copy"
 msgstr "{name} ᠬᠠᠭᠤᠯᠪᠤᠷᠢ"
 
