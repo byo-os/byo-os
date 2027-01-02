@@ -40,6 +40,29 @@ fn there_are_no_mistakes() {
     assert!(mistakes.is_empty(), "{}", mistakes.join("\n"));
 }
 
+/// Otherwise, one only hears of it after the others were built.
+#[test]
+fn what_github_builds_for_phones_is_ready() {
+    let all = all();
+    let workflow = std::fs::read_to_string(root().join(".github/workflows/platforms.yml")).unwrap();
+    let list = |name: &str| {
+        let line = workflow.lines().find_map(|l| l.trim().strip_prefix(name));
+        line.unwrap()
+            .split_whitespace()
+            .map(|app| all.app(app).unwrap())
+    };
+    let apps: Vec<&App> = list("APPS:").chain(list("PHONE:")).collect();
+    for platform in ["ios", "android"] {
+        let unready = linked::unready(&all, all.platform(platform).unwrap(), apps.iter().copied());
+        let unready: Vec<_> = unready
+            .unwrap()
+            .into_iter()
+            .map(|(a, p)| (&a.folder, p))
+            .collect();
+        assert_eq!(unready, [], "{platform}");
+    }
+}
+
 /// It can't be a thread of another program, nor does the engine run there.
 #[test]
 fn only_linux_and_macos_show_websites() {
