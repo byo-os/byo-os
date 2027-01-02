@@ -2165,7 +2165,9 @@ dependencies = [
  "byo-faces",
  "byo-kit",
  "byo-pads",
+ "futures-util",
  "serde_json",
+ "tokio",
  "tracing",
  "tracing-subscriber",
  "zbus",
@@ -3138,6 +3140,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "byo",
+ "byo-access",
  "byo-scenes",
  "byo-symbols",
  "encoding_rs",
@@ -3652,6 +3655,7 @@ dependencies = [
  "base64 0.22.1",
  "byo",
  "byo-about",
+ "byo-access",
  "byo-devices-pages",
  "byo-kit",
  "byo-pads",
@@ -12008,7 +12012,6 @@ dependencies = [
  "signal-hook-registry",
  "socket2",
  "tokio-macros",
- "tracing",
  "windows-link 0.101.0",
 ]
 
@@ -14126,7 +14129,6 @@ dependencies = [
  "serde",
  "serde_repr",
  "tokio",
- "tracing",
  "uds_windows",
  "uuid",
  "windows-sys 0.101.0",
@@ -14134,8 +14136,7 @@ dependencies = [
  "zbus_macros",
  "zbus_utils",
  "zcheapstr",
- "zocket 0.2.1",
- "zoter",
+ "zocket",
  "zruntime",
 ]
 
@@ -14317,27 +14318,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "zocket"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be8eafa6d56f6eb4297814ce6df32f8a08a4f48a045e6afcc64704ef7c5cb291"
-dependencies = [
- "libc",
- "windows-sys 0.101.0",
-]
-
-[[package]]
-name = "zoter"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b726c9307cab4f40398255f35c4fcab7388ab2a842a1833cef0c33d25c7e35b8"
-dependencies = [
- "libc",
- "tracing",
- "zocket 0.3.0",
-]
-
-[[package]]
 name = "zruntime"
 version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -14345,10 +14325,6 @@ checksum = "48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23"
 dependencies = [
  "futures-core",
  "futures-io",
- "libc",
- "tracing",
- "windows-sys 0.61.2",
- "zocket 0.2.1",
 ]
 
 [[package]]

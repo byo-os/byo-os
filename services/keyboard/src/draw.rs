@@ -210,6 +210,57 @@ fn name_of(act: &Act, is_mac: bool) -> &'static str {
     if is_mac { mac } else { pc }
 }
 
+/// What a screen reader says for what is on a key, as it may only have a sign
+pub fn spoken(sign: &str) -> &str {
+    match sign {
+        "⇧" => tr!("Shift"),
+        "⇪" => tr!("Caps Lock"),
+        "⌃" => tr!("Control"),
+        "⌥" => tr!("Option"),
+        "⌘" => tr!("Command"),
+        "⌫" => tr!("Delete Backward"),
+        "⌦" => tr!("Delete Forward"),
+        "↩" => trc!("key", "Return"),
+        "⇥" => trc!("key", "Tab"),
+        "esc" => trc!("key", "Escape"),
+        "⌄" => tr!("Hide Keyboard"),
+        "◀" => tr!("Left Arrow"),
+        "▶" => tr!("Right Arrow"),
+        "▲" => tr!("Up Arrow"),
+        "▼" => tr!("Down Arrow"),
+        "↖" => trc!("key", "Home"),
+        "↘" => trc!("key", "End"),
+        "ABC" => tr!("Letters"),
+        "123" => tr!("Numbers"),
+        "#+=" => tr!("Symbols"),
+        sign => sign,
+    }
+}
+
+/// What a key is for someone who can't see it
+fn spoken_key(key: &Key, look: &Look) -> String {
+    let word = match &key.act {
+        Act::Space => trc!("key", "Space"),
+        Act::Globe => tr!("Next Keyboard"),
+        Act::Dictate => tr!("Dictate"),
+        Act::Tools => tr!("Writing Tools"),
+        Act::Page(Page::Emoji) => tr!("Emoji"),
+        Act::Page(Page::Track) => tr!("Trackpad"),
+        _ => return spoken(&label_of(key, look)).to_owned(),
+    };
+    word.to_owned()
+}
+
+/// The view of a key
+pub fn key_view(id: &str, class: &str, name: &str, page: &mut Out, inside: impl FnOnce(&mut Out)) {
+    let props = [
+        val("class", class),
+        val("role", "button"),
+        val("aria-label", name),
+    ];
+    page.put_with("view", id, &props, inside);
+}
+
 /// Between the words on keys and the edge
 const WORD_EDGE: f64 = 6.0;
 
@@ -243,7 +294,7 @@ fn size_in(word: &str, width: f64) -> f64 {
 pub fn high_key(
     id: &str,
     (at, arm): (Rect, Arm),
-    skin: &str,
+    (skin, name): (&str, &str),
     page: &mut Out,
     content: impl FnOnce(&mut Out),
 ) {
@@ -283,7 +334,7 @@ pub fn high_key(
         ..row
     };
     let class = format!("{} pointer-events-none", within(place));
-    page.view(id, &class, |page| {
+    key_view(id, &class, name, page, |page| {
         let mut content = Some(content);
         for (name, seen, shape) in [
             ("under", under, upper),
@@ -477,9 +528,13 @@ fn key(key: &Key, look: &Look) -> Part {
                 page.text(&format!("{id}-text"), &label, &class);
             }
         };
+        let name = spoken_key(key, look);
         match key.arm {
-            Some(arm) => high_key(id, (key.at, arm), &format!("{skin}{pressed}"), page, on_it),
-            None => page.view(id, &class, on_it),
+            Some(arm) => {
+                let skin = format!("{skin}{pressed}");
+                high_key(id, (key.at, arm), (&skin, &name), page, on_it)
+            }
+            None => key_view(id, &class, &name, page, on_it),
         }
     })
 }

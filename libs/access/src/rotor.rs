@@ -402,9 +402,9 @@ pub fn part(
     });
     match (from, back) {
         (None, false) => all.next(),
-        (None, true) => all.last(),
+        (None, true) => all.next_back(),
         (Some(from), false) => all.find(|p| p.start >= from.end.max(from.start + 1)),
-        (Some(from), true) => all.filter(|p| p.end <= from.start).last(),
+        (Some(from), true) => all.rfind(|p| p.end <= from.start),
     }
 }
 

@@ -7,7 +7,8 @@ use byo_kit::{here, tr, tr_later, tr_now, trc_later};
 
 use crate::parts::app_icon;
 use crate::{
-    account, components, controllers, devices, home, privacy, programs, saver, speech, wallpapers,
+    access, account, components, controllers, devices, home, privacy, programs, saver, speech,
+    wallpapers,
 };
 
 pub struct Info {
@@ -99,7 +100,7 @@ pub fn findable(has_account: bool) -> impl Iterator<Item = Item> {
 }
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 48] = [
+pub static PAGES: [Info; 56] = [
     // Without an account, the first of them is the only one, so it can be found with the words of all.
     page(ACCOUNT, account::NAME, tr_later!("Account"), "sf:person.crop.circle.fill fd:avatar-default",
         trc_later!("search", "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect")),
@@ -176,6 +177,22 @@ pub static PAGES: [Info; 48] = [
     inside(privacy::NAME, "lock", tr_later!("Lock Screen"), "sf:lock.fill fd:system-lock-screen", trc_later!("search", "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy")),
     page(SYSTEM, ACCESSIBILITY, tr_later!("Accessibility"), "sf:accessibility fd:preferences-desktop-accessibility",
         trc_later!("search", "text size contrast motion zoom pointer larger keyboard dictation")),
+    inside(ACCESSIBILITY, access::READER, tr_later!("Screen Reader"), "sf:speaker.wave.3.fill fd:preferences-desktop-accessibility",
+        trc_later!("search", "voiceover talkback nvda orca jaws narrator blind read aloud voice rotor braille")),
+    inside(ACCESSIBILITY, access::ZOOM, tr_later!("Zoom and Hover Text"), "sf:plus.magnifyingglass fd:zoom-in",
+        trc_later!("search", "magnifier magnify lens larger hover typing color low vision")),
+    inside(ACCESSIBILITY, access::FILTERS, tr_later!("Color Filters"), "sf:circle.lefthalf.filled fd:preferences-desktop-color",
+        trc_later!("search", "invert smart inverted color blind blindness grayscale daltonize white point tint")),
+    inside(ACCESSIBILITY, access::VOICE, tr_later!("Voice Control"), "sf:mic.fill fd:audio-input-microphone",
+        trc_later!("search", "speak commands hands free numbers grid")),
+    inside(ACCESSIBILITY, access::KEYS, tr_later!("Sticky Keys and Slow Keys"), "sf:keyboard.fill fd:preferences-desktop-keyboard",
+        trc_later!("search", "modifier bounce filter keys mouse keys repeat typing")),
+    inside(ACCESSIBILITY, access::POINTER, tr_later!("Pointer Control"), "sf:cursorarrow.motionlines fd:preferences-desktop-mouse",
+        trc_later!("search", "mouse double-click speed dwell head face eye tracking tremor shaking steady stabilization camera")),
+    inside(ACCESSIBILITY, access::SWITCHES, tr_later!("Switch Control"), "sf:square.grid.2x2.fill fd:preferences-desktop-accessibility",
+        trc_later!("search", "switch access scanning one button adaptive")),
+    inside(ACCESSIBILITY, access::FOCUS, tr_later!("Distractions and Motion"), "sf:moon.fill fd:preferences-desktop-accessibility",
+        trc_later!("search", "focus mode single app guided access kiosk phobia spiders clowns snakes fear hide images emoji car motion sickness")),
     inside(ACCESSIBILITY, speech::NAME, tr_later!("Spoken Text"), "sf:waveform fd:preferences-desktop-accessibility",
         trc_later!("search", "voice voices speak read aloud text to speech piper")),
 ];
@@ -321,7 +338,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 194] = [
+pub static SETTINGS: [Setting; 217] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -423,6 +440,29 @@ pub static SETTINGS: [Setting; 194] = [
     ("pointer", "pointer-color-r", tr_later!("Pointer color"), trc_later!("search", "of the mouse cursor")),
     ("pointer", "pointer-shake-r", tr_later!("Shake pointer to locate"), trc_later!("search", "to find the mouse cursor larger")),
     ("pointer", "pointer-theme-r", tr_later!("Use system pointers"), trc_later!("search", "of the cursor theme mouse")),
+    (access::READER, "accessibility-reader-r", tr_later!("Screen reader"), trc_later!("search", "voiceover talkback nvda orca jaws narrator blind")),
+    (access::READER, "accessibility-reader-rate-r", tr_later!("Speaking rate"), trc_later!("search", "screen reader speed voice")),
+    (access::ZOOM, "accessibility-zoom-r", tr_later!("Zoom"), trc_later!("search", "magnifier magnify larger")),
+    (access::ZOOM, "accessibility-hover-text-r", tr_later!("Hover Text"), trc_later!("search", "larger magnify pointer")),
+    (access::ZOOM, "accessibility-hover-typing-r", tr_later!("Hover Typing"), trc_later!("search", "larger magnify text")),
+    (access::ZOOM, "accessibility-hover-color-r", tr_later!("Hover Color"), trc_later!("search", "name of the color blind")),
+    (access::FILTERS, "accessibility-invert-r", tr_later!("Invert colors"), trc_later!("search", "smart classic inverted negative")),
+    (access::FILTERS, "accessibility-color-filter-r", tr_later!("Filter"), trc_later!("search", "color blind blindness protanopia deuteranopia tritanopia grayscale red green")),
+    (access::FILTERS, "accessibility-white-point-r", tr_later!("White point"), trc_later!("search", "dim reduce bright intensity")),
+    (access::KEYS, "accessibility-sticky-keys-r", tr_later!("Sticky Keys"), trc_later!("search", "modifier shift control one hand")),
+    (access::KEYS, "accessibility-slow-keys-r", tr_later!("Slow Keys"), trc_later!("search", "hold delay tremor")),
+    (access::KEYS, "accessibility-bounce-keys-r", tr_later!("Bounce Keys"), trc_later!("search", "filter repeated double tremor")),
+    (access::KEYS, "accessibility-mouse-keys-r", tr_later!("Mouse Keys"), trc_later!("search", "number pad numpad pointer")),
+    (access::POINTER, "accessibility-double-click-r", tr_later!("Double-click interval"), trc_later!("search", "speed mouse time")),
+    (access::POINTER, "accessibility-steady-r", tr_later!("Reduce shaking"), trc_later!("search", "tremor stabilization smooth mouse")),
+    (access::POINTER, "accessibility-dwell-r", tr_later!("Dwell Control"), trc_later!("search", "click without pressing hover hands free")),
+    (access::POINTER, "accessibility-head-pointer-r", tr_later!("Move the pointer with"), trc_later!("search", "head face eye tracking camera gaze")),
+    (access::VOICE, "accessibility-voice-control-r", tr_later!("Voice Control"), trc_later!("search", "speak commands hands free")),
+    (access::SWITCHES, "accessibility-switch-control-r", tr_later!("Switch Control"), trc_later!("search", "switch access scanning")),
+    (access::FOCUS, "accessibility-focus-mode-r", tr_later!("Dim everything except"), trc_later!("search", "focus mode window distraction adhd")),
+    (access::FOCUS, "accessibility-single-app-r", tr_later!("Single App Mode"), trc_later!("search", "guided access kiosk child")),
+    (access::FOCUS, "accessibility-motion-cues-r", tr_later!("Vehicle Motion Cues"), trc_later!("search", "car sickness dots nausea travel")),
+    (access::FOCUS, "access-hidden", tr_later!("Hide Images Of"), trc_later!("search", "phobia fear spiders arachnophobia clowns snakes insects cockroaches blood needles emoji")),
     (speech::DICTATION, "dictation-enabled-r", tr_later!("Dictation"), trc_later!("search", "speak voice speech recognition to text microphone typing whisper")),
     (speech::DICTATION, "dictation-shortcut-r", tr_later!("Dictation shortcut"), trc_later!("search", "keys start control twice microphone")),
     (speech::DICTATION, "dictation-language-r", tr_later!("Dictation language"), trc_later!("search", "of speech recognition")),

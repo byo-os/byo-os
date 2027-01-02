@@ -1,6 +1,7 @@
 //! A window for the settings that `byo-settings` keeps.
 
 mod about;
+mod access;
 mod account;
 mod changes;
 mod colors;
@@ -689,6 +690,7 @@ impl App {
                 on(!matches!(spelling, "off" | "false"))
             }
             speech::DICTATION => on(self.settings.is("dictation-enabled")),
+            page if let Some(is_on) = access::is_on(page, &self.settings) => on(is_on),
             page => self.hardware.summary(page),
         }
     }
@@ -826,6 +828,9 @@ impl App {
                 self.components.draw_used("Dictation", page);
             }
             components::NAME => self.components.draw(page),
+            name if access::is_on(name, &self.settings).is_some() => {
+                access::draw(name, &self.settings, self.speech.voices(), page);
+            }
             "about" => about::draw(&self.facts, page),
             "clock" => self.hardware.draw_clock(&self.settings, page),
             "region" => self.hardware.draw_region(&self.settings, page),
@@ -1114,6 +1119,7 @@ impl App {
             || self.privacy.event(kind, id, props, out)
             || self.neighbors.event(kind, id, props, out)
             || self.screens.event(kind, id, props, &mut self.settings, out)
+            || access::event(kind, id, props, &mut self.settings, out)
             || home::event(kind, id, props, &mut self.settings, out)
             || self.gallery.event(kind, id)
             || (self.saver).event(kind, id, props, &mut self.settings, out)

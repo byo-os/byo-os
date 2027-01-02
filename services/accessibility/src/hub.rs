@@ -48,6 +48,8 @@ pub enum Ask {
     Around(Press, Place),
     /// Where the thing is that the reader is at, to show it
     Mark,
+    /// Where the page is that this thing is on
+    MarkedPage,
     /// What is below a finger, or below the pointer
     Touched,
     Hovered,
@@ -100,6 +102,9 @@ pub struct Hub {
     /// Something has changed in what one sees.
     pub is_new: bool,
     has_keys: bool,
+    /// Knows what is in windows of Wayland and X11 apps
+    #[cfg(target_os = "linux")]
+    pub bridge: Option<crate::bus::Bridge>,
 }
 
 impl Hub {
@@ -117,6 +122,8 @@ impl Hub {
             focus: None,
             is_new: false,
             has_keys: false,
+            #[cfg(target_os = "linux")]
+            bridge: None,
         }
     }
 
@@ -166,8 +173,7 @@ impl Hub {
             Ok(())
         });
         if old.iter().any(|t| SHOWN.contains(t)) {
-            self.out
-                .batch(|em| em.untap_many(&["*!focus", "*!blur"]));
+            self.out.batch(|em| em.untap_many(&["*!focus", "*!blur"]));
             self.focus = None;
             self.pages.clear();
         }
@@ -274,10 +280,28 @@ impl Hub {
     }
 
     pub fn ask(&mut self, kind: &'static str, target: &str, props: &[Prop], what: Ask) {
+        #[cfg(target_os = "linux")]
+        if kind == "page-contents" && outline::is_foreign(target) {
+            let pid = self.pid_of(target);
+            if let Some((bridge, pid)) = self.bridge.as_ref().zip(pid) {
+                bridge.ask(target, pid, get(props, "node"), what);
+            }
+            return;
+        }
         let seq = self.next_seq(kind);
         self.asks.insert((kind.to_owned(), seq), what);
-        self.out
-            .batch(|em| em.request(kind, seq, target, props));
+        self.out.batch(|em| em.request(kind, seq, target, props));
+    }
+
+    /// The process of the app whose window a view is in
+    #[cfg(target_os = "linux")]
+    fn pid_of(&self, view: &str) -> Option<u32> {
+        let infos = self.tree.objects_of_type("window-info");
+        let info = infos.iter().find(|info| {
+            let window = bar::whole(text(info, "view"), info);
+            outline::is_in(&self.tree, view, &window)
+        });
+        text(info?, "pid").parse().ok()
     }
 
     /// What an answer is for

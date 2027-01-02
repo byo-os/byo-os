@@ -182,6 +182,7 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `color-meter`| Gets the few pixels around the pointer, with `capture-tool?pixels`               |
 | `together`   | Makes the clipboard, notifications and so on of [own devices](../../services/together/TOGETHER.md) appear here. Only for `byo-together` |
 | `peer-clipboard`, `peer-notifications`, `peer-media`, `peer-continue`, `peer-settings`, `peer-print` | What `byo-together` of another device may do here, one for each thing that people allow it |
+| `accessibility` | Sees and does all that the person in front of the screen can, see [`ACCESSIBILITY.md`](../../services/accessibility/ACCESSIBILITY.md). Only for `byo-accessibility` |
 | `controllers`| Says what is pressed on [controllers of games](../../services/controllers/CONTROLLERS.md). Only for `byo-controllers` |
 | `controller-links` | Brings what is pressed on the controllers of other devices |
 | `reach`      | Controls other devices, is controlled by them, and has sound go there, see [`REACH.md`](../../services/reach/REACH.md). Needs `input`, too |

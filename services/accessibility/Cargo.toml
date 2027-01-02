@@ -16,4 +16,6 @@ tracing.workspace = true
 tracing-subscriber.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
-zbus = "6.8"
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+tokio.workspace = true
+zbus = { version = "6.8", default-features = false, features = ["tokio", "proxy"] }

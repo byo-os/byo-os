@@ -132,7 +132,9 @@ fn state_of(object: &Object, element: &mut Element) {
             "valuetext" => element.value = plain::line(value, LONGEST_NAME),
             "valuenow" if element.value.is_empty() => element.value = plain::line(value, 60),
             "valuenow" => {}
-            name => element.state.push((name.to_owned(), plain::line(value, 60))),
+            name => element
+                .state
+                .push((name.to_owned(), plain::line(value, 60))),
         }
     }
 }
@@ -202,6 +204,12 @@ pub fn element(tree: &ObjectTree, object: &Object, depth: usize) -> Option<Eleme
     Some(element)
 }
 
+/// Whether it is only the picture of a window of a Wayland or X11 app. What is in there is known by the bus for accessibility,
+/// see `bus.rs`.
+pub fn is_foreign(id: &str) -> bool {
+    id.starts_with("wayland:")
+}
+
 struct Walk<'a> {
     tree: &'a ObjectTree,
     pages: &'a HashMap<String, Vec<Element>>,
@@ -215,7 +223,11 @@ impl Walk<'_> {
         if is_hidden(object) || self.out.len() > MOST {
             return;
         }
-        if is(object, "page-contents") {
+        if is(object, "page-contents") || is_foreign(&object.id) {
+            // What is in others that belong to the same window is in the first one.
+            if is_foreign(&object.id) && self.websites.iter().any(|w| is_foreign(w)) {
+                return;
+            }
             self.websites.push(object.id.clone());
             let page = self.pages.get(&object.id).into_iter().flatten();
             self.out.extend(page.cloned().map(|mut e| {
@@ -306,15 +318,15 @@ pub fn around(tree: &ObjectTree, id: &str) -> Option<Result<Element, String>> {
     let mut found: Option<Element> = None;
     let mut at = tree.get(&id.to_owned());
     while let Some(object) = at {
-        if is(object, "page-contents") {
+        if is(object, "page-contents") || is_foreign(&object.id) {
             return Some(Err(object.id.clone()));
         }
         if is_hidden(object) {
             return None;
         }
         if let Some(element) = element(tree, object, 0) {
-            let is_better = element.role.is_control()
-                && found.as_ref().is_none_or(|f| !f.role.is_control());
+            let is_better =
+                element.role.is_control() && found.as_ref().is_none_or(|f| !f.role.is_control());
             if is_better || found.is_none() && !element.role.is_container() {
                 found = Some(element);
             }
@@ -350,9 +362,8 @@ pub fn controls(tree: &ObjectTree, places: &[(String, Place)]) -> Vec<(Element, 
         }
         // Something else may be in front of it. What is in it is, of course.
         let (x, y) = crate::hub::middle(*place);
-        let is_there = |p: &Place| {
-            (p[0]..p[0] + p[2]).contains(&x) && (p[1]..p[1] + p[3]).contains(&y)
-        };
+        let is_there =
+            |p: &Place| (p[0]..p[0] + p[2]).contains(&x) && (p[1]..p[1] + p[3]).contains(&y);
         let front = places[..i]
             .iter()
             .filter(|(other, p)| is_there(p) && !is_through(tree, other));

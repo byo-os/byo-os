@@ -1,0 +1,617 @@
+//! Brings all parts together: who hears of what, and when something has to be done.
+
+use std::sync::mpsc::Sender;
+use std::time::{Duration, Instant};
+
+use byo::Prop;
+use byo::protocol::Command;
+use byo_kit::copied::Copied;
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::Page;
+use byo_kit::props::{get, has, number};
+
+use crate::cues::Motion;
+use crate::draw::{Made, Overlay};
+use crate::dwell::Dwelling;
+use crate::focus::Focus;
+use crate::head::Faces;
+use crate::hover::Hover;
+use crate::hub::{Ask, DOMAIN, Hub, Place, place_of, places_of};
+use crate::reader::Reader;
+use crate::say::Say;
+use crate::scanning::Scanning;
+use crate::voice::Voice;
+use crate::{Input, look, settings};
+
+const SEAT: &str = "compositor:seat";
+/// A field knows what was typed by then.
+const TYPED: Duration = Duration::from_millis(50);
+
+pub struct Service {
+    hub: Hub,
+    sender: Sender<Input>,
+    made: Made,
+    overlay: Overlay,
+    say: Say,
+    reader: Reader,
+    voice: Voice,
+    scanning: Scanning,
+    dwell: Dwelling,
+    hover: Hover,
+    motion: Motion,
+    faces: Faces,
+    focus: Focus,
+    copied: Copied,
+    /// Where someone writes or what has the focus, for the magnifier
+    caret: Option<Place>,
+    asks_at: Option<Instant>,
+    /// What was before the caret when it was asked last
+    before: Option<(String, String)>,
+    is_changed: bool,
+}
+
+impl Service {
+    pub fn new(out: SharedOut, sender: Sender<Input>) -> Self {
+        Self {
+            hub: Hub::new(out),
+            sender,
+            made: Made::default(),
+            overlay: Overlay::default(),
+            say: Say::default(),
+            reader: Reader::new(),
+            voice: Voice::default(),
+            scanning: Scanning::default(),
+            dwell: Dwelling::default(),
+            hover: Hover::default(),
+            motion: Motion::default(),
+            faces: Faces::default(),
+            focus: Focus::default(),
+            copied: Copied::default(),
+            caret: None,
+            asks_at: None,
+            before: None,
+            is_changed: false,
+        }
+    }
+
+    pub fn start(&mut self) {
+        let out = self.hub.out.clone();
+        byo_kit::formats::observe(&out);
+        out.batch(|em| em.observe_many(&["screen"]));
+        out.batch(|em| {
+            for (key, default) in settings::ALL {
+                let props = [
+                    val("domain", DOMAIN),
+                    val("key", key),
+                    val("default", default),
+                ];
+                em.upsert("setting", &format!("set-{key}"), &props)?;
+            }
+            Ok(())
+        });
+        for (key, default) in settings::ALL {
+            self.hub.settings.insert(key.to_owned(), default.to_owned());
+        }
+        self.is_changed = true;
+    }
+
+    /// Have what the settings need, and nothing else.
+    fn settle(&mut self) {
+        let hub = &mut self.hub;
+        let typing =
+            hub.is("hover-typing") || hub.is("zoom") && hub.is("zoom-follow") || hub.is("reader");
+        let shown = hub.is("reader")
+            || hub.is("voice-control")
+            || hub.is("switch-control")
+            || hub.is("hover-text")
+            || hub.is("dwell")
+            || typing;
+        let windows = shown || hub.is("single-app") || !hub.get("focus-mode").is_empty();
+        let mut extra = vec!["screen"];
+        if hub.is("reader") && hub.is("reader-notifications") {
+            extra.push("notification");
+        }
+        hub.observe(windows, shown, &extra);
+        #[cfg(target_os = "linux")]
+        {
+            let wants = hub.is("bridge") && (hub.is("reader") || hub.is("voice-control"));
+            if wants && hub.bridge.is_none() {
+                hub.bridge = Some(crate::bus::Bridge::start(self.sender.clone()));
+            } else if !wants {
+                hub.bridge = None;
+            }
+        }
+        let made = &mut self.made;
+        let pointer =
+            Hover::needs_pointer(hub) || hub.is("dwell") || !hub.get("head-pointer").is_empty();
+        made.have("pointer-watcher", "where", pointer.then(Vec::new), &hub.out);
+        let listen = typing.then(|| vec![flag("listen")]);
+        made.have("key-grab", "typed", listen, &hub.out);
+        if hub.is("switch-control") {
+            let props = vec![
+                val("domain", "keyboard"),
+                val("key", "panel"),
+                val("default", "false"),
+            ];
+            made.have("setting", "keyboard-panel", Some(props), &hub.out);
+        }
+        for (key, _) in settings::ALL
+            .iter()
+            .filter(|(k, _)| k.starts_with("shortcut-"))
+        {
+            let keys = hub.get(key);
+            let props = (!keys.is_empty()).then(|| {
+                let mut props = vec![val("keys", keys), flag("always")];
+                if matches!(*key, "shortcut-zoom-in" | "shortcut-zoom-out") {
+                    props.push(flag("repeat"));
+                }
+                props
+            });
+            made.have("shortcut", key, props, &hub.out);
+        }
+        self.reader.objects(hub, &mut self.say, made);
+        self.voice.objects(hub, made);
+        self.scanning.objects(hub, made);
+        self.dwell.objects(hub, made);
+        self.motion.objects(hub, &self.sender);
+        self.faces.objects(hub, made, &self.sender);
+    }
+
+    pub fn draw(&mut self) {
+        if std::mem::take(&mut self.is_changed) {
+            self.settle();
+        }
+        if std::mem::take(&mut self.hub.is_new) {
+            self.reader.changed();
+            self.voice.changed();
+            self.focus.update(&mut self.hub, &mut self.made);
+        }
+        // What has to be taken depends on what the reader is at.
+        self.reader
+            .objects(&mut self.hub, &mut self.say, &mut self.made);
+        look::update(&self.hub, &mut self.made, self.caret);
+        let (hub, overlay) = (&self.hub, &mut self.overlay);
+        self.reader.draw(hub, overlay);
+        self.voice.draw(hub, overlay);
+        self.scanning.draw(hub, overlay);
+        self.dwell.draw(hub, overlay);
+        self.hover.draw(hub, overlay);
+        self.motion.draw(hub, overlay);
+        self.faces.draw(hub, overlay);
+        overlay.draw(&hub.screens, &hub.out);
+        if let Some(text) = self.reader.clip.take() {
+            let mut page = Page::new(());
+            self.copied.put(&mut page, text, SEAT);
+            page.send(&self.hub.out);
+        }
+    }
+
+    pub fn next(&self) -> Option<Instant> {
+        let all = [
+            self.reader.next(),
+            self.voice.next(),
+            self.scanning.next(),
+            self.dwell.next(&self.hub),
+            self.hover.next(),
+            self.motion.next(),
+            self.faces.next(),
+            self.asks_at,
+        ];
+        all.into_iter().flatten().min()
+    }
+
+    pub fn wait(&mut self, now: Instant) {
+        let hub = &mut self.hub;
+        self.reader.wait(hub, &mut self.say, now);
+        self.voice.wait(hub, now);
+        self.scanning.wait(hub, now);
+        self.dwell.wait(hub, now);
+        self.hover.wait(hub, now);
+        self.faces.wait(hub, now);
+        if self.asks_at.is_some_and(|at| at <= now) {
+            self.asks_at = None;
+            if let Some(focus) = hub.focus.clone() {
+                let props = [val("seat", SEAT), val("around", "200")];
+                hub.ask("text-context", &focus, &props, Ask::Typed);
+            }
+        }
+    }
+
+    pub fn update(&mut self, input: Input) {
+        match input {
+            Input::Commands(commands) => {
+                if byo_kit::formats::is_new(&commands) {
+                    self.is_changed = true;
+                }
+                self.hub.apply(&commands);
+                commands.iter().for_each(|c| self.command(c));
+            }
+            #[cfg(target_os = "linux")]
+            Input::Bus(what, props) => self.answer("page-contents", what, &props),
+            #[cfg(target_os = "linux")]
+            Input::Motion(motion) => {
+                if let Some(a) = motion.accelerometer {
+                    self.motion.measured(a, Instant::now());
+                }
+            }
+            Input::Face(news) => {
+                self.faces.heard(&mut self.hub, news);
+                self.is_changed = true;
+            }
+            Input::End => {}
+        }
+    }
+
+    fn command(&mut self, command: &Command) {
+        match command {
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => self.event(kind.as_str(), *seq, id, props),
+            Command::Response {
+                kind, seq, props, ..
+            } => {
+                if let Some(what) = self.hub.answered(kind.as_str(), *seq) {
+                    self.answer(kind.as_str(), what, props);
+                }
+            }
+            Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } => {
+                let target = targets.first().map_or("", |t| t);
+                let answer = self.copied.answer(kind.as_str(), target, props);
+                let answer = answer.unwrap_or_else(|| vec![val("error", "unhandled")]);
+                self.hub
+                    .out
+                    .batch(|em| em.response(kind.as_str(), *seq, &answer));
+            }
+            // Someone else has copied something.
+            Command::Upsert { kind, id, props } if &**kind == "notification" => {
+                let _ = id;
+                self.reader.notified(&self.hub, &mut self.say, props);
+            }
+            _ => {}
+        }
+    }
+
+    fn event(&mut self, kind: &str, seq: u64, id: &str, props: &[Prop]) {
+        // What was tapped is for someone else.
+        if has(props, "tap") {
+            return self.tapped(kind, id, props);
+        }
+        let id = id.rsplit(':').next().unwrap_or(id);
+        let hub = &mut self.hub;
+        let mut is_handled = true;
+        match (kind, id) {
+            ("change", id) if id.starts_with("set-") => {
+                let value = get(props, "value").unwrap_or_default();
+                hub.settings
+                    .insert(id["set-".len()..].to_owned(), value.to_owned());
+                self.is_changed = true;
+            }
+            ("activate", "end-single-app") => {
+                hub.set("single-app", "false");
+                (self.is_changed, hub.is_new) = (true, true);
+            }
+            ("activate", id) => {
+                if look::shortcut(hub, id) {
+                    (self.is_changed, hub.is_new) = (true, true);
+                }
+            }
+            ("keydown", "reader-keys" | "reader-quick") => {
+                self.reader.key(hub, &mut self.say, id, props);
+            }
+            ("keydown", "switches") => {
+                let of = |name| get(props, name).unwrap_or_default();
+                if !has(props, "repeat") {
+                    self.scanning.key(hub, of("key"), of("code"));
+                }
+            }
+            ("keydown", "typed") => self.typed(props),
+            ("keydown", "find-in") => {
+                let kind = match get(props, "key") {
+                    Some("Enter") => "submit",
+                    Some("Escape") => "close",
+                    _ => "",
+                };
+                is_handled = !kind.is_empty();
+                self.reader.find_event(hub, &mut self.say, kind, &[]);
+            }
+            ("input", "find-text") | ("close", "find") => {
+                self.reader.find_event(hub, &mut self.say, kind, props);
+            }
+            ("finger", _) => self.reader.finger(hub, &mut self.say, props),
+            ("pointed", _) => {
+                let x = number(props, "x").unwrap_or(0.0);
+                let y = number(props, "y").unwrap_or(0.0);
+                self.dwell.moved(hub, x, y, has(props, "pressed"));
+                self.hover.moved(hub, x, y);
+                self.faces.moved(x, y);
+                // The magnifier follows the pointer again.
+                self.caret = None;
+            }
+            ("heard", _) => {
+                let text = get(props, "text").unwrap_or_default();
+                self.voice.heard(hub, text, has(props, "partial"));
+            }
+            ("spoken", _) => {
+                if self.say.ended(hub) {
+                    self.reader.was_read(hub, &mut self.say);
+                }
+            }
+            ("press" | "close", id) => {
+                self.dwell.press(hub, kind, id);
+            }
+            _ => is_handled = kind != "keyup",
+        }
+        let answer = [val("handled", is_handled.to_string())];
+        self.hub.out.batch(|em| em.ack(kind, seq, &answer));
+    }
+
+    fn tapped(&mut self, kind: &str, id: &str, props: &[Prop]) {
+        // Everyone else has a focus of their own.
+        if get(props, "seat").is_some_and(|s| s != SEAT) {
+            return;
+        }
+        match kind {
+            "focus" => {
+                if self.hub.focus.as_deref() == Some(id) {
+                    return;
+                }
+                self.hub.focus = Some(id.to_owned());
+                self.before = None;
+                self.reader.focused(&mut self.hub, &mut self.say, id);
+                if self.hub.is("zoom") {
+                    self.hub.ask("measure", id, &[], Ask::Caret);
+                }
+                self.asks_at = self.is_field().then(|| Instant::now() + TYPED);
+            }
+            "blur" if self.hub.focus.as_deref() == Some(id) => self.hub.focus = None,
+            _ => {}
+        }
+    }
+
+    fn is_field(&self) -> bool {
+        let focus = self.hub.focus.as_ref().and_then(|f| self.hub.tree.get(f));
+        focus
+            .and_then(crate::outline::role_of)
+            .is_some_and(|r| r.is_field())
+    }
+
+    /// Someone has pressed a key, which went to where it belongs.
+    fn typed(&mut self, props: &[Prop]) {
+        let key = get(props, "key").unwrap_or_default();
+        if matches!(key, "Control" | "ControlLeft" | "ControlRight") {
+            self.reader
+                .act(&mut self.hub, &mut self.say, crate::reader::Do::Stop);
+            return;
+        }
+        if self.is_field() {
+            self.asks_at = Some(Instant::now() + TYPED);
+            self.hover.typed(&self.hub);
+        }
+    }
+
+    fn answer(&mut self, kind: &str, what: Ask, props: &[Prop]) {
+        let hub = &mut self.hub;
+        match what {
+            Ask::Page(view) => {
+                if hub.page_came(&view, props) {
+                    self.reader.changed();
+                }
+            }
+            Ask::Press(press) => hub.place_came(press, None, props),
+            Ask::Around(press, on_page) => hub.place_came(press, Some(on_page), props),
+            Ask::Mark => self.reader.place_came(hub, kind, props),
+            Ask::MarkedPage => self.reader.page_place_came(props),
+            Ask::Nothing => {}
+            Ask::Touched => self.reader.touched_came(hub, &mut self.say, props),
+            Ask::Hovered => {
+                let places = places_of(props);
+                self.hover.places_came(hub, &places);
+                self.dwell.hovered(hub, &places);
+            }
+            Ask::Color => self.hover.color_came(hub, props),
+            Ask::Numbers => self.voice.places_came(hub, &places_of(props)),
+            Ask::Scan => self.scanning.places_came(hub, &places_of(props)),
+            Ask::HoverTyped => self.hover.context_came(props),
+            Ask::Typed => self.context_came(props),
+            Ask::Caret | Ask::CaretPlace => self.caret = place_of(props).or(self.caret),
+        }
+    }
+
+    /// What is around the caret now: read what was typed, or where it has gone.
+    fn context_came(&mut self, props: &[Prop]) {
+        if has(props, "error") {
+            return;
+        }
+        let of = |name| get(props, name).unwrap_or_default();
+        if self.hub.is("zoom")
+            && let (Some(caret), Some(index)) = (get(props, "caret"), get(props, "caret-index"))
+        {
+            self.hub
+                .ask("measure", caret, &[val("index", index)], Ask::CaretPlace);
+        }
+        let now = (
+            of("before").to_owned(),
+            format!("{}{}", of("selected"), of("after")),
+        );
+        let Some(before) = self.before.replace(now.clone()) else {
+            return;
+        };
+        if !self.hub.is("reader") || before == now {
+            return;
+        }
+        let text = echo(&before, &now, of("selected"), self.hub.get("reader-typing"));
+        let text = match text {
+            Echo::Character(c) => self.say.character(c),
+            Echo::Text(text) => self.say.readable(&self.hub, &text),
+            Echo::Nothing => return,
+        };
+        self.say.now(&self.hub, &text);
+    }
+}
+
+#[derive(Debug, PartialEq)]
+enum Echo {
+    Character(char),
+    Text(String),
+    Nothing,
+}
+
+/// What to read after a key: the letter or word that was typed, what was deleted, or what the caret has gone over. Each is the
+/// text before the caret and after it.
+fn echo(old: &(String, String), new: &(String, String), selected: &str, typing: &str) -> Echo {
+    if !selected.is_empty() {
+        return Echo::Text(selected.to_owned());
+    }
+    let whole = |t: &(String, String)| format!("{}{}", t.0, t.1);
+    let line = || {
+        let before = new.0.lines().last().filter(|_| !new.0.ends_with('\n'));
+        let after = new.1.lines().next().unwrap_or_default();
+        Echo::Text(format!("{}{after}", before.unwrap_or_default()))
+    };
+    let between = |a: &str, b: &str| a.strip_prefix(b).map(str::to_owned);
+    if whole(old) == whole(new) {
+        // Only the caret has moved.
+        let gone = between(&new.0, &old.0).or_else(|| between(&old.0, &new.0));
+        let gone = gone.unwrap_or_default();
+        if gone.contains('\n') {
+            return line();
+        }
+        let next = new.1.chars().next();
+        return match gone.chars().count() {
+            1 => next.map_or(Echo::Nothing, Echo::Character),
+            _ => {
+                let word = new.1.split_whitespace().next().unwrap_or_default();
+                Echo::Text(word.to_owned())
+            }
+        };
+    }
+    if let Some(added) = between(&new.0, &old.0).filter(|a| !a.is_empty()) {
+        let mut all = added.chars();
+        let (first, more) = (all.next().unwrap_or(' '), all.next().is_some());
+        if more {
+            return Echo::Text(added);
+        }
+        let ends = !first.is_alphanumeric();
+        let word = old.0.rsplit(|c: char| !c.is_alphanumeric()).next();
+        let word = word.filter(|w| !w.is_empty() && ends);
+        return match (typing, word) {
+            ("off", _) => Echo::Nothing,
+            ("words" | "both", Some(word)) => Echo::Text(word.to_owned()),
+            ("words", None) => Echo::Nothing,
+            _ => Echo::Character(first),
+        };
+    }
+    match between(&old.0, &new.0) {
+        Some(gone) if gone.chars().count() == 1 => {
+            Echo::Character(gone.chars().next().unwrap_or(' '))
+        }
+        Some(gone) => Echo::Text(gone),
+        // The window of text around the caret has moved.
+        None => match new.0.chars().last() {
+            Some(c) if typing != "off" => Echo::Character(c),
+            _ => Echo::Nothing,
+        },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use byo::parser::parse;
+    use byo_kit::out::test_out;
+
+    struct Test<F: Fn() -> String>(Service, F);
+
+    impl<F: Fn() -> String> Test<F> {
+        fn send(&mut self, text: &str) -> String {
+            self.0.update(Input::Commands(parse(text).unwrap()));
+            self.0.wait(Instant::now() + Duration::from_millis(100));
+            self.0.draw();
+            (self.1)()
+        }
+    }
+
+    fn start() -> Test<impl Fn() -> String> {
+        let (out, take) = test_out();
+        let (sender, _) = std::sync::mpsc::channel();
+        let mut service = Service::new(out, sender);
+        service.start();
+        service.draw();
+        Test(service, take)
+    }
+
+    #[test]
+    fn nothing_is_watched_unless_it_is_needed() {
+        let mut t = start();
+        let out = (t.1)();
+        assert!(!out.contains("view") && !out.contains("#tap"), "{out}");
+        assert!(
+            !out.contains("+key-grab") && out.contains("shortcut-reader"),
+            "{out}"
+        );
+        let out = t.send("!change 0 set-sticky-keys value=true");
+        assert!(out.contains("+key-filter typing sticky"), "{out}");
+        let out = t.send("!change 1 set-reader value=true");
+        assert!(out.contains("#observe") && out.contains("#tap"), "{out}");
+        assert!(out.contains("+key-grab reader-keys"), "{out}");
+        assert!(out.contains(".speak speech:main"), "{out}");
+        let out = t.send("!change 2 set-reader value=false");
+        assert!(
+            out.contains("-key-grab reader-keys") && out.contains("#unobserve"),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn zoom_and_colors() {
+        let mut t = start();
+        t.send("+screen c:s width=1000 height=800 main");
+        let out = t.send("!activate 0 shortcut-zoom");
+        assert!(out.contains("+zoom zoom scale=2 kind=full"), "{out}");
+        assert!(out.contains(".set set-zoom value=true"), "{out}");
+        let out = t.send("!activate 1 shortcut-zoom-in");
+        assert!(out.contains("scale=2.5"), "{out}");
+        let out = t.send("!change 0 set-zoom-kind value=docked");
+        assert!(out.contains("+screen-inset zoom-inset bottom=240"), "{out}");
+        let out = t.send("!activate 2 shortcut-zoom");
+        assert!(
+            out.contains("-zoom zoom") && out.contains("-screen-inset"),
+            "{out}"
+        );
+        let out = t
+            .send("!change 1 set-color-filter value=deuteranopia !change 2 set-invert value=smart");
+        assert!(
+            out.contains("filter=\"deuteranopia smart-invert\""),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn what_was_typed() {
+        let of = |a: &str, b: &str| (a.to_owned(), b.to_owned());
+        let e = |old, new, typing| echo(&old, &new, "", typing);
+        assert_eq!(e(of("ca", ""), of("cat", ""), "both"), Echo::Character('t'));
+        assert_eq!(
+            e(of("cat", ""), of("cat ", ""), "both"),
+            Echo::Text("cat".into())
+        );
+        assert_eq!(e(of("cat", ""), of("ca", ""), "both"), Echo::Character('t'));
+        assert_eq!(
+            e(of("", "cat"), of("c", "at"), "both"),
+            Echo::Character('a')
+        );
+        assert_eq!(
+            e(of("a\nb", ""), of("a", "\nb"), "both"),
+            Echo::Text("a".into())
+        );
+        assert_eq!(e(of("ca", ""), of("cat", ""), "off"), Echo::Nothing);
+    }
+}

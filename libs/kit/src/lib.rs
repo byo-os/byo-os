@@ -57,6 +57,7 @@ pub mod page;
 pub mod panels;
 #[cfg(feature = "paper")]
 pub mod paper;
+pub mod phobias;
 pub mod pieces;
 pub mod plain;
 pub mod programs;

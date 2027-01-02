@@ -52,6 +52,15 @@ rules = [
   "deny  ask     screen-settings?turn",
   # It takes a part of the screen away from all others. Only a keyboard that is always there does.
   "deny  make    screen-inset",
+  # They change what all screens look like and what every key and movement does, or get all of these. Only for `accessibility`.
+  "deny  make    zoom,color-filter,key-filter,pointer-filter,key-grab,touch-grab,pointer-watcher",
+  "deny  make    screen-reader,voice-listener",
+  # That someone can't see is nobody's business.
+  # What someone has said, which can be a command
+  "deny  event   voice-listener!*",
+  "deny  observe zoom,color-filter,key-filter,pointer-filter,key-grab,touch-grab,pointer-watcher,screen-reader,voice-listener",
+  # Everything that is on a part of the screen
+  "deny  ask     pointer?places",
   # Only `byo-controllers` knows what people have in their hands. Games hear of what is pressed in an event.
   "deny  make    game-controller,controller-system",
   "deny  ask     controller-system?*",
@@ -289,6 +298,24 @@ rules = [
   # It moves the mouse for games that only know that.
   "allow ask     pointer?point,press,release,scroll to compositor",
   "allow ask     @shown?measure",
+]
+
+# Reads what is on the screen to people, and does things there for them, see services/accessibility/ACCESSIBILITY.md. Nobody
+# could log in, allow something or use their passwords with it if it saw less than they do.
+[profile.accessibility]
+rules = [
+  "allow make    zoom,color-filter,key-filter,pointer-filter,key-grab,touch-grab,pointer-watcher",
+  "allow make    screen-reader,voice-listener,keyboard,screen-inset,on-top",
+  "allow observe @shown,notification",
+  "allow tap     *!focus,blur",
+  "allow ask     @shown?measure,reveal,text-context",
+  "allow ask     view?page-contents",
+  "allow ask     *?@focus",
+  "allow ask     pointer,keyboard?* to compositor",
+  "allow ask     capture-tool?pixels",
+  "allow ask     application?launch",
+  # Someone says what a menu or the command palette has.
+  "allow event   menu-item!activate",
 ]
 
 # What is held on a controller of another device
