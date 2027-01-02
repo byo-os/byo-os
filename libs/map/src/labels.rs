@@ -945,7 +945,12 @@ mod tests {
         assert!(rects[1][3] - rects[1][1] > rects[1][2] - rects[1][0]);
         assert!(rects[1][1] >= rects[0][1] + DOT, "it is below");
         let mut page = Page::new(());
-        town.draw(town.pose(&camera, SIZE), &WANTED, &mut page);
+        town.draw(
+            &Ids::default(),
+            town.pose(&camera, SIZE),
+            &WANTED,
+            &mut page,
+        );
         let (out, take) = test_out();
         page.send(&out);
         let said = take();
