@@ -21,7 +21,7 @@ settings.
 | [`menlo-classic.toml`](menlo-classic.toml) | “Menlo Classic”: windows have a yellow tab instead of a title bar |
 | [`ceramic.toml`](ceramic.toml) | “Ceramic”: everything looks glazed, and titles are in a bubble that sticks out of the window |
 | [`paper.toml`](paper.toml) | “Paper”: tonal surfaces of one color, pills whose corners get square while one presses them, and flat buttons in the title bar. It is light and dark |
-| [`code-amber.toml`](code-amber.toml) | “Code Amber”: a control room in an emergency: black, flat orange, red and green, squeezed serif letters, cut corners and warning stripes |
+| [`code-amber.toml`](code-amber.toml) | “Code Amber”: a control room in an emergency: black, flat orange, red and green, squeezed letters in two languages, cut corners and warning stripes |
 | [`illuminated.toml`](illuminated.toml) | “Illuminated”: an old book, or the menus of a role-playing game: parchment, leather, gold, and a vine with flowers, which are [images](#images) |
 | [`ea-nasir.toml`](ea-nasir.toml) | “Ea-nāṣir”: everything is pressed from wet clay by someone in a hurry. Title bars have wedges all over, and no two letters are the same |
 | [`santa-clara.toml`](santa-clara.toml) | “Santa Clara”: a home computer of 1985 with four colors: blue, white, orange and almost black, tall letters, and striped title bars |
@@ -203,11 +203,16 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `window-button-gap` | the space between buttons, up to 12 pixels. Otherwise there is only a bit next to the one that closes |
 | `window-close-width` | 11 to 64 pixels, if the button that closes isn't as wide as the others |
 | `window-button-width`, `window-button-height` | 11 to 48 pixels wide and 11 to 32 high, for `squares` (20 by 18), `flat` (32 by 32) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
-| `window-frame-width` | 1 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
+| `window-frame-width` | 1 to 40 pixels, usually 4: the frame around windows with `squares` or `boxes` |
 | `window-frame-top` | how much of that is above the title bar, if that is something else. With a `tab`, that is below it, and `titlebar-height` is both together |
-| `window-frame-bottom` | 1 to 12 pixels, if it is wider or narrower below the window |
+| `window-frame-bottom` | 1 to 40 pixels, if it is wider or narrower below the window |
 | `window-box-width` | 1 to 8 pixels, if the frame is wider or narrower around dialogs without a title bar (`sheet-look=box`) |
 | `window-frame-corners` | what shows where the frame can be resized to both sides: `plain`, `notches` (lines across it) or `arms` (two bars at each corner), with the skin `window-frame-mark` |
+| `window-labels` | `frame`: the frame says below the window which app it is, whether it is active, and its size, in the skins `window-label` and `window-label-active`. It needs about 16 pixels of `window-frame-bottom` |
+| `window-words` | words on the buttons of windows instead of signs: `usual` (Minimize, Maximize, Close) or `stern` (Terminate) |
+| `second-language` | labels are in this language, too, such as `ja`. Whoever reads that one anyway gets English. People can choose another, or none, see [there](../../services/localization/LOCALIZATION.md#labels-in-two-languages) |
+| `second-language-for` | which labels, and how large, such as `title=lg group=base menu=none` |
+| `desktop-picture` | a wallpaper that is drawn, such as `drawn:ziggurat`, if `desktop-look` is `own`. Those in [`SCENES.md`](../../libs/scenes/SCENES.md) |
 | `window-animation` | how windows open, close, and are minimized: `zoom` (they fade, and get a little larger), `fade`, `glass` (they fade and tilt a bit, and go down to the taskbar), `outlines` (which fly between icons and windows), `minimize-outlines` (only to where they are minimized), `title` (only the title bar flies to the taskbar and back) or `none` (nothing moves). See [there](../../services/windows/WINDOWS.md#as-themes-want-it) |
 | `window-drag` | what follows the pointer while someone moves or resizes a window: the window (`live`), an `outline`, or a `frame` that is as wide as that of windows. See [there](../../services/windows/WINDOWS.md#moving-and-resizing) |
 | `window-zoom` | what the button for the size does: `full` (the full screen, as without a theme), `fill` the screen (maximize), or `fit` the window to its content. A theme in the manner of a system with another button should say so |
@@ -254,7 +259,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `font`, `monospace-font`, `font-size` | A list as in CSS. The first font that is there counts |
 | `bold-font` | for bold text, if it has another font |
 | `pixel-font` | One that is made of pixels, such as `BYO Pixel Sans`. Text has it on displays that aren't sharp (less than 1.5 pixels for each of ours), if its size is near one with whole pixels, such as 11 or 22. Otherwise, it has `font`, which should be about as wide. See `pixel-fonts` |
-| | Fonts that are only for themes are in [`assets/fonts/themes`](../fonts/themes/make.py): `BYO Pixel Mono` (16), `BYO Pixel Tall` (16), `BYO Pixel Square` (8 or 16), `BYO Pixel Serif` (12), `BYO Squeezed Serif`, `BYO Squeezed Sans`, `BYO Crooked` and `BYO Wedge` |
+| | Fonts that are only for themes are in [`assets/fonts/themes`](../fonts/themes/make.py): `BYO Pixel Mono` (16), `BYO Pixel Tall` (16), `BYO Pixel Square` (8 or 16), `BYO Pixel Serif` (12), `BYO Squeezed Caps` and `BYO Squeezed Sans` (for large text, they are squeezed more), `BYO Crooked` and `BYO Wedge` |
 | `corners` | `square`: nothing is round, except for what has the class `rounded-always` |
 | `effects` | `flat`: no bubbles, relief, soft shadows, or blur |
 
@@ -364,7 +369,7 @@ in any `class`. It replaces ours completely, so say all that it needs.
   brackets, `_` is a space.
 - `edge-dotted` is one more line of dots, for what has the focus, a pixel inside of the others.
 - `matter-[clay_rough_5px,#d2aa7a]` is a [material](../../system/compositor/THEMES.md#materials): clay, parchment, leather, stone, metal or wood, also for corners that are cut or
-  have steps of pixels.
+  have steps of pixels, and sides as crooked as those of a broken tablet. `bloom-[8px_15%]` has [light spread](../../system/compositor/THEMES.md#bloom) from what is bright.
 - `splash` has ink spread from where something is pressed, in a bit of `fg`, or another color, as in `splash-white/25`. `splash-none` takes it away
   again, so `button-disabled` needs it if `button` has `splash`.
 - Triangles and other shapes are gradients, so they need no pictures. An arrow that points up is
@@ -381,7 +386,8 @@ in any `class`. It replaces ours completely, so say all that it needs.
   `group`, `select`, `segmented`, `tab-bar`, `stepper`, `field`, `field-inline`, `field-bubble`, `well`, `font-well`, `location-well` and `card`. Ours have
   it, but a skin replaces them. `inside-fg-inherit` takes it back, for `button-ghost`, which comes after `button`.
 - `window-frame` is on top of the window, and wider at each side by `window-frame-width`, which its border is as wide as. So it has to be
-  hollow: `border-4 border-surface edge-raised`.
+  hollow: `border-4 border-surface edge-raised`. A material or an image is behind the window instead, so that ornaments have to be within the width of the frame, and
+  `window-content`, `titlebar` and `window-menu-bar` need a background.
 
 More about these classes is in the [`THEMES.md`](../../system/compositor/THEMES.md) of the compositor.
 
@@ -408,7 +414,8 @@ progress-fill = { slice = "2 0", repeat = "tile" }   # `stretch` without it
   sizes and colors of text always do.
 - Each state needs an image of its own, such as `button-hover`. If it has none, its classes are on top of the image of `button`, or
   instead of it with `bg-none`.
-- `window-frame` and `overview-ring` can't have one, as they are only around something.
+- `window-frame` and `window-frame-active` can have one, which is behind the window. [`frames.py`](frames.py) draws those of our themes:
+  `python3 assets/themes/frames.py gingerbread`. `overview-ring` can't have one, as it is only around something.
 - When images change, save the `.toml` as well. Only that is watched.
 - Images don't follow accent colors and combinations. For all but the first ones, they are in a folder with the ID of the accent color or
   combination, such as `<id>/olive/button.png`. Without that folder, the classes count for them.
@@ -466,7 +473,7 @@ it, move it, or make it so small that nobody sees it, and `byo-settings` leaves 
 - text from `text-xs` to `text-xl`
 - paddings, margins and gaps of up to 16 px, such as those of `form-group` and `form-row`
 - heights from 16 to 48 px, but not for what is around something else, such as `alert` and `menu`
-- `window-frame` and `overview-ring` only have what is at their edges: no backgrounds, and no shadows. `window-frame` can also have `glass…` and
+- `window-frame` and `overview-ring` only have what is at their edges: no backgrounds, and no shadows. `window-frame` can also have `matter-…`, `glass…` and
   `backdrop-blur-…`, which are behind the window, and `window-frame-filled` all that others can
 - any size from 1 to 48 px, `rotate-45`, and negative margins, only for small parts: `scroll-…`, `slider-…`, `progress-…`,
   `checkbox…`, `radio…`, `switch…`, `stepper…`, `dial-…`, `spinner-…`, `status-light…`, `window-button…`, `select-sign…`, `select-button`, `row-sign…`, `menu-arrow…`, `tab-left…`, `tab-right…`,
@@ -508,7 +515,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Switches | `switch` `switch-hover` `switch-on` `switch-on-hover` `switch-knob` `switch-knob-on` (on top of it) |
 | Signs in buttons instead of a label, such as a cross | `button-sign` `button-sign-disabled` |
 | Switches as buttons, and the light in them | `switch-button` `switch-button-on` `switch-button-pressed` `switch-led` `switch-led-on` |
-| Settings, with a label for each | `form-group` `form-group-title` `form-group-note` `form-row` `form-row-held` `form-grip` `form-separator` `form-label` `form-note` |
+| Settings, with a label for each | `form-group` `form-group-head` (around the title and what is next to it) `form-group-title` `form-group-note` `form-row` `form-row-held` `form-grip` `form-separator` `form-label` `form-note` |
 | Choosing from a menu | `select` `select-label` `select-list` `select-list-item` `select-hover` `select-disabled` `select-bubble` (in a toolbar, on top of `bubble`) `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
 | Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
 | Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-mark`, a line at the value that is recommended; `slider-ticks` below it, with one `slider-tick` for each step. With these, `slider-knob-ticks`, `slider-face-ticks` and `slider-grip-ticks` are on top of the others, for knobs that point at them. For a gap next to the knob, `slider-done` and `slider-rest` are the line before and after it, instead of `slider-track` and `slider-fill`, with a margin at that side. If a slider begins at another value, `slider-done-plain` is on top of the first, and `slider-fill-part` on top of `slider-fill`. `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` `progress-rest` (what isn't done yet, for the same) |
@@ -523,7 +530,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Lists | `list` `list-header` `list-header-cell` `list-header-cell-selected` (the one that the list is sorted by) `list-header-line` `list-item` `list-selected` `list-selected-inactive` `list-selected-inside` (as `side-item-selected-inside` below) `grid-item` `grid-selected` (on top of the ones before, for icons) |
 | The sign at the start of a row that opens it | `row-sign` `row-sign-open` `row-sign-minus` `row-sign-plus` (the lines in it, for a box as in Windows 98) |
 | Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected`. The last of each are also there when the list doesn’t have the focus, so white text belongs into `list-selected`, as `inside-fg-white` |
-| The list of pages at the side of a window | `source-list` `sidebar` (all of the pane at the side, where `pt-safe` makes it begin below a toolbar) `sidebar-back` (what fills that in most apps, on top of it) `side-item` `side-item-selected` `side-item-selected-inside` (only for looks of platforms that draw the row themselves: `inside-fg-…` for what apps have in it) |
+| The list of pages at the side of a window | `source-list` `sidebar` (all of the pane at the side, where `pt-safe` makes it begin below a toolbar) `sidebar-back` (what fills that in most apps, on top of it) `side-item` `side-item-label` `side-item-selected` `side-item-selected-inside` (only for looks of platforms that draw the row themselves: `inside-fg-…` for what apps have in it) |
 | With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
 | Around a picture or page that one looks at or works on, such as in Paint | `canvas` |
 | Buttons in notifications | `card-button` `card-button-label` |
@@ -543,6 +550,8 @@ its line, and the settings show the first one. The rest of the file counts.
 | Icons on the desktop, with `dock-look=icons` | `desktop-icon` `desktop-icon-selected` `desktop-icon-label` (around the title) `desktop-icon-label-selected` `desktop-icon-text` `desktop-icon-text-selected` |
 | Windows | `window` `window-active` `window-scrim` (over one that waits for a dialog, with `sheet-look=box`, and `hidden` without a theme) `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active`, and with `window-signs=flat` `titlebar-menu` (around the sign after the title) `titlebar-menu-sign` `titlebar-menu-sign-active` |
 | Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive`; of a `strip`, `window-sign-line` `window-sign-line-inactive` (around its signs), `window-strip` `window-strip-inactive` (the border around it) and `window-strip-line` `window-strip-line-inactive` (between its buttons) |
+| What is below the window with `window-labels=frame`, and the words with `window-words` | `window-label` `window-label-active` `window-button-word` `window-button-word-inactive` `window-button-close-word` |
+| Labels in a [second language](#appearance) | `second-label` `second-title` (that of a window) |
 | The other two with `beads`, on top of these | `window-button-minimize` `window-button-minimize-inactive` `window-button-minimize-hover` `window-button-minimize-pressed` `window-button-maximize` `window-button-maximize-inactive` `window-button-maximize-hover` `window-button-maximize-pressed` |
 | The button that closes, on top of these | `window-button-close` `window-button-close-inactive` `window-button-close-hover` `window-button-close-pressed` |
 | Behind windows that fill the screen, and around the title | `window-frame-filled` `titlebar-title` `titlebar-title-active`, and with `titlebar-shape=bubble` also `titlebar-bubble` `titlebar-bubble-active`, or instead with `wide` `titlebar-wide` `titlebar-wide-active` (up to the edge of the window), `titlebar-wide-sides` `titlebar-wide-sides-active` (on top of that and of the frame, for lines all the way down) and `titlebar-wide-bar` `titlebar-wide-bar-active` (only between them) |

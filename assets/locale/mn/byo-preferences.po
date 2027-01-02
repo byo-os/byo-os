@@ -3635,12 +3635,12 @@ msgstr "хэл орчуулга дутуу орлуулах"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
 msgid "Second language"
-msgstr ""
+msgstr "Хоёр дахь хэл"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "learn bilingual translation labels"
-msgstr ""
+msgstr "сурах хоёр хэл орчуулга шошго"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -5495,32 +5495,32 @@ msgstr "{language} (Бета)"
 
 #: apps/preferences/src/system.rs
 msgid "Based on theme"
-msgstr ""
+msgstr "Загвараас хамаарна"
 
 #: apps/preferences/src/system.rs
 #: apps/preferences/src/undo.rs
 msgid "Second Language"
-msgstr ""
+msgstr "Хоёр дахь хэл"
 
 #: apps/preferences/src/system.rs
 msgid "Window titles"
-msgstr ""
+msgstr "Цонхны гарчиг"
 
 #: apps/preferences/src/system.rs
 msgid "Group titles"
-msgstr ""
+msgstr "Бүлгийн гарчиг"
 
 #: apps/preferences/src/system.rs
 msgid "Labels of settings"
-msgstr ""
+msgstr "Тохиргооны шошго"
 
 #: apps/preferences/src/system.rs
 msgid "Large buttons"
-msgstr ""
+msgstr "Том товчлуур"
 
 #: apps/preferences/src/system.rs
 msgid "Largest"
-msgstr ""
+msgstr "Хамгийн том"
 
 #: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
@@ -5589,7 +5589,7 @@ msgstr "Орчуулга бүрэн биш бөгөөд энэ бичгийг у
 
 #: apps/preferences/src/system.rs
 msgid "Shows labels in another language, too, such as one that you are learning"
-msgstr ""
+msgstr "Шошгыг таны сурч буй хэл зэрэг өөр хэлээр мөн харуулна"
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"

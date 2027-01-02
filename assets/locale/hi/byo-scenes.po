@@ -765,12 +765,12 @@ msgstr "मज़ेदार"
 #. The border around a place that is defended
 #: libs/scenes/src/walls/alarm.rs
 msgid "Outer Perimeter"
-msgstr ""
+msgstr "बाहरी परिधि"
 
 #. A net of stations that pass on signals
 #: libs/scenes/src/walls/alarm.rs
 msgid "Relay Net"
-msgstr ""
+msgstr "रिले नेट"
 
 #: libs/scenes/src/walls/art.rs
 msgid "Stacked Letters"
@@ -1095,22 +1095,22 @@ msgstr "खोए हुए पॉइंटर"
 #. The map of a game, seen from above
 #: libs/scenes/src/walls/worlds.rs
 msgid "Overworld"
-msgstr ""
+msgstr "विश्व मानचित्र"
 
 #. The characters that programs filled the screen with before there were windows
 #: libs/scenes/src/walls/worlds.rs
 msgid "Character Cells"
-msgstr ""
+msgstr "वर्ण कोशिकाएँ"
 
 #. A planet drawn with lines, as on old screens
 #: libs/scenes/src/walls/worlds.rs
 msgid "Wireframe Planet"
-msgstr ""
+msgstr "वायरफ़्रेम ग्रह"
 
 #. A tower of steps in Mesopotamia
 #: libs/scenes/src/walls/worlds.rs
 msgid "Ziggurat"
-msgstr ""
+msgstr "ज़िगुरात"
 
 #. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs

@@ -80,6 +80,25 @@ look like, with `style-b="font-bold"`. The daemon makes `spans` of them. In refe
 `buttons="delete=Delete\ncancel=Cancel"` of an `alert` and `options` of a `select` have several texts in one prop. For these, a `t` can be made of others:
 `+t both list="delete=remove\ncancel=no"` with the IDs of two others, and `buttons=$t(both)`. (Not there yet.)
 
+## Labels in two languages
+
+People who learn a language can have labels in that one, too: “Save 保存”. `second-language` in the domain `appearance` is such a language, such as `ja`, and `none` if there is
+none. Without a word about it, the theme decides, as for the displays of Code Amber. `second-language-for` says which labels have it, and how large it is:
+`title=lg group=base sidebar=sm menu=none`.
+
+| | |
+|---|---|
+| `title` | of windows |
+| `group` | of groups of settings |
+| `label` | of rows in them |
+| `sidebar`, `menu` | |
+| `button`, `large-button` | the latter are those with `size=lg` and `xl`, where it is below the other |
+| `all` | everything. What comes after that counts more |
+
+Sizes are `none`, `xs`, `sm`, `base`, `lg` and `xl`. Whoever draws a label looks it up in our own translations (`byo_kit::localized::second`), from the text in the language of the person.
+So apps do nothing for it, and only labels that we have translated have one: what apps from others bring in catalogs of their own, and what people write, stays as it is. Whoever
+has the second language as their first one gets English.
+
 ## Catalogs
 
 A `catalog` says where the translations of a program are. It counts for all `t` of that program, and there can be several.

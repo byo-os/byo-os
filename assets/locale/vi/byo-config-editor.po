@@ -777,19 +777,19 @@ msgstr "Kiểu của các nhóm cài đặt: các hàng trên một thẻ hoặc
 
 #: apps/config-editor/src/known.rs
 msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
-msgstr ""
+msgstr "Một ngôn ngữ khác cũng được dùng để hiển thị nhãn, chẳng hạn “ja”, hoặc “none”. Nếu để trống, chủ đề quyết định."
 
 #: apps/config-editor/src/known.rs
 msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
-msgstr ""
+msgstr "Nhãn nào có ngôn ngữ thứ hai và kích thước của nó, chẳng hạn “title=lg group=base menu=none”. Nếu để trống, chủ đề quyết định."
 
 #: apps/config-editor/src/known.rs
 msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
-msgstr ""
+msgstr "Với “frame”, khung cửa sổ hiển thị ứng dụng, trạng thái và kích thước. Nếu để trống, chủ đề quyết định."
 
 #: apps/config-editor/src/known.rs
 msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
-msgstr ""
+msgstr "Từ ngữ trên các nút của cửa sổ thay cho biểu tượng. Nếu để trống, chủ đề quyết định."
 
 #: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."

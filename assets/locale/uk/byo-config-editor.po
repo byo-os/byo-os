@@ -785,19 +785,19 @@ msgstr "Стиль груп параметрів: рядки на картці �
 
 #: apps/config-editor/src/known.rs
 msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
-msgstr ""
+msgstr "Ще одна мова, якою показуються підписи, наприклад «ja», або «none». Якщо порожньо, вирішує тема."
 
 #: apps/config-editor/src/known.rs
 msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
-msgstr ""
+msgstr "Які підписи мають другу мову та якого вона розміру, наприклад «title=lg group=base menu=none». Якщо порожньо, вирішує тема."
 
 #: apps/config-editor/src/known.rs
 msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
-msgstr ""
+msgstr "Зі значенням «frame» рамка вікна показує його програму, стан і розмір. Якщо порожньо, вирішує тема."
 
 #: apps/config-editor/src/known.rs
 msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
-msgstr ""
+msgstr "Слова на кнопках вікон замість символів. Якщо порожньо, вирішує тема."
 
 #: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."

@@ -781,19 +781,19 @@ msgstr "Der Stil von Einstellungsgruppen: Zeilen auf einer Karte oder eine kompa
 
 #: apps/config-editor/src/known.rs
 msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
-msgstr ""
+msgstr "Eine weitere Sprache, in der Beschriftungen auch angezeigt werden, etwa „ja“, oder „none“. Wenn leer, entscheidet das Thema."
 
 #: apps/config-editor/src/known.rs
 msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
-msgstr ""
+msgstr "Welche Beschriftungen eine zweite Sprache haben und wie groß sie ist, etwa „title=lg group=base menu=none“. Wenn leer, entscheidet das Thema."
 
 #: apps/config-editor/src/known.rs
 msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
-msgstr ""
+msgstr "Mit „frame“ zeigt der Rahmen eines Fensters dessen App, Zustand und Größe. Wenn leer, entscheidet das Thema."
 
 #: apps/config-editor/src/known.rs
 msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
-msgstr ""
+msgstr "Wörter statt Symbole auf den Tasten von Fenstern. Wenn leer, entscheidet das Thema."
 
 #: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."

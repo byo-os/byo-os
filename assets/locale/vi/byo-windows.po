@@ -9,12 +9,12 @@ msgstr ""
 #: services/windows/src/controls.rs
 msgctxt "window"
 msgid "Terminate"
-msgstr ""
+msgstr "Chấm dứt"
 
 #: services/windows/src/controls.rs
 msgctxt "window"
 msgid "Maximize"
-msgstr ""
+msgstr "Phóng to tối đa"
 
 #: services/windows/src/controls.rs
 #: services/windows/src/manager.rs

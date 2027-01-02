@@ -496,7 +496,6 @@ window-menu-bar = "bg-transparent inside-fg-[#ff8c1a]"
 form-group-head = "px-2 py-[2px] mb-1 rounded-[5px] bg-surface border-2 border-[#ff8c1a]"
 second-label = "font-serif font-semibold text-[#3f9a76]"
 second-title = "text-[#ff8c1a]"
-side-item-hover = "pt-[8px] rounded-none bg-control-hover"
 side-item-label = "font-bold text-fg"
 window-button-word = "text-sm font-bold text-[#ff8c1a]"
 window-button-word-inactive = "text-[#a8642c]"
@@ -517,7 +516,6 @@ window-frame = { slice = "52 60 52 60" }
 window-frame-active = { slice = "52 60 52 60" }
 form-group = { slice = 16 }
 side-item = { slice = "9 4 2 4" }
-side-item-hover = { slice = "9 4 2 4" }
 side-item-selected = { slice = "9 5 2 5" }
 button-danger = { slice = "1 11 1 11" }
 button-danger-hover = { slice = "1 11 1 11" }

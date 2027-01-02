@@ -1366,11 +1366,7 @@ impl Daemon {
     fn update_look(&mut self) -> io::Result<()> {
         let appearances = self.others.objects_of_type("appearance").into_iter();
         let appearance = appearances.min_by(|a, b| a.id.cmp(&b.id));
-        let second = |name: &str| {
-            appearance
-                .and_then(|a| Some(text(a, name)))
-                .unwrap_or_default()
-        };
+        let second = |name: &str| appearance.map(|a| text(a, name)).unwrap_or_default();
         let is_translated = second::set(second("second-language"), second("second-language-for"));
         let look = Look {
             has_handle: match self.handle.as_str() {

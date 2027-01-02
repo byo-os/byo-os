@@ -1260,7 +1260,7 @@ impl Window {
             true => "skin-window-label skin-window-label-active",
             false => "skin-window-label",
         };
-        let second = second::of(Kind::Title, "xs", &state);
+        let second = second::of(Kind::Title, "xs", state);
         let second = second.map_or("", |s| s.text).to_owned();
         let texts = [
             ("labelapp", self.app.clone()),

@@ -97,8 +97,8 @@ pub fn is_choice(sizes: &str) -> bool {
 /// How large a setting says that labels of a kind are, or `none`
 pub fn size_in(sizes: &str, kind: Kind) -> &str {
     let all = sizes.split_whitespace().filter_map(|w| w.split_once('='));
-    let all = all.filter(|(name, _)| *name == "all" || *name == kind.name());
-    all.last().map_or("xs", |(_, size)| size)
+    let mut all = all.filter(|(name, _)| *name == "all" || *name == kind.name());
+    all.next_back().map_or("xs", |(_, size)| size)
 }
 
 /// The same setting with another size for a kind

@@ -131,6 +131,16 @@ Open [Display](byo-settings:display) and drag the Scale slider. The recommended 
 
 To make only text larger, use Text size in [Appearance](byo-settings:looks).
 
+## See labels in a second language
+
+If you are learning a language, labels can be in that one, too.
+
+1. Open [Language and Region](byo-settings:region).
+2. Choose a language for Second language.
+3. Below Second Language, choose how large it is for window titles, buttons, menus and so on, or Off for those that you don’t want it for.
+
+With Based on theme, only some themes have one. Only the labels of apps that come with the system can be shown like this.
+
 ## Use a vertical layout
 
 Mongolian in its own script is written from top to bottom. Apps can be laid out for that, with any language. This is a beta, so some things may look wrong.

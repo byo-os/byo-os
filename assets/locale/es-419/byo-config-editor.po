@@ -781,19 +781,19 @@ msgstr "El estilo de los grupos de configuración: filas en una tarjeta o un gru
 
 #: apps/config-editor/src/known.rs
 msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
-msgstr ""
+msgstr "Otro idioma en el que también se muestran las etiquetas, como “ja”, o “none”. Si está vacío, lo decide el tema."
 
 #: apps/config-editor/src/known.rs
 msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
-msgstr ""
+msgstr "Qué etiquetas tienen un segundo idioma y su tamaño, como “title=lg group=base menu=none”. Si está vacío, lo decide el tema."
 
 #: apps/config-editor/src/known.rs
 msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
-msgstr ""
+msgstr "Con “frame”, el marco de una ventana muestra su app, estado y tamaño. Si está vacío, lo decide el tema."
 
 #: apps/config-editor/src/known.rs
 msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
-msgstr ""
+msgstr "Palabras en los botones de las ventanas en lugar de símbolos. Si está vacío, lo decide el tema."
 
 #: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."

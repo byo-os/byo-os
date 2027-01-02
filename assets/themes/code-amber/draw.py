@@ -208,7 +208,6 @@ def main():
         window_frame(scale, "window-frame-active", ORANGE, ORANGE, WHITE)
         panel(scale)
         side_item(scale, "side-item", 0.62, None, False)
-        side_item(scale, "side-item-hover", 0.85, (12, 40, 30, 255), False)
         side_item(scale, "side-item-selected", 1.0, (18, 70, 52, 255), True)
         stripes(scale, "alert", ORANGE, BLACK)
         danger(scale, "button-danger", RED, RED)

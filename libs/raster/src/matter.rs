@@ -4,6 +4,7 @@
 //! The grain is a tile that is calculated once, and that the shader gets as a texture. So both look the same, and what is
 //! large costs no more than a picture does.
 
+use std::f32::consts::FRAC_1_SQRT_2;
 use std::ops::Range;
 use std::sync::OnceLock;
 
@@ -442,7 +443,7 @@ impl Matter {
         let mut depth = near.min_element();
         if corner.min_element() > 0.0 {
             depth = match self.outline {
-                Outline::Cut => depth.min((radius - corner.x - corner.y) * 0.7071),
+                Outline::Cut => depth.min((radius - corner.x - corner.y) * FRAC_1_SQRT_2),
                 _ => radius - corner.length(),
             };
         }
@@ -528,7 +529,7 @@ impl Shade for Matter {
         }
         // Where two sides meet, each has its half.
         let lit = (size - p).min_element() - p.min_element();
-        let lit = (lit * 0.7071 + 0.5).clamp(0.0, 1.0);
+        let lit = (lit * FRAC_1_SQRT_2 + 0.5).clamp(0.0, 1.0);
         let mut power = 1.0;
         for (i, (bright, dark)) in self.rings.iter().enumerate() {
             let inside = depth - i as f32 * self.unit + 0.5;

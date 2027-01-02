@@ -3635,12 +3635,12 @@ msgstr "lingua traduzione incompleta alternativa"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
 msgid "Second language"
-msgstr ""
+msgstr "Seconda lingua"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "learn bilingual translation labels"
-msgstr ""
+msgstr "imparare bilingue traduzione etichette"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -5495,32 +5495,32 @@ msgstr "{language} (beta)"
 
 #: apps/preferences/src/system.rs
 msgid "Based on theme"
-msgstr ""
+msgstr "In base al tema"
 
 #: apps/preferences/src/system.rs
 #: apps/preferences/src/undo.rs
 msgid "Second Language"
-msgstr ""
+msgstr "Seconda lingua"
 
 #: apps/preferences/src/system.rs
 msgid "Window titles"
-msgstr ""
+msgstr "Titoli delle finestre"
 
 #: apps/preferences/src/system.rs
 msgid "Group titles"
-msgstr ""
+msgstr "Titoli dei gruppi"
 
 #: apps/preferences/src/system.rs
 msgid "Labels of settings"
-msgstr ""
+msgstr "Etichette delle impostazioni"
 
 #: apps/preferences/src/system.rs
 msgid "Large buttons"
-msgstr ""
+msgstr "Pulsanti grandi"
 
 #: apps/preferences/src/system.rs
 msgid "Largest"
-msgstr ""
+msgstr "Massima"
 
 #: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
@@ -5589,7 +5589,7 @@ msgstr "La traduzione non è completa e non è stata controllata da chi legge qu
 
 #: apps/preferences/src/system.rs
 msgid "Shows labels in another language, too, such as one that you are learning"
-msgstr ""
+msgstr "Mostra le etichette anche in un’altra lingua, ad esempio una che stai imparando"
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"

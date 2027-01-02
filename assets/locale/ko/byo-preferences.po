@@ -3628,12 +3628,12 @@ msgstr "언어 번역 미완성 대체"
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
 msgid "Second language"
-msgstr ""
+msgstr "제2언어"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "learn bilingual translation labels"
-msgstr ""
+msgstr "학습 이중 언어 번역 레이블"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/system.rs
@@ -5482,32 +5482,32 @@ msgstr "{language}(베타)"
 
 #: apps/preferences/src/system.rs
 msgid "Based on theme"
-msgstr ""
+msgstr "테마에 따름"
 
 #: apps/preferences/src/system.rs
 #: apps/preferences/src/undo.rs
 msgid "Second Language"
-msgstr ""
+msgstr "제2언어"
 
 #: apps/preferences/src/system.rs
 msgid "Window titles"
-msgstr ""
+msgstr "윈도우 제목"
 
 #: apps/preferences/src/system.rs
 msgid "Group titles"
-msgstr ""
+msgstr "그룹 제목"
 
 #: apps/preferences/src/system.rs
 msgid "Labels of settings"
-msgstr ""
+msgstr "설정 레이블"
 
 #: apps/preferences/src/system.rs
 msgid "Large buttons"
-msgstr ""
+msgstr "큰 버튼"
 
 #: apps/preferences/src/system.rs
 msgid "Largest"
-msgstr ""
+msgstr "가장 크게"
 
 #: apps/preferences/src/system.rs
 msgid "Automatic ({language})"
@@ -5576,7 +5576,7 @@ msgstr "번역이 완전하지 않으며 이 언어를 읽는 사람이 확인�
 
 #: apps/preferences/src/system.rs
 msgid "Shows labels in another language, too, such as one that you are learning"
-msgstr ""
+msgstr "배우고 있는 언어와 같은 다른 언어로도 레이블을 표시합니다"
 
 #: apps/preferences/src/system.rs
 msgid "For languages that are written from top to bottom, such as Mongolian. Some apps aren’t ready for it"

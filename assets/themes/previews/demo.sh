@@ -23,10 +23,10 @@ send "
     +view body class=\"w-full h-full flex-row skin-window-content rounded-b-concentric overflow-clip\" {
       +view side class=\"w-[78px] h-full shrink-0 flex-col skin-sidebar border-r border-line\" {
         +source-list places count=4 selected=1 class=\"w-full flex-1 min-h-0\" {
-          +source-item p0 index=0 label=\"Inbox\"
-          +source-item p1 index=1 label=\"Notes\"
-          +source-item p2 index=2 label=\"Lists\"
-          +source-item p3 index=3 label=\"Files\"
+          +source-item p0 second=none index=0 label=\"Inbox\"
+          +source-item p1 second=none index=1 label=\"Notes\"
+          +source-item p2 second=none index=2 label=\"Lists\"
+          +source-item p3 second=none index=3 label=\"Files\"
         }
       }
       +view main class=\"flex-1 min-w-0 h-full flex-col gap-2 p-2\" {

@@ -9,12 +9,12 @@ msgstr ""
 #: services/windows/src/controls.rs
 msgctxt "window"
 msgid "Terminate"
-msgstr ""
+msgstr "समाप्त करें"
 
 #: services/windows/src/controls.rs
 msgctxt "window"
 msgid "Maximize"
-msgstr ""
+msgstr "मैक्सिमाइज़ करें"
 
 #: services/windows/src/controls.rs
 #: services/windows/src/manager.rs

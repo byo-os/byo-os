@@ -9,12 +9,12 @@ msgstr ""
 #: services/windows/src/controls.rs
 msgctxt "window"
 msgid "Terminate"
-msgstr ""
+msgstr "Завершити"
 
 #: services/windows/src/controls.rs
 msgctxt "window"
 msgid "Maximize"
-msgstr ""
+msgstr "Розгорнути"
 
 #: services/windows/src/controls.rs
 #: services/windows/src/manager.rs

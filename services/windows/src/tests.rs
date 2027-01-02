@@ -2106,6 +2106,25 @@ fn marks_at_the_corners_of_frames() {
 }
 
 #[test]
+fn words_on_buttons_and_labels_on_the_frame() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=200");
+    let look = "titlebars=always window-signs=squares window-frame-width=8 window-frame-bottom=24";
+    let out = t.send(&format!(
+        "+appearance settings:look {look} window-words=stern window-labels=frame"
+    ));
+    has(&out, "content=Terminate");
+    has(&out, "content=Maximize");
+    has(&out, "skin-window-label-active");
+    has(&out, "400 × 3");
+    let out = t.send(&format!(
+        "+appearance settings:look {look} window-words=usual"
+    ));
+    has(&out, "content=Close");
+    assert!(!out.contains("skin-window-label"), "{out}");
+}
+
+#[test]
 fn frames_that_move_windows() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300 x=100 y=200");

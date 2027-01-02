@@ -118,23 +118,36 @@ matter-[steps_x2,#3c54c0_#101848,#080c28,white]              a frame of pixels t
 ```
 
 The first part says what it is, in any order, then come the color, or one for the top and one for the bottom, and then up to 8 lines from the outside in. Each has a color, or
-one for the top and left and one for the bottom and right, as with [edges](#edges).
+one for the top and left and one for the bottom and right, as with [edges](#edges). With three or more, they are a ramp from the left to the right, such as a rainbow:
+`matter-[cut,black,#c43c30_#e0a030_#38a058]`. All parts with more than two share the first ramp.
 
 | | |
 |---|---|
 | `clay` `tablet` `parchment` `leather` `stone` `metal` `wood` | the grain. A `tablet` is clay that someone has written on, with wedges between ruled lines. They only look like writing. Without any, it is smooth |
-| `cut` `steps` `rough` | what corners are like, which are as large as `rounded-…` says: cut off, steps of pixels, or crooked all around. Otherwise they are round |
+| `cut` `steps` `rough` `slab` | what corners are like, which are as large as `rounded-…` says: cut off, steps of pixels, or crooked all around. A `slab` is as if someone had broken it out of a tablet: its sides go in and out by several pixels, with notches, and so does its shadow. Otherwise they are round |
 | `3px`, `-3px` | how far it is raised, or pressed in |
 | `80%` | how much one sees of the grain. Use less than half of it below text |
 | `x2` | how wide lines and steps are |
+| `lit-130%` | how bright the lines are. More than 100% is brighter than white can be, as with a lamp, which one sees with [bloom](#bloom) and in HDR |
 
 - `matter-none` takes it away, and a state such as `button-pressed` replaces all of it.
 - Views next to each other have different parts of the grain.
 - Something raised only gets darker at its own edge. Give it a `shadow-…` for the one below it.
 - With few colors, and on [e-ink](SOFTWARE.md#e-ink), only colors, lines and corners are left.
-- `window-frame` can’t have one, as it is hollow.
+- `window-frame` can have one, which is behind the window then. What is in the window covers it.
 
 The same is drawn with and without a GPU: `libs/raster/src/matter.rs` and `render/matter.wgsl` have to stay the same. Tiles with grains are calculated when something needs them first.
+
+## Bloom
+
+`bloom-[8px_15%]` has light spread from what is bright in a view: 15% of each color is replaced by the same picture with a blur of 8 pixels. So nothing gets brighter
+altogether, as in a lens, and thin lines lose some of their light. Give those `lit-130%` or so. `bloom-none` takes it away. The view is drawn on its own for that, as with other
+[effects of layers](LAYERS.md), so it is for a few large ones, such as windows and groups, and not for each button.
+
+## Crooked text
+
+`text-tilt` in the palette is up to how many degrees text is turned, from 0 to 5. Each `text` gets an angle of its own, around the middle of its letters, and long ones less, as
+their ends would be too far from where they belong.
 
 ## Ink
 

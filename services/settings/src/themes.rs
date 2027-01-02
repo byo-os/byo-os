@@ -2170,11 +2170,11 @@ mod tests {
     #[test]
     fn skins_with_images() {
         let mut theme = Theme::read(
-            "[skins]\nbutton = \"bg-control\"\nwindow-frame = \"border-4\"\n\
-             [images]\nbutton = 4\nwindow-frame = 4\nmenu = 4\nbutton-hover = \"x\"\n",
+            "[skins]\nbutton = \"bg-control\"\nwindow-frame = \"border-4\"\noverview-ring = \"ring-2\"\n\
+             [images]\nbutton = 4\nwindow-frame = 4\noverview-ring = 4\nmenu = 4\nbutton-hover = \"x\"\n",
         );
         let lines: Vec<usize> = theme.mistakes.iter().map(|(line, _)| *line).collect();
-        assert_eq!(lines, [6, 7, 8], "{:?}", theme.mistakes);
+        assert_eq!(lines, [8, 9, 10], "{:?}", theme.mistakes);
         // Without files, the classes count.
         theme.find_images(Path::new("/nowhere"));
         assert_eq!(theme.objects("", false)[0].1.len(), 2);
@@ -2669,6 +2669,27 @@ mod tests {
                     assert_eq!(wrong, None, "{id}: {skin}");
                 }
             }
+        }
+    }
+
+    #[test]
+    fn second_languages_and_drawn_pictures() {
+        let read = |lines: &str| Theme::read(&format!("[appearance]\n{lines}\n"));
+        let all = "second-language = \"ja\"\nsecond-language-for = \"title=lg large-button=sm menu=none\"\n\
+                   window-words = \"stern\"\nwindow-labels = \"frame\"\nwindow-frame-width = 40\n\
+                   desktop-look = \"own\"\ndesktop-picture = \"drawn:ziggurat\"";
+        let theme = read(all);
+        assert!(theme.mistakes.is_empty(), "{:?}", theme.mistakes);
+        assert_eq!(theme.drawn.as_deref(), Some("drawn:ziggurat"));
+        assert!(theme.structure.contains(&val("second-language", "ja")));
+        for wrong in [
+            "second-language-for = \"title=huge\"",
+            "second-language-for = \"knob=lg\"",
+            "window-words = \"loud\"",
+            "window-frame-width = 41",
+            "desktop-picture = \"/home/ana/a.png\"",
+        ] {
+            assert_eq!(read(wrong).mistakes.len(), 1, "{wrong}");
         }
     }
 

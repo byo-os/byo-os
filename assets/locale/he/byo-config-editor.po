@@ -785,19 +785,19 @@ msgstr "הסגנון של קבוצות הגדרות: שורות על כרטיס,
 
 #: apps/config-editor/src/known.rs
 msgid "Another language that labels are shown in, too, such as “ja”, or “none”. If empty, the theme decides."
-msgstr ""
+msgstr "שפה נוספת שבה מוצגות גם התוויות, כגון ״ja״, או ״none״. אם ריק, ערכת הנושא מחליטה."
 
 #: apps/config-editor/src/known.rs
 msgid "Which labels have a second language, and how large it is, such as “title=lg group=base menu=none”. If empty, the theme decides."
-msgstr ""
+msgstr "לאילו תוויות יש שפה שנייה ומה גודלה, כגון ״title=lg group=base menu=none״. אם ריק, ערכת הנושא מחליטה."
 
 #: apps/config-editor/src/known.rs
 msgid "With “frame”, the frame of a window shows its app, state, and size. If empty, the theme decides."
-msgstr ""
+msgstr "עם ״frame״, מסגרת החלון מציגה את היישום, המצב והגודל שלו. אם ריק, ערכת הנושא מחליטה."
 
 #: apps/config-editor/src/known.rs
 msgid "Words on the buttons of windows instead of symbols. If empty, the theme decides."
-msgstr ""
+msgstr "מילים על כפתורי החלונות במקום סמלים. אם ריק, ערכת הנושא מחליטה."
 
 #: apps/config-editor/src/known.rs
 msgid "The style of tabs in windows and dialogs. If empty, the theme decides."

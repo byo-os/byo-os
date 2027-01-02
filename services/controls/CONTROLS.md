@@ -69,6 +69,12 @@ A `slider` with up to 20 steps has a line for each of them if the theme has any,
 `mark` is a value that has a line on the `slider`, such as the one that is recommended. What is dragged close to it stays there, and arrow keys stop at
 it, also if it isn't one of the steps.
 
+### Labels in two languages
+
+Labels can have a [second language](../localization/LOCALIZATION.md#labels-in-two-languages). The app does nothing for that. If it has a reason to, such as for the name of a
+person, it can say so for one control: `second=none`, or `second=lg` for another size (`xs`, `sm`, `base`, `lg` or `xl`). Large buttons, and labels of rows, have the other
+language below the first one. Everywhere else, it is after that. What comes second is never read aloud, and has the skin `second-label`.
+
 ## Keys
 
 Tab goes to text fields and lists, and also to buttons and all controls here if someone has turned on “Keyboard navigation”
