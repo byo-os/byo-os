@@ -559,11 +559,12 @@ impl Mail {
 fn row(name: &str, label: &str, inside: impl FnOnce(&str, &mut Page)) -> Part {
     let field = format!("setup-{name}");
     Part::new("view", format!("setup-row-{name}"), |id, page| {
-        let class = "w-full shrink-0 flex-row items-center gap-3";
+        let class = "w-full shrink-0 flex-row items-center gap-3 phone:flex-col phone:items-stretch phone:gap-1";
         page.view(id, class, |page| {
-            let class = "text-sm text-fg-muted w-24 shrink-0 text-end truncate";
+            let class = "text-sm text-fg-muted w-24 shrink-0 text-end truncate phone:w-full phone:text-start";
             page.text(&format!("{id}-label"), label, class);
-            inside(&field, page);
+            let class = "flex-1 min-w-0 flex-row items-center gap-3 phone:flex-none phone:w-full";
+            page.view(&format!("{id}-fields"), class, |page| inside(&field, page));
         });
     })
 }
