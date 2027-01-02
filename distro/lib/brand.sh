@@ -70,10 +70,17 @@ sed -e "s|@NAME@|$NAME|g" -e "s|@ID@|$ID|g" -e "s|@COLOR@|$color|g" "$here/commo
 grub=$root/usr/share/grub/themes/$ID
 mkdir -p "$grub"
 "$magick" "$work/logo.png" -resize 300x "PNG32:$grub/logo.png"
-font=$here/../assets/fonts/Inter.ttf
-for size in 16 20; do
-  grub-mkfont --name "BYO $size" --size "$size" --range 0x20-0x7e,0xa0-0x24f,0x2013-0x2026 --output "$grub/byo-$size.pf2" "$font" \
-    2>"$work/log" || { cat "$work/log" >&2; exit 1; }
-done
-"$magick" -size 4x4 "xc:#ffffff30" "PNG32:$grub/select_c.png"
+# GRUB calls them “BYO Regular 16” and so on. If a name in the theme is wrong, it takes any other font without a word, and if that is so large that
+# fewer than 40 letters fit in a row, it hangs once it has shown the menu. What is written outside the menu should have space for 80, and the
+# smallest picture is 640 wide.
+letters=0x20-0x7e,0xa0-0x24f,0x2013-0x2026
+font() {
+  grub-mkfont --name "$1" --size "$2" --range "$4" --output "$grub/$3.pf2" "$here/../assets/fonts/$5" 2>"$work/log" || { cat "$work/log" >&2; exit 1; }
+  grep -aq "$1 Regular $2" "$grub/$3.pf2" && grep -q "\"$1 Regular $2\"" "$grub/theme.txt" ||
+    { echo "“$1 Regular $2” isn’t the name of a font in theme.txt and in $3.pf2" >&2; exit 1; }
+}
 sed "s|@COLOR@|$COLOR|g" "$here/common/grub/theme.txt" >"$grub/theme.txt"
+font "BYO" 16 byo-16 "$letters" Inter.ttf
+font "BYO" 20 byo-20 "$letters" Inter.ttf
+font "BYO Mono" 13 byo-mono-13 "$letters,0x2190-0x2193,0x2500-0x257f" FiraMono-Regular.ttf
+"$magick" -size 4x4 "xc:#ffffff30" "PNG32:$grub/select_c.png"

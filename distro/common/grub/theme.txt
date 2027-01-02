@@ -1,7 +1,12 @@
 # The menu of the boot loader
 title-text: ""
 desktop-color: "@COLOR@"
-terminal-font: "BYO 16"
+terminal-font: "BYO Mono Regular 13"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
 
 + image {
   file = "logo.png"
@@ -14,9 +19,9 @@ terminal-font: "BYO 16"
   top = 50%
   width = 560
   height = 34%
-  item_font = "BYO 20"
+  item_font = "BYO Regular 20"
   item_color = "#b0b0b0"
-  selected_item_font = "BYO 20"
+  selected_item_font = "BYO Regular 20"
   selected_item_color = "#ffffff"
   selected_item_pixmap_style = "select_*.png"
   item_height = 38
@@ -30,7 +35,7 @@ terminal-font: "BYO 16"
   width = 100%
   top = 90%
   align = "center"
-  font = "BYO 16"
+  font = "BYO Regular 16"
   color = "#808080"
   text = "Starts in %d seconds"
 }
