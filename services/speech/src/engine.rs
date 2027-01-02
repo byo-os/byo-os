@@ -7,13 +7,13 @@ use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
+use crate::language::{self, main_part};
+use crate::wav::{self, Sound};
 use byo_kit::component::items::Item;
 use byo_kit::component::list::{Entry, all_folders, find, own_folder, place};
 use byo_kit::component::program;
 use byo_kit::programs;
 use byo_kit::tr;
-use byo_speech::language::{self, main_part};
-use byo_speech::wav::{self, Sound};
 
 /// Words per minute at the normal rate, as these engines have it
 const SAY_RATE: f64 = 175.0;
