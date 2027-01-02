@@ -1,7 +1,7 @@
 //! Voice Control: what someone says is a command, the name of something on the screen, a command of an app, or text for the
 //! field that has the focus. Also the numbers, names and grid that it needs for everything else.
 
-use byo_access::commands::{Found, Grid, Phrase, choose, find, number};
+use byo_access::commands::{Found, Grid, Phrase, choose, find, number, words};
 use byo_access::rotor::Element;
 use byo_kit::bar;
 use byo_kit::objects::{is, text};
@@ -404,12 +404,10 @@ impl Voice {
             Do::Key(key) => hub.key(key),
             Do::Shortcut(key) => hub.shortcut(key),
             Do::Type => write(hub, rest),
-            Do::Press => {
-                let key = rest.replace(' ', "");
-                if key.chars().count() == 1 {
-                    hub.key(&key);
-                }
-            }
+            Do::Press => match keys(rest) {
+                Some(keys) => hub.key(&keys),
+                None => self.say(&tr!("“{text}” wasn’t found.", text = rest)),
+            },
             Do::Dictate(is_on) => self.only_commands = !is_on,
             Do::Sleep(is_asleep) => {
                 self.is_asleep = is_asleep;
@@ -443,6 +441,59 @@ impl Voice {
             }
         }
     }
+}
+
+/// Keys as people say them, such as “control shift F5”
+fn keys(said: &str) -> Option<String> {
+    let all = words(said).join(" ");
+    let all = [
+        ("page up", "pageup"),
+        ("page down", "pagedown"),
+        ("caps lock", "capslock"),
+    ]
+    .iter()
+    .fold(all, |all, (from, to)| all.replace(from, to));
+    let mut modifiers = Vec::new();
+    let mut key = None;
+    for word in all.split(' ') {
+        let name = match word {
+            "control" | "ctrl" | "strg" => "Ctrl",
+            "option" | "alt" => "Alt",
+            "shift" => "Shift",
+            "command" | "cmd" | "super" | "windows" | "meta" => "Meta",
+            "arrow" | "key" => continue,
+            _ if key.is_some() => return None,
+            "escape" | "esc" => "Escape",
+            "return" | "enter" => "Enter",
+            "delete" | "backspace" => "Backspace",
+            "tab" => "Tab",
+            "space" => "Space",
+            "up" => "ArrowUp",
+            "down" => "ArrowDown",
+            "left" => "ArrowLeft",
+            "right" => "ArrowRight",
+            "home" => "Home",
+            "end" => "End",
+            "pageup" => "PageUp",
+            "pagedown" => "PageDown",
+            other => {
+                let function = other.strip_prefix('f').and_then(|n| n.parse::<u8>().ok());
+                key = Some(match (function, number(other)) {
+                    (Some(n @ 1..=24), _) => format!("F{n}"),
+                    (_, Some(n @ 0..=9)) => n.to_string(),
+                    _ if other.chars().count() == 1 => other.to_owned(),
+                    _ => return None,
+                });
+                continue;
+            }
+        };
+        match name {
+            "Ctrl" | "Alt" | "Shift" | "Meta" => modifiers.push(name.to_owned()),
+            name => key = Some(name.to_owned()),
+        }
+    }
+    modifiers.push(key?);
+    Some(modifiers.join("+"))
 }
 
 fn look(hub: &mut Hub) {
@@ -552,5 +603,20 @@ mod tests {
         voice.heard(&mut hub, "go to sleep", false);
         voice.heard(&mut hub, "open notes", false);
         assert!(!take().contains("?launch"));
+    }
+
+    #[test]
+    fn names_of_keys() {
+        for (said, wanted) in [
+            ("F5.", Some("F5")),
+            ("control shift T", Some("Ctrl+Shift+t")),
+            ("Page Down", Some("PageDown")),
+            ("down arrow", Some("ArrowDown")),
+            ("seven", Some("7")),
+            ("something else", None),
+            ("control", None),
+        ] {
+            assert_eq!(keys(said).as_deref(), wanted, "{said}");
+        }
     }
 }

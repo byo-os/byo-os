@@ -324,8 +324,28 @@ fn sign_name(c: char, level: Punctuation) -> Option<&'static str> {
         '|' => "bar",
         '~' => "tilde",
         '^' => "caret",
+        '÷' => "divided by",
+        '×' => "times",
+        '−' => "minus",
+        '±' => "plus or minus",
+        '√' => "square root",
+        'π' => "pi",
+        '≈' => "about",
+        '≠' => "not equal to",
+        '≤' => "at most",
+        '≥' => "at least",
+        '∞' => "infinity",
+        '°' => "degrees",
+        '⌘' => "Command",
+        '⌥' => "Option",
+        '⌃' => "Control",
+        '⇧' => "Shift",
+        '⌫' => "Delete",
+        '↩' => "Return",
         '→' => "right arrow",
         '←' => "left arrow",
+        '↑' => "up arrow",
+        '↓' => "down arrow",
         '•' => "bullet",
         _ => "",
     };
@@ -387,6 +407,13 @@ pub fn readable(
     name: &dyn Fn(&str) -> Option<String>,
     sign: &dyn Fn(&'static str) -> String,
 ) -> String {
+    // There is nothing else to say, such as for the point of a calculator.
+    let mut all = text.trim().chars();
+    if let (Some(c), None) = (all.next(), all.next())
+        && let Some(name) = character(c)
+    {
+        return sign(name);
+    }
     let text = match options.clean {
         true => normalize(text),
         false => text.to_owned(),
@@ -674,6 +701,8 @@ mod tests {
             readable("(a)", &all, &|_| None, &str::to_owned),
             "left paren a right paren"
         );
+        assert_eq!(read("."), "dot");
+        assert_eq!(read("7 ÷ 2"), "7 divided by 2");
         assert_eq!(character('\n'), Some("new line"));
         assert_eq!(phonetic('B'), Some("Bravo"));
     }

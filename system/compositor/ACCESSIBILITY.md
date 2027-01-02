@@ -41,7 +41,8 @@ separated by spaces.
 For `smart-invert`, the compositor looks for up to 32 pictures that one sees, from the front to the back, each time something is drawn. What is in front of one
 stays as the picture is.
 
-A `screenshot` has the colors that programs have drawn, without any filter.
+A `screenshot`, a `screen-copy` and the picture of a `virtual-screen` have the colors that programs have drawn, without any filter or zoom. Whoever looks at such a
+picture elsewhere has their own.
 
 ## Keys
 
@@ -67,7 +68,8 @@ Only for real keyboards, as what other programs type is meant as it is.
 
 `modifier` lists keys that belong to the owner while they are held, together with what is pressed then: `CapsLock`, `Insert` and `Ctrl+Alt`.
 Caps Lock twice turns capitals on or off, and Insert twice is Insert. `keys` are taken without any modifier. The owner hears of other keys only with
-`listen`, without `taken`, and gets only `secret` for letters in password fields.
+`listen`, without `taken`, and gets only `secret` for letters in password fields. Keys of every `keyboard` count, such as that of a remote desktop or the one on the
+screen, apart from those of the owner.
 
 ## Fingers
 

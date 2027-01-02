@@ -134,7 +134,7 @@ impl Say {
             let plain = emoji.trim_end_matches('\u{fe0f}');
             names.get(emoji).or_else(|| names.get(plain)).cloned()
         };
-        speech::readable(text, &options, &name, &|sign| sign.to_owned())
+        speech::readable(text, &options, &name, &|sign| sign_name(sign).to_owned())
     }
 
     /// What someone hears about a thing
@@ -161,11 +161,77 @@ impl Say {
         if let Some(name) = self.names.get(c.encode_utf8(&mut [0; 4]) as &str) {
             return name.clone();
         }
-        let name = speech::character(c).map(str::to_owned);
+        let name = speech::character(c).map(|name| sign_name(name).to_owned());
         name.unwrap_or_else(|| match c.is_uppercase() {
             true => trc!("letter", "capital {letter}", letter = c.to_string()).to_string(),
             false => c.to_string(),
         })
+    }
+}
+
+/// What a sign is called in the language of the person
+fn sign_name(name: &'static str) -> &'static str {
+    match name {
+        "at" => trc!("sign", "at"),
+        "number" => trc!("sign", "number"),
+        "percent" => trc!("sign", "percent"),
+        "and" => trc!("sign", "and"),
+        "plus" => trc!("sign", "plus"),
+        "equals" => trc!("sign", "equals"),
+        "star" => trc!("sign", "star"),
+        "slash" => trc!("sign", "slash"),
+        "backslash" => trc!("sign", "backslash"),
+        "less than" => trc!("sign", "less than"),
+        "greater than" => trc!("sign", "greater than"),
+        "underscore" => trc!("sign", "underscore"),
+        "bar" => trc!("sign", "bar"),
+        "tilde" => trc!("sign", "tilde"),
+        "caret" => trc!("sign", "caret"),
+        "divided by" => trc!("sign", "divided by"),
+        "times" => trc!("sign", "times"),
+        "minus" => trc!("sign", "minus"),
+        "plus or minus" => trc!("sign", "plus or minus"),
+        "square root" => trc!("sign", "square root"),
+        "pi" => trc!("sign", "pi"),
+        "about" => trc!("sign", "about"),
+        "not equal to" => trc!("sign", "not equal to"),
+        "at most" => trc!("sign", "at most"),
+        "at least" => trc!("sign", "at least"),
+        "infinity" => trc!("sign", "infinity"),
+        "degrees" => trc!("sign", "degrees"),
+        "Command" => trc!("sign", "Command"),
+        "Option" => trc!("sign", "Option"),
+        "Control" => trc!("sign", "Control"),
+        "Shift" => trc!("sign", "Shift"),
+        "Delete" => trc!("sign", "Delete"),
+        "Return" => trc!("sign", "Return"),
+        "right arrow" => trc!("sign", "right arrow"),
+        "left arrow" => trc!("sign", "left arrow"),
+        "up arrow" => trc!("sign", "up arrow"),
+        "down arrow" => trc!("sign", "down arrow"),
+        "bullet" => trc!("sign", "bullet"),
+        "dot" => trc!("sign", "dot"),
+        "comma" => trc!("sign", "comma"),
+        "semicolon" => trc!("sign", "semicolon"),
+        "colon" => trc!("sign", "colon"),
+        "exclamation mark" => trc!("sign", "exclamation mark"),
+        "question mark" => trc!("sign", "question mark"),
+        "left paren" => trc!("sign", "left paren"),
+        "right paren" => trc!("sign", "right paren"),
+        "left bracket" => trc!("sign", "left bracket"),
+        "right bracket" => trc!("sign", "right bracket"),
+        "left brace" => trc!("sign", "left brace"),
+        "right brace" => trc!("sign", "right brace"),
+        "quote" => trc!("sign", "quote"),
+        "apostrophe" => trc!("sign", "apostrophe"),
+        "dash" => trc!("sign", "dash"),
+        "long dash" => trc!("sign", "long dash"),
+        "backtick" => trc!("sign", "backtick"),
+        "ellipsis" => trc!("sign", "ellipsis"),
+        "space" => trc!("sign", "space"),
+        "new line" => trc!("sign", "new line"),
+        "tab" => trc!("sign", "tab"),
+        name => name,
     }
 }
 

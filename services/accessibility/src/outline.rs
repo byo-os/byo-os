@@ -79,6 +79,17 @@ pub fn role_of(object: &Object) -> Option<Role> {
     }
 }
 
+/// The same, without what only hears of clicks for something else: all of a window does, for example. If there are other things in
+/// it, it has to look like something that can be pressed.
+fn role_in(tree: &ObjectTree, object: &Object) -> Option<Role> {
+    let role = role_of(object)?;
+    let is_guessed = role == Role::Button && Role::named(text(object, "role")) != Some(role);
+    match is_guessed && text(object, "cursor") != "pointer" && has_things(tree, object) {
+        true => (!text(object, "aria-label").is_empty()).then_some(Role::Group),
+        false => Some(role),
+    }
+}
+
 fn children<'a>(tree: &'a ObjectTree, object: &Object) -> Vec<&'a Object> {
     let all = object.children.iter().filter_map(|id| tree.get(id));
     let mut all: Vec<&Object> = all.collect();
@@ -151,7 +162,7 @@ fn beside(tree: &ObjectTree, object: &Object) -> String {
             if child.id == at.id {
                 break;
             }
-            if role_of(child).is_none() && !has_things(tree, child) {
+            if role_in(tree, child).is_none() && !has_things(tree, child) {
                 words(tree, child, 80, &mut name);
             }
         }
@@ -165,7 +176,7 @@ fn beside(tree: &ObjectTree, object: &Object) -> String {
 
 /// One thing, without what is in it
 pub fn element(tree: &ObjectTree, object: &Object, depth: usize) -> Option<Element> {
-    let Some(role) = role_of(object) else {
+    let Some(role) = role_in(tree, object) else {
         if object.kind.as_type() != Some("text") {
             return None;
         }
@@ -229,9 +240,11 @@ impl Walk<'_> {
                 return;
             }
             self.websites.push(object.id.clone());
-            let page = self.pages.get(&object.id).into_iter().flatten();
-            self.out.extend(page.cloned().map(|mut e| {
-                e.depth += depth;
+            let page = self.pages.get(&object.id).map_or(&[][..], Vec::as_slice);
+            // What is at the top there isn't in whatever comes before it, such as the buttons of the window.
+            let top = page.iter().map(|e| e.depth).min().unwrap_or(0);
+            self.out.extend(page.iter().cloned().map(|mut e| {
+                e.depth = e.depth - top + depth;
                 e
             }));
             return;
@@ -445,8 +458,8 @@ mod tests {
                 "2 Button Details",
                 "1 Item Office",
                 "0 Password Password",
-                "1 Heading News",
-                "2 Link More",
+                "0 Heading News",
+                "1 Link More",
             ]
         );
         assert_eq!(websites, ["a:web"]);

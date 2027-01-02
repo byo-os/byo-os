@@ -37,6 +37,8 @@ pub struct Pressed<'a> {
     pub modifiers: Modifiers,
     /// It is typed into something that nobody may see.
     pub is_secret: bool,
+    /// It is from a keyboard of this computer, whose system has a Caps Lock of its own.
+    pub is_own: bool,
 }
 
 /// What is held for a grab
@@ -159,7 +161,7 @@ impl Held {
             let is_twice = self.last_alone.take().is_some_and(|at| now - at < TWICE);
             if key.code == "CapsLock" {
                 // Twice turns it on or off for everyone, as the system has done by the second press or the first one.
-                if !is_twice {
+                if !is_twice && key.is_own {
                     self.is_turned = !self.is_turned;
                 }
             } else if is_twice {
@@ -291,6 +293,7 @@ mod tests {
             repeat: false,
             modifiers,
             is_secret: false,
+            is_own: true,
         }
     }
 

@@ -348,7 +348,10 @@ impl Reader {
                 text = format!("{text}\n{}", say.readable(hub, &e.name));
             }
         }
-        let first = self.describe(hub, say);
+        let first = match self.now() {
+            Some(e) if e.role == Role::Text && e.name == text => String::new(),
+            _ => self.describe(hub, say),
+        };
         say.now(hub, &join(&text, &first));
         self.show(hub);
         self.follow_current(hub, say);
@@ -756,7 +759,7 @@ impl Reader {
         };
         let mut parts = vec![self.describe(hub, say)];
         let text = e.text();
-        if (1..=24).contains(&text.chars().count()) {
+        if (2..=24).contains(&text.chars().count()) {
             let spelled = text.chars().map(|c| match phonetic(c) {
                 Some(word) => word.to_owned(),
                 None => say.character(c),

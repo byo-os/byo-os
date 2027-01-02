@@ -313,10 +313,12 @@ pub fn enter(all: &[Element], at: usize) -> Option<usize> {
     all.get(at + 1).filter(|e| e.depth > depth).map(|_| at + 1)
 }
 
-/// The one that it is in
+/// The one that it is in. Nothing is in a button.
 pub fn leave(all: &[Element], at: usize) -> Option<usize> {
     let depth = all.get(at)?.depth;
-    (0..at).rev().find(|i| all[*i].depth < depth)
+    (0..at)
+        .rev()
+        .find(|i| all[*i].depth < depth && all[*i].role != Role::Button)
 }
 
 /// All that is in it, without itself

@@ -29,7 +29,7 @@ use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers
 use super::lock::PointerLock;
 use super::shortcut::{self, ShortcutProps, Which};
 use super::toward::{self, Around, Candidate, Step, Way};
-use crate::access::grabs::{Held, KeyGrabProps, Pressed, key_grabs};
+use crate::access::grabs::{Held, Pressed, key_grabs};
 use crate::access::keys::{Keyboard, Passed};
 use crate::access::pointers::MouseKeys;
 use crate::events::drag::Drags;
@@ -1710,7 +1710,6 @@ impl Run<'_> {
     fn window_keys(&mut self, mut inputs: Vec<KeyboardInput>, is_lost: bool) {
         let now = Instant::now();
         self.seats.access.update(self.world);
-        let grabs = key_grabs(self.world);
         for input in &mut inputs {
             self.seats.grabbed.correct(input);
         }
@@ -1721,7 +1720,7 @@ impl Run<'_> {
         }
         let mouse = self.world.get_resource::<MouseKeys>();
         for key in self.seats.access.pass(inputs, mouse, now) {
-            self.window_key(key, is_lost, &grabs);
+            self.window_key(key, is_lost);
         }
         if std::mem::take(&mut self.seats.access.has_let_go)
             && let Some(seat) = self.seat_of_device(&self.seats.own(KEYBOARD))
@@ -1741,7 +1740,7 @@ impl Run<'_> {
         }
     }
 
-    fn window_key(&mut self, passed: Passed, is_lost: bool, grabs: &[(String, KeyGrabProps)]) {
+    fn window_key(&mut self, passed: Passed, is_lost: bool) {
         let is_sticking = passed.is_sticking;
         let input = passed.input.clone();
         let drags = self.world.get_resource::<Drags>();
@@ -1778,25 +1777,32 @@ impl Run<'_> {
             is_sticking,
             ..KeyInput::default()
         };
-        if !grabs.is_empty() || !self.seats.grabbed.is_empty() {
-            let seat = self.seat_of_device(&key.keyboard);
-            let target = seat.and_then(|seat| self.seats.focus_of(&seat).map(str::to_owned));
-            let is_secret = target.is_some_and(|target| self.is_secret(&target));
-            let pressed = Pressed {
-                key: &key.key,
-                code: &key.code,
-                text: key.text.as_deref().filter(|_| inserts_text(&key)),
-                down: key.down,
-                repeat: key.repeat,
-                modifiers: key.modifiers,
-                is_secret,
-            };
-            let engine = self.world.get_resource::<EngineHandle>();
-            if self.seats.grabbed.take(grabs, &pressed, engine) {
-                return;
-            }
-        }
         self.queue_key(key);
+    }
+
+    /// Whether a `key-grab` takes it, whatever keyboard it is from. What its owner types itself isn't for it.
+    fn is_grabbed(&mut self, seat: &str, key: &KeyInput) -> bool {
+        let is_own = key.keyboard == self.seats.own(KEYBOARD);
+        let owner = |id: &str| id.split_once(':').map(|(owner, _)| owner.to_owned());
+        let by = owner(&key.keyboard);
+        let mut grabs = key_grabs(self.world);
+        grabs.retain(|(id, _)| is_own || owner(id) != by);
+        if grabs.is_empty() && self.seats.grabbed.is_empty() {
+            return false;
+        }
+        let target = self.seats.focus_of(seat).map(str::to_owned);
+        let pressed = Pressed {
+            key: &key.key,
+            code: &key.code,
+            text: key.text.as_deref().filter(|_| inserts_text(key)),
+            down: key.down,
+            repeat: key.repeat,
+            modifiers: key.modifiers,
+            is_secret: target.is_some_and(|target| self.is_secret(&target)),
+            is_own,
+        };
+        let engine = self.world.get_resource::<EngineHandle>();
+        self.seats.grabbed.take(&grabs, &pressed, engine)
     }
 
     fn queue_key(&mut self, mut key: KeyInput) {
@@ -1808,6 +1814,9 @@ impl Run<'_> {
         key.is_remote = member.is_some_and(|m| m.remote);
         key.is_directional = member.is_some_and(|m| m.directional);
         if key.is_remote && key.down && self.world.contains_resource::<Locked>() {
+            return;
+        }
+        if self.is_grabbed(&seat, &key) {
             return;
         }
         self.used.push(seat.clone());

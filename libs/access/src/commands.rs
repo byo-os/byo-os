@@ -6,21 +6,38 @@ const ENOUGH: f64 = 0.72;
 /// Others that are so close to the best one could be meant, too.
 const CLOSE: f64 = 0.06;
 
-/// Small letters, and only words
+/// Small letters, and only words. Where nobody writes spaces between them, each character is one.
 pub fn words(text: &str) -> Vec<String> {
-    let mut all = Vec::new();
-    let mut now = String::new();
-    for c in text.chars().flat_map(char::to_lowercase) {
+    placed(text).into_iter().map(|(word, _)| word).collect()
+}
+
+/// The same, with where each of them begins
+fn placed(text: &str) -> Vec<(String, usize)> {
+    let mut all: Vec<(String, usize)> = Vec::new();
+    let mut is_within = false;
+    for (at, c) in text.char_indices() {
         if c.is_alphanumeric() || is_mark(c) {
-            now.push(c);
-        } else if !matches!(c, '\'' | '’') && !now.is_empty() {
-            all.push(std::mem::take(&mut now));
+            if !is_within || is_alone(c) {
+                all.push((String::new(), at));
+            }
+            if let Some((word, _)) = all.last_mut() {
+                word.extend(c.to_lowercase());
+            }
+            is_within = true;
+        } else if !matches!(c, '\'' | '’') {
+            is_within = false;
         }
     }
-    if !now.is_empty() {
-        all.push(now);
-    }
     all
+}
+
+/// Chinese, Japanese, Thai, Lao, Burmese and Khmer. Their vowels and tones belong to the character before.
+fn is_alone(c: char) -> bool {
+    let is_dependent = matches!(c, '\u{e31}' | '\u{e34}'..='\u{e3a}' | '\u{e47}'..='\u{e4e}'
+        | '\u{eb1}' | '\u{eb4}'..='\u{ebc}' | '\u{ec8}'..='\u{ece}' | '\u{102b}'..='\u{103e}' | '\u{17b4}'..='\u{17d3}');
+    !is_dependent
+        && matches!(c, '\u{3041}'..='\u{30ff}' | '\u{3400}'..='\u{9fff}' | '\u{20000}'..='\u{3ffff}' | '\u{e01}'..='\u{eff}'
+            | '\u{1000}'..='\u{109f}' | '\u{1780}'..='\u{17ff}')
 }
 
 /// Vowels of Hindi, Thai and so on
@@ -47,16 +64,17 @@ impl<T> Phrase<T> {
         }
     }
 
-    /// What `{}` stands for, if that is what was said
-    fn matches(&self, said: &[String]) -> Option<(usize, String)> {
+    /// Which of the words `{}` stands for, if that is what was said
+    fn matches(&self, said: &[String]) -> Option<(usize, std::ops::Range<usize>)> {
         let of = |(before, after): &(Vec<String>, Option<Vec<String>>)| {
             let Some(after) = after else {
-                return (said == before.as_slice()).then(|| (before.len(), String::new()));
+                return (said == before.as_slice()).then(|| (before.len(), 0..0));
             };
             let rest = said
                 .strip_prefix(before.as_slice())?
                 .strip_suffix(after.as_slice())?;
-            (!rest.is_empty()).then(|| (before.len() + after.len(), rest.join(" ")))
+            let rest = before.len()..before.len() + rest.len();
+            (!rest.is_empty()).then(|| (before.len() + after.len(), rest))
         };
         self.forms
             .iter()
@@ -65,49 +83,64 @@ impl<T> Phrase<T> {
     }
 }
 
-/// The command that was said, and what it is about. The one with the most words of its own counts.
+/// The command that was said, and what it is about, as it was written: signs and large letters matter for typing. The one
+/// with the most words of its own counts.
 pub fn find<'a, T>(all: &'a [Phrase<T>], said: &str) -> Option<(&'a T, String)> {
-    let said = words(said);
-    let found = all.iter().filter_map(|p| p.matches(&said).map(|m| (p, m)));
+    let (words, places): (Vec<String>, Vec<usize>) = placed(said).into_iter().unzip();
+    let found = all.iter().filter_map(|p| p.matches(&words).map(|m| (p, m)));
     let best = found.max_by_key(|(_, (known, rest))| (*known, rest.is_empty()))?;
-    Some((&best.0.command, best.1.1))
+    let (phrase, (_, rest)) = best;
+    let text = match places.get(rest.start) {
+        Some(from) if !rest.is_empty() => {
+            let to = places.get(rest.end).copied().unwrap_or(said.len());
+            said[*from..to].trim()
+        }
+        _ => "",
+    };
+    Some((&phrase.command, text.to_owned()))
 }
 
-/// What was said as it was written, without the first words. For typing, where signs and large letters matter.
-pub fn after(said: &str, count: usize) -> &str {
-    let mut rest = said.trim_start();
-    for _ in 0..count {
-        rest = rest
-            .find(char::is_whitespace)
-            .map_or("", |i| rest[i..].trim_start());
+/// Words to compare: small numbers are digits, as people say “seven” to what is called “7”, and a sign is its name.
+fn comparable(text: &str) -> Vec<String> {
+    let mut all = text.trim().chars();
+    let sign = match (all.next(), all.next()) {
+        (Some(c), None) if !c.is_alphanumeric() => crate::speech::character(c),
+        _ => None,
+    };
+    let mut all = words(sign.unwrap_or(text));
+    for word in &mut all {
+        if let Some(n) = SMALL.iter().position(|s| s == word) {
+            *word = n.to_string();
+        }
     }
-    rest
+    all
 }
+
+const SMALL: [&str; 20] = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+];
 
 /// A number, as digits or as an English word. Other languages mostly get digits from what understands speech.
 pub fn number(text: &str) -> Option<usize> {
-    const SMALL: [&str; 20] = [
-        "zero",
-        "one",
-        "two",
-        "three",
-        "four",
-        "five",
-        "six",
-        "seven",
-        "eight",
-        "nine",
-        "ten",
-        "eleven",
-        "twelve",
-        "thirteen",
-        "fourteen",
-        "fifteen",
-        "sixteen",
-        "seventeen",
-        "eighteen",
-        "nineteen",
-    ];
     const TENS: [&str; 8] = [
         "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
     ];
@@ -161,7 +194,7 @@ fn similar(a: &str, b: &str) -> f64 {
 /// How well a name fits what was said, from 0 to 1. Some of its words are enough, if they are the first ones, or the others
 /// are few.
 pub fn score(name: &str, said: &str) -> f64 {
-    let (name, said) = (words(name), words(said));
+    let (name, said) = (comparable(name), comparable(said));
     if name.is_empty() || said.is_empty() {
         return 0.0;
     }
@@ -295,15 +328,38 @@ mod tests {
             Phrase::new(Do::Scroll, "scroll down"),
         ];
         let said = |text| find(&all, text);
-        assert_eq!(said("Click Save."), Some((&Do::Click, "save".into())));
+        assert_eq!(said("Click Save."), Some((&Do::Click, "Save.".into())));
         assert_eq!(
             said("Right-click the Trash"),
-            Some((&Do::Right, "the trash".into()))
+            Some((&Do::Right, "the Trash".into()))
         );
         assert_eq!(said("Show grid!"), Some((&Do::Grid, String::new())));
         assert_eq!(said("show the grid"), None);
         assert_eq!(said("click"), None);
-        assert_eq!(after("Type Hello, World!", 1), "Hello, World!");
+        let all = [
+            Phrase::new(Do::Click, "点击{}|{}をクリック|คลิก{}"),
+            Phrase::new(Do::Grid, "グリッドを表示"),
+        ];
+        let said = |text| find(&all, text);
+        assert_eq!(said("点击保存"), Some((&Do::Click, "保存".into())));
+        assert_eq!(said("保存をクリック"), Some((&Do::Click, "保存".into())));
+        assert_eq!(said("คลิกบันทึก"), Some((&Do::Click, "บันทึก".into())));
+        assert_eq!(said("グリッドを表示。"), Some((&Do::Grid, String::new())));
+        assert_eq!(choose(["保存", "删除"], "保存"), Found::One(0));
+    }
+
+    #[test]
+    fn keys_of_a_calculator() {
+        let keys = ["7", "8", "÷", "+", "⌫", "AC"];
+        for (said, at) in [
+            ("seven", 0),
+            ("8", 1),
+            ("divided by", 2),
+            ("plus", 3),
+            ("delete", 4),
+        ] {
+            assert_eq!(choose(keys, said), Found::One(at), "{said}");
+        }
     }
 
     #[test]

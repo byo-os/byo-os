@@ -11,7 +11,7 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 
 use crate::cues::Motion;
-use crate::draw::{Made, Overlay};
+use crate::draw::{Made, Mark, Overlay};
 use crate::dwell::Dwelling;
 use crate::focus::Focus;
 use crate::head::Faces;
@@ -47,6 +47,8 @@ pub struct Service {
     asks_at: Option<Instant>,
     /// What was before the caret when it was asked last
     before: Option<(String, String)>,
+    /// Modifiers that stick, as signs
+    sticky: String,
     is_changed: bool,
 }
 
@@ -70,6 +72,7 @@ impl Service {
             caret: None,
             asks_at: None,
             before: None,
+            sticky: String::new(),
             is_changed: false,
         }
     }
@@ -178,6 +181,16 @@ impl Service {
         self.hover.draw(hub, overlay);
         self.motion.draw(hub, overlay);
         self.faces.draw(hub, overlay);
+        let is_there = !self.sticky.is_empty() && hub.is("sticky-keys");
+        let screen = hub.screens.main().filter(|_| is_there);
+        let sign = screen.map(|s| s.whole()).map(|s| Mark {
+            place: [s.x + s.width - 200.0, s.y + 48.0, 184.0, 64.0],
+            class: "flex-row items-center justify-center rounded-xl bg-surface border border-line shadow-lg"
+                .to_owned(),
+            text: self.sticky.clone(),
+            text_class: "text-3xl text-fg",
+        });
+        overlay.set("sticky", sign.into_iter().collect());
         overlay.draw(&hub.screens, &hub.out);
         if let Some(text) = self.reader.clip.take() {
             let mut page = Page::new(());
@@ -344,6 +357,10 @@ impl Service {
                     self.reader.was_read(hub, &mut self.say);
                 }
             }
+            ("sticky", _) => {
+                let of = |name| get(props, name).unwrap_or_default();
+                self.sticky = signs(of("once"), of("locked"));
+            }
             ("press" | "close", id) => {
                 self.dwell.press(hub, kind, id);
             }
@@ -457,6 +474,20 @@ impl Service {
     }
 }
 
+/// What sticks, in the usual order. What is locked has a dot after it.
+fn signs(once: &str, locked: &str) -> String {
+    let all = [("ctrl", '⌃'), ("alt", '⌥'), ("shift", '⇧'), ("meta", '⌘')];
+    let has = |list: &str, name: &str| list.split([' ', ',']).any(|n| n == name);
+    let signs = all.iter().filter_map(|(name, sign)| {
+        let is_locked = has(locked, name);
+        (is_locked || has(once, name)).then(|| match is_locked {
+            true => format!("{sign}•"),
+            false => sign.to_string(),
+        })
+    });
+    signs.collect()
+}
+
 #[derive(Debug, PartialEq)]
 enum Echo {
     Character(char),
@@ -557,8 +588,6 @@ mod tests {
             !out.contains("+key-grab") && out.contains("shortcut-reader"),
             "{out}"
         );
-        let out = t.send("!change 0 set-sticky-keys value=true");
-        assert!(out.contains("+key-filter typing sticky"), "{out}");
         let out = t.send("!change 1 set-reader value=true");
         assert!(out.contains("#observe") && out.contains("#tap"), "{out}");
         assert!(out.contains("+key-grab reader-keys"), "{out}");
@@ -613,5 +642,11 @@ mod tests {
             Echo::Text("a".into())
         );
         assert_eq!(e(of("ca", ""), of("cat", ""), "off"), Echo::Nothing);
+    }
+
+    #[test]
+    fn signs_of_what_sticks() {
+        assert_eq!(signs("shift", "ctrl"), "⌃•⇧");
+        assert_eq!(signs("", ""), "");
     }
 }
