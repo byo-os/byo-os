@@ -45,6 +45,10 @@ msgstr "Đang thiết lập tài khoản của bạn"
 msgid "Making the disk start up"
 msgstr "Đang làm cho đĩa khởi động được"
 
+#: apps/installer/src/engine.rs
+msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
+msgstr "Hệ thống được tải về từ “{server}”, nhưng máy chủ này không phản hồi. Hãy kết nối internet rồi thử lại. Chưa có gì thay đổi trên đĩa."
+
 #: apps/installer/src/plan.rs
 msgid "Enter an account name"
 msgstr "Nhập tên tài khoản"
