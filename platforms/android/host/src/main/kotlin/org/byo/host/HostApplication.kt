@@ -169,6 +169,6 @@ internal class Host(private val context: Context) {
     private companion object {
         /** What works here of platforms/WIDGETS.md. All others are drawn by us. */
         const val TYPES = "window button checkbox switch radio-group segmented tabs select slider stepper " +
-            "progress-bar text-frame toolbar toolbar-title button-group bubble source-item tab-bar menu alert"
+            "progress-bar spinner hyperlink text-frame toolbar toolbar-title button-group bubble source-item tab-bar menu alert"
     }
 }
