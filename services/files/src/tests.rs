@@ -1026,6 +1026,24 @@ fn no_scrolling_on_the_desktop() {
 }
 
 #[test]
+fn a_controller_gets_away_from_the_desktop() {
+    let (mut t, _) = desktop("deskpad", "");
+    // One sees where one is as soon as it has the focus.
+    let out = t.send("!focus 0 files:v1-p1 directional seat=c:s");
+    assert!(out.contains("!select 0 app:f"), "{out}");
+    assert!(out.contains("focus-mark"), "{out}");
+    let mut press = |seq, key| {
+        let out = t.send(&format!(
+            "!keydown {seq} files:v1-p1 key={key} directional seat=c:s"
+        ));
+        out.contains("handled=true")
+    };
+    assert!(press(0, "ArrowDown") || press(1, "ArrowRight"));
+    let rights = (2..40).take_while(|n| press(*n, "ArrowRight")).count();
+    assert!(rights < 38);
+}
+
+#[test]
 fn keys_on_the_desktop() {
     let (mut t, _) = desktop("deskkeys", "");
     let out = t.send("!keydown 0 files:v1-p1 key=ArrowRight seat=c:s");

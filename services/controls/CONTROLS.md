@@ -84,6 +84,10 @@ unless the control is in something `focusable`, such as the body of a window.
 | `radio-group`, `segmented`, `tabs`, the bar of a [`tab-view`](TABS.md) | arrows |
 | `slider`, `stepper`, `dial` | arrows, ten steps with Page Up and Down, the ends with Home and End |
 
+With a [controller](../controllers/CONTROLLERS.md#without-a-game), arrows go past a slider or stepper until someone presses Enter on it (`focus-enter`), and leave the others at their ends.
+
+A slider follows the pointer at once, also if the app is slow to answer `!input` and `!change` or doesn't. 0.6 seconds after the last of them, the `value` of the app counts again.
+
 Each is a single stop. So is a `button-group` or a [`toolbar`](TOOLBARS.md): left and right go to the other controls in it. What
 is `disabled` is left out. Apps get the same events as with a pointer. A window with a default button handles Enter itself, in a
 `keydown` of its body, which hears of it before the button that has the focus is pressed.

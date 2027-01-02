@@ -1052,6 +1052,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "ऑन-स्क्रीन कंट्रोलर कहाँ होता है। “auto” होने पर वहाँ, जहाँ गेम चाहता है।"
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "फ़्लोटिंग कंट्रोलर कहाँ है, जैसे “120 400”।"
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "ऑन-स्क्रीन कंट्रोलर कितना बड़ा है, 0.6 से 1.6।"
 
@@ -1076,12 +1080,20 @@ msgid "Use controllers outside of games."
 msgstr "गेम के बाहर भी कंट्रोलर इस्तेमाल करें।"
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "गेम के बाहर बाईं स्टिक क्या करती है: यह पॉइंटर को ले जाती है, या डी-पैड की तरह फ़ोकस को। “auto” पॉइंटर है, फ़ोन को छोड़कर।"
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "कंट्रोलर कितना वाइब्रेट करते हैं, 0 से 1।"
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "दाईं स्टिक कितनी तेज़ी से स्क्रोल करती है।"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "बाईं स्टिक पॉइंटर को कितनी तेज़ी से ले जाती है।"
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

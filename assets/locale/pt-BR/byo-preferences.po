@@ -312,6 +312,7 @@ msgstr[0] "{count} disponível"
 msgstr[1] "{count} disponíveis"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "Analógico esquerdo"
 
@@ -419,8 +420,8 @@ msgid "Use"
 msgstr "Uso"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "Mova-se entre os elementos com o direcional ou o analógico esquerdo e role com o analógico direito"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "Mova-se entre os elementos com o direcional e role com o analógico direito"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -435,6 +436,18 @@ msgstr "Confirmar com o botão que normalmente volta"
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "Trocar confirmar e voltar"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "Mover Ponteiro"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "Igual ao Direcional"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "Velocidade do ponteiro"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -503,6 +516,12 @@ msgstr "Dividido"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "Sobre o Jogo"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Flutuante"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3330,6 +3349,11 @@ msgid "controller buttons a b cross circle"
 msgstr "controle botões a b x xis cruz círculo bola"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "controle mouse ponteiro cursor foco"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "Vibração do controle"
 
@@ -3367,8 +3391,8 @@ msgstr "Posição do controle na tela"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "encaixado dividido sobreposto"
+msgid "docked split overlay floating"
+msgstr "encaixado dividido sobreposto flutuante"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4465,11 +4489,6 @@ msgstr "Mão Esquerda"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Mão Direita"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "Flutuante"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5935,6 +5954,14 @@ msgid "Scrolling Speed"
 msgstr "Velocidade da Rolagem"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "Analógico Esquerdo"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "Velocidade do Ponteiro"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "Controles de Jogo em Outros Apps"
 
@@ -6498,6 +6525,13 @@ msgstr "O texto só é enviado quando você escolhe uma ferramenta de escrita"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Pode receber textos"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "Mova-se entre os elementos com o direcional ou o analógico esquerdo e role com o analógico direito"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "encaixado dividido sobreposto"
 
 #~ msgid "Power"
 #~ msgstr "Energia"

@@ -32,6 +32,7 @@ use crate::render::layer::LayerRender;
 use crate::render::mirror::Mirror;
 use crate::render::skip::{Last, NeedsFrame, wake_after};
 use crate::screens::{self, MainCamera, Shows};
+use crate::style::theme;
 use crate::wake::Waker;
 
 /// The time between two frames, as no display says when it is ready for the next one
@@ -62,6 +63,8 @@ struct Canvas {
     covers: Vec<Rect>,
     /// What was drawn just now, in pixels of this
     damage: Region,
+    /// The part of that which was only moved, and how far
+    moved: Option<(Region, IVec2)>,
 }
 
 /// Where the first pixel begins, how many become one, and the size of the result
@@ -147,6 +150,12 @@ impl Painter {
     #[cfg(test)]
     pub fn picture(&self, main: Entity) -> Option<&Pixmap> {
         self.canvases.get(&main)?.pixels.as_ref()
+    }
+
+    /// The same with the colors of the screen, if it has few
+    #[cfg(test)]
+    pub fn shown(&self) -> Option<&Pixmap> {
+        self.paper.as_ref().map(|(_, shown)| shown)
     }
 }
 
@@ -447,7 +456,9 @@ impl Painter {
         let mut clear = camera.clear;
         if let Some((paper, _)) = &self.paper {
             let color = byo_raster::decode(clear);
-            for (color, count) in paper.tidy(&mut items, color) {
+            let surface = theme::current().color("surface").unwrap_or(Color::BLACK);
+            let surface = surface.to_linear().to_vec4();
+            for (color, count) in paper.tidy(&mut items, color, surface) {
                 *self.solid.entry(color).or_default() += count;
             }
             if color.w >= 1.0 {
@@ -476,6 +487,7 @@ impl Painter {
         };
         let mut damage = Region::default();
         let mut moved = Region::default();
+        let mut shift = None;
         if is_new {
             damage.add(all);
         } else {
@@ -483,6 +495,7 @@ impl Painter {
             if let Some((region, by)) = &change.shift {
                 pixels.shift(region, *by);
                 moved = region.clone();
+                shift = change.shift.clone();
             }
             moved.add_all(&flip(&change.flips, &mut pixels));
             damage = change.damage;
@@ -502,10 +515,13 @@ impl Painter {
             started.elapsed(),
             items.len()
         );
+        if let Some((to, _)) = &mut shift {
+            to.remove_all(&drawn);
+        }
         drawn.add_all(&moved.cut(&all));
         canvas.covers = covers(&items);
         (canvas.items, canvas.clear, canvas.size) = (items, clear, size);
-        (canvas.damage, canvas.image) = (drawn, image);
+        (canvas.damage, canvas.moved, canvas.image) = (drawn, shift, image);
         let Some((id, reduction)) = image else {
             canvas.pixels = Some(pixels);
             return;
@@ -718,6 +734,7 @@ impl Painter {
         if let Some((paper, shown)) = &mut self.paper {
             if shown.size() != pixels.size() {
                 *shown = Pixmap::new(pixels.size());
+                canvas.moved = None;
                 canvas.damage = Region::default();
                 canvas.damage.add(pixels.rect());
             }
@@ -733,13 +750,23 @@ impl Painter {
             };
             canvas.items = items;
             canvas.damage.add_all(&other);
+            let mut moved = canvas.moved.take();
             if std::mem::take(&mut self.is_other) {
                 canvas.damage.add(shown.rect());
+                moved = None;
             }
             let Some(pixels) = &canvas.pixels else {
                 return;
             };
             let mut changed = Region::default();
+            if let Some((to, by)) = moved {
+                // Its dots are there already, and only have to be moved, too.
+                let to = self.areas.moved(&to, by);
+                shown.shift(&to, by);
+                canvas.damage.remove_all(&to);
+                trace!("{} pixels moved with their dots", to.area());
+                changed = to;
+            }
             for part in canvas.damage.rects() {
                 changed.add(paper.show(pixels, shown, *part, self.areas.all()));
             }

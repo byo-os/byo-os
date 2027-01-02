@@ -314,6 +314,7 @@ msgstr[1] "Доступно {count}"
 msgstr[2] "Доступно {count}"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "Лівий стик"
 
@@ -421,8 +422,8 @@ msgid "Use"
 msgstr "Використання"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "Перехід між елементами хрестовиною або лівим стиком, прокручування правим стиком"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "Перехід між елементами хрестовиною, прокручування правим стиком"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -437,6 +438,18 @@ msgstr "Підтверджувати кнопкою, яка зазвичай п�
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "Поміняти місцями підтвердження та повернення"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "Переміщення вказівника"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "Як хрестовина"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "Швидкість вказівника"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -505,6 +518,12 @@ msgstr "Розділена"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "Поверх гри"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "На рухомій панелі"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3337,6 +3356,11 @@ msgid "controller buttons a b cross circle"
 msgstr "контролер геймпад кнопки a b хрестик коло"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "контролер геймпад миша вказівник курсор фокус"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "Вібрація контролера"
 
@@ -3374,8 +3398,8 @@ msgstr "Розташування екранного контролера"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "закріплений внизу розділений поверх"
+msgid "docked split overlay floating"
+msgstr "закріплений внизу розділений поверх рухома"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4477,11 +4501,6 @@ msgstr "Ліва рука"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "Права рука"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "На рухомій панелі"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5948,6 +5967,14 @@ msgid "Scrolling Speed"
 msgstr "Швидкість прокручування"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "Лівий стик"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "Швидкість вказівника"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "Контролери в інших програмах"
 
@@ -6511,6 +6538,13 @@ msgstr "Текст надсилається лише тоді, коли ви в�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Дозволено отримувати текст"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "Перехід між елементами хрестовиною або лівим стиком, прокручування правим стиком"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "закріплений внизу розділений поверх"
 
 #~ msgid "Power"
 #~ msgstr "Живлення"

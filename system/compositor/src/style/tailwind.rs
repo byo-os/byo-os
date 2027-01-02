@@ -213,6 +213,7 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
             "flat" => theme.drawn.is_flat,
             "eink" => theme.drawn.is_eink,
             "few-colors" => theme.is_hard,
+            "no-grays" => !theme.has_gray,
             "gray" => theme.drawn.is_gray,
             "mono" => theme.drawn.is_mono,
             _ => match around.applies(variant) {

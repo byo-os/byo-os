@@ -121,12 +121,19 @@ pub fn go<T: Clone>(
                 Way::Right => Rect::from_corners(min, Vec2::new(min.x, max.y)),
             };
         }
+        // What covers the screen, such as the desktop, has bars and so on in front of it. Those are toward the edges of it.
+        let middle = Rect::from_center_size(start.center(), Vec2::ZERO);
         let start = way.turned(start);
         let best = all
             .iter()
             .filter(|c| c.outside == level)
-            .filter(|c| level <= around.len() || !is_off(way, start, way.turned(c.at)))
-            .filter_map(|c| Some((far(start, way.turned(c.at))?, c)))
+            .filter_map(|c| {
+                let to = way.turned(c.at);
+                let is_on_it = level > around.len() && start.contains(to.center());
+                let start = if is_on_it { way.turned(middle) } else { start };
+                let is_there = level <= around.len() || !is_off(way, start, to);
+                is_there.then(|| Some((far(start, to)?, c))).flatten()
+            })
             .min_by(|a, b| a.0.total_cmp(&b.0));
         let Some(view) = view else {
             match best {
@@ -235,6 +242,22 @@ mod tests {
         assert_eq!(next(Way::Right, &places), Some(Step::Focus(2)));
         assert_eq!(next(Way::Right, &places[..2]), None);
         assert_eq!(next(Way::Up, &places), Some(Step::Focus(1)));
+    }
+
+    #[test]
+    fn out_of_what_fills_the_screen() {
+        // The desktop, a bar at the top with two things in it, and a dock
+        let mut places = all(&[
+            at(0.0, 0.0, 1000.0, 600.0),
+            at(10.0, 0.0, 30.0, 25.0),
+            at(900.0, 0.0, 50.0, 25.0),
+            at(450.0, 540.0, 50.0, 50.0),
+        ]);
+        places[1..].iter_mut().for_each(|p| p.outside = 1);
+        let next = |way| go(way, places[0].at, &places, &[]);
+        assert_eq!(next(Way::Down), Some(Step::Focus(3)));
+        assert_eq!(next(Way::Up), Some(Step::Focus(2)));
+        assert_eq!(next(Way::Left), Some(Step::Focus(1)));
     }
 
     #[test]

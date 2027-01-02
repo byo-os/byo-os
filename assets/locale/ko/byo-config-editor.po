@@ -1048,6 +1048,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "화면 컨트롤러의 위치입니다. ‘auto’이면 게임에서 원하는 위치에 표시됩니다."
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "떠 있는 컨트롤러의 위치입니다(예: “120 400”)."
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "화면 컨트롤러의 크기이며 0.6~1.6입니다."
 
@@ -1072,12 +1076,20 @@ msgid "Use controllers outside of games."
 msgstr "게임 밖에서도 컨트롤러를 사용합니다."
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "게임 밖에서 왼쪽 스틱이 하는 일입니다. 포인터를 움직이거나 방향 패드처럼 초점을 옮깁니다. “auto”는 전화기를 제외하고 포인터입니다."
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "컨트롤러의 진동 세기이며 0~1입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "오른쪽 스틱으로 스크롤하는 속도입니다."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "왼쪽 스틱이 포인터를 움직이는 속도입니다."
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

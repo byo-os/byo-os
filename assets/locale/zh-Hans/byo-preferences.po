@@ -310,6 +310,7 @@ msgid_plural "{count} available"
 msgstr[0] "{count} 个可用"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "左摇杆"
 
@@ -417,8 +418,8 @@ msgid "Use"
 msgstr "使用"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "使用方向键或左摇杆在控件之间移动，使用右摇杆滚动"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "使用方向键在控件之间移动，使用右摇杆滚动"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -433,6 +434,18 @@ msgstr "使用通常用于返回的按钮进行确认"
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "互换确认和返回"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "移动指针"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "与方向键相同"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "指针速度"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -501,6 +514,12 @@ msgstr "分离"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "叠加在游戏上"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "浮动"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3323,6 +3342,11 @@ msgid "controller buttons a b cross circle"
 msgstr "控制器 手柄 按钮 按键 a b 叉 圈 确认 返回"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "控制器 手柄 鼠标 指针 光标 焦点"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "控制器振动"
 
@@ -3360,8 +3384,8 @@ msgstr "屏幕控制器位置"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "停靠 固定 分开 拆分 叠加 覆盖"
+msgid "docked split overlay floating"
+msgstr "停靠 固定 分开 拆分 叠加 覆盖 浮动"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4453,11 +4477,6 @@ msgstr "左手"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "右手"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "浮动"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5922,6 +5941,14 @@ msgid "Scrolling Speed"
 msgstr "滚动速度"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "左摇杆"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "指针速度"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "其他应用中的控制器"
 
@@ -6485,6 +6512,13 @@ msgstr "仅在你选择写作工具时才会发送文本"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "已允许接收文本"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "使用方向键或左摇杆在控件之间移动，使用右摇杆滚动"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "停靠 固定 分开 拆分 叠加 覆盖"
 
 #~ msgid "Power"
 #~ msgstr "电源"

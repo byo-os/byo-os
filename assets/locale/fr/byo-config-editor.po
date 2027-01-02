@@ -1052,6 +1052,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "L’emplacement de la manette à l’écran. « auto » : celui que demande le jeu."
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "Position de la manette flottante, par exemple « 120 400 »."
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "La taille de la manette à l’écran, de 0.6 à 1.6."
 
@@ -1076,12 +1080,20 @@ msgid "Use controllers outside of games."
 msgstr "Utiliser les manettes en dehors des jeux."
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "Ce que fait le joystick gauche en dehors des jeux : il déplace le pointeur, ou le focus comme la croix directionnelle. « auto » correspond au pointeur, sauf sur les téléphones."
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "L’intensité des vibrations des manettes, de 0 à 1."
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "La vitesse de défilement du joystick droit."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "Vitesse à laquelle le joystick gauche déplace le pointeur."
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

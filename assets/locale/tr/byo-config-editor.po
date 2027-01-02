@@ -1052,6 +1052,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "Ekran kumandasının nerede olacağı. “auto”, oyunun istediği yerdir."
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "Kayan kumandanın yeri, örneğin “120 400”."
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "Ekran kumandasının ne kadar büyük olacağı, 0.6 - 1.6."
 
@@ -1076,12 +1080,20 @@ msgid "Use controllers outside of games."
 msgstr "Kumandaları oyunların dışında da kullan."
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "Oyunların dışında sol çubuğun ne yaptığı: imleci veya yön tuşları gibi odağı hareket ettirir. Telefonlar dışında “auto” imleçtir."
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "Kumandaların ne kadar titreşeceği, 0 - 1."
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "Sağ çubuğun ne kadar hızlı kaydıracağı."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "Sol çubuğun imleci ne kadar hızlı hareket ettirdiği."
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

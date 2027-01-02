@@ -1048,6 +1048,10 @@ msgid "Where the on-screen controller is. “auto” is what the game wants."
 msgstr "画面コントローラーの位置。「auto」ではゲームの指定に従います。"
 
 #: apps/config-editor/src/known.rs
+msgid "Where the floating controller is, such as “120 400”."
+msgstr "フローティングコントローラーの位置です（例：“120 400”）。"
+
+#: apps/config-editor/src/known.rs
 msgid "How large the on-screen controller is, from 0.6 to 1.6."
 msgstr "画面コントローラーのサイズ。0.6〜1.6。"
 
@@ -1072,12 +1076,20 @@ msgid "Use controllers outside of games."
 msgstr "ゲーム以外でもコントローラーを使用します。"
 
 #: apps/config-editor/src/known.rs
+msgid "What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones."
+msgstr "ゲーム以外での左スティックの動作です。ポインタを動かすか、方向パッドのようにフォーカスを移動します。“auto”ではポインタになります（電話を除く）。"
+
+#: apps/config-editor/src/known.rs
 msgid "How much controllers vibrate, from 0 to 1."
 msgstr "コントローラーの振動の強さ。0〜1。"
 
 #: apps/config-editor/src/known.rs
 msgid "How fast the right stick scrolls."
 msgstr "右スティックでスクロールする速度。"
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the left stick moves the pointer."
+msgstr "左スティックでポインタを動かす速さです。"
 
 #: apps/config-editor/src/known.rs
 msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."

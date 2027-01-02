@@ -188,7 +188,7 @@ impl<W: Write> Panel<W> {
             em.upsert("menu-bar", "menu-bar", &[])?;
             // Others can have its items, too.
             em.raw(system::menu().as_bytes())?;
-            let keys = [Prop::val("keys", "Meta+F10 Ctrl+F2")];
+            let keys = [Prop::val("keys", "Meta+F10 Ctrl+F2 GamepadNorth")];
             em.upsert("shortcut", "menu-key", &keys)?;
             let keys = "Meta+Alt+Escape Ctrl+Alt+Escape";
             em.upsert("shortcut", "force-key", &[Prop::val("keys", keys)])?;

@@ -117,7 +117,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 463] = [
+static KEYS: [Known; 466] = [
     key("agents", "agent", "''", &[],
         tr_later!("The agent for new sessions. If empty, the one from the last session.")),
     key("agents", "folder", "''", &[],
@@ -406,8 +406,10 @@ static KEYS: [Known; 463] = [
         tr_later!("The format of color values.")),
     key("controllers", "show", "'auto'", &["auto", "always", "never"],
         tr_later!("When the on-screen controller appears. “auto” is in games that need one, if none is connected.")),
-    key("controllers", "place", "'auto'", &["auto", "docked", "split", "overlay"],
+    key("controllers", "place", "'auto'", &["auto", "docked", "split", "overlay", "floating"],
         tr_later!("Where the on-screen controller is. “auto” is what the game wants.")),
+    key("controllers", "moved", "''", &[],
+        tr_later!("Where the floating controller is, such as “120 400”.")),
     key("controllers", "size", "1", &[],
         tr_later!("How large the on-screen controller is, from 0.6 to 1.6.")),
     key("controllers", "opacity", "1", &[],
@@ -420,10 +422,14 @@ static KEYS: [Known; 463] = [
         tr_later!("Swap the buttons that confirm and go back.")),
     key("controllers", "navigate", "true", &[],
         tr_later!("Use controllers outside of games.")),
+    key("controllers", "left-stick", "'auto'", &["auto", "pointer", "focus"],
+        tr_later!("What the left stick does outside of games: it moves the pointer, or the focus like the D-pad. “auto” is the pointer, except on phones.")),
     key("controllers", "rumble", "1", &[],
         tr_later!("How much controllers vibrate, from 0 to 1.")),
     key("controllers", "speed", "1", &[],
         tr_later!("How fast the right stick scrolls.")),
+    key("controllers", "pointer-speed", "1", &[],
+        tr_later!("How fast the left stick moves the pointer.")),
     key("controllers", "others", "'auto'", &["auto", "controller", "keys", "off"],
         tr_later!("What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse.")),
     key("controllers", "changes", "''", &[],

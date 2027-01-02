@@ -587,6 +587,48 @@ fn read_palette(table: Option<&dyn TableLike>, reader: &mut Reader) -> Palette {
     palette
 }
 
+/// Tables in a palette for screens with few colors, and what the names of their colors begin with outside of the file. The first
+/// one is if there is a gray, such as with 16 colors, and the other one if there is none.
+const FEW: [(&str, &str); 2] = [("few-colors", "few-colors-"), ("no-grays", "no-grays-")];
+
+/// The name of a color without what says that it is one of [`FEW`]
+fn without_few(key: &str) -> &str {
+    let found = FEW.iter().find_map(|(_, before)| key.strip_prefix(before));
+    found.unwrap_or(key)
+}
+
+/// Forget what a theme is like with few colors, as its colors are others now.
+fn forget_few(palette: &mut Palette) {
+    palette.retain(|key, _| without_few(key) == key);
+}
+
+/// Add what is different with few colors. If one couldn't read something with that, there is nothing.
+fn read_few(
+    palette: &mut Palette,
+    tables: &[Option<&dyn TableLike>],
+    scheme: usize,
+    reader: &mut Reader,
+) {
+    for (name, before) in FEW {
+        let mut own = Palette::new();
+        let mut span = None;
+        for item in tables.iter().filter_map(|t| t.as_ref()?.get(name)) {
+            span = item.span();
+            own.extend(read_colors(item.as_table_like(), reader));
+        }
+        let mut all = palette.clone();
+        forget_few(&mut all);
+        all.extend(own.clone());
+        let wrong = make_readable(&mut all, scheme);
+        if wrong.is_empty() {
+            palette.extend(own.into_iter().map(|(k, v)| (format!("{before}{k}"), v)));
+        }
+        for what in wrong {
+            reader.mistake(span.clone(), format!("{}, {name}: {what}", SCHEMES[scheme]));
+        }
+    }
+}
+
 /// What is different with an accent color, which can only be other colors
 fn read_colors(table: Option<&dyn TableLike>, reader: &mut Reader) -> Palette {
     let mut palette = Palette::new();
@@ -736,6 +778,7 @@ impl Theme {
             for what in make_readable(&mut palette, i) {
                 reader.mistake(span.clone(), format!("{scheme}: {what}"));
             }
+            read_few(&mut palette, &[table, own], i, reader);
             self.palettes[i] = Some(palette);
         }
     }
@@ -902,7 +945,7 @@ impl Theme {
                 let mut new = both.clone();
                 new.extend(read_colors(of_scheme, reader));
                 if new.contains_key("accent") {
-                    palette.retain(|key, _| !OF_ACCENT.contains(&&**key));
+                    palette.retain(|key, _| !OF_ACCENT.contains(&without_few(key)));
                 }
                 accent.own[i] = new.clone();
                 palette.extend(new);
@@ -1035,7 +1078,11 @@ impl Theme {
     fn colored(&self, own: &Palette) -> Option<(Palette, Faces, usize)> {
         let scheme = self.only_scheme()?;
         let base = self.palettes[scheme].as_ref()?;
-        let (palette, faces) = colors::derive(base, own, scheme);
+        let (mut palette, faces) = colors::derive(base, own, scheme);
+        // It can also be what the theme has anyway.
+        if palette != *base {
+            forget_few(&mut palette);
+        }
         let [text, face] = ["fg", "surface"].map(|name| known(&palette, name, scheme));
         let black = [0, 0, 0, 255];
         let is_dark = contrast(text?, black) > contrast(face?, black);
@@ -1328,11 +1375,15 @@ impl Theme {
 // -- What skins can have -------------------------------------------------------------------------
 
 /// What a class can depend on
-const VARIANTS: [&str; 8] = [
+const VARIANTS: [&str; 12] = [
     "light",
     "dark",
     "multicolor",
     "contrast-more",
+    "few-colors",
+    "no-grays",
+    "mono",
+    "gray",
     "motion-reduce",
     "motion-safe",
     "ltr",
@@ -2116,6 +2167,34 @@ mod tests {
         let has = |name: &str| standard.iter().any(|p| p.key() == name);
         assert!(has("standard") && has("preview") && has("preview-dark"));
         std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn few_colors() {
+        let text = |few: &str| {
+            format!(
+                "[palette.light]\nsurface = \"#c0c0c0\"\nfg = \"#000000\"\nfg-muted = \"#404040\"\nfg-faint = \"#404040\"\n\
+                 [palette.light.few-colors]\n{few}\n\
+                 [palette.light.no-grays]\ntitlebar = \"#000000\"\non-titlebar = \"#ffffff\"\n\
+                 [accents]\nred = {{ accent = \"#800000\" }}\n[colors]\nusual = {{ name = \"Usual\" }}\n\
+                 sand = {{ face = \"#d5ccbb\" }}\n"
+            )
+        };
+        let palette = |theme: &Theme| theme.palettes("")[0].clone().unwrap();
+        let theme = Theme::read(&text("line = \"#808080\"\nhighlight = \"#c0c0c0\""));
+        assert!(theme.mistakes.is_empty(), "{:?}", theme.mistakes);
+        let own = palette(&theme);
+        assert_eq!(own["no-grays-titlebar"], "#000000");
+        assert_eq!(own["few-colors-line"], "#808080");
+        // That one belongs to the usual accent color.
+        assert!(!own.contains_key("few-colors-highlight"));
+        // With other colors, it would be a mix of both.
+        let sand = palette(&theme.with_colors("sand").unwrap());
+        assert!(sand.keys().all(|key| without_few(key) == key));
+        // Nobody could read this.
+        let theme = Theme::read(&text("fg = \"#c0c0c0\""));
+        assert_eq!(theme.mistakes.len(), 1, "{:?}", theme.mistakes);
+        assert!(!palette(&theme).contains_key("few-colors-fg"));
     }
 
     #[test]

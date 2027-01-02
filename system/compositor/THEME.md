@@ -157,6 +157,7 @@ A class can have what it depends on in front of it, or several of these:
 | `gpu:`, `software:` | with and without a [GPU](SOFTWARE.md) |
 | `flat:` | if nothing is blurred or mirrored behind glass |
 | `few-colors:` | if there are so few that edges aren't smooth and most colors are made of dots: less than 256, or less than 8 grays |
+| `no-grays:` | if there are only black, white and maybe inks such as red, but no gray: with black and white, CGA, and most e-ink with colors |
 | `gray:`, `mono:` | if there are only grays, and only two colors |
 | `eink:` | on e-ink, where nothing should move that doesn't have to |
 

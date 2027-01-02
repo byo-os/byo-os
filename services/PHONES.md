@@ -14,7 +14,7 @@ A phone can have a monitor, whose windows work like on any desktop. So this is a
 byo-settings write appearance device phone
 ```
 
-`device` is `auto`, `desktop` or `phone`, for the main screen. With `auto`, it is a phone if the shorter side of that has less than 500 px, and it isn't an old monitor on [KMS](../system/compositor/KMS.md). Each other screen has its own, in the list
+`device` is `auto`, `desktop` or `phone`, for the main screen. With `auto`, it is a phone if the shorter side of that has less than 500 px, and it isn't an old monitor on [KMS](../system/compositor/KMS.md) or a wide one with [larger pixels](../system/compositor/SCALE.md#larger-pixels). Each other screen has its own, in the list
 `screens` of the domain `display` (`dp-2 device=desktop`), or goes by its size in the same way. The window of an app on [another platform](../platforms/PLATFORMS.md) is a `screen`, too, but never a
 phone, however small it is, unless the host sets `BYO_DEVICE=auto`, as on iOS, where all windows are as large as the screen. People choose all of them in Settings > Display. The `screen`
 objects say what comes out of that, and `appearance` what the main one is:

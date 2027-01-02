@@ -50,7 +50,8 @@ That needs memory: 12 bytes for each pixel, or 20 while there is something with 
 pixels themselves are larger, exactly the same size each, and nothing is blurred.
 
 A display with a pixel ratio of 2 shows everything as large as before then, only less finely. One with 1 has less space, as if it
-had a lower resolution. Without a GPU, a large display is much faster that way: four times as fast to draw with 2. It is also how colors and letters of old
+had a lower resolution. With 3 or 4, there can be so little space that the recommended scale goes down in steps of 5%, until a desktop of 1280 × 720 fits, but not below 75%, and not
+to less than everything had without larger pixels. That is `pixel-ratio` then, so `scale` is on top of it as always. Without a GPU, a large display is much faster that way: four times as fast to draw with 2. It is also how colors and letters of old
 screens look right on a display of today, as their dots would be too small to see.
 
 Everyone hears the smaller number of `pixels`, and events are where they should be. The mouse pointer isn't drawn by us in a window, so it keeps its size. Virtual
@@ -73,7 +74,7 @@ Whoever needs the real pixels can observe the `display` object of the compositor
 | Prop | |
 |---|---|
 | `width`, `height` | The pixels of the display |
-| `pixel-ratio` | What the display itself wants |
+| `pixel-ratio` | What the display itself wants, or a bit less with [larger pixels](#larger-pixels) |
 | `scale` | The scale of the display, with the size that was chosen |
 | `drawn-scale` | At which one everything is drawn. It is another one only with `composited` |
 | `limited` | A flag: `composited` was chosen, but there would be too many pixels |

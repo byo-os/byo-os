@@ -86,7 +86,7 @@ In Rust, `byo_kit::controllers` has `put` for these objects, `values` for what c
 
 It comes if a game wants a controller, there is no real one, and the device is a phone or was touched. `docked` is below the game, which gets smaller, as with a
 [`screen-inset`](../../system/compositor/SCREENS.md). `split` is at both sides, and the game in the middle. With `overlay`, the game fills the screen, and the controls are
-on top of it. On a phone that is upright, `split` is the same as `docked`.
+on top of it, with Start and Select at both sides if it is wide enough. `floating` is a small panel that people can move, resize and close, and that covers nothing by itself. On a phone that is upright, `split` is the same as `docked`.
 
 Several fingers can be on it, and slide from one button to the next. A stick follows the finger that touches it. Tapping a stick twice and holding it is pressing it.
 
@@ -118,14 +118,22 @@ It has a [`keyboard` with `directional`](../../system/compositor/INPUT.md#withou
 
 | | |
 |---|---|
-| D-pad, left stick | Go there |
+| D-pad | Go there |
+| Left stick | The pointer, which is slower on what can be clicked and snaps to it. On a phone, or with `left-stick=focus`, it is the same as the D-pad |
 | Right stick | Scroll |
-| South, east | Confirm, and go back. With `swap-confirm`, or on a controller with `kyoto`, it is the other way around |
+| South, east | Confirm, and go back. With `swap-confirm`, or on a controller with `kyoto`, it is the other way around. After moving the pointer, confirming is a click |
 | West | The context menu |
+| North | The menus of the window |
 | Upper triggers | The tab before or after this one |
-| Lower triggers | A page up or down |
-| Start | The menu of the window |
+| Lower triggers | Switch apps. Pressing them again goes on, and the switcher closes by itself after 0.9 seconds, or when someone confirms or goes back |
+| Start | All apps |
 | The button with the logo, Select | All windows, or the Home Screen of a phone |
+
+Sliders, steppers and text fields get the arrows once someone has confirmed on them, and until they confirm again or go back.
+
+In a text field, this opens the [keyboard on the screen](../keyboard/KEYBOARD.md), which says with the flag `steered` of its `keyboard` that it wants all buttons. They then come as keys such as `GamepadWest`:
+the D-pad or the left stick chooses a key, south presses it (and has its accents if held), west deletes, north is a space, Start is Return, the upper triggers move the caret, L2 is Shift, and R2 goes to
+digits and signs.
 
 ## Apps that don't know this
 
@@ -155,10 +163,12 @@ In the domain `controllers`:
 | Key | |
 |---|---|
 | `show` | The one on the screen: `auto`, `always` or `never` |
-| `place`, `size`, `opacity` | `auto` is what the game wants |
+| `place`, `size`, `opacity` | `auto` is what the game wants. `floating` is only for people to choose |
+| `moved` | Where the floating one is: `120 400` |
 | `labels` | `auto`, or a `lettering` |
 | `rest` | How far a stick has to go until it counts, from 0 to 0.5 |
 | `navigate`, `swap-confirm`, `speed` | Without a game |
+| `left-stick`, `pointer-speed` | The same: `auto`, `pointer` or `focus` |
 | `rumble` | How much of it, from 0 to 1 |
 | `others` | For apps that don't know this: `auto`, `controller`, `keys` or `off` |
 | `changes` | What does something else, with a line for each controller |

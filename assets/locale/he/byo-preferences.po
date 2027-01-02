@@ -314,6 +314,7 @@ msgstr[1] "שניים זמינים"
 msgstr[2] "{count} זמינים"
 
 #: apps/preferences/src/controllers.rs
+#: apps/preferences/src/pages.rs
 msgid "Left stick"
 msgstr "סטיק שמאלי"
 
@@ -421,8 +422,8 @@ msgid "Use"
 msgstr "שימוש"
 
 #: apps/preferences/src/controllers.rs
-msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
-msgstr "עברו בין הפקדים בכפתורי הכיוונים או בסטיק השמאלי, וגללו בסטיק הימני"
+msgid "Move between controls with the D-pad, and scroll with the right stick"
+msgstr "עברו בין הפקדים בכפתורי הכיוונים, וגללו בסטיק הימני"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/pages.rs
@@ -437,6 +438,18 @@ msgstr "אישור בכפתור שמשמש בדרך כלל לחזרה"
 #: apps/preferences/src/pages.rs
 msgid "Swap confirm and back"
 msgstr "החלפה בין אישור לחזרה"
+
+#: apps/preferences/src/controllers.rs
+msgid "Move Pointer"
+msgstr "הזזת המצביע"
+
+#: apps/preferences/src/controllers.rs
+msgid "Same as D-Pad"
+msgstr "זהה לכפתורי הכיוונים"
+
+#: apps/preferences/src/controllers.rs
+msgid "Pointer speed"
+msgstr "מהירות המצביע"
 
 #: apps/preferences/src/controllers.rs
 msgid "Scrolling speed"
@@ -505,6 +518,12 @@ msgstr "מפוצלת"
 #: apps/preferences/src/controllers.rs
 msgid "On Top of the Game"
 msgstr "מעל המשחק"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/controllers.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "צפה"
 
 #: apps/preferences/src/controllers.rs
 #: apps/preferences/src/dock.rs
@@ -3337,6 +3356,11 @@ msgid "controller buttons a b cross circle"
 msgstr "בקר שלט כפתורים אישור חזרה איקס עיגול a b cross circle"
 
 #: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "controller mouse pointer cursor focus"
+msgstr "בקר עכבר מצביע סמן מיקוד"
+
+#: apps/preferences/src/pages.rs
 msgid "Controller vibration"
 msgstr "רטט הבקר"
 
@@ -3374,8 +3398,8 @@ msgstr "מיקום הבקר על המסך"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "docked split overlay"
-msgstr "מעוגן מפוצל מעל המשחק docked split overlay"
+msgid "docked split overlay floating"
+msgstr "מעוגן מפוצל מעל המשחק docked split overlay צף"
 
 #: apps/preferences/src/pages.rs
 msgid "Controllers in other apps"
@@ -4477,11 +4501,6 @@ msgstr "יד שמאל"
 #: apps/preferences/src/screen_keys.rs
 msgid "Right Hand"
 msgstr "יד ימין"
-
-#. The on-screen keyboard floats above everything else
-#: apps/preferences/src/screen_keys.rs
-msgid "Floating"
-msgstr "צפה"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -5948,6 +5967,14 @@ msgid "Scrolling Speed"
 msgstr "מהירות הגלילה"
 
 #: apps/preferences/src/undo.rs
+msgid "Left Stick"
+msgstr "סטיק שמאלי"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Speed"
+msgstr "מהירות המצביע"
+
+#: apps/preferences/src/undo.rs
 msgid "Controllers in Other Apps"
 msgstr "בקרים ביישומים אחרים"
 
@@ -6511,6 +6538,13 @@ msgstr "טקסט נשלח רק כשאתם בוחרים בכלי כתיבה"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "מורשה לקבל טקסט"
+
+#~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
+#~ msgstr "עברו בין הפקדים בכפתורי הכיוונים או בסטיק השמאלי, וגללו בסטיק הימני"
+
+#~ msgctxt "search"
+#~ msgid "docked split overlay"
+#~ msgstr "מעוגן מפוצל מעל המשחק docked split overlay"
 
 #~ msgid "Power"
 #~ msgstr "חשמל"

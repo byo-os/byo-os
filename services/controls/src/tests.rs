@@ -96,6 +96,40 @@ fn controlled_slider_reports_what_the_user_wants() {
 }
 
 #[test]
+fn controlled_slider_follows_the_finger() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:s kind=slider value=50");
+    t.send("!pointerdown 0 app_-s-track button=0 x=10 width=100");
+    let out = t.send("!pointermove 0 app_-s-track x=30 width=100");
+    has(&out, "width=30.0%");
+    has(&out, "!input");
+    // An app that is behind doesn't pull it back.
+    has(
+        &t.send("?expand 1 app:s kind=slider value=10"),
+        "width=30.0%",
+    );
+    let out = t.send("!pointerup 0 app_-s-track button=0");
+    has(&out, "width=30.0%");
+    has(&out, "+timer app_-s-settle");
+    // It has followed, so what it says counts again.
+    t.send("?expand 2 app:s kind=slider value=30");
+    has(
+        &t.send("?expand 3 app:s kind=slider value=70"),
+        "width=70.0%",
+    );
+    has_not(&t.send("!fire 0 app_-s-settle"), "width=");
+}
+
+#[test]
+fn slider_goes_back_if_the_app_doesnt_want_it() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:s kind=slider value=50");
+    t.send("!pointerdown 0 app_-s-track button=0 x=10 width=100");
+    t.send("!pointerup 0 app_-s-track button=0");
+    has(&t.send("!fire 0 app_-s-settle"), "width=50.0%");
+}
+
+#[test]
 fn scrollbar_survives_patches_of_its_scroll_view() {
     let mut t = Test::new();
     t.scroll_view("");

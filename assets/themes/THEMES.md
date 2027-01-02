@@ -228,6 +228,28 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 With only one of `[palette.light]` and `[palette.dark]`, there is only that scheme, whatever someone has chosen, and the
 settings say so. If someone wants more contrast, `fg-muted`, `fg-faint` and the colors of lines are ours.
 
+#### Few colors
+
+With black and white or 16 colors, all windows, controls and text are black and white, as most themes would be hard to read there otherwise. A theme that
+fits to such screens can have tables with the colors that are different, at the end of its palette:
+
+```toml
+[palette.light.few-colors]
+titlebar-end = "#000080"
+edge-lighter = "#c0c0c0"
+
+[palette.light.no-grays]
+titlebar = "#000000"
+on-titlebar = "#ffffff"
+```
+
+- `few-colors` is for 16 colors, 4 grays and so on. If it is there, all the other colors of the palette count as well, so use those that there are: `#000000`, `#808080`,
+  `#c0c0c0`, `#ffffff`, `#000080`, `#008080` and so on.
+- `no-grays` is for black and white, CGA, and most e-ink with colors. What it doesn't say is black and white as always.
+
+`[palette.few-colors]` and `[palette.no-grays]` are for both schemes. They can only have colors. With a [combination](#colors) that someone has chosen, they don't count. Skins can have classes such as
+`few-colors:border` and `no-grays:bg-black`. Look at all of them with `--colors=16`, `gray4`, `cga` and `mono`.
+
 ### `[accents]`
 
 Accent colors that people can choose in the settings instead of ours. Each has a name, and the colors of the palette that are
@@ -479,7 +501,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Dock and launcher | `dock` `dock-item` `dock-dot` (below what runs, where one can see the dock) `dock-dot-active` `launcher` `launcher-main` (around the list of apps, for space next to it) `launcher-header` (the name of whoever uses this, with `launcher-look=two-columns`) `launcher-pins` (the column with apps, with that or `list`) `launcher-side` (the column with folders, next to that) `launcher-item` `launcher-item-selected` (kinds of apps in it) |
 | The [keyboard on the screen](../../services/keyboard/KEYBOARD.md) | `keyboard`, with `keyboard-loose` on top of it where it isn't at the edge of the screen, `keyboard-key`, and on top of it `keyboard-key-special` (keys that type nothing, such as Shift), `keyboard-key-primary` (Return, if it does something else than a new line), and one of `keyboard-key-pressed` and `keyboard-key-primary-pressed`. `keyboard-preview` is the letter above a finger, and what one can choose there |
 | [Controllers of games](../../services/controllers/CONTROLLERS.md) on the screen | `controller-button` (buttons, and what is moved of sticks and sliders, always round), `controller-well` (what these lie in), `controller-cross`, and in it its four arms `controller-arm` and `controller-middle`. Ours is one bubble in the shape of a cross. Most themes have a transparent one, and arms that look like buttons. `controller-button-pressed` `controller-arm-pressed`. On top of a game, each also gets `controller-button-over` `controller-well-over` `controller-cross-over` `controller-arm-over` `controller-middle-over`, `controller-button-over-pressed` `controller-arm-over-pressed`, and what is written on them `controller-label-over` |
-| Around what has the focus while someone uses a controller [without a game](../../system/compositor/INPUT.md#without-a-pointer) | `controller-focus`. It is on top of what is in it, and its border is 3 px away from that |
+| Around what has the focus while someone uses a controller [without a game](../../system/compositor/INPUT.md#without-a-pointer) | `controller-focus`, and `controller-focus-entered` if the arrows are for what is in it, such as a slider. It is on top of what is in it, and its border is 3 px away from that |
 | Taskbar | `taskbar` `panel-taskbar` (its end with icons and the clock, with `panel-look=taskbar`) `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-hover` `start-button-pressed` |
 | What people read or write, such as a note or a page of Help, if it fills a part of a window | `document` |
 | Names of files on the desktop, unless the wallpaper is bright, and what is behind each line of them | `desktop-name` `desktop-name-plate` |
