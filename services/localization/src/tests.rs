@@ -125,6 +125,73 @@ fn the_text_can_be_asked_for() {
     has(&t.send("?text 6 a:c"), ".text 6 error");
 }
 
+/// Without a `t`, with one's own catalog
+#[test]
+fn a_message_can_be_asked_for() {
+    let mut t = start();
+    t.with_example();
+    t.language("pt-BR en");
+    let mut ask = |more: &str| t.send(&format!("?text 5 app:main {NOTES} arg-count=3 {more}"));
+    has(&ask(""), ".text 5 text=\"3 notas\" language=pt-BR");
+    has(&ask("language=ja"), "text=3件のメモ language=ja");
+    has(
+        &ask("language=he"),
+        "text=\"3 פתקים\" direction=rtl language=he",
+    );
+    // What someone wants isn't there.
+    has(&ask("language=sw"), "text=\"3 notes\" language=en");
+    has(&ask("language=sw fallback=\"cy ja\""), "language=ja");
+    // After that of the source, nothing else counts.
+    has(
+        &ask("language=en fallback=ja"),
+        "text=\"3 notes\" language=en",
+    );
+    // As with the language of the settings
+    has(&ask("language=auto"), "language=pt-BR");
+    has(&ask("language=\"../../x\""), "language=pt-BR");
+    has(&t.send("?text 6 app:main"), ".text 6 error=no-message");
+    has(
+        &t.send("?text 7 other:main message=Save"),
+        ".text 7 error=unknown",
+    );
+}
+
+#[test]
+fn numbers_are_those_of_the_language() {
+    let mut t = start();
+    t.send("?expand 0 a:m kind=catalog");
+    let ask = "?text 1 a:m message=\"{n, number} km\" arg-n=12345.5";
+    has(&t.send(ask), "text=\"12,345.5 km\" language=en");
+    t.send("?expand 0 a:m kind=catalog language=de text=\"msgid \\\"{n, number} km\\\"\\nmsgstr \\\"{n, number} km\\\"\"");
+    has(
+        &t.send(&format!("{ask} language=de")),
+        "text=\"12.345,5 km\" language=de",
+    );
+}
+
+/// A `t` can also be asked for in another language, or with other arguments.
+#[test]
+fn a_text_in_another_language() {
+    let mut t = start();
+    t.with_example();
+    t.send(&format!("?expand 1 app:left kind=t {NOTES} arg-count=3"));
+    has(&t.send("?text 1 app:left language=pt-BR"), "\"3 notas\"");
+    has(&t.send("?text 2 app:left arg-count=1"), "\"1 note\"");
+    // It is still shown as it was.
+    has(&t.send("?text 3 app:left"), "\"3 notes\"");
+}
+
+/// An empty catalog is enough to ask for words that all programs have in common.
+#[test]
+fn common_words_without_translations() {
+    let mut t = start();
+    t.send("?expand 0 small:main kind=catalog");
+    has(
+        &t.send("?text 1 small:main message=Cancel language=ja"),
+        "text=キャンセル language=ja",
+    );
+}
+
 #[test]
 fn mistakes_show_the_source() {
     let mut t = start();
