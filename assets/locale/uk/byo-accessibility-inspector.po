@@ -1,0 +1,231 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "Копіювати ідентифікатор"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "Копіювати звіт"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "Усе"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "Проблеми"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "Елементи керування"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "Заголовки"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "Зображення"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "Вибрати на екрані"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "Наступна проблема"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "Попередня проблема"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "Інспектор доступності"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "Вікна"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "Показати"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "Інформація"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "Вікно без назви"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "Служба доступності не запущена."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "Неможливо перевірити вікна"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "Відкрийте вікно іншої програми, щоб перевірити його."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "Немає вікон"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "Читач екрана нічого не знаходить у цьому вікні."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "Нічого читати"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "Проблем не знайдено"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "Нічого не знайдено"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "Не все можна знайти автоматично. Перевірте програму також із читачем екрана."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "Вміст вікна"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "Читач екрана каже"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "Текст усередині"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "Текст поруч"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "Вебсайт або програма"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "Джерело назви"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "Роль"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "Значення"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "Стан"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "Задано програмою"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "Ідентифікатор"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "Проблем не знайдено"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count} проблема"
+msgstr[1] "{count} проблеми"
+msgstr[2] "{count} проблем"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "Без імені"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "Чути лише, якого типу цей елемент керування. Додайте в нього текст або «aria-label»."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "Зображення без опису"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "Опишіть в «aria-label», що показано на зображенні. Якщо це лише прикраса, додайте «aria-hidden»."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "Назва — лише символ"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "Читач екрана не має слова для цього символу. Опишіть в «aria-label», що він робить."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "Немає ролі"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "Елемент реагує на клацання або клавіші, тому читач екрана мусить вгадувати, що це. Додайте «role»."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "Невідома роль"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "Читач екрана не знає цієї ролі. Використайте одну з ролей ARIA."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "Немає стану"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "Не чути, чи це ввімкнено. Додайте «aria-checked», навіть якщо вимкнено."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "Немає значення"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "Не чути, яке значення задано. Додайте «aria-valuenow» або «aria-valuetext»."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "Пропущено рівень заголовка"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "Попередній заголовок більш ніж на один рівень вищий, тому здається, що чогось бракує."

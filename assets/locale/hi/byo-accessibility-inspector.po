@@ -1,0 +1,230 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "ID कॉपी करें"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "रिपोर्ट कॉपी करें"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "सब कुछ"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "समस्याएँ"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "कंट्रोल"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "शीर्षक"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "स्क्रीन पर चुनें"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "अगली समस्या"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "पिछली समस्या"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "ऐक्सेसिबिलिटी इंस्पेक्टर"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "विंडो"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "दिखाएँ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "जानकारी"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "बिना शीर्षक वाली विंडो"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "ऐक्सेसिबिलिटी सेवा नहीं चल रही है।"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "विंडो की जाँच नहीं की जा सकती"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "जाँच करने के लिए किसी दूसरे ऐप की विंडो खोलें।"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "कोई विंडो नहीं"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "स्क्रीन रीडर को इस विंडो में कुछ नहीं मिलता।"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "पढ़ने के लिए कुछ नहीं"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "कोई समस्या नहीं मिली"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "कुछ नहीं मिला"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "सब कुछ अपने-आप नहीं खोजा जा सकता। ऐप को स्क्रीन रीडर के साथ भी आज़माएँ।"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "विंडो की सामग्री"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "स्क्रीन रीडर बोलता है"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "इसके अंदर का टेक्स्ट"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "इसके बगल का टेक्स्ट"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "वेबसाइट या ऐप"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "नाम का स्रोत"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "भूमिका"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "मान"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "स्थिति"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "ऐप द्वारा सेट"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "कोई समस्या नहीं मिली"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count} समस्या"
+msgstr[1] "{count} समस्याएँ"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "कोई नाम नहीं"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "लोगों को सिर्फ़ यह सुनाई देता है कि यह किस तरह का कंट्रोल है। इसमें टेक्स्ट लिखें या “aria-label” जोड़ें।"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "बिना वर्णन की इमेज"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "“aria-label” में बताएँ कि इमेज में क्या दिखता है। अगर यह सिर्फ़ सजावट है, तो “aria-hidden” जोड़ें।"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "नाम सिर्फ़ एक चिह्न है"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "स्क्रीन रीडर के पास इस चिह्न के लिए कोई शब्द नहीं है। “aria-label” में बताएँ कि यह क्या करता है।"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "कोई भूमिका नहीं"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "यह क्लिक या कुंजियों पर प्रतिक्रिया करता है, इसलिए स्क्रीन रीडर को अंदाज़ा लगाना पड़ता है कि यह क्या है। “role” जोड़ें।"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "अज्ञात भूमिका"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "स्क्रीन रीडर इस भूमिका को नहीं जानता। ARIA की कोई भूमिका इस्तेमाल करें।"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "कोई स्थिति नहीं"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "लोगों को सुनाई नहीं देता कि यह चालू है या नहीं। “aria-checked” जोड़ें, बंद होने पर भी।"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "कोई मान नहीं"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "लोगों को सुनाई नहीं देता कि यह कैसे सेट है। “aria-valuenow” या “aria-valuetext” जोड़ें।"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "शीर्षक का स्तर छूटा"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "इससे पहले का शीर्षक एक से ज़्यादा स्तर ऊपर है, इसलिए लगता है कि कुछ छूट गया है।"

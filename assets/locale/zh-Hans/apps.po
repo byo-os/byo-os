@@ -17,6 +17,22 @@ msgid "Show details about this computer and its version of BYO/OS"
 msgstr "显示这台电脑及其 BYO/OS 版本的详细信息"
 
 #. The name of an app
+#. What kind of app it is
+#: apps/accessibility-inspector/app.toml
+msgid "Accessibility Inspector"
+msgstr "辅助功能检查器"
+
+#. What an app is for
+#: apps/accessibility-inspector/app.toml
+msgid "Find what is missing in an app for people who use a screen reader"
+msgstr "查找 App 对使用屏幕阅读器的人缺少什么"
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/accessibility-inspector/app.toml
+msgid "accessibility;a11y;screen reader;aria;label;role;inspect;developer;audit"
+msgstr "辅助功能;无障碍;a11y;屏幕阅读器;aria;标签;角色;检查;开发者;审核"
+
+#. The name of an app
 #: apps/contacts/app.toml
 msgid "Contacts"
 msgstr "联系人"

@@ -118,6 +118,26 @@ msgstr "mörk{color}"
 msgid "light {color}"
 msgstr "ljus{color}"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "text"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "listobjekt"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "menyobjekt"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "grupp"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "fönster"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "Skärmläsaren är på."
@@ -158,18 +178,6 @@ msgstr "markerad"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "inte markerad"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "bild utan beskrivning. Tryck på V med Caps Lock för att få den beskriven."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "bild utan beskrivning"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "namnlös"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -232,6 +240,18 @@ msgstr "Sök på skärmen"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "Hittades inte"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "bild utan beskrivning. Tryck på V med Caps Lock för att få den beskriven."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "bild utan beskrivning"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "namnlös"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

@@ -1,0 +1,11 @@
+id = "org.byo.AccessibilityInspector"
+program = "byo-accessibility-inspector"
+name = "Accessibility Inspector"
+generic-name = "Accessibility Inspector"
+comment = "Find what is missing in an app for people who use a screen reader"
+keywords = ["accessibility", "a11y", "screen reader", "aria", "label", "role", "inspect", "developer", "audit"]
+categories = ["Development"]
+icon = "org.byo.AccessibilityInspector"
+
+services = ["accessibility"]
+needs = ["screen"]

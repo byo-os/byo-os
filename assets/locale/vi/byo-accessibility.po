@@ -118,6 +118,26 @@ msgstr "{color} đậm"
 msgid "light {color}"
 msgstr "{color} nhạt"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "văn bản"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "mục danh sách"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "mục menu"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "nhóm"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "cửa sổ"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "Trình đọc màn hình đang bật."
@@ -158,18 +178,6 @@ msgstr "đã chọn"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "chưa chọn"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "hình ảnh không có mô tả. Để nghe mô tả, hãy nhấn V cùng Caps Lock."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "hình ảnh không có mô tả"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "không có tên"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -231,6 +239,18 @@ msgstr "Tìm trên màn hình"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "Không tìm thấy"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "hình ảnh không có mô tả. Để nghe mô tả, hãy nhấn V cùng Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "hình ảnh không có mô tả"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "không có tên"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

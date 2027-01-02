@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "คัดลอก ID"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "คัดลอกรายงาน"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "ทุกอย่าง"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "ปัญหา"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "ตัวควบคุม"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "หัวเรื่อง"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "รูปภาพ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "เลือกบนหน้าจอ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "ปัญหาถัดไป"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "ปัญหาก่อนหน้า"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "ตัวตรวจสอบการช่วยการเข้าถึง"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "หน้าต่าง"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "แสดง"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "ข้อมูล"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "หน้าต่างไม่มีชื่อ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "บริการการช่วยการเข้าถึงไม่ได้ทำงานอยู่"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "ไม่สามารถตรวจสอบหน้าต่างได้"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "เปิดหน้าต่างของแอปอื่นเพื่อตรวจสอบ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "ไม่มีหน้าต่าง"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "โปรแกรมอ่านหน้าจอไม่พบอะไรในหน้าต่างนี้"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "ไม่มีอะไรให้อ่าน"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "ไม่พบปัญหา"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "ไม่พบอะไรเลย"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "ไม่ใช่ทุกอย่างที่จะค้นพบได้โดยอัตโนมัติ ให้ลองใช้แอปกับโปรแกรมอ่านหน้าจอด้วย"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "เนื้อหาของหน้าต่าง"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "โปรแกรมอ่านหน้าจอพูดว่า"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "ข้อความที่อยู่ข้างใน"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "ข้อความที่อยู่ข้างๆ"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "เว็บไซต์หรือแอป"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "ชื่อมาจาก"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "บทบาท"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "ค่า"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "สถานะ"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "ตั้งค่าโดยแอป"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "ไม่พบปัญหา"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count} ปัญหา"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "ไม่มีชื่อ"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "ผู้ใช้จะได้ยินเพียงว่าเป็นตัวควบคุมชนิดใด ให้เขียนข้อความไว้ข้างในหรือเพิ่ม “aria-label”"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "รูปภาพที่ไม่มีคำอธิบาย"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "ระบุว่ารูปภาพแสดงอะไรใน “aria-label” หากเป็นเพียงการตกแต่ง ให้เพิ่ม “aria-hidden”"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "ชื่อเป็นเพียงสัญลักษณ์"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "โปรแกรมอ่านหน้าจอไม่มีคำสำหรับสัญลักษณ์นี้ ให้ระบุว่าทำอะไรใน “aria-label”"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "ไม่มีบทบาท"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "สิ่งนี้ตอบสนองต่อการคลิกหรือปุ่ม โปรแกรมอ่านหน้าจอจึงต้องเดาว่าคืออะไร ให้เพิ่ม “role”"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "บทบาทที่ไม่รู้จัก"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "โปรแกรมอ่านหน้าจอไม่รู้จักบทบาทนี้ ให้ใช้บทบาทของ ARIA"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "ไม่มีสถานะ"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "ผู้ใช้จะไม่ได้ยินว่าเปิดอยู่หรือไม่ ให้เพิ่ม “aria-checked” แม้ในขณะที่ปิดอยู่"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "ไม่มีค่า"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "ผู้ใช้จะไม่ได้ยินว่าตั้งค่าไว้อย่างไร ให้เพิ่ม “aria-valuenow” หรือ “aria-valuetext”"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "ข้ามระดับหัวเรื่อง"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "หัวเรื่องก่อนหน้าสูงกว่ามากกว่าหนึ่งระดับ จึงดูเหมือนมีบางอย่างขาดไป"

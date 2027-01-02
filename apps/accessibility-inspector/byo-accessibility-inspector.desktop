@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Accessibility Inspector
+GenericName=Accessibility Inspector
+Comment=Find what is missing in an app for people who use a screen reader
+Keywords=accessibility;a11y;screen reader;aria;label;role;inspect;developer;audit;
+Icon=org.byo.AccessibilityInspector
+Exec=byo-accessibility-inspector
+Categories=Development;
+StartupWMClass=org.byo.AccessibilityInspector
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

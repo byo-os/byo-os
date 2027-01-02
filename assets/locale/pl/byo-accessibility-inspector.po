@@ -1,0 +1,231 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "Kopiuj identyfikator"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "Kopiuj raport"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "Wszystko"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "Problemy"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "Kontrolki"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "Nagłówki"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "Obrazy"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "Wybierz na ekranie"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "Następny problem"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "Poprzedni problem"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "Inspektor dostępności"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "Okna"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "Pokaż"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "Informacje"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "Okno bez tytułu"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "Usługa dostępności nie jest uruchomiona."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "Nie można sprawdzić okien"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "Otwórz okno innej aplikacji, aby je sprawdzić."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "Brak okien"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "Czytnik ekranu nie znajduje niczego w tym oknie."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "Nic do odczytania"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "Nie znaleziono problemów"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "Nic nie znaleziono"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "Nie wszystko można znaleźć automatycznie. Wypróbuj też aplikację z czytnikiem ekranu."
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "Zawartość okna"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "Czytnik ekranu mówi"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "Tekst w środku"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "Tekst obok"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "Witryna lub aplikacja"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "Nazwa pochodzi z"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "Rola"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "Wartość"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "Stan"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "Ustawione przez aplikację"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "Identyfikator"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "Nie znaleziono problemów"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count} problem"
+msgstr[1] "{count} problemy"
+msgstr[2] "{count} problemów"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "Bez nazwy"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "Słychać tylko, jaki to rodzaj elementu sterującego. Umieść w nim tekst lub dodaj „aria-label”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "Obraz bez opisu"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "Opisz w „aria-label”, co przedstawia obraz. Jeśli to tylko ozdoba, dodaj „aria-hidden”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "Nazwa to tylko symbol"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "Czytnik ekranu nie ma słowa na ten symbol. Opisz w „aria-label”, do czego służy."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "Brak roli"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "Element reaguje na kliknięcia lub klawisze, więc czytnik ekranu musi zgadywać, co to jest. Dodaj „role”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "Nieznana rola"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "Czytnik ekranu nie zna tej roli. Użyj jednej z ról ARIA."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "Brak stanu"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "Nie słychać, czy jest włączone. Dodaj „aria-checked”, także gdy jest wyłączone."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "Brak wartości"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "Nie słychać, jak jest ustawione. Dodaj „aria-valuenow” lub „aria-valuetext”."
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "Pominięty poziom nagłówka"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "Poprzedni nagłówek jest o więcej niż jeden poziom wyżej, więc wygląda na to, że czegoś brakuje."

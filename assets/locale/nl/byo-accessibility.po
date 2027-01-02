@@ -118,6 +118,26 @@ msgstr "donker{color}"
 msgid "light {color}"
 msgstr "licht{color}"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "tekst"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "lijstonderdeel"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "menuonderdeel"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "groep"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "venster"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "De schermlezer staat aan."
@@ -158,18 +178,6 @@ msgstr "geselecteerd"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "niet geselecteerd"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "afbeelding zonder beschrijving. Druk op V met Caps Lock om een beschrijving te krijgen."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "afbeelding zonder beschrijving"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "naamloos"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -232,6 +240,18 @@ msgstr "Zoek op scherm"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "Niet gevonden"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "afbeelding zonder beschrijving. Druk op V met Caps Lock om een beschrijving te krijgen."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "afbeelding zonder beschrijving"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "naamloos"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

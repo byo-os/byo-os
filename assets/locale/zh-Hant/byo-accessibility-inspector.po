@@ -1,0 +1,229 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hant\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy ID"
+msgstr "複製 ID"
+
+#. Copies a text with all problems in the window
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Copy Report"
+msgstr "拷貝報告"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Everything"
+msgstr "所有項目"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Problems"
+msgstr "問題"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Controls"
+msgstr "控制項"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Headings"
+msgstr "標題"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/model.rs
+msgid "Images"
+msgstr "影像"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Choose on Screen"
+msgstr "在螢幕上選擇"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Next Problem"
+msgstr "下一個問題"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Previous Problem"
+msgstr "上一個問題"
+
+#: apps/accessibility-inspector/src/draw.rs
+#: apps/accessibility-inspector/src/lib.rs
+msgid "Accessibility Inspector"
+msgstr "無障礙檢查器"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows"
+msgstr "視窗"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgctxt "toolbar"
+msgid "Show"
+msgstr "顯示"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Info"
+msgstr "資訊"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Untitled window"
+msgstr "未命名視窗"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The accessibility service isn’t running."
+msgstr "無障礙服務未執行。"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Windows Can’t Be Inspected"
+msgstr "無法檢查視窗"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Open a window of another app to inspect it."
+msgstr "打開其他 App 的視窗來進行檢查。"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Windows"
+msgstr "沒有視窗"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "A screen reader finds nothing in this window."
+msgstr "螢幕閱讀器在此視窗中找不到任何內容。"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing to Read"
+msgstr "沒有可朗讀的內容"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "No Problems Found"
+msgstr "未發現問題"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Nothing Found"
+msgstr "找不到任何內容"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Not everything can be found automatically. Also try the app with the screen reader."
+msgstr "並非所有問題都能自動找出。請同時使用螢幕閱讀器試用該 App。"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Contents of the window"
+msgstr "視窗的內容"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The screen reader says"
+msgstr "螢幕閱讀器朗讀"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text in it"
+msgstr "其中的文字"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The text next to it"
+msgstr "旁邊的文字"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "The website or app"
+msgstr "網站或 App"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Name is from"
+msgstr "名稱來源"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Role"
+msgstr "角色"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Value"
+msgstr "值"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "State"
+msgstr "狀態"
+
+#. What the app itself says about something, such as aria-label=Save
+#: apps/accessibility-inspector/src/draw.rs
+msgid "Set by the app"
+msgstr "由 App 設定"
+
+#: apps/accessibility-inspector/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "No problems found"
+msgstr "未發現問題"
+
+#: apps/accessibility-inspector/src/lib.rs
+msgid "{count} problem"
+msgid_plural "{count} problems"
+msgstr[0] "{count} 個問題"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No name"
+msgstr "沒有名稱"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People only hear what kind of control it is. Write text in it, or add “aria-label”."
+msgstr "使用者只能聽到這是哪種控制項目。請在其中加入文字，或加入「aria-label」。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Image without a description"
+msgstr "沒有描述的影像"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Say what the image shows in “aria-label”. If it’s only decoration, add “aria-hidden”."
+msgstr "請在「aria-label」中說明影像顯示的內容。如果僅為裝飾，請加入「aria-hidden」。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The name is only a symbol"
+msgstr "名稱只是一個符號"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader has no word for this symbol. Say what it does in “aria-label”."
+msgstr "螢幕閱讀器沒有代表此符號的字詞。請在「aria-label」中說明它的作用。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No role"
+msgstr "沒有角色"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "It reacts to clicks or keys, so the screen reader has to guess what it is. Add a “role”."
+msgstr "它會回應點按或按鍵，因此螢幕閱讀器只能猜測它是什麼。請加入「role」。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Unknown role"
+msgstr "未知的角色"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The screen reader doesn’t know this role. Use one of ARIA."
+msgstr "螢幕閱讀器不認得此角色。請使用 ARIA 中的角色。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No state"
+msgstr "沒有狀態"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear whether it’s on. Add “aria-checked”, also if it’s off."
+msgstr "使用者聽不到它是否已開啟。請加入「aria-checked」，關閉時也要加入。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "No value"
+msgstr "沒有值"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "People don’t hear how it’s set. Add “aria-valuenow” or “aria-valuetext”."
+msgstr "使用者聽不到它目前的設定。請加入「aria-valuenow」或「aria-valuetext」。"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "Skipped heading level"
+msgstr "略過了標題層級"
+
+#: apps/accessibility-inspector/src/model.rs
+msgid "The heading before it is more than one level higher, so it seems that something is missing."
+msgstr "前一個標題高出不只一級，因此聽起來像是缺少了內容。"

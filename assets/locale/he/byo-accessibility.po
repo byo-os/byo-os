@@ -118,6 +118,26 @@ msgstr "{color} כהה"
 msgid "light {color}"
 msgstr "{color} בהיר"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "טקסט"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "פריט ברשימה"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "פריט בתפריט"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "קבוצה"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "חלון"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "קורא המסך פעיל."
@@ -158,18 +178,6 @@ msgstr "נבחר"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "לא נבחר"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "תמונה ללא תיאור. כדי לקבל תיאור, יש להקיש V עם Caps Lock."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "תמונה ללא תיאור"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "ללא שם"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -233,6 +241,18 @@ msgstr "חיפוש על המסך"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "לא נמצא"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "תמונה ללא תיאור. כדי לקבל תיאור, יש להקיש V עם Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "תמונה ללא תיאור"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "ללא שם"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

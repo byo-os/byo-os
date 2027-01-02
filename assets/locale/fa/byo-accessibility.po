@@ -118,6 +118,26 @@ msgstr "{color} تیره"
 msgid "light {color}"
 msgstr "{color} روشن"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "متن"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "مورد فهرست"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "مورد منو"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "گروه"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "پنجره"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "صفحه‌خوان روشن است."
@@ -158,18 +178,6 @@ msgstr "انتخاب‌شده"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "انتخاب‌نشده"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "تصویر بدون توضیح. برای شنیدن توضیح، V را با Caps Lock فشار دهید."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "تصویر بدون توضیح"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "بی‌نام"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -232,6 +240,18 @@ msgstr "یافتن روی صفحه"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "یافت نشد"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "تصویر بدون توضیح. برای شنیدن توضیح، V را با Caps Lock فشار دهید."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "تصویر بدون توضیح"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "بی‌نام"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"

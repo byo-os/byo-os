@@ -118,6 +118,26 @@ msgstr "темно-{color}"
 msgid "light {color}"
 msgstr "світло-{color}"
 
+#: services/accessibility/src/inspect.rs
+msgid "text"
+msgstr "текст"
+
+#: services/accessibility/src/inspect.rs
+msgid "list item"
+msgstr "елемент списку"
+
+#: services/accessibility/src/inspect.rs
+msgid "menu item"
+msgstr "пункт меню"
+
+#: services/accessibility/src/inspect.rs
+msgid "group"
+msgstr "група"
+
+#: services/accessibility/src/inspect.rs
+msgid "window"
+msgstr "вікно"
+
 #: services/accessibility/src/reader.rs
 msgid "Screen Reader is on."
 msgstr "Читач екрана ввімкнено."
@@ -158,18 +178,6 @@ msgstr "вибрано"
 #: services/accessibility/src/reader.rs
 msgid "not selected"
 msgstr "не вибрано"
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description. To have it described, press V with Caps Lock."
-msgstr "зображення без опису. Щоб отримати опис, натисніть V з Caps Lock."
-
-#: services/accessibility/src/reader.rs
-msgid "image without a description"
-msgstr "зображення без опису"
-
-#: services/accessibility/src/reader.rs
-msgid "unnamed"
-msgstr "без назви"
 
 #: services/accessibility/src/reader.rs
 msgid "{count} heading"
@@ -233,6 +241,18 @@ msgstr "Знайти на екрані"
 #: services/accessibility/src/reader.rs
 msgid "Not found"
 msgstr "Не знайдено"
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description. To have it described, press V with Caps Lock."
+msgstr "зображення без опису. Щоб отримати опис, натисніть V з Caps Lock."
+
+#: services/accessibility/src/reader.rs
+msgid "image without a description"
+msgstr "зображення без опису"
+
+#: services/accessibility/src/reader.rs
+msgid "unnamed"
+msgstr "без назви"
 
 #: services/accessibility/src/reader.rs
 msgid "Everything"
