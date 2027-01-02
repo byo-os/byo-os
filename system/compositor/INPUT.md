@@ -24,6 +24,8 @@ It only changes when
   uses that to give the focus back after a crash.
 - the object that has it is destroyed.
 
+On a phone, neither a client nor `autofocus` gives it to something that takes text before someone has touched anything, as a keyboard would cover half of an app that was only opened.
+
 The object that gets or loses it has a `!focus` or `!blur`. These don't bubble, but what is around it hears of them with
 `events="focus capture,blur capture"`. `target` is the object that they are about.
 

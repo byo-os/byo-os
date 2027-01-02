@@ -598,6 +598,33 @@ fn two_windows_are_two_screens() {
 }
 
 #[test]
+fn a_phone_shows_no_keyboard_before_someone_touches_it() {
+    let mut host = Host::new();
+    host.send("+appearance a device=phone");
+    let window = host.window(
+        "+view a:field class=\"w-[200px] h-[40px]\" events=\"textinput\" focusable autofocus
+         +view a:list class=\"w-[200px] h-[40px] bg-black\" focusable",
+    );
+    host.send(".focus a:field");
+    assert!(!host.engine.typing.is_on);
+    host.send(".focus a:list");
+    let (x, y) = (10.0, 60.0);
+    host.engine.input(Input::Pointer { window, x, y });
+    host.settle();
+    for down in [true, false] {
+        let button = "left".to_owned();
+        host.engine.input(Input::Button {
+            window,
+            button,
+            down,
+        });
+        host.settle();
+    }
+    host.send(".focus a:field");
+    assert!(host.engine.typing.is_on);
+}
+
+#[test]
 fn input_methods_know_where_the_caret_is() {
     let mut host = Host::new();
     host.window(

@@ -242,6 +242,8 @@ struct Seat {
     held: Vec<Entity>,
     /// The last thing that someone did here was with a finger, not with a mouse or the keyboard of the window.
     is_touched: bool,
+    /// Someone has touched or pressed anything since it is there.
+    is_used: bool,
     /// The last key was from a controller.
     is_directed: bool,
     /// What arrows of a controller are for now, as someone has pressed Enter on it, see `focus-enter`
@@ -1474,15 +1476,25 @@ impl Run<'_> {
         view.and_then(|v| v.input_purpose.as_deref()) == Some("password")
     }
 
+    /// A keyboard would cover half of a phone for an app that was only opened, and nobody has said yet that they want to type.
+    fn would_surprise(&mut self, seat: &str, target: &str) -> bool {
+        crate::style::theme::current().is_phone
+            && !self.world.contains_resource::<Locked>()
+            && self.entity(target).is_some_and(|e| self.takes_text(e))
+            && !self.state(seat).is_used
+    }
+
+    fn takes_text(&self, entity: Entity) -> bool {
+        let subscriptions = self.world.get::<EventSubscriptions>(entity);
+        subscriptions.is_some_and(|s| s.get(&EventKind::TextInput).is_some())
+    }
+
     /// Input methods that serve what an object of a seat takes.
     fn imes_for(&self, seat: &str, target: &str) -> Vec<String> {
         let Some(entity) = self.entity(target) else {
             return Vec::new();
         };
-        let takes_text = self
-            .world
-            .get::<EventSubscriptions>(entity)
-            .is_some_and(|s| s.get(&EventKind::TextInput).is_some());
+        let takes_text = self.takes_text(entity);
         let is_secret = self.is_secret(target);
         let seat_props = self
             .entity(seat)
@@ -1564,6 +1576,7 @@ impl Run<'_> {
                 if let Some(seat) = &seat {
                     let state = self.state(seat);
                     state.is_touched = is_touch;
+                    state.is_used = true;
                     state.is_directed = false;
                     state.tapped = None;
                     (state.alone, state.last_tap) = (None, None);
@@ -1586,6 +1599,7 @@ impl Run<'_> {
                 // It never takes the focus away.
                 if let Some((_, level)) = self.level(&seat, &id)
                     && level == self.state(&seat).focus.len()
+                    && !self.would_surprise(&seat, &id)
                 {
                     self.focus(&seat, &id);
                 }
@@ -1655,6 +1669,9 @@ impl Run<'_> {
         let stack = &self.state(&seat).focus;
         let level = stack.iter().position(|f| f.target == target);
         match (kind, level) {
+            (MessageKind::Focus, _) if self.would_surprise(&seat, &target) => {
+                debug!("nobody has touched anything yet, so {target:?} has to wait for that");
+            }
             (MessageKind::Focus, _) => self.focus(&seat, &target),
             (MessageKind::Blur, Some(level)) => self.unfocus(&seat, level),
             (MessageKind::Text, Some(level)) => {
@@ -1747,6 +1764,7 @@ impl Run<'_> {
         let is_dragging = drags.is_some_and(|d| d.has_guest(&seat));
         let is_real = key.down && is_own;
         self.state(&seat).is_touched &= !is_real;
+        self.state(&seat).is_used |= is_real;
         if key.down && !self.is_typed_with_controller(&seat, &key) {
             self.state(&seat).is_directed = key.is_directional;
             if !key.is_directional {
