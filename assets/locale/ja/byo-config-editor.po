@@ -1900,6 +1900,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "スクリーンセーバー「ピクチャ」に使う画像のフォルダー。空の場合はピクチャフォルダー。"
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "スクリーンセーバーについて変更した内容（“pipes.speed=1.5”など）。"
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "操作がないときに、ディスプレイをオフにするまでの分数。0ではオンのままです。"
 

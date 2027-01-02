@@ -1,6 +1,8 @@
 """What all scenes need: an empty one, materials, lights, a camera, and our logo."""
 
 import math
+import os
+import pathlib
 import random
 
 import bpy
@@ -62,9 +64,19 @@ def cube(name, at, size, stuff, round_=0.0, turn=(0, 0, 0)):
     if round_:
         edge = made.modifiers.new("Round", "BEVEL")
         edge.width, edge.segments, edge.limit_method = round_, 5, "ANGLE"
-        bpy.ops.object.shade_smooth()
-        made.data.use_auto_smooth = True
+        smooth_sides(made)
     return made
+
+
+def smooth_sides(made):
+    """Round where it is round, with sharp edges where it isn't"""
+    for face in made.data.polygons:
+        face.use_smooth = True
+    # Newer ones than 4.0 do this by themselves for a material with sharp edges.
+    if hasattr(made.data, "use_auto_smooth"):
+        made.data.use_auto_smooth = True
+    else:
+        made.data.set_sharp_from_angle(angle=math.radians(30))
 
 
 def ball(name, at, radius, stuff, segments=64):
@@ -118,6 +130,178 @@ def sky(low, high, power=1.0):
     links.new(ramp.outputs[0], back.inputs[0])
     back.inputs[1].default_value = power
     return ramp
+
+
+# What others have photographed, which `make.sh` gets: see `photos.txt`
+
+
+def photo(name):
+    return str(pathlib.Path(os.environ["BYO_PHOTOS"]) / name)
+
+
+def picture(nodes, name, is_color=False):
+    made = nodes.new("ShaderNodeTexImage")
+    made.image = bpy.data.images.load(photo(name), check_existing=True)
+    if not is_color:
+        made.image.colorspace_settings.name = "Non-Color"
+    return made
+
+
+# Where the sun is in photos of a whole sky, in degrees
+SUNS = {"kloofendal_48d_partly_cloudy_puresky.hdr": -34.2, "kloofendal_43d_clear_puresky.hdr": -36.1, "belfast_sunset_puresky.hdr": -37.7}
+
+
+def around(name, turn=0.0, power=1.0, sun_at=None):
+    """Light from all sides as it was at a real place. `sun_at` is the direction that its sun should be in: 0 is to the right, and 90 is to the back."""
+    if sun_at is not None:
+        turn = SUNS[name] - sun_at
+    tree = bpy.context.scene.world.node_tree
+    nodes, links = tree.nodes, tree.links
+    place, move, light = (nodes.new(f"ShaderNode{n}") for n in ("TexCoord", "Mapping", "TexEnvironment"))
+    light.image = bpy.data.images.load(photo(name), check_existing=True)
+    move.inputs["Rotation"].default_value = (0, 0, math.radians(turn))
+    links.new(place.outputs["Generated"], move.inputs[0])
+    links.new(move.outputs[0], light.inputs[0])
+    back = nodes["Background"]
+    links.new(light.outputs[0], back.inputs[0])
+    back.inputs[1].default_value = power
+
+
+def surface(name, size, tint=None, rough=None, depth=1.0, turn=0.0, much=1.0, box=False):
+    """A scanned surface, whose picture is so many meters wide. `tint` changes its color, and `rough` how dull it is. Things with
+    several sides need `box`, or else it is stretched on some of them."""
+    made = bpy.data.materials.new(name)
+    made.use_nodes = True
+    nodes, links = made.node_tree.nodes, made.node_tree.links
+    main = nodes["Principled BSDF"]
+    place, move = nodes.new("ShaderNodeTexCoord"), nodes.new("ShaderNodeMapping")
+    move.inputs["Scale"].default_value = (1 / size,) * 3
+    move.inputs["Rotation"].default_value = (0, 0, math.radians(turn))
+    links.new(place.outputs["Object"], move.inputs[0])
+    color, dull, bumps = picture(nodes, f"{name}_diff.jpg", True), picture(nodes, f"{name}_rough.jpg"), picture(nodes, f"{name}_nor_gl.jpg")
+    for one in (color, dull, bumps):
+        links.new(move.outputs[0], one.inputs[0])
+        if box:
+            one.projection, one.projection_blend = "BOX", 0.15
+    out = color.outputs[0]
+    if tint:
+        mix = nodes.new("ShaderNodeMix")
+        mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
+        mix.inputs[0].default_value = much
+        mix.inputs[7].default_value = (*tint, 1)
+        links.new(out, mix.inputs[6])
+        out = mix.outputs[2]
+    links.new(out, main.inputs["Base Color"])
+    amount = nodes.new("ShaderNodeMath")
+    amount.operation, amount.use_clamp = "MULTIPLY", True
+    amount.inputs[1].default_value = 1.0 if rough is None else rough
+    links.new(dull.outputs[0], amount.inputs[0])
+    links.new(amount.outputs[0], main.inputs["Roughness"])
+    normal = nodes.new("ShaderNodeNormalMap")
+    normal.inputs["Strength"].default_value = depth
+    links.new(bumps.outputs[0], normal.inputs["Color"])
+    links.new(normal.outputs[0], main.inputs["Normal"])
+    return made
+
+
+def bumpy(stuff, size, height, detail=3.0, dull=0.0):
+    """Nothing real is perfectly even. `dull` makes it less shiny in some places, as dust and fingers do."""
+    nodes, links = stuff.node_tree.nodes, stuff.node_tree.links
+    main = nodes["Principled BSDF"]
+    place, noise, bump = nodes.new("ShaderNodeTexCoord"), nodes.new("ShaderNodeTexNoise"), nodes.new("ShaderNodeBump")
+    noise.inputs["Scale"].default_value, noise.inputs["Detail"].default_value = size, detail
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 1.0, height
+    links.new(place.outputs["Object"], noise.inputs["Vector"])
+    links.new(noise.outputs[0], bump.inputs["Height"])
+    links.new(bump.outputs[0], main.inputs["Normal"])
+    if dull:
+        spread, other = nodes.new("ShaderNodeMapRange"), nodes.new("ShaderNodeTexNoise")
+        other.inputs["Scale"].default_value, other.inputs["Detail"].default_value = size * 0.35, 8
+        base = main.inputs["Roughness"].default_value
+        spread.inputs[1].default_value, spread.inputs[2].default_value = 0.35, 0.75
+        spread.inputs[3].default_value, spread.inputs[4].default_value = base, base + dull
+        links.new(place.outputs["Object"], other.inputs["Vector"])
+        links.new(other.outputs[0], spread.inputs[0])
+        links.new(spread.outputs[0], main.inputs["Roughness"])
+    return stuff
+
+
+def soft(stuff, much, far):
+    """Light gets into it, as into vinyl and wax."""
+    main = stuff.node_tree.nodes["Principled BSDF"]
+    main.inputs["Subsurface Weight"].default_value = much
+    main.inputs["Subsurface Radius"].default_value = (1.0, 0.8, 0.55)
+    main.inputs["Subsurface Scale"].default_value = far
+    return stuff
+
+
+def grid(name, size, count, height, stuff, at=(0, 0, 0)):
+    """A smooth surface whose height is a function of the place"""
+    (wide, deep), (nx, ny) = size, count
+    points = []
+    for j in range(ny + 1):
+        for i in range(nx + 1):
+            x, y = (i / nx - 0.5) * wide, (j / ny - 0.5) * deep
+            points.append((x, y, height(x, y)))
+    faces = [(k, k + 1, k + nx + 2, k + nx + 1) for j in range(ny) for k in range(j * (nx + 1), j * (nx + 1) + nx)]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(points, [], faces)
+    for face in mesh.polygons:
+        face.use_smooth = True
+    made = bpy.data.objects.new(name, mesh)
+    made.location = at
+    made.data.materials.append(stuff)
+    bpy.context.collection.objects.link(made)
+    return made
+
+
+def clear_shadow(stuff, color):
+    """Light goes straight through it to what is behind, or it would be dark there."""
+    nodes, links = stuff.node_tree.nodes, stuff.node_tree.links
+    clear, path, mix = (nodes.new(f"ShaderNode{n}") for n in ("BsdfTransparent", "LightPath", "MixShader"))
+    clear.inputs[0].default_value = (*color, 1)
+    links.new(path.outputs["Is Shadow Ray"], mix.inputs[0])
+    links.new(nodes["Principled BSDF"].outputs[0], mix.inputs[1])
+    links.new(clear.outputs[0], mix.inputs[2])
+    links.new(mix.outputs[0], nodes["Material Output"].inputs[0])
+    return stuff
+
+
+def graded(scene, colorful=1.12, glow=0.0, size=0.6, least=1.0):
+    """As a photo is developed: full colors, and with `glow`, very bright things shine a bit over what is next to them."""
+    # Others turn yellow into orange, and pink into red. Before Blender 4.2, there is none that doesn't.
+    try:
+        scene.view_settings.view_transform = "Khronos PBR Neutral"
+    except TypeError:
+        scene.view_settings.view_transform = "Standard"
+    scene.view_settings.look = "None"
+    if hasattr(scene, "compositing_node_group"):
+        tree = bpy.data.node_groups.new("Lens", "CompositorNodeTree")
+        tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        scene.compositing_node_group = tree
+        end = tree.nodes.new("NodeGroupOutput")
+    else:
+        scene.use_nodes = True
+        tree = scene.node_tree
+        tree.nodes.clear()
+        end = tree.nodes.new("CompositorNodeComposite")
+    last = tree.nodes.new("CompositorNodeRLayers").outputs["Image"]
+    if glow:
+        glare = tree.nodes.new("CompositorNodeGlare")
+        if "Strength" in glare.inputs:
+            glare.inputs["Type"].default_value = "Bloom"
+            glare.inputs["Quality"].default_value = "High"
+            for key, value in (("Strength", glow), ("Size", size), ("Threshold", least)):
+                glare.inputs[key].default_value = value
+        else:
+            glare.glare_type, glare.quality, glare.size = "FOG_GLOW", "HIGH", 9
+            glare.mix, glare.threshold = glow - 1, least
+        tree.links.new(last, glare.inputs["Image"])
+        last = glare.outputs["Image"]
+    color = tree.nodes.new("CompositorNodeHueSat")
+    color.inputs["Saturation"].default_value = colorful
+    tree.links.new(last, color.inputs["Image"])
+    tree.links.new(color.outputs["Image"], end.inputs[0])
 
 
 # The letters of our logo, with the numbers of `libs/scenes/src/logo.rs`: points, or the three of a curve. The first

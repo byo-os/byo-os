@@ -5,3 +5,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: en_GB\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "Grey"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "Colours"

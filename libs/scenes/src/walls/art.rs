@@ -43,9 +43,9 @@ pub static LOGOS: &[Wall] = &[
         ("logo-neon", tr_later!("Neon Sign")),
         Group::Logo,
         &["redwood-classic"],
-        &[0x0d0a14, 0x2a1f3a],
+        &[0x1a1f38, 0x6e4636],
         &[],
-        logo_neon,
+        super::neon::neon,
     ),
     wall(
         ("logo-blueprint", tr_later!("Blueprint")),
@@ -344,46 +344,6 @@ fn logo_stack(sheet: &mut Sheet, ask: &Ask) {
             x += (width + 0.09) * letter_size;
             i += 1;
         }
-    }
-}
-
-fn logo_neon(sheet: &mut Sheet, ask: &Ask) {
-    let (w, h) = sheet.size();
-    let (dark, wall) = (ask.color(0), ask.color(1));
-    // A wall of bricks that the letters shine on
-    let size = (h * 0.30).min(w * 0.26);
-    let (bw, bh) = (h * 0.11, h * 0.042);
-    sheet.shade(|x, y| {
-        let row = (y / bh).floor();
-        let x = x + if row as i32 % 2 == 0 { 0.0 } else { bw / 2.0 };
-        let (fx, fy) = ((x / bw).fract() * bw, (y / bh).fract() * bh);
-        let edge = fx.min(bw - fx).min(fy).min(bh - fy) / h;
-        let tone = 0.7 + 0.5 * at((x / bw) as i32, row as i32, 9);
-        let grain = rough(x / h * 60.0, y / h * 60.0, 3, 4) * 0.5 + 0.6;
-        mix(
-            dark,
-            scale(wall, tone * grain),
-            smooth(0.0008, 0.0035, edge),
-        )
-    });
-    let (cx, cy) = (w / 2.0, h * 0.47);
-    let places = [-0.96, 0.04, 0.92];
-    for (place, color) in places.iter().zip(logo::COLORS) {
-        sheet.glow(cx + place * size, cy, size * 2.1, color, 0.34);
-    }
-    let to = put(cx - logo::WIDTH * size / 2.0, cy - size / 2.0, 0.0, size);
-    for (letter, color) in logo::letters().into_iter().zip(logo::COLORS) {
-        let Some(path) = letter.transform(to) else {
-            continue;
-        };
-        for (width, alpha) in [(0.15, 0.06), (0.10, 0.10), (0.06, 0.22), (0.032, 1.0)] {
-            sheet.stroke(&path, &Ink::plain(color, alpha).lit(), size * width);
-        }
-        sheet.stroke(
-            &path,
-            &Ink::plain(mix(color, [1.0; 3], 0.82), 1.0),
-            size * 0.014,
-        );
     }
 }
 

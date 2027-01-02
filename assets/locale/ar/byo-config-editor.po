@@ -1920,6 +1920,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "المجلد الذي يحتوي على صور شاشة التوقف \"صور\". إذا كانت القيمة فارغة، يُستخدم مجلد الصور لديك."
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "ما غيّرته في شاشات التوقف، مثل “pipes.speed=1.5”."
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "إيقاف شاشة العرض بعد هذا العدد من دقائق عدم النشاط. مع القيمة 0، تظل قيد التشغيل."
 

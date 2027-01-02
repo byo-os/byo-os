@@ -1904,6 +1904,10 @@ msgid "The folder with images for the screen saver “Pictures”. If empty, you
 msgstr "स्क्रीन सेवर “तस्वीरें” के लिए इमेज वाला फ़ोल्डर। ख़ाली होने पर आपका तस्वीरों का फ़ोल्डर।"
 
 #: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "स्क्रीन सेवर में आपने जो बदला है, जैसे “pipes.speed=1.5”।"
+
+#: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
 msgstr "इतने मिनट तक कोई गतिविधि न होने पर डिस्प्ले बंद करें। 0 होने पर वह चालू रहता है।"
 

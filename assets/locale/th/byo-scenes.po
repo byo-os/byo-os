@@ -6,7 +6,45 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: libs/scenes/src/savers/balloons.rs
+msgid "Foil Balloons"
+msgstr "ลูกโป่งฟอยล์"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Our letters at a party. Somebody let go of the strings."
+msgstr "ตัวอักษรของเราในงานปาร์ตี้ มีคนปล่อยเชือกหลุดมือ"
+
+#: libs/scenes/src/savers/balloons.rs
+msgctxt "weather"
+msgid "Wind"
+msgstr "ลม"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Strings"
+msgstr "เชือก"
+
 #: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Rounded"
+msgstr "โค้งมน"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Handwriting"
+msgstr "ลายมือ"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Typewriter"
+msgstr "พิมพ์ดีด"
+
+#: libs/scenes/src/savers/basics.rs
+msgctxt "font"
+msgid "Pixels"
+msgstr "พิกเซล"
+
+#: libs/scenes/src/savers/basics.rs
+#: libs/scenes/src/savers/classics.rs
 msgid "Black"
 msgstr "สีดำ"
 
@@ -22,6 +60,10 @@ msgstr "นาฬิกา"
 msgid "The time and the day, which wander around slowly."
 msgstr "เวลาและวันที่ที่ค่อยๆ เดินเล่นไปรอบจอ"
 
+#: libs/scenes/src/savers/basics.rs
+msgid "Show date"
+msgstr "แสดงวันที่"
+
 #. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
@@ -36,12 +78,50 @@ msgid "The pictures of a folder, or our wallpapers."
 msgstr "รูปภาพในโฟลเดอร์ หรือภาพพื้นหลังของเรา"
 
 #: libs/scenes/src/savers/basics.rs
+msgid "Seconds per image"
+msgstr "วินาทีต่อภาพ"
+
+#: libs/scenes/src/savers/basics.rs
+msgid "Slow zoom"
+msgstr "ซูมช้าๆ"
+
+#: libs/scenes/src/savers/basics.rs
 msgid "Into the Corner"
 msgstr "ลุ้นเข้ามุม"
 
 #: libs/scenes/src/savers/basics.rs
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "โลโก้ของเราวิ่งจากขอบหนึ่งไปอีกขอบ จะเข้ามุมพอดีไหมนะ"
+
+#. What the screen of someone says who is away for a moment
+#: libs/scenes/src/savers/basics.rs
+msgid "Back in a minute"
+msgstr "เดี๋ยวกลับมา"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Sunset"
+msgstr "พระอาทิตย์ตก"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Midnight"
+msgstr "เที่ยงคืน"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Mint"
+msgstr "มินต์"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "colors"
+msgid "Embers"
+msgstr "ถ่านไฟ"
+
+#: libs/scenes/src/savers/calm.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Gray"
+msgstr "สีเทา"
 
 #. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
@@ -78,6 +158,19 @@ msgid "Fish that never need to be fed."
 msgstr "ปลาที่ไม่ต้องให้อาหารเลย"
 
 #: libs/scenes/src/savers/calm.rs
+msgctxt "animals"
+msgid "Fish"
+msgstr "ปลา"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Other sea creatures"
+msgstr "สัตว์ทะเลอื่นๆ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Bubbles"
+msgstr "ฟองอากาศ"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Lava Lamp"
 msgstr "โคมไฟลาวา"
 
@@ -93,6 +186,14 @@ msgstr "เมืองยามค่ำคืน"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "แสงไฟหลังหน้าต่างติดๆ ดับๆ และบางครั้งก็มีดาวตก"
 
+#: libs/scenes/src/savers/calm.rs
+msgid "Lights in windows"
+msgstr "แสงไฟในหน้าต่าง"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Shooting stars"
+msgstr "ดาวตก"
+
 #. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
@@ -104,6 +205,10 @@ msgid "A road that never ends, in a summer that never was."
 msgstr "ถนนที่ไม่มีวันสิ้นสุด ในฤดูร้อนที่ไม่เคยมีจริง"
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Colors"
+msgstr "สี"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Rainy Window"
 msgstr "หน้าต่างวันฝนพรำ"
 
@@ -112,12 +217,77 @@ msgid "Drops run down in front of your wallpaper."
 msgstr "หยดน้ำไหลลงมาหน้าภาพพื้นหลังของคุณ"
 
 #: libs/scenes/src/savers/calm.rs
+msgid "Style"
+msgstr "สไตล์"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Your wallpaper"
+msgstr "ภาพพื้นหลังของคุณ"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "City lights"
+msgstr "แสงไฟในเมือง"
+
+#. How much it rains
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Rain"
+msgstr "ฝน"
+
+#: libs/scenes/src/savers/calm.rs
+msgid "Size of drops"
+msgstr "ขนาดหยดน้ำ"
+
+#: libs/scenes/src/savers/calm.rs
+msgctxt "weather"
+msgid "Fog"
+msgstr "หมอก"
+
+#: libs/scenes/src/savers/calm.rs
 msgid "Slime Mold"
 msgstr "ราเมือก"
 
 #: libs/scenes/src/savers/calm.rs
 msgid "Thousands of tiny ones that look for each other, and build roads."
 msgstr "จุดจิ๋วนับพันที่ตามหากันและสร้างถนน"
+
+#. What one says to somebody, as a word that is written by hand. In small letters
+#: libs/scenes/src/savers/calm.rs
+msgctxt "greeting"
+msgid "hello"
+msgstr "สวัสดี"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters and logos"
+msgstr "ตัวอักษรและโลโก้"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Letters"
+msgstr "ตัวอักษร"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Logos"
+msgstr "โลโก้"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Green"
+msgstr "เขียว"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Red"
+msgstr "แดง"
+
+#: libs/scenes/src/savers/classics.rs
+#: libs/scenes/src/savers/options.rs
+msgid "Violet"
+msgstr "ม่วง"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Starfield"
@@ -128,12 +298,32 @@ msgid "Through space, with more and more speed."
 msgstr "ทะยานผ่านอวกาศ เร็วขึ้นเรื่อยๆ"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Stars"
+msgstr "ดาว"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Bursts of speed"
+msgstr "เร่งความเร็วเป็นช่วงๆ"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Tangled Lines"
 msgstr "เส้นพันกัน"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Shapes of a few lines that leave echoes behind."
 msgstr "รูปทรงจากเส้นไม่กี่เส้นที่ทิ้งเงาสะท้อนไว้เบื้องหลัง"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Shapes"
+msgstr "รูปทรง"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Corners"
+msgstr "มุม"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Length of trails"
+msgstr "ความยาวของร่องรอย"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Curves"
@@ -152,6 +342,10 @@ msgid "Our letters come out of the dark and fly past."
 msgstr "ตัวอักษรของเราโผล่จากความมืดแล้วบินผ่านไป"
 
 #: libs/scenes/src/savers/classics.rs
+msgid "Objects"
+msgstr "สิ่งของ"
+
+#: libs/scenes/src/savers/classics.rs
 msgid "Soap Bubbles"
 msgstr "ฟองสบู่"
 
@@ -167,6 +361,10 @@ msgstr "สายแสงเริงระบำ"
 #: libs/scenes/src/savers/classics.rs
 msgid "Streams of light that turn around each other."
 msgstr "สายแสงที่หมุนวนรอบกันและกัน"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Streams"
+msgstr "สายธาร"
 
 #: libs/scenes/src/savers/classics.rs
 msgid "Glyph Rain"
@@ -201,6 +399,10 @@ msgstr "ดอกไม้ไฟ"
 msgid "Above a lake, without the noise."
 msgstr "เหนือทะเลสาบ โดยไม่มีเสียงดัง"
 
+#: libs/scenes/src/savers/classics.rs
+msgid "Rockets"
+msgstr "พลุ"
+
 #. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
@@ -209,6 +411,124 @@ msgstr "คุณชนะ"
 #: libs/scenes/src/savers/classics.rs
 msgid "The best part of a card game, without having to play it."
 msgstr "ช่วงที่ดีที่สุดของเกมไพ่ โดยไม่ต้องเล่นเอง"
+
+#. The one that people play cards on, and its color
+#: libs/scenes/src/savers/classics.rs
+msgctxt "furniture"
+msgid "Table"
+msgstr "โต๊ะ"
+
+#: libs/scenes/src/savers/classics.rs
+msgid "Leave trails"
+msgstr "ทิ้งร่องรอย"
+
+#. A joke about screens of old systems that had crashed. They said that an error has occurred
+#: libs/scenes/src/savers/crashes.rs
+msgid "A screen saver has occurred at {address}. The current application will not be terminated."
+msgstr "เกิดภาพพักหน้าจอที่ {address} แอปพลิเคชันปัจจุบันจะไม่ถูกปิด"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Press any key to go back to what you were doing."
+msgstr "กดปุ่มใดก็ได้เพื่อกลับไปทำสิ่งที่คุณทำค้างไว้"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Press Ctrl+Alt+Del to feel something."
+msgstr "กด Ctrl+Alt+Del เพื่อให้รู้สึกอะไรสักอย่าง"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Press any key to continue"
+msgstr "กดปุ่มใดก็ได้เพื่อทำต่อ"
+
+#. A joke about screens of systems that have crashed
+#: libs/scenes/src/savers/crashes.rs
+msgid "Your PC ran into a problem that it couldn’t handle, and now it needs a hug."
+msgstr "พีซีของคุณพบปัญหาที่รับมือไม่ไหว และตอนนี้ต้องการอ้อมกอด"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "{percent}% complete"
+msgstr "เสร็จแล้ว {percent}%"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "If you want to know more, you can search online later for this error: {error}"
+msgstr "หากต้องการทราบเพิ่มเติม คุณสามารถค้นหาข้อผิดพลาดนี้ทางออนไลน์ได้ในภายหลัง: {error}"
+
+#. What an old system said when it had crashed
+#: libs/scenes/src/savers/crashes.rs
+msgid "Software failure. Press the left mouse button to continue."
+msgstr "ซอฟต์แวร์ล้มเหลว กดปุ่มซ้ายของเมาส์เพื่อทำต่อ"
+
+#. A joke about a system that said this about the computer and its power button
+#: libs/scenes/src/savers/crashes.rs
+msgid "You need to restart your afternoon. Hold down the power nap for several minutes, or press the snooze button."
+msgstr "คุณต้องเริ่มบ่ายนี้ใหม่ งีบค้างไว้หลายๆ นาที หรือกดปุ่มเลื่อนปลุก"
+
+#. What an old system with disks said. Use the words that it had in your language, if you know them
+#: libs/scenes/src/savers/crashes.rs
+msgid "File not found"
+msgstr "ไม่พบไฟล์"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Not ready reading drive {drive}"
+msgstr "ไดรฟ์ {drive} ยังไม่พร้อมอ่าน"
+
+#. What an old system asked if a disk couldn't be read. Use the words that it had in your language
+#: libs/scenes/src/savers/crashes.rs
+msgid "Abort, Retry, Fail?"
+msgstr "ยกเลิก ลองใหม่ ล้มเหลว?"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Not ready reading human"
+msgstr "มนุษย์ยังไม่พร้อมอ่าน"
+
+#. The same question as “Abort, Retry, Fail?”, but the last thing that one can choose is a coffee
+#: libs/scenes/src/savers/crashes.rs
+msgid "Abort, Retry, Coffee?"
+msgstr "ยกเลิก ลองใหม่ กาแฟ?"
+
+#. A joke about an old system that said the same about an error
+#: libs/scenes/src/savers/crashes.rs
+msgid "Sorry, a system smile occurred."
+msgstr "ขออภัย เกิดรอยยิ้มของระบบ"
+
+#: libs/scenes/src/savers/crashes.rs
+msgid "Error type {number}: nobody is here"
+msgstr "ข้อผิดพลาดประเภท {number}: ไม่มีใครอยู่ที่นี่"
+
+#: libs/scenes/src/savers/crashes.rs
+msgctxt "verb"
+msgid "Restart"
+msgstr "เริ่มใหม่"
+
+#: libs/scenes/src/savers/crashes.rs
+msgctxt "verb"
+msgid "Resume"
+msgstr "ทำต่อ"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Mixed"
+msgstr "ผสม"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Balls"
+msgstr "ลูกกลม"
+
+#: libs/scenes/src/savers/depth.rs
+msgctxt "joints of pipes"
+msgid "Bends"
+msgstr "ท่อโค้ง"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Brick"
+msgstr "อิฐ"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Hedge"
+msgstr "แนวพุ่มไม้"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Lines of light"
+msgstr "เส้นแสง"
 
 #. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
@@ -220,12 +540,29 @@ msgid "Pipes that grow until there is no space left."
 msgstr "ท่อที่งอกไปเรื่อยๆ จนไม่เหลือที่ว่าง"
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Pipes at once"
+msgstr "ท่อพร้อมกัน"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Joints"
+msgstr "ข้อต่อ"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Brick Maze"
 msgstr "เขาวงกตอิฐ"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Somebody looks for the way out. Don’t touch the gray stones."
 msgstr "มีใครบางคนกำลังหาทางออก อย่าแตะหินสีเทาล่ะ"
+
+#. The walls of a maze
+#: libs/scenes/src/savers/depth.rs
+msgid "Walls"
+msgstr "กำแพง"
+
+#: libs/scenes/src/savers/depth.rs
+msgid "Turn upside down"
+msgstr "พลิกกลับหัว"
 
 #: libs/scenes/src/savers/depth.rs
 msgid "Flower Box"
@@ -260,6 +597,10 @@ msgid "Ribbons of colored silk that fly through the dark."
 msgstr "ริบบิ้นไหมหลากสีที่พลิ้วผ่านความมืด"
 
 #: libs/scenes/src/savers/depth.rs
+msgid "Width"
+msgstr "ความกว้าง"
+
+#: libs/scenes/src/savers/depth.rs
 msgid "Painted Wings"
 msgstr "ปีกแต้มสี"
 
@@ -276,6 +617,15 @@ msgid "It is the most important meal of the day, and it is leaving."
 msgstr "มื้อที่สำคัญที่สุดของวันกำลังจะบินจากไป"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Toasters"
+msgstr "เครื่องปิ้งขนมปัง"
+
+#. How dark bread gets in a toaster
+#: libs/scenes/src/savers/fun.rs
+msgid "Browning"
+msgstr "ระดับความเกรียม"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Counting Sheep"
 msgstr "นับแกะ"
 
@@ -284,12 +634,20 @@ msgid "Your computer tries to fall asleep."
 msgstr "คอมพิวเตอร์ของคุณกำลังพยายามหลับ"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Show number"
+msgstr "แสดงจำนวน"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Museum of Crashes"
 msgstr "พิพิธภัณฑ์จอค้าง"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "How computers of all times said sorry. Nothing is broken, really."
 msgstr "วิธีที่คอมพิวเตอร์ทุกยุคเคยกล่าวขอโทษ ไม่มีอะไรพังจริงๆ นะ"
+
+#: libs/scenes/src/savers/fun.rs
+msgid "Seconds per screen"
+msgstr "วินาทีต่อหน้าจอ"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Sand Clock"
@@ -308,12 +666,80 @@ msgid "Bends light, and eats an office chair from time to time."
 msgstr "บิดโค้งแสง และกินเก้าอี้สำนักงานเป็นครั้งคราว"
 
 #: libs/scenes/src/savers/fun.rs
+msgid "Office chair"
+msgstr "เก้าอี้สำนักงาน"
+
+#: libs/scenes/src/savers/fun.rs
 msgid "Melting Screen"
 msgstr "หน้าจอละลาย"
 
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "ภาพพื้นหลังของคุณร้อนเกินไปแล้ว"
+
+#. How many someone who counts them to fall asleep has seen so far
+#: libs/scenes/src/savers/fun.rs
+msgid "{count} sheep"
+msgid_plural "{count} sheep"
+msgstr[0] "แกะ {count} ตัว"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Speed"
+msgstr "ความเร็ว"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Amount"
+msgstr "จำนวน"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Material"
+msgstr "วัสดุ"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Enamel"
+msgstr "เคลือบเงา"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Chrome"
+msgstr "โครเมียม"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "material"
+msgid "Gold"
+msgstr "ทอง"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Changing"
+msgstr "เปลี่ยนไปเรื่อยๆ"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Orange"
+msgstr "ส้ม"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Yellow"
+msgstr "สีเหลือง"
+
+#: libs/scenes/src/savers/options.rs
+msgid "Pink"
+msgstr "ชมพู"
+
+#: libs/scenes/src/savers/options.rs
+msgctxt "color"
+msgid "Natural"
+msgstr "ธรรมชาติ"
+
+#. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
+#: libs/scenes/src/savers/verbs.rs
+msgid "Build Your Own"
+msgstr "Build Your Own"
+
+#: libs/scenes/src/savers/verbs.rs
+msgid "Or bring, bake, brew or boot it. What our name can stand for."
+msgstr "หรือจะนำมา อบ ชง หรือบูตก็ได้ ทั้งหมดที่ชื่อของเราอาจหมายถึง"
 
 #: libs/scenes/src/savers.rs
 msgctxt "screen savers"

@@ -4528,6 +4528,10 @@ msgstr "Jedes Mal ein anderer."
 msgid "Start Now"
 msgstr "Jetzt starten"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Optionen …"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6288,6 +6292,10 @@ msgstr "Nachricht des Bildschirmschoners"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Ordner des Bildschirmschoners"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Optionen des Bildschirmschoners"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

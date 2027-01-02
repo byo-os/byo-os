@@ -4530,6 +4530,10 @@ msgstr "ᠤᠳᠠᠭ᠎ᠠ ᠪᠦᠷᠢ ᠥᠭᠡᠷ᠎ᠡ ᠳᠡᠯᠭᠡᠴᠡ
 msgid "Start Now"
 msgstr "ᠣᠳᠣ ᠡᠬᠢᠯᠡᠭᠦᠯᠬᠦ"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr ""
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6290,6 +6294,10 @@ msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠦ�
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "ᠳᠡᠯᠭᠡᠴᠡ ᠬᠠᠮᠠᠭᠠᠯᠠᠭᠴᠢ᠎ᠶᠢᠨ ᠬᠠᠪᠴᠢᠭᠤᠷ"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"
