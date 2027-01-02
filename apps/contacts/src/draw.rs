@@ -1071,14 +1071,22 @@ fn entry(form: &Form, kind: usize, i: usize, page: &mut Page) {
             ];
             page.put("select", &format!("{start}-label-{kind}-{i}"), &props);
         }
+        // What else is in a file stays as it is, see `FIELDS.md`.
+        let format = match name {
+            "phones" => "phone",
+            "emails" => "email",
+            "urls" => "website",
+            _ => "",
+        };
         let field = |page: &mut Page, id: &str, value: &str, hint: &str| {
-            let props = [
+            let mut props = vec![
                 val("value", value),
                 val("placeholder", hint),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
             ];
+            props.extend((!format.is_empty()).then(|| val("format", format)));
             page.put("text-field", id, &props);
         };
         page.view(

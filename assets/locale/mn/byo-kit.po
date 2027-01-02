@@ -330,6 +330,7 @@ msgstr[0] "{count} хоног үлдсэн"
 msgstr[1] "{count} хоног үлдсэн"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Contacts"
 msgstr "Харилцагчид"
 
@@ -339,14 +340,17 @@ msgid "Events"
 msgstr "Арга хэмжээ"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Reminders"
 msgstr "Сануулга"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Mail"
 msgstr "Шуудан"
 
 #: libs/kit/src/found.rs
+#: libs/kit/src/permissions.rs
 msgid "Messages"
 msgstr "Мессеж"
 
@@ -422,6 +426,126 @@ msgstr "Хувилбар {version}, {base} дээр суурилсан"
 #: libs/kit/src/live.rs
 msgid "Based on {base}"
 msgstr "{base} дээр суурилсан"
+
+#: libs/kit/src/permissions.rs
+msgid "Screen recording"
+msgstr "Дэлгэцийн бичлэг"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "Энэ нь бусад аппыг оролцуулаад дэлгэц дээрх бүх зүйлийг харах боломжтой."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Control other apps"
+msgstr "Бусад аппыг удирдах"
+
+#: libs/kit/src/permissions.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "Энэ нь таны өмнөөс бусад аппад бичиж, товших боломжтой."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "Scanning codes"
+msgstr "Код скан хийх"
+
+#: libs/kit/src/permissions.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "Энэ нь QR код уншихын тулд камерыг асаах боломжтой. Кодын текстийг авах боловч зураг авахгүй."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everyone in your address books."
+msgstr "Энэ нь хаягийн дэвтэр дэх бүх хүний мэдээллийг уншиж, өөрчлөх боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "Энэ нь бүх имэйлийг уншиж, таны нэрээр имэйл илгээх боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "Энэ нь бүх мессежийг уншиж, таны нэрээр мессеж илгээх боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your reminders."
+msgstr "Энэ нь бүх сануулгыг уншиж, өөрчлөх боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "Calendars"
+msgstr "Календарь"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change all of your events."
+msgstr "Энэ нь бүх арга хэмжээг уншиж, өөрчлөх боломжтой."
+
+#: libs/kit/src/permissions.rs
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "Бичих хэрэгсэл"
+
+#: libs/kit/src/permissions.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "Энэ нь Тохиргоо хэсэгт сонгосон үйлчилгээ үзүүлэгчээр текстийг найруулуулах, орчуулуулах, хураангуйлуулах боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "Passwords"
+msgstr "Нууц үг"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "Энэ нь түгжээ нь тайлагдсан үед бүх нууц үгийг унших боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "It can show notifications while you use other apps."
+msgstr "Энэ нь бусад аппыг ашиглаж байх үед мэдэгдэл харуулах боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "Global keyboard shortcuts"
+msgstr "Бүх аппад үйлчлэх гарын товчлол"
+
+#: libs/kit/src/permissions.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "Энэ нь бусад аппыг ашиглаж байх үед тодорхой товчлуурт хариу үйлдэл үзүүлэх боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "Clipboard"
+msgstr "Түр санах ой"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "Энэ нь таны хуулсан зүйлийг буулгаагүй байсан ч унших боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "Nearby networks and devices"
+msgstr "Ойролцоох сүлжээ, төхөөрөмж"
+
+#: libs/kit/src/permissions.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "Энэ нь тэдгээрийн нэрийг харах боломжтой бөгөөд үүгээр таны байршлыг мэдэж болно."
+
+#. The name of a permission for apps, in a list and as a heading
+#: libs/kit/src/permissions.rs
+msgid "When widgets are visible"
+msgstr "Виджет харагдаж байх үе"
+
+#: libs/kit/src/permissions.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "Виджетүүд нь харагдмагц шинэчлэгдэж болно. Тэдгээрийг хэзээ харахыг апп мэдэх болно."
+
+#: libs/kit/src/permissions.rs
+msgid "All files"
+msgstr "Бүх файл"
+
+#: libs/kit/src/permissions.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "Энэ нь таны үндсэн хавтас болон бусад диск дээрх бүх зүйлийг уншиж, өөрчлөх боломжтой."
+
+#: libs/kit/src/permissions.rs
+msgid "Internet and local network"
+msgstr "Интернэт ба дотоод сүлжээ"
+
+#: libs/kit/src/permissions.rs
+msgid "It can send any data it has access to over the network."
+msgstr "Энэ нь хандах боломжтой аливаа өгөгдлийг сүлжээгээр илгээх боломжтой."
 
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"
@@ -501,10 +625,6 @@ msgstr "“Орчуулга” аппаар нээх"
 msgctxt "button"
 msgid "Translate"
 msgstr "Орчуулах"
-
-#: libs/kit/src/text_tools.rs
-msgid "Writing Tools"
-msgstr "Бичих хэрэгсэл"
 
 #: libs/kit/src/text_tools.rs
 msgid "Stop Speaking"

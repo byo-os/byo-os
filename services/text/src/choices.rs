@@ -78,7 +78,8 @@ impl Choice {
     }
 
     fn write(&self) -> String {
-        match self.value == self.label {
+        // A value with a `=` in it can't have another text next to it, so only the value is said then.
+        match self.value == self.label || self.value.contains('=') {
             true if self.value.contains('=') => format!("={}", self.value),
             true => self.value.clone(),
             false => format!("{}={}", self.value, self.label),
@@ -91,6 +92,8 @@ impl Choice {
 pub struct List {
     options: Vec<Choice>,
     icons: Vec<String>,
+    /// A second text for each, which tells apart those with the same name
+    details: Vec<String>,
     /// Which of them are in it now, if it is open
     shown: Vec<usize>,
     /// Which of these would be chosen with Enter
@@ -200,12 +203,16 @@ impl Tokens {
         true
     }
 
-    /// Those that are selected, as text
+    /// Those that are selected, as text. It becomes the same tokens again.
     fn text(&self) -> String {
         let all = self.range().map_or(&[][..], |r| &self.all[r]);
         let of = |t: &Token| match t.choice.value == t.choice.label {
             false if t.choice.value.contains('@') => {
-                format!("{} <{}>", t.choice.label, t.choice.value)
+                let label = t.choice.label.replace('"', "");
+                match label.contains([',', ';', '<', '>']) {
+                    true => format!("\"{label}\" <{}>", t.choice.value),
+                    false => format!("{label} <{}>", t.choice.value),
+                }
             }
             _ => t.choice.label.clone(),
         };
@@ -272,6 +279,7 @@ impl Field {
         let of = |name| prop(&self.props, name).unwrap_or_default();
         self.list.options = Choice::read_all(of("options"));
         self.list.icons = of("icons").split('\n').map(str::to_owned).collect();
+        self.list.details = of("details").split('\n').map(str::to_owned).collect();
         if self.kind != Kind::Tokens {
             return;
         }
@@ -557,6 +565,8 @@ impl Field {
                 let mut props = vec![Prop::val("label", choice.label.as_str())];
                 let icon = self.list.icons.get(*option).filter(|i| !i.is_empty());
                 props.extend(icon.map(|i| Prop::val("icon", i.as_str())));
+                let detail = self.list.details.get(*option).filter(|d| !d.is_empty());
+                props.extend(detail.map(|d| Prop::val("detail", d.as_str())));
                 props.extend(is_chosen.then(|| Prop::flag("checked")));
                 em.upsert("menu-item", &item(i), &props)?;
             }
@@ -982,6 +992,8 @@ mod tests {
         for text in ["a", "a=b", "=a=b"] {
             assert_eq!(Choice::read(text).write(), text);
         }
+        let odd = read_token("Ana <a=b@c.d>");
+        assert_eq!(odd.write(), "=a=b@c.d");
     }
 
     #[test]

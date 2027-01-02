@@ -230,12 +230,15 @@ impl Hardware {
         self.draw_host(name, page);
     }
 
+    /// Whether an answer about it hasn't come yet
+    pub fn waits_for(&self, object: &Object) -> bool {
+        self.requests.values().any(|r| *r == object.id)
+    }
+
     pub fn note(&self, object: &Object, state: String) -> String {
         match self.errors.get(&object.id) {
             Some(error) => explain(error).to_owned(),
-            None if self.requests.values().any(|r| *r == object.id) => {
-                tr!("Connecting…").to_owned()
-            }
+            None if self.waits_for(object) => tr!("Connecting…").to_owned(),
             None => state,
         }
     }
@@ -250,7 +253,7 @@ impl Hardware {
             row_with_icon("blue-main", names, tr!("Bluetooth"), "", page, |page| {
                 if is_on && !is(radio, "fixed") {
                     match is(radio, "scanning") {
-                        true => page.text("blue-scans", tr!("Searching…"), "text-xs text-fg-muted"),
+                        true => page.busy("blue-scans", tr!("Searching…"), "text-xs text-fg-muted"),
                         false => {
                             button("scan-bluetooth", tr!("Search for Devices"), "default", page)
                         }

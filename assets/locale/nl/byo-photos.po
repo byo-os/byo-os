@@ -152,6 +152,10 @@ msgid "Albums"
 msgstr "Albums"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "Foto’s laden…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "Video"
 
@@ -422,10 +426,6 @@ msgstr "De map ‘{folder}’ is niet beschikbaar."
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "Geen foto’s op dit apparaat"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "Foto’s laden…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

@@ -50,7 +50,7 @@ label = "Go"
 items = [
   { label = "Back", shortcut = "Alt+Left" },
   { label = "Forward", shortcut = "Alt+Right" },
-  { label = "Home", shortcut = "Alt+Home" },
+  { label = "Homepage", shortcut = "Alt+Home" },
   { separator = true },
   { label = "Open Location…", shortcut = "Ctrl+L" },
   { label = "Reopen Closed Tab", shortcut = "Ctrl+Shift+T" },
@@ -69,5 +69,5 @@ items = [
 label = "Tools"
 items = [
   { label = "Developer Tools", shortcut = "Ctrl+Shift+I" },
-  { label = "View Page Source", shortcut = "Ctrl+U" },
+  { label = "Show Page Source", shortcut = "Ctrl+U" },
 ]

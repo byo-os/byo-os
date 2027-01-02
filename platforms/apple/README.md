@@ -136,7 +136,7 @@ system has a material for that.
 
 ## Pictures for tests
 
-`BYO_HOST_SHOT=<path.png>` writes what is in the first window once nothing has changed for 700 ms, and `BYO_HOST_SHOT_EXIT=1` ends after that. It is drawn again for this, without the title bar, unless there is a toolbar in it.
+`BYO_HOST_SHOT=<path.png>` writes what is in the first window once nothing has changed for 700 ms, or after 10 seconds, and `BYO_HOST_SHOT_EXIT=1` ends after that. It is drawn again for this, without the title bar, unless there is a toolbar in it.
 
 ## When the system changes
 

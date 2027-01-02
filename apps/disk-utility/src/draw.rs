@@ -356,7 +356,7 @@ fn nothing(app: &App) -> Part {
         Some(Trouble::Failed(why)) => Empty::new(tr!("The disks couldn’t be read"))
             .note(cut(why, 400))
             .button("do-again", tr!("Try Again"), "primary"),
-        _ if !app.is_known => Empty::line(tr!("Loading…")),
+        _ if !app.is_known => Empty::busy(tr!("Loading…")),
         _ => Empty::new(tr!("No Disks")),
     };
     empty.part("nothing")

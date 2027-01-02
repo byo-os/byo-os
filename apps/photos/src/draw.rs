@@ -584,6 +584,9 @@ fn notice(app: &App) -> Option<Part> {
 }
 
 fn empty(app: &App) -> Part {
+    if app.is_waiting() {
+        return Empty::busy(tr!("Loading Photos…")).part("nothing");
+    }
     let nothing = app.nothing();
     let mut empty = Empty::new(nothing.title).icon(PHOTOS).note(nothing.text);
     for (name, label) in nothing.buttons {

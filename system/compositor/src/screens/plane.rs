@@ -122,10 +122,14 @@ pub fn fit_plane(
             *target = RenderTarget::Window(WindowRef::Primary);
             *settles = SETTLES;
             redraw.write(RequestRedraw);
-            camera.computed.target_info = screens.all.first().map(|main| RenderTargetInfo {
-                physical_size: main.pixels,
-                scale_factor: main.shown,
-            });
+            // Without any screen, it keeps the size that it had. With none, Bevy would go on drawing
+            // what it saw last, but without what it needs for that, and quit because of the error.
+            if let Some(main) = screens.all.first() {
+                camera.computed.target_info = Some(RenderTargetInfo {
+                    physical_size: main.pixels,
+                    scale_factor: main.shown,
+                });
+            }
             commands.entity(entity).remove::<Drawing>();
         }
         for (present, ..) in &presents {

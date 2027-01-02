@@ -418,7 +418,7 @@ fn without(app: &App, source: &dyn Source) -> Part {
             }
             nothing.part("nothing")
         }
-        State::Good => Empty::line(tr!("Loading…")).icon(CHART).part("nothing"),
+        State::Good => Empty::busy(tr!("Loading…")).part("nothing"),
     }
 }
 
@@ -569,11 +569,11 @@ fn chart(app: &App, source: &dyn Source, quote: &Quote, pictures: &mut Pictures)
                     if !has_line {
                         let class = "absolute inset-0 flex-row items-center justify-center";
                         page.view("plot-nothing", class, |page| {
-                            let text = match app.state(source) {
-                                State::Good => tr!("Loading…"),
-                                _ => tr!("No Chart"),
-                            };
-                            page.text("plot-text", text, "text-sm text-fg-muted");
+                            let class = "text-sm text-fg-muted";
+                            match app.state(source) {
+                                State::Good => page.busy("plot-text", tr!("Loading…"), class),
+                                _ => page.text("plot-text", tr!("No Chart"), class),
+                            }
                         });
                     }
                     let line = [
@@ -710,9 +710,9 @@ fn adding(app: &App) -> Vec<Part> {
         });
     }));
     if !app.note.is_empty() {
-        all.push(Part::new("text", "add-note", |id, page| {
-            page.text(id, &app.note, "text-sm text-fg-muted w-full shrink-0");
-        }));
+        let class = "text-sm text-fg-muted w-full shrink-0";
+        let is_busy = app.search.is_some();
+        all.push(Part::note("add-note", &app.note, class, is_busy));
     }
     if !app.found.is_empty() {
         all.push(results(app));

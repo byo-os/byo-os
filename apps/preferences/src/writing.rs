@@ -356,6 +356,10 @@ impl Writing {
             if matches!(self.models, Models::NotAllowed) {
                 return button("writing-allow", tr!("Allow…"), "default", page);
             }
+            if matches!(self.models, Models::Asked) {
+                let small = [val("size", "sm"), val("class", "flex-none")];
+                page.put("spinner", "writing-model-wait", &small);
+            }
             let mut options = options(&[(AUTO, tr!("Automatic")), ("-", "")]);
             for model in all {
                 // The first one is where the value ends.

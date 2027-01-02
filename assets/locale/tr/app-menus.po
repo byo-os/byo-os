@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "New Private Window"
+msgstr "Yeni Gizli Pencere"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Open File…"
+msgstr "Dosya Aç…"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Save Page As…"
+msgstr "Sayfayı Farklı Kaydet…"
+
+#. In the menu “View” of chromium
+#. In the menu “View” of firefox
+#. In the menu “View” of org.gnome.Epiphany
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.TextEditor
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Homepage"
+msgstr "Ana sayfa"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Open Location…"
+msgstr "Konum Aç…"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Reopen Closed Tab"
+msgstr "Kapatılan Sekmeyi Yeniden Aç"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show History"
+msgstr "Geçmişi Göster"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Downloads"
+msgstr "İndirilenleri Göster"
+
+#. In the menu bar of chromium
+#. In the menu bar of firefox
+#. In the menu bar of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Bookmarks"
+msgstr "Yer İmleri"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Add Bookmark…"
+msgstr "Yer İmi Ekle…"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show All Bookmarks"
+msgstr "Tüm Yer İmlerini Göster"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Developer Tools"
+msgstr "Geliştirici Araçları"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Page Source"
+msgstr "Sayfa Kaynağını Göster"
+
+#. In the menu of the app of org.gnome.Calculator
+#. In the menu of the app of org.gnome.Epiphany
+#. In the menu of the app of org.gnome.Evince
+#. In the menu of the app of org.gnome.Nautilus
+#. In the menu of the app of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.Calculator.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Keyboard Shortcuts"
+msgstr "Klavye Kısayolları"
+
+#. In the menu bar of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Mode"
+msgstr "Mod"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Basic"
+msgstr "Temel"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Financial"
+msgstr "Finansal"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Programming"
+msgstr "Programcı"
+
+#. In the menu “File” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Open a Copy"
+msgstr "Kopyasını Aç"
+
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Sidebar"
+msgstr "Kenar Çubuğu"
+
+#. In the menu “View” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Present"
+msgstr "Sunuyu Başlat"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Previous Page"
+msgstr "Önceki Sayfa"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Next Page"
+msgstr "Sonraki Sayfa"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "First Page"
+msgstr "İlk Sayfa"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Last Page"
+msgstr "Son Sayfa"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Go to Page…"
+msgstr "Sayfaya Git…"
+
+#. In the menu “File” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Properties"
+msgstr "Özellikler"
+
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Show Hidden Files"
+msgstr "Gizli Dosyaları Göster"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Enclosing Folder"
+msgstr "Üst Klasör"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Home"
+msgstr "Ana Klasör"
+
+#. In the menu “Edit” of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Go to Line…"
+msgstr "Satıra Git…"

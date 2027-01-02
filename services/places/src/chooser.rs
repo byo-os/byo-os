@@ -76,6 +76,8 @@ pub struct Chooser {
     results: Option<Vec<Spot>>,
     /// How that goes, or what went wrong
     pub note: String,
+    /// An answer will be there soon.
+    pub is_waiting: bool,
     favorites: Vec<Spot>,
     recent: Vec<Spot>,
     selected: Option<usize>,
@@ -88,6 +90,7 @@ impl Chooser {
             choice: Choice::default(),
             results: None,
             note: String::new(),
+            is_waiting: false,
             favorites: Vec::new(),
             recent: Vec::new(),
             selected: None,
@@ -188,10 +191,13 @@ impl Chooser {
             self.draw_list(),
         ];
         if !self.note.is_empty() {
-            all.push(Part::new("text", self.id("note"), |id, page| {
-                let class = "w-full shrink-0 text-xs text-fg-muted";
-                page.text(id, &self.note, class);
-            }));
+            let class = "w-full shrink-0 text-xs text-fg-muted";
+            all.push(Part::note(
+                self.id("note"),
+                &self.note,
+                class,
+                self.is_waiting,
+            ));
         }
         // What is in it isn't drawn here.
         all.push(Part::new("view", self.map(), |id, page| {

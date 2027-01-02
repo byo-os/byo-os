@@ -5452,6 +5452,27 @@ fn larger_pixels() {
     assert!(screens.plane().is_none());
 }
 
+/// Bevy quits if a camera that it has drawn with has no size anymore.
+#[test]
+fn the_camera_keeps_its_size_without_screens() {
+    let mut app = app();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera>>();
+    let camera = cameras.iter(world).next().unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    send(&mut app, "+display-settings d pixel-size=2");
+    app.update();
+    let world = app.world_mut();
+    let mut windows = world.query_filtered::<Entity, With<PrimaryWindow>>();
+    let window = windows.single(world).unwrap();
+    world.despawn(window);
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    assert!(screens.main().is_none() && screens.plane().is_none());
+    let size = app.world().get::<Camera>(camera).unwrap();
+    assert_eq!(size.physical_target_size(), Some(UVec2::new(640, 360)));
+}
+
 fn second_screen(app: &mut App) -> Entity {
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
@@ -6763,4 +6784,42 @@ fn a_pointer_of_a_controller_gets_onto_what_is_close() {
     // It is slower there.
     let on_it = go(".point compositor:pointer dx=10 snap");
     assert!((on_it.x - 135.5).abs() < 0.1, "{on_it}");
+}
+
+#[test]
+fn a_pointer_of_its_own_gets_onto_what_is_close() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+seat compositor:seat
+         +pointer b:p seat=compositor:seat
+         +view a:page class=\"w-[300px] h-[300px]\" {
+             +view a:button class=\"absolute left-[100px] top-[100px] w-[60px] h-[30px]\" focusable=controls {
+                 +view a:label class=\"w-[10px] h-[10px]\"
+             }
+         }",
+    );
+    app.update();
+    let mut go = |payload: &str| {
+        send(&mut app, payload);
+        for _ in 0..25 {
+            app.update();
+        }
+        let world = app.world_mut();
+        let object = world.resource::<IdMap>().get_entity("b:p");
+        let at = screens::remote::whereabouts(world, object).map(|(_, at)| at);
+        assert_eq!(world.resource::<screens::Screens>().mouse, None);
+        at
+    };
+    assert_eq!(go(".point b:p snap"), None);
+    let far = go(".point b:p x=200 y=200 .point b:p snap");
+    assert_eq!(far, Some(Vec2::new(200.0, 200.0)));
+    let close = go(".point b:p x=170 y=120 .point b:p snap").unwrap();
+    assert!((close - Vec2::new(130.0, 115.0)).length() < 0.1, "{close}");
+    let on_it = go(".point b:p dx=10 snap").unwrap();
+    assert!((on_it.x - 135.5).abs() < 0.1, "{on_it}");
+    // After it was away, it goes on from there.
+    assert_eq!(go("@pointer b:p disabled"), None);
+    let again = go("@pointer b:p ~disabled .point b:p dx=20").unwrap();
+    assert!((again.x - 155.5).abs() < 0.1, "{again}");
 }

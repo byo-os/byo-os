@@ -156,6 +156,10 @@ msgid "Albums"
 msgstr "الألبومات"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "جارٍ تحميل الصور…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "فيديو"
 
@@ -430,10 +434,6 @@ msgstr "المجلد \"{folder}\" غير متوفر."
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "لا توجد صور على هذا الجهاز"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "جارٍ تحميل الصور…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

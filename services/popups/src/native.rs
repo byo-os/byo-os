@@ -114,7 +114,12 @@ impl Drawing<'_> {
             page.put("native-item", &id, &[val("type", "separator")]);
             return;
         }
-        let mut props = vec![val("label", text(item, "label"))];
+        // Platforms have no second text.
+        let label = match text(item, "detail") {
+            "" => text(item, "label").to_owned(),
+            detail => format!("{} ({detail})", text(item, "label")),
+        };
+        let mut props = vec![val("label", label)];
         for name in TOLD {
             let value = text(item, name);
             // The others say where its items are from.

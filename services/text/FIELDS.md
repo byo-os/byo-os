@@ -80,6 +80,7 @@ A `combo-box` is a field with a list of values. One can choose one of them, or t
 |---|---|
 | `options` | Lines with a value and what people read, as for a `select`: `de=Germany`, or only one text for both |
 | `icons` | A line with the name of an icon for each |
+| `details` | A line with a second text for each, such as the address of someone. It is only shown in the list |
 | `strict` | Only these. What isn't one of them goes back to what was there |
 | `filter` | With `none`, the app finds what fits: it gets `!input`, and says new `options` |
 
@@ -95,7 +96,7 @@ What is typed into a `token-field` becomes a token with a comma, a semicolon, En
 | Prop | |
 |---|---|
 | `values`, `default-values` | A line for each: a value and what people read, such as `ana@example.com=Ana Silva`. With `=` in front, all that follows is the value |
-| `options`, `icons`, `filter`, `strict` | What is suggested while someone types, as for a combo box |
+| `options`, `icons`, `details`, `filter`, `strict` | What is suggested while someone types, as for a combo box |
 | `separators` | What ends a token, `,;` if it doesn't say |
 | `format`, `mask` | What each has to be. Others are red, and aren't refused |
 | `max` | How many there can be |

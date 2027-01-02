@@ -1743,6 +1743,8 @@ fn details_of_a_network() {
     has_not(&out, "+text-field field-address");
     let out = t.send("!change 0 field-method value=manual");
     has(&out, "+text-field field-address");
+    // What is still being typed counts, too.
+    t.send("!change 1 field-dns values=\"9.9.9.9\\n1.1.1.1\" !input 1 field-dns value=8.8.8.8");
     t.send("!input 0 field-address value=192.168.1 !press 2 sheet-apply");
     let number = number + 2;
     let out = t.send(&format!(".configure {number} error=invalid field=address"));
@@ -1755,6 +1757,7 @@ fn details_of_a_network() {
             number + 1
         ),
     );
+    has(&out, "dns=\"9.9.9.9, 1.1.1.1, 8.8.8.8\"");
     // It could be the connection that someone needs for this.
     let out = t.send(&format!(".configure {} trial=30", number + 1));
     has(&out, "-app-window device-sheet");

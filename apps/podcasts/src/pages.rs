@@ -481,7 +481,7 @@ pub fn draw(app: &App, pane: &Pane, numbers: &mut Numbers) -> Part {
                 match pane.list.is_empty() {
                     true => {
                         let empty = if app.busy.contains(number) {
-                            Empty::line(tr!("Loading…"))
+                            Empty::busy(tr!("Loading…"))
                         } else {
                             Empty::new(tr!("No Episodes"))
                         };
@@ -516,7 +516,7 @@ fn empty(app: &App, p: &str, view: &View, page: &mut Page) {
                 folder
             );
             let empty = if app.is_scanning {
-                Empty::line(tr!("Loading…"))
+                Empty::busy(tr!("Loading…"))
             } else {
                 Empty::new(tr!("No Audiobooks")).note(more)
             };
@@ -528,7 +528,7 @@ fn empty(app: &App, p: &str, view: &View, page: &mut Page) {
             let empty = if app.busy.is_empty() {
                 Empty::new(tr!("No Episodes"))
             } else {
-                Empty::line(tr!("Loading…"))
+                Empty::busy(tr!("Loading…"))
             };
             nothing(p, PODCASTS, empty, page);
         }
@@ -757,12 +757,11 @@ fn episode(app: &App, p: &str, id: &str, page: &mut Page) {
     match app.tab {
         Tab::Notes => show_notes(p, item, page),
         Tab::Chapters if parts.is_empty() => {
-            let text = if app.waits_for_chapters(&id.to_owned()) {
-                tr!("Loading…")
-            } else {
-                tr!("No Chapters")
-            };
-            page.text(&format!("{p}-wait"), text, "text-sm text-fg-muted");
+            let (id, is_waiting) = (format!("{p}-wait"), app.waits_for_chapters(&id.to_owned()));
+            match is_waiting {
+                true => page.busy(&id, tr!("Loading…"), "text-sm text-fg-muted"),
+                false => page.text(&id, tr!("No Chapters"), "text-sm text-fg-muted"),
+            }
         }
         Tab::Chapters => chapters(app, p, &what, &parts, page),
         Tab::Transcript => show_transcript(app, p, id, page),
@@ -893,12 +892,12 @@ pub fn transcript(app: &App, id: &str) -> Vec<Line> {
 fn show_transcript(app: &App, p: &str, id: &str, page: &mut Page) {
     let lines = transcript(app, id);
     if lines.is_empty() {
-        let text = match app.transcripts.get(id) {
-            Some(Some(Err(trouble))) => *trouble,
-            Some(None) => tr!("Loading…"),
-            _ => tr!("No Transcript"),
+        let (wait, class) = (format!("{p}-wait"), "text-sm text-fg-muted");
+        return match app.transcripts.get(id) {
+            Some(Some(Err(trouble))) => page.text(&wait, trouble, class),
+            Some(None) => page.busy(&wait, tr!("Loading…"), class),
+            _ => page.text(&wait, tr!("No Transcript"), class),
         };
-        return page.text(&format!("{p}-wait"), text, "text-sm text-fg-muted");
     }
     page.view(&format!("{p}-lines"), "w-full flex-col gap-1", |page| {
         for (i, said) in lines.iter().enumerate() {

@@ -81,6 +81,8 @@ it has the focus.
 | `dial` | as a `slider`, with `endless` if it goes around | as a `slider` |
 | `status-light` | `state`: `good`, `warning`, `bad`, `info` or `off`, `label` next to it, `aria-label`, which also says the state, and `shapes` if it may not only be a color. Hardly any platform has one, and ours is fine anywhere | |
 
+The last five are optional, and we draw those that a platform doesn’t have. There is a `spinner` on all but Qt, Win32 and the web, a `hyperlink` on all but Qt and Win32, a `dial` in Qt and on macOS, and a `help-button` only on macOS.
+
 `!press` for a `checkbox` or `switch` also works, and turns it over, for a platform that only says that.
 
 A `segmented` or `tabs` with too many options for a phone comes as `widget=select` if that is in `types`.

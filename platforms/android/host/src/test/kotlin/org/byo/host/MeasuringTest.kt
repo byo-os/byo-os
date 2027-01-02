@@ -41,6 +41,8 @@ class MeasuringTest {
             "slider" to measure("slider", "label" to "Size", "value" to "4"),
             "stepper" to measure("stepper", "value" to "3", "text" to "3 px"),
             "progress-bar" to measure("progress-bar", "value" to "0.5"),
+            "spinner" to measure("spinner", "label" to "Loading"),
+            "hyperlink" to measure("hyperlink", "url" to "https://example.org"),
             "small" to measure("button", "label" to "OK", "size" to "sm"),
             "large" to measure("button", "label" to "OK", "size" to "lg"),
         )

@@ -138,7 +138,7 @@ pub struct Engine<'a> {
 /// are what other tools for snapshots expect, too.
 const VOLUMES: [(&str, &str); 3] = [("@", ""), ("@home", "home"), ("@swap", "swap")];
 /// What has to be free in a partition for UEFI that others use, too. The signed ones of Ubuntu take about 6 MB.
-const FOR_BOOT_LOADER: u64 = 10 * MIB;
+const FOR_BOOT_LOADER: u64 = 10_000_000;
 /// How they are mounted, apart from `subvol`
 const HOW: &str = "compress=zstd:1,noatime";
 

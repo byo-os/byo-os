@@ -7,7 +7,7 @@ use byo_host_win32::widgets::Props;
 use byo_winui_bindings::*;
 use windows_core::{EventRevoker, Interface, Result};
 
-use super::{Env, Kind, Words};
+use super::{Env, Kind, Words, colors};
 use crate::xaml::{OrSay, Xaml};
 
 /// One that only shows something, and that nobody can get into
@@ -45,9 +45,23 @@ fn show(field: &Control, is_focused: bool) -> Result<()> {
     Ok(())
 }
 
+/// With what isn't right in it, it has another color. WinUI itself leaves that to apps.
+pub fn style(props: Props, env: &Env) -> String {
+    match props.has("invalid") && !props.has("disabled") {
+        true => format!("invalid {}", colors::style(env)),
+        false => String::new(),
+    }
+}
+
 impl TextFrame {
-    pub fn new() -> Result<Self> {
+    pub fn new(style: &str, env: &Env) -> Result<Self> {
         let field = frame()?;
+        if style.starts_with("invalid") {
+            let red = colors::solid(colors::critical(env.is_dark));
+            let states = ["", "PointerOver", "Focused"];
+            let edges = states.map(|state| (format!("TextControlBorderBrush{state}"), red));
+            colors::recolor(&field.element()?, &edges.into())?;
+        }
         let is_focused = Arc::new(AtomicBool::new(false));
         let loaded = field.framework()?.Loaded({
             let is_focused = is_focused.clone();

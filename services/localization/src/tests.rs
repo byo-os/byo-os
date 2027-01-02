@@ -208,3 +208,13 @@ fn mistakes_show_the_source() {
     // Only the one of the settings counts.
     assert_eq!(t.send("+region other:region language=ja"), "");
 }
+
+#[test]
+fn several_languages_in_one_object() {
+    let mut t = start();
+    t.send("?expand 0 app:main kind=catalog text-pt-BR='msgid \"Tea\"\nmsgstr \"Chá\"' text-ja='msgid \"Tea\"\nmsgstr \"茶\"'");
+    t.send("?expand 1 app:tea kind=t message=Tea");
+    has(&t.language("ja"), "content=茶");
+    t.send("?expand 2 app:main kind=catalog text-de='msgid \"Tea\"\nmsgstr \"Tee\"'");
+    has(&t.language("de"), "content=Tee");
+}
