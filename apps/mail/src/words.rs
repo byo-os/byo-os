@@ -256,18 +256,36 @@ pub fn is_safe(url: &str) -> bool {
     })
 }
 
-/// What is being typed: the part after the last comma, but not one in quotes, and where it begins
-pub fn last_part(text: &str) -> (usize, &str) {
+/// The people in a field as text: addresses, and their names if they have one
+pub fn read_people(text: &str) -> Vec<(String, String)> {
+    let mut parts = Vec::new();
     let (mut start, mut is_quoted) = (0, false);
     for (i, c) in text.char_indices() {
         match c {
             '"' => is_quoted = !is_quoted,
-            ',' | ';' if !is_quoted => start = i + 1,
+            ',' | ';' | '\n' if !is_quoted => {
+                parts.push(&text[start..i]);
+                start = i + 1;
+            }
             _ => {}
         }
     }
-    let part = &text[start..];
-    (start + part.len() - part.trim_start().len(), part.trim())
+    parts.push(&text[start..]);
+    let parts = parts.into_iter().map(str::trim).filter(|p| !p.is_empty());
+    parts.map(read_person).collect()
+}
+
+fn read_person(text: &str) -> (String, String) {
+    let inside = text.strip_suffix('>').and_then(|t| t.rsplit_once('<'));
+    match inside {
+        Some((name, address)) if address.contains('@') => {
+            let name = name.trim().trim_matches('"');
+            let name = if name.is_empty() { address } else { name };
+            (address.trim().to_owned(), name.to_owned())
+        }
+        // Whatever it is, nothing of it is lost.
+        _ => (text.to_owned(), text.to_owned()),
+    }
 }
 
 /// Someone as they are written into a field
@@ -385,12 +403,16 @@ mod tests {
 
     #[test]
     fn who_is_typed() {
-        assert_eq!(last_part("bo@x.org, an"), (10, "an"));
+        let pair = |a: &str, b: &str| (a.to_owned(), b.to_owned());
         assert_eq!(
-            last_part("\"Lund, Bo\" <bo@x.org>"),
-            (0, "\"Lund, Bo\" <bo@x.org>")
+            read_people("bo@x.org, \"Lund, Bo\" <bo@y.org>; <a@b.c>, an,"),
+            [
+                pair("bo@x.org", "bo@x.org"),
+                pair("bo@y.org", "Lund, Bo"),
+                pair("a@b.c", "a@b.c"),
+                pair("an", "an"),
+            ]
         );
-        assert_eq!(last_part("a, "), (3, ""));
         assert_eq!(
             show_person("Lund, Bo", "bo@x.org"),
             "\"Lund, Bo\" <bo@x.org>"

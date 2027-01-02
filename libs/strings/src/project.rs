@@ -16,6 +16,8 @@ pub const APPS: &str = "apps";
 pub const COMPONENTS: &str = "components";
 /// What is in `services/widgets/widgets`
 pub const WIDGETS: &str = "widgets";
+/// What is in `services/menus/menus`
+pub const MENUS: &str = "app-menus";
 
 pub struct Project {
     pub root: PathBuf,
@@ -271,6 +273,49 @@ impl Project {
         document
     }
 
+    /// The labels in menu bars for apps of others. `byo-menus` shows them, and finds words such as “File” with the context `menu`.
+    pub fn extract_menus(&self, common: &Document) -> Document {
+        fn find<'a>(items: Option<&'a toml::Value>, above: &str, all: &mut Vec<(&'a str, String)>) {
+            for item in items.and_then(|i| i.as_array()).into_iter().flatten() {
+                let Some(label) = item.get("label").and_then(|l| l.as_str()) else {
+                    continue;
+                };
+                all.push((label, above.to_owned()));
+                find(item.get("items"), &format!("In the menu “{label}”"), all);
+            }
+        }
+        let mut document = Document::default();
+        let folder = self.root.join("services/menus/menus");
+        let files = std::fs::read_dir(&folder).into_iter().flatten().flatten();
+        let mut files: Vec<_> = files.map(|f| f.path()).collect();
+        files.sort();
+        for path in files {
+            let Some(all) = self.toml(&path) else {
+                continue;
+            };
+            let name = path.file_stem().unwrap_or_default().to_string_lossy();
+            let place = path.strip_prefix(&self.root).unwrap_or(&path);
+            let mut found = Vec::new();
+            find(all.get("app"), "In the menu of the app", &mut found);
+            find(all.get("menu"), "In the menu bar", &mut found);
+            for (label, above) in found {
+                let is_known = |c: &Entry| {
+                    c.id == label && matches!(c.context.as_deref(), None | Some("menu"))
+                };
+                if !common.entries.iter().any(is_known) {
+                    let entry = Entry {
+                        id: label.to_owned(),
+                        comments: vec![format!("{above} of {name}")],
+                        places: vec![place.to_string_lossy().into_owned()],
+                        ..Entry::default()
+                    };
+                    add(&mut document, entry);
+                }
+            }
+        }
+        document
+    }
+
     /// The names of apps and their actions, from the files that the `.desktop` files are made from
     pub fn extract_apps(&self, common: &Document) -> Document {
         let mut document = Document::default();
@@ -339,6 +384,7 @@ impl Project {
         all.insert(APPS.to_owned(), self.extract_apps(&common));
         all.insert(COMPONENTS.to_owned(), self.extract_components(&common));
         all.insert(WIDGETS.to_owned(), self.extract_widgets(&common));
+        all.insert(MENUS.to_owned(), self.extract_menus(&common));
         for document in all.values_mut() {
             let fields = [
                 ("Project-Id-Version", "BYO/OS"),

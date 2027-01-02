@@ -450,7 +450,7 @@ fn stage(look: &mut Look, app: &App, page: &mut Page) {
             ];
             page.put("list-view", id, &props);
         }),
-        Stage::Loading => Empty::line(tr!("Loading…")).part("empty"),
+        Stage::Loading => Empty::busy(tr!("Loading…")).part("empty"),
         Stage::Nothing(title, note) => {
             let mut empty = Empty::new(title).note(note);
             if app.can_retry() {

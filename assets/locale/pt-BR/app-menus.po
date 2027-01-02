@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "New Private Window"
+msgstr "Nova Janela Privada"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Open File…"
+msgstr "Abrir Arquivo…"
+
+#. In the menu “File” of chromium
+#. In the menu “File” of firefox
+#. In the menu “File” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Save Page As…"
+msgstr "Salvar Página Como…"
+
+#. In the menu “View” of chromium
+#. In the menu “View” of firefox
+#. In the menu “View” of org.gnome.Epiphany
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.TextEditor
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Full Screen"
+msgstr "Tela Cheia"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Homepage"
+msgstr "Página inicial"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Open Location…"
+msgstr "Abrir Endereço…"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Reopen Closed Tab"
+msgstr "Reabrir Aba Fechada"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show History"
+msgstr "Mostrar Histórico"
+
+#. In the menu “Go” of chromium
+#. In the menu “Go” of firefox
+#. In the menu “Go” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Downloads"
+msgstr "Mostrar Downloads"
+
+#. In the menu bar of chromium
+#. In the menu bar of firefox
+#. In the menu bar of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Bookmarks"
+msgstr "Favoritos"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Add Bookmark…"
+msgstr "Adicionar Favorito…"
+
+#. In the menu “Bookmarks” of chromium
+#. In the menu “Bookmarks” of firefox
+#. In the menu “Bookmarks” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show All Bookmarks"
+msgstr "Mostrar Todos os Favoritos"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Developer Tools"
+msgstr "Ferramentas do Desenvolvedor"
+
+#. In the menu “Tools” of chromium
+#. In the menu “Tools” of firefox
+#. In the menu “Tools” of org.gnome.Epiphany
+#: services/menus/menus/chromium.toml
+#: services/menus/menus/firefox.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+msgid "Show Page Source"
+msgstr "Mostrar Código-Fonte da Página"
+
+#. In the menu of the app of org.gnome.Calculator
+#. In the menu of the app of org.gnome.Epiphany
+#. In the menu of the app of org.gnome.Evince
+#. In the menu of the app of org.gnome.Nautilus
+#. In the menu of the app of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.Calculator.toml
+#: services/menus/menus/org.gnome.Epiphany.toml
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Keyboard Shortcuts"
+msgstr "Atalhos de Teclado"
+
+#. In the menu bar of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Mode"
+msgstr "Modo"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Basic"
+msgstr "Básica"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Financial"
+msgstr "Financeira"
+
+#. In the menu “Mode” of org.gnome.Calculator
+#: services/menus/menus/org.gnome.Calculator.toml
+msgid "Programming"
+msgstr "Programador"
+
+#. In the menu “File” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Open a Copy"
+msgstr "Abrir uma Cópia"
+
+#. In the menu “View” of org.gnome.Evince
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Evince.toml
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Sidebar"
+msgstr "Barra Lateral"
+
+#. In the menu “View” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Present"
+msgstr "Apresentar"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Previous Page"
+msgstr "Página Anterior"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Next Page"
+msgstr "Próxima Página"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "First Page"
+msgstr "Primeira Página"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Last Page"
+msgstr "Última Página"
+
+#. In the menu “Go” of org.gnome.Evince
+#: services/menus/menus/org.gnome.Evince.toml
+msgid "Go to Page…"
+msgstr "Ir para a Página…"
+
+#. In the menu “File” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Properties"
+msgstr "Propriedades"
+
+#. In the menu “View” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Show Hidden Files"
+msgstr "Mostrar Arquivos Ocultos"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Enclosing Folder"
+msgstr "Pasta Superior"
+
+#. In the menu “Go” of org.gnome.Nautilus
+#: services/menus/menus/org.gnome.Nautilus.toml
+msgid "Home"
+msgstr "Pasta Pessoal"
+
+#. In the menu “Edit” of org.gnome.TextEditor
+#: services/menus/menus/org.gnome.TextEditor.toml
+msgid "Go to Line…"
+msgstr "Ir para a Linha…"

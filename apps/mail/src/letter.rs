@@ -4,17 +4,12 @@ use byo::Prop;
 use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
+use byo_kit::tokens::line;
 use byo_kit::{tr, tr_later, trc_later};
 
 use super::compose::{Composer, FIELDS};
 use super::draw::{Item, LINE, icon};
 use super::{APP, Account};
-
-/// How high a row with a field is, in pixels
-const ROW: usize = 34;
-
-/// What is above the first one
-const ABOVE: usize = 6;
 
 pub const MENUS: [(&str, &[Item]); 2] = [
     (
@@ -121,7 +116,6 @@ impl Drawn {
             .update_in("toolbar", &c.name("bar"), toolbar(c), page);
         self.form.update(&c.name("form"), form(c, accounts), page);
         let mut over = Vec::new();
-        over.extend(c.found.as_ref().map(|_| found(c)));
         over.extend(c.link.as_ref().map(|link| link_card(c, link)));
         self.over.update(&c.name("over"), over, page);
         self.titles
@@ -242,10 +236,14 @@ fn form(c: &Composer, accounts: &[Account]) -> Vec<Part> {
 }
 
 fn row(id: &str, label: &str, page: &mut Page, inside: impl FnOnce(&mut Page)) {
-    let class = format!("w-full h-[{ROW}px] px-4 shrink-0 flex-row items-center gap-2");
-    page.view(id, &class, |page| {
-        let class = "w-14 shrink-0 text-sm text-fg-muted truncate";
-        page.text(&format!("{id}-label"), label, class);
+    // With many people in it, it has several lines, and the label stays at the first one.
+    let class = "w-full px-4 py-[3px] shrink-0 flex-row items-start gap-2";
+    page.view(id, class, |page| {
+        let class = "w-14 h-control shrink-0 flex-row items-center";
+        page.view(&format!("{id}-start"), class, |page| {
+            let class = "w-full text-sm text-fg-muted truncate";
+            page.text(&format!("{id}-label"), label, class);
+        });
         inside(page);
     });
 }
@@ -263,22 +261,46 @@ fn field(c: &Composer, name: &'static str) -> Part {
         row(id, label, page, |page| {
             let is_first = name == "to" && c.is_new;
             let mut props = vec![
-                val("value", c.first(name)),
+                val("aria-label", label),
                 val("events", "input,change"),
                 val("class", "flex-1 min-w-0"),
             ];
-            if name != "subject" {
-                props.push(val("spelling", "off"));
-            }
             flag_if(&mut props, "autofocus", is_first);
-            page.put("text-field", &c.name(name), &props);
+            let Some(people) = c.people(name) else {
+                props.push(val("value", c.first(name)));
+                return page.put("text-field", &c.name(name), &props);
+            };
+            // Contacts has found them already, also by other things than their names.
+            let found = c.found.iter().filter(|f| f.field == name);
+            let found: Vec<_> = found.flat_map(|f| &f.people).collect();
+            let options = found.iter().map(|(name, address)| line(address, name));
+            let details = found.iter().map(|(name, address)| match name == address {
+                true => "",
+                false => address,
+            });
+            props.extend([
+                val("values", people.values()),
+                val("options", options.collect::<Vec<_>>().join("\n")),
+                val("details", details.collect::<Vec<_>>().join("\n")),
+                val("filter", "none"),
+                val("format", "email"),
+                val("spelling", "off"),
+            ]);
+            page.put("token-field", &c.name(name), &props);
             if name == "to" && !c.has_copies {
                 let props = [
                     val("label", tr!("Cc, Bcc")),
                     val("variant", "ghost"),
                     val("size", "sm"),
                 ];
-                page.put("button", &c.name("do-copies"), &props);
+                let around = format!("{id}-end");
+                page.view(
+                    &around,
+                    "h-control shrink-0 flex-row items-center",
+                    |page| {
+                        page.put("button", &c.name("do-copies"), &props);
+                    },
+                );
             }
         });
     })
@@ -326,7 +348,7 @@ fn files(c: &Composer) -> Part {
                 });
             }
             if c.is_attaching {
-                page.text(&c.name("busy"), tr!("Attaching…"), "text-xs text-fg-muted");
+                page.busy(&c.name("busy"), tr!("Attaching…"), "text-xs text-fg-muted");
             }
         });
     })
@@ -355,52 +377,6 @@ fn body(c: &Composer) -> Part {
         // The answer goes above what is quoted.
         flag_if(&mut props, "autofocus", !c.is_new);
         page.put("text-field", id, &props);
-    })
-}
-
-/// People who may be meant by what someone is typing
-fn found(c: &Composer) -> Part {
-    Part::new("view", c.name("found"), |id, page| {
-        let Some(found) = &c.found else { return };
-        let (row, around) = match byo_kit::device::is_phone(&c.name("")) {
-            true => (44, 26),
-            false => (28, 14),
-        };
-        let at = rows(c).position(|name| name == found.field).unwrap_or(0);
-        let props = [
-            val("class", "absolute start-20 end-4 flex-col skin-floating"),
-            val("top", (ABOVE + (at + 1) * ROW).to_string()),
-            val("height", (found.people.len() * row + around).to_string()),
-            // The field still has the keyboard.
-            flag("focus-over"),
-        ];
-        page.put_with("view", id, &props, |page| {
-            let list = c.name("people");
-            let props = [
-                val("count", found.people.len().to_string()),
-                val("item-height", row.to_string()),
-                flag("exact"),
-                val("selected", found.at.to_string()),
-                val("class", "w-full flex-1 min-h-0"),
-            ];
-            page.put_with("list-view", &list, &props, |page| {
-                for (i, (name, address)) in found.people.iter().enumerate() {
-                    let id = c.name(&format!("person-{i}"));
-                    let props = [val("index", i.to_string()), val("class", "w-full h-full")];
-                    page.put_with("list-item", &id, &props, |page| {
-                        // The first one is selected already, so the list wouldn't tell if someone clicks on it.
-                        let class = "w-full h-full flex-row items-center gap-2 px-2";
-                        let inside = [val("class", class), val("events", "pointerdown")];
-                        page.put_with("view", &format!("{id}-in"), &inside, |page| {
-                            let class = "text-sm text-fg truncate shrink min-w-0";
-                            page.text(&format!("{id}-name"), name, class);
-                            let class = "text-xs text-fg-muted truncate flex-1 min-w-0";
-                            page.text(&format!("{id}-address"), address, class);
-                        });
-                    });
-                }
-            });
-        });
     })
 }
 

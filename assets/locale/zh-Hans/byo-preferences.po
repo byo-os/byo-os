@@ -2111,7 +2111,6 @@ msgstr "保存到"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "剪贴板"
 
@@ -2208,7 +2207,6 @@ msgid "Lock before sleep"
 msgstr "睡眠前锁定"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "密码"
 
@@ -2613,7 +2611,6 @@ msgid "recordings videos screen capture"
 msgstr "录屏 录制 视频 截屏 捕捉屏幕"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "写作工具"
@@ -4230,129 +4227,6 @@ msgstr[0] "{count} 小时前使用过"
 msgid "Used {count} day ago"
 msgid_plural "Used {count} days ago"
 msgstr[0] "{count} 天前使用过"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "录屏"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "控制其他应用"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "扫码"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "联系人"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "邮件"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "消息"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "提醒事项"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "日历"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "全局键盘快捷键"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "附近的网络和设备"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "小组件是否可见"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "所有文件"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "互联网和本地网络"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "它可以看到屏幕上的所有内容，包括其他应用。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "它可以像你本人一样在其他应用中键入和点击。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "它可以打开相机来读取二维码。它会获得二维码中的文本，但不会获得图片。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "它可以读取和更改通讯录中的所有联系人。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "它可以读取你的所有邮件，并以你的名义发送邮件。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "它可以读取你的所有消息，并以你的名义发送消息。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "它可以读取和更改你的所有提醒事项。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "它可以读取和更改你的所有日程。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "它可以让你在“设置”中选择的提供商改写、翻译和总结文本。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "密码解锁期间，它可以读取你的所有密码。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "它可以在你使用其他应用时显示通知。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "它可以在你使用其他应用时响应某些按键。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "它可以读取你复制的内容，即使你没有粘贴。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "它可以看到它们的名称，这可能会暴露你的位置。"
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "它的小组件可以在你看到时立即更新。它会知道你何时查看小组件。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "它可以读取和更改个人文件夹及其他磁盘上的所有内容。"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "它可以通过网络发送它有权访问的任何数据。"
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6646,6 +6520,96 @@ msgstr "仅在你选择写作工具时才会发送文本"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "已允许接收文本"
+
+#~ msgid "Screen recording"
+#~ msgstr "录屏"
+
+#~ msgid "Control other apps"
+#~ msgstr "控制其他应用"
+
+#~ msgid "Scanning codes"
+#~ msgstr "扫码"
+
+#~ msgid "Contacts"
+#~ msgstr "联系人"
+
+#~ msgid "Mail"
+#~ msgstr "邮件"
+
+#~ msgid "Messages"
+#~ msgstr "消息"
+
+#~ msgid "Reminders"
+#~ msgstr "提醒事项"
+
+#~ msgid "Calendars"
+#~ msgstr "日历"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "全局键盘快捷键"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "附近的网络和设备"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "小组件是否可见"
+
+#~ msgid "All files"
+#~ msgstr "所有文件"
+
+#~ msgid "Internet and local network"
+#~ msgstr "互联网和本地网络"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "它可以看到屏幕上的所有内容，包括其他应用。"
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "它可以像你本人一样在其他应用中键入和点击。"
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "它可以打开相机来读取二维码。它会获得二维码中的文本，但不会获得图片。"
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "它可以读取和更改通讯录中的所有联系人。"
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "它可以读取你的所有邮件，并以你的名义发送邮件。"
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "它可以读取你的所有消息，并以你的名义发送消息。"
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "它可以读取和更改你的所有提醒事项。"
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "它可以读取和更改你的所有日程。"
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "它可以让你在“设置”中选择的提供商改写、翻译和总结文本。"
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "密码解锁期间，它可以读取你的所有密码。"
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "它可以在你使用其他应用时显示通知。"
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "它可以在你使用其他应用时响应某些按键。"
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "它可以读取你复制的内容，即使你没有粘贴。"
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "它可以看到它们的名称，这可能会暴露你的位置。"
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "它的小组件可以在你看到时立即更新。它会知道你何时查看小组件。"
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "它可以读取和更改个人文件夹及其他磁盘上的所有内容。"
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "它可以通过网络发送它有权访问的任何数据。"
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "使用方向键或左摇杆在控件之间移动，使用右摇杆滚动"

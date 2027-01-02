@@ -65,7 +65,7 @@ pub fn follow(
         let texts = nodes.p0();
         let place = text
             .and_then(|e| texts.get(e).ok())
-            .and_then(|t| place(t, caret));
+            .and_then(|t| place(t, caret, view.at_start));
         let corner = screens.plane().map_or(Vec2::ZERO, |plane| {
             space(&screens, plane, Some(node), (Some(view), is_everywhere)).min
         });
@@ -95,7 +95,8 @@ pub fn follow(
     }
 }
 
-/// Where a line ends at a caret: below it, or next to it if lines go down. `None` if one can't see that.
+/// Where a line ends at a caret: below it, or next to it if lines go down. With `at_start`, it is the other side. `None` if one
+/// can't see the caret.
 fn place(
     (props, block, node, transform, clip, visibility): (
         &TextProps,
@@ -106,6 +107,7 @@ fn place(
         Option<&InheritedVisibility>,
     ),
     caret: (usize, bool),
+    at_start: bool,
 ) -> Option<Vec2> {
     if visibility.is_some_and(|v| !v.get()) || node.size() == Vec2::ZERO {
         return None;
@@ -127,9 +129,14 @@ fn place(
     if part < whole / 2.0 {
         return None;
     }
-    Some(match writing {
-        Writing::Horizontal => Vec2::new(middle.x, rect.max.y),
-        Writing::VerticalRl => Vec2::new(rect.min.x, middle.y),
-        Writing::VerticalLr => Vec2::new(rect.max.x, middle.y),
+    Some(match (writing, at_start) {
+        (Writing::Horizontal, false) => Vec2::new(middle.x, rect.max.y),
+        (Writing::Horizontal, true) => Vec2::new(middle.x, rect.min.y),
+        (Writing::VerticalRl, false) | (Writing::VerticalLr, true) => {
+            Vec2::new(rect.min.x, middle.y)
+        }
+        (Writing::VerticalLr, false) | (Writing::VerticalRl, true) => {
+            Vec2::new(rect.max.x, middle.y)
+        }
     })
 }

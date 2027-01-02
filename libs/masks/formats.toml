@@ -1703,6 +1703,13 @@ masks = ["0{1,3}.0{1,3}.0{1,3}.0{1,3}"]
 check = "ipv4"
 
 [[format]]
+id = "ipv4-mask"
+name = "IPv4 subnet mask"
+kind = "network"
+masks = ["0{1,3}.0{1,3}.0{1,3}.0{1,3}", "0{1,2}"]
+check = "ipv4-mask"
+
+[[format]]
 id = "ipv4-cidr"
 name = "IPv4 network"
 kind = "network"
@@ -1776,6 +1783,13 @@ name = "URL"
 kind = "computing"
 masks = ["[^\\s]{3,2048}"]
 check = "url"
+
+[[format]]
+id = "website"
+name = "Website"
+kind = "computing"
+masks = ["[^\\s]{3,2048}"]
+check = "website"
 
 [[format]]
 id = "uuid"

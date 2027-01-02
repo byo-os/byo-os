@@ -152,6 +152,10 @@ msgid "Albums"
 msgstr "ᠵᠢᠷᠤᠭ᠎ᠤᠨ ᠴᠣᠮᠣᠭ"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "ᠸᠢᠳᠧᠣ᠋"
 
@@ -422,10 +426,6 @@ msgstr "《{folder}》 ᠭᠡᠬᠦ ᠬᠠᠪᠴᠢᠭᠤᠷ᠎ᠢ ᠬᠡᠷᠡ�
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "ᠡᠨᠡ ᠲᠥᠬᠥᠭᠡᠷᠦᠮᠵᠢ ᠳᠡᠭᠡᠷ᠎ᠡ ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ ᠦᠭᠡᠢ"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "ᠭᠡᠷᠡᠯ ᠵᠢᠷᠤᠭ᠎ᠢ ᠠᠴᠢᠶᠠᠯᠠᠵᠤ ᠪᠠᠢᠨ᠎ᠠ…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

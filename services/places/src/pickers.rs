@@ -779,11 +779,13 @@ impl Places {
 
     /// Say something in a chooser, such as what went wrong.
     pub(super) fn note(&mut self, number: u64, text: &str) {
+        let is_waiting = matches!(&self.asked, Some((_, n, _)) if *n == number);
         let Some(at) = self.chooser_at(number) else {
             return;
         };
         if let Some(chooser) = self.chooser(&at) {
             text.clone_into(&mut chooser.note);
+            chooser.is_waiting = is_waiting;
         }
         self.redraw_at(&at);
     }

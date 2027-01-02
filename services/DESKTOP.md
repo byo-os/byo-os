@@ -230,6 +230,7 @@ hide. If the object goes, the panel is at the top right, as with `panel-look=cor
 - `disabled` ones are shown, but can't be chosen.
 - `icon` and `shortcut` are only there to be shown. An `icon` is a picture such as `$img(3)`, or names as for an
   [`icon`](icons/ICONS.md).
+- `detail` is a second text at the end, which tells apart what has the same `label`, such as the address of someone.
 - Items in an item are a submenu. If it should be filled only once it is opened, it is empty
   and has the flag `submenu`, and gets `!open-menu` as well.
 

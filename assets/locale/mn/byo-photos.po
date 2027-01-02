@@ -152,6 +152,10 @@ msgid "Albums"
 msgstr "Цомог"
 
 #: apps/photos/src/draw.rs
+msgid "Loading Photos…"
+msgstr "Зургийг ачаалж байна…"
+
+#: apps/photos/src/draw.rs
 msgid "Video"
 msgstr "Видео"
 
@@ -422,10 +426,6 @@ msgstr "“{folder}” хавтсыг ашиглах боломжгүй байн
 #: apps/photos/src/main.rs
 msgid "No Photos on This Device"
 msgstr "Энэ төхөөрөмж дээр зураг алга"
-
-#: apps/photos/src/main.rs
-msgid "Loading Photos…"
-msgstr "Зургийг ачаалж байна…"
 
 #: apps/photos/src/main.rs
 msgid "Add a folder that contains photos, or import them from a camera."

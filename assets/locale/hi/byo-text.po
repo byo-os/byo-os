@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr "विकल्प दिखाएँ"
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "चयन हटाएँ"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "कोई अनुमान नहीं मिला"
 

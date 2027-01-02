@@ -11,6 +11,11 @@ msgid "Show Choices"
 msgstr "Tampilkan Pilihan"
 
 #: services/text/src/menu.rs
+#: services/text/src/touch.rs
+msgid "Deselect"
+msgstr "Batalkan Pilihan"
+
+#: services/text/src/menu.rs
 msgid "No Guesses Found"
 msgstr "Tidak Ada Tebakan"
 

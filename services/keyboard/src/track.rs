@@ -7,6 +7,7 @@ use byo::Prop;
 use byo_kit::gestures::{Do, Gestures, Phase};
 use byo_kit::motion::Point;
 use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::own_pointer;
 use byo_kit::props::{get, number};
 
 /// The pointer that people have here
@@ -34,8 +35,6 @@ impl Default for Track {
 
 /// The pointer that one on a phone has
 const OWN: &str = "track-pointer";
-/// The IDs of pointers that programs have made, such as that
-const OTHERS: std::ops::RangeInclusive<i64> = 2..=99;
 
 /// What a view needs to be one
 pub fn props(class: String) -> [Prop; 3] {
@@ -64,14 +63,8 @@ impl Track {
             let Some(at) = at else {
                 return em.destroy("pointer", OWN);
             };
-            let props = [val("seat", "compositor:seat"), val("color", "#17171c")];
-            em.upsert("pointer", OWN, &props)?;
-            let mut to = vec![
-                val("x", format!("{:.0}", at.x)),
-                val("y", format!("{:.0}", at.y)),
-            ];
-            to.extend(screen.map(|id| val("screen", id)));
-            em.message("point", OWN, &to)
+            own_pointer::show(em, OWN)?;
+            own_pointer::put(em, OWN, (at.x, at.y), screen)
         });
     }
 
@@ -92,9 +85,8 @@ impl Track {
             y: number(props, "y").unwrap_or(0.0),
         };
         // A mouse is what it would move, unless it moves its own. That one can't move itself.
-        let is_other = || !OTHERS.contains(&id.parse().unwrap_or(1));
         let is_finger = matches!(get(props, "pointer-type"), Some("touch" | "pen"))
-            || self.has_own && is_other();
+            || self.has_own && !own_pointer::is_made(props);
         let mut acts = Vec::new();
         match kind {
             "pointerdown" if is_finger => self.gestures.down(id, at, false, time, &mut acts),

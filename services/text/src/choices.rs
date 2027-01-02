@@ -78,7 +78,8 @@ impl Choice {
     }
 
     fn write(&self) -> String {
-        match self.value == self.label {
+        // A value with a `=` in it can't have another text next to it, so only the value is said then.
+        match self.value == self.label || self.value.contains('=') {
             true if self.value.contains('=') => format!("={}", self.value),
             true => self.value.clone(),
             false => format!("{}={}", self.value, self.label),
@@ -91,6 +92,8 @@ impl Choice {
 pub struct List {
     options: Vec<Choice>,
     icons: Vec<String>,
+    /// A second text for each, which tells apart those with the same name
+    details: Vec<String>,
     /// Which of them are in it now, if it is open
     shown: Vec<usize>,
     /// Which of these would be chosen with Enter
@@ -181,6 +184,15 @@ impl Tokens {
         (a.min(b) < end).then(|| a.min(b)..end)
     }
 
+    /// None of them is selected any more.
+    pub fn leave(&mut self) {
+        self.picked = None;
+    }
+
+    pub fn has_picked(&self) -> bool {
+        self.range().is_some()
+    }
+
     /// Remove those that are selected.
     fn remove_picked(&mut self) -> bool {
         let Some(range) = self.range() else {
@@ -191,12 +203,16 @@ impl Tokens {
         true
     }
 
-    /// Those that are selected, as text
+    /// Those that are selected, as text. It becomes the same tokens again.
     fn text(&self) -> String {
         let all = self.range().map_or(&[][..], |r| &self.all[r]);
         let of = |t: &Token| match t.choice.value == t.choice.label {
             false if t.choice.value.contains('@') => {
-                format!("{} <{}>", t.choice.label, t.choice.value)
+                let label = t.choice.label.replace('"', "");
+                match label.contains([',', ';', '<', '>']) {
+                    true => format!("\"{label}\" <{}>", t.choice.value),
+                    false => format!("{label} <{}>", t.choice.value),
+                }
             }
             _ => t.choice.label.clone(),
         };
@@ -263,6 +279,7 @@ impl Field {
         let of = |name| prop(&self.props, name).unwrap_or_default();
         self.list.options = Choice::read_all(of("options"));
         self.list.icons = of("icons").split('\n').map(str::to_owned).collect();
+        self.list.details = of("details").split('\n').map(str::to_owned).collect();
         if self.kind != Kind::Tokens {
             return;
         }
@@ -548,6 +565,8 @@ impl Field {
                 let mut props = vec![Prop::val("label", choice.label.as_str())];
                 let icon = self.list.icons.get(*option).filter(|i| !i.is_empty());
                 props.extend(icon.map(|i| Prop::val("icon", i.as_str())));
+                let detail = self.list.details.get(*option).filter(|d| !d.is_empty());
+                props.extend(detail.map(|d| Prop::val("detail", d.as_str())));
                 props.extend(is_chosen.then(|| Prop::flag("checked")));
                 em.upsert("menu-item", &item(i), &props)?;
             }
@@ -693,9 +712,19 @@ impl Daemon {
             return Ok(None);
         }
         let is_press = kind == &EventKind::PointerDown;
+        if is_press && prop(props, "button") == Some("2") && number.is_some() {
+            return self.token_menu(&id, &seat, number, props).map(Some);
+        }
         if is_press && !matches!(prop(props, "button"), None | Some("0")) {
             return Ok(Some(Handled::No));
         }
+        // What fingers have selected in the text isn't meant any more.
+        if is_press {
+            self.end_touch(&id)?;
+        }
+        let Some(field) = self.fields.get_mut(&id) else {
+            return Ok(None);
+        };
         let had_focus = field.has(&seat);
         if name == "open" {
             if !is_press {
@@ -745,6 +774,50 @@ impl Daemon {
         self.update(&id, &seat, false)?;
         self.report(&id, &seat, old, false)?;
         Ok(Some(Handled::Yes))
+    }
+
+    /// The right button, or a finger that is held, is for the menu. That is about all that are selected, if this is one of them.
+    fn token_menu(
+        &mut self,
+        id: &str,
+        seat: &str,
+        number: Option<u64>,
+        props: &[Prop],
+    ) -> io::Result<Handled> {
+        self.end_touch(id)?;
+        let Some(field) = self.fields.get_mut(id).filter(|f| !f.has_no_menu()) else {
+            return Ok(Handled::No);
+        };
+        let mut all = field.tokens.all.iter();
+        let Some(at) = all.position(|t| Some(t.number) == number) else {
+            return Ok(Handled::No);
+        };
+        if !field.tokens.range().is_some_and(|r| r.contains(&at)) {
+            field.tokens.picked = Some((at, at));
+        }
+        let had_focus = field.has(seat);
+        self.take_focus(id, seat, !had_focus)?;
+        self.update(id, seat, false)?;
+        let (x, y) = crate::place(props);
+        let at = [Prop::val("x", x.to_string()), Prop::val("y", y.to_string())];
+        self.open_menu(id, seat, &at)?;
+        Ok(Handled::Yes)
+    }
+
+    /// Cut, copy or deselect tokens.
+    pub fn take_picked(&mut self, id: &str, seat: &str, name: &str) -> io::Result<()> {
+        let Some(field) = self.fields.get_mut(id) else {
+            return Ok(());
+        };
+        if name == "deselect" {
+            field.tokens.picked = None;
+            return Ok(());
+        }
+        let text = field.tokens.text();
+        if name == "cut" && !field.editor.is_read_only {
+            field.tokens.remove_picked();
+        }
+        self.copy(seat, text, None)
     }
 
     /// A key that is for the list or the tokens, or that changes a number. Nothing if it is for the text.
@@ -817,11 +890,8 @@ impl Daemon {
                     Ok(Some(Handled::Yes))
                 }
                 ("c" | "x", true) => {
-                    let text = field.tokens.text();
-                    if letter == "x" && can_change {
-                        field.tokens.remove_picked();
-                    }
-                    self.copy(seat, text, None)?;
+                    let name = if letter == "x" { "cut" } else { "copy" };
+                    self.take_picked(id, seat, name)?;
                     Ok(Some(Handled::Yes))
                 }
                 _ => Ok(None),
@@ -906,7 +976,7 @@ impl Daemon {
     /// Say what is selected, for `.select` with tokens: none of them is any more.
     pub fn leave_tokens(&mut self, id: &str) {
         if let Some(field) = self.fields.get_mut(id) {
-            field.tokens.picked = None;
+            field.tokens.leave();
         }
     }
 }
@@ -922,6 +992,8 @@ mod tests {
         for text in ["a", "a=b", "=a=b"] {
             assert_eq!(Choice::read(text).write(), text);
         }
+        let odd = read_token("Ana <a=b@c.d>");
+        assert_eq!(odd.write(), "=a=b@c.d");
     }
 
     #[test]

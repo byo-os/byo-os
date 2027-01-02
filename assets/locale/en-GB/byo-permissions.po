@@ -6,6 +6,5 @@ msgstr ""
 "Language: en_GB\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: services/permissions/src/words.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "It can have text rewritten, translated and summarised by the provider you’ve chosen in Settings."
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "It can have text rewritten, translated and summarised by the provider you’ve chosen in Settings."

@@ -19,6 +19,15 @@ fn ipv6(text: &str) -> bool {
     text.parse::<std::net::Ipv6Addr>().is_ok()
 }
 
+/// `255.255.255.0` or `24`
+fn ipv4_mask(text: &str) -> bool {
+    if !text.contains('.') {
+        return is_number(text, 32) && text != "0";
+    }
+    let bits = text.parse::<std::net::Ipv4Addr>().map_or(0, u32::from);
+    bits != 0 && bits.leading_ones() + bits.trailing_zeros() == 32
+}
+
 fn network(text: &str, is_address: fn(&str) -> bool, most: u64) -> bool {
     let parts = text.split_once('/');
     parts.is_some_and(|(address, bits)| is_address(address) && is_number(bits, most))
@@ -190,6 +199,18 @@ fn url(text: &str) -> bool {
     }
 }
 
+/// A URL of the web, or one without `https://`, as people write them
+fn website(text: &str) -> bool {
+    let start = text.to_ascii_lowercase();
+    match start.starts_with("http://") || start.starts_with("https://") {
+        true => url(text),
+        false => {
+            let host = text.split(['/', ':', '?', '#']).next();
+            host.is_some_and(|h| h.contains('.')) && url(&format!("https://{text}"))
+        }
+    }
+}
+
 fn version(text: &str) -> bool {
     let (text, build) = match text.split_once('+') {
         Some((text, build)) => (text, Some(build)),
@@ -312,6 +333,7 @@ pub fn tidy_ipv6(text: &str) -> Option<String> {
 pub fn check(name: &str, text: &str) -> Option<bool> {
     Some(match name {
         "ipv4" => ipv4(text),
+        "ipv4-mask" => ipv4_mask(text),
         "ipv4-cidr" => network(text, ipv4, 32),
         "ipv6" => ipv6(text),
         "ipv6-canonical" => tidy_ipv6(text).is_some_and(|t| t == text),
@@ -324,6 +346,7 @@ pub fn check(name: &str, text: &str) -> Option<bool> {
         "hostname" => host_name(text),
         "email" => email(text),
         "url" => url(text),
+        "website" => website(text),
         "semver" => version(text),
         "asn" => {
             let number = text.strip_prefix("AS").unwrap_or(text);

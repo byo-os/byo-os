@@ -180,6 +180,11 @@ impl Hardware {
                         ];
                         page.put("icon", &format!("{id}-lock"), &props);
                     }
+                    if state == "connecting" || self.waits_for(network) {
+                        // There is no space for it on a phone, and the note says it, too.
+                        let small = [val("size", "sm"), val("class", "flex-none phone:hidden")];
+                        page.put("spinner", &format!("{id}-wait"), &small);
+                    }
                     if has_details {
                         button(&format!("details-{id}"), tr!("Details…"), "default", page);
                     }

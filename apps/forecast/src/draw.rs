@@ -291,7 +291,7 @@ fn content(app: &App) -> Vec<Part> {
         return adding(app);
     }
     let Some(weather) = app.weather() else {
-        return vec![Empty::line(tr!("Loading…")).icon(UNKNOWN).part("nothing")];
+        return vec![Empty::busy(tr!("Loading…")).part("nothing")];
     };
     let Some(now) = &weather.now else {
         return vec![head(app, weather, None), without(app, weather)];
@@ -330,7 +330,7 @@ fn without(app: &App, weather: &Weather) -> Part {
                 false => nothing,
             }
         }
-        _ => Empty::line(tr!("Loading forecast…")).icon(UNKNOWN),
+        _ => Empty::busy(tr!("Loading forecast…")),
     };
     nothing.part("nothing")
 }

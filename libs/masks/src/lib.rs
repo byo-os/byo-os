@@ -68,7 +68,7 @@ struct All {
 }
 
 /// Those that say which characters there can be, but not where
-const FREE: [&str; 16] = [
+const FREE: [&str; 17] = [
     "ipv6",
     "ipv6-canonical",
     "ipv6-zone",
@@ -76,6 +76,7 @@ const FREE: [&str; 16] = [
     "hostname",
     "email",
     "url",
+    "website",
     "semver",
     "coordinates",
     "isbn-13",

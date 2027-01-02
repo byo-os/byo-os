@@ -2121,7 +2121,6 @@ msgstr "Зберігати в"
 
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 msgid "Clipboard"
 msgstr "Буфер обміну"
 
@@ -2220,7 +2219,6 @@ msgid "Lock before sleep"
 msgstr "Замикати перед сном"
 
 #: apps/preferences/src/others.rs
-#: apps/preferences/src/privacy.rs
 msgid "Passwords"
 msgstr "Паролі"
 
@@ -2627,7 +2625,6 @@ msgid "recordings videos screen capture"
 msgstr "записи відео захоплення екрана скриншот скріншот"
 
 #: apps/preferences/src/pages.rs
-#: apps/preferences/src/privacy.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "Засоби для письма"
@@ -4250,129 +4247,6 @@ msgid_plural "Used {count} days ago"
 msgstr[0] "Використано {count} день тому"
 msgstr[1] "Використано {count} дні тому"
 msgstr[2] "Використано {count} днів тому"
-
-#: apps/preferences/src/privacy.rs
-msgid "Screen recording"
-msgstr "Запис екрана"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Control other apps"
-msgstr "Керування іншими програмами"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "Scanning codes"
-msgstr "Сканування кодів"
-
-#: apps/preferences/src/privacy.rs
-msgid "Contacts"
-msgstr "Контакти"
-
-#: apps/preferences/src/privacy.rs
-msgid "Mail"
-msgstr "Пошта"
-
-#: apps/preferences/src/privacy.rs
-msgid "Messages"
-msgstr "Повідомлення"
-
-#: apps/preferences/src/privacy.rs
-msgid "Reminders"
-msgstr "Нагадування"
-
-#: apps/preferences/src/privacy.rs
-msgid "Calendars"
-msgstr "Календарі"
-
-#: apps/preferences/src/privacy.rs
-msgid "Global keyboard shortcuts"
-msgstr "Глобальні клавіатурні скорочення"
-
-#: apps/preferences/src/privacy.rs
-msgid "Nearby networks and devices"
-msgstr "Мережі та пристрої поблизу"
-
-#. The name of a permission for apps, in a list and as a heading
-#: apps/preferences/src/privacy.rs
-msgid "When widgets are visible"
-msgstr "Коли видно віджети"
-
-#: apps/preferences/src/privacy.rs
-msgid "All files"
-msgstr "Усі файли"
-
-#: apps/preferences/src/privacy.rs
-msgid "Internet and local network"
-msgstr "Інтернет і локальна мережа"
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see everything on your screen, including other apps."
-msgstr "Програма бачитиме все на вашому екрані, зокрема інші програми."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can type and click in other apps as if it were you."
-msgstr "Програма зможе вводити текст і натискати в інших програмах так, ніби це робите ви."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
-msgstr "Програма зможе вмикати камеру, щоб зчитувати QR-коди. Вона отримує текст кодів, але не зображення."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everyone in your address books."
-msgstr "Програма зможе читати й змінювати дані всіх людей у ваших адресних книгах."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your mail and send mail in your name."
-msgstr "Програма зможе читати всю вашу пошту та надсилати листи від вашого імені."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your messages and send messages in your name."
-msgstr "Програма зможе читати всі ваші повідомлення та надсилати повідомлення від вашого імені."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your reminders."
-msgstr "Програма зможе читати й змінювати всі ваші нагадування."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change all of your events."
-msgstr "Програма зможе читати й змінювати всі ваші події."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
-msgstr "Програма зможе переписувати, перекладати й стисло переказувати текст через постачальника, якого вибрано в Параметрах."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read all of your passwords while they’re unlocked."
-msgstr "Програма зможе читати всі ваші паролі, поки їх розблоковано."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can show notifications while you use other apps."
-msgstr "Програма зможе показувати сповіщення, коли ви користуєтеся іншими програмами."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can respond to certain keys while you use other apps."
-msgstr "Програма зможе реагувати на певні клавіші, коли ви користуєтеся іншими програмами."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read what you’ve copied, even if you don’t paste it."
-msgstr "Програма зможе читати скопійоване, навіть якщо ви його не вставляєте."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can see their names, which can reveal your location."
-msgstr "Програма бачитиме їхні назви, а за ними можна визначити ваше місцезнаходження."
-
-#: apps/preferences/src/privacy.rs
-msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
-msgstr "Віджети можуть оновлюватися, щойно ви їх бачите. Програма дізнається, коли ви на них дивитеся."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can read and change everything in your home folder and on other disks."
-msgstr "Програма зможе читати й змінювати все у вашій домашній папці та на інших дисках."
-
-#: apps/preferences/src/privacy.rs
-msgid "It can send any data it has access to over the network."
-msgstr "Програма зможе надсилати мережею будь-які дані, до яких має доступ."
 
 #. These are in “This computer can’t restrict access to …”.
 #: apps/preferences/src/privacy.rs
@@ -6672,6 +6546,96 @@ msgstr "Текст надсилається лише тоді, коли ви в�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Дозволено отримувати текст"
+
+#~ msgid "Screen recording"
+#~ msgstr "Запис екрана"
+
+#~ msgid "Control other apps"
+#~ msgstr "Керування іншими програмами"
+
+#~ msgid "Scanning codes"
+#~ msgstr "Сканування кодів"
+
+#~ msgid "Contacts"
+#~ msgstr "Контакти"
+
+#~ msgid "Mail"
+#~ msgstr "Пошта"
+
+#~ msgid "Messages"
+#~ msgstr "Повідомлення"
+
+#~ msgid "Reminders"
+#~ msgstr "Нагадування"
+
+#~ msgid "Calendars"
+#~ msgstr "Календарі"
+
+#~ msgid "Global keyboard shortcuts"
+#~ msgstr "Глобальні клавіатурні скорочення"
+
+#~ msgid "Nearby networks and devices"
+#~ msgstr "Мережі та пристрої поблизу"
+
+#~ msgid "When widgets are visible"
+#~ msgstr "Коли видно віджети"
+
+#~ msgid "All files"
+#~ msgstr "Усі файли"
+
+#~ msgid "Internet and local network"
+#~ msgstr "Інтернет і локальна мережа"
+
+#~ msgid "It can see everything on your screen, including other apps."
+#~ msgstr "Програма бачитиме все на вашому екрані, зокрема інші програми."
+
+#~ msgid "It can type and click in other apps as if it were you."
+#~ msgstr "Програма зможе вводити текст і натискати в інших програмах так, ніби це робите ви."
+
+#~ msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+#~ msgstr "Програма зможе вмикати камеру, щоб зчитувати QR-коди. Вона отримує текст кодів, але не зображення."
+
+#~ msgid "It can read and change everyone in your address books."
+#~ msgstr "Програма зможе читати й змінювати дані всіх людей у ваших адресних книгах."
+
+#~ msgid "It can read all of your mail and send mail in your name."
+#~ msgstr "Програма зможе читати всю вашу пошту та надсилати листи від вашого імені."
+
+#~ msgid "It can read all of your messages and send messages in your name."
+#~ msgstr "Програма зможе читати всі ваші повідомлення та надсилати повідомлення від вашого імені."
+
+#~ msgid "It can read and change all of your reminders."
+#~ msgstr "Програма зможе читати й змінювати всі ваші нагадування."
+
+#~ msgid "It can read and change all of your events."
+#~ msgstr "Програма зможе читати й змінювати всі ваші події."
+
+#~ msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+#~ msgstr "Програма зможе переписувати, перекладати й стисло переказувати текст через постачальника, якого вибрано в Параметрах."
+
+#~ msgid "It can read all of your passwords while they’re unlocked."
+#~ msgstr "Програма зможе читати всі ваші паролі, поки їх розблоковано."
+
+#~ msgid "It can show notifications while you use other apps."
+#~ msgstr "Програма зможе показувати сповіщення, коли ви користуєтеся іншими програмами."
+
+#~ msgid "It can respond to certain keys while you use other apps."
+#~ msgstr "Програма зможе реагувати на певні клавіші, коли ви користуєтеся іншими програмами."
+
+#~ msgid "It can read what you’ve copied, even if you don’t paste it."
+#~ msgstr "Програма зможе читати скопійоване, навіть якщо ви його не вставляєте."
+
+#~ msgid "It can see their names, which can reveal your location."
+#~ msgstr "Програма бачитиме їхні назви, а за ними можна визначити ваше місцезнаходження."
+
+#~ msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+#~ msgstr "Віджети можуть оновлюватися, щойно ви їх бачите. Програма дізнається, коли ви на них дивитеся."
+
+#~ msgid "It can read and change everything in your home folder and on other disks."
+#~ msgstr "Програма зможе читати й змінювати все у вашій домашній папці та на інших дисках."
+
+#~ msgid "It can send any data it has access to over the network."
+#~ msgstr "Програма зможе надсилати мережею будь-які дані, до яких має доступ."
 
 #~ msgid "Move between controls with the D-pad or left stick, and scroll with the right stick"
 #~ msgstr "Перехід між елементами хрестовиною або лівим стиком, прокручування правим стиком"

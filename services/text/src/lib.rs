@@ -686,7 +686,7 @@ impl Daemon {
             },
             Command::Destroy { id, .. } => {
                 self.saved.remove(id.as_ref());
-                self.end_touch(&id)?;
+                self.remove_touch(&id)?;
                 let Some(field) = self.fields.remove(id.as_ref()) else {
                     return Ok(());
                 };
@@ -1164,7 +1164,11 @@ impl Daemon {
         // One can say what is selected before the focus gets there.
         let is_early = matches!(
             verb,
-            Verb::Move { .. } | Verb::Side { .. } | Verb::Select(_) | Verb::Range(..)
+            Verb::Move { .. }
+                | Verb::Side { .. }
+                | Verb::Select(_)
+                | Verb::Deselect
+                | Verb::Range(..)
         );
         let Some(seat) = seat.filter(|s| is_early || field.has(s)) else {
             return Ok(());
@@ -1864,6 +1868,7 @@ impl Daemon {
             return Ok(());
         };
         let seat = &hit.seat;
+        field.tokens.leave();
         match hit.kind {
             HitKind::Word => field.editor.select_word(seat, position),
             HitKind::Menu => {
