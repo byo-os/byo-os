@@ -2786,7 +2786,7 @@ fn text_that_is_cut_off() {
                 +text a class=\"truncate flex-1\" content=\"one two-three four five six seven\"
                 +text b class=\"w-6 ml-2 shrink-0\" content=x
             }
-            +text c class=truncate content=\"one two-three four five six seven\"
+            +text c class=\"truncate underline\" content=\"one two-three four five six seven\"
             +text d class=truncate content=ok
         }",
     );
@@ -2819,6 +2819,36 @@ fn text_that_is_cut_off() {
         assert!(ends.fold(0.0, f32::max) <= node.size.x);
         let last = info.glyphs.iter().map(|g| g.position.x).fold(0.0, f32::max);
         assert!(last > 0.0 && last < node.size.x);
+        // Lines below the letters end with the dots.
+        let lines = info.run_geometry.iter().map(|r| r.bounds.max.x);
+        let line = lines.fold(0.0, f32::max);
+        assert!(line >= last && line <= node.size.x, "{line}");
+    }
+}
+
+/// Bevy has single lines begin at the left, so they are moved together with what is below them.
+#[test]
+fn lines_below_a_single_line() {
+    let (mut app, _) = app_with_output();
+    send(
+        &mut app,
+        "+view v width=200 height=100 class=\"flex-col\" {
+            +text a class=\"truncate underline text-center w-full\" content=ok
+            +text b class=\"truncate underline text-right w-full\" content=ok
+        }",
+    );
+    for _ in 0..60 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    for (id, least) in [("a", 80.0), ("b", 170.0)] {
+        let info = get::<bevy::text::TextLayoutInfo>(&app, id);
+        let (line, first) = (info.run_geometry[0].bounds, info.glyphs[0].position.x);
+        assert!(first > least, "{id}: {first}");
+        assert!(
+            line.min.x > least && line.min.x < first && line.max.x < 201.0,
+            "{line:?}"
+        );
     }
 }
 
