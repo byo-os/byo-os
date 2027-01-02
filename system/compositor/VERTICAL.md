@@ -89,6 +89,8 @@ Windows keep their structure: the title bar, the toolbar and a sidebar at the le
 - **A field for searching in a toolbar** is horizontal like the rest of it. While it has the focus, it hangs down from the toolbar over what is below, so that nobody has to type on its side.
 - **Commands** (⇧⌘P) have a tall field at the left, with what was found next to it.
 - **Small panels** next to something, such as for characters, fonts or the clipboard, still have a horizontal field. Lists in them are turned.
+- **The menu with all apps** has the kinds of apps and folders in bands as well, with a line between groups, and its icons in columns.
+- **Settings of an app** have their rows next to each other. That window is as high as it is wide otherwise, and as wide as there are rows.
 - **The main part** has one row of columns as high as the window, and scrolls to the side.
 - Lists that are much higher than wide are in bands as well, and others in one row. Menus have their items next to each other, and submenus are below. One that opens from a
   turned button is at the right of it.
