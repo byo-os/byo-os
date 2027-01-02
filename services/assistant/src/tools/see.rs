@@ -358,7 +358,8 @@ pub fn screenshot(work: &Work, input: &Input) -> Outcome {
         // One that has opened since then could be in it.
         work.pause(Duration::from_millis(50))?;
         if secrets(work)?.iter().all(|id| without.contains(id)) {
-            return show(work, picture, frame, &about);
+            let hint = hint(&picture, !without.is_empty());
+            return show(work, picture, frame, &about, hint);
         }
     }
     Err("Windows that you may not see are opening. Try again later.".into())
@@ -445,8 +446,21 @@ fn take(
     })
 }
 
+/// Why some of a picture is black, so that an agent doesn't take it for a broken one
+pub fn hint(picture: &Picture, has_secrets: bool) -> &'static str {
+    let pixels = picture.rgba.as_chunks::<4>().0;
+    let black = pixels.iter().filter(|p| p[..3] == [0; 3]).count();
+    match has_secrets && black * 100 > pixels.len() {
+        true => {
+            " Black areas can be windows that you may not see, such as the one of this conversation. They can cover \
+             others. For a picture of a window alone, whatever is in front of it, call this with 'window'."
+        }
+        false => "",
+    }
+}
+
 /// It can be smaller than it was taken.
-fn show(work: &Work, picture: Picture, frame: Frame, about: &str) -> Outcome {
+fn show(work: &Work, picture: Picture, frame: Frame, about: &str, hint: &str) -> Outcome {
     let before = picture.width.max(picture.height);
     let picture = picture.shrink(LARGEST);
     let after = picture.width.max(picture.height);
@@ -455,7 +469,7 @@ fn show(work: &Work, picture: Picture, frame: Frame, about: &str) -> Outcome {
     work.stage(move |stage| stage.frame = Some(frame))?;
     let data = picture.to_png().ok_or("The picture can't be written")?;
     let about = format!(
-        "{about}, {} × {} pixels. Places are in pixels of this picture until the next one.",
+        "{about}, {} × {} pixels. Places are in pixels of this picture until the next one.{hint}",
         picture.width, picture.height
     );
     Ok(vec![
