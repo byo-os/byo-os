@@ -280,11 +280,11 @@ rules = [
 # Controllers of games: says what is pressed on them, and goes through everything else with them
 [profile.controllers]
 rules = [
-  "allow make    game-controller,controller-system,keyboard,screen-inset,on-top",
+  "allow make    game-controller,controller-system,keyboard,pointer,screen-inset,on-top",
   "allow event   game-controls!*",
   "allow handle  game-controls?rumble",
   "allow handle  controller-system?hold,leave",
-  # It moves the mouse for games that only know that.
+  # It moves the mouse. The controller on the screen has a pointer of its own.
   "allow ask     pointer?point,press,release,scroll to compositor",
   "allow ask     @shown?measure",
 ]

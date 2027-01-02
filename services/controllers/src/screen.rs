@@ -92,6 +92,8 @@ pub struct OnScreen {
     reserved: Option<Vec<Prop>>,
     inset: Option<Vec<Prop>>,
     carry: Option<Carry>,
+    /// The mouse holds something on it, not a finger.
+    is_by_mouse: bool,
 }
 
 /// Where one can touch something on a screen
@@ -120,6 +122,10 @@ fn space_of(screen: &Screen) -> Space {
 impl OnScreen {
     pub fn wants(&self) -> Option<&Wants> {
         self.wish.as_ref().map(|w| &w.wants)
+    }
+
+    pub fn is_by_mouse(&self) -> bool {
+        self.is_by_mouse
     }
 
     pub fn is_over(&self) -> bool {
@@ -247,7 +253,13 @@ impl OnScreen {
         let id = get(props, "pointer-id").unwrap_or("1");
         let (hands, layout) = (&mut self.hands, &self.layout);
         match kind {
-            "pointerdown" => return hands.touch(id, at, layout, &wish.wants, now),
+            "pointerdown" => {
+                let is_it = hands.touch(id, at, layout, &wish.wants, now);
+                if is_it {
+                    self.is_by_mouse = !matches!(get(props, "pointer-type"), Some("touch" | "pen"));
+                }
+                return is_it;
+            }
             "pointermove" => hands.slide(id, at, layout, &wish.wants, now),
             "pointerup" | "pointercancel" | "lostpointercapture" => hands.lift(id, now),
             _ => return false,

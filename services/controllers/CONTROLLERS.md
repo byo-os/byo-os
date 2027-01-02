@@ -129,6 +129,9 @@ It has a [`keyboard` with `directional`](../../system/compositor/INPUT.md#withou
 | Start | All apps |
 | The button with the logo, Select | All windows, or the Home Screen of a phone |
 
+The left stick of the controller on the screen has a [pointer of its own](../../system/compositor/INPUT.md#several-people), `stick-pointer`, like the trackpad of the keyboard. Otherwise, a mouse that holds
+the stick would be what the stick moves. Confirming clicks with that one, too. It is hidden while the D-pad is used, and goes away once a real controller moves the mouse.
+
 Sliders, steppers and text fields get the arrows once someone has confirmed on them, and until they confirm again or go back.
 
 In a text field, this opens the [keyboard on the screen](../keyboard/KEYBOARD.md), which says with the flag `steered` of its `keyboard` that it wants all buttons. They then come as keys such as `GamepadWest`:
@@ -142,7 +145,7 @@ they are for these apps, unless people have changed something about them for tha
 
 That needs permission for `/dev/uinput`, which nobody has by default: with it, every program that isn't in a sandbox could also make a keyboard, type into other apps, and agree to what
 [only people](../../system/orchestrator/PERMISSIONS.md) may. Those who want it anyway can copy the udev rule `/usr/share/byo-os/70-byo-controllers.rules` to `/etc/udev/rules.d`. Without it, a controller is the keyboard and mouse: W A S D, arrows, space and so on, and the right stick moves the
-pointer.
+pointer. If a mouse holds that stick on the screen, it is the pointer of its own, which apps can't lock.
 
 ## Phones as controllers
 
