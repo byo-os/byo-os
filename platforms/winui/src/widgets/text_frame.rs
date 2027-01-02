@@ -14,6 +14,8 @@ use crate::xaml::{OrSay, Xaml};
 pub fn frame() -> Result<TextBox> {
     let field = TextBox::new()?;
     field.SetIsReadOnly(true)?;
+    // A number is where the text of this language would be.
+    field.SetTextReadingOrder(TextReadingOrder::UseFlowDirection)?;
     let framework = field.framework()?;
     framework.SetMinWidth(0.0)?;
     framework.SetMinHeight(0.0)?;

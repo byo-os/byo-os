@@ -96,13 +96,17 @@ extension Widget {
   }
 }
 
-/// Arrows to the left are the way back here, which the system turns around in languages from right to left, by other names.
+/// Arrows to the left are the way back here, and a sidebar at the left is where lines begin. The system turns them around in languages
+/// from right to left, by other names.
 private func turning(_ name: String) -> String {
-  guard name.hasPrefix("arrow.") || name.hasPrefix("chevron.") else { return name }
+  let isSidebar: Bool = name.hasPrefix("sidebar.")
+  guard isSidebar || name.hasPrefix("arrow.") || name.hasPrefix("chevron.") else { return name }
   let parts: [Substring] = name.split(separator: ".")
   // Those with both are about directions.
   guard parts.contains("left") != parts.contains("right") else { return name }
-  let new: [Substring] = parts.map { $0 == "left" ? "backward" : $0 == "right" ? "forward" : $0 }
+  let (before, after): (Substring, Substring) =
+    isSidebar ? ("leading", "trailing") : ("backward", "forward")
+  let new: [Substring] = parts.map { $0 == "left" ? before : $0 == "right" ? after : $0 }
   let wanted: String = new.joined(separator: ".")
   #if os(macOS)
     let isThere: Bool = NSImage(systemSymbolName: wanted, accessibilityDescription: nil) != nil
