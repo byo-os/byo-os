@@ -6,7 +6,9 @@
 #include <QFontMetrics>
 #include <QHash>
 #include <QIcon>
+#include <QIconEngine>
 #include <QLocale>
+#include <QPainter>
 #include <QWidget>
 
 #include <cmath>
@@ -16,6 +18,40 @@ const char *const Widget::TYPES = "window button checkbox radio-group segmented 
                                   "color-dialog font-dialog";
 
 namespace {
+
+/// Another icon with left and right exchanged. Themes for Qt have no others for languages from right to left.
+class Turned : public QIconEngine
+{
+public:
+    explicit Turned(const QIcon &icon) : m_icon(icon) {}
+
+    void paint(QPainter *painter, const QRect &rect, QIcon::Mode mode, QIcon::State state) override
+    {
+        painter->save();
+        painter->translate(2 * rect.x() + rect.width(), 0);
+        painter->scale(-1, 1);
+        m_icon.paint(painter, rect, Qt::AlignCenter, mode, state);
+        painter->restore();
+    }
+
+    QPixmap pixmap(const QSize &size, QIcon::Mode mode, QIcon::State state) override
+    {
+        return m_icon.pixmap(size, 1, mode, state).transformed(QTransform::fromScale(-1, 1));
+    }
+
+    QSize actualSize(const QSize &size, QIcon::Mode mode, QIcon::State state) override
+    {
+        return m_icon.actualSize(size, mode, state);
+    }
+
+    bool isNull() override { return m_icon.isNull(); }
+    QIconEngine *clone() const override { return new Turned(m_icon); }
+
+private:
+    QIcon m_icon;
+};
+
+QIcon turned(const QIcon &icon) { return icon.isNull() ? icon : QIcon(new Turned(icon)); }
 
 /// Buttons in toolbars have little in common with others, although they have the same name.
 QString kindOf(const WidgetLook &look)
@@ -89,7 +125,7 @@ void Widget::set(const WidgetLook &look, const QSizeF &size)
 QIcon Widget::icon() const
 {
     if (!is("drawn-icon"))
-        return iconOf(text("icon"));
+        return is("mirrored-icon") ? turned(iconOf(text("icon"))) : iconOf(text("icon"));
     QPixmap empty(1, 1);
     empty.fill(Qt::transparent);
     return empty;

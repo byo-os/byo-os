@@ -14,6 +14,7 @@ struct WidgetView: View {
       .help(Text(verbatim: widget.text("tooltip")))
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
       .overlay { if hasRing { FocusRing(radius: radius) } }
+      .environment(\.layoutDirection, widget.has("rtl") ? .rightToLeft : .leftToRight)
   }
 
   /// That of a button which isn't one of the system

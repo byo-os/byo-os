@@ -609,7 +609,7 @@ impl Bar {
         [
             title.map_or(Prop::remove("title"), |t| Prop::val("title", t.clone())),
             match self.drawn.back {
-                Some(_) => Prop::flag("back"),
+                Some(_) => Prop::val("back", tr!("Back")),
                 None => Prop::remove("back"),
             },
         ]

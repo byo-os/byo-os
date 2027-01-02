@@ -357,7 +357,7 @@ bool Element::isSamePlace(const Element &other) const
 bool Frame::isEmpty() const
 {
     return windows.empty() && closed.empty() && asked.empty() && changed.empty() && removed.empty()
-        && !cursor && !isDark && !typing && keys.empty() && menus.empty() && menusGone.empty()
+        && !cursor && !isDark && !isRtl && !typing && keys.empty() && menus.empty() && menusGone.empty()
         && dialogs.empty() && dialogsGone.empty();
 }
 
@@ -374,6 +374,8 @@ Frame Frame::parse(const QJsonObject &json)
         f.cursor = json["cursor"].toString();
     if (json["is_dark"].isBool())
         f.isDark = json["is_dark"].toBool();
+    if (json["is_rtl"].isBool())
+        f.isRtl = json["is_rtl"].toBool();
     if (const QJsonValue typing = json["typing"]; typing.isObject())
         f.typing = Typing{typing["is_on"].toBool(), maybeId(typing["node"]), typing["caret"].isArray() ? std::optional(rect(typing["caret"])) : std::nullopt, typing["purpose"].toString()};
     for (const QJsonValue &key : json["keys"].toArray())

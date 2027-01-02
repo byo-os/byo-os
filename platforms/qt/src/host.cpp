@@ -202,6 +202,8 @@ void Host::apply(Frame &&frame)
     // Windows that are made in this frame begin with it.
     if (frame.isDark)
         setDark(*frame.isDark);
+    if (frame.isRtl)
+        QGuiApplication::setLayoutDirection(*frame.isRtl ? Qt::RightToLeft : Qt::LeftToRight);
     for (const auto &[id, font] : frame.fonts)
         m_drawing.glyphs.add(id, font);
     for (const auto &[id, image] : frame.images)

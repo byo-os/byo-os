@@ -132,7 +132,7 @@ import AppKit
     bar = NSToolbarItem(itemIdentifier: id)
     self.toolbar = toolbar
     super.init()
-    let name: String = NSLocalizedString("Back", comment: "")
+    let name: String = toolbar.look.widget?.text("back") ?? ""
     bar.image = NSImage(systemSymbolName: "chevron.backward", accessibilityDescription: name)
     bar.label = name
     bar.toolTip = name

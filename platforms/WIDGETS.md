@@ -28,6 +28,7 @@ The object also says what people have chosen in the system around the app, if th
 | `size` | `sm`, `lg` or `xl`. Without it, the usual one. A platform with fewer sizes takes the closest |
 | `disabled` | A flag. It takes no input |
 | `rtl` | A flag, from the engine. What is in it goes from right to left. Where it is has been turned around already |
+| `mirrored-icon` | A flag, from the engine, with `rtl`: its `icon` points to where lines go to or come from, such as `sf:chevron.left`, so its picture has to be turned around if the platform doesn’t do that by itself |
 | `focusable`, `focus-group`, `events` | For the engine, as with a `view`. The events in the tables below come without being in `events` |
 
 - **Flags** are there without a value, or not there. Numbers are plain, such as `0.5`. A prop that isn't there has the meaning that the table says, or none. Ignore props that you don't know.
@@ -115,7 +116,7 @@ If `toolbar` is in `types`:
 
 | `widget` | Props | Events |
 |---|---|---|
-| `toolbar` | `title` and `back`: what is at the start while a `navigation-view` has only space for one page, and that one can go back. Only if `toolbar-title` is in `types`, as they are in the row otherwise. `solid`: it is on top of a picture | `!back` |
+| `toolbar` | `title` and `back`: what is at the start while a `navigation-view` has only space for one page, and that one can go back, with the word for it. Only if `toolbar-title` is in `types`, as they are in the row otherwise. `solid`: it is on top of a picture | `!back` |
 | `button-group` | `toolbar`, `label`, `separators`, `disabled`, `solid`, and `caption` if its `label` is to be seen below it. Most platforms draw nothing for it | |
 | `button` with the flag `toolbar` | `icon`, `label`: with both, one only sees the icon, and the label is for screen readers and the `tooltip`. `caption`: the label is below it. `selected`: it stays down, as what it is about is there. `spot` in a group: `first`, `middle`, `last` or `only`, and `navigation` if all in there go back or forward. `overflow`: it shows what there was no space for. `tone`: `accent`, `danger` or `quiet`. `solid`. `opens-menu`. `toggles`: it shows and hides a sidebar, so it can be above that | `!press` |
 

@@ -235,6 +235,10 @@ impl Native {
         self.kind.place(boxes);
         AutomationProperties::SetName(&self.kind.named()?, props.name())?;
         let element = self.element()?;
+        element.framework()?.SetFlowDirection(match props.has("rtl") {
+            true => FlowDirection::RightToLeft,
+            false => FlowDirection::LeftToRight,
+        })?;
         // Nobody sees the name of one with only a symbol.
         let is_unnamed =
             button::is_tool(props) && props.get("icon").is_some() && !props.has("caption");

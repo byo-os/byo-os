@@ -27,6 +27,7 @@ First take in `fonts` and `images`, then `windows`, `changed` and `removed`, the
   follows if something covers the top of the window later.
 - What the platform does with a window is `Input::State`, and what it draws on top of it (buttons with `decorations=overlay`, the status bar of a phone, a keyboard) is `Input::Covered`.
 - With **`is_dark`**, widgets and title bars have to be dark or light like everything else.
+- With **`is_rtl`**, menus, title bars and so on go from right to left from now on, or not any more. It begins with `false`. Single widgets have the flag `rtl`.
 - An **element** has all that it is, not only what has changed. Its `rect` is where it is in its parent, and `children` are from the back to the front. Something can move to another parent. Then the old one is in
   `changed`, too, without it.
 - What is drawn, in this order: `shadows` (not below the box itself), `background`, `gradients`, `image`, `rings`, `border`, its children, and `outlines` on top. With `clips`, children are cut off at the inner edge of the border,

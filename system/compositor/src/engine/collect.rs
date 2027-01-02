@@ -519,6 +519,12 @@ impl Walk<'_, '_, '_> {
             let mut props = told(&props.0);
             let name = props.remove("widget").unwrap_or_default();
             if direction == InlineDirection::Rtl {
+                if props
+                    .get("icon")
+                    .is_some_and(|i| byo_symbols::mirrored::is(i))
+                {
+                    props.insert("mirrored-icon".to_owned(), "true".to_owned());
+                }
                 props.insert("rtl".to_owned(), "true".to_owned());
             }
             return Look::Widget(Arc::new(Widget {

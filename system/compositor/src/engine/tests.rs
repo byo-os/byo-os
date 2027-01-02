@@ -432,10 +432,14 @@ fn widgets_from_right_to_left() {
     let mut host = Host::new();
     host.window(
         "+view a:bar class=\"w-full h-10 flex-row px-4\" { \
-            +native a:one widget=button label=Ok +view a:row class=\"flex-1 h-6 flex-row\" }",
+            +native a:one widget=button label=Ok icon=\"sf:chevron.left\" +view a:row class=\"flex-1 h-6 flex-row\" }",
     );
     let is_rtl = |host: &Host| match &host.find("a:one").look {
-        Look::Widget(widget) => widget.props.contains_key("rtl"),
+        Look::Widget(widget) => {
+            let has = |name| widget.props.contains_key(name);
+            assert_eq!(has("mirrored-icon"), has("rtl"));
+            has("rtl")
+        }
         look => panic!("{look:?}"),
     };
     assert!(!is_rtl(&host));

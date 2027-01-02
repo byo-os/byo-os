@@ -63,8 +63,8 @@ import org.byo.host.system.LocalSymbols
 import org.byo.host.system.symbol
 import kotlin.math.max
 
-private fun back(isRtl: Boolean) =
-    Widget("button", mapOf("toolbar" to "", "icon" to if (isRtl) "sf:arrow.right" else "sf:arrow.left", "label" to "Back"))
+private fun back(name: String, isRtl: Boolean) =
+    Widget("button", mapOf("toolbar" to "", "icon" to if (isRtl) "sf:arrow.right" else "sf:arrow.left", "label" to name))
 
 /** The button to go back and the title, at the start. What the app has in it begins after that. */
 @Composable
@@ -105,7 +105,7 @@ internal fun ToolbarWidget(widget: Widget, item: Item) {
                 horizontalArrangement = Arrangement.spacedBy(GAP.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (isBack) Box(Modifier.size(BUTTON.dp)) { ButtonWidget(back(isRtl), Act(item, "back")) }
+                if (isBack) Box(Modifier.size(BUTTON.dp)) { ButtonWidget(back(widget.text("back"), isRtl), Act(item, "back")) }
                 if (title.isNotEmpty()) {
                     Text(
                         title,
