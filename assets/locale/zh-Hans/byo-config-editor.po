@@ -484,6 +484,26 @@ msgid "Show a notification when an agent is done or needs a response and its ses
 msgstr "当智能体完成或需要回应且其会话不可见时显示通知。"
 
 #: apps/config-editor/src/known.rs
+msgid "Let agents ask to see and use apps."
+msgstr "允许智能体请求查看和使用应用。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to draw on the screen."
+msgstr "允许智能体请求在屏幕上绘图。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents ask to arrange windows, open apps and change settings."
+msgstr "允许智能体请求排列窗口、打开应用和更改设置。"
+
+#: apps/config-editor/src/known.rs
+msgid "Let agents show windows of their own."
+msgstr "允许智能体显示自己的窗口。"
+
+#: apps/config-editor/src/known.rs
+msgid "The IDs of apps that agents never see, separated by spaces."
+msgstr "智能体永远看不到的应用的 ID，以空格分隔。"
+
+#: apps/config-editor/src/known.rs
 msgid "Dark or light appearance."
 msgstr "深色或浅色外观。"
 
@@ -1898,6 +1918,10 @@ msgstr "屏幕保护程序“留言”显示的内容。"
 #: apps/config-editor/src/known.rs
 msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
 msgstr "屏幕保护程序“图片”所用图像的文件夹。如果为空，则为你的图片文件夹。"
+
+#: apps/config-editor/src/known.rs
+msgid "What you’ve changed about screen savers, such as “pipes.speed=1.5”."
+msgstr "你对屏幕保护程序所做的更改，例如“pipes.speed=1.5”。"
 
 #: apps/config-editor/src/known.rs
 msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."

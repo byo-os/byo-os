@@ -104,10 +104,6 @@ impl Screenshot {
     pub fn primary_window() -> Self {
         Self(RenderTarget::Window(WindowRef::Primary))
     }
-
-    pub fn image(image: Handle<Image>) -> Self {
-        Self(RenderTarget::Image(image.into()))
-    }
 }
 
 /// Here they are.

@@ -14,9 +14,17 @@ macro_rules! tr_later {
     };
 }
 
+/// The same for one and for several, whose number is `{count}`
+macro_rules! trn {
+    ($one:literal, $many:literal) => {
+        ($one, $many)
+    };
+}
+
 pub mod draw;
 pub mod logo;
 pub mod noise;
+pub mod pictures;
 pub mod savers;
 pub mod solid;
 pub mod text;

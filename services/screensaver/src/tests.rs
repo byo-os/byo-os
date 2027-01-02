@@ -201,6 +201,24 @@ fn previews() {
     let out = t.send("?expand 4 app:p kind=screensaver-view saver=life class='w-64 h-40'");
     assert!(out.contains("$buf(pixels-"), "{out}");
     t.ready();
+    // With other options, it is another one of the same kind.
+    let of = |t: &Test| {
+        let preview = &t.service.previews["app:p"];
+        let player = preview.player.as_ref().or(preview.shown.as_ref());
+        (player.map(|p| p.number), preview.seed)
+    };
+    let before = of(&t);
+    let class = "class='w-64 h-40'";
+    t.send(&format!(
+        "?expand 5 app:p kind=screensaver-view saver=life {class}"
+    ));
+    assert_eq!(of(&t), before);
+    t.send(&format!(
+        "?expand 6 app:p kind=screensaver-view saver=life options='speed=2' {class}"
+    ));
+    let after = of(&t);
+    assert!(after.0 != before.0 && after.1 == before.1);
+    t.ready();
     t.send("-screensaver-view app:p");
     assert!(t.service.previews.is_empty());
 }

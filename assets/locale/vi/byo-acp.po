@@ -281,6 +281,100 @@ msgstr "Chế độ"
 msgid "Image"
 msgstr "Hình ảnh"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "Xem và sử dụng {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "Xem {app}"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Xem và sử dụng toàn bộ màn hình nền"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Xem toàn bộ màn hình nền"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Sắp xếp cửa sổ"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Xem những cửa sổ nào đang mở"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Ứng dụng đang mở"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Đọc cài đặt"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "Thay đổi cài đặt trong “{domain}”"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Vẽ trên màn hình"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "Đưa “{window}” lên trước"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "Phóng to “{window}” tối đa"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "Khôi phục kích thước của “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "Xếp lát “{window}” ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "Cho “{window}” toàn màn hình"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "Thu nhỏ “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "Di chuyển “{window}” sang màn hình nền khác ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "Di chuyển “{window}” sang màn hình khác ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "Đóng “{window}”"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "Mở {app}"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "Thay đổi cài đặt “{key}” trong “{domain}”"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "Mặc định"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "Không thể hoàn tác thay đổi"
+
 #~ msgid "Input"
 #~ msgstr "Nội dung nhập"
 

@@ -17,6 +17,7 @@ use crate::asks;
 use crate::session::{Knob, Setting};
 use crate::stage::{self, Context, Drawn, Links, Pictures};
 use crate::{APP, App, Chat, Row, Sheet, State, paths, words};
+use byo_acp::tools::{self, Deed};
 
 /// Narrower windows have either the list or a session.
 pub const NARROW: f64 = 680.0;
@@ -69,6 +70,9 @@ pub const MENUS: [(&str, &[Item]); 5] = [
         &[
             ("stop", tr_later!("Stop"), "Ctrl+."),
             ("waiting", tr_later!("Go to Waiting Session"), "Ctrl+J"),
+            LINE,
+            // Translators: What the agent is allowed to do on this computer
+            ("access", tr_later!("Computer Access…"), ""),
             LINE,
             ("next", tr_later!("Next Session"), "Ctrl+Alt+Down"),
             ("previous", tr_later!("Previous Session"), "Ctrl+Alt+Up"),
@@ -344,6 +348,10 @@ fn bar(app: &App) -> Vec<Part> {
     if let Some(chat) = chat {
         if chat.state == State::Working {
             all.push(icon("stop", "sf:stop.fill fd:process-stop", tr!("Stop")));
+        }
+        if chat.has_tools() {
+            let sign = "sf:hand.raised fd:dialog-password";
+            all.push(icon("access", sign, tr!("Computer Access")));
         }
         all.push(icon(
             "earlier",
@@ -736,7 +744,7 @@ fn menus(app: &App) -> Vec<Part> {
     let chat = app.chat();
     let link = chat.and_then(|c| app.links.get(&c.link?));
     let is_possible = |name: &str| match name {
-        "here" | "earlier" | "attach" | "forget" | "copy-all" | "end" => chat.is_some(),
+        "here" | "earlier" | "attach" | "access" | "forget" | "copy-all" | "end" => chat.is_some(),
         "copy-answer" => chat.is_some_and(|c| c.talk.last_answer().is_some()),
         "stop" => chat.is_some_and(|c| matches!(c.state, State::Working | State::Starting)),
         "waiting" => app
@@ -778,6 +786,7 @@ fn sheet(app: &mut App, page: &mut Page) {
         Sheet::Add { .. } => (tr!("Add Agent"), 460, None, "add-name"),
         Sheet::Registry { .. } => (tr!("Add from Registry"), 520, Some(540), "reg-find"),
         Sheet::Agents => (tr!("Agents"), 460, None, "sheet-body"),
+        Sheet::Access => (tr!("Computer Access"), 460, None, "sheet-body"),
         Sheet::Address(_) => (tr!("Open Link"), 460, None, "sheet-body"),
     };
     let is_first = app.view.has_sheet.is_none();
@@ -821,13 +830,14 @@ fn sheet(app: &mut App, page: &mut Page) {
             chosen,
         } => registry_sheet(found.as_ref(), query, chosen.as_ref()),
         Sheet::Agents => agents_sheet(app),
+        Sheet::Access => access_sheet(app),
         Sheet::Address(address) => address_sheet(address),
     };
     let dialog = Dialog::new("sheet-dialog", title, actions);
     // These have a list or so that scrolls.
     let dialog = match sheet {
         Sheet::Terminal { .. } | Sheet::Registry { .. } => dialog.fills(),
-        Sheet::Agents | Sheet::Address(_) => dialog.fills(),
+        Sheet::Agents | Sheet::Access | Sheet::Address(_) => dialog.fills(),
         _ => dialog,
     };
     let parts = vec![dialog.part(content)];
@@ -1201,6 +1211,73 @@ fn agent_row(id: &str, i: usize, agent: &Agent, page: &mut Page) {
         ];
         page.put("button", &format!("unadd-{i}"), &props);
     }
+}
+
+/// What the agent of the session may do on this computer, and what it has changed
+fn access_sheet(app: &App) -> Inside {
+    let Some(chat) = app.chat() else {
+        return (Vec::new(), Actions::new().confirm("sheet-no", tr!("Done")));
+    };
+    let row = |id: &str, label: &str, note: &str, button: Option<(&str, &str)>, page: &mut Page| {
+        let class = "w-full shrink-0 flex-row items-center gap-3";
+        page.view(id, class, |page| {
+            page.view(&format!("{id}-text"), "flex-1 min-w-0 flex-col", |page| {
+                let class = "text-sm text-fg break-words w-full";
+                page.text(&format!("{id}-name"), label, class);
+                if !note.is_empty() {
+                    page.text(&format!("{id}-note"), note, SMALL);
+                }
+            });
+            if let Some((button, label)) = button {
+                let props = [val("label", label), val("size", "sm")];
+                page.put("button", button, &props);
+            }
+        });
+    };
+    let list = Part::new("scroll-view", "access-scroll", |_, page| {
+        page.scroll_fit("access", SCROLLED, "flex-col gap-3 px-dialog", |page| {
+            let head = "text-xs font-semibold text-fg-muted w-full";
+            page.text("access-grants", tr!("Allowed for this session"), head);
+            if chat.grants.is_empty() {
+                page.text(
+                    "access-none",
+                    tr!("The agent isn’t allowed to use other apps."),
+                    NOTE,
+                );
+            }
+            for (i, grant) in chat.grants.iter().enumerate() {
+                let (button, label) = (format!("revoke-{i}"), tr!("Don’t Allow"));
+                let id = format!("access-grant-{i}");
+                row(&id, &grant.access.label(), "", Some((&button, label)), page);
+            }
+            if !chat.changes.is_empty() {
+                page.text("access-changes", tr!("Changes by the agent"), head);
+            }
+            for change in chat.changes.iter().rev() {
+                let note = match (&change.deed, change.is_undone, change.can_undo) {
+                    (_, true, _) => tr!("Undone").to_owned(),
+                    (Deed::Setting { old, new, .. }, ..) => tr!(
+                        // Translators: A setting was changed from the first value to the second
+                        "{old} → {new}",
+                        old = tools::value_of(old.as_deref()),
+                        new = tools::value_of(new.as_deref())
+                    ),
+                    (.., false) => tr!("Can’t be undone").to_owned(),
+                    _ => String::new(),
+                };
+                let button = format!("undo-{}", change.id);
+                let can_undo = change.can_undo && !change.is_undone;
+                let button = can_undo.then_some((&*button, tr!("Undo")));
+                let id = format!("access-change-{}", change.id);
+                row(&id, &change.deed.label(), &note, button, page);
+            }
+        });
+    });
+    let mut actions = Actions::new();
+    if chat.has_drawings {
+        actions = actions.also("sheet-clear", tr!("Clear Drawings"));
+    }
+    (vec![list], actions.confirm("sheet-no", tr!("Done")))
 }
 
 fn address_sheet(address: &str) -> Inside {

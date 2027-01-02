@@ -58,6 +58,12 @@ pub struct Guest {
     look: Look,
 }
 
+impl Guest {
+    pub fn object(&self) -> Entity {
+        self.object
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq)]
 struct Look {
     name: String,

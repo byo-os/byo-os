@@ -8,6 +8,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 use byo_kit::tr;
+use byo_webview::contents;
 
 use super::{APP, Asked, Browser};
 use crate::asks::Ask;
@@ -537,6 +538,20 @@ impl Browser {
                 if let Some(here) = self.here(t, "") {
                     let all = self.words.selected(&here, value);
                     self.carry_out(t, all, "");
+                }
+            }
+            // It also comes without being asked for, once it was.
+            "view_accessibility_tree_received" => {
+                let Some(tab) = self.tabs.get_mut(&t).filter(|t| !t.readers.is_empty()) else {
+                    return;
+                };
+                let readers = std::mem::take(&mut tab.readers);
+                let zoom = if tab.zoom > 0.1 { tab.zoom } else { 1.0 };
+                let tree = contents::Tree::read(value);
+                for (seq, node) in readers {
+                    let answer = contents::answer(tree.as_ref(), node, zoom);
+                    self.out
+                        .batch(|em| em.response("page-contents", seq, &answer));
                 }
             }
             "view_restore_window" => {

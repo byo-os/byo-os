@@ -281,6 +281,100 @@ msgstr "Mod"
 msgid "Image"
 msgstr "Görüntü"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "{app} uygulamasını görme ve kullanma"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "{app} uygulamasını görme"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "Tüm masaüstünü görme ve kullanma"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "Tüm masaüstünü görme"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "Pencereleri düzenleme"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "Hangi pencerelerin açık olduğunu görme"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "Açık uygulamalar"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "Ayarları okuma"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "“{domain}” içindeki ayarları değiştirme"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "Ekrana çizim yapma"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "“{window}” penceresini öne getir"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "“{window}” penceresini ekranı kaplayacak şekilde büyüt"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "“{window}” penceresinin boyutunu geri yükle"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "“{window}” penceresini döşe ({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "“{window}” penceresini tam ekran yap"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "“{window}” penceresini simge durumuna küçült"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "“{window}” penceresini başka bir masaüstüne taşı ({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "“{window}” penceresini başka bir ekrana taşı ({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "“{window}” penceresini kapat"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "{app} uygulamasını aç"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "“{domain}” içindeki “{key}” ayarını değiştir"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "Varsayılan"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "Değişiklik geri alınamadı"
+
 #~ msgid "Input"
 #~ msgstr "Giriş"
 

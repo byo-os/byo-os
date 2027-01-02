@@ -72,8 +72,10 @@ fn said(line: &str) -> Option<Input> {
     if let Some(name) = line.strip_prefix("==> ") {
         return Some(Input::Step(name.to_owned()));
     }
-    let percent = line.strip_prefix("percent ")?.parse().ok()?;
-    Some(Input::Percent(percent))
+    match line.strip_prefix("percent ")? {
+        "unknown" => Some(Input::Percent(None)),
+        percent => Some(Input::Percent(Some(percent.parse().ok()?))),
+    }
 }
 
 /// Use another layout, which starts the session again. Only if that fails, this says something.
@@ -131,7 +133,11 @@ mod tests {
     #[test]
     fn what_it_says() {
         assert!(matches!(said("==> Copying"), Some(Input::Step(name)) if name == "Copying"));
-        assert!(matches!(said("percent 40"), Some(Input::Percent(40))));
+        assert!(matches!(said("percent 40"), Some(Input::Percent(Some(40)))));
+        assert!(matches!(
+            said("percent unknown"),
+            Some(Input::Percent(None))
+        ));
         assert!(said("percent x").is_none());
         assert!(said("anything").is_none());
     }

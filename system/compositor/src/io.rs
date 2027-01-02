@@ -444,7 +444,7 @@ pub fn setup_io(
             #handle layer?focus,layer?blur,layer?text,layer?compose
             #handle tty?select,tty?extend,tty?scroll,tty?selection,tty?write
             #handle seat?idle,seat?active
-            #handle keyboard?keydown,keyboard?keyup,keyboard?scroll-by
+            #handle keyboard?keydown,keyboard?keyup,keyboard?scroll-by,keyboard?typed
             #handle pointer?point,pointer?press,pointer?release,pointer?scroll
             #handle screen?add,screen?remove
             #tap view!scroll

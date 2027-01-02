@@ -24,7 +24,7 @@ internal fun TextFrameWidget(widget: Widget) {
         )
         else -> OutlinedTextFieldDefaults.Container(
             enabled = widget.isEnabled,
-            isError = false,
+            isError = widget.has("invalid"),
             interactionSource = states(widget),
             shape = MaterialTheme.shapes.small,
         )

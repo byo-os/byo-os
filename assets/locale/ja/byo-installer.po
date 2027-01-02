@@ -46,6 +46,10 @@ msgid "Making the disk start up"
 msgstr "ディスクから起動できるように設定中"
 
 #: apps/installer/src/engine.rs
+msgid "The partition that this computer starts from, “{path}”, is almost full. {needed} is needed there, but only {free} is available. Free up space from the other system, and try again. Nothing has been changed on the disk."
+msgstr "このコンピュータの起動に使われるパーティション“{path}”の空きがほとんどありません。{needed}必要ですが、{free}しか空いていません。もう一方のシステムで空き領域を増やして、もう一度試してください。ディスクは何も変更されていません。"
+
+#: apps/installer/src/engine.rs
 msgid "The system is downloaded from “{server}”, which doesn’t respond. Connect to the internet, and try again. Nothing has been changed on the disk."
 msgstr "システムは“{server}”からダウンロードされますが、応答がありません。インターネットに接続して、もう一度試してください。ディスクは何も変更されていません。"
 

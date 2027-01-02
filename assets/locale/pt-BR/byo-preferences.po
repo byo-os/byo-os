@@ -4402,6 +4402,10 @@ msgstr "Um diferente a cada vez."
 msgid "Start Now"
 msgstr "Iniciar Agora"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "Opções…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6162,6 +6166,10 @@ msgstr "Mensagem do Protetor de Tela"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "Pasta do Protetor de Tela"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "Opções do Protetor de Tela"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

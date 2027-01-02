@@ -84,6 +84,11 @@ struct Due {
     emitter: Option<StdoutEmitter>,
 }
 
+/// Whether someone has to be told when this frame is drawn
+pub fn is_awaited(world: &World) -> bool {
+    !world.resource::<FrameRequests>().visible.is_empty()
+}
+
 /// The same for a renderer that isn't in another world: answer after the frame is drawn.
 pub fn answer_now(world: &mut World) {
     let mut requests = world.resource_mut::<FrameRequests>();

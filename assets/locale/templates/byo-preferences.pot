@@ -4400,6 +4400,10 @@ msgstr ""
 msgid "Start Now"
 msgstr ""
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr ""
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6159,6 +6163,10 @@ msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
 msgstr ""
 
 #: apps/preferences/src/undo.rs

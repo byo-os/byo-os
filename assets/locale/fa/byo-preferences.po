@@ -4402,6 +4402,10 @@ msgstr "هر بار یکی دیگر."
 msgid "Start Now"
 msgstr "شروع هم‌اکنون"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "گزینه‌ها…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6162,6 +6166,10 @@ msgstr "پیام محافظ صفحه"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "پوشهٔ محافظ صفحه"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "گزینه‌های محافظ صفحه"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

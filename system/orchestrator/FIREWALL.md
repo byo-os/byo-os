@@ -38,7 +38,7 @@ People can allow apps more than that, or less, see [`PERMISSIONS.md`](PERMISSION
 [sandbox](SANDBOX.md).
 
 What is its own is never restricted: its objects, and those of others that it renders, as it has
-claimed their type. The only exception is `?screenshot`: what is on the screen where a view is
+claimed their type. The only exceptions are `?page-contents`, which says what is on a website, and `?screenshot`: what is on the screen where a view is
 belongs to others, even if the view is its own.
 
 What is in an object with the flag `only-people` is nobody else's business, whatever the rules say: only the
@@ -66,7 +66,8 @@ compositor sends events there. See [`PERMISSIONS.md`](PERMISSIONS.md#only-people
 - `*` is any part of a name: `app-*`, `*.*` for all types with a dot, `*!click`.
 - `@typing` is a list from `[sets]`. There are `devices`, `typing`, `pointing`, `shown`,
   `hardware`, `focus`, `controls`, `contents` and `decisions`, and one can add others.
-- `to` is whose object it is, by the name of the process. Without it, it is anyone's.
+- `to` is whose object it is, by the name of the process. Without it, it is anyone's. For `observe`, objects that are denied so, and all that is in
+  them, aren't there for the observer, also if a daemon has drawn it: `deny observe * to app-byo-keyring*`.
 
 ## Pasting
 
@@ -194,6 +195,7 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `wallpapers` | Has another [picture from the web](../../services/wallpapers/WALLPAPERS.md) shown |
 | `versions`   | Knows which files are under [version control](../../services/versions/VERSIONS.md), what has changed, and what was in them before |
 | `agent-sessions` | Shows [what agents do](../../services/assistant/ASSISTANT.md#sessions) and says what they should do. Only for `byo-agents` |
+| `computer-use` | Has [agents see and use apps](../../services/assistant/ASSISTANT.md#tools-for-agents), but never those with passwords or questions. Only for `byo-assistant` |
 | `components` | Installs and removes [what our apps use](../../services/COMPONENTS.md). Only for Settings |
 | `dictionaries` | Removes [dictionaries](../../services/dictionary/DICTIONARY.md), and says which count. Only for `byo-lexicon`. Everyone may look up words |
 | `writing-tools` | Has text [rewritten, translated and so on](../../services/assistant/ASSISTANT.md#writing-tools) |

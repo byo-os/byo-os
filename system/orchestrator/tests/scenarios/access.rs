@@ -265,3 +265,59 @@ async fn other_rules_count_at_once() {
     assert!(drain(&mut compositor).contains("+ime other:i"));
     drain(&mut app);
 }
+
+#[tokio::test]
+async fn what_some_show_is_kept_from_an_observer() {
+    let (mut router, _compositor, mut app, _other) = setup().await;
+    let access = |rules: &[&str]| {
+        let rules: Vec<String> = rules.iter().map(|r| (*r).to_owned()).collect();
+        let firewall = Firewall::built_in();
+        firewall.access("seer", &rules, &Profiles::None).unwrap()
+    };
+    let (mut seer, mut sees) = mock_process(4, "seer");
+    seer.access = access(&["allow observe @shown", "deny observe * to app"]);
+    let (vault, _vault_rx) = mock_process(5, "vault");
+    let (frames, mut frames_rx) = mock_process(6, "frames");
+    for process in [seer, vault, frames] {
+        router.add_process(process);
+    }
+    let (app_id, frames_id, seer_id) = (ProcessId(2), ProcessId(6), ProcessId(4));
+    send_byo(&mut router, frames_id, "#claim frame").await;
+    send_byo(
+        &mut router,
+        ProcessId(5),
+        "+view open { +text t content=hi }",
+    )
+    .await;
+    // What daemons draw around it, and in it, isn't there either.
+    send_byo(&mut router, app_id, "+frame f { +text secret content=x }").await;
+    drain(&mut frames_rx);
+    let body = ".expand 0 { +view f-root { +text title content=Passwords ::_ {} } }";
+    send_byo(&mut router, frames_id, body).await;
+    send_byo(&mut router, seer_id, "#observe view,text").await;
+    let seen = drain(&mut sees);
+    assert!(seen.contains("+text vault:t"), "{seen}");
+    for word in ["app:", "Passwords", "frames:"] {
+        assert!(!seen.contains(word), "{seen}");
+    }
+    send_byo(
+        &mut router,
+        app_id,
+        "@text secret content=y @frame f { +text more content=z } +view again { +text a }",
+    )
+    .await;
+    assert_eq!(drain(&mut sees), "");
+
+    // Other rules count at once, in both directions.
+    router.set_access(seer_id, access(&["allow observe @shown"]));
+    let seen = drain(&mut sees);
+    assert!(seen.contains("app:secret content=y"), "{seen}");
+    router.set_access(
+        seer_id,
+        access(&["allow observe @shown", "deny observe * to app,vault"]),
+    );
+    let gone = drain(&mut sees);
+    assert!(gone.contains("-view vault:open"), "{gone}");
+    assert!(!gone.contains('+'), "{gone}");
+    drain(&mut app);
+}

@@ -1,14 +1,15 @@
 //! “Screen Saver”, and when the display and the computer sleep. `byo-screensaver` does all of it, and also draws the live picture.
 
 use byo::Prop;
+use byo_kit::dialog::Actions;
 use byo_kit::out::{SharedOut, val};
-use byo_kit::page::Page;
+use byo_kit::page::{Page, Part, Parts, Sheet};
 use byo_kit::props::get;
 use byo_kit::{tr, trc, trn};
-use byo_scenes::savers::{self, About, Group};
+use byo_scenes::savers::{self, About, Group, Kind, Setting, Values};
 
 use crate::gallery::{self, Gallery, Of, SCENES};
-use crate::parts::{button, card, link, plain_row, row, select, with_own};
+use crate::parts::{button, card, link, row, select, slider_with_mark, switch, with_own};
 use crate::settings::Settings;
 
 pub const NAME: &str = "screensaver";
@@ -58,37 +59,192 @@ pub fn draw_sleep(settings: &Settings, has_battery: bool, page: &mut Page) {
     });
 }
 
-pub fn draw(settings: &Settings, gallery: &Gallery, theme: Option<(&str, &str)>, page: &mut Page) {
-    let id = settings.get("screensaver-saver");
-    let chosen = savers::find(id);
-    card("saver", "", page, |page| {
-        plain_row("saver-now", page, |page| {
-            let class = "w-full flex flex-row flex-wrap items-center gap-4 py-1";
-            page.view("saver-box", class, |page| {
-                let props = [
-                    val("saver", id),
-                    val("text", settings.get("screensaver-text")),
-                    val(
-                        "class",
-                        "w-[272px] h-[170px] shrink-0 rounded-lg border border-line",
-                    ),
-                ];
-                page.put("screensaver-view", "saver-live", &props);
-                let class = "flex-1 min-w-[140px] flex flex-col items-start gap-2";
-                page.view("saver-side", class, |page| {
-                    // Translators: A different screen saver each time
-                    let label = chosen.map_or(tr!("Random"), |a| SCENES.of(a.label));
-                    let note = chosen.map_or(tr!("Another one each time."), |a| SCENES.of(a.note));
-                    page.text(
-                        "saver-name",
-                        label,
-                        "text-base font-semibold skin-form-label",
-                    );
-                    page.text("saver-note", note, "text-sm skin-form-note");
-                    button("saver-start", tr!("Start Now"), "default", page);
-                });
+/// A live picture of the chosen one
+fn live(id: &str, class: &str, settings: &Settings, page: &mut Page) {
+    let saver = settings.get("screensaver-saver");
+    let props = [
+        val("saver", saver),
+        val("text", settings.get("screensaver-text")),
+        val(
+            "options",
+            savers::of_saver(settings.get("screensaver-options"), saver),
+        ),
+        val(
+            "class",
+            format!("{class} shrink-0 rounded-lg border border-line"),
+        ),
+    ];
+    page.put("screensaver-view", id, &props);
+}
+
+/// What one sees of the chosen one. It stays at the top while someone looks for another one below.
+pub fn draw_top(id: &str, settings: &Settings, page: &mut Page) {
+    let saver = settings.get("screensaver-saver");
+    let chosen = savers::find(saver);
+    let class = "w-full px-page pt-page pb-3 flex flex-row items-center gap-4 border-b border-line";
+    page.view(id, class, |page| {
+        let size = "w-[136px] h-[85px] @md:w-[240px] @md:h-[150px]";
+        live("saver-live", size, settings, page);
+        let class = "flex-1 min-w-0 flex flex-col items-start gap-2";
+        page.view("saver-side", class, |page| {
+            // Translators: A different screen saver each time
+            let label = chosen.map_or(tr!("Random"), |a| SCENES.of(a.label));
+            let note = chosen.map_or(tr!("Another one each time."), |a| SCENES.of(a.note));
+            let class = "text-base font-semibold skin-form-label";
+            page.text("saver-name", label, class);
+            page.text(
+                "saver-note",
+                note,
+                "hidden @md:block text-sm skin-form-note",
+            );
+            page.view("saver-do", "flex flex-row flex-wrap gap-2", |page| {
+                button("saver-start", tr!("Start Now"), "default", page);
+                if chosen.is_some_and(|a| !a.settings.is_empty()) {
+                    button("saver-options", tr!("Options…"), "default", page);
+                }
             });
         });
+    });
+}
+
+const SHEET: &str = "saver-sheet";
+const ROWS: &str = "saver-rows";
+
+/// The sheet with what can be changed about one
+#[derive(Default)]
+pub struct Options {
+    about: Option<&'static About>,
+    parts: Parts,
+}
+
+impl Options {
+    fn open(&mut self, settings: &Settings, out: &SharedOut) {
+        let about = savers::find(settings.get("screensaver-saver"));
+        let Some(about) = about.filter(|a| !a.settings.is_empty()) else {
+            return;
+        };
+        let mut page = Page::new(());
+        let sheet = Sheet {
+            id: SHEET,
+            parent: "settings",
+            ..Sheet::new("", SCENES.of(about.label), 460)
+        };
+        let actions = Actions::new()
+            .extra("saver-usual", tr!("Restore Defaults"))
+            .confirm("saver-done", tr!("Done"));
+        sheet.draw(
+            &mut page,
+            |page| page.view(ROWS, "w-full flex flex-col shrink-0 gap-3", |_| ()),
+            actions,
+        );
+        page.send(out);
+        self.parts.clear();
+        self.about = Some(about);
+    }
+
+    pub fn close(&mut self, out: &SharedOut) {
+        if self.about.take().is_some() {
+            out.batch(|em| em.destroy("app-window", SHEET));
+            self.parts.clear();
+        }
+    }
+
+    /// Draw what is different in the sheet.
+    pub fn draw(&mut self, settings: &Settings, page: &mut Page) {
+        let Some(about) = self.about else {
+            return;
+        };
+        let parts = vec![
+            Part::new("view", "saver-try-box".to_owned(), |id, page| {
+                let class = "w-full shrink-0 flex flex-col items-center";
+                page.view(id, class, |page| {
+                    live("saver-try", "w-[288px] h-[180px]", settings, page);
+                });
+            }),
+            Part::new("view", "saver-opts".to_owned(), |id, page| {
+                page.view(id, "w-full shrink-0 flex flex-col", |page| {
+                    card("saver-opts-card", "", page, |page| {
+                        let own = savers::of_saver(settings.get("screensaver-options"), about.id);
+                        let values = Values::parse(&own);
+                        for setting in about.settings {
+                            draw_setting(setting, &values.get(setting), page);
+                        }
+                    });
+                });
+            }),
+        ];
+        self.parts.update(ROWS, parts, page);
+    }
+
+    /// Returns whether it was about this.
+    pub fn event(
+        &mut self,
+        kind: &str,
+        id: &str,
+        props: &[Prop],
+        settings: &mut Settings,
+        out: &SharedOut,
+    ) -> bool {
+        const LIST: &str = "screensaver-options";
+        match (kind, id) {
+            ("press", "saver-options") => self.open(settings, out),
+            ("press", "saver-done") | ("close", SHEET) => self.close(out),
+            ("press", "saver-usual") => {
+                if let Some(about) = self.about {
+                    let all = savers::without(settings.get(LIST), about.id);
+                    settings.set_list(LIST, &all, out);
+                }
+            }
+            ("change", id) => {
+                let name = id.strip_prefix("saver-opt-");
+                let Some((about, name)) = self.about.zip(name) else {
+                    return false;
+                };
+                let setting = about.settings.iter().find(|s| s.id == name);
+                let value = get(props, "value").or_else(|| get(props, "checked"));
+                if let Some((setting, value)) = setting.zip(value) {
+                    let all = savers::with(settings.get(LIST), about.id, setting, value);
+                    settings.set_list(LIST, &all, out);
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+}
+
+fn draw_setting(setting: &Setting, value: &str, page: &mut Page) {
+    let id = format!("saver-opt-{}", setting.id);
+    let label = SCENES.of(setting.label);
+    row(&format!("{id}-r"), label, "", page, |page| {
+        match setting.kind {
+            Kind::Range {
+                from,
+                to,
+                step,
+                usual,
+            } => {
+                // A line shows what is usual.
+                let round = |v: f32| (f64::from(v) * 100.0).round() / 100.0;
+                let range = (round(from), round(to), round(step));
+                let value = value.parse().unwrap_or(usual);
+                slider_with_mark(&id, range, round(value), Some(round(usual)), page);
+            }
+            Kind::Choice(all) => {
+                let options: Vec<_> = all
+                    .iter()
+                    .map(|(id, label)| format!("{id}={}", SCENES.of(label)))
+                    .collect();
+                select(&id, &options.join("\n"), value, page);
+            }
+            Kind::Switch(_) => switch(&id, value == "true", page),
+        }
+    });
+}
+
+pub fn draw(settings: &Settings, gallery: &Gallery, theme: Option<(&str, &str)>, page: &mut Page) {
+    let id = settings.get("screensaver-saver");
+    card("saver", "", page, |page| {
         if id == "message" {
             // Translators: The text that a screen saver shows. A noun
             row("saver-text-r", tr!("Message"), "", page, |page| {

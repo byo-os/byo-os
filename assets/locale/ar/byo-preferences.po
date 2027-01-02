@@ -4450,6 +4450,10 @@ msgstr "واحدة مختلفة كل مرة."
 msgid "Start Now"
 msgstr "البدء الآن"
 
+#: apps/preferences/src/saver.rs
+msgid "Options…"
+msgstr "خيارات…"
+
 #. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
@@ -6214,6 +6218,10 @@ msgstr "رسالة شاشة التوقف"
 #: apps/preferences/src/undo.rs
 msgid "Screen Saver Folder"
 msgstr "مجلد شاشة التوقف"
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Options"
+msgstr "خيارات شاشة التوقف"
 
 #: apps/preferences/src/undo.rs
 msgid "Display Off Time"

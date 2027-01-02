@@ -281,6 +281,100 @@ msgstr "모드"
 msgid "Image"
 msgstr "이미지"
 
+#: libs/acp/src/tools.rs
+msgid "See and use {app}"
+msgstr "{app} 보기 및 사용"
+
+#: libs/acp/src/tools.rs
+msgid "See {app}"
+msgstr "{app} 보기"
+
+#: libs/acp/src/tools.rs
+msgid "See and use the whole desktop"
+msgstr "바탕 화면 전체 보기 및 사용"
+
+#: libs/acp/src/tools.rs
+msgid "See the whole desktop"
+msgstr "바탕 화면 전체 보기"
+
+#: libs/acp/src/tools.rs
+msgid "Arrange windows"
+msgstr "창 정렬"
+
+#: libs/acp/src/tools.rs
+msgid "See which windows are open"
+msgstr "열려 있는 창 확인"
+
+#: libs/acp/src/tools.rs
+msgid "Open apps"
+msgstr "열린 앱"
+
+#: libs/acp/src/tools.rs
+msgid "Read settings"
+msgstr "설정 읽기"
+
+#: libs/acp/src/tools.rs
+msgid "Change the settings in “{domain}”"
+msgstr "‘{domain}’의 설정 변경"
+
+#: libs/acp/src/tools.rs
+msgid "Draw on the screen"
+msgstr "화면에 그리기"
+
+#: libs/acp/src/tools.rs
+msgid "Bring “{window}” to the front"
+msgstr "‘{window}’ 창을 맨 앞으로 가져오기"
+
+#: libs/acp/src/tools.rs
+msgid "Maximize “{window}”"
+msgstr "‘{window}’ 창 최대화"
+
+#: libs/acp/src/tools.rs
+msgid "Restore the size of “{window}”"
+msgstr "‘{window}’ 창 크기 복원"
+
+#: libs/acp/src/tools.rs
+msgid "Tile “{window}” ({place})"
+msgstr "‘{window}’ 창을 바둑판식으로 배열({place})"
+
+#: libs/acp/src/tools.rs
+msgid "Make “{window}” full screen"
+msgstr "‘{window}’ 창을 전체 화면으로 보기"
+
+#: libs/acp/src/tools.rs
+msgid "Minimize “{window}”"
+msgstr "‘{window}’ 창 최소화"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another desktop ({desktop})"
+msgstr "‘{window}’ 창을 다른 바탕 화면으로 이동({desktop})"
+
+#: libs/acp/src/tools.rs
+msgid "Move “{window}” to another screen ({screen})"
+msgstr "‘{window}’ 창을 다른 화면으로 이동({screen})"
+
+#: libs/acp/src/tools.rs
+msgid "Close “{window}”"
+msgstr "‘{window}’ 창 닫기"
+
+#: libs/acp/src/tools.rs
+msgid "Open {app}"
+msgstr "{app} 열기"
+
+#: libs/acp/src/tools.rs
+msgid "Change the setting “{key}” in “{domain}”"
+msgstr "‘{domain}’의 ‘{key}’ 설정 변경"
+
+#. The value of a setting that nobody has changed
+#: libs/acp/src/tools.rs
+msgctxt "setting"
+msgid "Default"
+msgstr "기본값"
+
+#: libs/acp/src/tools.rs
+msgid "Couldn’t undo the change"
+msgstr "변경 사항을 실행 취소할 수 없음"
+
 #~ msgid "Input"
 #~ msgstr "입력"
 
