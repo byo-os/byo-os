@@ -31,7 +31,7 @@ the first one where the least has to be added. A caret stays after the character
 They are in [`formats.toml`](formats.toml), and have names such as `br.cpf`, `de.plate` or `mac`. What each country has in a form of its own can also be named without the country:
 `phone`, `plate`, `postal-code`, `vat`, `tax-id`, `person-id` and `company-id` are those of the country that is given, and the first one if it has several.
 
-- Numbers and addresses: `ipv4`, `ipv4-mask`, `ipv4-cidr`, `ipv6`, `ipv6-cidr`, `mac`, `eui64`, `port`, `hostname`, `email`, `url`, `website` (also without `https://`), `uuid`, `semver`, `asn`, `hex-color`, `imei`, `iccid`
+- Numbers and addresses: `ipv4`, `ipv4-mask`, `ipv4-cidr`, `ipv6`, `ipv6-cidr`, `mac`, `eui64`, `port`, `port-forward` (`2222:22` or `5353:53/udp`), `hostname`, `email`, `url`, `website` (also without `https://`), `uuid`, `semver`, `asn`, `hex-color`, `imei`, `iccid`
 - Money: `iban`, `bic`, `card` (whose brand is found by its first digits), `card.expiry`, `card.cvc`, `sepa-creditor`, `br.boleto`
 - Codes: `isbn-13`, `isbn-10`, `issn`, `ean-13`, `ean-8`, `upc-a`, `gtin-14`, `vin`, `lei`
 - Others: `date`, `time`, `date-time` (ISO 8601), `coordinates`

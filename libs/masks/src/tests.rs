@@ -81,8 +81,10 @@ fn examples_can_be_typed() {
                 problems.push(format!("{}: {text} becomes {as_is}", example.id));
             }
             let finished = shape.finish(&typed(&shape, &bare));
+            // Nobody could know where a number ends.
+            let check = &shape.formats[0].check;
             let is_signed =
-                shape.formats[0].is_free() || shape.formats[0].check.starts_with("ipv4");
+                shape.formats[0].is_free() || check.starts_with("ipv4") || check == "port-forward";
             if !is_signed && shape.problem(&finished).is_some() {
                 problems.push(format!("{}: {bare} becomes {finished}", example.id));
             }
@@ -284,6 +286,18 @@ fn masks_and_websites() {
     for text in ["ana", "mailto:ana@example.org", "https://", "a..b"] {
         assert!(site.problem(text).is_some(), "{text}");
     }
+}
+
+#[test]
+fn forwarded_ports() {
+    let port = shape("port-forward");
+    for text in ["2222:22", "5353:53/udp", "8080:80/tcp"] {
+        assert_eq!(typed(&port, text), text);
+        assert_eq!(port.finish(text), text);
+        assert_eq!(port.problem(text), None, "{text}");
+    }
+    assert_eq!(port.problem("2222"), Some(Problem::Incomplete));
+    assert_eq!(port.problem("2222:99999"), Some(Problem::Wrong));
 }
 
 #[test]

@@ -343,6 +343,13 @@ pub fn check(name: &str, text: &str) -> Option<bool> {
             ipv6(address) && !zone.is_empty() && is_zone
         }),
         "port" => is_number(text, 65535) && text != "0",
+        "port-forward" => {
+            let ports = text.split_once('/').map_or(text, |(ports, _)| ports);
+            let is_port = |text| is_number(text, 65535) && text != "0";
+            ports
+                .split_once(':')
+                .is_some_and(|(here, there)| is_port(here) && is_port(there))
+        }
         "hostname" => host_name(text),
         "email" => email(text),
         "url" => url(text),

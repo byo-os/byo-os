@@ -444,7 +444,7 @@ impl Small {
                 "" => self.get("url"),
                 label => label,
             };
-            let look = format!("{size} pointer-events-none {skins}");
+            let look = format!("min-w-0 truncate {size} pointer-events-none {skins}");
             text(em, &self.part("label"), label, &look)
         })
     }
